@@ -22,7 +22,7 @@ import { Input } from "@makeplane/propel/components/input";
 import { Select, SelectContent, SelectItem, SelectList, SelectTrigger } from "@makeplane/propel/components/select";
 import { setToast } from "@plane/blocks/toast";
 import { InstanceService } from "@plane/services";
-import type { TInstanceServiceTokenCreated } from "@plane/types";
+import type { TInstanceServiceTokenAccess, TInstanceServiceTokenCreated } from "@plane/types";
 // hooks
 import { useWorkspace } from "@/hooks/store";
 
@@ -36,6 +36,17 @@ type TApiError = { error?: string };
 
 const instanceService = new InstanceService();
 
+const ACCESS_ITEMS: Record<TInstanceServiceTokenAccess, string> = {
+  read: "Read only (Copilot connector)",
+  act_as: "Acts for the person (MCP)",
+};
+
+const ACCESS_HELP: Record<TInstanceServiceTokenAccess, string> = {
+  read: "The bot joins every project of the workspace, including projects created later. It can read all work items, states, comments and members, but cannot change anything. It does not appear in member lists or pickers and cannot sign in.",
+  act_as:
+    "Every request names a person (X-Plane-Act-As header) and runs as that person, with their permissions: it sees only their projects and its changes appear in Plane as made by them. It can only create, change and delete work items and add comments, and only in this workspace. Give it only to a server that checks who the person is (MCP with Microsoft Entra sign-in).",
+};
+
 /** Today in the browser's time zone, as the `min` of a date field: a token cannot expire in the past. */
 const today = () => {
   const now = new Date();
@@ -48,6 +59,7 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
   const { workspaceIds, getWorkspaceById } = useWorkspace();
   // states
   const [workspaceId, setWorkspaceId] = useState("");
+  const [access, setAccess] = useState<TInstanceServiceTokenAccess>("read");
   const [label, setLabel] = useState("");
   const [description, setDescription] = useState("");
   const [expiresOn, setExpiresOn] = useState("");
@@ -62,6 +74,7 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
 
   const reset = () => {
     setWorkspaceId("");
+    setAccess("read");
     setLabel("");
     setDescription("");
     setExpiresOn("");
@@ -77,6 +90,7 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
     try {
       const created = await instanceService.createServiceToken({
         workspace: workspaceId,
+        access,
         label: label.trim(),
         description: description.trim(),
         expired_at: expiresOn || null,
@@ -128,12 +142,29 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
                 </Select>
               </div>
               <div className="flex flex-col gap-1.5 text-body-sm-medium text-primary">
+                <span>Access</span>
+                <Select
+                  items={ACCESS_ITEMS}
+                  value={access}
+                  onValueChange={(selected) => setAccess(selected === "act_as" ? "act_as" : "read")}
+                >
+                  <SelectTrigger size="lg" placeholder="Select access" />
+                  <SelectContent>
+                    <SelectList>
+                      {Object.entries(ACCESS_ITEMS).map(([value, itemLabel]) => (
+                        <SelectItem key={value} value={value} label={itemLabel} size="lg" />
+                      ))}
+                    </SelectList>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex flex-col gap-1.5 text-body-sm-medium text-primary">
                 <label htmlFor="bot-token-label">Name</label>
                 <Input
                   id="bot-token-label"
                   size="lg"
                   maxLength={255}
-                  placeholder="Microsoft 365 Copilot connector"
+                  placeholder={access === "act_as" ? "MCP server" : "Microsoft 365 Copilot connector"}
                   value={label}
                   onChange={(event) => setLabel(event.target.value)}
                 />
@@ -143,7 +174,9 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
                 <Input
                   id="bot-token-description"
                   size="lg"
-                  placeholder="Graph connector sync and the MCP server"
+                  placeholder={
+                    access === "act_as" ? "Copilot changes work items for the signed-in person" : "Graph connector sync"
+                  }
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                 />
@@ -162,11 +195,7 @@ export const CreateBotTokenModal = observer(function CreateBotTokenModal(props: 
                   The token works through the whole of that day. Leave empty for a token that does not expire.
                 </span>
               </div>
-              <p className="rounded-md bg-layer-1 p-3 text-body-xs-regular text-secondary">
-                The bot joins every project of the workspace, including projects created later. It can read all work
-                items, states, comments and members, but cannot change anything. It does not appear in member lists or
-                pickers and cannot sign in.
-              </p>
+              <p className="rounded-md bg-layer-1 p-3 text-body-xs-regular text-secondary">{ACCESS_HELP[access]}</p>
             </div>
           </DialogBody>
         </DialogMain>

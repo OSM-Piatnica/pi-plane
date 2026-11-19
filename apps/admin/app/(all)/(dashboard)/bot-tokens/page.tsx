@@ -77,7 +77,7 @@ const BotTokensPage = observer(function BotTokensPage(_props: Route.ComponentPro
       header={{
         title: "Bot tokens",
         description:
-          "Read-only API tokens for integrations such as the Microsoft 365 Copilot connector or an MCP server. The bot of a workspace is a member of all its projects, including new ones, so its tokens read every work item, state, comment and member, but cannot change anything.",
+          "API tokens for integrations. Read-only tokens (Microsoft 365 Copilot connector) belong to the bot of a workspace, which is a member of all its projects, including new ones: they read every work item, state, comment and member, but cannot change anything. Tokens for MCP act for the person named in each request, with that person's permissions, and can only change work items and add comments.",
       }}
     >
       <div className="space-y-4">
@@ -103,8 +103,10 @@ const BotTokensPage = observer(function BotTokensPage(_props: Route.ComponentPro
                   )}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-xs-regular text-secondary">
                     <span>
-                      {token.workspace_detail?.name ?? "Deleted workspace"} · {token.project_count}{" "}
-                      {token.project_count === 1 ? "project" : "projects"}
+                      {token.workspace_detail?.name ?? "Deleted workspace"} ·{" "}
+                      {token.access === "act_as"
+                        ? "Acts for the person (MCP)"
+                        : `Read only · ${token.project_count ?? 0} ${token.project_count === 1 ? "project" : "projects"}`}
                     </span>
                     <TokenStatus token={token} />
                     <span>{token.last_used ? `Last used ${formatDate(token.last_used)}` : "Never used"}</span>
