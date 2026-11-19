@@ -116,6 +116,19 @@ class TestActAsTokenAdmin:
         assert response.status_code == 403
         assert not APIToken.objects.exists()
 
+    def test_a_deactivated_delegate_account_is_not_brought_back(self, session_client, instance_admin, workspace):
+        _act_as_token(session_client, workspace)
+        account = get_delegate_account(workspace.id)
+        account.is_active = False
+        account.save(update_fields=["is_active"])
+        response = session_client.post(
+            TOKENS, {"workspace": str(workspace.id), "label": "MCP", "access": "act_as"}, format="json"
+        )
+        assert response.status_code == 409
+        account.refresh_from_db()
+        assert account.is_active is False
+        assert APIToken.objects.filter(user=account).count() == 1
+
     def test_revoking_stops_the_token(self, session_client, instance_admin, workspace):
         anna = _person("anna@example.com", workspace)
         project = _project(workspace, "Public", "PUB", members=[(anna, 15)])
