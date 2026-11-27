@@ -44,7 +44,7 @@ const ACCESS_ITEMS: Record<TInstanceServiceTokenAccess, string> = {
 const ACCESS_HELP: Record<TInstanceServiceTokenAccess, string> = {
   read: "The bot joins every project of the workspace, including projects created later. It can read all work items, states, comments and members, but cannot change anything. It does not appear in member lists or pickers and cannot sign in.",
   act_as:
-    "Every request names a person (X-Plane-Act-As header) and runs as that person, with their permissions: it sees only their projects and its changes appear in Plane as made by them. It can only create, change and delete work items and add comments, and only in this workspace. Give it only to a server that checks who the person is (MCP with Microsoft Entra sign-in).",
+    "Every request names a person (X-Plane-Act-As header) and runs as that person, so changes appear in Plane as made by them. The person sees and changes only the work items assigned to them (the project lead: also the unassigned ones): state, priority, description, dates and comments. Only the project lead can also rename them, change who they are assigned to, create and delete work items. Works only in this workspace. Give it only to a server that checks who the person is (MCP with Microsoft Entra sign-in).",
 };
 
 /** Today in the browser's time zone, as the `min` of a date field: a token cannot expire in the past. */

@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""Bot tokens for MCP: every request runs as the person in X-Plane-Act-As, with that person's permissions."""
+"""Bot tokens for MCP: every request runs as the person in X-Plane-Act-As, with that person's permissions, and
+reaches only their own work items (the project lead: also the unassigned ones)."""
 
 from uuid import uuid4
 
@@ -14,11 +15,15 @@ from plane.db.models import (
     APIToken,
     BotTypeEnum,
     Issue,
+    IssueAssignee,
     IssueComment,
+    IssueGroupAssignee,
     Project,
     ProjectMember,
     State,
     User,
+    UserGroup,
+    UserGroupMember,
     Workspace,
     WorkspaceMember,
 )
@@ -180,6 +185,9 @@ class TestActAsTokenAccess:
         assert bartek.get(_items(workspace, setup["hidden"])).status_code == 200
 
     def test_creates_changes_comments_and_deletes_as_the_person(self, setup, workspace):
+        # creating and deleting is for the project lead
+        setup["shared"].project_lead = setup["anna"]
+        setup["shared"].save()
         anna = _client(setup["token"], setup["anna"].email)
         base = _items(workspace, setup["shared"])
 
@@ -203,7 +211,9 @@ class TestActAsTokenAccess:
         assert not Issue.objects.filter(pk=issue.id).exists()
 
     def test_plane_still_decides_what_the_person_may_do(self, setup, workspace):
-        # Bartek did not create the work item and is not a project admin, so he cannot delete it
+        # Bartek leads the project, but he did not create the work item and is not a project admin: Plane refuses
+        setup["shared"].project_lead = setup["bartek"]
+        setup["shared"].save()
         issue = Issue.objects.create(name="Anna's", project=setup["shared"], workspace=workspace)
         issue.created_by = setup["anna"]
         issue.save()
@@ -227,7 +237,7 @@ class TestActAsTokenAccess:
         ):
             response = getattr(anna, method)(url, body, format="json")
             assert response.status_code == 403, (method, url)
-            assert "only create, change and delete work items" in str(response.data)
+            assert "can only read projects and the person's own work items" in str(response.data)
         setup["shared"].refresh_from_db()
         assert setup["shared"].name == "Shared"
 
@@ -245,3 +255,177 @@ class TestActAsTokenAccess:
         client = _client(read.data["token"], "test@plane.so")
         assert client.post(_items(workspace, project), {"name": "X"}, format="json").status_code == 403
         assert not Issue.objects.filter(name="X").exists()
+
+
+def _assign(issue, person):
+    IssueAssignee.objects.create(issue=issue, assignee=person, project=issue.project, workspace=issue.workspace)
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestActAsTokenScope:
+    """A person reaches only their own work items; the project lead also the unassigned ones."""
+
+    @pytest.fixture
+    def setup(self, session_client, instance_admin, workspace):
+        anna = _person("anna@example.com", workspace)
+        bartek = _person("bartek@example.com", workspace)
+        lena = _person("lena@example.com", workspace)
+        project = _project(workspace, "Shared", "SHR", members=[(anna, 15), (bartek, 15), (lena, 20)])
+        project.project_lead = lena
+        project.save()
+
+        def item(name, *people):
+            issue = Issue.objects.create(name=name, project=project, workspace=workspace)
+            for person in people:
+                _assign(issue, person)
+            return issue
+
+        sales = UserGroup.objects.create(workspace=workspace, name="Sales")
+        UserGroupMember.objects.create(workspace=workspace, group=sales, user=anna)
+        through_group = item("Sales work")
+        IssueGroupAssignee.objects.create(issue=through_group, group=sales, project=project, workspace=workspace)
+        token = _act_as_token(session_client, workspace)["token"]
+        return {
+            "anna": _client(token, anna.email),
+            "lena": _client(token, lena.email),
+            "people": {"anna": anna, "bartek": bartek, "lena": lena},
+            "project": project,
+            "annas": item("Anna's", anna),
+            "barteks": item("Bartek's", bartek),
+            "lenas": item("Lena's", lena),
+            "free": item("Nobody's"),
+            "group": through_group,
+            "base": _items(workspace, project),
+        }
+
+    @staticmethod
+    def _names(response):
+        assert response.status_code == 200, response.data
+        return {row["name"] for row in response.data["results"]}
+
+    def test_a_person_lists_only_their_own_work_items(self, setup):
+        response = setup["anna"].get(setup["base"])
+        assert self._names(response) == {"Anna's", "Sales work"}
+        assert response.data["total_count"] == 2
+
+    def test_the_lead_lists_their_own_and_the_unassigned_ones(self, setup):
+        assert self._names(setup["lena"].get(setup["base"])) == {"Lena's", "Nobody's"}
+
+    def test_other_peoples_work_items_do_not_exist(self, setup):
+        anna, base = setup["anna"], setup["base"]
+        for issue in (setup["barteks"], setup["free"]):
+            assert anna.get(f"{base}{issue.id}/").status_code == 404
+            assert anna.get(f"{base}{issue.id}/comments/").status_code == 404
+            assert anna.patch(f"{base}{issue.id}/", {"priority": "high"}, format="json").status_code == 404
+            comment = anna.post(f"{base}{issue.id}/comments/", {"comment_html": "<p>x</p>"}, format="json")
+            assert comment.status_code == 404
+        lena = setup["lena"]
+        assert lena.get(f"{base}{setup['barteks'].id}/").status_code == 404
+        assert lena.delete(f"{base}{setup['barteks'].id}/").status_code == 404
+        assert Issue.objects.filter(pk=setup["barteks"].id).exists()
+        assert not IssueComment.objects.exists()
+
+    def test_an_external_id_does_not_reveal_another_persons_work_item(self, setup):
+        setup["barteks"].external_id, setup["barteks"].external_source = "42", "jira"
+        setup["barteks"].save()
+        response = setup["anna"].get(setup["base"], {"external_id": "42", "external_source": "jira"})
+        assert response.status_code == 404
+
+    def test_a_person_changes_state_priority_description_and_dates(self, setup, workspace):
+        done = State.objects.create(name="Done", group="completed", project=setup["project"], workspace=workspace)
+        for issue in (setup["annas"], setup["group"]):
+            response = setup["anna"].patch(
+                f"{setup['base']}{issue.id}/",
+                {
+                    "state": str(done.id),
+                    "priority": "urgent",
+                    "description_html": "<p>Ready</p>",
+                    "start_date": "2026-12-01",
+                    "target_date": "2026-12-31",
+                },
+                format="json",
+            )
+            assert response.status_code == 200, response.data
+            issue.refresh_from_db()
+            assert issue.state_id == done.id and issue.priority == "urgent"
+            assert str(issue.target_date) == "2026-12-31"
+            assert issue.updated_by_id == setup["people"]["anna"].id
+        comment = setup["anna"].post(
+            f"{setup['base']}{setup['annas'].id}/comments/", {"comment_html": "<p>Done</p>"}, format="json"
+        )
+        assert comment.status_code == 201, comment.data
+
+    @pytest.mark.parametrize(
+        "body",
+        [{"name": "Renamed"}, {"assignees": []}, {"group_assignee_ids": []}, {"labels": []}, {"parent": None}],
+    )
+    def test_a_person_cannot_rename_reassign_or_change_other_fields(self, setup, body):
+        response = setup["anna"].patch(f"{setup['base']}{setup['annas'].id}/", body, format="json")
+        assert response.status_code == 403
+        assert "you can change only" in str(response.data)
+        setup["annas"].refresh_from_db()
+        assert setup["annas"].name == "Anna's"
+        assert IssueAssignee.objects.filter(issue=setup["annas"]).count() == 1
+
+    def test_a_person_cannot_create_or_delete(self, setup):
+        assert setup["anna"].post(setup["base"], {"name": "New"}, format="json").status_code == 403
+        assert setup["anna"].delete(f"{setup['base']}{setup['annas'].id}/").status_code == 403
+        assert not Issue.objects.filter(name="New").exists()
+        assert Issue.objects.filter(pk=setup["annas"].id).exists()
+
+    def test_the_lead_renames_and_reassigns_the_unassigned_ones(self, setup):
+        bartek = setup["people"]["bartek"]
+        response = setup["lena"].patch(
+            f"{setup['base']}{setup['free'].id}/",
+            {"name": "Picked up", "assignees": [str(bartek.id)], "priority": "high"},
+            format="json",
+        )
+        assert response.status_code == 200, response.data
+        setup["free"].refresh_from_db()
+        assert setup["free"].name == "Picked up"
+        assignees = set(IssueAssignee.objects.filter(issue=setup["free"]).values_list("assignee_id", flat=True))
+        assert assignees == {bartek.id}
+        # assigned to Bartek now, so it is out of Lena's reach
+        assert setup["lena"].get(f"{setup['base']}{setup['free'].id}/").status_code == 404
+
+    def test_the_lead_creates_and_deletes(self, setup):
+        created = setup["lena"].post(
+            setup["base"],
+            {"name": "New", "priority": "low", "assignees": [str(setup["people"]["anna"].id)]},
+            format="json",
+        )
+        assert created.status_code == 201, created.data
+        assert setup["lena"].post(setup["base"], {"name": "X", "labels": []}, format="json").status_code == 403
+        # Lena is a project admin, so Plane lets her delete what she can reach
+        assert setup["lena"].delete(f"{setup['base']}{setup['free'].id}/").status_code == 204
+        assert not Issue.objects.filter(pk=setup["free"].id).exists()
+
+    def test_reads_nothing_else_about_work_items(self, setup, workspace):
+        own = f"{setup['base']}{setup['annas'].id}/"
+        anna = setup["anna"]
+        for url in (
+            f"{own}links/",
+            f"{own}activities/",
+            f"{own}attachments/",
+            f"{own}relations/",
+            f"/api/v1/workspaces/{workspace.slug}/work-items/search/?search=Bartek",
+            f"/api/v1/workspaces/{workspace.slug}/work-items/SHR-1/",
+            f"/api/v1/workspaces/{workspace.slug}/projects/{setup['project'].id}/summary/",
+        ):
+            assert anna.get(url).status_code == 403, url
+        assert anna.get(own, {"expand": "parent"}).status_code == 403
+        assert anna.get(own, {"expand": "assignees,state"}).status_code == 200
+
+    def test_reads_what_is_needed_around_the_work_items(self, setup, workspace):
+        project = f"/api/v1/workspaces/{workspace.slug}/projects/{setup['project'].id}/"
+        anna = setup["anna"]
+        for url in (
+            f"/api/v1/workspaces/{workspace.slug}/projects/",
+            project,
+            f"{project}states/",
+            f"{project}labels/",
+            f"{project}members/",
+            f"/api/v1/workspaces/{workspace.slug}/members/",
+        ):
+            assert anna.get(url).status_code == 200, url

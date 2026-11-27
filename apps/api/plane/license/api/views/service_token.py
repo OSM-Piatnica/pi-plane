@@ -8,7 +8,8 @@ Two kinds, both bound to one workspace:
 
 - ``read``: read-only API tokens of the workspace's service account, which sees every project (Copilot connector);
 - ``act_as``: tokens for MCP, which run every request as the person named in the X-Plane-Act-As header, with that
-  person's permissions, and can only create, change and delete work items and add comments.
+  person's permissions, and reach only the person's own work items (the project lead: also the unassigned
+  ones); see plane.utils.act_as_scope.
 """
 
 # Python imports

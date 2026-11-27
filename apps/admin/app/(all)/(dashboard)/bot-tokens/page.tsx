@@ -77,7 +77,7 @@ const BotTokensPage = observer(function BotTokensPage(_props: Route.ComponentPro
       header={{
         title: "Bot tokens",
         description:
-          "API tokens for integrations. Read-only tokens (Microsoft 365 Copilot connector) belong to the bot of a workspace, which is a member of all its projects, including new ones: they read every work item, state, comment and member, but cannot change anything. Tokens for MCP act for the person named in each request, with that person's permissions, and can only change work items and add comments.",
+          "API tokens for integrations. Read-only tokens (Microsoft 365 Copilot connector) belong to the bot of a workspace, which is a member of all its projects, including new ones: they read every work item, state, comment and member, but cannot change anything. Tokens for MCP act for the person named in each request and reach only the work items assigned to that person (the project lead: also the unassigned ones).",
       }}
     >
       <div className="space-y-4">

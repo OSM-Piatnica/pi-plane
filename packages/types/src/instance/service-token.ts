@@ -9,7 +9,8 @@
  * - `read`: read-only token of the workspace's service account, which is a member of every project of the workspace
  *   (including projects created later), for the Copilot connector;
  * - `act_as`: token for MCP, which runs every request as the person named in the X-Plane-Act-As header, with that
- *   person's permissions, and can only create, change and delete work items and add comments.
+ *   person's permissions, and reaches only the person's own work items (the project lead: also the unassigned
+ *   ones); see plane.utils.act_as_scope in the API.
  */
 export type TInstanceServiceTokenAccess = "read" | "act_as";
 
