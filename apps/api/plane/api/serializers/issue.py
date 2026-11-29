@@ -236,7 +236,8 @@ class IssueSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("State is not valid please pass a valid state_id")
 
-        # Acceptance (C1): the engine owns the state of approval and review work items, and makes review items
+        # Acceptance (C1): the engine owns the state of approval and review work items, and only the workflow of
+        # an acceptance makes review items
         refuse_system_managed_state(self.instance, data.get("state"))
         if self.instance is None and "type" in data:
             refuse_review_creation(data.get("type"))

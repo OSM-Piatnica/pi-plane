@@ -69,7 +69,7 @@ person who is not a member of the workspace gets `403`.
 - A work item in `to_approve` carries `approver_department_ids` (my departments that approve it, possibly none) and
   `approval_step` (`{"step_id", "approval_issue_id", "name"}` when it is an approval step of mine, else `null`). A step
   is there while its sub-item is in a started state: unlocked, not paused by a request for corrections, not yet
-  approved.
+  approved. A guest who sees only their own work items still finds the steps they approve.
 
 The number of database queries is the same however many work items there are (about twenty per request); nothing
 is cached.

@@ -6,7 +6,8 @@
 
 The kind of a type decides where a work item can sit in the hierarchy (an Epic has no parent, a review is only a
 child of an approval, a child's level is never above its parent's), whether its type can be switched by a user
-(not into or out of approval and review) and whether it counts in progress (Epics and reviews do not).
+(not into or out of approval and review) and whether it counts in progress (Epics and reviews do not). A review
+is never created by hand: the acceptance workflow makes it (C1, ``test_approval_app.py``).
 """
 
 import pytest
@@ -23,6 +24,7 @@ from plane.db.models import (
     ProjectMember,
     State,
 )
+from plane.utils.approval.hooks import REVIEW_CREATED_BY_WORKFLOW_CODE
 from plane.utils.project_issue_types import SYSTEM_MANAGED_TYPE_CODE, IssueTypeChangeRejected
 from plane.utils.work_item_hierarchy import parent_kind_error
 
@@ -170,13 +172,15 @@ class TestHierarchyMatrix:
         assert under_task.status_code == status.HTTP_400_BAD_REQUEST
         assert not Issue.objects.filter(project=project, type=types["review"]).exists()
 
+        # Under an approval it is still refused: a review is made by adding a step to the acceptance (C1)
         under_approval = session_client.post(
             url,
             {"name": "Step", "type_id": str(types["review"].id), "parent_id": str(approval.id)},
             format="json",
         )
-        assert under_approval.status_code == status.HTTP_201_CREATED, under_approval.data
-        assert Issue.objects.get(project=project, name="Step").parent_id == approval.id
+        assert under_approval.status_code == status.HTTP_400_BAD_REQUEST, under_approval.data
+        assert under_approval.data["error_code"] == REVIEW_CREATED_BY_WORKFLOW_CODE
+        assert not Issue.objects.filter(project=project, type=types["review"]).exists()
 
     @pytest.mark.django_db
     def test_renaming_a_review_does_not_run_the_parent_rules(

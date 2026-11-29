@@ -24,7 +24,7 @@ The status is `preparation` until the first version is added, then follows the l
 
 - Everyone who can see the work item reads the acceptance.
 - The **owners** (the assignees of the acceptance work item, directly or through a group) and project admins change the workflow and add versions.
-- Only a step's approver approves it. An approver is an active member or guest of the project.
+- Only a step's approver approves it. An approver is an active member or guest of the project. A guest who otherwise sees only the work items they created still reaches an acceptance whose step they approve or which they own, and finds their steps in [focus](focus.md).
 - An owner, or the approver of a step that can be approved now, requests corrections.
 
 ## The workflow

@@ -351,11 +351,26 @@ def focus(user, workspace, project_id=None, limit=DEFAULT_LIMIT):
     for item in result["overdue"]["items"]:
         item["overdue"] = overdue_reasons(item, today)
 
-    result.update(_to_approve(user, workspace, scope, limit))
+    # A guest may approve a step of an acceptance they cannot otherwise see (decision 3): their steps are looked for
+    # in every open work item of their projects, not only in those they may see
+    my_projects = ProjectMember.objects.filter(
+        workspace_id=workspace.id,
+        member=user,
+        is_active=True,
+        project__deleted_at__isnull=True,
+        project__archived_at__isnull=True,
+    ).values("project_id")
+    in_my_projects = Issue.issue_objects.filter(workspace_id=workspace.id, project_id__in=my_projects).exclude(
+        state__group__in=DONE_GROUPS
+    )
+    if project_id is not None:
+        in_my_projects = in_my_projects.filter(project_id=project_id)
+
+    result.update(_to_approve(user, workspace, scope, in_my_projects, limit))
     return result
 
 
-def _to_approve(user, workspace, scope, limit):
+def _to_approve(user, workspace, scope, in_my_projects, limit):
     """
     Open work items I have to approve: those on which one of my departments is the approver (RACI), with
     ``approver_department_ids`` (mine only), and the approval steps of acceptances (C1) that are mine and can be
@@ -364,6 +379,8 @@ def _to_approve(user, workspace, scope, limit):
     The RACI part is empty for a person without a department (``department_ids`` empty) and while RACI is off for
     the workspace (``raci_enabled``); the approval steps count either way. A step is available when the engine has
     put its sub-item into a started state: unlocked, not paused by a request for corrections, not yet approved.
+    RACI items come from ``scope`` (what the person may see); steps from ``in_my_projects``, so that a guest who
+    sees only their own work items still finds the steps they approve.
     """
     department_ids = department_ids_of(user, workspace.id)
     raci_enabled = workspace_raci_enabled(workspace)
@@ -378,9 +395,9 @@ def _to_approve(user, workspace, scope, limit):
         rows = live_raci_rows().filter(
             workspace_id=workspace.id, group_id__in=list(department_ids), role=RaciRole.APPROVER
         )
-        wanted |= Q(pk__in=rows.values("issue_id"))
+        wanted |= Q(pk__in=scope.filter(pk__in=rows.values("issue_id")).values("pk"))
 
-    items = scope.filter(wanted).order_by(
+    items = in_my_projects.filter(wanted).order_by(
         F("target_date").asc(nulls_last=True), F("finish_date").asc(nulls_last=True), "sequence_id"
     )
     section = _section(items, limit)

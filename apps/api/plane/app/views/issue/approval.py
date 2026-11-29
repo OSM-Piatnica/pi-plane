@@ -6,7 +6,8 @@
 Acceptance of a work item of kind approval (roadmap step C1): the workflow, versions, decisions, requests for
 corrections and history, under ``.../issues/<issue_id>/approval/``. See ``docs/acceptance.md``.
 
-Who may do what: everyone who can see the work item reads; the owners (assignees of the acceptance) and project
+Who may do what: everyone who can see the work item reads, and so does a guest who sees only their own work items
+when they approve one of its steps or own it (decision 3); the owners (assignees of the acceptance) and project
 admins configure the workflow and add versions; only a step's approver approves it; an owner or the approver of a
 currently available step requests corrections (decision 2 of the roadmap).
 """
@@ -29,6 +30,7 @@ from plane.db.models import (
     ApprovalVersion,
     DocumentVersion,
     Issue,
+    IssueAssignee,
 )
 from plane.utils.approval import engine
 from plane.utils.approval.service import (
@@ -141,14 +143,24 @@ def approval_json(approval, user) -> dict:
     }
 
 
+def _takes_part(issue, user) -> bool:
+    """
+    Whether a guest who sees only their own work items may still reach this acceptance: they approve one of its steps
+    or are one of its owners (decision 3: guests can be approvers).
+    """
+    if ApprovalStep.objects.filter(approval__issue=issue, approver=user, issue__deleted_at__isnull=True).exists():
+        return True
+    return IssueAssignee.objects.filter(issue=issue, assignee=user, deleted_at__isnull=True).exists()
+
+
 class _ApprovalView(BaseAPIView):
     def _load(self, request, slug, project_id, issue_id):
         """(approval, error): the acceptance of the work item, created on first use for an approval work item."""
-        if issue_hidden_from_guest(request, slug, project_id, issue_id):
-            return None, _error("You are not allowed to view this work item.", "forbidden", status.HTTP_403_FORBIDDEN)
         issue = get_object_or_404(
             Issue.objects.select_related("type", "project"), workspace__slug=slug, project_id=project_id, pk=issue_id
         )
+        if issue_hidden_from_guest(request, slug, project_id, issue_id) and not _takes_part(issue, request.user):
+            return None, _error("You are not allowed to view this work item.", "forbidden", status.HTTP_403_FORBIDDEN)
         if not is_approval_item(issue):
             return None, _error("This work item is not an acceptance.", "not_an_approval", status.HTTP_404_NOT_FOUND)
         approval = Approval.objects.select_related("issue").filter(issue=issue).first()
