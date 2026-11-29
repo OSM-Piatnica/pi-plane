@@ -32,6 +32,7 @@ from plane.bgtasks.workspace_invitation_task import workspace_invitation
 from plane.db.models import User, Workspace, WorkspaceMember, WorkspaceMemberInvite
 from plane.utils.cache import invalidate_cache, invalidate_cache_directly
 from plane.utils.host import base_host
+from plane.utils.language_codes import normalize_language_code
 from .. import BaseViewSet
 
 
@@ -104,7 +105,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
                             algorithm="HS256",
                         ),
                         role=email.get("role", 5),
-                        language=email.get("language") or "en",
+                        language=normalize_language_code(email.get("language")) or "en",
                         created_by=request.user,
                     )
                 )

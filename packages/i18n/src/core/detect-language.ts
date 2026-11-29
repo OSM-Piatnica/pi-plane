@@ -9,7 +9,6 @@ import type { TLanguage } from "../types";
 
 // Browser language subtags whose app locale code differs from the BCP 47 tag.
 const LANGUAGE_ALIASES: Record<string, TLanguage> = {
-  uk: "ua",
   ka: "ka-ge",
   vi: "vi-VN",
   tr: "tr-TR",

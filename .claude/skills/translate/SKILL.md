@@ -49,7 +49,7 @@ For each term: the source, the required rendering per script group, and **forbid
 
 > **Pi-Plane fork:** the product brand shown to users is **Pi-Plane**, not Plane. Wherever the table below says "Plane", write "Pi-Plane" (Latin script in every locale, never transliterated). Feature names such as Plane AI, Plane Pro and Plane Runner keep their upstream names.
 
-| Source term                        | Latin locales (fr, es, it, de, pt-BR, pl, cs, sk, ro, tr-TR, vi-VN, id) | ja (katakana-default) | ko (Hangul-default) | zh-CN / zh-TW                                 | ru                | ua                | be                | **Forbidden** (never produce)                                                     |
+| Source term                        | Latin locales (fr, es, it, de, pt-BR, pl, cs, sk, ro, tr-TR, vi-VN, id) | ja (katakana-default) | ko (Hangul-default) | zh-CN / zh-TW                                 | ru                | uk                | be                | **Forbidden** (never produce)                                                     |
 | ---------------------------------- | ----------------------------------------------------------------------- | --------------------- | ------------------- | --------------------------------------------- | ----------------- | ----------------- | ----------------- | --------------------------------------------------------------------------------- |
 | **Plane**                          | Plane                                                                   | Plane                 | Plane               | Plane                                         | Plane             | Plane             | Plane             | 飛行機, 飞机, 비행기, Самолёт, Літак, Avion, Avião, Aereo, Flugzeug               |
 | **Plane AI** (formerly PI Chat)    | Plane AI                                                                | Plane AI              | Plane AI            | Plane AI                                      | Plane AI          | Plane AI          | Plane AI          | Чат ИИ, AI 聊天, AIチャット, AI 채팅, Chat IA, AI Çet, PI Chat (legacy)           |
@@ -70,7 +70,7 @@ These are common nouns. **Translate them into the target language** using the ca
 
 Use the table verbatim — never coin new variants; never leave the Latin form in the locale value.
 
-| Source      | zh-CN | zh-TW | ja         | ko     | ru       | ua       | be       | de     | fr      | es      | it     | pt-BR   | pl     | cs      | sk      | ro      | tr-TR    | vi-VN  | id      | bg       | nl       | ka-ge    | pt-PT   | pl-x-podlaski |
+| Source      | zh-CN | zh-TW | ja         | ko     | ru       | uk       | be       | de     | fr      | es      | it     | pt-BR   | pl     | cs      | sk      | ro      | tr-TR    | vi-VN  | id      | bg       | nl       | ka-ge    | pt-PT   | pl-x-podlaski |
 | ----------- | ----- | ----- | ---------- | ------ | -------- | -------- | -------- | ------ | ------- | ------- | ------ | ------- | ------ | ------- | ------- | ------- | -------- | ------ | ------- | -------- | -------- | -------- | ------- | ------------- |
 | **Cycle**   | 周期  | 週期  | サイクル   | 사이클 | Цикл     | Цикл     | Цыкл     | Zyklus | Cycle   | Ciclo   | Ciclo  | Ciclo   | Cykl   | Cyklus  | Cyklus  | Ciclu   | Döngü    | Chu kỳ | Siklus  | Цикъл    | Cyclus   | ციკლი    | Ciclo   | Cykl          |
 | **Cycles**  | 周期  | 週期  | サイクル   | 사이클 | Циклы    | Цикли    | Цыклы    | Zyklen | Cycles  | Ciclos  | Cicli  | Ciclos  | Cykle  | Cykly   | Cykly   | Cicluri | Döngüler | Chu kỳ | Siklus  | Цикли    | Cycli    | ციკლები  | Ciclos  | Cykle         |
@@ -84,7 +84,7 @@ Use the table verbatim — never coin new variants; never leave the Latin form i
 Notes:
 
 - Single-form locales (zh-CN, zh-TW, ja, ko, vi-VN, id) use the same form for singular and plural — the column repeats by design.
-- Slavic locales (ru, ua, pl, cs, sk) show **nominative singular** and **nominative plural**. Inside ICU `{count, plural, ...}` blocks, use the case-correct form per CLDR keyword (see the Slavic case-form table further down).
+- Slavic locales (ru, uk, pl, cs, sk) show **nominative singular** and **nominative plural**. Inside ICU `{count, plural, ...}` blocks, use the case-correct form per CLDR keyword (see the Slavic case-form table further down).
 - Some Latin locales (fr, vi-VN, id) have forms identical to English (`Cycle`, `Module`, `Page`) — that's the natural cognate, not a Latin-preservation rule.
 - **bg, nl, ka-ge, pt-PT, pl-x-podlaski** follow the same rules as their nearest documented locale: bg is Cyrillic (Latin brand marks, formal `вие`-register), nl keeps `Epic`/`Epics` Latin and uses Dutch `Cyclus`/`Cycli`, ka-ge is Georgian script (brand marks stay Latin), pt-PT follows pt-BR with European Portuguese vocabulary, and pl-x-podlaski (Podlaskie dialect variant) uses the same forms as `pl`.
 - **Epic / Epics**: stays Latin in most Latin locales because there's no clean cognate (Spanish `épico` is for poetry/film; same for de/fr/es). **Exceptions**: pt-BR and pt-PT use `Épico` / `Épicos` (the established Portuguese word, already used throughout the product); `it` uses `Epic` for both singular and plural, because Italian loanwords are invariable (`gli Epic`, never `Epics` or `Epiche`). Slavic locales use phonetic transliteration that's standard in their software industry (Эпик, Епік, Epik). CJK locales use the literal/transliterated form (史诗, エピック, 에픽). In cs/sk the form is masculine `Epik` (not `Epika`).
@@ -101,10 +101,10 @@ When a Slavic plural block counts a Plane feature noun, use these forms:
 | **ru** | Модуль   | Модуль        | Модуля   | Модулей  | Модуля   |
 | **ru** | Эпик     | Эпик          | Эпика    | Эпиков   | Эпика    |
 | **ru** | Страница | Страница      | Страницы | Страниц  | Страницы |
-| **ua** | Цикл     | Цикл          | Цикла    | Циклів   | Цикла    |
-| **ua** | Модуль   | Модуль        | Модуля   | Модулів  | Модуля   |
-| **ua** | Епік     | Епік          | Епіка    | Епіків   | Епіка    |
-| **ua** | Сторінка | Сторінка      | Сторінки | Сторінок | Сторінки |
+| **uk** | Цикл     | Цикл          | Цикла    | Циклів   | Цикла    |
+| **uk** | Модуль   | Модуль        | Модуля   | Модулів  | Модуля   |
+| **uk** | Епік     | Епік          | Епіка    | Епіків   | Епіка    |
+| **uk** | Сторінка | Сторінка      | Сторінки | Сторінок | Сторінки |
 | **be** | Цыкл     | Цыкл          | Цыклы    | Цыклаў   | Цыкла    |
 | **be** | Модуль   | Модуль        | Модулі   | Модуляў  | Модуля   |
 | **be** | Эпік     | Эпік          | Эпікі    | Эпікаў   | Эпіка    |
@@ -122,7 +122,7 @@ When a Slavic plural block counts a Plane feature noun, use these forms:
 | **sk** | Epik     | Epik          | Epiky    | Epiku    | Epikov   |
 | **sk** | Stránka  | Stránka       | Stránky  | Stránky  | Stránok  |
 
-**Belarusian (be) uses the same four CLDR categories as ru/ua, but its `few` form is the NOMINATIVE PLURAL (2 праекты, 3 старонкі), not the genitive singular; `many` is the genitive plural (5 праектаў) and `other` the genitive singular.** Per CLDR for ru/ua: `one` fires for 1, 21, 31… (nom.sg.); `few` for 2–4, 22–24… (gen.sg.); `many` for 0, 5–20, 25–30… (gen.pl.); `other` for non-integer counts (gen.sg.). For pl: `one` (1), `few` (2–4 not 12–14, nom.pl.), `many` (0, 5–20, gen.pl.), `other` (decimals, gen.sg.). cs/sk: `one` (1), `few` (2–4, nom.pl.), `many` (decimals, gen.sg.), `other` (0, 5+, gen.pl.).
+**Belarusian (be) uses the same four CLDR categories as ru/uk, but its `few` form is the NOMINATIVE PLURAL (2 праекты, 3 старонкі), not the genitive singular; `many` is the genitive plural (5 праектаў) and `other` the genitive singular.** Per CLDR for ru/uk: `one` fires for 1, 21, 31… (nom.sg.); `few` for 2–4, 22–24… (gen.sg.); `many` for 0, 5–20, 25–30… (gen.pl.); `other` for non-integer counts (gen.sg.). For pl: `one` (1), `few` (2–4 not 12–14, nom.pl.), `many` (0, 5–20, gen.pl.), `other` (decimals, gen.sg.). cs/sk: `one` (1), `few` (2–4, nom.pl.), `many` (decimals, gen.sg.), `other` (0, 5+, gen.pl.).
 
 ### Third-party products & standards (always Latin, every locale)
 
@@ -234,9 +234,11 @@ Register: 您 (formal polite) in Plane UI — the product is B2B/SaaS. Reserve �
 
 ### Cyrillic locales
 
-Currently includes ru, ua, be (and bg) — and any future Cyrillic locale (sr-Cyrl, mk, kk-Cyrl, etc.).
+Currently includes ru, uk, be (and bg) — and any future Cyrillic locale (sr-Cyrl, mk, kk-Cyrl, etc.).
 
-**Plane feature nouns** (Cycle, Module, Epic, Page) use the natural Cyrillic form per the glossary above (Цикл/Циклы, Модуль/Модули, Эпик/Эпики, Страница/Страницы in ru — Цикл/Цикли, Модуль/Модулі, Епік/Епіки, Сторінка/Сторінки in ua — Цыкл/Цыклы, Модуль/Модулі, Эпік/Эпікі, Старонка/Старонкі in be). **Brand marks** stay in Latin: Plane, Plane AI, Power K, PQL, Active Cycles, Sticky, Stickies, Intake, GitHub, Slack, Pro/Business/Enterprise.
+> **Pi-Plane fork:** Ukrainian is coded **`uk`** (ISO 639-1), folder `src/locales/uk/`. Upstream Plane uses `ua` (the country code); map upstream changes to `locales/ua/` onto `uk/`. Never create a `ua/` folder.
+
+**Plane feature nouns** (Cycle, Module, Epic, Page) use the natural Cyrillic form per the glossary above (Цикл/Циклы, Модуль/Модули, Эпик/Эпики, Страница/Страницы in ru — Цикл/Цикли, Модуль/Модулі, Епік/Епіки, Сторінка/Сторінки in uk — Цыкл/Цыклы, Модуль/Модулі, Эпік/Эпікі, Старонка/Старонкі in be). **Brand marks** stay in Latin: Plane, Plane AI, Power K, PQL, Active Cycles, Sticky, Stickies, Intake, GitHub, Slack, Pro/Business/Enterprise.
 
 For new terms not on the glossary: prefer the native Cyrillic word where one exists; use phonetic transliteration only when no native word applies (`Бакет` is wrong for "Bucket" — use `Корзина`/`Кошик`).
 
@@ -246,11 +248,11 @@ Register:
 
 - **ru**: formal **Вы** (capitalized) when addressing a **single user directly** in respectful/formal contexts (onboarding, settings, confirmation dialogs); lowercase **вы** for plural/general references ("все вы"). Default to capitalized Вы in tooltips/dialogs and lowercase вы in descriptive copy.
 - **be**: formal plural **вы** (lowercase) in product UI, like modern Ukrainian software; never "ты". Use the official Cyrillic orthography (наркамаўка), not Taraškievica or Łacinka. Letters: Belarusian has ў and і but no и, щ, ъ, ї, є, ґ — those mark Russian/Ukrainian leakage. Write the apostrophe as the typographic ’ (U+2019), never a straight ' (ICU message syntax treats ' specially). Belarusian is not Russian: after 2–4 use the nominative plural (2 праекты), spell as pronounced (akanne: працаваць, прыярытэт, дзеянне), and keep words like "працоўны" (not "рабочы") for work-.
-- **ua**: modern Ukrainian software convention is lowercase **ви** by default; capitalized **Ви** is reserved for very formal direct address. This is the opposite convention from Russian — do not copy-paste Russian capitalization rules into Ukrainian files.
+- **uk**: modern Ukrainian software convention is lowercase **ви** by default; capitalized **Ви** is reserved for very formal direct address. This is the opposite convention from Russian — do not copy-paste Russian capitalization rules into Ukrainian files.
 
 Punctuation: primary quotes `«…»`, nested `„…"`.
 
-**Plural forms — critical**: ru, ua and be all require `one / few / many / other`. See CLDR section below.
+**Plural forms — critical**: ru, uk and be all require `one / few / many / other`. See CLDR section below.
 
 ## CLDR Plural Rules
 
@@ -271,7 +273,7 @@ Below are the required keywords for locales currently in the repo. When adding a
 | cs                                                 | `one, few, many, other`                                                               | 1 → one; 2–4 → few; decimals → many; 0, 5+ → other                            |
 | sk                                                 | `one, few, many, other`                                                               | same pattern as cs                                                            |
 | ru                                                 | `one, few, many, other`                                                               | 1, 21, 31… → one; 2–4, 22–24… → few; 0, 5–20, 25–30… → many; decimals → other |
-| ua                                                 | `one, few, many, other`                                                               | same pattern as ru                                                            |
+| uk                                                 | `one, few, many, other`                                                               | same pattern as ru                                                            |
 | be                                                 | `one, few, many, other`                                                               | same categories as ru; `few` = nominative plural (not gen. sg.)               |
 | ar (when added)                                    | `zero, one, two, few, many, other`                                                    | Six categories — the maximum any language uses                                |
 
@@ -347,7 +349,7 @@ Table below covers locales currently in the repo; add a row when you add a local
 | **cs / sk**            | Primary quotes `„…"`.                                                                                                                                                                            |
 | **ro**                 | Primary quotes `„…"`.                                                                                                                                                                            |
 | **tr-TR / vi-VN / id** | Straight quotes `"…"`. Vietnamese diacritics are mandatory — never strip (no `bạn` → `ban`).                                                                                                     |
-| **ru / ua / be**       | Primary `«…»`, nested `„…"`.                                                                                                                                                                     |
+| **ru / uk / be**       | Primary `«…»`, nested `„…"`.                                                                                                                                                                     |
 | **ja**                 | Full-width `。、（）！？・`. Primary quotes 「」, nested 『』. Ellipsis `…` (U+2026), typically doubled as `……`.                                                                                 |
 | **ko**                 | Western `. , ? !`; straight quotes `"…"`.                                                                                                                                                        |
 | **zh-CN**              | Full-width `。，？！；：`. Primary `"…"`, nested `'…'`. Work titles `《…》`. Half-width space around embedded Latin tokens.                                                                      |
@@ -375,7 +377,7 @@ Formality defaults for locales currently in the repo. Add a row for each new loc
 | zh-CN   | **您**                                                                       | B2B convention; never 你                         |
 | zh-TW   | **您**                                                                       | B2B convention; never 你                         |
 | ru      | **Вы** (cap.) for singular direct address, **вы** (lower) for plural/general | Context-dependent                                |
-| ua      | **ви** (lowercase, modern convention)                                        | Capitalized Ви only for very formal              |
+| uk      | **ви** (lowercase, modern convention)                                        | Capitalized Ви only for very formal              |
 | be      | **вы** (lowercase)                                                           | Never "ты"; capitalized Вы only for very formal  |
 
 General writing rules (apply across all locales):
@@ -402,7 +404,7 @@ Design strings knowing translations will grow. Typical expansion vs. English for
 | pl           | +20–30%                                           |                                                 |
 | cs, sk       | +10–20%                                           |                                                 |
 | ro           | +15–25%                                           |                                                 |
-| ru, ua, be   | +15% typical, spikes to +30%                      |                                                 |
+| ru, uk, be   | +15% typical, spikes to +30%                      |                                                 |
 | tr-TR        | +10–30% (agglutination)                           |                                                 |
 | vi-VN        | +30–40%                                           | Diacritic-heavy, many small words               |
 | id           | +10–20%                                           |                                                 |
@@ -426,7 +428,7 @@ Never write `"{date}MM/DD/YYYY"` in the source — that guarantees a locale bug.
 
 Decimal/thousands separators (runtime-handled):
 
-- en: `1,234.56` — de/it/es/pt-BR/ru/ua/be/pl/cs/sk/tr-TR: `1.234,56` or `1 234,56` — fr: `1 234,56` (thin space) — ja/ko/zh: `1,234.56`.
+- en: `1,234.56` — de/it/es/pt-BR/ru/uk/be/pl/cs/sk/tr-TR: `1.234,56` or `1 234,56` — fr: `1 234,56` (thin space) — ja/ko/zh: `1,234.56`.
 
 Date formats (runtime-handled):
 
@@ -443,7 +445,7 @@ The repo has no machine-readable translation-status field today (no sidecar, no 
 3. **Pass 2–5 sentences of real context** per string (surrounding UI, screen, flow). Keep DNT instructions out of context — route them through the glossary/system prompt channel.
 4. **Hallucination check**: AI output may add or drop content. Diff placeholder/tag inventory before and after; any mismatch is a reject.
 5. **On re-translation, preserve human-touched lines.** Before overwriting any value in an existing locale file, run `git log -- <file>` (or `git blame -L <line>,<line>`) on the key. If the most recent non-bot, non-mass-rewrite commit was authored by a human, treat that line as human-reviewed and keep it. Only overwrite lines whose last edit was a machine sweep or a copy-from-en migration.
-6. **Variants by language-resource tier**: expect more review iterations for id, vi-VN, ua, ro (lower-resource LLMs) than for de, fr, es, ja (higher-resource).
+6. **Variants by language-resource tier**: expect more review iterations for id, vi-VN, uk, ro (lower-resource LLMs) than for de, fr, es, ja (higher-resource).
 
 ### Per-string review rubric (MQM-aligned)
 
@@ -538,7 +540,7 @@ pnpm --filter @plane/i18n run check:sync
 - **Leaving feature nouns in Latin in non-Latin locales** — `创建 Cycle` (zh-CN), `Создать Cycle` (ru), `エピックを作成` is fine but `Epicを作成` is not. Use the per-locale form from the glossary.
 - **Coining new feature-noun translations** — `Cycle → Cercle` (fr — invented; the natural cognate is the same `Cycle`), `Cycle → 循环` (zh-CN — non-glossary; use `周期`), `Epic → Saga` (es — non-glossary; use `Epic`). The glossary is the source of truth.
 - **Missing `few` / `many` in Slavic languages** — Russian/Polish/Czech/Slovak/Ukrainian strings with only `one / other` are grammatically wrong for counts 2–4 and 5+. Fix in the same PR.
-- **Wrong Slavic case form inside ICU plurals** — for ru/ua, `few` is genitive singular (`# Цикла`), not nominative plural (`# Циклы`); for be it is the other way round: nominative plural (`# цыклы`), not genitive singular (`# цыкла`). See the case-form table.
+- **Wrong Slavic case form inside ICU plurals** — for ru/uk, `few` is genitive singular (`# Цикла`), not nominative plural (`# Циклы`); for be it is the other way round: nominative plural (`# цыклы`), not genitive singular (`# цыкла`). See the case-form table.
 - **Inventing `few` in German, `many` in Spanish, etc.** — languages not in CLDR for that form. Remove the spurious keyword.
 - **Translating `{count}` or renaming `{name}`** — ICU variables are lookup keys; rename breaks runtime substitution.
 - **Dropping `<0>`/`<1>` numbering in `Trans`** — react-i18next matches by number; renumbering breaks the component.
@@ -560,13 +562,13 @@ pnpm --filter @plane/i18n run check:sync
 You see yourself about to do any of the following → stop, delete, restart this string:
 
 - Replacing `Plane`, `Plane AI`, `Power K`, `PQL`, `Active Cycles`, `Sticky`, `Stickies`, `Intake`, `Pro`, `Business`, `Enterprise`, or any third-party brand (`GitHub`, `Slack`, etc.) with a translated form.
-- Leaving `Cycle` / `Module` / `Epic` / `Page` in Latin in a non-Latin locale (zh-CN, zh-TW, ja, ko, ru, ua, be) — these are common nouns and must be translated per the glossary.
+- Leaving `Cycle` / `Module` / `Epic` / `Page` in Latin in a non-Latin locale (zh-CN, zh-TW, ja, ko, ru, uk, be) — these are common nouns and must be translated per the glossary.
 - Coining a feature-noun translation that's not in the glossary (`Cycle → 循环`, `Cycle → Cercle`, `Epic → Saga`).
 - Using a vowel-form Korean particle (을/은/이/과 vs. 를/는/가/와) that doesn't agree with the noun's final character.
 - Pasting the English value into a non-English file.
 - Renaming or removing a `{variable}`, `<tag>`, numbered `<0>`, or Markdown marker.
 - Dropping `few` or `many` from a Slavic-language plural, or adding `few` to German.
-- Using nominative plural for `few` in ru/ua plural blocks (it should be genitive singular per CLDR), or genitive singular for `few` in be (it should be nominative plural).
+- Using nominative plural for `few` in ru/uk plural blocks (it should be genitive singular per CLDR), or genitive singular for `few` in be (it should be nominative plural).
 - Editing one locale file and deciding to "do the others later" without updating the PR description.
 - Using `du`, `tu`, `ты`, `tú`, plain-form Japanese, or 반말 Korean in any product string.
 - Stripping diacritics from Vietnamese, lowercasing `Anda` in Indonesian.

@@ -21,7 +21,7 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
   { label: "Čeština", value: "cs" },
   { label: "Slovenčina", value: "sk" },
   { label: "Deutsch", value: "de" },
-  { label: "Українська", value: "ua" },
+  { label: "Українська", value: "uk" },
   { label: "Polski", value: "pl" },
   { label: "Podlaski", value: "pl-x-podlaski" },
   { label: "한국어", value: "ko" },
@@ -38,3 +38,12 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
 ];
 
 export const LANGUAGE_STORAGE_KEY = "userLanguage";
+
+// Codes a language had before; they may still come in (a choice saved in the browser, an old API client).
+// Pi-Plane codes Ukrainian "uk" (ISO 639-1); upstream Plane uses "ua", the country code.
+const LEGACY_LANGUAGE_CODES: Record<string, TLanguage> = {
+  ua: "uk",
+};
+
+/** The current code for a language code that may be a legacy one (`ua` gives `uk`); other codes come back as they are. */
+export const normalizeLanguageCode = (code: string): string => LEGACY_LANGUAGE_CODES[code] ?? code;

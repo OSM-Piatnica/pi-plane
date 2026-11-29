@@ -24,6 +24,7 @@ from pathlib import Path
 from django.db import transaction
 
 from plane.db.models import IssueType, IssueTypeKind, IssueTypeProperty
+from plane.utils.language_codes import normalize_language_code
 from plane.utils.project_issue_types import workspace_kind_type
 
 # The languages of the web app (`packages/i18n/src/locales`). Each has a file of texts in
@@ -51,7 +52,7 @@ CATALOGUE_LANGUAGES = (
     "ru",
     "sk",
     "tr-TR",
-    "ua",
+    "uk",
     "vi-VN",
     "zh-CN",
     "zh-TW",
@@ -173,10 +174,10 @@ def catalogue_language(language) -> str:
     The web app's codes (`pt-BR`, `zh-TW`, `pl-x-podlaski`) map directly, in any case and with `_` or `-`. A code
     the catalogue does not have falls back to its base language (`pl-PL` gives `pl`; `pt` and `pt-AO` give `pt-PT`, as
     BASE_LANGUAGE_DEFAULTS says; otherwise the first variant in CATALOGUE_LANGUAGES), then to English. A variant in
-    LANGUAGE_ALIASES gets the texts of its language.
+    LANGUAGE_ALIASES gets the texts of its language. The old Ukrainian code `ua` is read as `uk`.
     """
 
-    code = str(language or "").strip().lower().replace("_", "-")
+    code = normalize_language_code(str(language or "").strip().lower().replace("_", "-"))
     match = _LANGUAGES_BY_LOWER.get(code)
     if match is None:
         base = code.split("-")[0]
