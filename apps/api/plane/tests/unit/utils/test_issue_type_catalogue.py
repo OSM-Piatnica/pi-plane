@@ -80,6 +80,8 @@ class TestCatalogueContent:
             ("pt-BR", "pt-BR"),
             ("pt-PT", "pt-PT"),
             ("pt_pt", "pt-PT"),
+            ("pt", "pt-PT"),
+            ("pt-AO", "pt-PT"),
             ("zh-TW", "zh-TW"),
             ("zh-CN", "zh-CN"),
             ("tr-TR", "tr-TR"),

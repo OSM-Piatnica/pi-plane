@@ -46,7 +46,7 @@
   },
   "milestone": {
     "name": "Kamień milowy",
-    "description": "Punkt w harmonogramie. Początek i koniec to jeden dzień; termin jest jego terminem.",
+    "description": "Punkt w harmonogramie. Początek i koniec przypadają tego samego dnia, a termin to data, do której musi zostać osiągnięty.",
     "template": "<h3>Co musi być spełnione do tego dnia</h3><ul><li><p></p></li></ul>",
     "properties": []
   }

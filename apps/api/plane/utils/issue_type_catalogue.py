@@ -57,6 +57,9 @@ CATALOGUE_LANGUAGES = (
     "zh-TW",
 )
 LANGUAGE_ALIASES = {"pl-x-podlaski": "pl"}
+# The variant a bare base code gets when the catalogue has several (`pt` alone is Portuguese of Portugal); other base
+# codes get their first variant in CATALOGUE_LANGUAGES
+BASE_LANGUAGE_DEFAULTS = {"pt": "pt-PT"}
 DEFAULT_LANGUAGE = "en"
 LOCALES_DIR = Path(__file__).resolve().parent / "issue_type_catalogue_locales"
 
@@ -168,15 +171,18 @@ def catalogue_language(language) -> str:
     """The language of the texts for a language code; English when the catalogue has none in it.
 
     The web app's codes (`pt-BR`, `zh-TW`, `pl-x-podlaski`) map directly, in any case and with `_` or `-`. A code
-    the catalogue does not have falls back to its base language (`pl-PL` gives `pl`, `pt` gives `pt-BR`, the first
-    variant in CATALOGUE_LANGUAGES), then to English. A variant in LANGUAGE_ALIASES gets the texts of its language.
+    the catalogue does not have falls back to its base language (`pl-PL` gives `pl`; `pt` and `pt-AO` give `pt-PT`, as
+    BASE_LANGUAGE_DEFAULTS says; otherwise the first variant in CATALOGUE_LANGUAGES), then to English. A variant in
+    LANGUAGE_ALIASES gets the texts of its language.
     """
 
     code = str(language or "").strip().lower().replace("_", "-")
     match = _LANGUAGES_BY_LOWER.get(code)
     if match is None:
         base = code.split("-")[0]
-        match = next((lang for lang in CATALOGUE_LANGUAGES if lang.lower().split("-")[0] == base), None)
+        match = BASE_LANGUAGE_DEFAULTS.get(base) or next(
+            (lang for lang in CATALOGUE_LANGUAGES if lang.lower().split("-")[0] == base), None
+        )
     if match is None:
         return DEFAULT_LANGUAGE
     return LANGUAGE_ALIASES.get(match, match)
