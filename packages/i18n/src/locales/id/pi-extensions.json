@@ -1077,5 +1077,27 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Sesuaikan · {scale, number, percent}",
     "zoom_out": "Perkecil"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Menambahkan properti Langkah prosedur dan Formulir ke jenis item kerja default proyek dan menampilkan prosedur di header proyek.",
+      "needs_default_type": "Tetapkan jenis item kerja default untuk proyek agar Anda dapat mengaktifkan referensi prosedur.",
+      "title": "Referensi prosedur"
+    },
+    "form_ref": "Formulir",
+    "header": {
+      "open_document": "Buka dokumen prosedur",
+      "procedure": "Prosedur",
+      "version": "Prosedur {version}"
+    },
+    "procedure_ref": "Langkah prosedur",
+    "settings": {
+      "save_error": "Tidak dapat menyimpan detail prosedur.",
+      "saved": "Detail prosedur disimpan.",
+      "url": "Tautan ke dokumen prosedur",
+      "url_invalid": "Masukkan alamat http atau https.",
+      "version": "Versi prosedur",
+      "version_placeholder": "mis. 8"
+    }
   }
 }

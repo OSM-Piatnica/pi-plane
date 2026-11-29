@@ -1091,5 +1091,27 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Dopasuj · {scale, number, percent}",
     "zoom_out": "Pomniejsz"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Dodaje właściwości Krok procedury i Formularz do domyślnego typu elementu pracy projektu i pokazuje procedurę w nagłówku projektu.",
+      "needs_default_type": "Ustaw domyślny typ elementu pracy projektu, aby włączyć odwołania do procedury.",
+      "title": "Odwołania do procedury"
+    },
+    "form_ref": "Formularz",
+    "header": {
+      "open_document": "Otwórz dokument procedury",
+      "procedure": "Procedura",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Krok procedury",
+    "settings": {
+      "save_error": "Nie udało się zapisać danych procedury.",
+      "saved": "Zapisano dane procedury.",
+      "url": "Link do dokumentu procedury",
+      "url_invalid": "Wpisz adres http lub https.",
+      "version": "Wersja procedury",
+      "version_placeholder": "np. 8"
+    }
   }
 }

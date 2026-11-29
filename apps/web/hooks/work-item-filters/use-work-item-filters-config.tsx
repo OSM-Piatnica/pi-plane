@@ -34,6 +34,7 @@ import type {
   IIssueLabel,
   IModule,
   IProject,
+  TProcedureReferenceKey,
   TWorkItemFilterProperty,
 } from "@plane/types";
 
@@ -50,6 +51,8 @@ import {
   getMentionFilterConfig,
   getModuleFilterConfig,
   getPriorityFilterConfig,
+  getProcedureReferenceFilterConfig,
+  getProcedureReferenceValues,
   getProjectFilterConfig,
   getStartDateFilterConfig,
   getStateFilterConfig,
@@ -69,6 +72,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { useTranslation } from "@plane/i18n";
 import { useFilterableUserGroups } from "@/hooks/use-filterable-user-groups";
 import { useDepartments } from "@/hooks/use-departments";
+import { useProcedureReferences } from "@/hooks/use-procedure-references";
 import { useWorkspaceFeatures } from "@/hooks/use-workspace-features";
 import { useFiltersOperatorConfigs } from "@/hooks/rich-filters/use-filters-operator-configs";
 
@@ -105,6 +109,9 @@ const RACI_FILTER_KEYS: TWorkItemFilterProperty[] = [
   "raci_consulted_id",
   "raci_informed_id",
 ];
+
+/** The procedure reference filters: the procedure step, then the form. */
+const PROCEDURE_REFERENCE_FILTER_KEYS: (TWorkItemFilterProperty & TProcedureReferenceKey)[] = ["procedure_ref", "form_ref"];
 
 export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps): TWorkItemFiltersConfig => {
   const { allowedFilters, cycleIds, labelIds, memberIds, moduleIds, projectId, projectIds, stateIds, workspaceSlug } =
@@ -298,6 +305,29 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
     [isRaciAvailable, isFilterEnabled, raciDepartments, operatorConfigs]
   );
 
+  // procedure reference filter configs: in a project with the feature on, offering the values its work items have
+  const isProcedureReferenceAvailable = Boolean(projectId && project?.is_procedure_reference_enabled);
+  const { references: procedureReferences } = useProcedureReferences(
+    workspaceSlug,
+    projectId,
+    isProcedureReferenceAvailable
+  );
+  const procedureReferenceFilterConfigs = useMemo(
+    () =>
+      PROCEDURE_REFERENCE_FILTER_KEYS.map((key) => {
+        const values = getProcedureReferenceValues(procedureReferences, key);
+        return getProcedureReferenceFilterConfig<TWorkItemFilterProperty>(key)({
+          isEnabled: isProcedureReferenceAvailable && isFilterEnabled(key) && values.length > 0,
+          filterIcon: LabelsOutline,
+          values,
+          ...operatorConfigs,
+          // the API does not negate a procedure reference filter
+          allowNegative: false,
+        });
+      }),
+    [isProcedureReferenceAvailable, isFilterEnabled, procedureReferences, operatorConfigs]
+  );
+
   // mention filter config
   const mentionFilterConfig = useMemo(
     () =>
@@ -449,6 +479,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       groupAssigneeFilterConfig,
       ...raciFilterConfigs,
       criticalPathFilterConfig,
+      ...procedureReferenceFilterConfigs,
       priorityFilterConfig,
       projectFilterConfig,
       mentionFilterConfig,
@@ -474,6 +505,9 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       group_assignee_id: groupAssigneeFilterConfig,
       ...Object.fromEntries(RACI_FILTER_KEYS.map((key, index) => [key, raciFilterConfigs[index]])),
       is_critical: criticalPathFilterConfig,
+      ...Object.fromEntries(
+        PROCEDURE_REFERENCE_FILTER_KEYS.map((key, index) => [key, procedureReferenceFilterConfigs[index]])
+      ),
       mention_id: mentionFilterConfig,
       created_by_id: createdByFilterConfig,
       subscriber_id: subscriberFilterConfig,

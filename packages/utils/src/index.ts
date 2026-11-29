@@ -51,3 +51,4 @@ export * from "./workspace";
 export * from "./workspace-features";
 export * from "./user-group-filter";
 export * from "./raci";
+export * from "./procedure-reference";

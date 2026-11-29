@@ -21,6 +21,8 @@ export type TIssueTypeProperty = {
   options?: string[];
   select_mode?: TIssueTypeDropdownSelectMode;
   default_value?: string | number | boolean | string[] | null;
+  /** Set by the server for a property a feature looks up (`procedure_ref`, `form_ref`); read-only. */
+  key?: string | null;
   created_at?: string;
   updated_at?: string;
 };

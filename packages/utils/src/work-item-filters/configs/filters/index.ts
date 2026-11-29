@@ -13,6 +13,7 @@ export * from "./raci";
 export * from "./label";
 export * from "./module";
 export * from "./priority";
+export * from "./procedure-reference";
 export * from "./project";
 export * from "./state";
 export * from "./user";

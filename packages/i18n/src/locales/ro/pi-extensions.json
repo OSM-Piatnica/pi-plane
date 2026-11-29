@@ -1077,5 +1077,27 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Potrivire · {scale, number, percent}",
     "zoom_out": "Micșorare"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adaugă proprietățile Pas de procedură și Formular la tipul implicit de element de lucru al proiectului și afișează procedura în antetul proiectului.",
+      "needs_default_type": "Setați un tip implicit de element de lucru pentru proiect pentru a activa referințele la procedură.",
+      "title": "Referințe la procedură"
+    },
+    "form_ref": "Formular",
+    "header": {
+      "open_document": "Deschideți documentul procedurii",
+      "procedure": "Procedură",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Pas de procedură",
+    "settings": {
+      "save_error": "Datele procedurii nu au putut fi salvate.",
+      "saved": "Datele procedurii au fost salvate.",
+      "url": "Link către documentul procedurii",
+      "url_invalid": "Introduceți o adresă http sau https.",
+      "version": "Versiunea procedurii",
+      "version_placeholder": "de ex. 8"
+    }
   }
 }

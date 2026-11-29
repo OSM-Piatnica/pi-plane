@@ -32,6 +32,7 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useScheduleAnalysis } from "@/hooks/use-schedule-analysis";
 import { useTimeLineChart } from "@/hooks/use-timeline-chart";
 import { IssueIdentifier } from "@/components/issues/issue-details/issue-identifier";
+import { ProcedureFormChip } from "@/components/issues/procedure-reference/form-chip";
 import { IssueStats } from "@/components/issues/issue-layouts/issue-stats";
 // local imports
 import { WorkItemPreviewCard } from "../../preview-card";
@@ -267,6 +268,7 @@ export const IssueGanttSidebarBlock = observer(function IssueGanttSidebarBlock(p
         <Tooltip label={issueDetails?.name ?? ""} layout="stacked" disabled={isMobile}>
           <span className="flex-grow truncate text-13 font-medium">{issueDetails?.name}</span>
         </Tooltip>
+        <ProcedureFormChip workspaceSlug={workspaceSlug} projectId={issueDetails?.project_id} issueId={issueId} />
       </div>
     </ControlLink>
   );

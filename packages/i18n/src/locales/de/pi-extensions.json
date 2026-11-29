@@ -1077,5 +1077,27 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Einpassen · {scale, number, percent}",
     "zoom_out": "Verkleinern"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Fügt dem Standard-Arbeitselementtyp des Projekts die Eigenschaften Verfahrensschritt und Formular hinzu und zeigt das Verfahren in der Projektkopfzeile an.",
+      "needs_default_type": "Legen Sie einen Standard-Arbeitselementtyp für das Projekt fest, um Verfahrensverweise zu aktivieren.",
+      "title": "Verfahrensverweise"
+    },
+    "form_ref": "Formular",
+    "header": {
+      "open_document": "Verfahrensdokument öffnen",
+      "procedure": "Verfahren",
+      "version": "Verfahren {version}"
+    },
+    "procedure_ref": "Verfahrensschritt",
+    "settings": {
+      "save_error": "Verfahrensdaten konnten nicht gespeichert werden.",
+      "saved": "Verfahrensdaten gespeichert.",
+      "url": "Link zum Verfahrensdokument",
+      "url_invalid": "Geben Sie eine http- oder https-Adresse ein.",
+      "version": "Verfahrensversion",
+      "version_placeholder": "z. B. 8"
+    }
   }
 }

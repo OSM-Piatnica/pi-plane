@@ -19,6 +19,7 @@ import { SettingsHeading } from "@/components/settings/heading";
 import { ProjectSettingsEpicsControlItem } from "@/components/settings/project/content/epics-control-item";
 import { ProjectSettingsFeatureControlItem } from "@/components/settings/project/content/feature-control-item";
 import { ProjectSettingsIssueTypesControl } from "@/components/settings/project/content/issue-types-control";
+import { ProjectSettingsProcedureReferencesControl } from "@/components/settings/project/content/procedure-references-control";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -98,11 +99,13 @@ function FeaturesSettingsPage({ params }: Route.ComponentProps) {
               workspaceSlug={workspaceSlug}
             />
           )}
-          {/* Types and Epics (a work item type) only exist in projects that use work item types */}
+          {/* Types, Epics (a work item type) and procedure references (properties of the default type) only exist in
+              projects that use work item types */}
           {currentProjectDetails?.is_issue_type_enabled && (
             <>
               <ProjectSettingsIssueTypesControl projectId={projectId} workspaceSlug={workspaceSlug} />
               <ProjectSettingsEpicsControlItem projectId={projectId} workspaceSlug={workspaceSlug} />
+              <ProjectSettingsProcedureReferencesControl projectId={projectId} workspaceSlug={workspaceSlug} />
             </>
           )}
         </div>
