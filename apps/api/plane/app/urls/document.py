@@ -6,6 +6,8 @@ from django.urls import path
 
 from plane.app.views import (
     DocumentAdoptEndpoint,
+    DocumentAnnotationEndpoint,
+    DocumentAnnotationResolveEndpoint,
     DocumentEndpoint,
     DocumentLibraryDefaultEndpoint,
     DocumentLibraryEndpoint,
@@ -20,6 +22,7 @@ from plane.app.views import (
 )
 
 DOCUMENTS = "workspaces/<str:slug>/projects/<uuid:project_id>/documents"
+ANNOTATIONS = f"{DOCUMENTS}/<uuid:document_id>/versions/<int:number>/annotations"
 LIBRARIES = "workspaces/<str:slug>/document-libraries"
 PROJECT_SETTINGS = "workspaces/<str:slug>/projects/<uuid:project_id>/document-settings"
 
@@ -56,6 +59,27 @@ urlpatterns = [
         f"{DOCUMENTS}/<uuid:document_id>/adopt/",
         DocumentAdoptEndpoint.as_view(),
         name="project-document-adopt",
+    ),
+    # Remarks on a version (C3, docs/annotations.md)
+    path(
+        f"{ANNOTATIONS}/",
+        DocumentAnnotationEndpoint.as_view(),
+        name="project-document-version-annotations",
+    ),
+    path(
+        f"{ANNOTATIONS}/<uuid:annotation_id>/",
+        DocumentAnnotationEndpoint.as_view(),
+        name="project-document-version-annotation",
+    ),
+    path(
+        f"{ANNOTATIONS}/<uuid:annotation_id>/resolve/",
+        DocumentAnnotationResolveEndpoint.as_view(resolved=True),
+        name="project-document-version-annotation-resolve",
+    ),
+    path(
+        f"{ANNOTATIONS}/<uuid:annotation_id>/reopen/",
+        DocumentAnnotationResolveEndpoint.as_view(resolved=False),
+        name="project-document-version-annotation-reopen",
     ),
     # Document libraries of the workspace and the project's choice (B4, docs/document-libraries.md)
     path(f"{LIBRARIES}/", DocumentLibraryEndpoint.as_view(), name="document-libraries"),

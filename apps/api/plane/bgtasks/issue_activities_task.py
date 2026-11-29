@@ -1359,6 +1359,46 @@ def update_raci_activity(
         )
 
 
+ANNOTATION_ACTIONS = ("created", "replied", "edited", "resolved", "reopened", "deleted")
+
+
+def annotation_activity(
+    requested_data,
+    current_instance,
+    issue_id,
+    project_id,
+    workspace_id,
+    actor_id,
+    issue_activities,
+    epoch,
+):
+    """
+    A remark on a document of the work item was added, answered, changed, resolved, reopened or removed
+    (``docs/annotations.md``). The action is the verb; the document's name as it was goes to ``new_value``, the
+    version number to ``old_value`` and the page to ``comment``; ``new_identifier`` is the remark.
+    """
+    requested_data = json.loads(requested_data) if requested_data is not None else {}
+    action = requested_data.get("action")
+    if action not in ANNOTATION_ACTIONS:
+        return
+    annotation_id = requested_data.get("annotation_id")
+    issue_activities.append(
+        IssueActivity(
+            issue_id=issue_id,
+            project_id=project_id,
+            workspace_id=workspace_id,
+            actor_id=actor_id,
+            verb=action,
+            field="annotation",
+            old_value=str(requested_data.get("version") or ""),
+            new_value=str(requested_data.get("document") or ""),
+            new_identifier=annotation_id if is_valid_uuid(str(annotation_id)) else None,
+            comment=str(requested_data.get("page") or ""),
+            epoch=epoch,
+        )
+    )
+
+
 def create_attachment_activity(
     requested_data,
     current_instance,
@@ -1917,6 +1957,7 @@ def issue_activity(
             "worklog.activity.updated": update_worklog_activity,
             "worklog.activity.deleted": delete_worklog_activity,
             "raci.activity.updated": update_raci_activity,
+            "annotation.activity.changed": annotation_activity,
         }
 
         func = ACTIVITY_MAPPER.get(type)

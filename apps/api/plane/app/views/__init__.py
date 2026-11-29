@@ -190,6 +190,7 @@ from .document.base import (
     DocumentVersionDownloadEndpoint,
     DocumentVersionEndpoint,
 )
+from .document.annotation import DocumentAnnotationEndpoint, DocumentAnnotationResolveEndpoint
 from .document.library import (
     DocumentLibraryDefaultEndpoint,
     DocumentLibraryEndpoint,
