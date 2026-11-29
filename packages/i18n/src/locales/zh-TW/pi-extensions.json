@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "符合視窗 · {scale, number, percent}",
     "zoom_out": "縮小"
+  },
+  "date_modes": {
+    "both": "開始和結束已知",
+    "deadline_known": "截止日期已知，開始為預估",
+    "due_date_missing": "請設定截止日期：這是此模式下唯一確定的日期。",
+    "external_wait": "外部等待",
+    "external_wait_bar": "等待外部方",
+    "external_wait_filter": "等待外部方",
+    "external_wait_help": "等待組織外部的一方（供應商、實驗室、機關）；工期為預估",
+    "finish_unknown_help": "開始已知，結束未知：工期為預估",
+    "help": "哪些日期是確定的。預估日期不會阻擋相依關係。",
+    "label": "日期模式",
+    "latest_start": "最晚開始",
+    "latest_start_help": "仍能滿足此工作項目及其相依項目截止日期的最晚開始日期",
+    "misses_due_date": "前序工作使此工作項目超過其截止日期",
+    "relation_warning": "{issue} 和 {related} 不符合其相依關係；由於結束日期是預估，因此未強制執行。",
+    "relation_warning_title": "已儲存，但有相依關係警告",
+    "start_known": "開始已知，結束為預估",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始未知：工作必須在截止日期前完成",
+    "start_unknown_latest": "開始 ? · 最晚 {date}"
   }
 }

@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Passend · {scale, number, percent}",
     "zoom_out": "Uitzoomen"
+  },
+  "date_modes": {
+    "both": "Start en einde bekend",
+    "deadline_known": "Vervaldatum bekend, start geschat",
+    "due_date_missing": "Stel een vervaldatum in: in deze modus is dat de enige vaste datum.",
+    "external_wait": "Extern wachten",
+    "external_wait_bar": "Wacht op een externe partij",
+    "external_wait_filter": "Wacht op externe partijen",
+    "external_wait_help": "Wachten op een partij buiten de organisatie (leverancier, lab, instantie); de duur is een schatting",
+    "finish_unknown_help": "Start bekend, einde onbekend: de duur is een schatting",
+    "help": "Welke datums vaststaan. Geschatte datums blokkeren geen afhankelijkheden.",
+    "label": "Datummodus",
+    "latest_start": "Uiterste start",
+    "latest_start_help": "Uiterste start waarmee de vervaldatum van dit werkitem en van de items die ervan afhangen nog wordt gehaald",
+    "misses_due_date": "Wat ervoor komt duwt dit werkitem voorbij zijn vervaldatum",
+    "relation_warning": "{issue} en {related} voldoen niet aan hun afhankelijkheid; die wordt niet afgedwongen omdat het einde een schatting is.",
+    "relation_warning_title": "Opgeslagen met een waarschuwing over een afhankelijkheid",
+    "start_known": "Start bekend, einde geschat",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start onbekend: het werk moet op de vervaldatum klaar zijn",
+    "start_unknown_latest": "start ? · uiterlijk {date}"
   }
 }

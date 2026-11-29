@@ -149,6 +149,7 @@ export const WORK_ITEM_FILTER_PROPERTY_KEYS = [
   "module_id",
   "project_id",
   "is_critical",
+  "is_external_wait",
   "created_at",
   "updated_at",
 ] as const;

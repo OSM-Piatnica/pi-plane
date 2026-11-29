@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Prispôsobiť · {scale, number, percent}",
     "zoom_out": "Oddialiť"
+  },
+  "date_modes": {
+    "both": "Známy začiatok aj koniec",
+    "deadline_known": "Známy termín, odhadovaný začiatok",
+    "due_date_missing": "Nastavte termín: v tomto režime je to jediný pevný dátum.",
+    "external_wait": "Externé čakanie",
+    "external_wait_bar": "Čaká na externú stranu",
+    "external_wait_filter": "Čaká na externé strany",
+    "external_wait_help": "Čakanie na stranu mimo organizácie (dodávateľa, laboratórium, úrad); trvanie je odhad",
+    "finish_unknown_help": "Známy začiatok, neznámy koniec: trvanie je odhad",
+    "help": "Ktoré dátumy sú pevné. Odhadované dátumy neblokujú závislosti.",
+    "label": "Režim dátumov",
+    "latest_start": "Najneskorší začiatok",
+    "latest_start_help": "Najneskorší začiatok, ktorý ešte dodrží termín tejto pracovnej položky a položiek od nej závislých",
+    "misses_due_date": "Predchádzajúce kroky posúvajú túto pracovnú položku za jej termín",
+    "relation_warning": "{issue} a {related} nespĺňajú svoju závislosť; nie je vynucovaná, pretože koniec je odhad.",
+    "relation_warning_title": "Uložené s upozornením na závislosť",
+    "start_known": "Známy začiatok, odhadovaný koniec",
+    "start_unknown": "začiatok ?",
+    "start_unknown_help": "Neznámy začiatok: práca musí byť hotová do termínu",
+    "start_unknown_latest": "začiatok ? · najneskôr {date}"
   }
 }

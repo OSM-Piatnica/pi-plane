@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "맞춤 · {scale, number, percent}",
     "zoom_out": "축소"
+  },
+  "date_modes": {
+    "both": "시작과 종료 확정",
+    "deadline_known": "기한 확정, 시작 예상",
+    "due_date_missing": "기한을 설정하십시오. 이 모드에서 유일한 확정 날짜입니다.",
+    "external_wait": "외부 대기",
+    "external_wait_bar": "외부 대기 중",
+    "external_wait_filter": "외부 대기 중",
+    "external_wait_help": "조직 외부(공급업체, 연구소, 관공서)를 기다리는 중이며 기간은 예상치입니다",
+    "finish_unknown_help": "시작은 확정, 종료는 미정: 기간은 예상치입니다",
+    "help": "확정된 날짜를 나타냅니다. 예상 날짜는 종속성을 막지 않습니다.",
+    "label": "날짜 모드",
+    "latest_start": "최종 시작일",
+    "latest_start_help": "이 작업 항목과 이에 종속된 항목의 기한을 지킬 수 있는 가장 늦은 시작일",
+    "misses_due_date": "선행 작업 때문에 이 작업 항목이 기한을 넘깁니다",
+    "relation_warning": "{issue}과(와) {related}이(가) 종속성을 충족하지 않습니다. 종료가 예상치이므로 강제되지 않습니다.",
+    "relation_warning_title": "종속성 경고와 함께 저장되었습니다",
+    "start_known": "시작 확정, 종료 예상",
+    "start_unknown": "시작 ?",
+    "start_unknown_help": "시작 미정: 기한까지 작업을 마쳐야 합니다",
+    "start_unknown_latest": "시작 ? · 늦어도 {date}"
   }
 }

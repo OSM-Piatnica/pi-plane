@@ -1091,5 +1091,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Dopasuj · {scale, number, percent}",
     "zoom_out": "Pomniejsz"
+  },
+  "date_modes": {
+    "both": "Znany start i koniec",
+    "deadline_known": "Znany termin, start szacowany",
+    "due_date_missing": "Ustaw termin: to jedyna pewna data w tym trybie.",
+    "external_wait": "Oczekiwanie zewnętrzne",
+    "external_wait_bar": "Oczekiwanie na stronę zewnętrzną",
+    "external_wait_filter": "Oczekiwanie na strony zewnętrzne",
+    "external_wait_help": "Oczekiwanie na stronę spoza organizacji (dostawcę, laboratorium, urząd); czas trwania jest szacunkiem",
+    "finish_unknown_help": "Znany start, koniec nieznany: czas trwania jest szacunkiem",
+    "help": "Które daty są pewne. Daty szacowane nie blokują zależności.",
+    "label": "Tryb dat",
+    "latest_start": "Najpóźniejszy start",
+    "latest_start_help": "Najpóźniejszy start, który pozwala dotrzymać terminu tego elementu pracy i elementów od niego zależnych",
+    "misses_due_date": "Poprzednie kroki przesuwają ten element pracy poza jego termin",
+    "relation_warning": "{issue} i {related} nie spełniają swojej zależności; nie jest ona wymuszana, bo koniec jest szacunkiem.",
+    "relation_warning_title": "Zapisano z ostrzeżeniem o zależności",
+    "start_known": "Znany start, koniec szacowany",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start nieznany: praca musi się skończyć do terminu",
+    "start_unknown_latest": "start ? · najpóźniej {date}"
   }
 }

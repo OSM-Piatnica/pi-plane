@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Sığdır · {scale, number, percent}",
     "zoom_out": "Uzaklaştır"
+  },
+  "date_modes": {
+    "both": "Başlangıç ve bitiş biliniyor",
+    "deadline_known": "Son tarih biliniyor, başlangıç tahmini",
+    "due_date_missing": "Bir son tarih belirleyin: bu modda tek kesin tarih odur.",
+    "external_wait": "Dış bekleme",
+    "external_wait_bar": "Bir dış tarafı bekliyor",
+    "external_wait_filter": "Dış tarafları bekliyor",
+    "external_wait_help": "Kuruluş dışından birini bekleme (tedarikçi, laboratuvar, kurum); süre bir tahmindir",
+    "finish_unknown_help": "Başlangıç biliniyor, bitiş bilinmiyor: süre bir tahmindir",
+    "help": "Hangi tarihlerin kesin olduğu. Tahmini tarihler bağımlılıkları engellemez.",
+    "label": "Tarih modu",
+    "latest_start": "En geç başlangıç",
+    "latest_start_help": "Bu iş öğesinin ve ona bağlı olanların son tarihini hâlâ karşılayan en geç başlangıç",
+    "misses_due_date": "Öncekiler bu iş öğesini son tarihinin ötesine itiyor",
+    "relation_warning": "{issue} ve {related} bağımlılıklarını karşılamıyor; bitiş bir tahmin olduğu için zorunlu tutulmuyor.",
+    "relation_warning_title": "Bir bağımlılık uyarısıyla kaydedildi",
+    "start_known": "Başlangıç biliniyor, bitiş tahmini",
+    "start_unknown": "başlangıç ?",
+    "start_unknown_help": "Başlangıç bilinmiyor: iş son tarihe kadar bitmeli",
+    "start_unknown_latest": "başlangıç ? · en geç {date}"
   }
 }

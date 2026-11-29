@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Vừa khung · {scale, number, percent}",
     "zoom_out": "Thu nhỏ"
+  },
+  "date_modes": {
+    "both": "Biết ngày bắt đầu và kết thúc",
+    "deadline_known": "Biết hạn chót, ngày bắt đầu ước tính",
+    "due_date_missing": "Hãy đặt hạn chót: đó là ngày cố định duy nhất trong chế độ này.",
+    "external_wait": "Chờ bên ngoài",
+    "external_wait_bar": "Đang chờ một bên ngoài",
+    "external_wait_filter": "Đang chờ các bên ngoài",
+    "external_wait_help": "Chờ một bên ngoài tổ chức (nhà cung cấp, phòng thí nghiệm, cơ quan); thời lượng là ước tính",
+    "finish_unknown_help": "Biết ngày bắt đầu, chưa biết ngày kết thúc: thời lượng là ước tính",
+    "help": "Những ngày nào là cố định. Ngày ước tính không chặn các phụ thuộc.",
+    "label": "Chế độ ngày",
+    "latest_start": "Bắt đầu muộn nhất",
+    "latest_start_help": "Ngày bắt đầu muộn nhất vẫn đáp ứng hạn chót của mục công việc này và các mục phụ thuộc vào nó",
+    "misses_due_date": "Các bước trước đẩy mục công việc này quá hạn chót",
+    "relation_warning": "{issue} và {related} không đáp ứng phụ thuộc của chúng; phụ thuộc không bị áp dụng vì ngày kết thúc là ước tính.",
+    "relation_warning_title": "Đã lưu kèm cảnh báo phụ thuộc",
+    "start_known": "Biết ngày bắt đầu, ngày kết thúc ước tính",
+    "start_unknown": "bắt đầu ?",
+    "start_unknown_help": "Chưa biết ngày bắt đầu: công việc phải xong trước hạn chót",
+    "start_unknown_latest": "bắt đầu ? · muộn nhất {date}"
   }
 }

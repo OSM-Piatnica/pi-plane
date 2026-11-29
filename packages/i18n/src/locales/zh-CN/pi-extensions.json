@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "适应窗口 · {scale, number, percent}",
     "zoom_out": "缩小"
+  },
+  "date_modes": {
+    "both": "开始和结束已知",
+    "deadline_known": "截止日期已知，开始为预估",
+    "due_date_missing": "请设置截止日期：这是此模式下唯一确定的日期。",
+    "external_wait": "外部等待",
+    "external_wait_bar": "等待外部方",
+    "external_wait_filter": "等待外部方",
+    "external_wait_help": "等待组织外部的一方（供应商、实验室、机构）；工期为预估",
+    "finish_unknown_help": "开始已知，结束未知：工期为预估",
+    "help": "哪些日期是确定的。预估日期不会阻止依赖关系。",
+    "label": "日期模式",
+    "latest_start": "最晚开始",
+    "latest_start_help": "仍能满足此工作项及其依赖项截止日期的最晚开始日期",
+    "misses_due_date": "前序工作使此工作项超过其截止日期",
+    "relation_warning": "{issue} 和 {related} 不满足其依赖关系；由于结束日期是预估，因此未强制执行。",
+    "relation_warning_title": "已保存，但有依赖关系警告",
+    "start_known": "开始已知，结束为预估",
+    "start_unknown": "开始 ?",
+    "start_unknown_help": "开始未知：工作必须在截止日期前完成",
+    "start_unknown_latest": "开始 ? · 最晚 {date}"
   }
 }

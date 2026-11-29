@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "全体表示 · {scale, number, percent}",
     "zoom_out": "縮小"
+  },
+  "date_modes": {
+    "both": "開始と終了が確定",
+    "deadline_known": "期日が確定、開始は見積もり",
+    "due_date_missing": "期日を設定してください。このモードで唯一の確定日です。",
+    "external_wait": "外部待ち",
+    "external_wait_bar": "外部の相手を待っています",
+    "external_wait_filter": "外部の相手を待っている",
+    "external_wait_help": "組織外の相手（サプライヤー、検査機関、官公庁）を待っています。期間は見積もりです",
+    "finish_unknown_help": "開始は確定、終了は未定：期間は見積もりです",
+    "help": "どの日付が確定かを示します。見積もりの日付は依存関係をブロックしません。",
+    "label": "日付モード",
+    "latest_start": "最遅開始",
+    "latest_start_help": "この作業項目と、それに依存する作業項目の期日をまだ守れる最も遅い開始日",
+    "misses_due_date": "先行する作業により、この作業項目が期日を過ぎます",
+    "relation_warning": "{issue} と {related} は依存関係を満たしていません。終了が見積もりのため、強制されません。",
+    "relation_warning_title": "依存関係の警告付きで保存しました",
+    "start_known": "開始が確定、終了は見積もり",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始は未定：期日までに作業を終える必要があります",
+    "start_unknown_latest": "開始 ? · 遅くとも {date}"
   }
 }

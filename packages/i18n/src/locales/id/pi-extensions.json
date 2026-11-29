@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Sesuaikan · {scale, number, percent}",
     "zoom_out": "Perkecil"
+  },
+  "date_modes": {
+    "both": "Mulai dan selesai diketahui",
+    "deadline_known": "Tenggat diketahui, mulai diperkirakan",
+    "due_date_missing": "Tetapkan tenggat: itu satu-satunya tanggal pasti dalam mode ini.",
+    "external_wait": "Menunggu pihak luar",
+    "external_wait_bar": "Menunggu satu pihak luar",
+    "external_wait_filter": "Menunggu pihak luar",
+    "external_wait_help": "Menunggu pihak di luar organisasi (pemasok, laboratorium, instansi); durasinya perkiraan",
+    "finish_unknown_help": "Mulai diketahui, selesai belum diketahui: durasinya perkiraan",
+    "help": "Tanggal mana yang pasti. Tanggal perkiraan tidak memblokir dependensi.",
+    "label": "Mode tanggal",
+    "latest_start": "Mulai paling lambat",
+    "latest_start_help": "Mulai paling lambat yang masih memenuhi tenggat item kerja ini dan item yang bergantung padanya",
+    "misses_due_date": "Langkah sebelumnya mendorong item kerja ini melewati tenggatnya",
+    "relation_warning": "{issue} dan {related} tidak memenuhi dependensinya; tidak diterapkan karena tanggal selesai adalah perkiraan.",
+    "relation_warning_title": "Disimpan dengan peringatan dependensi",
+    "start_known": "Mulai diketahui, selesai diperkirakan",
+    "start_unknown": "mulai ?",
+    "start_unknown_help": "Mulai belum diketahui: pekerjaan harus selesai sebelum tenggat",
+    "start_unknown_latest": "mulai ? · paling lambat {date}"
   }
 }

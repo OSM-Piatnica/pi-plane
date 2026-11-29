@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Reduzir"
+  },
+  "date_modes": {
+    "both": "Início e fim conhecidos",
+    "deadline_known": "Prazo conhecido, início estimado",
+    "due_date_missing": "Defina um prazo: é a única data firme neste modo.",
+    "external_wait": "Espera externa",
+    "external_wait_bar": "À espera de uma parte externa",
+    "external_wait_filter": "À espera de partes externas",
+    "external_wait_help": "Espera por uma parte externa à organização (fornecedor, laboratório, entidade); a duração é uma estimativa",
+    "finish_unknown_help": "Início conhecido, fim desconhecido: a duração é uma estimativa",
+    "help": "Que datas são firmes. As datas estimadas não bloqueiam dependências.",
+    "label": "Modo de datas",
+    "latest_start": "Início mais tardio",
+    "latest_start_help": "Início mais tardio que ainda cumpre o prazo deste item de trabalho e dos que dele dependem",
+    "misses_due_date": "O que vem antes empurra este item de trabalho para lá do prazo",
+    "relation_warning": "{issue} e {related} não cumprem a dependência; não é imposta porque o fim é uma estimativa.",
+    "relation_warning_title": "Guardado com um aviso de dependência",
+    "start_known": "Início conhecido, fim estimado",
+    "start_unknown": "início ?",
+    "start_unknown_help": "Início desconhecido: o trabalho tem de terminar até ao prazo",
+    "start_unknown_latest": "início ? · até {date}"
   }
 }

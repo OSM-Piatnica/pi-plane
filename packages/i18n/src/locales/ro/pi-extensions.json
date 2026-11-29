@@ -1077,5 +1077,26 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Potrivire · {scale, number, percent}",
     "zoom_out": "Micșorare"
+  },
+  "date_modes": {
+    "both": "Început și sfârșit cunoscute",
+    "deadline_known": "Termen cunoscut, început estimat",
+    "due_date_missing": "Setați un termen: este singura dată fermă în acest mod.",
+    "external_wait": "Așteptare externă",
+    "external_wait_bar": "În așteptarea unei părți externe",
+    "external_wait_filter": "În așteptarea părților externe",
+    "external_wait_help": "Așteptare după o parte din afara organizației (furnizor, laborator, instituție); durata este o estimare",
+    "finish_unknown_help": "Început cunoscut, sfârșit necunoscut: durata este o estimare",
+    "help": "Ce date sunt ferme. Datele estimate nu blochează dependențele.",
+    "label": "Mod date",
+    "latest_start": "Cel mai târziu început",
+    "latest_start_help": "Cel mai târziu început care încă respectă termenul acestui element de lucru și al celor care depind de el",
+    "misses_due_date": "Ce vine înainte împinge acest element de lucru dincolo de termen",
+    "relation_warning": "{issue} și {related} nu respectă dependența; nu este impusă deoarece sfârșitul este o estimare.",
+    "relation_warning_title": "Salvat cu un avertisment de dependență",
+    "start_known": "Început cunoscut, sfârșit estimat",
+    "start_unknown": "început ?",
+    "start_unknown_help": "Început necunoscut: lucrul trebuie terminat până la termen",
+    "start_unknown_latest": "început ? · cel târziu {date}"
   }
 }
