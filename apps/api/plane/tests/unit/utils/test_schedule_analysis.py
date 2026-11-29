@@ -527,6 +527,34 @@ class TestClosureSamplesNetwork:
 
 
 @pytest.mark.unit
+class TestLatestStartForDue:
+    """The latest start that meets the work item's own due date and its "needed by" date (SPEC-03 ``deadline_known``)."""
+
+    def test_the_own_due_date_gives_the_latest_start(self):
+        # B lasts 3 working days and is due on Friday 18 June: it has to start on Wednesday 16 June
+        result = analyse([item("A", "6-07", "6-08"), item("B", "6-09", "6-11", due="6-18")], [blocked_by("B", "A")])
+        assert result["items"]["B"]["latest_start_for_due"] == day("6-16")
+
+    def test_a_due_date_downstream_counts_too_and_the_earlier_one_wins(self):
+        # A is due on 25 June but C, due on 18 June, needs it by 16 June: A (2 days) has to start on 15 June
+        result = analyse(
+            [item("A", "6-07", "6-08", due="6-25"), item("C", "6-14", "6-15", due="6-18")],
+            [blocked_by("C", "A")],
+        )
+        assert result["items"]["A"]["latest_start_for_due"] == day("6-15")
+
+    def test_working_days_are_counted_over_a_weekend(self):
+        # 3 working days ending on Monday 14 June start on Thursday 10 June
+        result = analyse([item("A", "6-07", "6-09", due="6-14")])
+        assert result["items"]["A"]["latest_start_for_due"] == day("6-10")
+
+    def test_none_without_a_due_date_or_for_a_completed_work_item(self):
+        result = analyse([item("A", "6-07", "6-08"), item("B", "6-07", "6-08", due="6-18", group="completed")])
+        assert result["items"]["A"]["latest_start_for_due"] is None
+        assert result["items"]["B"]["latest_start_for_due"] is None
+
+
+@pytest.mark.unit
 class TestSerialize:
     def test_dates_and_ids_become_strings(self):
         payload = serialize_analysis(
@@ -542,6 +570,7 @@ class TestSerialize:
             "is_critical": True,
             "is_fixed": False,
             "needed_by": "2027-06-15",
+            "latest_start_for_due": "2027-06-14",
         }
         assert sorted(payload["critical_ids"]) == ["A", "B"]
         assert payload["critical_links"] == [{"source": "A", "target": "B", "relation_type": "blocking"}]

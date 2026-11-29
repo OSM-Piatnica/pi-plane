@@ -27,6 +27,9 @@ The offer warns about the deadline: each shifted work item whose new ``finish_da
 (``target_date``, which shifting never changes) carries the overrun in working days of its own project. A work item
 that was late already is warned about only when the shift makes it later still, with the overrun it had before.
 
+**Date modes.** A rule that compares a finish that is only an estimate (``work_item_date_modes``, mode
+``start_known``) is not enforced, so it pushes nothing either: the shift stops there.
+
 **Parents.** A parent counts in its dependencies with its effective span, its own dates widened by those of its
 sub-work items (``issue_effective_span``), when it is the predecessor. So a sub-work item that moves (by hand or as
 a dependent) can push what depends on its parent, and the shift follows that too.
@@ -67,6 +70,7 @@ from plane.utils.work_item_edit_rule import can_change_work_items, unchangeable_
 from plane.utils.issue_timeline_relation_validation import (
     _is_satisfied,
     _iter_timeline_constraints,
+    compares_estimate_between,
     issue_display_ref,
     validate_issue_dates_batch,
     weekend_days_of,
@@ -421,6 +425,9 @@ def plan_reschedule(
                 relation_type, dates["start_date"], dates["finish_date"], lag, weekend_days
             )
             if requirement is None:
+                continue
+            # a rule that compares an estimated finish (date mode ``start_known``) only warns, it pushes nothing
+            if compares_estimate_between(relation_type, predecessor, successor):
                 continue
             successor_id = str(successor.id)
             field_name, earliest = requirement
