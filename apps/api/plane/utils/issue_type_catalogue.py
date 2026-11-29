@@ -5,8 +5,10 @@
 """The catalogue of ready-made work item types: Task, Bug, Story, Change request and Milestone.
 
 Each entry brings a name, an icon, a description, a description template (the HTML the create form puts into the
-description of a new work item of the type) and suggested custom properties. The catalogue is written in English
-and Polish; any other language gets the English text.
+description of a new work item of the type) and suggested custom properties. The catalogue is written in every
+language of the web app: the texts are in `issue_type_catalogue_locales/<language>.json` (loaded once, on import),
+with the same structure in every file; what does not depend on the language (key, kind, icon, property types) is
+here. A type's name is stored in the language it was added in; a language the catalogue does not have gets English.
 
 Adding an entry to a workspace never makes a second type of it:
 
@@ -16,17 +18,57 @@ Adding an entry to a workspace never makes a second type of it:
   another. `ensure_project_kind_type(project, "milestone")` then finds that same type.
 """
 
+import json
+from pathlib import Path
+
 from django.db import transaction
 
 from plane.db.models import IssueType, IssueTypeKind, IssueTypeProperty
 from plane.utils.project_issue_types import workspace_kind_type
 
-CATALOGUE_LANGUAGES = ("en", "pl")
+# The languages of the web app (`packages/i18n/src/locales`). Each has a file of texts in
+# `issue_type_catalogue_locales/<language>.json` except the ones in LANGUAGE_ALIASES, which share the file of the
+# language they are a variant of.
+CATALOGUE_LANGUAGES = (
+    "be",
+    "bg",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "id",
+    "it",
+    "ja",
+    "ka-ge",
+    "ko",
+    "nl",
+    "pl",
+    "pl-x-podlaski",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "ru",
+    "sk",
+    "tr-TR",
+    "ua",
+    "vi-VN",
+    "zh-CN",
+    "zh-TW",
+)
+LANGUAGE_ALIASES = {"pl-x-podlaski": "pl"}
+# The variant a bare base code gets when the catalogue has several (`pt` alone is Portuguese of Portugal); other base
+# codes get their first variant in CATALOGUE_LANGUAGES
+BASE_LANGUAGE_DEFAULTS = {"pt": "pt-PT"}
 DEFAULT_LANGUAGE = "en"
+LOCALES_DIR = Path(__file__).resolve().parent / "issue_type_catalogue_locales"
 
 CREATED = "created"
 EXISTS = "exists"
 UPDATED = "updated"
+
+TEXT = "text"
+DROPDOWN = "dropdown"
 
 
 def _icon(name, color, background_color):
@@ -34,145 +76,116 @@ def _icon(name, color, background_color):
     return {"in_use": "icon", "icon": {"name": name, "color": color, "background_color": background_color}}
 
 
-def _text(title, description=""):
-    return {"title": title, "property_type": "text", "description": description}
-
-
-def _dropdown(title, options, description=""):
-    return {
-        "title": title,
-        "property_type": "dropdown",
-        "description": description,
-        "options": list(options),
-        "select_mode": "single",
-    }
-
-
-CATALOGUE = (
+# What does not depend on the language. `properties` lists the type of each suggested property; their titles,
+# descriptions and dropdown options come from the locale files, in the same order.
+_ENTRIES = (
     {
         "key": "task",
         "kind": IssueTypeKind.STANDARD,
-        # The type a workspace starts from: made the workspace's default type when it has none
-        "is_default": True,
         "logo_props": _icon("check_circle", "#3F76FF", "#EBF1FF"),
-        "text": {
-            "en": {
-                "name": "Task",
-                "description": "A piece of work to be done.",
-                "template": "<h3>Goal</h3><p></p><h3>Definition of done</h3><ul><li><p></p></li></ul>",
-                "properties": [],
-            },
-            "pl": {
-                "name": "Zadanie",
-                "description": "Praca do wykonania.",
-                "template": "<h3>Cel</h3><p></p><h3>Kryteria ukończenia</h3><ul><li><p></p></li></ul>",
-                "properties": [],
-            },
-        },
+        "properties": (),
     },
     {
         "key": "bug",
         "kind": IssueTypeKind.STANDARD,
         "logo_props": _icon("bug_report", "#DC3E42", "#FFF0EF"),
-        "text": {
-            "en": {
-                "name": "Bug",
-                "description": "Something that does not work as it should.",
-                "template": "<h3>Expected result</h3><p></p><h3>Actual result</h3><p></p>",
-                "properties": [
-                    _dropdown("Severity", ("Critical", "Major", "Minor", "Trivial")),
-                    _text("Environment", "Where it happens: system, version, browser"),
-                    _text("Steps to reproduce"),
-                ],
-            },
-            "pl": {
-                "name": "Błąd",
-                "description": "Coś, co nie działa tak, jak powinno.",
-                "template": "<h3>Oczekiwany wynik</h3><p></p><h3>Faktyczny wynik</h3><p></p>",
-                "properties": [
-                    _dropdown("Waga", ("Krytyczna", "Poważna", "Drobna", "Kosmetyczna")),
-                    _text("Środowisko", "Gdzie występuje: system, wersja, przeglądarka"),
-                    _text("Kroki do odtworzenia"),
-                ],
-            },
-        },
+        "properties": (DROPDOWN, TEXT, TEXT),
     },
     {
         "key": "story",
         "kind": IssueTypeKind.STANDARD,
         "logo_props": _icon("auto_stories", "#8E4EC6", "#F7EDFE"),
-        "text": {
-            "en": {
-                "name": "Story",
-                "description": "A need of a user, told from their side.",
-                "template": (
-                    "<p>As a …, I want …, so that ….</p><h3>Acceptance criteria</h3><ul><li><p></p></li></ul>"
-                ),
-                "properties": [],
-            },
-            "pl": {
-                "name": "Historyjka",
-                "description": "Potrzeba użytkownika opisana z jego perspektywy.",
-                "template": "<p>Jako … chcę …, aby ….</p><h3>Kryteria akceptacji</h3><ul><li><p></p></li></ul>",
-                "properties": [],
-            },
-        },
+        "properties": (),
     },
     {
         "key": "change_request",
         "kind": IssueTypeKind.STANDARD,
         "logo_props": _icon("change_circle", "#F76B15", "#FFF1E7"),
-        "text": {
-            "en": {
-                "name": "Change request",
-                "description": "A request to change something agreed or already delivered.",
-                "template": "<h3>Proposed change</h3><p></p><h3>Alternatives considered</h3><p></p>",
-                "properties": [
-                    _text("Reason", "Why the change is needed"),
-                    _text("Impact", "What the change affects: scope, schedule, cost"),
-                ],
-            },
-            "pl": {
-                "name": "Wniosek o zmianę",
-                "description": "Prośba o zmianę czegoś uzgodnionego lub już dostarczonego.",
-                "template": "<h3>Proponowana zmiana</h3><p></p><h3>Rozważane alternatywy</h3><p></p>",
-                "properties": [
-                    _text("Powód", "Dlaczego zmiana jest potrzebna"),
-                    _text("Wpływ", "Na co wpływa zmiana: zakres, harmonogram, koszt"),
-                ],
-            },
-        },
+        "properties": (TEXT, TEXT),
     },
     {
         "key": "milestone",
         "kind": IssueTypeKind.MILESTONE,
         "logo_props": _icon("diamond", "#30A46C", "#E9F9EE"),
-        "text": {
-            "en": {
-                "name": "Milestone",
-                "description": "A point in the schedule. Start and finish are one day; the due date is its deadline.",
-                "template": "<h3>What has to be true by this date</h3><ul><li><p></p></li></ul>",
-                "properties": [],
-            },
-            "pl": {
-                "name": "Kamień milowy",
-                "description": "Punkt w harmonogramie. Początek i koniec to jeden dzień; termin jest jego terminem.",
-                "template": "<h3>Co musi być spełnione do tego dnia</h3><ul><li><p></p></li></ul>",
-                "properties": [],
-            },
-        },
+        "properties": (),
     },
 )
 
+
+def text_languages() -> tuple:
+    """The languages that have a file of texts."""
+
+    return tuple(language for language in CATALOGUE_LANGUAGES if language not in LANGUAGE_ALIASES)
+
+
+def load_locale_file(language) -> dict:
+    with open(LOCALES_DIR / f"{language}.json", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _property(property_type, text):
+    prop = {"title": text["title"], "property_type": property_type, "description": text.get("description", "")}
+    if property_type == DROPDOWN:
+        prop["options"] = list(text["options"])
+        prop["select_mode"] = "single"
+    return prop
+
+
+def _entry_texts(entry, files) -> dict:
+    texts = {}
+    for language, data in files.items():
+        text = data[entry["key"]]
+        texts[language] = {
+            "name": text["name"],
+            "description": text["description"],
+            "template": text["template"],
+            "properties": [
+                _property(property_type, prop) for property_type, prop in zip(entry["properties"], text["properties"])
+            ],
+        }
+    return texts
+
+
+def _build_catalogue():
+    files = {language: load_locale_file(language) for language in text_languages()}
+    return tuple(
+        {
+            "key": entry["key"],
+            "kind": entry["kind"],
+            "logo_props": entry["logo_props"],
+            "text": _entry_texts(entry, files),
+        }
+        for entry in _ENTRIES
+    )
+
+
+CATALOGUE = _build_catalogue()
 CATALOGUE_BY_KEY = {entry["key"]: entry for entry in CATALOGUE}
 CATALOGUE_KEYS = tuple(CATALOGUE_BY_KEY)
 
 
-def catalogue_language(language) -> str:
-    """The catalogue language for a language code such as `pl` or `pl-PL`; English when there is no text in it."""
+_LANGUAGES_BY_LOWER = {language.lower(): language for language in CATALOGUE_LANGUAGES}
 
-    code = str(language or "").strip().lower().replace("_", "-").split("-")[0]
-    return code if code in CATALOGUE_LANGUAGES else DEFAULT_LANGUAGE
+
+def catalogue_language(language) -> str:
+    """The language of the texts for a language code; English when the catalogue has none in it.
+
+    The web app's codes (`pt-BR`, `zh-TW`, `pl-x-podlaski`) map directly, in any case and with `_` or `-`. A code
+    the catalogue does not have falls back to its base language (`pl-PL` gives `pl`; `pt` and `pt-AO` give `pt-PT`, as
+    BASE_LANGUAGE_DEFAULTS says; otherwise the first variant in CATALOGUE_LANGUAGES), then to English. A variant in
+    LANGUAGE_ALIASES gets the texts of its language.
+    """
+
+    code = str(language or "").strip().lower().replace("_", "-")
+    match = _LANGUAGES_BY_LOWER.get(code)
+    if match is None:
+        base = code.split("-")[0]
+        match = BASE_LANGUAGE_DEFAULTS.get(base) or next(
+            (lang for lang in CATALOGUE_LANGUAGES if lang.lower().split("-")[0] == base), None
+        )
+    if match is None:
+        return DEFAULT_LANGUAGE
+    return LANGUAGE_ALIASES.get(match, match)
 
 
 def entry_text(entry, language) -> dict:
@@ -215,7 +228,6 @@ def list_catalogue(workspace_id, language=DEFAULT_LANGUAGE) -> list:
             {
                 "key": entry["key"],
                 "kind": str(entry["kind"]),
-                "is_default": bool(entry.get("is_default")),
                 "name": text["name"],
                 "description": text["description"],
                 "logo_props": entry["logo_props"],
@@ -297,10 +309,6 @@ def _add_standard_entry(workspace_id, entry, text, created_by_id):
     existing = existing_type_for_entry(workspace_id, entry)
     if existing is not None:
         return existing, EXISTS
-    is_default = (
-        bool(entry.get("is_default"))
-        and not IssueType.objects.filter(workspace_id=workspace_id, is_default=True, deleted_at__isnull=True).exists()
-    )
     issue_type = IssueType.objects.create(
         workspace_id=workspace_id,
         name=text["name"],
@@ -308,7 +316,6 @@ def _add_standard_entry(workspace_id, entry, text, created_by_id):
         logo_props=entry["logo_props"],
         description_template=text["template"],
         kind=entry["kind"],
-        is_default=is_default,
         created_by_id=created_by_id,
     )
     _add_properties(issue_type, text["properties"], created_by_id)

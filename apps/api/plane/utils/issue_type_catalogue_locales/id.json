@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Tugas",
+    "description": "Pekerjaan yang harus diselesaikan.",
+    "template": "<h3>Tujuan</h3><p></p><h3>Kriteria selesai</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bug",
+    "description": "Sesuatu yang tidak berfungsi sebagaimana mestinya.",
+    "template": "<h3>Hasil yang diharapkan</h3><p></p><h3>Hasil sebenarnya</h3><p></p>",
+    "properties": [
+      {
+        "title": "Tingkat keparahan",
+        "options": ["Kritis", "Berat", "Ringan", "Sepele"]
+      },
+      {
+        "title": "Lingkungan",
+        "description": "Tempat terjadinya: sistem, versi, browser"
+      },
+      {
+        "title": "Langkah reproduksi"
+      }
+    ]
+  },
+  "story": {
+    "name": "Cerita pengguna",
+    "description": "Kebutuhan pengguna, diceritakan dari sudut pandangnya.",
+    "template": "<p>Sebagai …, saya ingin …, agar ….</p><h3>Kriteria penerimaan</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Permintaan perubahan",
+    "description": "Permintaan untuk mengubah sesuatu yang telah disepakati atau sudah diserahkan.",
+    "template": "<h3>Perubahan yang diusulkan</h3><p></p><h3>Alternatif yang dipertimbangkan</h3><p></p>",
+    "properties": [
+      {
+        "title": "Alasan",
+        "description": "Mengapa perubahan diperlukan"
+      },
+      {
+        "title": "Dampak",
+        "description": "Apa yang terdampak oleh perubahan: cakupan, jadwal, biaya"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Tonggak",
+    "description": "Satu titik dalam jadwal. Awal dan akhirnya jatuh pada hari yang sama; tanggal jatuh tempo adalah tenggat waktunya.",
+    "template": "<h3>Apa yang harus terpenuhi pada tanggal ini</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

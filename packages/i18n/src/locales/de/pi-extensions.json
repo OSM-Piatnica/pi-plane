@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Auswahl hinzufügen",
           "button": "Aus Katalog hinzufügen",
-          "default_badge": "Standard",
           "in_workspace": "Bereits im Arbeitsbereich",
           "intro": "Fertige Typen mit Symbol, Beschreibungsvorlage und vorgeschlagenen Eigenschaften. Typen, die der Arbeitsbereich schon hat, werden nicht erneut hinzugefügt; es gibt einen Meilenstein-Typ pro Arbeitsbereich.",
           "no_properties": "Keine vorgeschlagenen Eigenschaften",

@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Ajouter la sélection",
           "button": "Ajouter depuis le catalogue",
-          "default_badge": "Par défaut",
           "in_workspace": "Déjà dans l’espace de travail",
           "intro": "Types prêts à l’emploi avec une icône, un modèle de description et des propriétés suggérées. Les types que l’espace de travail possède déjà ne sont pas ajoutés à nouveau ; il y a un seul type Jalon par espace de travail.",
           "no_properties": "Aucune propriété suggérée",

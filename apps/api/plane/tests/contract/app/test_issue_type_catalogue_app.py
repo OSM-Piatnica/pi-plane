@@ -60,6 +60,14 @@ class TestCatalogueEndpoint:
         assert bug["name"] == "Błąd"
         assert bug["existing_type_id"] is None
         assert [prop["title"] for prop in bug["properties"]] == ["Waga", "Środowisko", "Kroki do odtworzenia"]
+        assert "is_default" not in bug
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("language, name", [("zh-TW", "缺陷"), ("pt-PT", "Erro"), ("pl-x-podlaski", "Błąd")])
+    def test_every_app_language_maps_to_its_texts(self, session_client, workspace, language, name):
+        response = session_client.get(CATALOGUE_URL.format(slug=workspace.slug), {"language": language})
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data[1]["name"] == name
 
     @pytest.mark.django_db
     def test_adds_entries_and_reports_what_existed(self, session_client, workspace):

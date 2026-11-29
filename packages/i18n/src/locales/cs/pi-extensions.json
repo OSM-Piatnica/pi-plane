@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Přidat vybrané",
           "button": "Přidat z katalogu",
-          "default_badge": "Výchozí",
           "in_workspace": "Už je v pracovním prostoru",
           "intro": "Hotové typy s ikonou, šablonou popisu a navrženými vlastnostmi. Typy, které pracovní prostor už má, se znovu nepřidávají; v pracovním prostoru je jeden typ Milník.",
           "no_properties": "Žádné navržené vlastnosti",

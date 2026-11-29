@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Añadir seleccionados",
           "button": "Añadir desde el catálogo",
-          "default_badge": "Predeterminado",
           "in_workspace": "Ya está en el espacio de trabajo",
           "intro": "Tipos listos para usar con icono, plantilla de descripción y propiedades sugeridas. Los tipos que el espacio de trabajo ya tiene no se añaden de nuevo; hay un tipo Hito por espacio de trabajo.",
           "no_properties": "Sin propiedades sugeridas",

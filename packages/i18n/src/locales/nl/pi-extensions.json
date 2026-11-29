@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Selectie toevoegen",
           "button": "Toevoegen uit catalogus",
-          "default_badge": "Standaard",
           "in_workspace": "Al in de werkruimte",
           "intro": "Kant-en-klare types met een pictogram, een beschrijvingssjabloon en voorgestelde eigenschappen. Types die de werkruimte al heeft, worden niet opnieuw toegevoegd; er is één Mijlpaal-type per werkruimte.",
           "no_properties": "Geen voorgestelde eigenschappen",

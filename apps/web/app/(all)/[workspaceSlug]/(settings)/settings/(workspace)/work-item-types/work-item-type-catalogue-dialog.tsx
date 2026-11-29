@@ -149,11 +149,6 @@ function CatalogueRow(props: TCatalogueRowProps) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-13 font-medium text-primary">
           <span>{entry.name}</span>
-          {entry.is_default ? (
-            <span className="rounded bg-surface-2 px-1.5 py-0.5 text-10 text-tertiary">
-              {t("workspace_settings.settings.work_item_types.catalogue.default_badge")}
-            </span>
-          ) : null}
           {entry.kind === "milestone" ? (
             <span className="rounded bg-surface-2 px-1.5 py-0.5 text-10 text-tertiary">
               {t("workspace_settings.settings.work_item_types.kinds.milestone")}

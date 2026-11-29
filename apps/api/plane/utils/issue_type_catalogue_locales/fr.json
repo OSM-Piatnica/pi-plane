@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Tâche",
+    "description": "Un travail à réaliser.",
+    "template": "<h3>Objectif</h3><p></p><h3>Critères d’achèvement</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bug",
+    "description": "Quelque chose qui ne fonctionne pas comme il le devrait.",
+    "template": "<h3>Résultat attendu</h3><p></p><h3>Résultat obtenu</h3><p></p>",
+    "properties": [
+      {
+        "title": "Gravité",
+        "options": ["Critique", "Majeure", "Mineure", "Triviale"]
+      },
+      {
+        "title": "Environnement",
+        "description": "Où cela se produit : système, version, navigateur"
+      },
+      {
+        "title": "Étapes pour reproduire"
+      }
+    ]
+  },
+  "story": {
+    "name": "Récit utilisateur",
+    "description": "Un besoin d’un utilisateur, raconté de son point de vue.",
+    "template": "<p>En tant que …, je veux …, afin de ….</p><h3>Critères d’acceptation</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Demande de modification",
+    "description": "Une demande de modification de quelque chose de convenu ou déjà livré.",
+    "template": "<h3>Modification proposée</h3><p></p><h3>Alternatives envisagées</h3><p></p>",
+    "properties": [
+      {
+        "title": "Motif",
+        "description": "Pourquoi la modification est nécessaire"
+      },
+      {
+        "title": "Impact",
+        "description": "Ce que la modification touche : périmètre, calendrier, coût"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Jalon",
+    "description": "Un point du calendrier. Le début et la fin tombent le même jour ; la date d’échéance est sa date limite.",
+    "template": "<h3>Ce qui doit être atteint à cette date</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

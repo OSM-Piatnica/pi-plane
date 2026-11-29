@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Tambah yang dipilih",
           "button": "Tambah dari katalog",
-          "default_badge": "Bawaan",
           "in_workspace": "Sudah ada di ruang kerja",
           "intro": "Tipe siap pakai dengan ikon, templat deskripsi, dan properti yang disarankan. Tipe yang sudah dimiliki ruang kerja tidak ditambahkan lagi; ada satu tipe Tonggak per ruang kerja.",
           "no_properties": "Tidak ada properti yang disarankan",

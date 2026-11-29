@@ -72,8 +72,6 @@ export type TIssuePropertyValuesMap = Record<string, unknown>;
 export type TIssueTypeCatalogueEntry = {
   key: string;
   kind: TIssueTypeKind;
-  /** Made the workspace's default type when it has none */
-  is_default: boolean;
   name: string;
   description: string;
   logo_props: TLogoProps;
