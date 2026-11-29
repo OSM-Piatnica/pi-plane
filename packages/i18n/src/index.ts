@@ -23,4 +23,9 @@ export { initPromise } from "./core";
 export { detectLanguage, getSystemLanguage } from "./core/detect-language";
 
 // Constants
-export { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from "./constants/language";
+export {
+  FALLBACK_LANGUAGE,
+  SUPPORTED_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  normalizeLanguageCode,
+} from "./constants/language";

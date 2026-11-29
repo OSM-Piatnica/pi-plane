@@ -9,7 +9,12 @@ import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import ICU from "i18next-icu";
 import resourcesToBackend from "i18next-resources-to-backend";
-import { SUPPORTED_LANGUAGES, FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY } from "../constants/language";
+import {
+  SUPPORTED_LANGUAGES,
+  FALLBACK_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  normalizeLanguageCode,
+} from "../constants/language";
 import { getSystemLanguage } from "./detect-language";
 import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
 
@@ -22,9 +27,13 @@ i18nInstance
   .use(initReactI18next)
   .use(resourcesToBackend((language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`)));
 
-// A saved choice wins; a browser that has none follows the system language.
+// A saved choice wins (a legacy code such as `ua` is read as its current one); a browser that has none follows the
+// system language.
+const savedLng = typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) : null;
 const initialLng =
-  typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) || getSystemLanguage() : FALLBACK_LANGUAGE;
+  typeof window !== "undefined"
+    ? (savedLng && normalizeLanguageCode(savedLng)) || getSystemLanguage()
+    : FALLBACK_LANGUAGE;
 
 export const initPromise = i18nInstance
   .init({

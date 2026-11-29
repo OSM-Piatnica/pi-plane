@@ -26,6 +26,7 @@ from plane.settings.storage import get_storage
 from plane.utils.exception_logger import log_exception
 from plane.utils.host import base_host
 from plane.utils.ip_address import get_client_ip
+from plane.utils.language_codes import normalize_language_code
 from plane.authentication.utils.password import is_password_strong
 
 from .error import AUTHENTICATION_ERROR_CODES, AuthenticationException
@@ -133,11 +134,11 @@ class Adapter:
         if not requested:
             requested = self.request.POST.get("language") if hasattr(self.request, "POST") else None
         if isinstance(requested, str) and 0 < len(requested) <= 10:
-            return requested
+            return normalize_language_code(requested)
 
         invite = WorkspaceMemberInvite.objects.filter(email=email).order_by("-created_at").first()
         if invite:
-            return invite.language
+            return normalize_language_code(invite.language)
 
         return "en"
 

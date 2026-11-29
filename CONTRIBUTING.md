@@ -135,6 +135,10 @@ packages/i18n/src/locales/
 
 English (`en`) is the source language and the fallback. Locale files are loaded at runtime by namespace (`packages/i18n/src/core/instance.ts`), so a new key goes into the namespace file that fits its feature area.
 
+#### Ukrainian is `uk`
+
+Ukrainian uses the ISO 639-1 code `uk` everywhere in Pi-Plane: the locale folder (`packages/i18n/src/locales/uk/`), the email strings (`apps/api/plane/email_locales/uk.json`), the work item type catalogue and the saved profile language. Upstream Plane uses `ua` (Ukraine's country code), so Pi-Plane diverges here: when porting an upstream change that touches `packages/i18n/src/locales/ua/`, apply it to `uk/`. The old code `ua` is still accepted as an alias wherever a language comes in (a choice saved in the browser, the profile and invite APIs, email and catalogue language resolution) and is read as `uk`; it is never offered or saved again. Migration `0169_ukrainian_language_code_uk` moved saved profile and invite languages from `ua` to `uk`.
+
 #### Nested structure
 
 To keep translations organized, we use a nested structure for keys. For example, in `work-item.json`:
