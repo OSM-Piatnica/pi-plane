@@ -67,7 +67,9 @@ export const getProcedureReferenceMultiSelectConfig = (
  * @returns A function that takes parameters and returns the filter config
  */
 export const getProcedureReferenceFilterConfig =
-  <P extends TFilterProperty>(key: P & TProcedureReferenceKey): TCreateFilterConfig<P, TCreateProcedureReferenceFilterParams> =>
+  <P extends TFilterProperty>(
+    key: P & TProcedureReferenceKey
+  ): TCreateFilterConfig<P, TCreateProcedureReferenceFilterParams> =>
   (params: TCreateProcedureReferenceFilterParams) =>
     createFilterConfig<P>({
       id: key,

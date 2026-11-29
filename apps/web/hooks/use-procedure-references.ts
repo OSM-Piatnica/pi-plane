@@ -34,9 +34,7 @@ export const useProcedureReferences = (
 ) => {
   const { data, isLoading } = useSWR<TProjectProcedureReferences>(
     enabled && workspaceSlug && projectId ? getProcedureReferencesKey(workspaceSlug, projectId) : null,
-    workspaceSlug && projectId
-      ? () => procedureReferenceService.listProjectReferences(workspaceSlug, projectId)
-      : null,
+    workspaceSlug && projectId ? () => procedureReferenceService.listProjectReferences(workspaceSlug, projectId) : null,
     { revalidateIfStale: false, revalidateOnFocus: false, shouldRetryOnError: false }
   );
   return { references: data?.references ?? EMPTY, isLoading };

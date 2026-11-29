@@ -52,5 +52,5 @@ export const getProcedureReferenceValues = (
     const value = reference?.[key]?.trim();
     if (value) values.add(value);
   }
-  return [...values].sort((a, b) => collator.compare(a, b));
+  return [...values].toSorted((a, b) => collator.compare(a, b));
 };

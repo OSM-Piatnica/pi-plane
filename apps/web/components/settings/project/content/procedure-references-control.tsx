@@ -40,7 +40,8 @@ const ProcedureDetailsForm = observer(function ProcedureDetailsForm(props: TProc
   const [url, setUrl] = useState(project.procedure_url ?? "");
   const [isSaving, setIsSaving] = useState(false);
   const isUrlValid = isValidProcedureUrl(url);
-  const isChanged = version.trim() !== (project.procedure_version ?? "") || url.trim() !== (project.procedure_url ?? "");
+  const isChanged =
+    version.trim() !== (project.procedure_version ?? "") || url.trim() !== (project.procedure_url ?? "");
 
   const handleSave = () => {
     if (!isUrlValid) return;
@@ -89,7 +90,13 @@ const ProcedureDetailsForm = observer(function ProcedureDetailsForm(props: TProc
         </label>
       </div>
       <div className="flex justify-end">
-        <Button variant="primary" size="sm" onClick={handleSave} disabled={!isChanged || !isUrlValid || isSaving}>
+        <Button
+          variant="primary"
+          size="sm"
+          stretch="auto"
+          onClick={handleSave}
+          disabled={!isChanged || !isUrlValid || isSaving}
+        >
           {t("save")}
         </Button>
       </div>

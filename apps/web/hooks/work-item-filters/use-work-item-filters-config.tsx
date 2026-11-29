@@ -111,7 +111,10 @@ const RACI_FILTER_KEYS: TWorkItemFilterProperty[] = [
 ];
 
 /** The procedure reference filters: the procedure step, then the form. */
-const PROCEDURE_REFERENCE_FILTER_KEYS: (TWorkItemFilterProperty & TProcedureReferenceKey)[] = ["procedure_ref", "form_ref"];
+const PROCEDURE_REFERENCE_FILTER_KEYS: (TWorkItemFilterProperty & TProcedureReferenceKey)[] = [
+  "procedure_ref",
+  "form_ref",
+];
 
 export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps): TWorkItemFiltersConfig => {
   const { allowedFilters, cycleIds, labelIds, memberIds, moduleIds, projectId, projectIds, stateIds, workspaceSlug } =
