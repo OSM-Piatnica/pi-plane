@@ -43,6 +43,57 @@ function LinkLine(props: { label: string; link: TFocusLink; who: string }) {
   );
 }
 
+/** The lines under a work item's name: what it waits for, who waits for it, when it starts or finishes */
+const FocusRowDetails = observer(function FocusRowDetails(props: {
+  sectionKey: TLiteHomeSectionKey;
+  row: TLiteHomeRow;
+}) {
+  const { sectionKey, row } = props;
+  const { issue } = row;
+  const { t } = useTranslation();
+  const { formatDate } = useLocalizedDates();
+  const assigneeNames = useAssigneeNames();
+
+  const lines: Record<TLiteHomeSectionKey, () => React.ReactNode[]> = {
+    now: () =>
+      row.startsLater && issue.start_date
+        ? [<span key="starts">{t("lite.row.starts", { date: formatDate(issue.start_date) })}</span>]
+        : [],
+    waiting_on_others: () =>
+      row.links.map((link) => (
+        <LinkLine
+          key={link.issue.id}
+          label={t(link.holds === "finish" ? "lite.row.finish_waits_for" : "lite.row.waits_for")}
+          link={link}
+          who={assigneeNames(link.issue)}
+        />
+      )),
+    waiting_on_me: () => {
+      const who = assigneeNames(issue);
+      return [
+        who ? <span key="who">{t("lite.row.for_person", { name: who })}</span> : null,
+        ...row.links.map((link) => (
+          <LinkLine key={link.issue.id} label={t("lite.row.held_up_by_mine")} link={link} who="" />
+        )),
+      ];
+    },
+    to_approve: () => [],
+    overdue: () =>
+      row.overdue.includes("finish") && issue.finish_date
+        ? [
+            <span key="finish" className="text-danger-primary">
+              {t("lite.row.planned_finish", { date: formatDate(issue.finish_date) })}
+            </span>,
+          ]
+        : [],
+  };
+  const details = lines[sectionKey]().filter(Boolean);
+  if (row.hiddenLinkCount > 0)
+    details.push(<span key="hidden">{t("lite.row.hidden_links", { count: row.hiddenLinkCount })}</span>);
+  if (details.length === 0) return null;
+  return <div className="flex min-w-0 flex-col text-12 text-tertiary">{details}</div>;
+});
+
 /**
  * One work item on the Lite home. A click opens the work item's peek view (the simple detail of step E3 is not
  * built yet); Ctrl or Cmd and click opens its page in a new tab.
@@ -54,7 +105,6 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
   const { formatDate } = useLocalizedDates();
   const { setPeekIssue } = useIssueDetail();
   const { getStateById } = useProjectState();
-  const assigneeNames = useAssigneeNames();
   const state = getStateById(issue.state_id);
 
   const href = generateWorkItemLink({
@@ -64,36 +114,6 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
     projectIdentifier: issue.project_identifier,
     sequenceId: issue.sequence_id,
   });
-
-  const details: React.ReactNode[] = [];
-  if (sectionKey === "now" && row.startsLater && issue.start_date)
-    details.push(<span key="starts">{t("lite.row.starts", { date: formatDate(issue.start_date) })}</span>);
-  if (sectionKey === "waiting_on_others")
-    row.links.forEach((link) =>
-      details.push(
-        <LinkLine
-          key={link.issue.id}
-          label={t(link.holds === "finish" ? "lite.row.finish_waits_for" : "lite.row.waits_for")}
-          link={link}
-          who={assigneeNames(link.issue)}
-        />
-      )
-    );
-  if (sectionKey === "waiting_on_me") {
-    const who = assigneeNames(issue);
-    if (who) details.push(<span key="who">{t("lite.row.for_person", { name: who })}</span>);
-    row.links.forEach((link) =>
-      details.push(<LinkLine key={link.issue.id} label={t("lite.row.held_up_by_mine")} link={link} who="" />)
-    );
-  }
-  if (row.hiddenLinkCount > 0)
-    details.push(<span key="hidden">{t("lite.row.hidden_links", { count: row.hiddenLinkCount })}</span>);
-  if (sectionKey === "overdue" && row.overdue.includes("finish") && issue.finish_date)
-    details.push(
-      <span key="finish" className="text-danger-primary">
-        {t("lite.row.planned_finish", { date: formatDate(issue.finish_date) })}
-      </span>
-    );
 
   const isDueOverdue = sectionKey === "overdue" && row.overdue.includes("due");
 
@@ -116,7 +136,7 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
             <span className="shrink-0 text-12 font-medium text-tertiary">{getFocusIssueKey(issue)}</span>
             <span className="min-w-0 text-13 break-words text-primary">{issue.name}</span>
           </div>
-          {details.length > 0 && <div className="flex min-w-0 flex-col text-12 text-tertiary">{details}</div>}
+          <FocusRowDetails sectionKey={sectionKey} row={row} />
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {issue.priority && issue.priority !== "none" && (
