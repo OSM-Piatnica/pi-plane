@@ -5,6 +5,7 @@
  */
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "@plane/i18n";
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
@@ -14,7 +15,7 @@ import { IconButton } from "@makeplane/propel/components/icon-button";
 import { CloseOutline, DownloadOutline, TwoColumnsOutline } from "@makeplane/propel/icons";
 import { DocumentPane } from "./document-pane";
 import { DocumentThumbnail } from "./document-thumbnail";
-import type { TDocumentOverlayRenderer, TDocumentSource } from "./types";
+import type { TDocumentFooterRenderer, TDocumentOverlayRenderer, TDocumentSource, TRenderedPage } from "./types";
 
 type TDocumentViewerModalProps = {
   isOpen: boolean;
@@ -22,8 +23,12 @@ type TDocumentViewerModalProps = {
   source: TDocumentSource;
   /** Other files that can be compared side by side with `source`, e.g. earlier versions. */
   compareCandidates?: TDocumentSource[];
-  /** Layer over the main page (annotations, C3). Compare panes never get it: they are read-only. */
+  /** Layer over the main page (annotations, C3). Compare panes get `renderCompareOverlay` instead. */
   renderOverlay?: TDocumentOverlayRenderer;
+  /** Content under the main page, with its page (the remarks and their tools, C3). */
+  renderFooter?: TDocumentFooterRenderer;
+  /** Read-only layer over a compare panel (the remarks of that version, C3). */
+  renderCompareOverlay?: (source: TDocumentSource, page: TRenderedPage) => ReactNode;
 };
 
 type TMode = { kind: "single" } | { kind: "pick" } | { kind: "compare"; other: TDocumentSource };
@@ -45,7 +50,7 @@ function SourceHeading(props: { source: TDocumentSource }) {
  * independent panels. Both panels render the original files.
  */
 export function DocumentViewerModal(props: TDocumentViewerModalProps) {
-  const { isOpen, onClose, source, compareCandidates = [], renderOverlay } = props;
+  const { isOpen, onClose, source, compareCandidates = [], renderOverlay, renderFooter, renderCompareOverlay } = props;
   const { t } = useTranslation();
   const [mode, setMode] = useState<TMode>({ kind: "single" });
   const candidates = compareCandidates.filter((candidate) => candidate.id !== source.id);
@@ -99,7 +104,7 @@ export function DocumentViewerModal(props: TDocumentViewerModalProps) {
 
           {mode.kind === "single" && (
             <div className="min-h-0 flex-1">
-              <DocumentPane key={source.id} source={source} renderOverlay={renderOverlay} />
+              <DocumentPane key={source.id} source={source} renderOverlay={renderOverlay} renderFooter={renderFooter} />
             </div>
           )}
 
@@ -133,7 +138,10 @@ export function DocumentViewerModal(props: TDocumentViewerModalProps) {
                     <SourceHeading source={panel} />
                   </div>
                   <div className="min-h-0 flex-1">
-                    <DocumentPane source={panel} />
+                    <DocumentPane
+                      source={panel}
+                      renderOverlay={renderCompareOverlay ? (page) => renderCompareOverlay(panel, page) : undefined}
+                    />
                   </div>
                 </div>
               ))}

@@ -77,6 +77,13 @@ export function noteRect(note: TAnnotationNote, viewport: TPdfViewportLike): num
   return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])];
 }
 
+/** The scale-1 viewport of every page the notes use, each page asked for once. */
+async function viewportsOf(pdf: TPdfDocumentLike, notes: { page: number }[]): Promise<Map<number, TPdfViewportLike>> {
+  const pages = [...new Set(notes.map((note) => note.page))];
+  const viewports = await Promise.all(pages.map(async (page) => (await pdf.getPage(page)).getViewport({ scale: 1 })));
+  return new Map(pages.map((page, index) => [page, viewports[index]]));
+}
+
 const subjectOf = (kind: TAnnotationNote["kind"]): string =>
   kind === "rect" ? RECT_SUBJECT : kind === "page" ? PAGE_SUBJECT : PIN_SUBJECT;
 
@@ -90,12 +97,13 @@ export async function serializeXFDF(
   version: { name: string },
   pdf: TPdfDocumentLike
 ): Promise<string> {
-  const annots: string[] = [];
-  for (const note of notes) {
+  for (const note of notes)
     if (!Number.isInteger(note.page) || note.page < 1 || note.page > pdf.numPages)
       throw new AnnotationExportError("page_out_of_range", "A remark points at a page the PDF does not have.");
-    // oxlint-disable-next-line no-await-in-loop -- the page check must come first; pdf.js caches pages
-    const viewport = (await pdf.getPage(note.page)).getViewport({ scale: 1 });
+  const viewports = await viewportsOf(pdf, notes);
+  const annots: string[] = [];
+  for (const note of notes) {
+    const viewport = viewports.get(note.page) as TPdfViewportLike;
     const rect = noteRect(note, viewport)
       .map((n) => Number(n.toFixed(6)))
       .join(",");
@@ -174,12 +182,18 @@ export async function decodeXFDF(
   Parser?: TXmlParserConstructor
 ): Promise<TParsedAnnotationNote[]> {
   const notes = parseXFDF(xmlText, Parser);
-  for (const note of notes) {
+  for (const note of notes)
     if (note.page > pdf.numPages)
       throw new AnnotationExportError("page_out_of_range", "The XFDF file points at a page the PDF does not have.");
-    // oxlint-disable-next-line no-await-in-loop -- the page check must come first; pdf.js caches pages
-    const v = (await pdf.getPage(note.page)).getViewport({ scale: 1 });
-    const r = v.convertToViewportRectangle(note.pdfRect ?? [0, 0, 0, 0]);
+  const viewports = await viewportsOf(pdf, notes);
+  for (const note of notes) {
+    const v = viewports.get(note.page) as TPdfViewportLike;
+    const pdfRect = note.pdfRect ?? [0, 0, 0, 0];
+    // The prototype's convertToViewportRectangle (gone in pdf.js 6) is these two corner conversions
+    const r = [
+      ...v.convertToViewportPoint(pdfRect[0], pdfRect[1]),
+      ...v.convertToViewportPoint(pdfRect[2], pdfRect[3]),
+    ];
     const x = Math.min(r[0], r[2]) / v.width;
     const y = Math.min(r[1], r[3]) / v.height;
     const w = Math.abs(r[2] - r[0]) / v.width;

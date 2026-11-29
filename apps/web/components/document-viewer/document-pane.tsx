@@ -12,7 +12,7 @@ import { DocumentPaneToolbar } from "./document-pane-toolbar";
 import type { TZoom } from "./document-pane-toolbar";
 import { clampPage, getFitScale } from "./helpers";
 import type { TSize } from "./helpers";
-import type { TDocumentOverlayRenderer, TDocumentSource, TRenderedPage } from "./types";
+import type { TDocumentFooterRenderer, TDocumentOverlayRenderer, TDocumentSource, TRenderedPage } from "./types";
 import { useLoadedDocument } from "./use-loaded-document";
 import type { TLoadedDocument } from "./use-loaded-document";
 import { useCtrlWheelZoom, usePdfPage, usePdfPageCanvas } from "./use-pdf-page";
@@ -21,6 +21,8 @@ type TDocumentPaneProps = {
   source: TDocumentSource;
   /** Renders over the page; annotations (C3) go here. */
   renderOverlay?: TDocumentOverlayRenderer;
+  /** Renders under the page, with the current page; the remarks of C3 go here. */
+  renderFooter?: TDocumentFooterRenderer;
 };
 
 const useElementSize = (element: HTMLElement | null): TSize => {
@@ -121,7 +123,7 @@ function DocumentStage(props: TDocumentStageProps) {
  * own page and zoom, so two of them compare independently.
  */
 export function DocumentPane(props: TDocumentPaneProps) {
-  const { source, renderOverlay } = props;
+  const { source, renderOverlay, renderFooter } = props;
   const { t } = useTranslation();
   const loaded = useLoadedDocument(source);
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
@@ -192,6 +194,7 @@ export function DocumentPane(props: TDocumentPaneProps) {
           {t(messageKey)}
         </p>
       )}
+      {renderFooter && !failed && ready && renderFooter({ page: currentPage, pageCount })}
     </section>
   );
 }

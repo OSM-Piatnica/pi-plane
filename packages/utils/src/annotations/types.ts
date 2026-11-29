@@ -48,7 +48,8 @@ export type TPdfViewportLike = {
   width: number;
   height: number;
   convertToPdfPoint: (x: number, y: number) => number[];
-  convertToViewportRectangle: (rect: number[]) => number[];
+  /** pdf.js 6 dropped `convertToViewportRectangle`; a rectangle is converted corner by corner. */
+  convertToViewportPoint: (x: number, y: number) => number[];
 };
 
 /** The part of a pdf.js `PDFDocumentProxy` the conversions need. */

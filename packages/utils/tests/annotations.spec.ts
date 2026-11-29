@@ -31,7 +31,7 @@ const viewport: TPdfViewportLike = {
   width: WIDTH,
   height: HEIGHT,
   convertToPdfPoint: (x, y) => [x, HEIGHT - y],
-  convertToViewportRectangle: (r) => [r[0], HEIGHT - r[1], r[2], HEIGHT - r[3]],
+  convertToViewportPoint: (x, y) => [x, HEIGHT - y],
 };
 
 const fakePdf = (numPages = 2, fingerprints: (string | null)[] = ["abc123", null]): TPdfDocumentLike => ({
