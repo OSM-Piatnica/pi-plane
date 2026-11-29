@@ -1084,13 +1084,13 @@
       "needs_default_type": "手順の参照をオンにするには、プロジェクトの既定の作業項目タイプを設定してください。",
       "title": "手順の参照"
     },
-    "form_ref": "帳票",
+    "form_ref": "様式",
     "header": {
       "open_document": "手順書を開く",
       "procedure": "手順",
       "version": "手順 {version}"
     },
-    "procedure_ref": "手順のステップ",
+    "procedure_ref": "手順の項目",
     "settings": {
       "save_error": "手順の詳細を保存できませんでした。",
       "saved": "手順の詳細を保存しました。",

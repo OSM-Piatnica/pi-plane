@@ -1090,7 +1090,7 @@
       "procedure": "Procedura",
       "version": "Procedura {version}"
     },
-    "procedure_ref": "Passo della procedura",
+    "procedure_ref": "Punto della procedura",
     "settings": {
       "save_error": "Impossibile salvare i dati della procedura.",
       "saved": "Dati della procedura salvati.",

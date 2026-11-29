@@ -1090,7 +1090,7 @@
       "procedure": "절차",
       "version": "절차 {version}"
     },
-    "procedure_ref": "절차 단계",
+    "procedure_ref": "절차 항목",
     "settings": {
       "save_error": "절차 정보를 저장하지 못했습니다.",
       "saved": "절차 정보를 저장했습니다.",

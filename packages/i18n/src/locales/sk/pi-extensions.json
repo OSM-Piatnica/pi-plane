@@ -1090,7 +1090,7 @@
       "procedure": "Postup",
       "version": "Postup {version}"
     },
-    "procedure_ref": "Krok postupu",
+    "procedure_ref": "Bod procedúry",
     "settings": {
       "save_error": "Údaje o postupe sa nepodarilo uložiť.",
       "saved": "Údaje o postupe boli uložené.",

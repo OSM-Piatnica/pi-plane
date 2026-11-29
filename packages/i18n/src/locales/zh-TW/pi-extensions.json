@@ -1090,7 +1090,7 @@
       "procedure": "程序",
       "version": "程序 {version}"
     },
-    "procedure_ref": "程序步驟",
+    "procedure_ref": "程序條款",
     "settings": {
       "save_error": "無法儲存程序詳細資料。",
       "saved": "程序詳細資料已儲存。",

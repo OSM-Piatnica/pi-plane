@@ -1090,7 +1090,7 @@
       "procedure": "Procedimento",
       "version": "Procedimento {version}"
     },
-    "procedure_ref": "Etapa do procedimento",
+    "procedure_ref": "Item do procedimento",
     "settings": {
       "save_error": "Não foi possível salvar os dados do procedimento.",
       "saved": "Dados do procedimento salvos.",

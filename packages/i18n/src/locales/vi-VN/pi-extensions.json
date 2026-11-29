@@ -1090,7 +1090,7 @@
       "procedure": "Quy trình",
       "version": "Quy trình {version}"
     },
-    "procedure_ref": "Bước quy trình",
+    "procedure_ref": "Mục quy trình",
     "settings": {
       "save_error": "Không thể lưu thông tin quy trình.",
       "saved": "Đã lưu thông tin quy trình.",

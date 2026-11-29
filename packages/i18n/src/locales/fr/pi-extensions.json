@@ -1090,7 +1090,7 @@
       "procedure": "Procédure",
       "version": "Procédure {version}"
     },
-    "procedure_ref": "Étape de procédure",
+    "procedure_ref": "Point de la procédure",
     "settings": {
       "save_error": "Impossible d'enregistrer les détails de la procédure.",
       "saved": "Détails de la procédure enregistrés.",

@@ -1090,7 +1090,7 @@
       "procedure": "Procedură",
       "version": "Procedura {version}"
     },
-    "procedure_ref": "Pas de procedură",
+    "procedure_ref": "Punct din procedură",
     "settings": {
       "save_error": "Datele procedurii nu au putut fi salvate.",
       "saved": "Datele procedurii au fost salvate.",

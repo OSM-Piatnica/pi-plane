@@ -1090,7 +1090,7 @@
       "procedure": "Prosedur",
       "version": "Prosedur {version}"
     },
-    "procedure_ref": "Langkah prosedur",
+    "procedure_ref": "Butir prosedur",
     "settings": {
       "save_error": "Tidak dapat menyimpan detail prosedur.",
       "saved": "Detail prosedur disimpan.",

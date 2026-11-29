@@ -1104,7 +1104,7 @@
       "procedure": "Procedura",
       "version": "Procedura {version}"
     },
-    "procedure_ref": "Krok procedury",
+    "procedure_ref": "Punkt procedury",
     "settings": {
       "save_error": "Nie udało się zapisać danych procedury.",
       "saved": "Zapisano dane procedury.",

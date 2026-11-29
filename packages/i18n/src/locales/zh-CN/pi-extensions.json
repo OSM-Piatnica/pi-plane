@@ -1090,7 +1090,7 @@
       "procedure": "规程",
       "version": "规程 {version}"
     },
-    "procedure_ref": "规程步骤",
+    "procedure_ref": "程序条款",
     "settings": {
       "save_error": "无法保存规程详情。",
       "saved": "规程详情已保存。",

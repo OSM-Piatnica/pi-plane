@@ -1090,7 +1090,7 @@
       "procedure": "Prosedür",
       "version": "Prosedür {version}"
     },
-    "procedure_ref": "Prosedür adımı",
+    "procedure_ref": "Prosedür maddesi",
     "settings": {
       "save_error": "Prosedür bilgileri kaydedilemedi.",
       "saved": "Prosedür bilgileri kaydedildi.",
