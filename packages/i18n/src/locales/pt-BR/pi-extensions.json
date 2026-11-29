@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Adicionar selecionados",
           "button": "Adicionar do catálogo",
-          "default_badge": "Padrão",
           "in_workspace": "Já está no espaço de trabalho",
           "intro": "Tipos prontos com ícone, modelo de descrição e propriedades sugeridas. Tipos que o espaço de trabalho já tem não são adicionados novamente; há um tipo Marco por espaço de trabalho.",
           "no_properties": "Nenhuma propriedade sugerida",

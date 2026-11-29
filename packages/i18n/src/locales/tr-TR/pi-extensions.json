@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Seçilenleri ekle",
           "button": "Katalogdan ekle",
-          "default_badge": "Varsayılan",
           "in_workspace": "Zaten çalışma alanında",
           "intro": "Simgesi, açıklama şablonu ve önerilen özellikleri olan hazır türler. Çalışma alanında zaten bulunan türler yeniden eklenmez; her çalışma alanında bir Kilometre taşı türü vardır.",
           "no_properties": "Önerilen özellik yok",

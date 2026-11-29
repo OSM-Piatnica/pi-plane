@@ -26,7 +26,7 @@ class Command(BaseCommand):
             "--language",
             choices=CATALOGUE_LANGUAGES,
             default="en",
-            help="Language of the names, descriptions, templates and properties (default: en)",
+            help="Language of the names, descriptions, templates and properties, as the web app codes it (default: en)",
         )
 
     def handle(self, *args, **options):

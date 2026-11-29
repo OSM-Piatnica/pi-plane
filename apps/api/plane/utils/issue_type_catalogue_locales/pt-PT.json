@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Tarefa",
+    "description": "Um trabalho a realizar.",
+    "template": "<h3>Objetivo</h3><p></p><h3>Critérios de conclusão</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Erro",
+    "description": "Algo que não funciona como devia.",
+    "template": "<h3>Resultado esperado</h3><p></p><h3>Resultado obtido</h3><p></p>",
+    "properties": [
+      {
+        "title": "Gravidade",
+        "options": ["Crítica", "Elevada", "Baixa", "Trivial"]
+      },
+      {
+        "title": "Ambiente",
+        "description": "Onde acontece: sistema, versão, navegador"
+      },
+      {
+        "title": "Passos para reproduzir"
+      }
+    ]
+  },
+  "story": {
+    "name": "História de utilizador",
+    "description": "Uma necessidade de um utilizador, contada do ponto de vista dele.",
+    "template": "<p>Como …, quero …, para que ….</p><h3>Critérios de aceitação</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Pedido de alteração",
+    "description": "Um pedido para alterar algo acordado ou já entregue.",
+    "template": "<h3>Alteração proposta</h3><p></p><h3>Alternativas consideradas</h3><p></p>",
+    "properties": [
+      {
+        "title": "Motivo",
+        "description": "Porque é necessária a alteração"
+      },
+      {
+        "title": "Impacto",
+        "description": "O que a alteração afeta: âmbito, calendário, custo"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Marco",
+    "description": "Um ponto no calendário. O início e a conclusão são no mesmo dia; a data de vencimento é o seu prazo.",
+    "template": "<h3>O que tem de estar cumprido até esta data</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

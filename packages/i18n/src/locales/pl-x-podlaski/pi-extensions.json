@@ -728,7 +728,6 @@
         "catalogue": {
           "add_selected": "Dodaj zaznaczone",
           "button": "Dodaj z katalogu",
-          "default_badge": "Domyślny",
           "in_workspace": "Jest już w obszarze roboczym",
           "intro": "Gotowe typy z ikoną, szablonem opisu i proponowanymi właściwościami. Typy, które obszar roboczy już ma, nie są dodawane drugi raz; w obszarze roboczym jest jeden typ Kamień milowy.",
           "no_properties": "Brak proponowanych właściwości",

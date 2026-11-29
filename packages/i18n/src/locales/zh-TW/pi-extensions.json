@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "新增所選",
           "button": "從目錄新增",
-          "default_badge": "預設",
           "in_workspace": "已在工作區中",
           "intro": "附有圖示、描述範本和建議屬性的現成類型。工作區已有的類型不會再次新增；每個工作區只有一個里程碑類型。",
           "no_properties": "沒有建議的屬性",

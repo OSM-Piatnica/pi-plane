@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "添加所选",
           "button": "从目录添加",
-          "default_badge": "默认",
           "in_workspace": "已在工作区中",
           "intro": "带有图标、描述模板和建议属性的现成类型。工作区已有的类型不会再次添加；每个工作区只有一个里程碑类型。",
           "no_properties": "没有建议的属性",

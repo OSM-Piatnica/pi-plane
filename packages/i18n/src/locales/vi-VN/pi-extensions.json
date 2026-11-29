@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Thêm mục đã chọn",
           "button": "Thêm từ danh mục",
-          "default_badge": "Mặc định",
           "in_workspace": "Đã có trong không gian làm việc",
           "intro": "Các loại có sẵn với biểu tượng, mẫu mô tả và thuộc tính gợi ý. Các loại không gian làm việc đã có sẽ không được thêm lại; mỗi không gian làm việc có một loại Cột mốc.",
           "no_properties": "Không có thuộc tính gợi ý",

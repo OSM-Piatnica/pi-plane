@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Aggiungi selezionati",
           "button": "Aggiungi dal catalogo",
-          "default_badge": "Predefinito",
           "in_workspace": "Già nello spazio di lavoro",
           "intro": "Tipi pronti con icona, modello di descrizione e proprietà suggerite. I tipi già presenti nello spazio di lavoro non vengono aggiunti di nuovo; c'è un solo tipo Traguardo per spazio di lavoro.",
           "no_properties": "Nessuna proprietà suggerita",

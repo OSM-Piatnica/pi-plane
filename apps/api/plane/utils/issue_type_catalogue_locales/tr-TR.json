@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Görev",
+    "description": "Yapılması gereken bir iş.",
+    "template": "<h3>Hedef</h3><p></p><h3>Tamamlanma kriterleri</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Hata",
+    "description": "Olması gerektiği gibi çalışmayan bir şey.",
+    "template": "<h3>Beklenen sonuç</h3><p></p><h3>Gerçekleşen sonuç</h3><p></p>",
+    "properties": [
+      {
+        "title": "Önem derecesi",
+        "options": ["Kritik", "Yüksek", "Düşük", "Önemsiz"]
+      },
+      {
+        "title": "Ortam",
+        "description": "Nerede oluyor: sistem, sürüm, tarayıcı"
+      },
+      {
+        "title": "Yeniden oluşturma adımları"
+      }
+    ]
+  },
+  "story": {
+    "name": "Kullanıcı hikâyesi",
+    "description": "Bir kullanıcının ihtiyacı, onun bakış açısından anlatılmış hâliyle.",
+    "template": "<p>Bir … olarak … istiyorum, böylece ….</p><h3>Kabul kriterleri</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Değişiklik talebi",
+    "description": "Üzerinde anlaşılmış ya da teslim edilmiş bir şeyi değiştirme talebi.",
+    "template": "<h3>Önerilen değişiklik</h3><p></p><h3>Değerlendirilen alternatifler</h3><p></p>",
+    "properties": [
+      {
+        "title": "Gerekçe",
+        "description": "Değişikliğin neden gerekli olduğu"
+      },
+      {
+        "title": "Etki",
+        "description": "Değişikliğin etkilediği alanlar: kapsam, takvim, maliyet"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Kilometre taşı",
+    "description": "Takvimdeki bir nokta. Başlangıç ve bitiş aynı gündür; son tarih, onun teslim süresidir.",
+    "template": "<h3>Bu tarihe kadar neyin gerçekleşmiş olması gerekir</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

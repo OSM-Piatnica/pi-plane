@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Pridať vybrané",
           "button": "Pridať z katalógu",
-          "default_badge": "Predvolený",
           "in_workspace": "Už je v pracovnom priestore",
           "intro": "Hotové typy s ikonou, šablónou popisu a navrhnutými vlastnosťami. Typy, ktoré pracovný priestor už má, sa znova nepridávajú; v pracovnom priestore je jeden typ Míľnik.",
           "no_properties": "Žiadne navrhnuté vlastnosti",

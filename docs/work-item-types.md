@@ -64,14 +64,16 @@ On the timeline a milestone is a diamond at its finish date, red when the finish
 
 ## Catalogue and description templates
 
-**Workspace settings → Work item types → Add from catalogue** offers ready-made types: Task (made the workspace's default type when it has none), Bug, Story, Change request and Milestone. Each brings an icon, a description, a description template and suggested custom properties (Bug: severity, environment, steps to reproduce; Change request: reason, impact). The catalogue is written in English and Polish; the dialog uses the app's language, and other languages get English. The added types are not linked to any project.
+**Workspace settings → Work item types → Add from catalogue** offers ready-made types: Task, Bug, Story, Change request and Milestone. Each brings an icon, a description, a description template and suggested custom properties (Bug: severity, environment, steps to reproduce; Change request: reason, impact). A catalogue type is an ordinary type: none becomes a default type, and each project chooses its default type in its own settings. The added types are not linked to any project.
+
+The catalogue is written in all 25 languages of the app and the dialog uses the app's language; a type's name is stored once, in the language it was added in. The texts are data files, one per language (`apps/api/plane/utils/issue_type_catalogue_locales/<language>.json`, named with the web app's locale codes), each with the structure of `en.json`: the same entries, properties and dropdown options in the same order, and the same HTML tags in the templates. Kind, icon and property types stay in `issue_type_catalogue.py`. Podlaski (`pl-x-podlaski`) uses the Polish texts; an unknown language gets English. A unit test checks every file against the English one.
 
 Adding an entry never makes a second type:
 
-- Task, Bug, Story and Change request are skipped when the workspace has a type with their name in either language;
+- Task, Bug, Story and Change request are skipped when the workspace has a type with their name in any of the catalogue's languages (case-insensitive); no name belongs to two entries;
 - Milestone is the workspace's system type of the `milestone` kind, the one `ensure_project_kind_type` links (one per workspace). When the workspace already has one, the catalogue fills in its empty icon, description and template and adds the suggested properties it lacks; what an admin set stays.
 
-The same is available to operators: `python manage.py seed_work_item_type_catalogue <workspace_slug> [--keys bug story] [--language pl]`.
+The same is available to operators: `python manage.py seed_work_item_type_catalogue <workspace_slug> [--keys bug story] [--language pl]`; `--language` takes any of the app's locale codes.
 
 Every type can have a **description template** (HTML, edited in the type form). The create form puts it into the description of a new work item when its type is chosen and the description is empty; switching to another type replaces a template nobody edited, and never replaces text a person wrote. The server sanitises the template like a work item description.
 

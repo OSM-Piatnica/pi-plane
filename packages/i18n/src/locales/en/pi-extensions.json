@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Add selected",
           "button": "Add from catalogue",
-          "default_badge": "Default",
           "in_workspace": "Already in the workspace",
           "intro": "Ready-made types with an icon, a description template and suggested properties. Types the workspace already has are not added again; there is one Milestone type per workspace.",
           "no_properties": "No suggested properties",

@@ -714,7 +714,6 @@
         "catalogue": {
           "add_selected": "Adaugă selecția",
           "button": "Adaugă din catalog",
-          "default_badge": "Implicit",
           "in_workspace": "Deja în spațiul de lucru",
           "intro": "Tipuri gata făcute cu pictogramă, șablon de descriere și proprietăți sugerate. Tipurile pe care spațiul de lucru le are deja nu sunt adăugate din nou; există un singur tip Etapă importantă per spațiu de lucru.",
           "no_properties": "Nicio proprietate sugerată",

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Nhiệm vụ",
+    "description": "Một phần việc cần thực hiện.",
+    "template": "<h3>Mục tiêu</h3><p></p><h3>Tiêu chí hoàn thành</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Lỗi",
+    "description": "Một điều gì đó không hoạt động như mong đợi.",
+    "template": "<h3>Kết quả mong đợi</h3><p></p><h3>Kết quả thực tế</h3><p></p>",
+    "properties": [
+      {
+        "title": "Mức độ nghiêm trọng",
+        "options": ["Nguy cấp", "Cao", "Thấp", "Không đáng kể"]
+      },
+      {
+        "title": "Môi trường",
+        "description": "Nơi xảy ra: hệ thống, phiên bản, trình duyệt"
+      },
+      {
+        "title": "Các bước tái hiện"
+      }
+    ]
+  },
+  "story": {
+    "name": "Câu chuyện người dùng",
+    "description": "Một nhu cầu của người dùng, được kể từ góc nhìn của họ.",
+    "template": "<p>Là …, tôi muốn …, để ….</p><h3>Tiêu chí chấp nhận</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Yêu cầu thay đổi",
+    "description": "Yêu cầu thay đổi một điều đã thống nhất hoặc đã bàn giao.",
+    "template": "<h3>Thay đổi đề xuất</h3><p></p><h3>Các phương án đã cân nhắc</h3><p></p>",
+    "properties": [
+      {
+        "title": "Lý do",
+        "description": "Vì sao cần thay đổi"
+      },
+      {
+        "title": "Tác động",
+        "description": "Những gì thay đổi ảnh hưởng đến: phạm vi, tiến độ, chi phí"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Cột mốc",
+    "description": "Một điểm trong lịch trình. Ngày bắt đầu và ngày kết thúc là cùng một ngày; ngày hết hạn là hạn chót của nó.",
+    "template": "<h3>Những gì phải đạt được trước ngày này</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}
