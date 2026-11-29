@@ -33,10 +33,12 @@ class IssueTypePropertySerializer(BaseSerializer):
             "options",
             "select_mode",
             "default_value",
+            "key",
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "sort_order", "created_at", "updated_at"]
+        # `key` is set by the feature that owns the property (procedure references), never by a client
+        read_only_fields = ["id", "sort_order", "key", "created_at", "updated_at"]
 
 
 LOGO_TEXT_MAX_LENGTH = 64

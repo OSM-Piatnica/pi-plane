@@ -11,6 +11,7 @@ from django_filters import FilterSet, filters
 
 from plane.db.models import Issue
 from plane.utils.group_filters import issue_group_q, resolve_for_request
+from plane.utils.procedure_references import procedure_reference_q
 from plane.utils.schedule_scope import critical_issue_ids
 from plane.utils.raci import issue_raci_q_for_request
 
@@ -177,6 +178,13 @@ class IssueFilterSet(BaseFilterSet):
 
     is_archived = filters.BooleanFilter(method="filter_is_archived")
 
+    # Procedure references: the text of the "Procedure step" or "Form" property of the work item's type
+    # (plane.utils.procedure_references)
+    procedure_ref = filters.CharFilter(method="filter_procedure_reference")
+    procedure_ref__in = CharInFilter(method="filter_procedure_reference", lookup_expr="in")
+    form_ref = filters.CharFilter(method="filter_procedure_reference")
+    form_ref__in = CharInFilter(method="filter_procedure_reference", lookup_expr="in")
+
     # On the critical path of the schedule analysis of the project (or module or cycle) the list is of; only
     # available in a list of one project
     is_critical = filters.BooleanFilter(method="filter_is_critical")
@@ -280,6 +288,11 @@ class IssueFilterSet(BaseFilterSet):
         role = None if key == "raci_department_id" else key[len("raci_") : -len("_id")]
         values = value if isinstance(value, (list, tuple)) else [value]
         return issue_raci_q_for_request(self.request, values, role)
+
+    def filter_procedure_reference(self, queryset, name, value):
+        """Filter by the procedure step or form a work item names (any of the values)"""
+        values = value if isinstance(value, (list, tuple)) else [value]
+        return procedure_reference_q(name.split("__")[0], values)
 
     def filter_cycle_id(self, queryset, name, value):
         """Filter by cycle ID, excluding soft deleted cycles"""

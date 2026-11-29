@@ -34,6 +34,9 @@ class IssueTypeProperty(BaseModel):
     options = models.JSONField(default=list, blank=True)
     select_mode = models.CharField(max_length=16, choices=SELECT_MODES, default="single")
     default_value = models.JSONField(null=True, blank=True)
+    # Set by code for a property a feature looks up (procedure references: `procedure_ref`, `form_ref`), so the
+    # title stays free to rename; empty for the properties people add
+    key = models.CharField(max_length=64, null=True, blank=True)
 
     class Meta:
         verbose_name = "Issue Type Property"
@@ -45,7 +48,12 @@ class IssueTypeProperty(BaseModel):
                 fields=["issue_type", "title"],
                 condition=Q(deleted_at__isnull=True),
                 name="issue_type_property_unique_title_per_type_not_deleted",
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["issue_type", "key"],
+                condition=Q(deleted_at__isnull=True, key__isnull=False),
+                name="issue_type_property_unique_key_per_type_not_deleted",
+            ),
         ]
 
     def save(self, *args, **kwargs):
