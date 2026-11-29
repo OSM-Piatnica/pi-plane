@@ -137,8 +137,10 @@ class TestCatalogueLocaleFiles:
         assert all(target in text_languages() for target in LANGUAGE_ALIASES.values())
 
     def test_the_languages_are_the_web_apps(self):
-        locales = Path(__file__).resolve().parents[6] / "packages" / "i18n" / "src" / "locales"
-        if not locales.is_dir():
+        # The API test container holds apps/api only, so the web app's locales are looked for above this file
+        candidates = (parent / "packages" / "i18n" / "src" / "locales" for parent in Path(__file__).resolve().parents)
+        locales = next((path for path in candidates if path.is_dir()), None)
+        if locales is None:
             pytest.skip("the web app's locales are not in this checkout")
         assert sorted(CATALOGUE_LANGUAGES) == sorted(path.name for path in locales.iterdir() if path.is_dir())
 
