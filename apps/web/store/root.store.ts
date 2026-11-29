@@ -40,6 +40,8 @@ import type { IProjectInboxStore } from "./inbox/project-inbox.store";
 import { ProjectInboxStore } from "./inbox/project-inbox.store";
 import type { IInitiativeStore } from "./initiative.store";
 import { InitiativeStore } from "./initiative.store";
+import type { ILiteStore } from "./lite.store";
+import { LiteStore } from "./lite.store";
 import type { IInstanceStore } from "./instance.store";
 import { InstanceStore } from "./instance.store";
 import type { IIssueRootStore } from "./issue/root.store";
@@ -112,6 +114,7 @@ export class RootStore {
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
   initiative: IInitiativeStore;
+  lite: ILiteStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -147,6 +150,7 @@ export class RootStore {
     this.timelineStore = new TimeLineStore(this);
     this.scheduleAnalysis = new ScheduleAnalysisStore();
     this.initiative = new InitiativeStore();
+    this.lite = new LiteStore();
   }
 
   resetOnSignOut() {
@@ -183,5 +187,6 @@ export class RootStore {
     this.powerK = new PowerKStore();
     this.scheduleAnalysis = new ScheduleAnalysisStore();
     this.initiative = new InitiativeStore();
+    this.lite = new LiteStore();
   }
 }

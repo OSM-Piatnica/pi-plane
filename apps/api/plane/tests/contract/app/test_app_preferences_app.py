@@ -41,8 +41,16 @@ def two_apps(monkeypatch):
 @pytest.mark.contract
 @pytest.mark.django_db
 class TestDefaultApp:
-    def test_projects_and_initiatives_are_known(self):
-        assert APP_RAIL_APP_KEYS == ("projects", "initiatives")
+    def test_projects_lite_and_initiatives_are_known(self):
+        assert APP_RAIL_APP_KEYS == ("projects", "lite", "initiatives")
+
+    def test_lite_is_accepted(self, session_client, workspace):
+        response = session_client.patch(
+            PROPERTIES_URL.format(slug=workspace.slug), {"default_app": "lite"}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data["default_app"] == "lite"
 
     def test_initiatives_is_accepted(self, session_client, workspace):
         response = session_client.patch(

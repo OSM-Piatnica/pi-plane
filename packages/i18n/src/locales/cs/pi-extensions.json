@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Přepnout na Projekty",
-      "initiatives": "Přepnout na Iniciativy"
+      "initiatives": "Přepnout na Iniciativy",
+      "lite": "Přepnout na Moje úkoly"
     },
     "apps": {
-      "initiatives": "Iniciativy"
+      "initiatives": "Iniciativy",
+      "lite": "Moje úkoly"
     }
   },
   "approve": "Schválit",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Oddělení dostávají role u pracovních položek (odpovědné, schvalující, konzultované, informované). Každý projekt to zapíná ve svých funkcích.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Moje úkoly",
+        "description": "Jednoduchá aplikace s vlastními pracovními položkami každého: co dělat teď, co čeká a co je po termínu."
       }
     }
   },
@@ -1077,5 +1083,49 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Přizpůsobit · {scale, number, percent}",
     "zoom_out": "Oddálit"
+  },
+  "lite": {
+    "refresh": "Obnovit",
+    "home": {
+      "title": "Dnes a dále",
+      "load_error": "Seznamy se nepodařilo načíst. Zkuste to později.",
+      "truncated": "Zobrazeno prvních {shown}.",
+      "empty": {
+        "title": "Teď pro vás nic není",
+        "description": "Zde se zobrazí otevřené pracovní položky přiřazené vám."
+      },
+      "sections": {
+        "now": {
+          "title": "Udělat teď",
+          "empty": "Nic, co byste teď mohli začít."
+        },
+        "waiting_on_others": {
+          "title": "Čekám na někoho",
+          "empty": "Žádná z vašich pracovních položek nečeká na někoho jiného."
+        },
+        "waiting_on_me": {
+          "title": "Někdo čeká na mě",
+          "empty": "Nikdo nečeká na vaši práci."
+        },
+        "to_approve": {
+          "title": "Ke schválení",
+          "empty": "Nic ke schválení."
+        },
+        "overdue": {
+          "title": "Po termínu",
+          "empty": "Nic není po termínu."
+        }
+      }
+    },
+    "row": {
+      "starts": "Začátek {date}",
+      "due": "Termín {date}",
+      "planned_finish": "Plánovaný konec {date} uplynul",
+      "waits_for": "Čeká na",
+      "finish_waits_for": "Konec čeká na",
+      "held_up_by_mine": "Zdržuje vaše položka",
+      "for_person": "Přiřazeno: {name}",
+      "hidden_links": "{count, plural, one {a # pracovní položka, kterou nevidíte} few {a # pracovní položky, které nevidíte} many {a # pracovní položky, které nevidíte} other {a # pracovních položek, které nevidíte}}"
+    }
   }
 }
