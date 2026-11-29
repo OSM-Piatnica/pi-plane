@@ -10,7 +10,8 @@ The lists, for one person in one workspace (or one project of it):
 * **next**: my open work items, those I can start first, then by ``start_date`` and ``finish_date``;
 * **blocked**: my open work items that a predecessor holds up, with the predecessors and who has them;
 * **waiting_on_us**: open work items of other people that one of my work items holds up;
-* **to_approve**: open work items on which one of my departments is the approver (RACI);
+* **to_approve**: open work items on which one of my departments is the approver (RACI), and the approval steps
+  of acceptances that are mine and can be approved now (C1);
 * **overdue**: my open work items whose due date (``target_date``) or planned finish (``finish_date``) has passed.
 
 "My work items" are those assigned to me, directly or through a group I belong to (a group counts the groups below
@@ -51,6 +52,7 @@ from django.db.models import BooleanField, Case, Exists, F, OuterRef, Q, Subquer
 from django.db.models.functions import Coalesce
 
 from plane.db.models import (
+    ApprovalStep,
     Issue,
     IssueAssignee,
     IssueGroupAssignee,
@@ -355,29 +357,46 @@ def focus(user, workspace, project_id=None, limit=DEFAULT_LIMIT):
 
 def _to_approve(user, workspace, scope, limit):
     """
-    Open work items on which one of my departments is the approver, with ``approver_department_ids`` (mine only).
+    Open work items I have to approve: those on which one of my departments is the approver (RACI), with
+    ``approver_department_ids`` (mine only), and the approval steps of acceptances (C1) that are mine and can be
+    approved now, with ``approval_step``.
 
-    Approval steps (workstream C) are not part of it yet. Empty, with ``department_ids`` empty, for a person without
-    a department; empty too while RACI is off for the workspace (``raci_enabled``).
+    The RACI part is empty for a person without a department (``department_ids`` empty) and while RACI is off for
+    the workspace (``raci_enabled``); the approval steps count either way. A step is available when the engine has
+    put its sub-item into a started state: unlocked, not paused by a request for corrections, not yet approved.
     """
     department_ids = department_ids_of(user, workspace.id)
     raci_enabled = workspace_raci_enabled(workspace)
     answer = {"department_ids": sorted(str(group_id) for group_id in department_ids), "raci_enabled": raci_enabled}
-    if not department_ids or not raci_enabled:
-        answer["to_approve"] = {"count": 0, "items": []}
-        return answer
 
-    rows = live_raci_rows().filter(workspace_id=workspace.id, group_id__in=list(department_ids), role=RaciRole.APPROVER)
-    items = scope.filter(pk__in=rows.values("issue_id")).order_by(
+    my_steps = ApprovalStep.objects.filter(
+        approver=user, workspace_id=workspace.id, issue__state__group="started", approval__deleted_at__isnull=True
+    )
+    wanted = Q(pk__in=my_steps.values("issue_id"))
+    rows = None
+    if department_ids and raci_enabled:
+        rows = live_raci_rows().filter(
+            workspace_id=workspace.id, group_id__in=list(department_ids), role=RaciRole.APPROVER
+        )
+        wanted |= Q(pk__in=rows.values("issue_id"))
+
+    items = scope.filter(wanted).order_by(
         F("target_date").asc(nulls_last=True), F("finish_date").asc(nulls_last=True), "sequence_id"
     )
     section = _section(items, limit)
+    shown_ids = [item["id"] for item in section["items"]]
     approvers = {}
-    for issue_id, group_id in rows.filter(issue_id__in=[item["id"] for item in section["items"]]).values_list(
-        "issue_id", "group_id"
-    ):
-        approvers.setdefault(issue_id, []).append(str(group_id))
+    if rows is not None:
+        for issue_id, group_id in rows.filter(issue_id__in=shown_ids).values_list("issue_id", "group_id"):
+            approvers.setdefault(issue_id, []).append(str(group_id))
+    steps = {
+        issue_id: {"step_id": str(step_id), "approval_issue_id": str(approval_issue_id), "name": name}
+        for issue_id, step_id, approval_issue_id, name in my_steps.filter(issue_id__in=shown_ids).values_list(
+            "issue_id", "id", "approval__issue_id", "name"
+        )
+    }
     for item in section["items"]:
         item["approver_department_ids"] = sorted(approvers.get(item["id"], []))
+        item["approval_step"] = steps.get(item["id"])
     answer["to_approve"] = section
     return answer

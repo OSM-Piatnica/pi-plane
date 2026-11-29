@@ -1,0 +1,85 @@
+# Acceptance
+
+An acceptance is a work item of the kind _approval_ that takes one document through approval, version after version. Each person who must approve it has a **step**, and a version is approved when every step has approved it. The rules are those of the Studio opakowań v5 prototype (sections "Workflow akceptacji" and "Równoległe i zawsze dostępne akceptacje" of its README). The server side is ported from its `dist/workflow.js` as `plane.utils.approval.engine`, which keeps the same function boundaries so the two can be compared.
+
+This page describes the API (roadmap step C1). The screens on the work item come with C4, and the annotations a request for corrections can point at come with C3.
+
+## Work items
+
+- The acceptance itself is a work item of the project's _approval_ type. Creating one, through the app or the public API, creates its acceptance with one step: **Akceptacja projektu** (**Approval** for a person whose language is not Polish). The step's approver is the first assignee, or else the person who creates the work item. It is sequential, restarted by a new version, and due when the work item is due. A work item created another way (an import, a draft) gets its acceptance the first time its approval endpoints are called.
+- Each step is a sub-item of the project's _review_ type, assigned to its approver. Its due date is the step's due date.
+- Both types are linked to the project when first needed (`ensure_project_kind_type`). A review work item cannot be created by hand (`400`, `WORK_ITEM_REVIEW_CREATED_BY_WORKFLOW`); it exists only as a step.
+- **The engine owns the state** of both. Setting the state of an approval or review work item by hand is refused with `400` and `WORK_ITEM_STATE_SYSTEM_MANAGED`. The engine moves them, with a state activity, to the project's default state when it is in the right group, otherwise to the first state of that group. A project without a state in a group the engine needs answers `409` with `state_group_missing`.
+
+| Acceptance status       | State group of the acceptance |     | Step status | State group of the step |
+| ----------------------- | ----------------------------- | --- | ----------- | ----------------------- |
+| `preparation`           | unstarted                     |     | `locked`    | unstarted               |
+| `in_approval`           | started                       |     | `paused`    | unstarted               |
+| `corrections_requested` | started                       |     | `available` | started                 |
+| `approved`              | completed                     |     | `approved`  | completed               |
+
+The status is `preparation` until the first version is added, then follows the latest version.
+
+## Who may do what
+
+- Everyone who can see the work item reads the acceptance.
+- The **owners** (the assignees of the acceptance work item, directly or through a group) and project admins change the workflow and add versions.
+- Only a step's approver approves it. An approver is an active member or guest of the project.
+- An owner, or the approver of a step that can be approved now, requests corrections.
+
+## The workflow
+
+A step has a name, an approver, an optional due date, an **unlock rule** and a **restart** switch:
+
+- `sequential` (the default): can be approved after every earlier step.
+- `custom`: after the steps in `depends_on`. With none, it can be approved from the start.
+- `always`: can be approved at any time. It is still required for the version to be approved.
+
+The workflow must keep at least one step, its conditions must name steps that are there, a step cannot wait for itself, and the conditions cannot form a cycle (a sequential step waits for all earlier ones, so it can close one too). A step others wait for cannot be removed until their conditions no longer name it. At most 50 steps.
+
+Each version keeps its own copy of the workflow. Changing the workflow changes the latest version only; older versions keep what they were approved under.
+
+- A change to the **order, names, approvers, unlock rules or conditions**, or a step added or removed, **resets** the approvals of the latest version: its decisions are cleared and it is back in approval. A reset also lifts a request for corrections, as in the prototype.
+- A change to **due dates** or **restart switches** keeps the decisions.
+
+The answer to a workflow change says `reset` (decisions were cleared) and `changed`.
+
+## Versions
+
+A version is a [document](document-store.md) version of the work item sent for approval. Every version of an acceptance is a version of the same document, newer than the one before, and its stored bytes must match what was uploaded.
+
+When a new version is added:
+
+- a step with **restart on** needs approval again;
+- a step with **restart off** keeps its approval from the previous version when its name, approver and unlock conditions are unchanged. The carried decision keeps its author, its date and the version it was given on (`source_version`), and says which version it was carried from (`carried_from_version`). A changed due date does not stop the carry.
+- a step not approved on the previous version needs approval;
+- when every step is carried, the new version is approved at once.
+
+Approvals are given on the latest version only. The conditions are checked again when the decision is saved: each write locks the acceptance, so two decisions on one acceptance take turns.
+
+## Requests for corrections
+
+A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters). Once annotations exist (C3), an open annotation on the version will do instead. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
+
+## API
+
+All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_id>/approval/`. A work item that is not an acceptance answers `404` with `not_an_approval`.
+
+| Method and path                  | What it does                                                                                                                                                                                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /`                          | the acceptance: status, latest version, steps with their status and decision, `available_step_ids`, `my_available_step_ids`, `can_configure`, `can_request_corrections`                                                                                                       |
+| `GET /workflow/`                 | the same                                                                                                                                                                                                                                                                      |
+| `PUT /workflow/`                 | replaces the workflow: `{"steps": [{"id"?, "name", "approver_id", "due_date"?, "unlock_mode"?, "depends_on"?, "restart_on_new_version"?}]}`. A step without `id` is new; a step left out is removed (its sub-item is deleted). `depends_on` takes ids, or `key`s of new steps |
+| `GET /versions/`                 | the versions, oldest first                                                                                                                                                                                                                                                    |
+| `POST /versions/`                | `{"document_version_id"}`: sends a document version for approval as the next version                                                                                                                                                                                          |
+| `GET /versions/<n>/`             | one version with its own workflow, decisions and requests for corrections                                                                                                                                                                                                     |
+| `POST /steps/<step_id>/approve/` | `{"version"?}`: approves a step on the latest version                                                                                                                                                                                                                         |
+| `POST /request-corrections/`     | `{"comment"}`: requests corrections on the latest version                                                                                                                                                                                                                     |
+| `GET /events/`                   | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested                                                                                                                                          |
+
+Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
+
+## Elsewhere
+
+- [Focus](focus.md): `to_approve` lists the steps that are mine and can be approved now.
+- [Duplicating projects](duplicating-projects.md): acceptances and their steps are not copied. The copy keeps the links to the approval and review types.
