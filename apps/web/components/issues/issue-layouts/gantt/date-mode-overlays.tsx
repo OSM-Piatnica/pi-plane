@@ -8,12 +8,44 @@ import { observer } from "mobx-react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import { renderFormattedDate } from "@plane/utils";
+import type { TIssue } from "@plane/types";
+import { GANTT_TIMELINE_TYPE } from "@plane/types";
 // helpers
+import { getScheduleAnalysisItem } from "@/helpers/schedule-analysis.helper";
 import type { TDateModeHints } from "@/helpers/work-item-date-mode.helper";
+import { getDateModeHints } from "@/helpers/work-item-date-mode.helper";
+// hooks
+import { useProjectState } from "@/hooks/store/use-project-state";
+import { useScheduleAnalysis } from "@/hooks/use-schedule-analysis";
+import { useTimeLineChart } from "@/hooks/use-timeline-chart";
 
 // grey stripes the other way round from a rolled-up bar (135deg), so the two stay apart
 export const EXTERNAL_WAIT_BACKGROUND =
   "repeating-linear-gradient(45deg, rgba(128, 128, 128, 0.45) 0 4px, transparent 4px 9px)";
+
+/**
+ * What the bar of a work item shows for its date mode, and the width of the window up to its due date. Nothing of the
+ * mode once the work item is completed or cancelled; the latest start only while the schedule analysis is loaded.
+ */
+export const useGanttDateModeOverlay = (
+  issueId: string,
+  issue: TIssue | undefined
+): { hints: TDateModeHints; dueWindowWidth: number | undefined } => {
+  const { getBlockById, getPositionFromDateOnGantt, currentViewData } = useTimeLineChart(GANTT_TIMELINE_TYPE.ISSUE);
+  const { getStateById } = useProjectState();
+  const { scheduleAnalysis } = useScheduleAnalysis();
+
+  const stateGroup = getStateById(issue?.state_id)?.group;
+  const isClosed = stateGroup === "completed" || stateGroup === "cancelled";
+  const hints = getDateModeHints(issue, getScheduleAnalysisItem(scheduleAnalysis, issueId), isClosed);
+  if (!hints.isStartEstimated || !issue?.target_date || !currentViewData) return { hints, dueWindowWidth: undefined };
+
+  // the window runs from the start of the bar to the end of the due date
+  const position = getBlockById(issueId)?.position;
+  const dueX = getPositionFromDateOnGantt(issue.target_date, 0);
+  if (dueX === undefined || !position) return { hints, dueWindowWidth: undefined };
+  return { hints, dueWindowWidth: dueX + currentViewData.data.dayWidth - position.marginLeft };
+};
 
 type Props = {
   hints: TDateModeHints;

@@ -21,13 +21,11 @@ import { getTimelineDatesText } from "@/components/gantt-chart/blocks/due-marker
 import { SIDEBAR_WIDTH_VAR } from "@/components/gantt-chart/constants";
 import { isBlockRolledUp } from "@/components/gantt-chart/views/helpers";
 // helpers
-import { getScheduleAnalysisItem, isWorkItemCritical } from "@/helpers/schedule-analysis.helper";
-import { getDateModeHints } from "@/helpers/work-item-date-mode.helper";
+import { isWorkItemCritical } from "@/helpers/schedule-analysis.helper";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useIssues } from "@/hooks/store/use-issues";
 import { useProject } from "@/hooks/store/use-project";
-import { useProjectState } from "@/hooks/store/use-project-state";
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 import useIssuePeekOverviewRedirection from "@/hooks/use-issue-peek-overview-redirection";
 import { usePlatformOS } from "@/hooks/use-platform-os";
@@ -38,7 +36,7 @@ import { IssueStats } from "@/components/issues/issue-layouts/issue-stats";
 // local imports
 import { WorkItemPreviewCard } from "../../preview-card";
 import { getBlockViewDetails } from "../utils";
-import { GanttDateModeOverlays } from "./date-mode-overlays";
+import { GanttDateModeOverlays, useGanttDateModeOverlay } from "./date-mode-overlays";
 import { GanttMilestoneMarker } from "./milestone-marker";
 import { useIssueGanttBarColor } from "./use-issue-gantt-bar-color";
 import { useMilestoneMarkerDates } from "./use-milestone-marker-dates";
@@ -65,15 +63,13 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
   // hooks
   const { isMobile } = usePlatformOS();
   const { handleRedirection } = useIssuePeekOverviewRedirection(isEpic);
-  const { getBlockById, getPositionFromDateOnGantt, currentViewData } = useTimeLineChart(GANTT_TIMELINE_TYPE.ISSUE);
-  const { getStateById } = useProjectState();
+  const { getBlockById } = useTimeLineChart(GANTT_TIMELINE_TYPE.ISSUE);
   const { isCriticalPathEnabled, scheduleAnalysis } = useScheduleAnalysis();
   const { t } = useTranslation();
 
   // derived values
   const issueDetails = getIssueById(issueId);
-  const block = getBlockById(issueId);
-  const isRolledUp = isBlockRolledUp(block);
+  const isRolledUp = isBlockRolledUp(getBlockById(issueId));
   const isCritical = isCriticalPathEnabled && isWorkItemCritical(scheduleAnalysis, issueId);
   const { barColor, backgroundImage } = useIssueGanttBarColor(workspaceSlug, issueDetails, colorBy);
 
@@ -89,22 +85,8 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
 
   const duration = findTotalDaysInRange(issueDetails?.start_date, issueDetails?.finish_date) || 0;
 
-  // date mode and external wait (SPEC-03); nothing of the mode once the work item is completed or cancelled
-  const stateGroup = getStateById(issueDetails?.state_id)?.group;
-  const dateModeHints = getDateModeHints(
-    issueDetails,
-    getScheduleAnalysisItem(scheduleAnalysis, issueId),
-    stateGroup === "completed" || stateGroup === "cancelled"
-  );
-  // the window of a work item whose due date is firm runs from its start to the end of the due date
-  const dueX =
-    dateModeHints.isStartEstimated && issueDetails?.target_date
-      ? getPositionFromDateOnGantt(issueDetails.target_date, 0)
-      : undefined;
-  const dueWindowWidth =
-    dueX !== undefined && block?.position && currentViewData
-      ? dueX + currentViewData.data.dayWidth - block.position.marginLeft
-      : undefined;
+  // date mode and external wait (SPEC-03)
+  const { hints: dateModeHints, dueWindowWidth } = useGanttDateModeOverlay(issueId, issueDetails);
 
   const hasStart = !!issueDetails?.start_date;
   const hasFinish = !!issueDetails?.finish_date;
