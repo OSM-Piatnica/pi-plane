@@ -528,7 +528,7 @@ class TestClosureSamplesNetwork:
 
 @pytest.mark.unit
 class TestLatestStartForDue:
-    """The latest start that meets the work item's own due date and its "needed by" date (SPEC-03 ``deadline_known``)."""
+    """The latest start that meets the own due date and the "needed by" date (SPEC-03 ``deadline_known``)."""
 
     def test_the_own_due_date_gives_the_latest_start(self):
         # B lasts 3 working days and is due on Friday 18 June: it has to start on Wednesday 16 June
