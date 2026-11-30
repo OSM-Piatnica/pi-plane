@@ -9,13 +9,17 @@ W odroznieniu od konektora Graph (sync_service.py), ktory KOPIUJE zadania do
 Microsoft 365, ten serwer niczego nie kopiuje: Copilot (albo inny klient MCP)
 wywoluje narzedzia, a serwer w tej samej chwili pyta REST API Plane.
 
-Domyslnie serwer jest TYLKO DO ODCZYTU. Po ustawieniu PLANE_MCP_ALLOW_WRITE=true dochodza zmiany
-zadan, zawsze dwuetapowo: narzedzie prepare_... (nic nie zmienia, zwraca pytanie do uzytkownika
-i kod potwierdzenia) -> uzytkownik potwierdza -> confirm_... (dopiero tu zmiana w Plane):
+Bez PLANE_WRITE_TOKEN serwer jest TYLKO DO ODCZYTU. Z drugim bot tokenem z God Mode ("Acts for the person
+(MCP)") i logowaniem Entra dochodza zmiany zadan, zawsze dwuetapowo: narzedzie prepare_... (nic nie zmienia,
+zwraca pytanie do uzytkownika i jednorazowy kod potwierdzenia) -> uzytkownik potwierdza -> confirm_... (dopiero
+tu zmiana w Plane):
   - status:                                 prepare_work_item_state_change -> confirm_work_item_state_change
   - nazwa, opis, priorytet, osoby, daty:    prepare_work_item_update       -> confirm_work_item_change
   - komentarz:                              prepare_work_item_comment      -> confirm_work_item_change
-Token API Plane musi miec prawo zapisu.
+  - nowe zadanie (lider projektu):          prepare_work_item_create       -> confirm_work_item_change
+  - usuniecie zadania (lider projektu):     prepare_work_item_delete       -> confirm_work_item_change
+Kazde zapytanie idzie w imieniu zalogowanej osoby (naglowek X-Plane-Act-As): Plane pokazuje jej tylko jej
+zadania (liderowi projektu takze nieprzypisane) i w historii zadania widac te osobe, nie bota.
 
 Uruchamianie:
   python plane_mcp_server.py                      # stdio (VS Code, Claude Desktop, MCP Inspector)
@@ -26,9 +30,13 @@ Zmienne srodowiskowe (plik .env):
   PLANE_SSL_CERT_PATH   - plik .pem z pelnym lancuchem certyfikatow serwera Plane (zalecane)
   PLANE_SSL_VERIFY      - "false" wylacza weryfikacje certyfikatu (tylko do testow!)
   PLANE_MCP_CACHE_TTL   - ile sekund trzymac pobrane zadania w pamieci (domyslnie 120)
-  PLANE_MCP_ALLOW_WRITE - "true" wlacza zmiane statusu zadan z potwierdzeniem (domyslnie false)
+  PLANE_WRITE_TOKEN     - drugi bot token z God Mode, "Acts for the person (MCP)"; wlacza zmiany z potwierdzeniem
+                          (tylko z MCP_AUTH_MODE=entra) i czytanie w imieniu osoby
   MCP_CONFIRM_SECRET    - klucz do podpisywania kodow potwierdzenia; wymagany przy kilku instancjach
-                          serwera (bez niego kazdy proces losuje wlasny klucz)
+                          serwera (bez niego kazdy proces losuje wlasny klucz). Kod dziala raz - w obrebie
+                          jednej instancji serwera.
+  MCP_DEV_ACT_AS        - TYLKO TESTY LOKALNE: e-mail osoby, w imieniu ktorej serwer dziala bez logowania
+                          (MCP_AUTH_MODE=none, stdio albo localhost), np. w MCP Inspectorze
 
   MCP_AUTH_MODE         - none | apikey | entra   (domyslnie none)
   MCP_API_KEY           - dla apikey: klient wysyla naglowek "Authorization: Bearer <klucz>"
@@ -129,8 +137,24 @@ VISIBILITY = _env("DEFAULT_ACL_TYPE", "precise").lower()
 if VISIBILITY not in ("precise", "project", "everyone"):
     sys.exit("DEFAULT_ACL_TYPE musi miec wartosc: precise, project albo everyone.")
 
-# Zmiana statusu zadan (z potwierdzeniem uzytkownika) - domyslnie wylaczona.
-ALLOW_WRITE = _env("PLANE_MCP_ALLOW_WRITE", "false").lower() in ("1", "true", "yes")
+# Zmiany zadan (zawsze z potwierdzeniem uzytkownika) ida drugim bot tokenem z God Mode, "Acts for the person
+# (MCP)": kazde zapytanie w imieniu osoby z naglowka X-Plane-Act-As, a Plane pokazuje i pozwala zmieniac tylko
+# jej zadania (lider projektu: tez nieprzypisane). Bez logowania Entra serwer nie wie, kto pyta - wtedy tylko czyta.
+PLANE_WRITE_TOKEN = _env("PLANE_WRITE_TOKEN")
+ACT_AS_HEADER = "X-Plane-Act-As"
+# Tylko do testow na wlasnym komputerze (MCP Inspector): e-mail osoby, w imieniu ktorej serwer dziala bez
+# logowania. Wylacznie z MCP_AUTH_MODE=none, w stdio albo na localhost (patrz main()).
+DEV_ACT_AS = _env("MCP_DEV_ACT_AS").lower()
+if DEV_ACT_AS and AUTH_MODE != "none":
+    sys.exit("MCP_DEV_ACT_AS dziala tylko z MCP_AUTH_MODE=none (testy lokalne). Usun go przy logowaniu Entra.")
+ALLOW_WRITE = bool(PLANE_WRITE_TOKEN) and (AUTH_MODE == "entra" or bool(DEV_ACT_AS))
+if PLANE_WRITE_TOKEN and not ALLOW_WRITE:
+    log.warning("PLANE_WRITE_TOKEN jest ustawiony, ale zmiany dzialaja tylko z MCP_AUTH_MODE=entra - serwer tylko czyta.")
+if _env("PLANE_MCP_ALLOW_WRITE"):
+    log.warning("PLANE_MCP_ALLOW_WRITE nie jest juz uzywany: zmiany wlacza PLANE_WRITE_TOKEN (bot token dla MCP).")
+if DEV_ACT_AS:
+    log.warning("MCP_DEV_ACT_AS=%s - TRYB TESTOWY: kazde wywolanie idzie w imieniu tej osoby, bez logowania.",
+                DEV_ACT_AS)
 
 
 # --------------------------------------------------------------------------- #
@@ -161,12 +185,19 @@ _session.headers["X-Api-Key"] = PLANE_API_TOKEN
 _session.verify = _ssl_verify()
 
 
+def _act_as_headers(email):
+    return {"X-Api-Key": PLANE_WRITE_TOKEN, ACT_AS_HEADER: email}
+
+
 def _get(path, params=None):
-    """GET do API Plane; ponawia przy limicie zapytan (429) i tlumaczy bledy na czytelne komunikaty."""
+    """GET do API Plane; ponawia przy limicie zapytan (429) i tlumaczy bledy na czytelne komunikaty.
+    Gdy wiadomo, kto pyta - bot tokenem dla MCP w imieniu tej osoby (Plane pokazuje wtedy tylko jej zadania)."""
     url = API_ROOT + path
+    reader = _reader_email()
+    headers = _act_as_headers(reader) if reader else None
     for attempt in range(4):
         try:
-            response = _session.get(url, params=params, timeout=30)
+            response = _session.get(url, params=params, headers=headers, timeout=30)
         except requests.exceptions.SSLError:
             raise PlaneError(
                 "Nie mozna zweryfikowac certyfikatu SSL serwera Plane. Ustaw PLANE_SSL_CERT_PATH "
@@ -201,6 +232,9 @@ def _get(path, params=None):
         404: "nie znaleziono zasobu w Plane",
         429: "przekroczono limit zapytan do API Plane - sprobuj za chwile",
     }
+    if reader:
+        hints[403] = "Plane nie pokazuje tego osobie " + reader
+        hints[404] = "nie ma takiego zadania albo nie jest przypisane do osoby " + reader
     raise PlaneError("Plane: HTTP " + str(response.status_code) + " - " + hints.get(response.status_code, "blad serwera"))
 
 
@@ -222,7 +256,14 @@ _cache = {}
 _cache_lock = threading.Lock()
 
 
+def _cache_key(key):
+    """Dane czytane w imieniu osoby trzymamy osobno dla kazdej osoby."""
+    reader = _reader_email()
+    return reader + "|" + key if reader else key
+
+
 def _cached(key, ttl, loader):
+    key = _cache_key(key)
     now = time.monotonic()
     with _cache_lock:
         hit = _cache.get(key)
@@ -354,7 +395,10 @@ def _is_unassigned(item, project_id):
 
 def _current_emails():
     """Adresy zalogowanego uzytkownika (tylko w trybie entra) wg Graph, po 'oid' z tokena; inaczej pusty zbior.
-    Nie ufamy adresom z samego tokena (preferred_username, upn, email moga sie zmieniac)."""
+    Nie ufamy adresom z samego tokena (preferred_username, upn, email moga sie zmieniac).
+    W trybie testowym (MCP_DEV_ACT_AS) - ten jeden adres."""
+    if DEV_ACT_AS:
+        return frozenset({DEV_ACT_AS})
     token = get_access_token()
     oid = token.claims.get("oid") if token and token.claims else None
     if not oid:
@@ -369,8 +413,29 @@ def _current_emails():
 def _current_user_id():
     """Niezmienny identyfikator zalogowanego uzytkownika (oid z tokena Entra) - do wiazania kodow potwierdzenia
     z osoba, ktora o nie poprosila; bez logowania pusty tekst."""
+    if DEV_ACT_AS:
+        return "dev:" + DEV_ACT_AS
     token = get_access_token()
     return str(token.claims.get("oid") or "") if token and token.claims else ""
+
+
+def _reader_email():
+    """E-mail osoby, w imieniu ktorej czytamy bot tokenem dla MCP, albo None (token tylko do odczytu).
+    Osoba z kilkoma adresami (aliasy w Graph): nie wiadomo, pod ktorym jest w Plane - czytamy tokenem tylko do
+    odczytu, a zadania filtruje serwer (DEFAULT_ACL_TYPE); zapis i tak idzie pod adresem z projektu (_me_in)."""
+    if not ALLOW_WRITE:
+        return None
+    emails = _current_emails()
+    return next(iter(emails)) if len(emails) == 1 else None
+
+
+def _reach_hint():
+    """Dlaczego zadania moze nie byc: osoba widzi tylko zadania przypisane do siebie (lider: tez nieprzypisane)."""
+    person = _reader_email()
+    if not person:
+        return ""
+    return (" Albo istnieje, ale nie jest przypisane do osoby, w ktorej imieniu dziala serwer (" + person
+            + "): widac tylko wlasne zadania, a lider projektu takze nieprzypisane.")
 
 
 def _me_in(project_id):
@@ -435,10 +500,13 @@ def _assignee_names(project_id, assignees):
     names = []
     for assignee in assignees or []:
         if isinstance(assignee, dict):
-            names.append(assignee.get("display_name") or assignee.get("email") or "")
+            # imie i nazwisko, jak pokazuje je Plane; bez nich nazwa wyswietlana albo e-mail
+            full = " ".join(p for p in (assignee.get("first_name"), assignee.get("last_name")) if p)
+            names.append(full or assignee.get("display_name") or assignee.get("email") or "")
         elif isinstance(assignee, str):
             try:
-                names.append(next((m["name"] for m in _members(project_id) if m["id"] == assignee), assignee))
+                names.append(next((m.get("full_name") or m["name"] for m in _members(project_id)
+                                   if m["id"] == assignee), assignee))
             except PlaneError:
                 names.append(assignee)
     return [n for n in names if n]
@@ -513,7 +581,8 @@ def _find_item(key):
         for item in _visible_items(project):
             if str(item.get("sequence_id")) == match.group(2):
                 return project, item
-        raise PlaneError("Nie znaleziono zadania " + key.upper() + " w projekcie " + _label(project) + ".")
+        raise PlaneError("Nie znaleziono zadania " + key.upper() + " w projekcie " + _label(project) + "."
+                         + _reach_hint())
     if _UUID_RE.match(key):
         for project in _visible_projects():
             try:
@@ -522,7 +591,7 @@ def _find_item(key):
                         return project, item
             except PlaneError:
                 continue
-        raise PlaneError("Nie znaleziono zadania o identyfikatorze " + key + ".")
+        raise PlaneError("Nie znaleziono zadania o identyfikatorze " + key + "." + _reach_hint())
     raise PlaneError("Podaj klucz zadania w postaci PROJEKT-NUMER (np. OSM-123) albo UUID zadania.")
 
 
@@ -700,7 +769,12 @@ def _confirm_secret():
 _CONFIRM_SECRET = _confirm_secret()
 
 
+_used_codes = {}   # numer kodu -> do kiedy pamietac; kod potwierdzenia dziala tylko raz
+_used_codes_lock = threading.Lock()
+
+
 def _sign(payload):
+    payload = dict(payload, n=os.urandom(8).hex())   # kazdy kod ma swoj numer: drugi raz go nie przyjmiemy
     body = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode().rstrip("=")
     mac = hmac.new(_CONFIRM_SECRET, body.encode(), hashlib.sha256).hexdigest()[:32]
     return body + "." + mac
@@ -723,47 +797,92 @@ def _unsign(token):
     return payload
 
 
-def _check_can_edit(project):
-    """W trybie entra: gosc projektu nie moze zmieniac zadan (tak jak w Plane)."""
-    if AUTH_MODE != "entra":
+def _use_code(payload):
+    """Kod potwierdzenia dziala tylko raz (inaczej ten sam komentarz moznaby dodac kilka razy). Zwraca funkcje,
+    ktora oddaje kod, gdy zapis sie nie udal - wtedy uzytkownik moze potwierdzic ponownie."""
+    now = time.time()
+    number = payload.get("n") or ""
+    with _used_codes_lock:
+        for old in [n for n, until in _used_codes.items() if until < now]:
+            del _used_codes[old]
+        if number in _used_codes:
+            raise PlaneError("Ten kod potwierdzenia zostal juz uzyty - zmiana jest zapisana. Aby zmienic cos jeszcze, "
+                             "wywolaj narzedzie prepare_... ponownie i zapytaj uzytkownika.")
+        _used_codes[number] = payload.get("x", now) + 60
+
+    def give_back():
+        with _used_codes_lock:
+            _used_codes.pop(number, None)
+    return give_back
+
+
+def _is_lead(project, me):
+    lead = project.get("project_lead")
+    return me is not None and str(lead.get("id") if isinstance(lead, dict) else lead) == str(me["id"])
+
+
+def _check_can_edit(project, lead_only=None):
+    """Gdy wiadomo, kto pyta (Entra albo tryb testowy): gosc projektu nie moze zmieniac zadan (tak jak w Plane),
+    a to, co bot token dla MCP pozwala tylko liderowi projektu ('lead_only' - co to jest), sprawdzamy juz przed
+    pytaniem uzytkownika. Plane i tak sprawdza to samo przy zapisie."""
+    if not _current_emails():
         return
     me = _me_in(project["id"])
     if me is None or me.get("role") == GUEST_ROLE:
         raise PlaneError("Nie masz uprawnien do zmiany zadan w projekcie " + _label(project) + ".")
+    if lead_only and not _is_lead(project, me):
+        raise PlaneError("Tylko lider projektu " + _label(project) + " moze " + lead_only + ". Ty mozesz zmieniac "
+                         "status, priorytet, opis i daty swoich zadan oraz je komentowac.")
+
+
+def _writer_headers(path):
+    """Naglowki zapisu: bot token dla MCP w imieniu osoby - pod adresem, ktory ma w tym projekcie."""
+    if not ALLOW_WRITE:
+        raise PlaneError("Ten serwer MCP tylko czyta (brak PLANE_WRITE_TOKEN albo logowania).")
+    match = re.match(r"^/projects/([^/]+)/", path)
+    me = _me_in(match.group(1)) if match else None
+    if me is None:
+        raise PlaneError("Nie wiadomo, kim jestes w tym projekcie Plane - zmiany wymagaja zalogowania.")
+    return _act_as_headers(me["email"])
+
+
+def _write(method, path, body=None):
+    """Zapis do API Plane (bez ponawiania - ma sie wykonac co najwyzej raz) w imieniu zalogowanej osoby."""
+    headers = _writer_headers(path)
+    try:
+        response = _session.request(method, API_ROOT + path, json=body, headers=headers, timeout=30)
+    except requests.exceptions.RequestException as e:
+        raise PlaneError("Brak polaczenia z Plane (" + type(e).__name__ + ") - nic NIE zostalo zapisane.")
+    if response.status_code == 204:
+        return None
+    if response.status_code in (200, 201):
+        return response.json()
+    hints = {
+        401: "bot token dla MCP jest nieprawidlowy albo wygasl",
+        403: "Plane nie pozwala tej osobie na te zmiane",
+        404: "nie ma takiego zadania albo nie jest przypisane do tej osoby",
+    }
+    detail = ""
+    try:
+        data = response.json()
+        detail = str(data.get("detail") or data.get("error") or "")[:300] if isinstance(data, dict) else ""
+    except ValueError:
+        pass
+    raise PlaneError("Plane: HTTP " + str(response.status_code) + " - "
+                     + hints.get(response.status_code, response.text[:200])
+                     + (" (" + detail + ")" if detail else "") + ". Nic NIE zostalo zapisane.")
 
 
 def _patch(path, body):
-    """PATCH do API Plane (bez ponawiania - zmiana ma sie wykonac co najwyzej raz)."""
-    try:
-        response = _session.patch(API_ROOT + path, json=body, timeout=30)
-    except requests.exceptions.RequestException as e:
-        raise PlaneError("Brak polaczenia z Plane (" + type(e).__name__ + ") - status NIE zostal zmieniony.")
-    if response.status_code in (200, 201):
-        return response.json()
-    hints = {
-        401: "token API Plane jest nieprawidlowy albo wygasl",
-        403: "token API Plane nie ma uprawnien do zmiany zadan (np. token tylko do odczytu)",
-        404: "nie znaleziono zadania w Plane",
-    }
-    raise PlaneError("Plane: HTTP " + str(response.status_code) + " - "
-                     + hints.get(response.status_code, response.text[:200]) + ". Status NIE zostal zmieniony.")
+    return _write("PATCH", path, body)
 
 
 def _post(path, body):
-    """POST do API Plane (bez ponawiania - ma sie wykonac co najwyzej raz)."""
-    try:
-        response = _session.post(API_ROOT + path, json=body, timeout=30)
-    except requests.exceptions.RequestException as e:
-        raise PlaneError("Brak polaczenia z Plane (" + type(e).__name__ + ") - nic NIE zostalo zapisane.")
-    if response.status_code in (200, 201):
-        return response.json()
-    hints = {
-        401: "token API Plane jest nieprawidlowy albo wygasl",
-        403: "token API Plane nie ma uprawnien do zapisu",
-        404: "nie znaleziono zadania w Plane",
-    }
-    raise PlaneError("Plane: HTTP " + str(response.status_code) + " - "
-                     + hints.get(response.status_code, response.text[:200]) + ". Nic NIE zostalo zapisane.")
+    return _write("POST", path, body)
+
+
+def _delete(path):
+    return _write("DELETE", path)
 
 
 MAX_DESCRIPTION_INPUT = 20000
@@ -827,7 +946,29 @@ def _people_text(project_id, ids):
 
 def _drop_items_cache(project_id):
     with _cache_lock:
-        _cache.pop("items:" + project_id, None)
+        _cache.pop(_cache_key("items:" + project_id), None)
+
+
+def _people_refs(value):
+    """Osoby z tekstu 'Anna Nowak, bartek@x.pl; me' (albo listy). 'nikt'/'none' = nikt ([]); puste = bez zmian."""
+    if value is None:
+        return None
+    refs = value if isinstance(value, list) else re.split(r"[,;\n]+", str(value))
+    refs = [str(r).strip() for r in refs if str(r).strip()]
+    if not refs and not isinstance(value, list):
+        return None
+    if len(refs) == 1 and _fold(refs[0]) in _UNASSIGNED_WORDS:
+        return []
+    return refs
+
+
+def _blank(value):
+    """Puste pole (np. niewypelnione w MCP Inspectorze) znaczy 'bez zmian', nie 'wyczysc'."""
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def _text_hash(text):
+    return hashlib.sha256((text or "").encode()).hexdigest()[:16]
 
 
 # --------------------------------------------------------------------------- #
@@ -848,15 +989,17 @@ INSTRUCTIONS = (
     "Filters and status names may be given in any of these languages."
 )
 WRITE_INSTRUCTIONS = (
-    " Changing a work item (status, name, description, priority, assignees, dates) or adding a comment is a "
-    "two-step action that needs the user's explicit consent. For the status: "
-    "call prepare_work_item_state_change, show its 'question' to the user (in the user's language; the server "
-    "writes it in Polish, so translate it and name the states as Plane does in that language) and wait; call "
-    "confirm_work_item_state_change only after the user answers yes (in any language), then report its "
-    "'message' in the user's language. "
-    "For the name, description, priority, assignees and dates: prepare_work_item_update; for a comment: "
-    "prepare_work_item_comment; then show the 'question' the same way, wait for a yes and call "
-    "confirm_work_item_change with the confirmation_token. "
+    " Every change in Plane is a two-step action that needs the user's explicit consent, and it is made as the "
+    "signed-in user: Plane shows each person only the work items assigned to them (the project lead also the "
+    "unassigned ones). Everybody may change the status, priority, description and dates of their own work items "
+    "and comment on them; only the project lead may rename them, change the assignees, create and delete work "
+    "items. For the status: prepare_work_item_state_change; for the name, description, priority, assignees and "
+    "dates: prepare_work_item_update; for a comment: prepare_work_item_comment; to create: "
+    "prepare_work_item_create; to delete: prepare_work_item_delete. Show the returned 'question' to the user "
+    "(in the user's language; the server writes it in Polish, so translate it and name states and priorities as "
+    "Plane does in that language) and wait. Only after the user answers yes (in any language) call "
+    "confirm_work_item_state_change (status) or confirm_work_item_change (everything else) with the "
+    "confirmation_token, then report its 'message' in the user's language. A confirmation_token works once. "
     "If the user declines or says something else, do not confirm."
 )
 
@@ -1044,13 +1187,23 @@ def build_server(token_verifier=None, auth=None):
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(request: Request):
-        return JSONResponse({"status": "ok", "auth": AUTH_MODE})
+        return JSONResponse({"status": "ok", "auth": AUTH_MODE, "writes": ALLOW_WRITE})
 
     return mcp
 
 
 PREPARE = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
-CONFIRM = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
+# confirm_work_item_change zapisuje, tworzy i usuwa; kod potwierdzenia dziala tylko raz
+CONFIRM = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=False, open_world_hint=True)
+
+NEXT_STEP = ("Show 'question' to the user in the language they write in (it is given in Polish; translate it, "
+             "keeping titles, comments and descriptions as written) and wait. Only if the user says yes, call "
+             "{confirm} with this confirmation_token. If not, do nothing.")
+
+
+def _question(text, **extra):
+    """Odpowiedz kroku 1: pytanie do uzytkownika i kod potwierdzenia."""
+    return {"confirmation_required": True, "question": text, **extra, "expires_in_seconds": CONFIRM_TTL}
 
 
 def register_write_tools(mcp):
@@ -1058,8 +1211,8 @@ def register_write_tools(mcp):
     def prepare_work_item_state_change(key: str, new_state: str) -> dict:
         """STEP 1 of 2 for changing a work item's status. Changes NOTHING - it only checks the request and
         returns a confirmation question plus a confirmation_token.
-        'key' is the work item key (e.g. 'OSM-123'), UUID or exact title; 'new_state' is a state name from
-        the project (e.g. 'Done') or a plain word such as 'zrobione', 'gotowe', 'w toku', 'do zrobienia', 'anulowane'.
+        'key' is the work item key (e.g. 'OSM-123'), UUID or exact title; 'new_state' is a state name in any
+        Plane language (e.g. 'Done', 'Gotowe') or a plain word such as 'zrobione', 'w toku', 'do zrobienia'.
         After calling this tool you MUST show the 'question' to the user and stop. Call
         confirm_work_item_state_change only after the user explicitly answers yes in a new message."""
         proj, item = _find_item_by_key_or_title(key)
@@ -1075,25 +1228,16 @@ def register_write_tools(mcp):
                     "message": "Zadanie " + item_key + " „" + title + "” ma już status „" + current_pl + "”. Nic nie zmieniam."}
         token = _sign({"p": proj["id"], "i": item["id"], "f": current_id, "t": target["id"],
                        "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
-        return {
-            "confirmation_required": True,
-            "question": "Czy chcesz, abym zmienił status zadania " + item_key + " „" + title + "” z „"
-                        + current_pl + "” na „" + target_pl + "”?",
-            "key": item_key,
-            "title": title,
-            "project": proj.get("name"),
-            "current_state": current_name,
-            "new_state": target.get("name"),
-            "current_state_labels": state_labels(current_name),
-            "new_state_labels": state_labels(target.get("name")),
-            "url": _summary(proj, item)["url"],
-            "confirmation_token": token,
-            "expires_in_seconds": CONFIRM_TTL,
-            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
-                         "translate it, naming the states as in current_state_labels / new_state_labels for "
-                         "that language) and wait. Only if the user says yes, call "
-                         "confirm_work_item_state_change with this confirmation_token. If not, do nothing.",
-        }
+        return _question(
+            "Czy chcesz, abym zmienił status zadania " + item_key + " „" + title + "” z „" + current_pl
+            + "” na „" + target_pl + "”?",
+            key=item_key, title=title, project=proj.get("name"), current_state=current_name,
+            new_state=target.get("name"), current_state_labels=state_labels(current_name),
+            new_state_labels=state_labels(target.get("name")), url=_summary(proj, item)["url"],
+            confirmation_token=token,
+            next_step=NEXT_STEP.format(confirm="confirm_work_item_state_change")
+            + " Name the states as in current_state_labels / new_state_labels for that language.",
+        )
 
     @mcp.tool(title="Confirm Plane work item status change", annotations=CONFIRM)
     def confirm_work_item_state_change(confirmation_token: str) -> dict:
@@ -1101,6 +1245,8 @@ def register_write_tools(mcp):
         Call it ONLY after the user has explicitly confirmed the question from step 1 (e.g. 'tak').
         Never call it in the same turn as step 1 and never without the user's answer."""
         payload = _unsign(confirmation_token)
+        if payload.get("k"):
+            raise PlaneError("Ten kod potwierdzenia nie dotyczy statusu - uzyj confirm_work_item_change.")
         proj = next((p for p in _visible_projects() if p["id"] == payload["p"]), None)
         if proj is None:
             raise PlaneError("Nie masz juz dostepu do projektu tego zadania.")
@@ -1118,8 +1264,13 @@ def register_write_tools(mcp):
             raise PlaneError("Status zadania " + item_key + " zmienil sie w miedzyczasie (teraz: '"
                              + str(_state_name(proj["id"], item.get("state"))) + "'). Nic nie zmieniono - "
                              "zapytaj uzytkownika ponownie (prepare_work_item_state_change).")
+        give_back = _use_code(payload)
         before = _state_name(proj["id"], item.get("state"))
-        _patch(path, {"state": payload["t"]})
+        try:
+            _patch(path, {"state": payload["t"]})
+        except PlaneError:
+            give_back()
+            raise
         _drop_items_cache(proj["id"])
         after_item = _get(path, {"expand": "state"})
         after = _state_name(proj["id"], after_item.get("state"))
@@ -1138,48 +1289,54 @@ def register_write_tools(mcp):
                        + after_pl + "”.",
         }
 
-
     @mcp.tool(title="Prepare Plane work item update", annotations=PREPARE)
     def prepare_work_item_update(
         key: str,
         title: str | None = None,
         description: str | None = None,
         priority: str | None = None,
-        assignees: list[str] | None = None,
-        add_assignees: list[str] | None = None,
-        remove_assignees: list[str] | None = None,
+        assignees: str | None = None,
+        add_assignees: str | None = None,
+        remove_assignees: str | None = None,
         start_date: str | None = None,
         target_date: str | None = None,
     ) -> dict:
         """STEP 1 of 2 for changing a work item's name, description, priority, assignees or dates. Changes NOTHING -
         it checks the request and returns a confirmation question plus a confirmation_token.
-        'key' e.g. 'OSM-123' (or UUID / exact title). Give only what should change:
-        title - the new name; description - the new description as plain text (replaces the old one);
-        priority - urgent/high/medium/low/none in any Plane language (wysoki, alta, hoch...);
-        assignees - the full new list of people (names, surnames or e-mails; [] removes everyone);
-        add_assignees / remove_assignees - people to add or remove, keeping the others;
-        start_date / target_date - e.g. 2026-12-31 or 31.12.2026, 'none' removes the date.
+        'key' e.g. 'OSM-123' (or UUID / exact title). Give only what should change; an empty field changes nothing.
+        Everybody may change the priority, description and dates of their own work items; only the project lead
+        may change the title and the assignees.
+        title - the new name; description - the new description as plain text (replaces the old one; 'brak'
+        removes it); priority - in any Plane language (urgent/high/medium/low/none, 'wysoki', 'pilny', 'alta'...);
+        assignees - the full new list of people: names, surnames or e-mails separated by commas ('me' for the user,
+        'nikt' / 'none' removes everyone); add_assignees / remove_assignees - people to add or remove, keeping the
+        others; start_date / target_date - e.g. 2026-12-31 or 31.12.2026, 'brak' / 'none' removes the date.
         To change the status use prepare_work_item_state_change.
         After calling this tool you MUST show the 'question' to the user and stop. Call confirm_work_item_change
         only after the user explicitly answers yes in a new message."""
         proj, item = _find_item_by_key_or_title(key)
-        _check_can_edit(proj)
+        people = [_people_refs(v) for v in (assignees, add_assignees, remove_assignees)]
+        changes_lead_fields = not _blank(title) or any(p is not None for p in people)
+        _check_can_edit(proj, lead_only="zmieniac nazwy zadan i przypisanych osob" if changes_lead_fields else None)
         item = _get("/projects/" + proj["id"] + "/work-items/" + item["id"] + "/") or item
         body, before, lines = {}, {}, []
 
-        if title is not None and title.strip() and title.strip() != (item.get("name") or ""):
+        if not _blank(title) and title.strip() != (item.get("name") or ""):
             body["name"] = title.strip()[:255]
             before["name"] = item.get("name") or ""
             lines.append("nazwę: „" + before["name"] + "” → „" + body["name"] + "”")
-        if description is not None:
+        if not _blank(description):
             if len(description) > MAX_DESCRIPTION_INPUT:
                 raise PlaneError("Opis jest za dlugi (" + str(len(description)) + " znakow, najwiecej "
                                  + str(MAX_DESCRIPTION_INPUT) + ").")
-            body["description_html"] = _text_to_html(description)
+            remove = _fold(description) in _CLEAR_WORDS
+            body["description_html"] = "<p></p>" if remove else _text_to_html(description)
+            # opis zmieniony w Plane miedzy pytaniem a potwierdzeniem - nie nadpisujemy go bez pytania
+            before["description"] = _text_hash(item.get("description_html"))
             preview = description.strip().replace("\n", " ")
-            lines.append("opis na: „" + (preview[:300] + ("…" if len(preview) > 300 else "")) + "”" if preview
-                         else "opis: usunięcie opisu")
-        if priority is not None and priority.strip():
+            lines.append("opis: usunięcie opisu" if remove
+                         else "opis na: „" + preview[:300] + ("…" if len(preview) > 300 else "") + "”")
+        if not _blank(priority):
             new_priority = _priority_key(priority)
             if new_priority != (item.get("priority") or "none"):
                 body["priority"] = new_priority
@@ -1187,13 +1344,14 @@ def register_write_tools(mcp):
                 lines.append("priorytet: " + _pl(priority_labels(before["priority"])) + " → "
                              + _pl(priority_labels(new_priority)))
         current = _assignee_ids(item)
-        if assignees is not None or add_assignees or remove_assignees:
-            new = [_person_id(proj, ref) for ref in assignees] if assignees is not None else list(current)
-            for ref in add_assignees or []:
+        full, add, remove_people = people
+        if full is not None or add or remove_people:
+            new = [_person_id(proj, ref) for ref in full] if full is not None else list(current)
+            for ref in add or []:
                 person = _person_id(proj, ref)
                 if person not in new:
                     new.append(person)
-            removed = {_person_id(proj, ref) for ref in remove_assignees or []}
+            removed = {_person_id(proj, ref) for ref in remove_people or []}
             new = [p for p in dict.fromkeys(new) if p not in removed]
             if sorted(new) != sorted(current):
                 body["assignees"] = new
@@ -1202,7 +1360,7 @@ def register_write_tools(mcp):
                              + _people_text(proj["id"], new))
         for field, value, label in (("start_date", start_date, "datę rozpoczęcia"),
                                     ("target_date", target_date, "termin")):
-            if value is None:
+            if _blank(value):
                 continue
             new_date = _parse_date(value, field)
             if new_date != item.get(field):
@@ -1221,20 +1379,11 @@ def register_write_tools(mcp):
                                "podane wartosci sa takie same jak obecne."}
         token = _sign({"k": "update", "p": proj["id"], "i": item["id"], "b": body, "h": before,
                        "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
-        return {
-            "confirmation_required": True,
-            "question": "Czy chcesz, abym zmienił w zadaniu " + item_key + " „" + name + "”:\n- "
-                        + "\n- ".join(lines) + "\n?",
-            "key": item_key,
-            "title": name,
-            "changes": sorted(body),
-            "url": _summary(proj, item)["url"],
-            "confirmation_token": token,
-            "expires_in_seconds": CONFIRM_TTL,
-            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
-                         "translate it) and wait. Only if the user says yes, call confirm_work_item_change with "
-                         "this confirmation_token. If not, do nothing.",
-        }
+        return _question(
+            "Czy chcesz, abym zmienił w zadaniu " + item_key + " „" + name + "”:\n- " + "\n- ".join(lines) + "\n?",
+            key=item_key, title=name, changes=sorted(body), url=_summary(proj, item)["url"],
+            confirmation_token=token, next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
+        )
 
     @mcp.tool(title="Prepare Plane work item comment", annotations=PREPARE)
     def prepare_work_item_comment(key: str, text: str) -> dict:
@@ -1252,38 +1401,144 @@ def register_write_tools(mcp):
         token = _sign({"k": "comment", "p": proj["id"], "i": item["id"], "c": _text_to_html(text.strip()),
                        "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
         preview = text.strip()
-        return {
-            "confirmation_required": True,
-            "question": "Czy chcesz, abym dodał do zadania " + item_key + " „" + name + "” komentarz:\n„"
-                        + (preview[:500] + ("…" if len(preview) > 500 else "")) + "”?",
-            "key": item_key,
-            "title": name,
-            "url": _summary(proj, item)["url"],
-            "confirmation_token": token,
-            "expires_in_seconds": CONFIRM_TTL,
-            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
-                         "translate it, but keep the comment text as written) and wait. Only if the user says "
-                         "yes, call confirm_work_item_change with this confirmation_token. If not, do nothing.",
-        }
+        return _question(
+            "Czy chcesz, abym dodał do zadania " + item_key + " „" + name + "” komentarz:\n„"
+            + preview[:500] + ("…" if len(preview) > 500 else "") + "”?",
+            key=item_key, title=name, url=_summary(proj, item)["url"], confirmation_token=token,
+            next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
+        )
+
+    @mcp.tool(title="Prepare Plane work item creation", annotations=PREPARE)
+    def prepare_work_item_create(
+        project: str,
+        title: str,
+        description: str | None = None,
+        state: str | None = None,
+        priority: str | None = None,
+        assignees: str | None = None,
+        start_date: str | None = None,
+        target_date: str | None = None,
+    ) -> dict:
+        """STEP 1 of 2 for creating a work item. Creates NOTHING - it returns a confirmation question plus a
+        confirmation_token. Only the project lead may create work items.
+        project - identifier or name; title - the name; description - plain text; state - in any Plane language
+        (default: the project's default state); priority - in any Plane language; assignees - names, surnames or
+        e-mails separated by commas, 'me' for the user (default: the user); dates e.g. 2026-12-31 or 31.12.2026.
+        After calling this tool you MUST show the 'question' to the user and stop. Call confirm_work_item_change
+        only after the user explicitly answers yes in a new message."""
+        if _blank(title):
+            raise PlaneError("Podaj nazwe zadania.")
+        proj = _resolve_project(project)
+        _check_can_edit(proj, lead_only="tworzyc zadania")
+        body = {"name": title.strip()[:255]}
+        lines = ["nazwa: „" + body["name"] + "”"]
+        if not _blank(description):
+            if len(description) > MAX_DESCRIPTION_INPUT:
+                raise PlaneError("Opis jest za dlugi (najwiecej " + str(MAX_DESCRIPTION_INPUT) + " znakow).")
+            body["description_html"] = _text_to_html(description)
+            preview = description.strip().replace("\n", " ")
+            lines.append("opis: „" + preview[:300] + ("…" if len(preview) > 300 else "") + "”")
+        if not _blank(state):
+            target = _resolve_state(proj, state)
+            body["state"] = target["id"]
+            lines.append("status: " + _pl(state_labels(target.get("name"), target.get("group"))))
+        if not _blank(priority):
+            body["priority"] = _priority_key(priority)
+            lines.append("priorytet: " + _pl(priority_labels(body["priority"])))
+        refs = _people_refs(assignees)
+        people = [_person_id(proj, ref) for ref in (refs if refs is not None else ["me"])]
+        body["assignees"] = list(dict.fromkeys(people))
+        lines.append("przypisane osoby: " + _people_text(proj["id"], body["assignees"]))
+        for field, value, label in (("start_date", start_date, "data rozpoczęcia"), ("target_date", target_date, "termin")):
+            if not _blank(value):
+                body[field] = _parse_date(value, field)
+                if body[field]:
+                    lines.append(label + ": " + body[field])
+        if body.get("start_date") and body.get("target_date") and body["target_date"] < body["start_date"]:
+            raise PlaneError("Termin (" + body["target_date"] + ") nie moze byc wczesniej niz data rozpoczecia ("
+                             + body["start_date"] + ").")
+        token = _sign({"k": "create", "p": proj["id"], "b": body,
+                       "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
+        return _question(
+            "Czy chcesz, abym utworzył w projekcie " + _label(proj) + " zadanie:\n- " + "\n- ".join(lines) + "\n?",
+            project=proj.get("name"), title=body["name"], confirmation_token=token,
+            next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
+        )
+
+    @mcp.tool(title="Prepare Plane work item deletion", annotations=PREPARE)
+    def prepare_work_item_delete(key: str) -> dict:
+        """STEP 1 of 2 for deleting a work item ('key' e.g. 'OSM-123'). Deletes NOTHING - it returns a confirmation
+        question plus a confirmation_token. Only the project lead may delete work items, and Plane also requires
+        them to be its creator or a project admin.
+        After calling this tool you MUST show the 'question' to the user and stop. Call confirm_work_item_change
+        only after the user explicitly answers yes in a new message."""
+        proj, item = _find_item_by_key_or_title(key)
+        _check_can_edit(proj, lead_only="usuwac zadania")
+        item_key, name = _key(proj, item), item.get("name") or ""
+        token = _sign({"k": "delete", "p": proj["id"], "i": item["id"], "t": item.get("updated_at"),
+                       "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
+        return _question(
+            "Czy na pewno chcesz, abym usunął zadanie " + item_key + " „" + name + "”? Tej zmiany nie cofnę.",
+            key=item_key, title=name, url=_summary(proj, item)["url"], confirmation_token=token,
+            next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
+        )
 
     @mcp.tool(title="Confirm Plane work item change", annotations=CONFIRM)
     def confirm_work_item_change(confirmation_token: str) -> dict:
-        """STEP 2 of 2: saves the change prepared by prepare_work_item_update or prepare_work_item_comment.
-        Call it ONLY after the user has explicitly confirmed the question from step 1.
-        Never call it in the same turn as step 1 and never without the user's answer."""
+        """STEP 2 of 2: saves what prepare_work_item_update, prepare_work_item_comment, prepare_work_item_create or
+        prepare_work_item_delete prepared. Call it ONLY after the user has explicitly confirmed the question from
+        step 1. Never call it in the same turn as step 1 and never without the user's answer."""
         payload = _unsign(confirmation_token)
-        if payload.get("k") not in ("update", "comment"):
+        kind = payload.get("k")
+        if kind not in ("update", "comment", "create", "delete"):
             raise PlaneError("Ten kod potwierdzenia dotyczy zmiany statusu - uzyj confirm_work_item_state_change.")
         proj = next((p for p in _visible_projects() if p["id"] == payload["p"]), None)
         if proj is None:
             raise PlaneError("Nie masz juz dostepu do projektu tego zadania.")
-        _check_can_edit(proj)
+
+        if kind == "create":
+            _check_can_edit(proj, lead_only="tworzyc zadania")
+            give_back = _use_code(payload)
+            try:
+                created = _post("/projects/" + proj["id"] + "/work-items/", payload["b"])
+            except PlaneError:
+                give_back()
+                raise
+            _drop_items_cache(proj["id"])
+            item_key = _key(proj, created or {})
+            log.info("Nowe zadanie %s (uzytkownik: %s)", item_key, payload["u"] or "-")
+            return {"success": True, "created": True, **_summary(proj, created),
+                    "message": "Zadanie " + item_key + " „" + str((created or {}).get("name") or "")
+                               + "” zostało utworzone."}
+
         path = "/projects/" + proj["id"] + "/work-items/" + payload["i"] + "/"
         item = _get(path)
         item_key, name = _key(proj, item), item.get("name") or ""
 
-        if payload["k"] == "comment":
-            comment = _post(path + "comments/", {"comment_html": payload["c"]})
+        if kind == "delete":
+            _check_can_edit(proj, lead_only="usuwac zadania")
+            if payload.get("t") and item.get("updated_at") != payload["t"]:
+                raise PlaneError("Zadanie " + item_key + " zmienilo sie w miedzyczasie. Nic nie usunieto - "
+                                 "zapytaj uzytkownika ponownie (prepare_work_item_delete).")
+            give_back = _use_code(payload)
+            try:
+                _delete(path)
+            except PlaneError:
+                give_back()
+                raise
+            _drop_items_cache(proj["id"])
+            log.info("Usuniete zadanie %s (uzytkownik: %s)", item_key, payload["u"] or "-")
+            return {"success": True, "deleted": True, "key": item_key, "title": name,
+                    "message": "Zadanie " + item_key + " „" + name + "” zostało usunięte."}
+
+        _check_can_edit(proj)
+        if kind == "comment":
+            give_back = _use_code(payload)
+            try:
+                comment = _post(path + "comments/", {"comment_html": payload["c"]})
+            except PlaneError:
+                give_back()
+                raise
             log.info("Komentarz do %s (uzytkownik: %s)", item_key, payload["u"] or "-")
             return {"success": True, "key": item_key, "title": name, "comment_id": (comment or {}).get("id"),
                     "url": _summary(proj, item)["url"],
@@ -1291,12 +1546,22 @@ def register_write_tools(mcp):
 
         # nikt nie zmienil w miedzyczasie tych samych pol - inaczej uzytkownik potwierdzil cos innego
         for field, was in payload.get("h", {}).items():
-            now = sorted(_assignee_ids(item)) if field == "assignees" else (item.get(field) or
-                                                                             ("none" if field == "priority" else None))
+            if field == "description":
+                now = _text_hash(item.get("description_html"))
+            elif field == "assignees":
+                now = sorted(_assignee_ids(item))
+            else:
+                now = item.get(field) or ("none" if field == "priority" else None)
             if now != was:
-                raise PlaneError("Pole '" + field + "' zadania " + item_key + " zmienilo sie w miedzyczasie. "
+                label = "opis" if field == "description" else field
+                raise PlaneError("Pole '" + label + "' zadania " + item_key + " zmienilo sie w miedzyczasie. "
                                  "Nic nie zmieniono - zapytaj uzytkownika ponownie (prepare_work_item_update).")
-        _patch(path, payload["b"])
+        give_back = _use_code(payload)
+        try:
+            _patch(path, payload["b"])
+        except PlaneError:
+            give_back()
+            raise
         _drop_items_cache(proj["id"])
         after = _get(path)
         check = {
@@ -1435,6 +1700,8 @@ def main():
     public_url = _env("MCP_PUBLIC_URL") or "http://" + ("localhost" if is_local else args.host) + ":" + str(args.port)
     public_url = public_url.rstrip("/")
 
+    if DEV_ACT_AS and (not is_local or _env("MCP_PUBLIC_URL")):
+        sys.exit("Odmowa startu: MCP_DEV_ACT_AS (tryb testowy) dziala tylko na localhost, bez MCP_PUBLIC_URL.")
     if AUTH_MODE == "none" and (not is_local or _env("MCP_PUBLIC_URL")) and _env("MCP_ALLOW_ANONYMOUS").lower() != "true":
         sys.exit(
             "Odmowa startu: serwer bylby dostepny poza localhost bez uwierzytelniania, a pokazuje wszystko, "

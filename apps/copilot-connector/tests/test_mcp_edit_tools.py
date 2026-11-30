@@ -86,7 +86,7 @@ def test_write_tools_are_there_only_with_allow_write():
 
 def test_prepare_changes_nothing_and_confirm_saves(plane):
     prepared = call("prepare_work_item_update", key="OSM-7", title="Etykiety v2", priority="Bassa",
-                    add_assignees=["anna"], target_date="31.12.2026", description="Linia 1\n<b>2</b>")
+                    add_assignees="anna", target_date="31.12.2026", description="Linia 1\n<b>2</b>")
     assert plane["patches"] == []
     assert prepared["confirmation_required"] is True
     question = prepared["question"]
@@ -107,10 +107,10 @@ def test_prepare_changes_nothing_and_confirm_saves(plane):
 
 def test_people_without_polish_letters_and_full_replacement(plane):
     plane["item"]["assignees"] = [A]
-    prepared = call("prepare_work_item_update", key="OSM-7", assignees=["Bartek", "c@x.test"])
+    prepared = call("prepare_work_item_update", key="OSM-7", assignees="Bartek, c@x.test")
     call("confirm_work_item_change", confirmation_token=prepared["confirmation_token"])
     assert plane["patches"][-1] == {"assignees": [B, "u-c"]}
-    prepared = call("prepare_work_item_update", key="OSM-7", assignees=[], target_date="brak")
+    prepared = call("prepare_work_item_update", key="OSM-7", assignees="nikt", target_date="brak")
     assert "termin" not in prepared["question"]  # it had no date - nothing to clear
     call("confirm_work_item_change", confirmation_token=prepared["confirmation_token"])
     assert plane["patches"][-1] == {"assignees": []}
@@ -132,7 +132,7 @@ def test_nothing_to_change(plane):
     ("args", "message"),
     [
         ({"target_date": "jutro"}, "Nie rozpoznano daty"),
-        ({"add_assignees": ["kowalski"]}, "Nie ma w projekcie osoby"),
+        ({"add_assignees": "kowalski"}, "Nie ma w projekcie osoby"),
         ({"start_date": "2027-02-01", "target_date": "2027-01-01"}, "nie moze byc wczesniej"),
         ({"priority": "asap"}, "Nieznany priorytet"),
     ],
