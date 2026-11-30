@@ -67,8 +67,9 @@ export function BotTokenCreatedModal(props: Props) {
               <div className="flex flex-col gap-4">
                 <p className="text-body-sm-regular text-secondary">
                   This is the only time the token is shown. Store it where the application that uses it keeps its
-                  secrets (for example the <code>PLANE_API_TOKEN</code> setting) and never send it by email or chat. If
-                  it is lost, revoke it and create a new one.
+                  secrets (for example the{" "}
+                  <code>{token.access === "act_as" ? "PLANE_WRITE_TOKEN" : "PLANE_API_TOKEN"}</code> setting) and never
+                  send it by email or chat. If it is lost, revoke it and create a new one.
                 </p>
                 <div className="flex items-center gap-2">
                   <Input
@@ -89,8 +90,9 @@ export function BotTokenCreatedModal(props: Props) {
                   />
                 </div>
                 <p className="text-body-xs-regular text-secondary">
-                  {token.label} reads {token.project_count} {token.project_count === 1 ? "project" : "projects"} of{" "}
-                  {token.workspace_detail?.name ?? "the workspace"} now, and every project created there later.
+                  {token.access === "act_as"
+                    ? `${token.label} acts for the person named in each request, in ${token.workspace_detail?.name ?? "the workspace"} only.`
+                    : `${token.label} reads ${token.project_count ?? 0} ${token.project_count === 1 ? "project" : "projects"} of ${token.workspace_detail?.name ?? "the workspace"} now, and every project created there later.`}
                 </p>
               </div>
             )}

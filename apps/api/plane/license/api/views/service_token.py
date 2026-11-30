@@ -2,7 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""Bot tokens in God Mode: read-only API tokens of a workspace's service account, which sees every project."""
+"""Bot tokens in God Mode.
+
+Two kinds, both bound to one workspace:
+
+- ``read``: read-only API tokens of the workspace's service account, which sees every project (Copilot connector);
+- ``act_as``: tokens for MCP, which run every request as the person named in the X-Plane-Act-As header, with that
+  person's permissions, and reach only the person's own work items (the project lead: also the unassigned
+  ones); see plane.utils.act_as_scope.
+"""
 
 # Python imports
 from datetime import datetime, time
@@ -22,7 +30,9 @@ from plane.db.models import APIToken, BotTypeEnum, Workspace
 from plane.license.api.permissions import InstanceAdminPermission
 from plane.utils.service_account import (
     ServiceAccountDisabled,
+    get_or_create_delegate_account,
     get_or_create_service_account,
+    is_delegate_account,
     service_account_project_count,
     sync_service_account_projects,
 )
@@ -31,11 +41,15 @@ from .base import BaseAPIView
 
 LABEL_MAX_LENGTH = 255
 
+ACCESS_READ = "read"
+ACCESS_ACT_AS = "act_as"
+ACCESS_ERROR = "access must be read or act_as"
+
 
 def _service_tokens():
-    return APIToken.objects.filter(user__is_bot=True, user__bot_type=BotTypeEnum.SERVICE_ACCOUNT).select_related(
-        "workspace", "created_by", "user"
-    )
+    return APIToken.objects.filter(
+        user__is_bot=True, user__bot_type__in=[BotTypeEnum.SERVICE_ACCOUNT, BotTypeEnum.SERVICE_DELEGATE]
+    ).select_related("workspace", "created_by", "user")
 
 
 EXPIRY_FORMAT_ERROR = "expired_at must be an ISO date or date-time"
@@ -68,8 +82,10 @@ def _parse_expiry(value):
 def _serialize(token, project_counts):
     workspace = token.workspace
     creator = token.created_by
+    acts_as_people = is_delegate_account(token.user)
     return {
         "id": str(token.id),
+        "access": ACCESS_ACT_AS if acts_as_people else ACCESS_READ,
         "label": token.label,
         "description": token.description,
         "workspace": str(workspace.id) if workspace else None,
@@ -86,7 +102,8 @@ def _serialize(token, project_counts):
         "created_by_detail": (
             {"id": str(creator.id), "display_name": creator.display_name, "email": creator.email} if creator else None
         ),
-        "project_count": project_counts.get(token.user_id, 0),
+        # a token for MCP sees what the person it acts for sees, so it has no projects of its own
+        "project_count": None if acts_as_people else project_counts.get(token.user_id, 0),
     }
 
 
@@ -95,14 +112,21 @@ class InstanceServiceTokenEndpoint(BaseAPIView):
 
     def get(self, request):
         tokens = list(_service_tokens())
-        counts = {token.user_id: service_account_project_count(token.user) for token in tokens}
+        counts = {
+            token.user_id: service_account_project_count(token.user)
+            for token in tokens
+            if not is_delegate_account(token.user)
+        }
         return Response([_serialize(token, counts) for token in tokens], status=status.HTTP_200_OK)
 
     def post(self, request):
         workspace_ref = request.data.get("workspace")
         label = str(request.data.get("label") or "").strip()
         description = str(request.data.get("description") or "").strip()
+        access = str(request.data.get("access") or ACCESS_READ).strip()
 
+        if access not in (ACCESS_READ, ACCESS_ACT_AS):
+            return Response({"error": ACCESS_ERROR}, status=status.HTTP_400_BAD_REQUEST)
         if not workspace_ref or not isinstance(workspace_ref, str):
             return Response({"error": "Choose a workspace"}, status=status.HTTP_400_BAD_REQUEST)
         workspace = (
@@ -125,8 +149,11 @@ class InstanceServiceTokenEndpoint(BaseAPIView):
 
         try:
             with transaction.atomic():
-                account = get_or_create_service_account(workspace)
-                sync_service_account_projects(account, workspace.id)
+                if access == ACCESS_ACT_AS:
+                    account = get_or_create_delegate_account(workspace)
+                else:
+                    account = get_or_create_service_account(workspace)
+                    sync_service_account_projects(account, workspace.id)
                 token = APIToken.objects.create(
                     user=account,
                     user_type=1,
@@ -141,7 +168,8 @@ class InstanceServiceTokenEndpoint(BaseAPIView):
                 status=status.HTTP_409_CONFLICT,
             )
 
-        data = _serialize(token, {account.id: service_account_project_count(account)})
+        counts = {} if access == ACCESS_ACT_AS else {account.id: service_account_project_count(account)}
+        data = _serialize(token, counts)
         # the only time the token is shown: it cannot be read back later
         data["token"] = token.token
         return Response(data, status=status.HTTP_201_CREATED)

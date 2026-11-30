@@ -7,6 +7,10 @@
 Each workspace has at most one service account. It is a bot user (it cannot sign in) that is a member of the
 workspace and of every project in it, so its API tokens read everything the public API shows, in all projects,
 including the ones created later. Its tokens are read-only (see plane.api.middleware.api_authentication).
+
+Each workspace can also have a delegate account: the bot behind the bot tokens for MCP. It is not a member of
+anything and its tokens do nothing on their own. Every request names a person (the X-Plane-Act-As header) and runs
+as that person, with that person's permissions, so changes show up in Plane as made by them.
 """
 
 # Python imports
@@ -28,6 +32,7 @@ from plane.utils.permissions import ROLE
 # Member, not Admin: enough to see every work item, state, comment and member of a project
 SERVICE_ACCOUNT_ROLE = ROLE.MEMBER.value
 SERVICE_ACCOUNT_NAME = "Pi-Plane API"
+DELEGATE_ACCOUNT_NAME = "Pi-Plane MCP"
 
 logger = logging.getLogger("plane.api")
 
@@ -38,6 +43,10 @@ class ServiceAccountDisabled(Exception):
 
 def is_service_account(user) -> bool:
     return bool(user and user.is_bot and user.bot_type == BotTypeEnum.SERVICE_ACCOUNT)
+
+
+def is_delegate_account(user) -> bool:
+    return bool(user and user.is_bot and user.bot_type == BotTypeEnum.SERVICE_DELEGATE)
 
 
 def _username(workspace_id) -> str:
@@ -85,6 +94,46 @@ def get_or_create_service_account(workspace):
         workspace_member.is_active = True
         workspace_member.role = SERVICE_ACCOUNT_ROLE
         workspace_member.save(update_fields=["is_active", "role", "updated_at"])
+    return user
+
+
+def _delegate_username(workspace_id) -> str:
+    return f"mcp_delegate_{workspace_id}"
+
+
+def get_delegate_account(workspace_id):
+    return User.objects.filter(
+        username=_delegate_username(workspace_id), is_bot=True, bot_type=BotTypeEnum.SERVICE_DELEGATE
+    ).first()
+
+
+@transaction.atomic
+def get_or_create_delegate_account(workspace):
+    """The workspace's delegate account, created when missing. It joins nothing: its tokens act as a person."""
+    user = get_delegate_account(workspace.id)
+    if user is None:
+        host = urlparse(settings.WEB_URL or "https://plane.so").hostname or "plane.so"
+        try:
+            # a savepoint, so that losing the race for the unique username does not break the outer transaction
+            with transaction.atomic():
+                user = User.objects.create(
+                    username=_delegate_username(workspace.id),
+                    email=f"{_delegate_username(workspace.id)}@{host}",
+                    display_name=DELEGATE_ACCOUNT_NAME,
+                    first_name=DELEGATE_ACCOUNT_NAME,
+                    last_name="",
+                    is_bot=True,
+                    bot_type=BotTypeEnum.SERVICE_DELEGATE,
+                    password=make_password(uuid4().hex),
+                    is_password_autoset=True,
+                )
+        except IntegrityError:
+            # another request created it first
+            user = get_delegate_account(workspace.id)
+            if user is None:
+                raise
+    if not user.is_active:
+        raise ServiceAccountDisabled(workspace.id)
     return user
 
 
