@@ -36,7 +36,7 @@
       "pnpm exec oxlint --fix --deny-warnings"
     ],
     "apps/api/**/*.py": [
-      ".husky/ruff-staged.sh"
+      "bash .husky/ruff-staged.sh"
     ]
   },
   "engines": {
