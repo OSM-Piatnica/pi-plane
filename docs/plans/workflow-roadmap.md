@@ -34,6 +34,7 @@ Updated by every roadmap PR (see "Keeping this plan current" below). Steps not l
 | D8b    | merged          | [#538](https://github.com/OSM-Piatnica/pi-plane/pull/538)                                                                                                                       | no migration; `deadline_overrun_days` in the shift offer, `docs/working-days.md`                                                                                                                                         |
 | D8c    | merged          | [#540](https://github.com/OSM-Piatnica/pi-plane/pull/540)                                                                                                                       | decision 15 taken; schedule analysis still uses a parent's own dates (see D8c)                                                                                                                                           |
 | D9     | merged          | [#559](https://github.com/OSM-Piatnica/pi-plane/pull/559)                                                                                                                       | API only, no migration; `to_approve` has the RACI approver only (C1 adds approval steps); web parts are D9b; `docs/focus.md`                                                                                             |
+| E1     | open            | [#575](https://github.com/OSM-Piatnica/pi-plane/pull/575)                                                                                                                       | no migration, no new endpoint; `lite` switch available, every role incl. guests; opens the peek view until E3; `docs/lite.md`                                                                                            |
 | F1     | merged          | [#472](https://github.com/OSM-Piatnica/pi-plane/pull/472), [#477](https://github.com/OSM-Piatnica/pi-plane/pull/477)                                                            | `0159_initiatives`; `docs/initiatives.md`                                                                                                                                                                                |
 | F2     | merged          | [#545](https://github.com/OSM-Piatnica/pi-plane/pull/545)                                                                                                                       | no migration; Initiatives is the first available feature switch; Epic figure `epic_progress`; see F2                                                                                                                     |
 | F3     | merged          | [#561](https://github.com/OSM-Piatnica/pi-plane/pull/561)                                                                                                                       | no migration; `initiative_ids` on the project list; a goal in the filter means its initiatives' projects; see F3                                                                                                         |
@@ -517,10 +518,12 @@ Who gets it:
 ### PRs
 
 **E1. Lite home (Today and next). Size M. Needs D9, G1.**
-**E2. Simple board and quick add with "after task". Size M.**
-**E3. Simple work item detail. Size M.** Reuse the stores of the existing detail view; new presentation only.
-**E4. Default app per member and per role. Size S. Needs G2.**
-**E5. Mobile layout pass for Lite. Size S.** Lite users are the likeliest to open a link from an email on a phone.
+
+- As built ([#575](https://github.com/OSM-Piatnica/pi-plane/pull/575), no migration, no new endpoint): rail app `lite` ("My tasks") at `/:workspaceSlug/my-tasks/`, second in the rail, behind the `lite` workspace feature (now available) and open to every role, guests included. The home shows the five focus lists as sections; "To do now" is the startable part of `next` (those that start after today say when); "To approve" is left out while RACI is off and the list is empty. A work item opens in the Projects peek view until E3. See `docs/lite.md`.
+  **E2. Simple board and quick add with "after task". Size M.**
+  **E3. Simple work item detail. Size M.** Reuse the stores of the existing detail view; new presentation only.
+  **E4. Default app per member and per role. Size S. Needs G2.**
+  **E5. Mobile layout pass for Lite. Size S.** Lite users are the likeliest to open a link from an email on a phone.
 
 ## 7. Workstream F: initiatives and strategic goals (request 5)
 

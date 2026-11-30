@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Cambiar a Proyectos",
-      "initiatives": "Cambiar a Iniciativas"
+      "initiatives": "Cambiar a Iniciativas",
+      "lite": "Cambiar a Mis tareas"
     },
     "apps": {
-      "initiatives": "Iniciativas"
+      "initiatives": "Iniciativas",
+      "lite": "Mis tareas"
     }
   },
   "approve": "Aprobar",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Los departamentos reciben roles en los elementos de trabajo (responsable, aprobador, consultado, informado). Cada proyecto lo activa en sus funciones.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Mis tareas",
+        "description": "Una aplicación sencilla con los elementos de trabajo de cada persona: qué hacer ahora, qué espera y qué está atrasado."
       }
     }
   },
@@ -1077,5 +1083,49 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Alejar"
+  },
+  "lite": {
+    "refresh": "Actualizar",
+    "home": {
+      "title": "Hoy y a continuación",
+      "load_error": "No se pudieron cargar las listas. Inténtelo de nuevo más tarde.",
+      "truncated": "Se muestran los primeros {shown}.",
+      "empty": {
+        "title": "Nada para usted por ahora",
+        "description": "Aquí aparecen los elementos de trabajo abiertos asignados a usted."
+      },
+      "sections": {
+        "now": {
+          "title": "Para hacer ahora",
+          "empty": "Nada que pueda empezar ahora."
+        },
+        "waiting_on_others": {
+          "title": "Esperando a alguien",
+          "empty": "Ninguno de sus elementos de trabajo espera a otra persona."
+        },
+        "waiting_on_me": {
+          "title": "Alguien me espera",
+          "empty": "Nadie espera su trabajo."
+        },
+        "to_approve": {
+          "title": "Para aprobar",
+          "empty": "Nada para aprobar."
+        },
+        "overdue": {
+          "title": "Atrasado",
+          "empty": "Nada está atrasado."
+        }
+      }
+    },
+    "row": {
+      "starts": "Empieza el {date}",
+      "due": "Vence el {date}",
+      "planned_finish": "El fin previsto del {date} ya pasó",
+      "waits_for": "Espera a",
+      "finish_waits_for": "El fin espera a",
+      "held_up_by_mine": "Retenido por su elemento",
+      "for_person": "Asignado a {name}",
+      "hidden_links": "{count, plural, one {y # elemento de trabajo que no puede ver} other {y # elementos de trabajo que no puede ver}}"
+    }
   }
 }

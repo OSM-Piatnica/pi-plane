@@ -8,7 +8,8 @@ See the LICENSE file for details.
 
 The focus endpoint answers, for the person who asks, what to do next, what holds their work up, whose work waits
 for theirs, what their department has to approve and what is late. It is the data source of the "My tasks" app
-(Lite, workstream E of the roadmap) and of a "My view" panel in the project; neither is built yet.
+(Lite, workstream E of the roadmap; see [lite.md](lite.md)) and of a "My view" panel in the project, which is not
+built yet.
 
 ## The lists
 
@@ -77,4 +78,5 @@ is cached.
 ## Not there yet
 
 - The web parts: "Blocked by" and "Blocking" summaries with owner and date in work item detail, a "Next" hint when
-  a work item is completed and the "My view" panel in the project; then the Lite home (E1).
+  a work item is completed and the "My view" panel in the project. The Lite home (E1) shows the lists; see
+  [lite.md](lite.md).

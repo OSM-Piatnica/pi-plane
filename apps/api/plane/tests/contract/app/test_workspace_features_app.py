@@ -44,24 +44,31 @@ def approvals_available(monkeypatch):
 @pytest.mark.contract
 @pytest.mark.django_db
 class TestWorkspaceFeaturesAsShipped:
-    """Initiatives and RACI are built and can be switched; nothing else can."""
+    """My tasks (Lite), Initiatives and RACI are built and can be switched; nothing else can."""
 
     def test_known_keys_and_available_ones(self):
         assert set(WORKSPACE_FEATURES) == {"lite", "approvals", "initiatives", "wiki", "raci"}
-        assert [key for key, available in WORKSPACE_FEATURES.items() if available] == ["initiatives", "raci"]
+        assert [key for key, available in WORKSPACE_FEATURES.items() if available] == ["lite", "initiatives", "raci"]
 
     def test_read_lists_the_available_features_off_by_default(self, session_client, workspace):
         response = session_client.get(URL.format(slug=workspace.slug))
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data == {"initiatives": False, "raci": False}
+        assert response.data == {"lite": False, "initiatives": False, "raci": False}
 
     def test_initiatives_can_be_switched_on(self, session_client, workspace):
         response = session_client.patch(URL.format(slug=workspace.slug), {"initiatives": True}, format="json")
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data == {"initiatives": True, "raci": False}
+        assert response.data == {"lite": False, "initiatives": True, "raci": False}
         assert [row["enabled_features"] for row in session_client.get(WORKSPACES_URL).data] == [["initiatives"]]
+
+    def test_lite_can_be_switched_on(self, session_client, workspace):
+        response = session_client.patch(URL.format(slug=workspace.slug), {"lite": True}, format="json")
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data == {"lite": True, "initiatives": False, "raci": False}
+        assert [row["enabled_features"] for row in session_client.get(WORKSPACES_URL).data] == [["lite"]]
 
     @pytest.mark.parametrize("key", [key for key, available in WORKSPACE_FEATURES.items() if not available])
     def test_unavailable_feature_cannot_be_switched_on(self, session_client, workspace, key):

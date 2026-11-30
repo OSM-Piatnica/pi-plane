@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Comută la Proiecte",
-      "initiatives": "Comută la Inițiative"
+      "initiatives": "Comută la Inițiative",
+      "lite": "Comutați la Sarcinile mele"
     },
     "apps": {
-      "initiatives": "Inițiative"
+      "initiatives": "Inițiative",
+      "lite": "Sarcinile mele"
     }
   },
   "approve": "Aprobă",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Departamentele primesc roluri pe elementele de lucru (responsabil, aprobator, consultat, informat). Fiecare proiect îl activează în funcționalitățile sale.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Sarcinile mele",
+        "description": "O aplicație simplă cu activitățile fiecărei persoane: ce este de făcut acum, ce așteaptă și ce a depășit termenul."
       }
     }
   },
@@ -1077,5 +1083,49 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Potrivire · {scale, number, percent}",
     "zoom_out": "Micșorare"
+  },
+  "lite": {
+    "refresh": "Reîmprospătați",
+    "home": {
+      "title": "Azi și în continuare",
+      "load_error": "Listele nu au putut fi încărcate. Încercați din nou mai târziu.",
+      "truncated": "Sunt afișate primele {shown}.",
+      "empty": {
+        "title": "Nimic pentru dumneavoastră acum",
+        "description": "Aici apar activitățile deschise atribuite dumneavoastră."
+      },
+      "sections": {
+        "now": {
+          "title": "De făcut acum",
+          "empty": "Nimic ce puteți începe acum."
+        },
+        "waiting_on_others": {
+          "title": "Aștept pe cineva",
+          "empty": "Niciuna dintre activitățile dumneavoastră nu așteaptă pe altcineva."
+        },
+        "waiting_on_me": {
+          "title": "Cineva mă așteaptă",
+          "empty": "Nimeni nu vă așteaptă munca."
+        },
+        "to_approve": {
+          "title": "De aprobat",
+          "empty": "Nimic de aprobat."
+        },
+        "overdue": {
+          "title": "Termen depășit",
+          "empty": "Nimic nu a depășit termenul."
+        }
+      }
+    },
+    "row": {
+      "starts": "Începe pe {date}",
+      "due": "Termen {date}",
+      "planned_finish": "Sfârșitul planificat din {date} a trecut",
+      "waits_for": "Așteaptă",
+      "finish_waits_for": "Sfârșitul așteaptă",
+      "held_up_by_mine": "Reținut de activitatea dumneavoastră",
+      "for_person": "Atribuit lui {name}",
+      "hidden_links": "{count, plural, one {și # activitate pe care nu o puteți vedea} few {și # activități pe care nu le puteți vedea} other {și # de activități pe care nu le puteți vedea}}"
+    }
   }
 }

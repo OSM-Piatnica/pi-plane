@@ -15,7 +15,7 @@ See ``docs/workspace-features.md``.
 
 # key -> is the feature built
 WORKSPACE_FEATURES = {
-    "lite": False,
+    "lite": True,
     "approvals": False,
     "initiatives": True,
     "wiki": False,
