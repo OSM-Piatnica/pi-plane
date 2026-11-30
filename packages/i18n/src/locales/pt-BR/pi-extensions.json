@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Alternar para Projetos",
-      "initiatives": "Alternar para Iniciativas"
+      "initiatives": "Alternar para Iniciativas",
+      "lite": "Mudar para Minhas tarefas"
     },
     "apps": {
-      "initiatives": "Iniciativas"
+      "initiatives": "Iniciativas",
+      "lite": "Minhas tarefas"
     }
   },
   "approve": "Aprovar",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Os departamentos recebem funções nos itens de trabalho (responsável, aprovador, consultado, informado). Cada projeto ativa isso em seus recursos.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Minhas tarefas",
+        "description": "Um app simples com os itens de trabalho de cada pessoa: o que fazer agora, o que espera e o que está atrasado."
       }
     }
   },
@@ -1098,5 +1104,49 @@
     "start_unknown": "início ?",
     "start_unknown_help": "Início desconhecido: o trabalho deve terminar até o prazo",
     "start_unknown_latest": "início ? · até {date}"
+  },
+  "lite": {
+    "refresh": "Atualizar",
+    "home": {
+      "title": "Hoje e a seguir",
+      "load_error": "Não foi possível carregar as listas. Tente novamente mais tarde.",
+      "truncated": "Mostrando os primeiros {shown}.",
+      "empty": {
+        "title": "Nada para você agora",
+        "description": "Os itens de trabalho abertos atribuídos a você aparecem aqui."
+      },
+      "sections": {
+        "now": {
+          "title": "Para fazer agora",
+          "empty": "Nada que você possa começar agora."
+        },
+        "waiting_on_others": {
+          "title": "Esperando alguém",
+          "empty": "Nenhum dos seus itens de trabalho está esperando outra pessoa."
+        },
+        "waiting_on_me": {
+          "title": "Alguém está me esperando",
+          "empty": "Ninguém está esperando o seu trabalho."
+        },
+        "to_approve": {
+          "title": "Para aprovar",
+          "empty": "Nada para aprovar."
+        },
+        "overdue": {
+          "title": "Atrasado",
+          "empty": "Nada está atrasado."
+        }
+      }
+    },
+    "row": {
+      "starts": "Começa em {date}",
+      "due": "Vence em {date}",
+      "planned_finish": "O fim planejado em {date} já passou",
+      "waits_for": "Espera por",
+      "finish_waits_for": "O fim espera por",
+      "held_up_by_mine": "Retido pelo seu item",
+      "for_person": "Atribuído a {name}",
+      "hidden_links": "{count, plural, one {e # item de trabalho que você não pode ver} many {e # itens de trabalho que você não pode ver} other {e # itens de trabalho que você não pode ver}}"
+    }
   }
 }

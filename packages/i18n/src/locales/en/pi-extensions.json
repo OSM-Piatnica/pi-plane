@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Switch to Projects",
-      "initiatives": "Switch to Initiatives"
+      "initiatives": "Switch to Initiatives",
+      "lite": "Switch to My tasks"
     },
     "apps": {
-      "initiatives": "Initiatives"
+      "initiatives": "Initiatives",
+      "lite": "My tasks"
     }
   },
   "approve": "Approve",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Departments get roles on work items (responsible, approver, consulted, informed). Each project switches it on in its features.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "My tasks",
+        "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
       }
     }
   },
@@ -1098,5 +1104,49 @@
     "start_unknown": "start ?",
     "start_unknown_help": "Start unknown: the work must be done by the due date",
     "start_unknown_latest": "start ? · latest {date}"
+  },
+  "lite": {
+    "refresh": "Refresh",
+    "home": {
+      "title": "Today and next",
+      "load_error": "The lists could not be loaded. Try again later.",
+      "truncated": "Showing the first {shown}.",
+      "empty": {
+        "title": "Nothing for you right now",
+        "description": "Open work items assigned to you appear here."
+      },
+      "sections": {
+        "now": {
+          "title": "To do now",
+          "empty": "Nothing you can start right now."
+        },
+        "waiting_on_others": {
+          "title": "Waiting on someone",
+          "empty": "None of your work items is waiting on someone else."
+        },
+        "waiting_on_me": {
+          "title": "Someone is waiting on me",
+          "empty": "Nobody is waiting on your work."
+        },
+        "to_approve": {
+          "title": "To approve",
+          "empty": "Nothing to approve."
+        },
+        "overdue": {
+          "title": "Overdue",
+          "empty": "Nothing is overdue."
+        }
+      }
+    },
+    "row": {
+      "starts": "Starts {date}",
+      "due": "Due {date}",
+      "planned_finish": "Planned finish {date} has passed",
+      "waits_for": "Waits for",
+      "finish_waits_for": "Finish waits for",
+      "held_up_by_mine": "Held up by your",
+      "for_person": "Assigned to {name}",
+      "hidden_links": "{count, plural, one {and # work item you cannot see} other {and # work items you cannot see}}"
+    }
   }
 }

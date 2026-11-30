@@ -16,7 +16,12 @@ import type { TWorkspaceFeature, TWorkspaceFeatureKey } from "@plane/types";
  * See `docs/workspace-features.md`.
  */
 export const WORKSPACE_FEATURES: { [TKey in TWorkspaceFeatureKey]: TWorkspaceFeature & { key: TKey } } = {
-  lite: { key: "lite", isAvailable: false },
+  lite: {
+    key: "lite",
+    isAvailable: true,
+    i18n_title: "workspace_features.items.lite.title",
+    i18n_description: "workspace_features.items.lite.description",
+  },
   approvals: { key: "approvals", isAvailable: false },
   initiatives: {
     key: "initiatives",

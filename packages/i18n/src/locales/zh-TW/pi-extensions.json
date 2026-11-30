@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "切換至專案",
-      "initiatives": "切換至舉措"
+      "initiatives": "切換至舉措",
+      "lite": "切換到我的任務"
     },
     "apps": {
-      "initiatives": "舉措"
+      "initiatives": "舉措",
+      "lite": "我的任務"
     }
   },
   "approve": "核准",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "部門可在工作項目上承擔角色（負責、核准、諮詢、知會）。每個專案在其功能設定中啟用。",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "我的任務",
+        "description": "一個簡單的應用程式，顯示每個人自己的工作事項：現在要做什麼、在等什麼、什麼已逾期。"
       }
     }
   },
@@ -1098,5 +1104,49 @@
     "start_unknown": "開始 ?",
     "start_unknown_help": "開始未知：工作必須在截止日期前完成",
     "start_unknown_latest": "開始 ? · 最晚 {date}"
+  },
+  "lite": {
+    "refresh": "重新整理",
+    "home": {
+      "title": "今天與接下來",
+      "load_error": "無法載入清單。請稍後再試。",
+      "truncated": "顯示前 {shown} 項。",
+      "empty": {
+        "title": "目前沒有您的事項",
+        "description": "指派給您的未完成工作事項會顯示在這裡。"
+      },
+      "sections": {
+        "now": {
+          "title": "現在要做",
+          "empty": "目前沒有可以開始的事項。"
+        },
+        "waiting_on_others": {
+          "title": "在等別人",
+          "empty": "您的工作事項都沒有在等別人。"
+        },
+        "waiting_on_me": {
+          "title": "有人在等我",
+          "empty": "沒有人在等您的工作。"
+        },
+        "to_approve": {
+          "title": "待核准",
+          "empty": "沒有待核准的事項。"
+        },
+        "overdue": {
+          "title": "已逾期",
+          "empty": "沒有逾期的事項。"
+        }
+      }
+    },
+    "row": {
+      "starts": "開始於 {date}",
+      "due": "截止 {date}",
+      "planned_finish": "計畫完成日期 {date} 已過",
+      "waits_for": "在等",
+      "finish_waits_for": "完成在等",
+      "held_up_by_mine": "被您的工作事項阻擋：",
+      "for_person": "指派給 {name}",
+      "hidden_links": "{count, plural, one {以及 # 個您無法檢視的工作事項} other {以及 # 個您無法檢視的工作事項}}"
+    }
   }
 }

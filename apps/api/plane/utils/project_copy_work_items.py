@@ -46,6 +46,7 @@ from django.utils.html import strip_tags
 
 from plane.bgtasks.copy_s3_object import extract_asset_ids, replace_asset_ids, sync_with_external_service
 from plane.db.models import (
+    SYSTEM_MANAGED_ISSUE_TYPE_KINDS,
     CycleIssue,
     FileAsset,
     GroupKind,
@@ -146,8 +147,17 @@ def source_work_items(source_project_id):
 
     Ordering by ``sequence_id`` is what makes the cursor meaningful, and it is the same key the copy is
     written under.
+
+    Acceptances (work items of kind approval) and their steps (kind review) stay behind: their versions,
+    documents and decisions are not copied, and an acceptance without them would be an empty shell whose
+    state no engine drives. The copy keeps the links to their types (``project_duplicate``), so new
+    acceptances can be made there.
     """
-    return Issue.issue_objects.filter(project_id=source_project_id).order_by("sequence_id")
+    return (
+        Issue.issue_objects.filter(project_id=source_project_id)
+        .exclude(type__kind__in=SYSTEM_MANAGED_ISSUE_TYPE_KINDS)
+        .order_by("sequence_id")
+    )
 
 
 def existing_sequence_ids(target_project_id) -> set:
@@ -733,7 +743,7 @@ def copy_work_items(job) -> CopyTally:
     else:
         tally.note("work_items:description-images-not-copied")
 
-    for note in ("comments", "attachments", "history", "worklogs", "subscribers"):
+    for note in ("comments", "attachments", "history", "worklogs", "subscribers", "acceptances"):
         tally.note(f"work_items:{note}-not-copied")
 
     return tally

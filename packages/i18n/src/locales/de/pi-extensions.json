@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Zu Projekte wechseln",
-      "initiatives": "Zu Initiativen wechseln"
+      "initiatives": "Zu Initiativen wechseln",
+      "lite": "Zu Meine Aufgaben wechseln"
     },
     "apps": {
-      "initiatives": "Initiativen"
+      "initiatives": "Initiativen",
+      "lite": "Meine Aufgaben"
     }
   },
   "approve": "Genehmigen",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Abteilungen erhalten Rollen an Arbeitselementen (verantwortlich, genehmigend, konsultiert, informiert). Jedes Projekt schaltet es in seinen Funktionen ein.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Meine Aufgaben",
+        "description": "Eine einfache App mit den eigenen Arbeitselementen jeder Person: was jetzt zu tun ist, was wartet und was überfällig ist."
       }
     }
   },
@@ -1098,5 +1104,49 @@
     "start_unknown": "Start ?",
     "start_unknown_help": "Start unbekannt: die Arbeit muss bis zum Fälligkeitsdatum erledigt sein",
     "start_unknown_latest": "Start ? · spätestens {date}"
+  },
+  "lite": {
+    "refresh": "Aktualisieren",
+    "home": {
+      "title": "Heute und als Nächstes",
+      "load_error": "Die Listen konnten nicht geladen werden. Versuchen Sie es später erneut.",
+      "truncated": "Die ersten {shown} werden angezeigt.",
+      "empty": {
+        "title": "Im Moment nichts für Sie",
+        "description": "Hier erscheinen offene Arbeitselemente, die Ihnen zugewiesen sind."
+      },
+      "sections": {
+        "now": {
+          "title": "Jetzt zu tun",
+          "empty": "Nichts, was Sie jetzt beginnen können."
+        },
+        "waiting_on_others": {
+          "title": "Wartet auf jemanden",
+          "empty": "Keines Ihrer Arbeitselemente wartet auf jemand anderen."
+        },
+        "waiting_on_me": {
+          "title": "Jemand wartet auf mich",
+          "empty": "Niemand wartet auf Ihre Arbeit."
+        },
+        "to_approve": {
+          "title": "Zu genehmigen",
+          "empty": "Nichts zu genehmigen."
+        },
+        "overdue": {
+          "title": "Überfällig",
+          "empty": "Nichts ist überfällig."
+        }
+      }
+    },
+    "row": {
+      "starts": "Beginnt am {date}",
+      "due": "Fällig am {date}",
+      "planned_finish": "Geplantes Ende {date} ist überschritten",
+      "waits_for": "Wartet auf",
+      "finish_waits_for": "Ende wartet auf",
+      "held_up_by_mine": "Aufgehalten durch Ihr Element",
+      "for_person": "Zugewiesen an {name}",
+      "hidden_links": "{count, plural, one {und # Arbeitselement, das Sie nicht sehen können} other {und # Arbeitselemente, die Sie nicht sehen können}}"
+    }
   }
 }

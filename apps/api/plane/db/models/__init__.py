@@ -155,3 +155,15 @@ from .document import (
     ProjectDocumentSettings,
     ProjectDocumentStore,
 )
+
+from .approval import (
+    Approval,
+    ApprovalDecision,
+    ApprovalEvent,
+    ApprovalEventVerb,
+    ApprovalStatus,
+    ApprovalStep,
+    ApprovalUnlockMode,
+    ApprovalVersion,
+    CorrectionRequest,
+)
