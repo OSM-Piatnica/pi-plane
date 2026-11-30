@@ -206,3 +206,12 @@ def test_without_the_mcp_token_the_server_only_reads():
         return {tool.name for tool in await srv.build_server().list_tools()}
     with mock.patch.object(srv, "ALLOW_WRITE", False):
         assert not any(name.startswith(("prepare_", "confirm_")) for name in anyio.run(names))
+
+
+def test_a_status_code_works_once_even_when_the_state_is_already_there(plane):
+    prepared = call("prepare_work_item_state_change", key="OSM-7", new_state="Gotowe")
+    call("confirm_work_item_state_change", confirmation_token=prepared["confirmation_token"])
+    for _ in range(2):
+        with pytest.raises(Exception, match="zostal juz uzyty"):
+            call("confirm_work_item_state_change", confirmation_token=prepared["confirmation_token"])
+    assert len(writes(plane)) == 1

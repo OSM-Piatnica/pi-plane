@@ -797,6 +797,17 @@ def _unsign(token):
     return payload
 
 
+_USED_MESSAGE = ("Ten kod potwierdzenia zostal juz uzyty. Aby zmienic cos jeszcze, wywolaj narzedzie prepare_... "
+                 "ponownie i zapytaj uzytkownika.")
+
+
+def _check_unused(payload):
+    """Juz uzyty kod odrzucamy od razu, zanim cokolwiek innego sprawdzimy - takze gdy zmiana jest juz w Plane."""
+    with _used_codes_lock:
+        if (payload.get("n") or "") in _used_codes:
+            raise PlaneError(_USED_MESSAGE)
+
+
 def _use_code(payload):
     """Kod potwierdzenia dziala tylko raz (inaczej ten sam komentarz moznaby dodac kilka razy). Zwraca funkcje,
     ktora oddaje kod, gdy zapis sie nie udal - wtedy uzytkownik moze potwierdzic ponownie."""
@@ -806,8 +817,7 @@ def _use_code(payload):
         for old in [n for n, until in _used_codes.items() if until < now]:
             del _used_codes[old]
         if number in _used_codes:
-            raise PlaneError("Ten kod potwierdzenia zostal juz uzyty - zmiana jest zapisana. Aby zmienic cos jeszcze, "
-                             "wywolaj narzedzie prepare_... ponownie i zapytaj uzytkownika.")
+            raise PlaneError(_USED_MESSAGE)
         _used_codes[number] = payload.get("x", now) + 60
 
     def give_back():
@@ -1245,6 +1255,7 @@ def register_write_tools(mcp):
         Call it ONLY after the user has explicitly confirmed the question from step 1 (e.g. 'tak').
         Never call it in the same turn as step 1 and never without the user's answer."""
         payload = _unsign(confirmation_token)
+        _check_unused(payload)
         if payload.get("k"):
             raise PlaneError("Ten kod potwierdzenia nie dotyczy statusu - uzyj confirm_work_item_change.")
         proj = next((p for p in _visible_projects() if p["id"] == payload["p"]), None)
@@ -1257,6 +1268,7 @@ def register_write_tools(mcp):
         item_key, title = _key(proj, item), item.get("name") or ""
         target_name = _state_name(proj["id"], payload["t"])
         if current_id == payload["t"]:
+            _use_code(payload)
             target_pl = _pl(state_labels(target_name, _state_group(proj["id"], payload["t"])))
             return {"success": True, "changed": False, "key": item_key, "title": title, "state": target_name,
                     "message": "Zadanie " + item_key + " już ma status „" + target_pl + "”."}
@@ -1489,6 +1501,7 @@ def register_write_tools(mcp):
         prepare_work_item_delete prepared. Call it ONLY after the user has explicitly confirmed the question from
         step 1. Never call it in the same turn as step 1 and never without the user's answer."""
         payload = _unsign(confirmation_token)
+        _check_unused(payload)
         kind = payload.get("k")
         if kind not in ("update", "comment", "create", "delete"):
             raise PlaneError("Ten kod potwierdzenia dotyczy zmiany statusu - uzyj confirm_work_item_state_change.")
