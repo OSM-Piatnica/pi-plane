@@ -5,6 +5,7 @@
 
 from .analytic import urlpatterns as analytic_urls
 from .api import urlpatterns as api_urls
+from .approval import urlpatterns as approval_urls
 from .asset import urlpatterns as asset_urls
 from .cycle import urlpatterns as cycle_urls
 from .document import urlpatterns as document_urls
@@ -29,6 +30,7 @@ from .workflow import urlpatterns as workflow_urls
 
 urlpatterns = [
     *analytic_urls,
+    *approval_urls,
     *asset_urls,
     *cycle_urls,
     *document_urls,

@@ -12,13 +12,13 @@ for theirs, what their department has to approve and what is late. It is the dat
 
 ## The lists
 
-| List            | What is in it                                                                                                   | Order                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `next`          | my open work items; `startable` says whether a predecessor still holds up the start                             | startable first, then start date, then planned finish date |
-| `blocked`       | my open work items that a predecessor holds up, with the predecessors (`blocked_by`) and their assignees        | start date, then planned finish date                       |
-| `waiting_on_us` | open work items of other people that one of my open work items holds up, with mine that do it (`waiting_on`)    | start date, then planned finish date                       |
-| `to_approve`    | open work items on which one of my departments is the approver ([RACI](raci.md)), with those departments        | due date, then planned finish date                         |
-| `overdue`       | my open work items whose due date (`target_date`) or planned finish (`finish_date`) is before today (`overdue`) | due date, then planned finish date                         |
+| List            | What is in it                                                                                                                                                                                                 | Order                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `next`          | my open work items; `startable` says whether a predecessor still holds up the start                                                                                                                           | startable first, then start date, then planned finish date |
+| `blocked`       | my open work items that a predecessor holds up, with the predecessors (`blocked_by`) and their assignees                                                                                                      | start date, then planned finish date                       |
+| `waiting_on_us` | open work items of other people that one of my open work items holds up, with mine that do it (`waiting_on`)                                                                                                  | start date, then planned finish date                       |
+| `to_approve`    | open work items on which one of my departments is the approver ([RACI](raci.md)), with those departments, and the [approval steps](acceptance.md) that are mine and can be approved now, with `approval_step` | due date, then planned finish date                         |
+| `overdue`       | my open work items whose due date (`target_date`) or planned finish (`finish_date`) is before today (`overdue`)                                                                                               | due date, then planned finish date                         |
 
 - **My work items** are those assigned to me, directly or through a group I belong to (a group assignment counts
   for the members of the groups below it too).
@@ -64,14 +64,17 @@ person who is not a member of the workspace gets `403`.
 - A predecessor entry is `{"relation_type": "blocked_by" | "start_after" | "finish_after" | "finish_after_start",
 "holds": "start" | "finish", "issue": {...}}`.
 - The answer also has `today`, `department_ids` (mine) and `raci_enabled` (whether the workspace has RACI on;
-  `to_approve` is empty while it is off, and only counts projects that have RACI on).
+  the RACI part of `to_approve` is empty while it is off, and only counts projects that have RACI on; approval
+  steps count either way).
+- A work item in `to_approve` carries `approver_department_ids` (my departments that approve it, possibly none) and
+  `approval_step` (`{"step_id", "approval_issue_id", "name"}` when it is an approval step of mine, else `null`). A step
+  is there while its sub-item is in a started state: unlocked, not paused by a request for corrections, not yet
+  approved. A guest who sees only their own work items still finds the steps they approve.
 
 The number of database queries is the same however many work items there are (about twenty per request); nothing
 is cached.
 
 ## Not there yet
 
-- Approval steps of acceptances (step C1 of the roadmap) join `to_approve` when they exist; today it holds only
-  the RACI approver.
 - The web parts: "Blocked by" and "Blocking" summaries with owner and date in work item detail, a "Next" hint when
   a work item is completed and the "My view" panel in the project; then the Lite home (E1).
