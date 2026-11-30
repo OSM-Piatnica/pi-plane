@@ -36,13 +36,13 @@ A question about "lavori in corso" or "In Bearbeitung" finds the same work items
 
 Only the names Plane itself translates are sent in every language. Everything else stays as it was written:
 
-| Information | In every language |
-| --- | --- |
-| State and priority | Yes, exactly as the Plane UI shows them (25 languages) |
-| Title, description, comments | No, in the language they were written in. Copilot may translate them in its answer, but that is its own translation and searching in another language may miss them |
-| Field names in the content (`Projekt:`, `Przypisane do:`, `Termin:`, `Opis:`) | No, in Polish; Copilot understands them and answers in the language of the conversation |
-| Names of projects, people and labels, custom state names | As they are in Plane, which does not translate them either |
-| Dates | ISO format (`2026-12-31`); Copilot writes them its own way |
+| Information                                                                   | In every language                                                                                                                                                   |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| State and priority                                                            | Yes, exactly as the Plane UI shows them (25 languages)                                                                                                              |
+| Title, description, comments                                                  | No, in the language they were written in. Copilot may translate them in its answer, but that is its own translation and searching in another language may miss them |
+| Field names in the content (`Projekt:`, `Przypisane do:`, `Termin:`, `Opis:`) | No, in Polish; Copilot understands them and answers in the language of the conversation                                                                             |
+| Names of projects, people and labels, custom state names                      | As they are in Plane, which does not translate them either                                                                                                          |
+| Dates                                                                         | ISO format (`2026-12-31`); Copilot writes them its own way                                                                                                          |
 
 Translating titles, descriptions and comments would need a translation service during the sync; it is not part of the connector.
 
@@ -50,13 +50,13 @@ Translating titles, descriptions and comments would need a translation service d
 
 `COPILOT_ACL_TYPE`:
 
-| Value | A work item is visible to |
-| --- | --- |
+| Value               | A work item is visible to                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `precise` (default) | the people assigned to it, directly or through an assigned group. A work item nobody is assigned to is visible to the **project lead**; in a project without a lead, to nobody (it is not sent). |
-| `project` | every member of the project, as in Plane |
-| `everyone` | everybody in the company |
+| `project`           | every member of the project, as in Plane                                                                                                                                                         |
+| `everyone`          | everybody in the company                                                                                                                                                                         |
 
-In every mode the rules of Plane still apply: only active members of the project, a guest only what Plane shows them (without *Guests can view all work items*, only what they created), never a bot. A person is matched to their Microsoft 365 account by email address, so the address in Plane must be their sign-in name (UPN) in Entra ID; the log lists the people it could not match. Copilot does not say "you have no access": work items a person may not see are simply not among their results.
+In every mode the rules of Plane still apply: only active members of the project, a guest only what Plane shows them (without _Guests can view all work items_, only what they created), never a bot. A person is matched to their Microsoft 365 account by email address, so the address in Plane must be their sign-in name (UPN) in Entra ID; the log lists the people it could not match. Copilot does not say "you have no access": work items a person may not see are simply not among their results.
 
 ## Turning it on
 
@@ -76,19 +76,20 @@ In every mode the rules of Plane still apply: only active members of the project
    ```
 
    Restart the stack (`./swarm.sh restart`, or `docker stack deploy` again).
+
 4. **Microsoft 365 admin center.** Once the connection shows up as ready (Search & intelligence → Data sources), make sure it is included in **Search & intelligence → Customizations → Verticals → All → Manage connector results**, so Copilot uses it.
 
 The server needs outbound HTTPS to `login.microsoftonline.com` and `graph.microsoft.com`.
 
 ## Other settings
 
-| Key | Meaning | Default |
-| --- | --- | --- |
-| `COPILOT_GRAPH_CONNECTION_ID` | Id of the connection in Microsoft Graph (lowercase letters and digits) | `piplaneconnector` |
-| `COPILOT_GRAPH_CONNECTION_NAME` | Its name in the Microsoft 365 admin center | `Pi-Plane Graph Connector` |
-| `COPILOT_ICON_URL` | Icon next to the results in Copilot | the instance's own icon |
-| `COPILOT_PLANE_API_URL` | Where the API is called | `http://api:8000` |
-| `COPILOT_LABEL_LANGUAGES` | Languages of the names of states and priorities sent to Copilot (`all` or a list such as `pl,en`) | `all` |
+| Key                             | Meaning                                                                                           | Default                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------- |
+| `COPILOT_GRAPH_CONNECTION_ID`   | Id of the connection in Microsoft Graph (lowercase letters and digits)                            | `piplaneconnector`         |
+| `COPILOT_GRAPH_CONNECTION_NAME` | Its name in the Microsoft 365 admin center                                                        | `Pi-Plane Graph Connector` |
+| `COPILOT_ICON_URL`              | Icon next to the results in Copilot                                                               | the instance's own icon    |
+| `COPILOT_PLANE_API_URL`         | Where the API is called                                                                           | `http://api:8000`          |
+| `COPILOT_LABEL_LANGUAGES`       | Languages of the names of states and priorities sent to Copilot (`all` or a list such as `pl,en`) | `all`                      |
 
 ## Checking on it
 
@@ -109,3 +110,35 @@ docker exec -it <container> python sync_service.py --allow-mass-delete
 ## The MCP server
 
 `apps/copilot-connector/plane_mcp_server.py` answers the same questions live, without copying data, for Copilot agents and other MCP clients. It is not part of the stack yet: it needs a public HTTPS address and Entra ID sign-in. In Entra mode it identifies the person by the `oid` of their token and reads their address from Graph (the app needs `User.Read.All`, as for the sync), never from the address text in the token. Its settings are described at the top of the file.
+
+Names of states and priorities work in every language of the Plane UI (`plane_labels.py`, as for the sync): the filters of `list_work_items` and every change accept "In corso", "In Bearbeitung", "W trakcie" or "In Progress" alike, with or without diacritics, and plain words such as "zrobione" or "pilny". People are found by first and last name in either order, by surname alone, by display name or by e-mail, also without Polish letters, and are shown by their first and last name.
+
+### Changes, always after the person's yes
+
+The server uses two bot tokens from God Mode (see [Bot tokens](bot-tokens.md)):
+
+| Setting             | Bot token                     | Used for                                        |
+| ------------------- | ----------------------------- | ----------------------------------------------- |
+| `PLANE_API_TOKEN`   | **Read only**                 | reading, when the server does not know who asks |
+| `PLANE_WRITE_TOKEN` | **Acts for the person (MCP)** | reading and changing as the signed-in person    |
+
+With `PLANE_WRITE_TOKEN` and `MCP_AUTH_MODE=entra`, every request runs as the person who asks (header `X-Plane-Act-As`): Plane shows them only the work items assigned to them (the project lead also the unassigned ones) and the history shows the person, not a bot. Every change takes two steps that need the person's explicit yes:
+
+| Step 1 (changes nothing, returns a question and a confirmation code)                         | Step 2 (after the person says yes) | Who          |
+| -------------------------------------------------------------------------------------------- | ---------------------------------- | ------------ |
+| `prepare_work_item_state_change`: the state                                                  | `confirm_work_item_state_change`   | everybody    |
+| `prepare_work_item_update`: priority, description, start date and due date                   | `confirm_work_item_change`         | everybody    |
+| `prepare_work_item_update`: name, assignees (full list, or people to add / remove)           | `confirm_work_item_change`         | project lead |
+| `prepare_work_item_comment`: a comment                                                       | `confirm_work_item_change`         | everybody    |
+| `prepare_work_item_create`: a new work item (assigned to the person unless they name others) | `confirm_work_item_change`         | project lead |
+| `prepare_work_item_delete`: deleting a work item                                             | `confirm_work_item_change`         | project lead |
+
+The code is valid for 10 minutes, only for the person it was issued to, and only once. A change is refused when the same fields (or, for deleting, the work item) were changed in Plane in the meantime. What only the project lead may do is refused before the person is asked; Plane checks the same rules again when the change is saved. Set `MCP_CONFIRM_SECRET` when more than one instance of the server runs. Without `PLANE_WRITE_TOKEN`, or without Entra sign-in, the server only reads.
+
+### Trying it locally
+
+To try the server without Entra, for example in MCP Inspector against a local Plane, set `MCP_DEV_ACT_AS` to the e-mail of the person to act for, with `MCP_AUTH_MODE=none`. The server then reads and changes Plane as that person. It works only over stdio or on localhost and refuses to start otherwise; never set it on a server.
+
+```powershell
+npx @modelcontextprotocol/inspector -e MCP_DEV_ACT_AS=anna@example.com .venv\Scripts\python.exe plane_mcp_server.py
+```
