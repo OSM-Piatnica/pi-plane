@@ -9,7 +9,13 @@ W odroznieniu od konektora Graph (sync_service.py), ktory KOPIUJE zadania do
 Microsoft 365, ten serwer niczego nie kopiuje: Copilot (albo inny klient MCP)
 wywoluje narzedzia, a serwer w tej samej chwili pyta REST API Plane.
 
-Serwer jest TYLKO DO ODCZYTU - nie tworzy ani nie zmienia zadan.
+Domyslnie serwer jest TYLKO DO ODCZYTU. Po ustawieniu PLANE_MCP_ALLOW_WRITE=true dochodza zmiany
+zadan, zawsze dwuetapowo: narzedzie prepare_... (nic nie zmienia, zwraca pytanie do uzytkownika
+i kod potwierdzenia) -> uzytkownik potwierdza -> confirm_... (dopiero tu zmiana w Plane):
+  - status:                                 prepare_work_item_state_change -> confirm_work_item_state_change
+  - nazwa, opis, priorytet, osoby, daty:    prepare_work_item_update       -> confirm_work_item_change
+  - komentarz:                              prepare_work_item_comment      -> confirm_work_item_change
+Token API Plane musi miec prawo zapisu.
 
 Uruchamianie:
   python plane_mcp_server.py                      # stdio (VS Code, Claude Desktop, MCP Inspector)
@@ -20,6 +26,9 @@ Zmienne srodowiskowe (plik .env):
   PLANE_SSL_CERT_PATH   - plik .pem z pelnym lancuchem certyfikatow serwera Plane (zalecane)
   PLANE_SSL_VERIFY      - "false" wylacza weryfikacje certyfikatu (tylko do testow!)
   PLANE_MCP_CACHE_TTL   - ile sekund trzymac pobrane zadania w pamieci (domyslnie 120)
+  PLANE_MCP_ALLOW_WRITE - "true" wlacza zmiane statusu zadan z potwierdzeniem (domyslnie false)
+  MCP_CONFIRM_SECRET    - klucz do podpisywania kodow potwierdzenia; wymagany przy kilku instancjach
+                          serwera (bez niego kazdy proces losuje wlasny klucz)
 
   MCP_AUTH_MODE         - none | apikey | entra   (domyslnie none)
   MCP_API_KEY           - dla apikey: klient wysyla naglowek "Authorization: Bearer <klucz>"
@@ -43,13 +52,19 @@ Uprawnienia:
       everyone - wszystko, co widzi token API Plane.
 """
 import argparse
+import base64
+import hashlib
 import hmac
+import html
+import json
 import logging
 import os
 import re
 import sys
 import threading
 import time
+import unicodedata
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -68,6 +83,8 @@ from starlette.responses import JSONResponse
 
 from graph_users import resolve_user_emails
 from html_text import html_to_text
+import plane_labels
+from plane_labels import priority_labels, state_labels
 
 load_dotenv(Path(__file__).with_name(".env"))
 
@@ -111,6 +128,9 @@ if AUTH_MODE not in ("none", "apikey", "entra"):
 VISIBILITY = _env("DEFAULT_ACL_TYPE", "precise").lower()
 if VISIBILITY not in ("precise", "project", "everyone"):
     sys.exit("DEFAULT_ACL_TYPE musi miec wartosc: precise, project albo everyone.")
+
+# Zmiana statusu zadan (z potwierdzeniem uzytkownika) - domyslnie wylaczona.
+ALLOW_WRITE = _env("PLANE_MCP_ALLOW_WRITE", "false").lower() in ("1", "true", "yes")
 
 
 # --------------------------------------------------------------------------- #
@@ -240,10 +260,11 @@ def _members(project_id):
             user = raw.get("member") if isinstance(raw.get("member"), dict) else raw
             if raw.get("is_active") is False or raw.get("is_bot") or user.get("is_bot"):
                 continue
+            full_name = " ".join(p for p in (user.get("first_name"), user.get("last_name")) if p)
             members.append({
                 "id": user.get("id"),
-                "name": user.get("display_name") or " ".join(
-                    p for p in (user.get("first_name"), user.get("last_name")) if p) or user.get("email") or "",
+                "name": user.get("display_name") or full_name or user.get("email") or "",
+                "full_name": full_name,
                 "email": (user.get("email") or raw.get("email") or "").strip().lower(),
                 "role": raw.get("role"),
             })
@@ -301,8 +322,7 @@ def _visible_items(project):
     items = _items(project["id"])
     if AUTH_MODE != "entra" or VISIBILITY == "everyone":
         return items
-    emails = _current_emails()
-    me = next((m for m in _members(project["id"]) if m["email"] in emails), None)
+    me = _me_in(project["id"])
     if me is None:
         return []
     my_id = str(me["id"])
@@ -344,6 +364,19 @@ def _current_emails():
     except (requests.exceptions.RequestException, RuntimeError):
         log.warning("Nie udalo sie ustalic adresu uzytkownika w Graph - brak dostepu.")
         return frozenset()
+
+
+def _current_user_id():
+    """Niezmienny identyfikator zalogowanego uzytkownika (oid z tokena Entra) - do wiazania kodow potwierdzenia
+    z osoba, ktora o nie poprosila; bez logowania pusty tekst."""
+    token = get_access_token()
+    return str(token.claims.get("oid") or "") if token and token.claims else ""
+
+
+def _me_in(project_id):
+    """Zalogowana osoba jako czlonek projektu (tryb entra) albo None."""
+    emails = _current_emails()
+    return next((m for m in _members(project_id) if m["email"] in emails), None) if emails else None
 
 
 def _visible_projects():
@@ -420,18 +453,50 @@ def _description(item):
     return stripped if isinstance(stripped, str) and stripped.strip() else html_to_text(item.get("description_html"))
 
 
-def _summary(project, item):
+def _pl(labels):
+    """Polska nazwa (pytania i komunikaty serwera sa po polsku); gdy jej brak - pierwsza dostepna."""
+    return labels.get("pl") or next(iter(labels.values()), "")
+
+
+def _state_group(project_id, state):
+    if isinstance(state, dict):
+        return state.get("group")
+    try:
+        return next((s.get("group") for s in _states(project_id) if s.get("id") == state), None)
+    except PlaneError:
+        return None
+
+
+def _summary(project, item, labels=True):
+    """Zwiezly opis zadania. labels=False - bez nazw w kazdym jezyku (listy podaja je raz, w '_legend')."""
     project_id = project["id"]
-    return {
+    state = _state_name(project_id, item.get("state"))
+    priority = item.get("priority") or "none"
+    row = {
         "key": _key(project, item),
         "title": item.get("name") or "",
         "project": project.get("name") or "",
-        "state": _state_name(project_id, item.get("state")),
-        "priority": item.get("priority") or "none",
+        "state": state,
+        "state_labels": state_labels(state, _state_group(project_id, item.get("state"))),
+        "priority": priority,
+        "priority_labels": priority_labels(priority),
         "assignees": _assignee_names(project_id, item.get("assignees")),
         "updated_at": item.get("updated_at"),
         "target_date": item.get("target_date"),
         "url": PLANE_BASE_URL + "/" + PLANE_WORKSPACE_SLUG + "/projects/" + project_id + "/issues/" + item["id"],
+    }
+    if not labels:
+        row.pop("state_labels")
+        row.pop("priority_labels")
+    return row
+
+
+def _legend(rows):
+    """Nazwy statusow i priorytetow z listy we wszystkich jezykach interfejsu Plane - raz na odpowiedz,
+    a nie przy kazdym zadaniu (25 jezykow przy kazdym z 50 zadan to za duzo tekstu)."""
+    return {
+        "states": {r["state"]: state_labels(r["state"]) for r in rows if r.get("state")},
+        "priorities": {r["priority"]: priority_labels(r["priority"]) for r in rows if r.get("priority")},
     }
 
 
@@ -466,6 +531,306 @@ def _clamp(value, low, high):
 
 
 # --------------------------------------------------------------------------- #
+# Zmiana statusu zadania - zawsze dwuetapowo, z potwierdzeniem uzytkownika
+# --------------------------------------------------------------------------- #
+
+def _find_item_by_key_or_title(ref):
+    """Jak _find_item, ale przyjmuje tez dokladny tytul zadania (jesli jest jednoznaczny)."""
+    try:
+        return _find_item(ref)
+    except PlaneError as e:
+        if "Podaj klucz zadania" not in str(e):
+            raise
+    needle = (ref or "").strip().casefold()
+    matches = []
+    for project in _visible_projects():
+        try:
+            matches += [(project, i) for i in _visible_items(project) if (i.get("name") or "").strip().casefold() == needle]
+        except PlaneError:
+            continue
+    if len(matches) == 1:
+        return matches[0]
+    if matches:
+        keys = ", ".join(_key(p, i) for p, i in matches)
+        raise PlaneError("Kilka zadan ma tytul '" + ref + "': " + keys + ". Podaj klucz zadania.")
+    raise PlaneError("Nie znaleziono zadania '" + ref + "'. Podaj klucz (np. OSM-123) - mozna go znalezc przez search_work_items.")
+
+
+# Slowa, ktorymi ludzie nazywaja statusy -> grupa stanu w Plane (nazwy stanow sa rozne w projektach).
+_STATE_GROUP_SYNONYMS = {
+    "completed": {"done", "completed", "complete", "finished", "zrobione", "zrobiony", "zrobiona", "gotowe",
+                  "gotowy", "gotowa", "ukonczone", "ukończone", "zakonczone", "zakończone", "wykonane", "zamkniete",
+                  "zamknięte"},
+    "started": {"in progress", "started", "w toku", "w trakcie", "w realizacji", "rozpoczete", "rozpoczęte",
+                "realizowane", "w pracy"},
+    "unstarted": {"todo", "to do", "do zrobienia", "nierozpoczete", "nierozpoczęte", "nowe", "otwarte"},
+    "backlog": {"backlog", "zalegle", "zaległe", "odlozone", "odłożone", "na pozniej", "na później"},
+    "cancelled": {"cancelled", "canceled", "anulowane", "anulowany", "anulowana", "odrzucone", "porzucone"},
+}
+
+
+def _fold(text):
+    """Tekst do porownan: male litery, bez polskich znakow i separatorow
+    ('Zwierciadłowski' == 'zwierciadlowski', 'jan.kowalski' == 'Jan Kowalski')."""
+    text = str(text or "").replace("ł", "l").replace("Ł", "L")
+    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
+    return " ".join(re.sub(r"[._\-@,;:/\"'„”“()]+", " ", text).split())
+
+
+def _fold_chars(text):
+    """Jak _fold, ale znak za znak (ta sama dlugosc tekstu) - do wyszukiwania fragmentow w opisie."""
+    return "".join(_fold(c) or " " if not c.isspace() else c for c in str(text or ""))
+
+
+def _words_in(wanted, *texts):
+    """Kazde slowo z 'wanted' wystepuje w ktoryms z tekstow (bez wielkosci liter i polskich znakow)."""
+    words = _fold(wanted).split()
+    haystack = " ".join(_fold(t) for t in texts if t)
+    return bool(words) and all(word in haystack for word in words)
+
+
+def _matching_states(project, wanted):
+    """Nazwy stanow projektu pasujace do filtra: nazwa z Plane, nazwa z interfejsu w dowolnym jezyku
+    ('W trakcie', 'Do zrobienia'), slowo potoczne ('zrobione') albo fragment nazwy."""
+    states = _states(project["id"])
+    needle = _fold(wanted)
+    groups = {g for g, words in _STATE_GROUP_SYNONYMS.items() if needle in {_fold(w) for w in words}}
+    found = set()
+    for state in states:
+        name = state.get("name") or ""
+        names = {_fold(n) for n in plane_labels.all_state_names(name)}
+        if needle in names or state.get("group") in groups or any(needle in n for n in names):
+            found.add(name)
+    if not found:
+        available = ", ".join('"' + plane_labels.bilingual(s.get("name"), state_labels(s.get("name"))) + '"'
+                              for s in states)
+        hint = ""
+        try:
+            hint = " '" + str(wanted) + "' to priorytet (" + _priority_key(wanted) + ") - podaj go w polu 'priority'."
+        except PlaneError:
+            pass
+        raise PlaneError("Nie ma statusu '" + str(wanted) + "' w projekcie " + _label(project)
+                         + ". Dostepne: " + available + "." + hint)
+    return found
+
+
+_PRIORITY_WORDS = {
+    "urgent": {"pilne", "pilna", "pilny", "krytyczny", "krytyczne", "najwyzszy"},
+    "high": {"wysoka", "wysokie", "wazne", "wazny"},
+    "medium": {"srednia", "sredni", "srednie", "normalny", "normalna", "normal"},
+    "low": {"niska", "niskie", "malo wazne"},
+    "none": {"brak", "bez priorytetu", "zaden", "no priority"},
+}
+
+
+def _priority_key(wanted):
+    """'high' dla 'High', 'wysoki', 'Wysoki', 'wysoka'... - priorytet tak, jak go nazywa Plane w dowolnym jezyku."""
+    needle = _fold(wanted)
+    for key in plane_labels.PRIORITY_KEYS:
+        names = {_fold(n) for n in plane_labels.all_priority_names(key)} | _PRIORITY_WORDS.get(key, set())
+        if needle in names:
+            return key
+    available = ", ".join(plane_labels.bilingual(k, priority_labels(k)) for k in plane_labels.PRIORITY_KEYS)
+    raise PlaneError("Nieznany priorytet '" + str(wanted) + "'. Dostepne: " + available)
+
+
+_UNASSIGNED_WORDS = {"none", "nobody", "unassigned", "brak", "nikt", "nieprzypisane", "nieprzypisany",
+                     "nieprzypisana", "bez przypisania", "bez osoby"}
+
+
+def _assignee_texts(project_id, item):
+    """Wszystko, po czym mozna rozpoznac osoby przypisane do zadania: nazwa wyswietlana, imie i nazwisko, e-mail."""
+    try:
+        members = {str(m["id"]): m for m in _members(project_id)}
+    except PlaneError:
+        members = {}
+    texts = []
+    for assignee in item.get("assignees") or []:
+        if isinstance(assignee, dict):
+            texts += [assignee.get("display_name"), assignee.get("first_name"), assignee.get("last_name"),
+                      assignee.get("email")]
+            assignee = assignee.get("id")
+        member = members.get(str(assignee))
+        if member:
+            texts += [member.get("name"), member.get("full_name"), member.get("email")]
+    return [t for t in texts if t]
+
+
+def _resolve_state(project, wanted):
+    """Znajduje stan projektu po nazwie ('Done') albo potocznym slowie ('zrobione', 'w toku')."""
+    states = _states(project["id"])
+    needle = re.sub(r"[\"'„”“]", "", wanted or "").strip().casefold()
+    available = ", ".join('"' + str(s.get("name")) + '"' for s in states)
+    if not needle:
+        raise PlaneError("Podaj docelowy status. Dostepne w projekcie " + _label(project) + ": " + available)
+    exact = [s for s in states if str(s.get("name") or "").strip().casefold() == needle]
+    if len(exact) == 1:
+        return exact[0]
+    # nazwa tak, jak pokazuje ja interfejs Plane w dowolnym jezyku ("Gotowe", "In corso", "Fertig"),
+    # z polskimi znakami albo bez
+    shown = [s for s in states if _fold(needle) in {_fold(v) for v in plane_labels.all_state_names(s.get("name"))}]
+    if len(shown) == 1:
+        return shown[0]
+    group = next((g for g, words in _STATE_GROUP_SYNONYMS.items() if _fold(needle) in {_fold(w) for w in words}),
+                 None)
+    if group:
+        in_group = [s for s in states if s.get("group") == group]
+        if len(in_group) == 1:
+            return in_group[0]
+        if len(in_group) > 1:
+            names = ", ".join('"' + str(s.get("name")) + '"' for s in in_group)
+            raise PlaneError("Status '" + wanted + "' pasuje do kilku stanow: " + names + ". Doprecyzuj, ktory.")
+    partial = [s for s in states if needle in str(s.get("name") or "").casefold()]
+    if len(partial) == 1:
+        return partial[0]
+    raise PlaneError("Nie rozpoznano statusu '" + wanted + "'. Dostepne w projekcie " + _label(project) + ": " + available)
+
+
+CONFIRM_TTL = 600  # ile sekund wazny jest kod potwierdzenia
+
+
+def _confirm_secret():
+    secret = _env("MCP_CONFIRM_SECRET")
+    if secret:
+        return secret.encode()
+    # Losowy klucz na czas zycia procesu. Przy kilku instancjach za load balancerem ustaw MCP_CONFIRM_SECRET.
+    return os.urandom(32)
+
+
+_CONFIRM_SECRET = _confirm_secret()
+
+
+def _sign(payload):
+    body = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode().rstrip("=")
+    mac = hmac.new(_CONFIRM_SECRET, body.encode(), hashlib.sha256).hexdigest()[:32]
+    return body + "." + mac
+
+
+def _unsign(token):
+    try:
+        body, mac = (token or "").strip().rsplit(".", 1)
+        expected = hmac.new(_CONFIRM_SECRET, body.encode(), hashlib.sha256).hexdigest()[:32]
+        if not hmac.compare_digest(mac, expected):
+            raise ValueError
+        payload = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+    except (ValueError, TypeError):
+        raise PlaneError("Nieprawidlowy kod potwierdzenia. Najpierw wywolaj odpowiednie narzedzie prepare_...")
+    if payload.get("x", 0) < time.time():
+        raise PlaneError("Kod potwierdzenia wygasl (wazny " + str(CONFIRM_TTL // 60) + " min). "
+                         "Wywolaj narzedzie prepare_... ponownie i jeszcze raz zapytaj uzytkownika.")
+    if payload.get("u", "") != _current_user_id():
+        raise PlaneError("Kod potwierdzenia zostal wydany innemu uzytkownikowi.")
+    return payload
+
+
+def _check_can_edit(project):
+    """W trybie entra: gosc projektu nie moze zmieniac zadan (tak jak w Plane)."""
+    if AUTH_MODE != "entra":
+        return
+    me = _me_in(project["id"])
+    if me is None or me.get("role") == GUEST_ROLE:
+        raise PlaneError("Nie masz uprawnien do zmiany zadan w projekcie " + _label(project) + ".")
+
+
+def _patch(path, body):
+    """PATCH do API Plane (bez ponawiania - zmiana ma sie wykonac co najwyzej raz)."""
+    try:
+        response = _session.patch(API_ROOT + path, json=body, timeout=30)
+    except requests.exceptions.RequestException as e:
+        raise PlaneError("Brak polaczenia z Plane (" + type(e).__name__ + ") - status NIE zostal zmieniony.")
+    if response.status_code in (200, 201):
+        return response.json()
+    hints = {
+        401: "token API Plane jest nieprawidlowy albo wygasl",
+        403: "token API Plane nie ma uprawnien do zmiany zadan (np. token tylko do odczytu)",
+        404: "nie znaleziono zadania w Plane",
+    }
+    raise PlaneError("Plane: HTTP " + str(response.status_code) + " - "
+                     + hints.get(response.status_code, response.text[:200]) + ". Status NIE zostal zmieniony.")
+
+
+def _post(path, body):
+    """POST do API Plane (bez ponawiania - ma sie wykonac co najwyzej raz)."""
+    try:
+        response = _session.post(API_ROOT + path, json=body, timeout=30)
+    except requests.exceptions.RequestException as e:
+        raise PlaneError("Brak polaczenia z Plane (" + type(e).__name__ + ") - nic NIE zostalo zapisane.")
+    if response.status_code in (200, 201):
+        return response.json()
+    hints = {
+        401: "token API Plane jest nieprawidlowy albo wygasl",
+        403: "token API Plane nie ma uprawnien do zapisu",
+        404: "nie znaleziono zadania w Plane",
+    }
+    raise PlaneError("Plane: HTTP " + str(response.status_code) + " - "
+                     + hints.get(response.status_code, response.text[:200]) + ". Nic NIE zostalo zapisane.")
+
+
+MAX_DESCRIPTION_INPUT = 20000
+_CLEAR_WORDS = {"", "none", "brak", "nic", "usun", "clear", "nessuna", "keine", "aucun"}
+
+
+def _text_to_html(text):
+    """Zwykly tekst -> HTML opisu/komentarza Plane (kazda linia jako akapit, znaki specjalne zabezpieczone)."""
+    lines = (text or "").replace("\r\n", "\n").split("\n")
+    return "".join("<p>" + html.escape(line) + "</p>" for line in lines) or "<p></p>"
+
+
+def _parse_date(value, field):
+    """'2026-12-31', '31.12.2026' albo '31/12/2026'; 'brak' / 'none' / '' czysci date (None)."""
+    text = (value or "").strip()
+    if _fold(text) in _CLEAR_WORDS:
+        return None
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            continue
+    raise PlaneError("Nie rozpoznano daty '" + text + "' (" + field + "). Podaj np. 2026-12-31 albo 31.12.2026; "
+                     "'brak' usuwa date.")
+
+
+def _person_id(project, ref):
+    """Czlonek projektu po imieniu, nazwisku, nazwie wyswietlanej albo e-mailu (bez polskich znakow tez);
+    'me' / 'ja' / 'mnie' - zalogowana osoba (tryb entra)."""
+    members = _members(project["id"])
+    if _fold(ref) in ("me", "ja", "mnie", "mi", "io", "ich", "moi"):
+        me = _me_in(project["id"])
+        if me is None:
+            raise PlaneError("Nie wiem, kim jestes w Plane - podaj imie i nazwisko albo e-mail osoby.")
+        return str(me["id"])
+    wanted = _fold(ref)
+    # najpierw dokladnie: e-mail, nazwa wyswietlana albo imie i nazwisko; dopiero potem po slowach ('kowalski')
+    matches = [m for m in members if (ref or "").strip().casefold() == m.get("email")
+               or wanted in (_fold(m.get("name")), _fold(m.get("full_name")))]
+    if not matches:
+        matches = [m for m in members if _words_in(ref, m.get("name"), m.get("full_name"), m.get("email"))]
+    if len(matches) == 1:
+        return str(matches[0]["id"])
+    names = ", ".join(sorted((m.get("full_name") or m.get("name") or m.get("email")) for m in (matches or members)))
+    raise PlaneError(("Kilka osob pasuje do '" if matches else "Nie ma w projekcie osoby '") + str(ref) + "'. "
+                     + ("Ktora z nich: " if matches else "Czlonkowie projektu: ") + names)
+
+
+def _person_name(project_id, person_id):
+    member = next((m for m in _members(project_id) if str(m["id"]) == str(person_id)), None)
+    return (member.get("full_name") or member.get("name")) if member else str(person_id)
+
+
+def _assignee_ids(item):
+    return [str(a.get("id") if isinstance(a, dict) else a) for a in item.get("assignees") or []]
+
+
+def _people_text(project_id, ids):
+    return ", ".join(_person_name(project_id, i) for i in ids) or "(nikt)"
+
+
+def _drop_items_cache(project_id):
+    with _cache_lock:
+        _cache.pop("items:" + project_id, None)
+
+
+# --------------------------------------------------------------------------- #
 # Narzedzia MCP
 # --------------------------------------------------------------------------- #
 
@@ -475,7 +840,24 @@ INSTRUCTIONS = (
     "Read-only access to the company's Plane project-management instance (projects and work items / tasks; "
     "content is mostly in Polish). Work items are addressed by a key such as 'OSM-123' "
     "(project identifier + number). Typical flow: list_projects -> search_work_items or list_work_items -> "
-    "get_work_item for the full description. Always cite the work item key and url in answers."
+    "get_work_item for the full description. Always cite the work item key and url in answers. "
+    "'state' and 'priority' are raw Plane values; present them in the user's language using the names "
+    "Plane shows: 'state_labels' / 'priority_labels' of a single work item, or for lists the response's "
+    "'labels' ('states' / 'priorities': raw value -> language code -> name). Every language of the Plane "
+    "UI is there (pl, en, it, de, fr, es, ...); translate yourself only for a language that is not listed. "
+    "Filters and status names may be given in any of these languages."
+)
+WRITE_INSTRUCTIONS = (
+    " Changing a work item (status, name, description, priority, assignees, dates) or adding a comment is a "
+    "two-step action that needs the user's explicit consent. For the status: "
+    "call prepare_work_item_state_change, show its 'question' to the user (in the user's language; the server "
+    "writes it in Polish, so translate it and name the states as Plane does in that language) and wait; call "
+    "confirm_work_item_state_change only after the user answers yes (in any language), then report its "
+    "'message' in the user's language. "
+    "For the name, description, priority, assignees and dates: prepare_work_item_update; for a comment: "
+    "prepare_work_item_comment; then show the 'question' the same way, wait for a yes and call "
+    "confirm_work_item_change with the confirmation_token. "
+    "If the user declines or says something else, do not confirm."
 )
 
 
@@ -483,8 +865,10 @@ def build_server(token_verifier=None, auth=None):
     mcp = MCPServer(
         name="plane",
         title="Plane",
-        description="Zadania i projekty z Plane (tylko odczyt).",
-        instructions=INSTRUCTIONS,
+        description="Zadania i projekty z Plane" + (" (odczyt i zmiany zadan z potwierdzeniem)." if ALLOW_WRITE
+                                                   else " (tylko odczyt)."),
+        instructions=INSTRUCTIONS.replace("Read-only access", "Access") + WRITE_INSTRUCTIONS if ALLOW_WRITE
+        else INSTRUCTIONS,
         token_verifier=token_verifier,
         auth=auth,
     )
@@ -503,9 +887,10 @@ def build_server(token_verifier=None, auth=None):
     @mcp.tool(title="Search Plane work items", annotations=READ_ONLY)
     def search_work_items(query: str, project: str | None = None, limit: int = 20) -> dict:
         """Full-text search over work item titles and descriptions. Every word of 'query' must occur
-        (case-insensitive); a key such as 'OSM-123' matches that item directly.
+        (case-insensitive, with or without Polish characters); a key such as 'OSM-123' matches that item directly.
         Optionally restrict to one project (identifier or name). Returns the best matches with a text snippet."""
-        terms = [t for t in query.casefold().split() if t]
+        # (slowo bez polskich znakow, slowo jak wpisane - do porownania z kluczem 'OSM-123')
+        terms = [(_fold_chars(t).strip(), t.casefold()) for t in query.split() if t.strip()]
         if not terms:
             raise PlaneError("Podaj tekst do wyszukania.")
         projects = [_resolve_project(project)] if project else _visible_projects()
@@ -517,22 +902,23 @@ def build_server(token_verifier=None, auth=None):
                 skipped.append(proj.get("name"))
                 continue
             for item in items:
-                title = (item.get("name") or "").casefold()
+                title = _fold_chars(item.get("name"))
                 key = _key(proj, item).casefold()
                 body = _description(item)
-                body_cf = body.casefold()
-                if not all(t in title or t in body_cf or t == key for t in terms):
+                body_cf = _fold_chars(body)
+                if not all(t in title or t in body_cf or raw == key for t, raw in terms):
                     continue
-                score = sum(3 if (t in title or t == key) else 1 for t in terms)
-                entry = _summary(proj, item)
-                position = min((body_cf.find(t) for t in terms if t in body_cf), default=-1)
+                score = sum(3 if (t in title or raw == key) else 1 for t, raw in terms)
+                entry = _summary(proj, item, labels=False)
+                position = min((body_cf.find(t) for t, _ in terms if t in body_cf), default=-1)
                 if position >= 0:
                     start = max(0, position - 80)
                     entry["snippet"] = ("..." if start else "") + body[start:start + 240].replace("\n", " ")
                 hits.append((score, item.get("updated_at") or "", entry))
         hits.sort(key=lambda h: (h[0], h[1]), reverse=True)
         limit = _clamp(limit, 1, 50)
-        result = {"total_matches": len(hits), "results": [h[2] for h in hits[:limit]]}
+        shown = [h[2] for h in hits[:limit]]
+        result = {"total_matches": len(hits), "results": shown, "labels": _legend(shown)}
         if skipped:
             result["projects_skipped_no_access"] = skipped
         return result
@@ -546,30 +932,40 @@ def build_server(token_verifier=None, auth=None):
         updated_after: str | None = None,
         limit: int = 50,
     ) -> dict:
-        """List work items of one project, newest changes first, with optional filters:
-        state (name fragment, e.g. 'In Progress'), assignee (name or e-mail fragment; 'none' = unassigned),
-        priority (urgent/high/medium/low/none), updated_after (ISO date, e.g. '2026-11-01').
+        """List work items of one project, newest changes first, with optional filters (any language, with or
+        without Polish characters, case-insensitive):
+        state - the state name as Plane shows it ('In Progress', 'W trakcie', 'Do zrobienia', 'Backlog') or a
+        common word ('done', 'zrobione', 'w toku');
+        assignee - a name, surname or e-mail of an assigned person ('Jan Kowalski', 'kowalski');
+        'none' / 'brak' = work items without assignees;
+        priority - urgent/high/medium/low/none or the Polish name (pilny/wysoki/sredni/niski/brak);
+        updated_after - ISO date, e.g. '2026-11-01'.
+        An unknown state or priority returns an error with the values the project has.
         'total_matching' is the full count even when 'limit' truncates the list."""
         proj = _resolve_project(project)
+        wanted_states = _matching_states(proj, state) if state and state.strip() else None
+        wanted_priority = _priority_key(priority) if priority and priority.strip() else None
+        assignee = (assignee or "").strip()
+        unassigned = _fold(assignee) in _UNASSIGNED_WORDS
         rows = []
         for item in _visible_items(proj):
-            row = _summary(proj, item)
-            if state and state.casefold() not in (row["state"] or "").casefold():
+            row = _summary(proj, item, labels=False)
+            if wanted_states is not None and row["state"] not in wanted_states:
                 continue
-            if priority and priority.casefold() != row["priority"].casefold():
+            if wanted_priority and (row["priority"] or "none") != wanted_priority:
                 continue
             if assignee:
-                wanted = assignee.casefold()
-                people = " ".join(
-                    row["assignees"] + [a.get("email") or "" for a in item.get("assignees") or [] if isinstance(a, dict)]
-                ).casefold()
-                if (wanted == "none") != (not row["assignees"]) or (wanted != "none" and wanted not in people):
+                if unassigned:
+                    if row["assignees"]:
+                        continue
+                elif not _words_in(assignee, *_assignee_texts(proj["id"], item)):
                     continue
             if updated_after and (row["updated_at"] or "") < updated_after:
                 continue
             rows.append(row)
         rows.sort(key=lambda r: r["updated_at"] or "", reverse=True)
-        return {"project": _label(proj), "total_matching": len(rows), "items": rows[:_clamp(limit, 1, 200)]}
+        shown = rows[:_clamp(limit, 1, 200)]
+        return {"project": _label(proj), "total_matching": len(rows), "items": shown, "labels": _legend(shown)}
 
     @mcp.tool(title="Get Plane work item", annotations=READ_ONLY)
     def get_work_item(key: str) -> dict:
@@ -643,11 +1039,295 @@ def build_server(token_verifier=None, auth=None):
             "members": members,
         }
 
+    if ALLOW_WRITE:
+        register_write_tools(mcp)
+
     @mcp.custom_route("/health", methods=["GET"])
     async def health(request: Request):
         return JSONResponse({"status": "ok", "auth": AUTH_MODE})
 
     return mcp
+
+
+PREPARE = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
+CONFIRM = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
+
+
+def register_write_tools(mcp):
+    @mcp.tool(title="Prepare Plane work item status change", annotations=PREPARE)
+    def prepare_work_item_state_change(key: str, new_state: str) -> dict:
+        """STEP 1 of 2 for changing a work item's status. Changes NOTHING - it only checks the request and
+        returns a confirmation question plus a confirmation_token.
+        'key' is the work item key (e.g. 'OSM-123'), UUID or exact title; 'new_state' is a state name from
+        the project (e.g. 'Done') or a plain word such as 'zrobione', 'gotowe', 'w toku', 'do zrobienia', 'anulowane'.
+        After calling this tool you MUST show the 'question' to the user and stop. Call
+        confirm_work_item_state_change only after the user explicitly answers yes in a new message."""
+        proj, item = _find_item_by_key_or_title(key)
+        _check_can_edit(proj)
+        target = _resolve_state(proj, new_state)
+        current_id = item["state"].get("id") if isinstance(item.get("state"), dict) else item.get("state")
+        current_name = _state_name(proj["id"], item.get("state")) or "?"
+        current_pl = _pl(state_labels(current_name, _state_group(proj["id"], item.get("state"))))
+        target_pl = _pl(state_labels(target.get("name"), target.get("group")))
+        item_key, title = _key(proj, item), item.get("name") or ""
+        if current_id == target.get("id"):
+            return {"confirmation_required": False, "key": item_key, "title": title, "state": current_name,
+                    "message": "Zadanie " + item_key + " „" + title + "” ma już status „" + current_pl + "”. Nic nie zmieniam."}
+        token = _sign({"p": proj["id"], "i": item["id"], "f": current_id, "t": target["id"],
+                       "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
+        return {
+            "confirmation_required": True,
+            "question": "Czy chcesz, abym zmienił status zadania " + item_key + " „" + title + "” z „"
+                        + current_pl + "” na „" + target_pl + "”?",
+            "key": item_key,
+            "title": title,
+            "project": proj.get("name"),
+            "current_state": current_name,
+            "new_state": target.get("name"),
+            "current_state_labels": state_labels(current_name),
+            "new_state_labels": state_labels(target.get("name")),
+            "url": _summary(proj, item)["url"],
+            "confirmation_token": token,
+            "expires_in_seconds": CONFIRM_TTL,
+            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
+                         "translate it, naming the states as in current_state_labels / new_state_labels for "
+                         "that language) and wait. Only if the user says yes, call "
+                         "confirm_work_item_state_change with this confirmation_token. If not, do nothing.",
+        }
+
+    @mcp.tool(title="Confirm Plane work item status change", annotations=CONFIRM)
+    def confirm_work_item_state_change(confirmation_token: str) -> dict:
+        """STEP 2 of 2: performs the status change prepared by prepare_work_item_state_change.
+        Call it ONLY after the user has explicitly confirmed the question from step 1 (e.g. 'tak').
+        Never call it in the same turn as step 1 and never without the user's answer."""
+        payload = _unsign(confirmation_token)
+        proj = next((p for p in _visible_projects() if p["id"] == payload["p"]), None)
+        if proj is None:
+            raise PlaneError("Nie masz juz dostepu do projektu tego zadania.")
+        _check_can_edit(proj)
+        path = "/projects/" + proj["id"] + "/work-items/" + payload["i"] + "/"
+        item = _get(path, {"expand": "state"})
+        current_id = item["state"].get("id") if isinstance(item.get("state"), dict) else item.get("state")
+        item_key, title = _key(proj, item), item.get("name") or ""
+        target_name = _state_name(proj["id"], payload["t"])
+        if current_id == payload["t"]:
+            target_pl = _pl(state_labels(target_name, _state_group(proj["id"], payload["t"])))
+            return {"success": True, "changed": False, "key": item_key, "title": title, "state": target_name,
+                    "message": "Zadanie " + item_key + " już ma status „" + target_pl + "”."}
+        if current_id != payload["f"]:
+            raise PlaneError("Status zadania " + item_key + " zmienil sie w miedzyczasie (teraz: '"
+                             + str(_state_name(proj["id"], item.get("state"))) + "'). Nic nie zmieniono - "
+                             "zapytaj uzytkownika ponownie (prepare_work_item_state_change).")
+        before = _state_name(proj["id"], item.get("state"))
+        _patch(path, {"state": payload["t"]})
+        _drop_items_cache(proj["id"])
+        after_item = _get(path, {"expand": "state"})
+        after = _state_name(proj["id"], after_item.get("state"))
+        after_pl = _pl(state_labels(after, _state_group(proj["id"], after_item.get("state"))))
+        log.info("Zmiana statusu %s: %s -> %s (uzytkownik: %s)", item_key, before, after, payload["u"] or "-")
+        return {
+            "success": after == target_name,
+            "changed": True,
+            "key": item_key,
+            "title": title,
+            "previous_state": before,
+            "state": after,
+            "url": _summary(proj, after_item)["url"],
+            "state_labels": state_labels(after, _state_group(proj["id"], after_item.get("state"))),
+            "message": "Status zadania " + item_key + " „" + title + "” został zmieniony. Teraz jest pokazane jako „"
+                       + after_pl + "”.",
+        }
+
+
+    @mcp.tool(title="Prepare Plane work item update", annotations=PREPARE)
+    def prepare_work_item_update(
+        key: str,
+        title: str | None = None,
+        description: str | None = None,
+        priority: str | None = None,
+        assignees: list[str] | None = None,
+        add_assignees: list[str] | None = None,
+        remove_assignees: list[str] | None = None,
+        start_date: str | None = None,
+        target_date: str | None = None,
+    ) -> dict:
+        """STEP 1 of 2 for changing a work item's name, description, priority, assignees or dates. Changes NOTHING -
+        it checks the request and returns a confirmation question plus a confirmation_token.
+        'key' e.g. 'OSM-123' (or UUID / exact title). Give only what should change:
+        title - the new name; description - the new description as plain text (replaces the old one);
+        priority - urgent/high/medium/low/none in any Plane language (wysoki, alta, hoch...);
+        assignees - the full new list of people (names, surnames or e-mails; [] removes everyone);
+        add_assignees / remove_assignees - people to add or remove, keeping the others;
+        start_date / target_date - e.g. 2026-12-31 or 31.12.2026, 'none' removes the date.
+        To change the status use prepare_work_item_state_change.
+        After calling this tool you MUST show the 'question' to the user and stop. Call confirm_work_item_change
+        only after the user explicitly answers yes in a new message."""
+        proj, item = _find_item_by_key_or_title(key)
+        _check_can_edit(proj)
+        item = _get("/projects/" + proj["id"] + "/work-items/" + item["id"] + "/") or item
+        body, before, lines = {}, {}, []
+
+        if title is not None and title.strip() and title.strip() != (item.get("name") or ""):
+            body["name"] = title.strip()[:255]
+            before["name"] = item.get("name") or ""
+            lines.append("nazwę: „" + before["name"] + "” → „" + body["name"] + "”")
+        if description is not None:
+            if len(description) > MAX_DESCRIPTION_INPUT:
+                raise PlaneError("Opis jest za dlugi (" + str(len(description)) + " znakow, najwiecej "
+                                 + str(MAX_DESCRIPTION_INPUT) + ").")
+            body["description_html"] = _text_to_html(description)
+            preview = description.strip().replace("\n", " ")
+            lines.append("opis na: „" + (preview[:300] + ("…" if len(preview) > 300 else "")) + "”" if preview
+                         else "opis: usunięcie opisu")
+        if priority is not None and priority.strip():
+            new_priority = _priority_key(priority)
+            if new_priority != (item.get("priority") or "none"):
+                body["priority"] = new_priority
+                before["priority"] = item.get("priority") or "none"
+                lines.append("priorytet: " + _pl(priority_labels(before["priority"])) + " → "
+                             + _pl(priority_labels(new_priority)))
+        current = _assignee_ids(item)
+        if assignees is not None or add_assignees or remove_assignees:
+            new = [_person_id(proj, ref) for ref in assignees] if assignees is not None else list(current)
+            for ref in add_assignees or []:
+                person = _person_id(proj, ref)
+                if person not in new:
+                    new.append(person)
+            removed = {_person_id(proj, ref) for ref in remove_assignees or []}
+            new = [p for p in dict.fromkeys(new) if p not in removed]
+            if sorted(new) != sorted(current):
+                body["assignees"] = new
+                before["assignees"] = sorted(current)
+                lines.append("przypisane osoby: " + _people_text(proj["id"], current) + " → "
+                             + _people_text(proj["id"], new))
+        for field, value, label in (("start_date", start_date, "datę rozpoczęcia"),
+                                    ("target_date", target_date, "termin")):
+            if value is None:
+                continue
+            new_date = _parse_date(value, field)
+            if new_date != item.get(field):
+                body[field] = new_date
+                before[field] = item.get(field)
+                lines.append(label + ": " + (item.get(field) or "brak") + " → " + (new_date or "brak"))
+        start = body.get("start_date", item.get("start_date"))
+        target = body.get("target_date", item.get("target_date"))
+        if start and target and target < start:
+            raise PlaneError("Termin (" + target + ") nie moze byc wczesniej niz data rozpoczecia (" + start + ").")
+
+        item_key, name = _key(proj, item), item.get("name") or ""
+        if not body:
+            return {"confirmation_required": False, "key": item_key, "title": name,
+                    "message": "W zadaniu " + item_key + " „" + name + "” nie ma nic do zmiany - "
+                               "podane wartosci sa takie same jak obecne."}
+        token = _sign({"k": "update", "p": proj["id"], "i": item["id"], "b": body, "h": before,
+                       "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
+        return {
+            "confirmation_required": True,
+            "question": "Czy chcesz, abym zmienił w zadaniu " + item_key + " „" + name + "”:\n- "
+                        + "\n- ".join(lines) + "\n?",
+            "key": item_key,
+            "title": name,
+            "changes": sorted(body),
+            "url": _summary(proj, item)["url"],
+            "confirmation_token": token,
+            "expires_in_seconds": CONFIRM_TTL,
+            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
+                         "translate it) and wait. Only if the user says yes, call confirm_work_item_change with "
+                         "this confirmation_token. If not, do nothing.",
+        }
+
+    @mcp.tool(title="Prepare Plane work item comment", annotations=PREPARE)
+    def prepare_work_item_comment(key: str, text: str) -> dict:
+        """STEP 1 of 2 for adding a comment to a work item ('key' e.g. 'OSM-123'). Adds NOTHING - it returns a
+        confirmation question plus a confirmation_token. 'text' is the comment as plain text.
+        After calling this tool you MUST show the 'question' to the user and stop. Call confirm_work_item_change
+        only after the user explicitly answers yes in a new message."""
+        if not (text or "").strip():
+            raise PlaneError("Komentarz nie moze byc pusty.")
+        if len(text) > MAX_DESCRIPTION_INPUT:
+            raise PlaneError("Komentarz jest za dlugi (najwiecej " + str(MAX_DESCRIPTION_INPUT) + " znakow).")
+        proj, item = _find_item_by_key_or_title(key)
+        _check_can_edit(proj)
+        item_key, name = _key(proj, item), item.get("name") or ""
+        token = _sign({"k": "comment", "p": proj["id"], "i": item["id"], "c": _text_to_html(text.strip()),
+                       "u": _current_user_id(), "x": int(time.time()) + CONFIRM_TTL})
+        preview = text.strip()
+        return {
+            "confirmation_required": True,
+            "question": "Czy chcesz, abym dodał do zadania " + item_key + " „" + name + "” komentarz:\n„"
+                        + (preview[:500] + ("…" if len(preview) > 500 else "")) + "”?",
+            "key": item_key,
+            "title": name,
+            "url": _summary(proj, item)["url"],
+            "confirmation_token": token,
+            "expires_in_seconds": CONFIRM_TTL,
+            "next_step": "Show 'question' to the user in the language they write in (it is given in Polish; "
+                         "translate it, but keep the comment text as written) and wait. Only if the user says "
+                         "yes, call confirm_work_item_change with this confirmation_token. If not, do nothing.",
+        }
+
+    @mcp.tool(title="Confirm Plane work item change", annotations=CONFIRM)
+    def confirm_work_item_change(confirmation_token: str) -> dict:
+        """STEP 2 of 2: saves the change prepared by prepare_work_item_update or prepare_work_item_comment.
+        Call it ONLY after the user has explicitly confirmed the question from step 1.
+        Never call it in the same turn as step 1 and never without the user's answer."""
+        payload = _unsign(confirmation_token)
+        if payload.get("k") not in ("update", "comment"):
+            raise PlaneError("Ten kod potwierdzenia dotyczy zmiany statusu - uzyj confirm_work_item_state_change.")
+        proj = next((p for p in _visible_projects() if p["id"] == payload["p"]), None)
+        if proj is None:
+            raise PlaneError("Nie masz juz dostepu do projektu tego zadania.")
+        _check_can_edit(proj)
+        path = "/projects/" + proj["id"] + "/work-items/" + payload["i"] + "/"
+        item = _get(path)
+        item_key, name = _key(proj, item), item.get("name") or ""
+
+        if payload["k"] == "comment":
+            comment = _post(path + "comments/", {"comment_html": payload["c"]})
+            log.info("Komentarz do %s (uzytkownik: %s)", item_key, payload["u"] or "-")
+            return {"success": True, "key": item_key, "title": name, "comment_id": (comment or {}).get("id"),
+                    "url": _summary(proj, item)["url"],
+                    "message": "Komentarz został dodany do zadania " + item_key + " „" + name + "”."}
+
+        # nikt nie zmienil w miedzyczasie tych samych pol - inaczej uzytkownik potwierdzil cos innego
+        for field, was in payload.get("h", {}).items():
+            now = sorted(_assignee_ids(item)) if field == "assignees" else (item.get(field) or
+                                                                             ("none" if field == "priority" else None))
+            if now != was:
+                raise PlaneError("Pole '" + field + "' zadania " + item_key + " zmienilo sie w miedzyczasie. "
+                                 "Nic nie zmieniono - zapytaj uzytkownika ponownie (prepare_work_item_update).")
+        _patch(path, payload["b"])
+        _drop_items_cache(proj["id"])
+        after = _get(path)
+        check = {
+            "name": after.get("name"),
+            "priority": after.get("priority") or "none",
+            "assignees": sorted(_assignee_ids(after)),
+            "start_date": after.get("start_date"),
+            "target_date": after.get("target_date"),
+        }
+        wanted = {f: (sorted(v) if f == "assignees" else v) for f, v in payload["b"].items() if f in check}
+        not_saved = [f for f, v in wanted.items() if check[f] != v]
+        log.info("Zmiana zadania %s: %s (uzytkownik: %s)", item_key, ", ".join(sorted(payload["b"])),
+                 payload["u"] or "-")
+        return {
+            "success": not not_saved,
+            "key": item_key,
+            "title": after.get("name") or name,
+            "changed": sorted(payload["b"]),
+            "not_saved": not_saved,
+            "now": {
+                "title": after.get("name"),
+                "priority": check["priority"],
+                "priority_labels": priority_labels(check["priority"]),
+                "assignees": [_person_name(proj["id"], i) for i in check["assignees"]],
+                "start_date": check["start_date"],
+                "target_date": check["target_date"],
+            },
+            "url": _summary(proj, after)["url"],
+            "message": ("Zadanie " + item_key + " zostało zmienione." if not not_saved else
+                        "Plane nie zapisal: " + ", ".join(not_saved) + "."),
+        }
 
 
 # --------------------------------------------------------------------------- #
@@ -740,6 +1420,10 @@ def main():
     parser.add_argument("--host", default=_env("MCP_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(_env("MCP_PORT", "8000")))
     args = parser.parse_args()
+
+    labels_problem = plane_labels.ensure_fresh(PLANE_BASE_URL, _session.verify)
+    if labels_problem:
+        log.warning("%s - uzywam dotychczasowych tlumaczen statusow.", labels_problem)
 
     if args.transport == "stdio":
         if AUTH_MODE != "none":
