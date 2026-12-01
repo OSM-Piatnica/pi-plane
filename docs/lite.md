@@ -46,6 +46,37 @@ The home page shows the [focus lists](focus.md) of the person as plain sections,
   refresh button.
 - On a narrow screen the sidebar folds away and each row wraps; the full mobile pass is step E5.
 
+### Board
+
+`/:workspaceSlug/my-tasks/board/`: the person's work items across their projects, in three columns by state
+group, with quick add and a two-week strip above them.
+
+| Column      | State groups       | Which work items                                 |
+| ----------- | ------------------ | ------------------------------------------------ |
+| To do       | backlog, unstarted | open, assigned to me                             |
+| In progress | started            | open, assigned to me                             |
+| Done        | completed          | assigned to me and completed in the last 14 days |
+
+- "Assigned to me" means assigned to the person directly, as the "Assigned" filter of the Projects app does; work
+  items assigned only to a group of theirs are not on the board (the home's lists include them). Cancelled work
+  items are not shown. Open work items are ordered by due date, then planned start; done ones with the latest
+  completed first. The board loads up to 300 open and 50 done work items; a line says when there are more.
+- **Moving a work item**: drag it to another column, or use its arrow buttons (for the keyboard and for touch
+  screens). It gets the project's default state of that group: the project's default state when it lies in the
+  column (it usually does for To do), otherwise the first state of the group by order (for To do, unstarted before
+  backlog). The card moves at once and goes back, with a message, when the server refuses (for example a workflow
+  rule or open sub-items). A project without a state for the column says so.
+- **Quick add**: name, project (those where the person may create work items), due date and "after task". The new
+  work item is assigned to the person and gets the project's default state. "After task" offers the open work
+  items on the board; choosing one adds a single "blocked by" relation from the new work item to it. Nothing
+  else: no lag, no other relation types, no dates moved. If the relation cannot be added (for example it would
+  close a cycle), the work item stays and a warning says so.
+- **Two-week strip**: fourteen days from the start of the current week (the person's, project's or workspace's
+  first day of the week), each with the number of open work items due that day; their names show on hover. A
+  click on a day makes it the due date of the next quick add, and a second click clears it.
+- There is no timeline in Lite; planning with dates and dependencies stays in the Projects app.
+- A click on a card opens the peek view, as on the home.
+
 ## Where things live
 
 | File                                         | Content                                                     |
@@ -59,5 +90,11 @@ The home page shows the [focus lists](focus.md) of the person as plain sections,
 | `apps/web/components/app-rail/registry.ts`   | the app's rail entry (`lite`, route segment `my-tasks`)     |
 | `apps/api/plane/utils/workspace_features.py` | `lite` marked available                                     |
 | `apps/web/tests/unit/lite-home.test.ts`      | tests of the sections and the store                         |
+| `packages/types/src/lite.ts`                 | the board's work item, columns and quick add data           |
+| `apps/web/services/lite.service.ts`          | the board's calls (existing endpoints, see below)           |
+| `apps/web/helpers/lite-board.ts`             | pure logic: columns, target state, calendar strip           |
+| `apps/web/tests/unit/lite-board.test.ts`     | tests of the board logic and the store                      |
 
-No API endpoint was added: the home uses the focus endpoint of step D9.
+No API endpoint was added. The home uses the focus endpoint of step D9; the board uses endpoints of the Projects
+app: the workspace work item list (`GET /api/workspaces/:slug/issues/` with `assignees`, `state_group` and
+`completed_at`), work item create and update, and the work item relation endpoint (`relation_type: blocked_by`).

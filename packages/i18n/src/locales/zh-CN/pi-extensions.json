@@ -1126,6 +1126,38 @@
       "held_up_by_mine": "被您的工作项阻挡：",
       "for_person": "分配给 {name}",
       "hidden_links": "{count, plural, one {以及 # 个您无法查看的工作项} other {以及 # 个您无法查看的工作项}}"
+    },
+    "board": {
+      "title": "看板",
+      "columns": {
+        "todo": "待办",
+        "in_progress": "进行中",
+        "done": "已完成"
+      },
+      "empty_column": "这里没有内容",
+      "done_hint": "{count, plural, one {最近 # 天内完成} other {最近 # 天内完成}}",
+      "truncated": "显示前 {shown} 个工作项。",
+      "move_to": "移到“{column}”",
+      "no_state": "此项目没有“{column}”对应的状态。",
+      "move_error": "无法移动工作项。"
+    },
+    "quick_add": {
+      "title": "快速添加",
+      "name": "名称",
+      "name_placeholder": "新工作项",
+      "project": "项目",
+      "due_date": "截止日期",
+      "after": "在此任务之后",
+      "after_none": "无前置任务",
+      "submit": "添加",
+      "created": "已添加工作项。",
+      "relation_failed": "工作项已添加，但无法设置为在所选任务之后。",
+      "error": "无法添加工作项。",
+      "no_projects": "您没有可以添加工作项的项目。"
+    },
+    "calendar": {
+      "title": "未来两周",
+      "day_label": "{date}：{count, plural, one {# 个工作项到期} other {# 个工作项到期}}"
     }
   }
 }

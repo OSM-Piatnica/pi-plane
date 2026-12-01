@@ -1126,6 +1126,38 @@
       "held_up_by_mine": "Held up by your",
       "for_person": "Assigned to {name}",
       "hidden_links": "{count, plural, one {and # work item you cannot see} other {and # work items you cannot see}}"
+    },
+    "board": {
+      "title": "Board",
+      "columns": {
+        "todo": "To do",
+        "in_progress": "In progress",
+        "done": "Done"
+      },
+      "empty_column": "Nothing here",
+      "done_hint": "{count, plural, one {Completed in the last # day} other {Completed in the last # days}}",
+      "truncated": "Showing the first {shown} work items.",
+      "move_to": "Move to {column}",
+      "no_state": "This project has no state for “{column}”.",
+      "move_error": "The work item could not be moved."
+    },
+    "quick_add": {
+      "title": "Quick add",
+      "name": "Name",
+      "name_placeholder": "New work item",
+      "project": "Project",
+      "due_date": "Due date",
+      "after": "After task",
+      "after_none": "No previous task",
+      "submit": "Add",
+      "created": "Work item added.",
+      "relation_failed": "The work item was added, but it could not be set to come after the chosen task.",
+      "error": "The work item could not be added.",
+      "no_projects": "You have no project where you can add work items."
+    },
+    "calendar": {
+      "title": "Next two weeks",
+      "day_label": "{date}: {count, plural, one {# work item due} other {# work items due}}"
     }
   }
 }

@@ -1140,6 +1140,38 @@
       "held_up_by_mine": "Wstrzymywane przez Twój element",
       "for_person": "Przypisane do: {name}",
       "hidden_links": "{count, plural, one {i # element pracy, którego nie widzisz} few {i # elementy pracy, których nie widzisz} many {i # elementów pracy, których nie widzisz} other {i # elementu pracy, których nie widzisz}}"
+    },
+    "board": {
+      "title": "Tablica",
+      "columns": {
+        "todo": "Do zrobienia",
+        "in_progress": "W toku",
+        "done": "Gotowe"
+      },
+      "empty_column": "Nic tu nie ma",
+      "done_hint": "{count, plural, one {Ukończone w ostatnim # dniu} few {Ukończone w ostatnich # dniach} many {Ukończone w ostatnich # dniach} other {Ukończone w ostatnich # dnia}}",
+      "truncated": "Pokazano tylko część elementów pracy: {shown}.",
+      "move_to": "Przenieś do: {column}",
+      "no_state": "Ten projekt nie ma stanu dla kolumny „{column}”.",
+      "move_error": "Nie udało się przenieść elementu pracy."
+    },
+    "quick_add": {
+      "title": "Szybkie dodawanie",
+      "name": "Nazwa",
+      "name_placeholder": "Nowy element pracy",
+      "project": "Projekt",
+      "due_date": "Termin",
+      "after": "Po zadaniu",
+      "after_none": "Bez poprzedniego zadania",
+      "submit": "Dodaj",
+      "created": "Dodano element pracy.",
+      "relation_failed": "Element pracy dodano, ale nie udało się ustawić, że następuje po wybranym zadaniu.",
+      "error": "Nie udało się dodać elementu pracy.",
+      "no_projects": "Nie masz projektu, w którym możesz dodawać elementy pracy."
+    },
+    "calendar": {
+      "title": "Najbliższe dwa tygodnie",
+      "day_label": "{date}: {count, plural, one {# element pracy z terminem} few {# elementy pracy z terminem} many {# elementów pracy z terminem} other {# elementu pracy z terminem}}"
     }
   }
 }

@@ -103,6 +103,24 @@ export function buildLiteHomeSections(focus: TFocus): TLiteHomeSection[] {
 export const isLiteHomeEmpty = (sections: TLiteHomeSection[]): boolean =>
   sections.every((section) => section.count === 0);
 
+/**
+ * The message of an API error for a toast: the `error` or `detail` text the API sends, or the first message of a
+ * field error, else `fallback`.
+ */
+export function getLiteErrorMessage(error: unknown, fallback: string): string {
+  if (!error || typeof error !== "object") return fallback;
+  const data = error as Record<string, unknown>;
+  for (const key of ["error", "detail"]) {
+    const value = data[key];
+    if (typeof value === "string" && value) return value;
+  }
+  for (const value of Object.values(data)) {
+    if (typeof value === "string" && value) return value;
+    if (Array.isArray(value) && typeof value[0] === "string") return value[0];
+  }
+  return fallback;
+}
+
 /** `ABC-12` */
 export const getFocusIssueKey = (issue: Pick<TFocusIssue, "project_identifier" | "sequence_id">): string =>
   `${issue.project_identifier}-${issue.sequence_id}`;

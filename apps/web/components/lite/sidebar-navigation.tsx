@@ -8,7 +8,7 @@ import type { ComponentType } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
-import { HomeOutline } from "@makeplane/propel/icons";
+import { BoardLayoutOutline, HomeOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import { SidebarNavItem } from "@/components/sidebar/sidebar-navigation";
 import { useAppTheme } from "@/hooks/store/use-app-theme";
@@ -22,7 +22,10 @@ type TLitePage = {
 };
 
 /** The pages of the Lite app, in sidebar order */
-const LITE_PAGES: TLitePage[] = [{ key: "home", i18n_label: "lite.home.title", path: "", icon: HomeOutline }];
+const LITE_PAGES: TLitePage[] = [
+  { key: "home", i18n_label: "lite.home.title", path: "", icon: HomeOutline },
+  { key: "board", i18n_label: "lite.board.title", path: "board", icon: BoardLayoutOutline },
+];
 
 /** The pages of the "My tasks" app in its sidebar */
 export const LiteSidebarNavigation = observer(function LiteSidebarNavigation() {

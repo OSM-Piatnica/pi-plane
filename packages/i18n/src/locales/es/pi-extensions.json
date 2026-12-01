@@ -1126,6 +1126,38 @@
       "held_up_by_mine": "Retenido por su elemento",
       "for_person": "Asignado a {name}",
       "hidden_links": "{count, plural, one {y # elemento de trabajo que no puede ver} other {y # elementos de trabajo que no puede ver}}"
+    },
+    "board": {
+      "title": "Tablero",
+      "columns": {
+        "todo": "Por hacer",
+        "in_progress": "En curso",
+        "done": "Hecho"
+      },
+      "empty_column": "Nada aquí",
+      "done_hint": "{count, plural, one {Completados en el último # día} other {Completados en los últimos # días}}",
+      "truncated": "Se muestran los primeros {shown} elementos de trabajo.",
+      "move_to": "Mover a {column}",
+      "no_state": "Este proyecto no tiene un estado para «{column}».",
+      "move_error": "No se pudo mover el elemento de trabajo."
+    },
+    "quick_add": {
+      "title": "Añadir rápido",
+      "name": "Nombre",
+      "name_placeholder": "Nuevo elemento de trabajo",
+      "project": "Proyecto",
+      "due_date": "Fecha de vencimiento",
+      "after": "Después de la tarea",
+      "after_none": "Sin tarea anterior",
+      "submit": "Añadir",
+      "created": "Elemento de trabajo añadido.",
+      "relation_failed": "El elemento de trabajo se añadió, pero no se pudo colocar después de la tarea elegida.",
+      "error": "No se pudo añadir el elemento de trabajo.",
+      "no_projects": "No tiene ningún proyecto donde pueda añadir elementos de trabajo."
+    },
+    "calendar": {
+      "title": "Próximas dos semanas",
+      "day_label": "{date}: {count, plural, one {# elemento de trabajo vence} other {# elementos de trabajo vencen}}"
     }
   }
 }

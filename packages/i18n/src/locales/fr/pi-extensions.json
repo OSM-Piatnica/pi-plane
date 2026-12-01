@@ -1126,6 +1126,38 @@
       "held_up_by_mine": "Bloqué par votre élément",
       "for_person": "Attribué à {name}",
       "hidden_links": "{count, plural, one {et # élément de travail que vous ne pouvez pas voir} many {et # éléments de travail que vous ne pouvez pas voir} other {et # éléments de travail que vous ne pouvez pas voir}}"
+    },
+    "board": {
+      "title": "Tableau",
+      "columns": {
+        "todo": "À faire",
+        "in_progress": "En cours",
+        "done": "Terminé"
+      },
+      "empty_column": "Rien ici",
+      "done_hint": "{count, plural, one {Terminés le dernier # jour} many {Terminés les # derniers jours} other {Terminés les # derniers jours}}",
+      "truncated": "Affichage des {shown} premiers éléments de travail.",
+      "move_to": "Déplacer vers {column}",
+      "no_state": "Ce projet n’a pas d’état pour « {column} ».",
+      "move_error": "Impossible de déplacer l’élément de travail."
+    },
+    "quick_add": {
+      "title": "Ajout rapide",
+      "name": "Nom",
+      "name_placeholder": "Nouvel élément de travail",
+      "project": "Projet",
+      "due_date": "Échéance",
+      "after": "Après la tâche",
+      "after_none": "Aucune tâche précédente",
+      "submit": "Ajouter",
+      "created": "Élément de travail ajouté.",
+      "relation_failed": "L’élément de travail a été ajouté, mais il n’a pas pu être placé après la tâche choisie.",
+      "error": "Impossible d’ajouter l’élément de travail.",
+      "no_projects": "Vous n’avez aucun projet où ajouter des éléments de travail."
+    },
+    "calendar": {
+      "title": "Deux prochaines semaines",
+      "day_label": "{date} : {count, plural, one {# élément de travail à échéance} many {# éléments de travail à échéance} other {# éléments de travail à échéance}}"
     }
   }
 }

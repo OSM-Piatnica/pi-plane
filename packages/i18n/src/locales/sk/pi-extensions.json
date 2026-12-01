@@ -1126,6 +1126,38 @@
       "held_up_by_mine": "Zdržiava vaša položka",
       "for_person": "Priradené: {name}",
       "hidden_links": "{count, plural, one {a # pracovná položka, ktorú nevidíte} few {a # pracovné položky, ktoré nevidíte} many {a # pracovnej položky, ktoré nevidíte} other {a # pracovných položiek, ktoré nevidíte}}"
+    },
+    "board": {
+      "title": "Tabuľa",
+      "columns": {
+        "todo": "Na urobenie",
+        "in_progress": "Prebieha",
+        "done": "Hotovo"
+      },
+      "empty_column": "Nič tu nie je",
+      "done_hint": "{count, plural, one {Dokončené za posledný # deň} few {Dokončené za posledné # dni} many {Dokončené za posledného # dňa} other {Dokončené za posledných # dní}}",
+      "truncated": "Zobrazených prvých {shown} pracovných položiek.",
+      "move_to": "Presunúť do: {column}",
+      "no_state": "Tento projekt nemá stav pre „{column}“.",
+      "move_error": "Pracovnú položku sa nepodarilo presunúť."
+    },
+    "quick_add": {
+      "title": "Rýchle pridanie",
+      "name": "Názov",
+      "name_placeholder": "Nová pracovná položka",
+      "project": "Projekt",
+      "due_date": "Termín",
+      "after": "Po úlohe",
+      "after_none": "Bez predchádzajúcej úlohy",
+      "submit": "Pridať",
+      "created": "Pracovná položka pridaná.",
+      "relation_failed": "Pracovná položka bola pridaná, ale nepodarilo sa ju zaradiť po vybranej úlohe.",
+      "error": "Pracovnú položku sa nepodarilo pridať.",
+      "no_projects": "Nemáte žiadny projekt, do ktorého môžete pridávať pracovné položky."
+    },
+    "calendar": {
+      "title": "Najbližšie dva týždne",
+      "day_label": "{date}: {count, plural, one {# pracovná položka s termínom} few {# pracovné položky s termínom} many {# pracovnej položky s termínom} other {# pracovných položiek s termínom}}"
     }
   }
 }

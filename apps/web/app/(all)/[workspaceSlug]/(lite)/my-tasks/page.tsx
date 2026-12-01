@@ -8,17 +8,10 @@ import { useCallback } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
-import { Icon } from "@makeplane/propel/components/icon";
-import { IconButton } from "@makeplane/propel/components/icon-button";
-import { CheckSquareOutline, RefreshOutline } from "@makeplane/propel/icons";
-import { Breadcrumbs } from "@plane/blocks/breadcrumb";
-import { Header } from "@plane/blocks/layout";
 import { useTranslation } from "@plane/i18n";
-import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
-import { AppHeader } from "@/components/core/app-header";
 import { ContentWrapper } from "@/components/core/content-wrapper";
-import { PageHead } from "@/components/core/page-title";
 import { LiteHome } from "@/components/lite/home";
+import { LitePageHeader } from "@/components/lite/page-header";
 import { LitePeekOverview } from "@/components/lite/peek-overview";
 import { useLite } from "@/hooks/store/use-lite";
 
@@ -33,37 +26,9 @@ function LiteHomePage() {
   });
   const refresh = useCallback(() => void mutate(), [mutate]);
 
-  const header = (
-    <Header>
-      <Header.LeftItem>
-        <Breadcrumbs>
-          <Breadcrumbs.Item
-            component={
-              <BreadcrumbLink
-                label={t("app_rail.apps.lite")}
-                icon={<CheckSquareOutline className="size-4 text-tertiary" />}
-              />
-            }
-          />
-          <Breadcrumbs.Item component={<BreadcrumbLink label={t("lite.home.title")} isLast />} />
-        </Breadcrumbs>
-      </Header.LeftItem>
-      <Header.RightItem>
-        <IconButton
-          variant="ghost"
-          size="md"
-          icon={<Icon icon={<RefreshOutline className={isValidating ? "animate-spin" : undefined} />} />}
-          aria-label={t("lite.refresh")}
-          onClick={refresh}
-        />
-      </Header.RightItem>
-    </Header>
-  );
-
   return (
     <>
-      <PageHead title={`${t("app_rail.apps.lite")} - ${t("lite.home.title")}`} />
-      <AppHeader header={header} />
+      <LitePageHeader title={t("lite.home.title")} isRefreshing={isValidating} onRefresh={refresh} />
       <ContentWrapper>
         <LiteHome workspaceSlug={slug} hasError={!!error} />
       </ContentWrapper>
