@@ -10,7 +10,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0169_ukrainian_language_code_uk"),
+        ("db", "0170_approval"),
     ]
 
     operations = [
