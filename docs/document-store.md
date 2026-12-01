@@ -75,6 +75,8 @@ All under `/api/workspaces/<slug>/projects/<project id>/documents/`.
 | `GET <id>/thumbnail/`                 | Redirect to a picture of the current file (SharePoint); `404 no_thumbnail` for native.          |
 | `POST <id>/adopt/`                    | Record the file as changed in SharePoint as a new version.                                      |
 
+Remarks on a version (`versions/<n>/annotations/`) are described in [Annotations](annotations.md).
+
 **Beginning an upload.** A new document: `{"name", "type", "size", "issue_id"?}`. A new version:
 `{"document_id", "type", "size", "replace_external_change"?}`. The answer is
 `{"upload_id", "upload_token", "provider", "upload": {...}}`, where `upload.kind` tells the browser what to do:

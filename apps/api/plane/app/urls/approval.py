@@ -1,0 +1,39 @@
+# Copyright (c) 2026-present Okręgowa Spółdzielnia Mleczarska w Piątnicy
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+from django.urls import path
+
+from plane.app.views import (
+    ApprovalCorrectionsEndpoint,
+    ApprovalEndpoint,
+    ApprovalEventsEndpoint,
+    ApprovalStepApproveEndpoint,
+    ApprovalVersionEndpoint,
+    ApprovalWorkflowEndpoint,
+)
+
+# Acceptance of a work item of kind approval (C1, docs/acceptance.md)
+APPROVAL = "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/approval"
+
+urlpatterns = [
+    path(f"{APPROVAL}/", ApprovalEndpoint.as_view(), name="issue-approval"),
+    path(f"{APPROVAL}/workflow/", ApprovalWorkflowEndpoint.as_view(), name="issue-approval-workflow"),
+    path(f"{APPROVAL}/versions/", ApprovalVersionEndpoint.as_view(), name="issue-approval-versions"),
+    path(
+        f"{APPROVAL}/versions/<int:number>/",
+        ApprovalVersionEndpoint.as_view(),
+        name="issue-approval-version",
+    ),
+    path(
+        f"{APPROVAL}/steps/<uuid:step_id>/approve/",
+        ApprovalStepApproveEndpoint.as_view(),
+        name="issue-approval-step-approve",
+    ),
+    path(
+        f"{APPROVAL}/request-corrections/",
+        ApprovalCorrectionsEndpoint.as_view(),
+        name="issue-approval-request-corrections",
+    ),
+    path(f"{APPROVAL}/events/", ApprovalEventsEndpoint.as_view(), name="issue-approval-events"),
+]

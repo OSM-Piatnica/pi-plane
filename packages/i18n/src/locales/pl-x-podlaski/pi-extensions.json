@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Przełącz na Projekty",
-      "initiatives": "Przełącz na Inicjatywy"
+      "initiatives": "Przełącz na Inicjatywy",
+      "lite": "Przełącz na Moje zadania"
     },
     "apps": {
-      "initiatives": "Inicjatywy"
+      "initiatives": "Inicjatywy",
+      "lite": "Moje zadania"
     }
   },
   "appearance": "Wygląd",
@@ -353,6 +355,10 @@
       "raci": {
         "description": "Działy dostają role w elementach pracy (odpowiada, zatwierdza, konsultowany, informowany). Każdy projekt włącza to w swoich funkcjach.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Moje zadania",
+        "description": "Prosta aplikacja z własnymi elementami pracy każdej osoby: co zrobić teraz, co czeka i co jest po terminie."
       }
     }
   },
@@ -1105,5 +1111,113 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Dopasuj · {scale, number, percent}",
     "zoom_out": "Pomniejsz"
+  },
+  "document_annotations": {
+    "browse": "Przeglądaj",
+    "tool_pin": "Komentarz w punkcie",
+    "tool_rect": "Zaznacz obszar",
+    "page_comment": "Komentarz do strony",
+    "toolbar": "Narzędzia uwag",
+    "export_xfdf": "Eksport XFDF",
+    "export_pdf": "PDF z uwagami",
+    "export_error": "Nie udało się przygotować eksportu.",
+    "file_suffix": "uwagi",
+    "hint_pin": "Kliknij miejsce na stronie i wpisz uwagę.",
+    "hint_rect": "Przeciągnij po stronie, aby zaznaczyć obszar, i wpisz uwagę.",
+    "read_only": "To starsza wersja: jej uwagi są tylko do odczytu.",
+    "new_remark": "Nowa uwaga · strona {page}",
+    "edit_remark": "Edytuj uwagę · strona {page}",
+    "body_placeholder": "Opisz uwagę do projektu…",
+    "save": "Zapisz uwagę",
+    "cancel": "Anuluj",
+    "resolve": "Oznacz jako rozwiązaną",
+    "reopen": "Otwórz jeszcze raz",
+    "resolved": "rozwiązana",
+    "reply": "Odpowiedz",
+    "reply_placeholder": "Napisz odpowiedź…",
+    "send_reply": "Wyślij odpowiedź",
+    "edit": "Edytuj",
+    "edited": "edytowano",
+    "delete": "Usuń",
+    "list_heading": "Uwagi do strony {page} ({count})",
+    "empty": "Brak uwag do tej strony.",
+    "kind_page": "komentarz do strony",
+    "kind_pin": "punkt",
+    "kind_rect": "obszar",
+    "marker_label": "Uwaga ({author}): {body}",
+    "save_error": "Nie udało się zapisać uwagi.",
+    "activity": {
+      "created": "dodano uwagę na stronie {page} dokumentu <document/> (wersja {version}).",
+      "replied": "odpowiedziano na uwagę na stronie {page} dokumentu <document/> (wersja {version}).",
+      "edited": "zmieniono uwagę na stronie {page} dokumentu <document/> (wersja {version}).",
+      "resolved": "rozwiązano uwagę na stronie {page} dokumentu <document/> (wersja {version}).",
+      "reopened": "jeszcze raz otwarto uwagę na stronie {page} dokumentu <document/> (wersja {version}).",
+      "deleted": "usunięto uwagę na stronie {page} dokumentu <document/> (wersja {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Znany start i koniec",
+    "deadline_known": "Znany termin, start szacowany",
+    "due_date_missing": "Ustaw termin: to jedyna pewna data w tym trybie.",
+    "external_wait": "Oczekiwanie zewnętrzne",
+    "external_wait_bar": "Oczekiwanie na stronę zewnętrzną",
+    "external_wait_filter": "Oczekiwanie na strony zewnętrzne",
+    "external_wait_help": "Oczekiwanie na stronę spoza organizacji (dostawcę, laboratorium, urząd); czas trwania jest szacunkiem",
+    "finish_unknown_help": "Znany start, koniec nieznany: czas trwania jest szacunkiem",
+    "help": "Które daty są pewne. Daty szacowane nie blokują zależności.",
+    "label": "Tryb dat",
+    "latest_start": "Najpóźniejszy start",
+    "latest_start_help": "Najpóźniejszy start, który pozwala dotrzymać terminu tego elementu pracy i elementów od niego zależnych",
+    "misses_due_date": "Poprzednie kroki przesuwają ten element pracy poza jego termin",
+    "relation_warning": "{issue} i {related} nie spełniają swojej zależności; nie jest ona wymuszana, bo koniec jest szacunkiem.",
+    "relation_warning_title": "Zapisano z ostrzeżeniem o zależności",
+    "start_known": "Znany start, koniec szacowany",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start nieznany: praca musi się skończyć do terminu",
+    "start_unknown_latest": "start ? · najpóźniej {date}"
+  },
+  "lite": {
+    "refresh": "Odśwież",
+    "home": {
+      "title": "Dziś i dalej",
+      "load_error": "Nie udało się wczytać list. Spróbuj ponownie później.",
+      "truncated": "Pokazano pierwsze {shown}.",
+      "empty": {
+        "title": "Na razie nic dla Ciebie",
+        "description": "Tutaj pojawią się otwarte elementy pracy przypisane do Ciebie."
+      },
+      "sections": {
+        "now": {
+          "title": "Do zrobienia teraz",
+          "empty": "Nie ma nic, co można teraz zacząć."
+        },
+        "waiting_on_others": {
+          "title": "Czekam na kogoś",
+          "empty": "Żaden z Twoich elementów pracy nie czeka na kogoś innego."
+        },
+        "waiting_on_me": {
+          "title": "Ktoś czeka na mnie",
+          "empty": "Nikt nie czeka na Twoją pracę."
+        },
+        "to_approve": {
+          "title": "Do zatwierdzenia",
+          "empty": "Nie ma nic do zatwierdzenia."
+        },
+        "overdue": {
+          "title": "Po terminie",
+          "empty": "Nic nie jest po terminie."
+        }
+      }
+    },
+    "row": {
+      "starts": "Start {date}",
+      "due": "Termin {date}",
+      "planned_finish": "Minął planowany koniec {date}",
+      "waits_for": "Czeka na",
+      "finish_waits_for": "Zakończenie czeka na",
+      "held_up_by_mine": "Wstrzymywane przez Twój element",
+      "for_person": "Przypisane do: {name}",
+      "hidden_links": "{count, plural, one {i # element pracy, którego nie widzisz} few {i # elementy pracy, których nie widzisz} many {i # elementów pracy, których nie widzisz} other {i # elementu pracy, których nie widzisz}}"
+    }
   }
 }

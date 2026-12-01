@@ -30,6 +30,10 @@ export const extendedRoutes: RouteConfigEntry[] = [
           "./(all)/[workspaceSlug]/(initiatives)/initiatives/[initiativeId]/page.tsx"
         ),
       ]),
+      // The "My tasks" (Lite) rail app (`docs/lite.md`, `docs/app-rail.md`)
+      layout("./(all)/[workspaceSlug]/(lite)/layout.tsx", [
+        route(":workspaceSlug/my-tasks", "./(all)/[workspaceSlug]/(lite)/my-tasks/page.tsx"),
+      ]),
     ]),
   ]),
 ];

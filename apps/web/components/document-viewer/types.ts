@@ -56,3 +56,9 @@ export type TRenderedPage = {
  * (C3) plug in here; coordinates relative to `width` and `height` scale with the page.
  */
 export type TDocumentOverlayRenderer = (page: TRenderedPage) => ReactNode;
+
+/** The page a panel shows, for content under the page (the remarks of C3). */
+export type TDocumentPageState = { page: number; pageCount: number };
+
+/** Renders under the scrollable page, e.g. the remarks of the current page and their tools (C3). */
+export type TDocumentFooterRenderer = (state: TDocumentPageState) => ReactNode;

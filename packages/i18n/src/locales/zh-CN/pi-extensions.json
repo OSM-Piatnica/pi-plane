@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "切换到项目",
-      "initiatives": "切换到举措"
+      "initiatives": "切换到举措",
+      "lite": "切换到我的任务"
     },
     "apps": {
-      "initiatives": "举措"
+      "initiatives": "举措",
+      "lite": "我的任务"
     }
   },
   "approve": "批准",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "部门可在工作项上承担角色（负责、审批、咨询、知会）。每个项目在其功能设置中启用。",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "我的任务",
+        "description": "一个简单的应用，显示每个人自己的工作项：现在要做什么、在等什么、什么已逾期。"
       }
     }
   },
@@ -1091,5 +1097,113 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "适应窗口 · {scale, number, percent}",
     "zoom_out": "缩小"
+  },
+  "document_annotations": {
+    "browse": "浏览",
+    "tool_pin": "在某点添加评论",
+    "tool_rect": "标记区域",
+    "page_comment": "页面评论",
+    "toolbar": "注释工具",
+    "export_xfdf": "导出 XFDF",
+    "export_pdf": "带注释的 PDF",
+    "export_error": "无法完成导出。",
+    "file_suffix": "注释",
+    "hint_pin": "点击页面上的位置，然后填写注释。",
+    "hint_rect": "在页面上拖动以标记区域，然后填写注释。",
+    "read_only": "这是旧版本：其注释为只读。",
+    "new_remark": "新注释 · 第 {page} 页",
+    "edit_remark": "编辑注释 · 第 {page} 页",
+    "body_placeholder": "描述注释内容…",
+    "save": "保存注释",
+    "cancel": "取消",
+    "resolve": "标记为已解决",
+    "reopen": "重新打开",
+    "resolved": "已解决",
+    "reply": "回复",
+    "reply_placeholder": "填写回复…",
+    "send_reply": "发送回复",
+    "edit": "编辑",
+    "edited": "已编辑",
+    "delete": "删除",
+    "list_heading": "第 {page} 页的注释（{count}）",
+    "empty": "此页面没有注释。",
+    "kind_page": "页面评论",
+    "kind_pin": "点",
+    "kind_rect": "区域",
+    "marker_label": "{author} 的注释：{body}",
+    "save_error": "无法保存注释。",
+    "activity": {
+      "created": "在 <document/>（版本 {version}）第 {page} 页添加了注释。",
+      "replied": "回复了 <document/>（版本 {version}）第 {page} 页的注释。",
+      "edited": "编辑了 <document/>（版本 {version}）第 {page} 页的注释。",
+      "resolved": "将 <document/>（版本 {version}）第 {page} 页的注释标记为已解决。",
+      "reopened": "重新打开了 <document/>（版本 {version}）第 {page} 页的注释。",
+      "deleted": "删除了 <document/>（版本 {version}）第 {page} 页的注释。"
+    }
+  },
+  "date_modes": {
+    "both": "开始和结束已知",
+    "deadline_known": "截止日期已知，开始为预估",
+    "due_date_missing": "请设置截止日期：这是此模式下唯一确定的日期。",
+    "external_wait": "外部等待",
+    "external_wait_bar": "等待外部方",
+    "external_wait_filter": "等待外部方",
+    "external_wait_help": "等待组织外部的一方（供应商、实验室、机构）；工期为预估",
+    "finish_unknown_help": "开始已知，结束未知：工期为预估",
+    "help": "哪些日期是确定的。预估日期不会阻止依赖关系。",
+    "label": "日期模式",
+    "latest_start": "最晚开始",
+    "latest_start_help": "仍能满足此工作项及其依赖项截止日期的最晚开始日期",
+    "misses_due_date": "前序工作使此工作项超过其截止日期",
+    "relation_warning": "{issue} 和 {related} 不满足其依赖关系；由于结束日期是预估，因此未强制执行。",
+    "relation_warning_title": "已保存，但有依赖关系警告",
+    "start_known": "开始已知，结束为预估",
+    "start_unknown": "开始 ?",
+    "start_unknown_help": "开始未知：工作必须在截止日期前完成",
+    "start_unknown_latest": "开始 ? · 最晚 {date}"
+  },
+  "lite": {
+    "refresh": "刷新",
+    "home": {
+      "title": "今天和接下来",
+      "load_error": "无法加载列表。请稍后重试。",
+      "truncated": "显示前 {shown} 项。",
+      "empty": {
+        "title": "目前没有您的事项",
+        "description": "分配给您的未完成工作项会显示在这里。"
+      },
+      "sections": {
+        "now": {
+          "title": "现在要做",
+          "empty": "目前没有可以开始的事项。"
+        },
+        "waiting_on_others": {
+          "title": "在等别人",
+          "empty": "您的工作项都没有在等别人。"
+        },
+        "waiting_on_me": {
+          "title": "有人在等我",
+          "empty": "没有人在等您的工作。"
+        },
+        "to_approve": {
+          "title": "待批准",
+          "empty": "没有待批准的事项。"
+        },
+        "overdue": {
+          "title": "已逾期",
+          "empty": "没有逾期的事项。"
+        }
+      }
+    },
+    "row": {
+      "starts": "开始于 {date}",
+      "due": "截止 {date}",
+      "planned_finish": "计划完成日期 {date} 已过",
+      "waits_for": "在等",
+      "finish_waits_for": "完成在等",
+      "held_up_by_mine": "被您的工作项阻挡：",
+      "for_person": "分配给 {name}",
+      "hidden_links": "{count, plural, one {以及 # 个您无法查看的工作项} other {以及 # 个您无法查看的工作项}}"
+    }
   }
 }

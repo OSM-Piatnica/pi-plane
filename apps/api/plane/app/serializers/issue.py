@@ -58,6 +58,11 @@ from plane.utils.content_validator import (
 from plane.utils.project_groups import ASSIGNABLE_GROUP_MESSAGE, GroupNotInProjectError, assignable_group_ids
 from plane.utils.project_weekend_days import get_project_weekend_days
 from plane.utils.project_issue_types import issue_type_assignment_error, raise_issue_type_assignment_error
+from plane.utils.approval.hooks import (
+    after_work_item_created,
+    refuse_review_creation,
+    refuse_system_managed_state,
+)
 from plane.utils.milestone_dates import apply_milestone_dates
 from plane.utils.work_item_dates import apply_date_rules
 from plane.utils.work_item_hierarchy import WorkItemInvariantError, validate_work_item_parent
@@ -79,6 +84,8 @@ class IssueFlatSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "sort_order",
@@ -244,6 +251,12 @@ class IssueCreateSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("State is not valid please pass a valid state_id")
 
+        # Acceptance (C1): the engine owns the state of approval and review work items, and only the workflow of
+        # an acceptance makes review items
+        refuse_system_managed_state(getattr(self, "instance", None), attrs.get("state"))
+        if getattr(self, "instance", None) is None and "type" in attrs:
+            refuse_review_creation(attrs.get("type"))
+
         from crum import get_current_user
         from plane.utils.workflow import (
             is_work_item_creation_allowed,
@@ -334,14 +347,18 @@ class IssueCreateSerializer(BaseSerializer):
                 raise serializers.ValidationError({error.field: error.message})
 
         self._reschedule_plan = None
+        self.relation_warnings = []
         # Checked last on purpose: the dates are the ones `apply_date_rules` derived
         # above, and a state the workflow just pulled out of attrs no longer counts as a change.
         if self.instance is not None:
-            from plane.utils.issue_timeline_relation_validation import validate_issue_update_payload
+            from plane.utils.issue_timeline_relation_validation import RelationWarnings, validate_issue_update_payload
 
             from plane.utils.issue_reschedule import RescheduleOffered, decide_for_issue_update
 
-            timeline_error = validate_issue_update_payload(self.instance, attrs)
+            # rules broken only through an estimated finish (date mode `start_known`) are saved with a warning
+            warnings = RelationWarnings()
+            timeline_error = validate_issue_update_payload(self.instance, attrs, warnings)
+            self.relation_warnings = warnings.payload()
             # Dates that only come too early for what depends on this work item can be fixed by moving those
             # along, and sub-work items can follow their parent, once the person agrees
             decision = decide_for_issue_update(
@@ -448,6 +465,10 @@ class IssueCreateSerializer(BaseSerializer):
                 )
             except IntegrityError:
                 pass
+
+        # A new work item of kind approval gets its acceptance with one step (C1)
+        request = self.context.get("request")
+        after_work_item_created(issue, getattr(request, "user", None) if request else None)
 
         return issue
 
@@ -1042,6 +1063,8 @@ class IssueSerializer(DynamicBaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "project_id",
@@ -1124,6 +1147,8 @@ class IssueListDetailSerializer(serializers.Serializer):
             "finish_date": instance.finish_date,
             "dates_initialized": instance.dates_initialized,
             "due_date_at_completion": instance.due_date_at_completion,
+            "date_mode": instance.date_mode,
+            "is_external_wait": instance.is_external_wait,
             "duration": instance.duration,
             "sequence_id": instance.sequence_id,
             "project_id": instance.project_id,
@@ -1248,6 +1273,8 @@ class IssuePublicSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "reactions",
             "votes",
         ]
@@ -1279,6 +1306,8 @@ class IssueVersionDetailSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "assignees",
             "sequence_id",

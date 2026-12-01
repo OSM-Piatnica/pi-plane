@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Passa a Progetti",
-      "initiatives": "Passa a Iniziative"
+      "initiatives": "Passa a Iniziative",
+      "lite": "Passa a Le mie attività"
     },
     "apps": {
-      "initiatives": "Iniziative"
+      "initiatives": "Iniziative",
+      "lite": "Le mie attività"
     }
   },
   "approve": "Approva",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "I reparti ricevono ruoli sugli elementi di lavoro (responsabile, approvatore, consultato, informato). Ogni progetto lo attiva nelle sue funzionalità.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Le mie attività",
+        "description": "Un’app semplice con gli elementi di lavoro di ogni persona: cosa fare ora, cosa attende e cosa è in ritardo."
       }
     }
   },
@@ -1091,5 +1097,113 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Adatta · {scale, number, percent}",
     "zoom_out": "Riduci"
+  },
+  "document_annotations": {
+    "browse": "Sfoglia",
+    "tool_pin": "Commento in un punto",
+    "tool_rect": "Contrassegna un’area",
+    "page_comment": "Commento alla pagina",
+    "toolbar": "Strumenti per le osservazioni",
+    "export_xfdf": "Esporta XFDF",
+    "export_pdf": "PDF con osservazioni",
+    "export_error": "Impossibile eseguire l’esportazione.",
+    "file_suffix": "osservazioni",
+    "hint_pin": "Faccia clic su un punto della pagina, quindi scriva l’osservazione.",
+    "hint_rect": "Trascini sulla pagina per contrassegnare un’area, quindi scriva l’osservazione.",
+    "read_only": "Questa è una versione precedente: le osservazioni sono di sola lettura.",
+    "new_remark": "Nuova osservazione · pagina {page}",
+    "edit_remark": "Modifica osservazione · pagina {page}",
+    "body_placeholder": "Descriva l’osservazione…",
+    "save": "Salva osservazione",
+    "cancel": "Annulla",
+    "resolve": "Segna come risolta",
+    "reopen": "Riapri",
+    "resolved": "risolta",
+    "reply": "Rispondi",
+    "reply_placeholder": "Scriva una risposta…",
+    "send_reply": "Invia risposta",
+    "edit": "Modifica",
+    "edited": "modificata",
+    "delete": "Rimuovi",
+    "list_heading": "Osservazioni a pagina {page} ({count})",
+    "empty": "Nessuna osservazione su questa pagina.",
+    "kind_page": "commento alla pagina",
+    "kind_pin": "punto",
+    "kind_rect": "area",
+    "marker_label": "Osservazione di {author}: {body}",
+    "save_error": "Impossibile salvare l’osservazione.",
+    "activity": {
+      "created": "ha aggiunto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "replied": "ha risposto a un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "edited": "ha modificato un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "resolved": "ha risolto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "reopened": "ha riaperto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "deleted": "ha rimosso un’osservazione a pagina {page} di <document/> (versione {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Inizio e fine noti",
+    "deadline_known": "Scadenza nota, inizio stimato",
+    "due_date_missing": "Imposti una scadenza: è l’unica data certa in questa modalità.",
+    "external_wait": "Attesa esterna",
+    "external_wait_bar": "In attesa di una parte esterna",
+    "external_wait_filter": "In attesa di parti esterne",
+    "external_wait_help": "Attesa di una parte esterna all’organizzazione (fornitore, laboratorio, ente); la durata è una stima",
+    "finish_unknown_help": "Inizio noto, fine sconosciuta: la durata è una stima",
+    "help": "Quali date sono certe. Le date stimate non bloccano le dipendenze.",
+    "label": "Modalità date",
+    "latest_start": "Inizio più tardivo",
+    "latest_start_help": "Inizio più tardivo che rispetta ancora la scadenza di questo elemento di lavoro e di quelli che ne dipendono",
+    "misses_due_date": "Ciò che precede spinge questo elemento di lavoro oltre la sua scadenza",
+    "relation_warning": "{issue} e {related} non rispettano la loro dipendenza; non viene imposta perché la fine è una stima.",
+    "relation_warning_title": "Salvato con un avviso di dipendenza",
+    "start_known": "Inizio noto, fine stimata",
+    "start_unknown": "inizio ?",
+    "start_unknown_help": "Inizio sconosciuto: il lavoro deve finire entro la scadenza",
+    "start_unknown_latest": "inizio ? · al più tardi {date}"
+  },
+  "lite": {
+    "refresh": "Aggiorna",
+    "home": {
+      "title": "Oggi e poi",
+      "load_error": "Impossibile caricare gli elenchi. Riprovi più tardi.",
+      "truncated": "Sono mostrati i primi {shown}.",
+      "empty": {
+        "title": "Niente per Lei al momento",
+        "description": "Qui compaiono gli elementi di lavoro aperti assegnati a Lei."
+      },
+      "sections": {
+        "now": {
+          "title": "Da fare ora",
+          "empty": "Niente che possa iniziare ora."
+        },
+        "waiting_on_others": {
+          "title": "In attesa di qualcuno",
+          "empty": "Nessuno dei Suoi elementi di lavoro attende qualcun altro."
+        },
+        "waiting_on_me": {
+          "title": "Qualcuno mi attende",
+          "empty": "Nessuno attende il Suo lavoro."
+        },
+        "to_approve": {
+          "title": "Da approvare",
+          "empty": "Niente da approvare."
+        },
+        "overdue": {
+          "title": "In ritardo",
+          "empty": "Niente è in ritardo."
+        }
+      }
+    },
+    "row": {
+      "starts": "Inizia il {date}",
+      "due": "Scade il {date}",
+      "planned_finish": "Fine prevista del {date} superata",
+      "waits_for": "Attende",
+      "finish_waits_for": "La fine attende",
+      "held_up_by_mine": "Bloccato dal Suo elemento",
+      "for_person": "Assegnato a {name}",
+      "hidden_links": "{count, plural, one {e # elemento di lavoro che non può vedere} many {e # elementi di lavoro che non può vedere} other {e # elementi di lavoro che non può vedere}}"
+    }
   }
 }
