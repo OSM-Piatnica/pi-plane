@@ -96,7 +96,9 @@ export function InstanceOidcConfigForm(props: Props) {
 
   const textFields = provider.fields.filter((field) => field.type !== "switch");
   // The first switch is the master one: the others only refine it
-  const switchFields = provider.fields.filter((field) => field.type === "switch");
+  const switchFields = provider.fields.filter((field) => field.type === "switch" && !field.standalone);
+  // Switches of their own, after the others and never ruled by the master switch
+  const standaloneSwitchFields = provider.fields.filter((field) => field.type === "switch" && field.standalone);
   const masterSwitch = switchFields[0];
   const isMasterOn = masterSwitch ? isOn(watch(`${prefix}_${masterSwitch.name}`)) : true;
 
@@ -244,10 +246,13 @@ export function InstanceOidcConfigForm(props: Props) {
               />
             </div>
             <ControllerSwitch control={control} field={SYNC_SWITCH_FIELD} />
-            {switchFields.map((field, index) => {
+            {[
+              ...switchFields.map((field, index) => ({ field, ruled: index > 0 })),
+              ...standaloneSwitchFields.map((field) => ({ field, ruled: false })),
+            ].map(({ field, ruled }) => {
               const labelId = `${prefix}-${field.name}-label`;
               return (
-                <div key={field.name} className={`flex items-center justify-between gap-4 ${index > 0 ? "pl-4" : ""}`}>
+                <div key={field.name} className={`flex items-center justify-between gap-4 ${ruled ? "pl-4" : ""}`}>
                   <div>
                     <h4 id={labelId} className="text-sm text-custom-text-300">
                       {field.label}
@@ -263,7 +268,7 @@ export function InstanceOidcConfigForm(props: Props) {
                         onCheckedChange={() => onChange(isOn(value) ? "0" : "1")}
                         size="sm"
                         aria-labelledby={labelId}
-                        disabled={index > 0 && !isMasterOn}
+                        disabled={ruled && !isMasterOn}
                       />
                     )}
                   />

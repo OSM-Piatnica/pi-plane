@@ -17,6 +17,11 @@ export type TOidcSettingField = {
   required?: boolean;
   placeholder?: string;
   description: string;
+  /**
+   * A switch of its own: shown after the others and never greyed out by the first switch (which otherwise rules
+   * the switches after it).
+   */
+  standalone?: boolean;
 };
 
 /**
@@ -125,6 +130,15 @@ export const OIDC_PROVIDER_DEFINITIONS: Record<TOidcProviderKey, TOidcProviderDe
         defaultValue: "0",
         description:
           "Nested groups of the Active Directory organizational units (OU) of the person's on-premises account, such as Poland > Sales; the person is in the innermost one. Only for people synced from on-premises Active Directory: blank for cloud-only accounts.",
+      },
+      {
+        name: "SYNC_TODO",
+        label: "Microsoft To Do",
+        type: "switch",
+        defaultValue: "0",
+        standalone: true,
+        description:
+          "Put each person's work items in their Microsoft To Do, one list per project, and close a work item when it is ticked off there. Asks for the Microsoft Graph delegated permissions Tasks.ReadWrite and offline_access: grant admin consent for them before switching this on, or people are asked at sign-in. A person is connected the next time they sign in with Microsoft.",
       },
     ],
   },

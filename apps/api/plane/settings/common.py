@@ -427,6 +427,8 @@ CELERY_IMPORTS = (
     "plane.bgtasks.project_copy_task",
     # checksum check of document versions
     "plane.bgtasks.document_checksum_task",
+    # people's Microsoft To Do
+    "plane.bgtasks.microsoft_todo_task",
 )
 
 # Work item due date reminders

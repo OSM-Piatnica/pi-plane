@@ -116,6 +116,9 @@ class OidcProviderSpec:
         """The person's groups (a list of ExternalGroup), or None when they could not be read."""
         return None
 
+    def after_sign_in(self, user, *, token_response, claims, config):
+        """Runs once a person is signed in, with the provider's token answer; a failure never stops the sign-in."""
+
     # ---- protocol -------------------------------------------------------------------------------------------------
     def issuer(self, config):
         """The issuer URL, which is also where its discovery document lives."""
