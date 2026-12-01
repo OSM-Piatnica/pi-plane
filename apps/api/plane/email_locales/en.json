@@ -185,5 +185,13 @@
     "message": "Message:",
     "reply": "Reply to this email to answer {sender} directly.",
     "note": "Note: This email was sent to <span>{email}</span> because you are an admin of this workspace."
+  },
+  "approval_updates": {
+    "title": "Approval",
+    "version_added": "<strong>{actor}</strong> added version {version} for approval.",
+    "step_unlocked": "Your approval step <strong>{step}</strong> is available now (version {version}).",
+    "step_approved": "<strong>{actor}</strong> approved the step <strong>{step}</strong> on version {version}.",
+    "corrections_requested": "<strong>{actor}</strong> requested corrections to version {version}.",
+    "approved": "<strong>{actor}</strong> approved version {version}: every step is approved."
   }
 }

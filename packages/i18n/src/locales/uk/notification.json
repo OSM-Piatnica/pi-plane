@@ -99,7 +99,12 @@
       "blocked_by_added": "позначено цю робочу одиницю як заблоковану одиницею",
       "blocked_by_removed": "видалено зв’язок «заблокована»",
       "generic_updated": "оновлено робочу одиницю",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "додано версію <value/> на погодження",
+      "approval_step_unlocked": "відкрито ваш етап погодження <value/>",
+      "approval_step_approved": "погоджено етап <value/>",
+      "approval_corrections_requested": "запитано виправлення до версії <value/>",
+      "approval_approved": "погоджено версію <value/>"
     },
     "access_request": {
       "approved": "схвалено ваш запит на доступ до <value/>",

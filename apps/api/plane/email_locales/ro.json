@@ -193,5 +193,13 @@
     "message": "Mesaj:",
     "reply": "Răspundeți la acest e-mail pentru a-i răspunde direct lui {sender}.",
     "note": "Notă: Acest e-mail a fost trimis la <span>{email}</span> deoarece sunteți administrator al acestui spațiu de lucru."
+  },
+  "approval_updates": {
+    "title": "Aprobare",
+    "version_added": "<strong>{actor}</strong> a adăugat versiunea {version} pentru aprobare.",
+    "step_unlocked": "Pasul dvs. de aprobare <strong>{step}</strong> este acum disponibil (versiunea {version}).",
+    "step_approved": "<strong>{actor}</strong> a aprobat pasul <strong>{step}</strong> din versiunea {version}.",
+    "corrections_requested": "<strong>{actor}</strong> a cerut corecturi pentru versiunea {version}.",
+    "approved": "<strong>{actor}</strong> a aprobat versiunea {version}: toți pașii sunt aprobați."
   }
 }

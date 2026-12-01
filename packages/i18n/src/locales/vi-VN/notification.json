@@ -99,7 +99,12 @@
       "blocked_by_added": "đã đánh dấu mục công việc này là bị chặn bởi",
       "blocked_by_removed": "đã xóa quan hệ “bị chặn bởi”",
       "generic_updated": "đã cập nhật mục công việc",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "đã thêm phiên bản <value/> để phê duyệt",
+      "approval_step_unlocked": "đã mở bước phê duyệt <value/> của bạn",
+      "approval_step_approved": "đã phê duyệt bước <value/>",
+      "approval_corrections_requested": "đã yêu cầu chỉnh sửa phiên bản <value/>",
+      "approval_approved": "đã phê duyệt phiên bản <value/>"
     },
     "access_request": {
       "approved": "đã chấp thuận yêu cầu tham gia <value/> của bạn",

@@ -185,5 +185,13 @@
     "message": "შეტყობინება:",
     "reply": "უპასუხეთ ამ წერილს, რომ პირდაპირ უპასუხოთ {sender}-ს.",
     "note": "შენიშვნა: ეს წერილი გაიგზავნა <span>{email}</span> მისამართზე, რადგან ხართ ამ სამუშაო სივრცის ადმინისტრატორი."
+  },
+  "approval_updates": {
+    "title": "დამტკიცება",
+    "version_added": "<strong>{actor}</strong> დაამატა ვერსია {version} დასამტკიცებლად.",
+    "step_unlocked": "თქვენი დამტკიცების ეტაპი <strong>{step}</strong> ახლა ხელმისაწვდომია (ვერსია {version}).",
+    "step_approved": "<strong>{actor}</strong> დაამტკიცა ეტაპი <strong>{step}</strong> ვერსიაში {version}.",
+    "corrections_requested": "<strong>{actor}</strong> მოითხოვა ვერსიის {version} შესწორება.",
+    "approved": "<strong>{actor}</strong> დაამტკიცა ვერსია {version}: ყველა ეტაპი დამტკიცებულია."
   }
 }

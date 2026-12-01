@@ -99,7 +99,12 @@
       "blocked_by_added": "označil(a) tuto pracovní položku jako blokovanou položkou",
       "blocked_by_removed": "odebral(a) vztah „blokováno“",
       "generic_updated": "aktualizoval(a) pracovní položku",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "přidal(a) verzi <value/> ke schválení",
+      "approval_step_unlocked": "zpřístupnil(a) váš krok schválení <value/>",
+      "approval_step_approved": "schválil(a) krok <value/>",
+      "approval_corrections_requested": "požádal(a) o opravy verze <value/>",
+      "approval_approved": "schválil(a) verzi <value/>"
     },
     "access_request": {
       "approved": "schválil(a) vaši žádost o připojení k <value/>",
