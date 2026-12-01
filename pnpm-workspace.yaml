@@ -31,6 +31,8 @@ catalog:
   mobx: 6.12.0
   # Document viewer (C2); loaded lazily, Apache-2.0, see THIRD-PARTY-NOTICES.md.
   pdfjs-dist: 6.5.438
+  # "PDF with comments" export (C3); loaded lazily, MIT, see THIRD-PARTY-NOTICES.md.
+  pdf-lib: 1.17.1
   react-dom: 19.2.8
   react-is: ^19.2.8
   react-router: 8.5.1

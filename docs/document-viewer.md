@@ -7,14 +7,16 @@ See the LICENSE file for details.
 # Document viewer
 
 The web app can show PDFs and images in a viewer instead of opening them in a new browser tab. Its behaviour
-follows the Studio opakowań v5 prototype (roadmap step C2, `docs/plans/workflow-roadmap.md`); annotations come
-in C3.
+follows the Studio opakowań v5 prototype (roadmap step C2, `docs/plans/workflow-roadmap.md`); remarks on PDF
+versions of documents are described in [Annotations](annotations.md) (C3).
 
 ## Where it is used
 
 - **Work item attachments.** Clicking a PDF or image in the attachment list opens the viewer; other files
   download as before. The row menu has "Preview" (for PDFs and images) and "Download".
-- Later: versions in the document store (B3) and the acceptance panel (C4, C6) use the same component.
+- **Document versions** (B3) open through `DocumentVersionViewer`, which adds remarks and their exports
+  ([Annotations](annotations.md)). No screen opens it yet: the acceptance panel (C4, C6) and SharePoint files in
+  the attachment list (B5) will.
 
 ## What it does
 
@@ -59,9 +61,11 @@ Attachments use the attachment endpoint as the URL. It checks access and redirec
 bundled MinIO behind the proxy everything is same-origin. With external S3 the bucket's CORS rules must allow
 `GET` from the app's origin, as they already must allow the upload `POST`.
 
-**Overlay.** `DocumentPane` and `DocumentViewerModal` take `renderOverlay(page)`, rendered `absolute inset-0` over
-the page, with the page number, page count, scale and the page's size in CSS pixels. C3 draws annotations there
-with relative coordinates; compare panels never get it.
+**Overlay and footer.** `DocumentPane` and `DocumentViewerModal` take `renderOverlay(page)`, rendered `absolute
+inset-0` over the page, with the page number, page count, scale and the page's size in CSS pixels, and
+`renderFooter({ page, pageCount })`, rendered under the scrollable page. The modal also takes
+`renderCompareOverlay(source, page)` for a read-only layer over compare panels. C3 draws remarks with relative
+coordinates in the overlay and lists them in the footer.
 
 **PDF.js.** `pdfjs-dist` (Apache-2.0) is in the pnpm catalog and imported only through dynamic `import()`, so it is
 a separate chunk loaded the first time a PDF is opened. The legacy build is used: the modern one needs very recent
@@ -70,7 +74,7 @@ JavaScript (`Map.prototype.getOrInsertComputed`, `Math.sumPrecise`). Document sc
 standard fonts, ICC profile, wasm image decoders) at `pdfjs/<version>/`: emitted into the client build and served
 from `node_modules` by the dev server. Licences: [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
-`pdf-lib` is not a dependency yet: the viewer does not need it. It comes with the "PDF with comments" export in
-C3.
+`pdf-lib` (MIT) builds the "PDF with comments" export of C3. It is loaded with a dynamic `import()` only when
+someone makes that export, never when the viewer opens.
 
 Tests: `apps/web/tests/unit/document-viewer-helpers.test.ts`.

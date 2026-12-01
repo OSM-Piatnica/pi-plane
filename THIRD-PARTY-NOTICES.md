@@ -26,8 +26,6 @@ The document viewer (`apps/web/components/document-viewer`, see [docs/document-v
 
 The viewer never runs scripts embedded in PDFs; QuickJS is shipped only because it is part of the PDF.js data folder.
 
-`pdf-lib` (MIT) is not used yet. It is needed only to build the "PDF with comments" export of roadmap step C3 and will be added here with it.
-
 ### Apache License 2.0 notice for PDF.js
 
 ```
@@ -47,3 +45,43 @@ limitations under the License.
 ```
 
 PDF.js is used unmodified. The full licence text ships with the web build at `pdfjs/<version>/LICENSE` and in the npm package.
+
+## "PDF with comments" export (web)
+
+The "PDF with comments" export of document remarks (`packages/utils/src/annotations/annotated-pdf.ts`, see [docs/annotations.md](docs/annotations.md)) builds a copy of the PDF in the browser with pdf-lib. It is loaded with a dynamic `import()` the first time someone makes that export, as a separate chunk.
+
+| Component                                                           | Version | Licence | Copyright                                   | Shipped as           |
+| ------------------------------------------------------------------- | ------- | ------- | ------------------------------------------- | -------------------- |
+| [pdf-lib](https://github.com/Hopding/pdf-lib) (`pdf-lib`)           | 1.17.1  | MIT     | 2019 Andrew Dillon                          | lazily loaded script |
+| `@pdf-lib/standard-fonts` (dependency of pdf-lib)                   | 1.0.0   | MIT     | 2018 Andrew Dillon                          | in the same chunk    |
+| `@pdf-lib/upng` (dependency of pdf-lib)                             | 1.0.1   | MIT     | 2017 Photopea                               | in the same chunk    |
+| [pako](https://github.com/nodeca/pako) (dependency of pdf-lib)      | 1.0.11  | MIT     | 2014-2017 Vitaly Puzrin and Andrei Tuputcyn | in the same chunk    |
+| [tslib](https://github.com/microsoft/tslib) (dependency of pdf-lib) | 1.14.1  | 0BSD    | Microsoft Corporation                       | in the same chunk    |
+
+### MIT License notice for pdf-lib
+
+```
+MIT License
+
+Copyright (c) 2019 Andrew Dillon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+The dependencies above carry the same MIT text with their own copyright lines (tslib: the 0BSD licence, which asks for no notice); all are used unmodified and their licence files are in their npm packages.

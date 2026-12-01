@@ -72,3 +72,4 @@ export * from "./workspace-notifications";
 export * from "./workspace-views";
 export * from "./gantt-timeline";
 export * from "./pagination";
+export * from "./document-annotation";
