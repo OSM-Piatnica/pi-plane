@@ -8,7 +8,7 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
-import { ChevronDownOutline, ChevronRightOutline, ListLayoutOutline } from "@makeplane/propel/icons";
+import { ChevronDownOutline, ChevronRightOutline, ListLayoutOutline, TimelineOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import type { TInitiative } from "@plane/types";
 import { cn } from "@plane/utils";
@@ -50,6 +50,7 @@ export const InitiativesSidebarTree = observer(function InitiativesSidebarTree()
   const hrefOf = (initiative: TInitiative) => `${base}/${initiative.id}`;
   const isActive = (initiative: TInitiative) => pathname.replace(/\/$/, "") === hrefOf(initiative);
   const isListActive = pathname.replace(/\/$/, "") === base;
+  const isRoadmapActive = pathname.replace(/\/$/, "") === `${base}/roadmap`;
 
   return (
     <div className="flex flex-col gap-0.5">
@@ -58,6 +59,14 @@ export const InitiativesSidebarTree = observer(function InitiativesSidebarTree()
           <div className="flex items-center gap-1.5 py-[1px]">
             <ListLayoutOutline className="size-4 shrink-0" />
             <span className="text-13 font-medium">{t("initiatives.all")}</span>
+          </div>
+        </SidebarNavItem>
+      </Link>
+      <Link href={`${base}/roadmap`}>
+        <SidebarNavItem isActive={isRoadmapActive}>
+          <div className="flex items-center gap-1.5 py-[1px]">
+            <TimelineOutline className="size-4 shrink-0" />
+            <span className="text-13 font-medium">{t("initiatives.roadmap.title")}</span>
           </div>
         </SidebarNavItem>
       </Link>

@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Girişim yok",
       "of_project": "Bu projenin girişimleri"
+    },
+    "roadmap": {
+      "title": "Yol haritası",
+      "chart_title": "Hedefler, girişimler ve projeler",
+      "hidden_projects": "{count, plural, one {Göremediğiniz # proje} other {Göremediğiniz # proje}}",
+      "projects_span": "Projeler: {start} – {end}",
+      "projects_start_early": "Projeler bu girişimden önce başlıyor",
+      "projects_end_late": "Projeler bu girişimden sonra bitiyor",
+      "initiatives_span": "Girişimler: {start} – {end}",
+      "initiatives_start_early": "Girişimler bu hedeften önce başlıyor",
+      "initiatives_end_late": "Girişimler bu hedeften sonra bitiyor",
+      "rolled_up_bar": "Bazı tarihler aşağıdaki satırlardan alınır",
+      "expand": "{name} öğesini genişlet",
+      "collapse": "{name} öğesini daralt"
     }
   },
   "raci": {

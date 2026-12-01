@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "無舉措",
       "of_project": "此專案的舉措"
+    },
+    "roadmap": {
+      "title": "路線圖",
+      "chart_title": "目標、舉措與專案",
+      "hidden_projects": "{count, plural, one {# 個您無法檢視的專案} other {# 個您無法檢視的專案}}",
+      "projects_span": "專案：{start} – {end}",
+      "projects_start_early": "專案早於此舉措開始",
+      "projects_end_late": "專案晚於此舉措結束",
+      "initiatives_span": "舉措：{start} – {end}",
+      "initiatives_start_early": "舉措早於此目標開始",
+      "initiatives_end_late": "舉措晚於此目標結束",
+      "rolled_up_bar": "部分日期取自下方的列",
+      "expand": "展開 {name}",
+      "collapse": "收合 {name}"
     }
   },
   "raci": {

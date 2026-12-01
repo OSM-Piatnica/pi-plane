@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Nicio inițiativă",
       "of_project": "Inițiativele acestui proiect"
+    },
+    "roadmap": {
+      "title": "Foaie de parcurs",
+      "chart_title": "Obiective, inițiative și proiecte",
+      "hidden_projects": "{count, plural, one {# proiect pe care nu îl puteți vedea} few {# proiecte pe care nu le puteți vedea} other {# de proiecte pe care nu le puteți vedea}}",
+      "projects_span": "Proiecte: {start} – {end}",
+      "projects_start_early": "Proiectele încep înaintea acestei inițiative",
+      "projects_end_late": "Proiectele se termină după această inițiativă",
+      "initiatives_span": "Inițiative: {start} – {end}",
+      "initiatives_start_early": "Inițiativele încep înaintea acestui obiectiv",
+      "initiatives_end_late": "Inițiativele se termină după acest obiectiv",
+      "rolled_up_bar": "Unele date provin din rândurile de mai jos",
+      "expand": "Extinde {name}",
+      "collapse": "Restrânge {name}"
     }
   },
   "raci": {

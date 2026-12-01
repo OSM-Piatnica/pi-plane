@@ -20,6 +20,11 @@ export const extendedRoutes: RouteConfigEntry[] = [
       // The Initiatives rail app (`docs/initiatives.md`, `docs/app-rail.md`)
       layout("./(all)/[workspaceSlug]/(initiatives)/layout.tsx", [
         route(":workspaceSlug/initiatives", "./(all)/[workspaceSlug]/(initiatives)/initiatives/page.tsx"),
+        // the roadmap timeline (roadmap F4); a fixed segment ranks above `:initiativeId`
+        route(
+          ":workspaceSlug/initiatives/roadmap",
+          "./(all)/[workspaceSlug]/(initiatives)/initiatives/roadmap/page.tsx"
+        ),
         route(
           ":workspaceSlug/initiatives/:initiativeId",
           "./(all)/[workspaceSlug]/(initiatives)/initiatives/[initiativeId]/page.tsx"

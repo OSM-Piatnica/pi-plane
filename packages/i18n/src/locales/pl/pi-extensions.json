@@ -987,6 +987,20 @@
     "project_list": {
       "no_initiative": "Bez inicjatywy",
       "of_project": "Inicjatywy tego projektu"
+    },
+    "roadmap": {
+      "title": "Harmonogram",
+      "chart_title": "Cele, inicjatywy i projekty",
+      "hidden_projects": "{count, plural, one {# projekt, do którego brak dostępu} few {# projekty, do których brak dostępu} many {# projektów, do których brak dostępu} other {# projektu, do których brak dostępu}}",
+      "projects_span": "Projekty: {start} – {end}",
+      "projects_start_early": "Projekty zaczynają się przed tą inicjatywą",
+      "projects_end_late": "Projekty kończą się po tej inicjatywie",
+      "initiatives_span": "Inicjatywy: {start} – {end}",
+      "initiatives_start_early": "Inicjatywy zaczynają się przed tym celem",
+      "initiatives_end_late": "Inicjatywy kończą się po tym celu",
+      "rolled_up_bar": "Część dat pochodzi z wierszy poniżej",
+      "expand": "Rozwiń {name}",
+      "collapse": "Zwiń {name}"
     }
   },
   "raci": {

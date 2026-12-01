@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Без ініціативи",
       "of_project": "Ініціативи цього проєкту"
+    },
+    "roadmap": {
+      "title": "Дорожня карта",
+      "chart_title": "Цілі, ініціативи та проєкти",
+      "hidden_projects": "{count, plural, one {# недоступний вам проєкт} few {# недоступні вам проєкти} many {# недоступних вам проєктів} other {# недоступного вам проєкту}}",
+      "projects_span": "Проєкти: {start} – {end}",
+      "projects_start_early": "Проєкти починаються раніше за цю ініціативу",
+      "projects_end_late": "Проєкти закінчуються пізніше за цю ініціативу",
+      "initiatives_span": "Ініціативи: {start} – {end}",
+      "initiatives_start_early": "Ініціативи починаються раніше за цю ціль",
+      "initiatives_end_late": "Ініціативи закінчуються пізніше за цю ціль",
+      "rolled_up_bar": "Частину дат узято з рядків нижче",
+      "expand": "Розгорнути {name}",
+      "collapse": "Згорнути {name}"
     }
   },
   "raci": {

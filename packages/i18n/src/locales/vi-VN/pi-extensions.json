@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Không có sáng kiến",
       "of_project": "Các sáng kiến của dự án này"
+    },
+    "roadmap": {
+      "title": "Lộ trình",
+      "chart_title": "Mục tiêu, sáng kiến và dự án",
+      "hidden_projects": "{count, plural, one {# dự án bạn không thể xem} other {# dự án bạn không thể xem}}",
+      "projects_span": "Dự án: {start} – {end}",
+      "projects_start_early": "Các dự án bắt đầu trước sáng kiến này",
+      "projects_end_late": "Các dự án kết thúc sau sáng kiến này",
+      "initiatives_span": "Sáng kiến: {start} – {end}",
+      "initiatives_start_early": "Các sáng kiến bắt đầu trước mục tiêu này",
+      "initiatives_end_late": "Các sáng kiến kết thúc sau mục tiêu này",
+      "rolled_up_bar": "Một số ngày được lấy từ các hàng bên dưới",
+      "expand": "Mở rộng {name}",
+      "collapse": "Thu gọn {name}"
     }
   },
   "raci": {
