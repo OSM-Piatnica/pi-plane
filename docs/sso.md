@@ -74,7 +74,8 @@ The user, the identity and the profile are created in one transaction, and a bin
 `<KEY>_ENABLE_SIGNUP` is independent of `ENABLE_SIGNUP` (email sign-up): a corporate instance can keep email sign-up
 closed and still create accounts for everyone in its tenant. Deactivated accounts and bots are refused as with every
 other sign-in. With `ENABLE_<KEY>_SYNC=1` the name is refreshed from the provider at every sign-in. No token of the
-provider is stored.
+provider is stored, except, with `ENTRA_SYNC_TODO=1`, the refresh token that puts people's work items in their
+[Microsoft To Do](microsoft-todo.md).
 
 Entra: when the tenant sends the optional `xms_edov` claim (email domain verified), a value other than `true` or `1` (in any case) is refused.
 Provider answers are limited to 1 MiB; the log names the stage of a refused sign-in and the provider's own error code and
