@@ -41,6 +41,11 @@ from plane.utils.content_validator import (
 from plane.utils.project_groups import ASSIGNABLE_GROUP_MESSAGE, GroupNotInProjectError, assignable_group_ids
 from plane.utils.project_weekend_days import get_project_weekend_days
 from plane.utils.project_issue_types import issue_type_assignment_error, raise_issue_type_assignment_error
+from plane.utils.approval.hooks import (
+    after_work_item_created,
+    refuse_review_creation,
+    refuse_system_managed_state,
+)
 from plane.utils.milestone_dates import apply_milestone_dates
 from plane.utils.work_item_dates import apply_date_rules
 from plane.utils.work_item_hierarchy import WorkItemInvariantError, validate_work_item_parent
@@ -230,6 +235,12 @@ class IssueSerializer(BaseSerializer):
             and not State.objects.filter(project_id=self.context.get("project_id"), pk=data.get("state").id).exists()
         ):
             raise serializers.ValidationError("State is not valid please pass a valid state_id")
+
+        # Acceptance (C1): the engine owns the state of approval and review work items, and only the workflow of
+        # an acceptance makes review items
+        refuse_system_managed_state(self.instance, data.get("state"))
+        if self.instance is None and "type" in data:
+            refuse_review_creation(data.get("type"))
 
         # Check parent issue is from workspace as it can be cross workspace
         if (
@@ -424,6 +435,10 @@ class IssueSerializer(BaseSerializer):
                 )
             except IntegrityError:
                 pass
+
+        # A new work item of kind approval gets its acceptance with one step (C1)
+        request = self.context.get("request")
+        after_work_item_created(issue, getattr(request, "user", None) if request else None)
 
         return issue
 

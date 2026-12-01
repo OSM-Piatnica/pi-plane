@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useMemo } from "react";
-import { Hourglass } from "lucide-react";
+import { Clock, Hourglass } from "lucide-react";
 import {
   AtOutline,
   CalendarOutline,
@@ -34,6 +34,7 @@ import type {
   IIssueLabel,
   IModule,
   IProject,
+  TProcedureReferenceKey,
   TWorkItemFilterProperty,
 } from "@plane/types";
 
@@ -42,6 +43,7 @@ import {
   getCreatedAtFilterConfig,
   getCreatedByFilterConfig,
   getCriticalPathFilterConfig,
+  getExternalWaitFilterConfig,
   getCycleFilterConfig,
   getFileURL,
   getGroupAssigneeFilterConfig,
@@ -50,6 +52,8 @@ import {
   getMentionFilterConfig,
   getModuleFilterConfig,
   getPriorityFilterConfig,
+  getProcedureReferenceFilterConfig,
+  getProcedureReferenceValues,
   getProjectFilterConfig,
   getStartDateFilterConfig,
   getStateFilterConfig,
@@ -69,6 +73,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { useTranslation } from "@plane/i18n";
 import { useFilterableUserGroups } from "@/hooks/use-filterable-user-groups";
 import { useDepartments } from "@/hooks/use-departments";
+import { useProcedureReferences } from "@/hooks/use-procedure-references";
 import { useWorkspaceFeatures } from "@/hooks/use-workspace-features";
 import { useFiltersOperatorConfigs } from "@/hooks/rich-filters/use-filters-operator-configs";
 
@@ -104,6 +109,12 @@ const RACI_FILTER_KEYS: TWorkItemFilterProperty[] = [
   "raci_approver_id",
   "raci_consulted_id",
   "raci_informed_id",
+];
+
+/** The procedure reference filters: the procedure step, then the form. */
+const PROCEDURE_REFERENCE_FILTER_KEYS: (TWorkItemFilterProperty & TProcedureReferenceKey)[] = [
+  "procedure_ref",
+  "form_ref",
 ];
 
 export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps): TWorkItemFiltersConfig => {
@@ -279,6 +290,19 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
     [isFilterEnabled, projectId, operatorConfigs]
   );
 
+  // waiting on external parties (SPEC-03): a plain field of the work item, so in every list
+  const externalWaitFilterConfig = useMemo(
+    () =>
+      getExternalWaitFilterConfig<TWorkItemFilterProperty>("is_external_wait")({
+        isEnabled: isFilterEnabled("is_external_wait"),
+        filterIcon: Clock,
+        ...operatorConfigs,
+        // the filter has a "No" of its own
+        allowNegative: false,
+      }),
+    [isFilterEnabled, operatorConfigs]
+  );
+
   // RACI filter configs: where the workspace has RACI on (and, in a project, the project too) and has departments
   const isRaciAvailable =
     isFeatureEnabled("raci") && (projectId ? Boolean(getProjectById(projectId)?.is_raci_enabled) : true);
@@ -296,6 +320,29 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
         })
       ),
     [isRaciAvailable, isFilterEnabled, raciDepartments, operatorConfigs]
+  );
+
+  // procedure reference filter configs: in a project with the feature on, offering the values its work items have
+  const isProcedureReferenceAvailable = Boolean(projectId && project?.is_procedure_reference_enabled);
+  const { references: procedureReferences } = useProcedureReferences(
+    workspaceSlug,
+    projectId,
+    isProcedureReferenceAvailable
+  );
+  const procedureReferenceFilterConfigs = useMemo(
+    () =>
+      PROCEDURE_REFERENCE_FILTER_KEYS.map((key) => {
+        const values = getProcedureReferenceValues(procedureReferences, key);
+        return getProcedureReferenceFilterConfig<TWorkItemFilterProperty>(key)({
+          isEnabled: isProcedureReferenceAvailable && isFilterEnabled(key) && values.length > 0,
+          filterIcon: LabelsOutline,
+          values,
+          ...operatorConfigs,
+          // the API does not negate a procedure reference filter
+          allowNegative: false,
+        });
+      }),
+    [isProcedureReferenceAvailable, isFilterEnabled, procedureReferences, operatorConfigs]
   );
 
   // mention filter config
@@ -449,6 +496,8 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       groupAssigneeFilterConfig,
       ...raciFilterConfigs,
       criticalPathFilterConfig,
+      ...procedureReferenceFilterConfigs,
+      externalWaitFilterConfig,
       priorityFilterConfig,
       projectFilterConfig,
       mentionFilterConfig,
@@ -474,6 +523,10 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       group_assignee_id: groupAssigneeFilterConfig,
       ...Object.fromEntries(RACI_FILTER_KEYS.map((key, index) => [key, raciFilterConfigs[index]])),
       is_critical: criticalPathFilterConfig,
+      ...Object.fromEntries(
+        PROCEDURE_REFERENCE_FILTER_KEYS.map((key, index) => [key, procedureReferenceFilterConfigs[index]])
+      ),
+      is_external_wait: externalWaitFilterConfig,
       mention_id: mentionFilterConfig,
       created_by_id: createdByFilterConfig,
       subscriber_id: subscriberFilterConfig,

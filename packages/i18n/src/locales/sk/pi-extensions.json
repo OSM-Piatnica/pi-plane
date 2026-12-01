@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Bez iniciatívy",
       "of_project": "Iniciatívy tohto projektu"
+    },
+    "roadmap": {
+      "title": "Plán",
+      "chart_title": "Ciele, iniciatívy a projekty",
+      "hidden_projects": "{count, plural, one {# projekt, ktorý nevidíte} few {# projekty, ktoré nevidíte} many {# projektu, ktoré nevidíte} other {# projektov, ktoré nevidíte}}",
+      "projects_span": "Projekty: {start} – {end}",
+      "projects_start_early": "Projekty začínajú pred touto iniciatívou",
+      "projects_end_late": "Projekty končia po tejto iniciatíve",
+      "initiatives_span": "Iniciatívy: {start} – {end}",
+      "initiatives_start_early": "Iniciatívy začínajú pred týmto cieľom",
+      "initiatives_end_late": "Iniciatívy končia po tomto cieli",
+      "rolled_up_bar": "Časť dátumov pochádza z riadkov nižšie",
+      "expand": "Rozbaliť {name}",
+      "collapse": "Zbaliť {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Prispôsobiť · {scale, number, percent}",
     "zoom_out": "Oddialiť"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Pridá vlastnosti Krok postupu a Formulár k predvolenému typu pracovnej položky projektu a zobrazí postup v hlavičke projektu.",
+      "needs_default_type": "Nastavte pre projekt predvolený typ pracovnej položky, aby ste mohli zapnúť odkazy na postup.",
+      "title": "Odkazy na postup"
+    },
+    "form_ref": "Formulár",
+    "header": {
+      "open_document": "Otvoriť dokument postupu",
+      "procedure": "Postup",
+      "version": "Postup {version}"
+    },
+    "procedure_ref": "Bod procedúry",
+    "settings": {
+      "save_error": "Údaje o postupe sa nepodarilo uložiť.",
+      "saved": "Údaje o postupe boli uložené.",
+      "url": "Odkaz na dokument postupu",
+      "url_invalid": "Zadajte adresu http alebo https.",
+      "version": "Verzia postupu",
+      "version_placeholder": "napr. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Prehliadať",
+    "tool_pin": "Komentár v bode",
+    "tool_rect": "Označiť oblasť",
+    "page_comment": "Komentár k strane",
+    "toolbar": "Nástroje pripomienok",
+    "export_xfdf": "Exportovať XFDF",
+    "export_pdf": "PDF s pripomienkami",
+    "export_error": "Export sa nepodarilo vytvoriť.",
+    "file_suffix": "pripomienky",
+    "hint_pin": "Kliknite na miesto na strane a napíšte pripomienku.",
+    "hint_rect": "Ťahaním po strane označte oblasť a napíšte pripomienku.",
+    "read_only": "Toto je staršia verzia: jej pripomienky sú len na čítanie.",
+    "new_remark": "Nová pripomienka · strana {page}",
+    "edit_remark": "Upraviť pripomienku · strana {page}",
+    "body_placeholder": "Opíšte pripomienku…",
+    "save": "Uložiť pripomienku",
+    "cancel": "Zrušiť",
+    "resolve": "Označiť ako vyriešenú",
+    "reopen": "Znova otvoriť",
+    "resolved": "vyriešená",
+    "reply": "Odpovedať",
+    "reply_placeholder": "Napíšte odpoveď…",
+    "send_reply": "Odoslať odpoveď",
+    "edit": "Upraviť",
+    "edited": "upravené",
+    "delete": "Odobrať",
+    "list_heading": "Pripomienky k strane {page} ({count})",
+    "empty": "K tejto strane nie sú žiadne pripomienky.",
+    "kind_page": "komentár k strane",
+    "kind_pin": "bod",
+    "kind_rect": "oblasť",
+    "marker_label": "Pripomienka ({author}): {body}",
+    "save_error": "Pripomienku sa nepodarilo uložiť.",
+    "activity": {
+      "created": "pridal(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "replied": "odpovedal(a) na pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "edited": "upravil(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "resolved": "vyriešil(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "reopened": "znova otvoril(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "deleted": "odobral(a) pripomienku na strane {page} dokumentu <document/> (verzia {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Známy začiatok aj koniec",
+    "deadline_known": "Známy termín, odhadovaný začiatok",
+    "due_date_missing": "Nastavte termín: v tomto režime je to jediný pevný dátum.",
+    "external_wait": "Externé čakanie",
+    "external_wait_bar": "Čaká na externú stranu",
+    "external_wait_filter": "Čaká na externé strany",
+    "external_wait_help": "Čakanie na stranu mimo organizácie (dodávateľa, laboratórium, úrad); trvanie je odhad",
+    "finish_unknown_help": "Známy začiatok, neznámy koniec: trvanie je odhad",
+    "help": "Ktoré dátumy sú pevné. Odhadované dátumy neblokujú závislosti.",
+    "label": "Režim dátumov",
+    "latest_start": "Najneskorší začiatok",
+    "latest_start_help": "Najneskorší začiatok, ktorý ešte dodrží termín tejto pracovnej položky a položiek od nej závislých",
+    "misses_due_date": "Predchádzajúce kroky posúvajú túto pracovnú položku za jej termín",
+    "relation_warning": "{issue} a {related} nespĺňajú svoju závislosť; nie je vynucovaná, pretože koniec je odhad.",
+    "relation_warning_title": "Uložené s upozornením na závislosť",
+    "start_known": "Známy začiatok, odhadovaný koniec",
+    "start_unknown": "začiatok ?",
+    "start_unknown_help": "Neznámy začiatok: práca musí byť hotová do termínu",
+    "start_unknown_latest": "začiatok ? · najneskôr {date}"
   },
   "lite": {
     "refresh": "Obnoviť",

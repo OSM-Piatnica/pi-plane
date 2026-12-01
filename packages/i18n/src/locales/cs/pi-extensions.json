@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Bez iniciativy",
       "of_project": "Iniciativy tohoto projektu"
+    },
+    "roadmap": {
+      "title": "Plán",
+      "chart_title": "Cíle, iniciativy a projekty",
+      "hidden_projects": "{count, plural, one {# projekt, který nevidíte} few {# projekty, které nevidíte} many {# projektu, které nevidíte} other {# projektů, které nevidíte}}",
+      "projects_span": "Projekty: {start} – {end}",
+      "projects_start_early": "Projekty začínají před touto iniciativou",
+      "projects_end_late": "Projekty končí po této iniciativě",
+      "initiatives_span": "Iniciativy: {start} – {end}",
+      "initiatives_start_early": "Iniciativy začínají před tímto cílem",
+      "initiatives_end_late": "Iniciativy končí po tomto cíli",
+      "rolled_up_bar": "Část dat pochází z řádků níže",
+      "expand": "Rozbalit {name}",
+      "collapse": "Sbalit {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Přizpůsobit · {scale, number, percent}",
     "zoom_out": "Oddálit"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Přidá vlastnosti Krok postupu a Formulář k výchozímu typu pracovní položky projektu a zobrazí postup v záhlaví projektu.",
+      "needs_default_type": "Nastavte pro projekt výchozí typ pracovní položky, abyste mohli zapnout odkazy na postup.",
+      "title": "Odkazy na postup"
+    },
+    "form_ref": "Formulář",
+    "header": {
+      "open_document": "Otevřít dokument postupu",
+      "procedure": "Postup",
+      "version": "Postup {version}"
+    },
+    "procedure_ref": "Bod procedury",
+    "settings": {
+      "save_error": "Údaje o postupu se nepodařilo uložit.",
+      "saved": "Údaje o postupu byly uloženy.",
+      "url": "Odkaz na dokument postupu",
+      "url_invalid": "Zadejte adresu http nebo https.",
+      "version": "Verze postupu",
+      "version_placeholder": "např. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Procházet",
+    "tool_pin": "Komentář v bodě",
+    "tool_rect": "Označit oblast",
+    "page_comment": "Komentář ke stránce",
+    "toolbar": "Nástroje připomínek",
+    "export_xfdf": "Exportovat XFDF",
+    "export_pdf": "PDF s připomínkami",
+    "export_error": "Export se nepodařilo vytvořit.",
+    "file_suffix": "připomínky",
+    "hint_pin": "Klikněte na místo na stránce a napište připomínku.",
+    "hint_rect": "Tažením po stránce označte oblast a napište připomínku.",
+    "read_only": "Toto je starší verze: její připomínky jsou jen pro čtení.",
+    "new_remark": "Nová připomínka · stránka {page}",
+    "edit_remark": "Upravit připomínku · stránka {page}",
+    "body_placeholder": "Popište připomínku…",
+    "save": "Uložit připomínku",
+    "cancel": "Zrušit",
+    "resolve": "Označit jako vyřešenou",
+    "reopen": "Znovu otevřít",
+    "resolved": "vyřešená",
+    "reply": "Odpovědět",
+    "reply_placeholder": "Napište odpověď…",
+    "send_reply": "Odeslat odpověď",
+    "edit": "Upravit",
+    "edited": "upraveno",
+    "delete": "Odebrat",
+    "list_heading": "Připomínky ke stránce {page} ({count})",
+    "empty": "K této stránce nejsou žádné připomínky.",
+    "kind_page": "komentář ke stránce",
+    "kind_pin": "bod",
+    "kind_rect": "oblast",
+    "marker_label": "Připomínka ({author}): {body}",
+    "save_error": "Připomínku se nepodařilo uložit.",
+    "activity": {
+      "created": "přidal(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "replied": "odpověděl(a) na připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "edited": "upravil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "resolved": "vyřešil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "reopened": "znovu otevřel(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "deleted": "odebral(a) připomínku na stránce {page} dokumentu <document/> (verze {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Známý začátek i konec",
+    "deadline_known": "Známý termín, odhadovaný začátek",
+    "due_date_missing": "Nastavte termín: v tomto režimu je to jediné pevné datum.",
+    "external_wait": "Externí čekání",
+    "external_wait_bar": "Čeká na externí stranu",
+    "external_wait_filter": "Čeká na externí strany",
+    "external_wait_help": "Čekání na stranu mimo organizaci (dodavatele, laboratoř, úřad); doba trvání je odhad",
+    "finish_unknown_help": "Známý začátek, neznámý konec: doba trvání je odhad",
+    "help": "Která data jsou pevná. Odhadovaná data neblokují závislosti.",
+    "label": "Režim dat",
+    "latest_start": "Nejpozdější začátek",
+    "latest_start_help": "Nejpozdější začátek, který ještě dodrží termín této pracovní položky a položek na ní závislých",
+    "misses_due_date": "Předchozí kroky posouvají tuto pracovní položku za její termín",
+    "relation_warning": "{issue} a {related} nesplňují svou závislost; není vynucována, protože konec je odhad.",
+    "relation_warning_title": "Uloženo s upozorněním na závislost",
+    "start_known": "Známý začátek, odhadovaný konec",
+    "start_unknown": "začátek ?",
+    "start_unknown_help": "Neznámý začátek: práce musí být hotová do termínu",
+    "start_unknown_latest": "začátek ? · nejpozději {date}"
   },
   "lite": {
     "refresh": "Obnovit",

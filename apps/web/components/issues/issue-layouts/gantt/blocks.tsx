@@ -32,10 +32,12 @@ import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useScheduleAnalysis } from "@/hooks/use-schedule-analysis";
 import { useTimeLineChart } from "@/hooks/use-timeline-chart";
 import { IssueIdentifier } from "@/components/issues/issue-details/issue-identifier";
+import { ProcedureFormChip } from "@/components/issues/procedure-reference/form-chip";
 import { IssueStats } from "@/components/issues/issue-layouts/issue-stats";
 // local imports
 import { WorkItemPreviewCard } from "../../preview-card";
 import { getBlockViewDetails } from "../utils";
+import { GanttDateModeOverlays, useGanttDateModeOverlay } from "./date-mode-overlays";
 import { GanttMilestoneMarker } from "./milestone-marker";
 import { useIssueGanttBarColor } from "./use-issue-gantt-bar-color";
 import { useMilestoneMarkerDates } from "./use-milestone-marker-dates";
@@ -83,6 +85,9 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
   const handleIssuePeekOverview = () => handleRedirection(workspaceSlug, issueDetails, isMobile);
 
   const duration = findTotalDaysInRange(issueDetails?.start_date, issueDetails?.finish_date) || 0;
+
+  // date mode and external wait (SPEC-03)
+  const { hints: dateModeHints, dueWindowWidth } = useGanttDateModeOverlay(issueId, issueDetails);
 
   const hasStart = !!issueDetails?.start_date;
   const hasFinish = !!issueDetails?.finish_date;
@@ -170,6 +175,7 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
                 }}
               />
             )}
+            <GanttDateModeOverlays hints={dateModeHints} dueWindowWidth={dueWindowWidth} />
             {isCritical && (
               // on the critical path: a delay of this work item moves the end of the project
               <div
@@ -267,6 +273,7 @@ export const IssueGanttSidebarBlock = observer(function IssueGanttSidebarBlock(p
         <Tooltip label={issueDetails?.name ?? ""} layout="stacked" disabled={isMobile}>
           <span className="flex-grow truncate text-13 font-medium">{issueDetails?.name}</span>
         </Tooltip>
+        <ProcedureFormChip workspaceSlug={workspaceSlug} projectId={issueDetails?.project_id} issueId={issueId} />
       </div>
     </ControlLink>
   );

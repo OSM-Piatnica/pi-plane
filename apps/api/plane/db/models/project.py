@@ -124,6 +124,11 @@ class Project(ChangeTrackerMixin, BaseModel):
     is_reschedule_offer_enabled = models.BooleanField(default=True)
     # Roles of departments on work items (plane.utils.raci)
     is_raci_enabled = models.BooleanField(default=False)
+    # Procedure references: the "Procedure step" and "Form" properties of the default type, and the version and
+    # document of the procedure the project follows (plane.utils.procedure_references)
+    is_procedure_reference_enabled = models.BooleanField(default=False)
+    procedure_version = models.CharField(max_length=64, null=True, blank=True)
+    procedure_url = models.URLField(max_length=2048, null=True, blank=True)
     guest_view_all_features = models.BooleanField(default=False)
     cover_image = models.TextField(blank=True, null=True)
     cover_image_asset = models.ForeignKey(

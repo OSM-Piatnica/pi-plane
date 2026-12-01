@@ -24,7 +24,9 @@ class WorkspaceFocusEndpoint(BaseAPIView):
                                                                   "issue": {...}}],
                                             "hidden_blocked_by_count": 0}]},
          "waiting_on_us": {"count": 1, "items": [{..., "waiting_on": [...], "hidden_waiting_on_count": 0}]},
-         "to_approve": {"count": 3, "items": [{..., "approver_department_ids": ["<id>"]}]},
+         "to_approve": {"count": 3, "items": [{..., "approver_department_ids": ["<id>"],
+                                               "approval_step": {"step_id": "<id>", "approval_issue_id": "<id>",
+                                                                 "name": "Legal"} | null}]},
          "overdue": {"count": 1, "items": [{..., "overdue": ["due", "finish"]}]}}
 
     Every work item has ``id``, ``name``, ``sequence_id``, ``project_id``, ``project_identifier``, ``state_id``,

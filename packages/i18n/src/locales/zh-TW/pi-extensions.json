@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "無舉措",
       "of_project": "此專案的舉措"
+    },
+    "roadmap": {
+      "title": "路線圖",
+      "chart_title": "目標、舉措與專案",
+      "hidden_projects": "{count, plural, one {# 個您無法檢視的專案} other {# 個您無法檢視的專案}}",
+      "projects_span": "專案：{start} – {end}",
+      "projects_start_early": "專案早於此舉措開始",
+      "projects_end_late": "專案晚於此舉措結束",
+      "initiatives_span": "舉措：{start} – {end}",
+      "initiatives_start_early": "舉措早於此目標開始",
+      "initiatives_end_late": "舉措晚於此目標結束",
+      "rolled_up_bar": "部分日期取自下方的列",
+      "expand": "展開 {name}",
+      "collapse": "收合 {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "符合視窗 · {scale, number, percent}",
     "zoom_out": "縮小"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "為專案的預設工作項目類型新增「程序步驟」和「表單」屬性，並在專案標題列中顯示程序。",
+      "needs_default_type": "請為專案設定預設工作項目類型，以啟用程序參照。",
+      "title": "程序參照"
+    },
+    "form_ref": "表單",
+    "header": {
+      "open_document": "開啟程序文件",
+      "procedure": "程序",
+      "version": "程序 {version}"
+    },
+    "procedure_ref": "程序條款",
+    "settings": {
+      "save_error": "無法儲存程序詳細資料。",
+      "saved": "程序詳細資料已儲存。",
+      "url": "程序文件連結",
+      "url_invalid": "請輸入 http 或 https 位址。",
+      "version": "程序版本",
+      "version_placeholder": "例如 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "瀏覽",
+    "tool_pin": "在某點新增留言",
+    "tool_rect": "標記區域",
+    "page_comment": "頁面留言",
+    "toolbar": "註解工具",
+    "export_xfdf": "匯出 XFDF",
+    "export_pdf": "含註解的 PDF",
+    "export_error": "無法完成匯出。",
+    "file_suffix": "註解",
+    "hint_pin": "按一下頁面上的位置，然後輸入註解。",
+    "hint_rect": "在頁面上拖曳以標記區域，然後輸入註解。",
+    "read_only": "這是舊版本：其註解為唯讀。",
+    "new_remark": "新註解 · 第 {page} 頁",
+    "edit_remark": "編輯註解 · 第 {page} 頁",
+    "body_placeholder": "描述註解內容…",
+    "save": "儲存註解",
+    "cancel": "取消",
+    "resolve": "標記為已解決",
+    "reopen": "重新開啟",
+    "resolved": "已解決",
+    "reply": "回覆",
+    "reply_placeholder": "輸入回覆…",
+    "send_reply": "送出回覆",
+    "edit": "編輯",
+    "edited": "已編輯",
+    "delete": "刪除",
+    "list_heading": "第 {page} 頁的註解（{count}）",
+    "empty": "此頁面沒有註解。",
+    "kind_page": "頁面留言",
+    "kind_pin": "點",
+    "kind_rect": "區域",
+    "marker_label": "{author} 的註解：{body}",
+    "save_error": "無法儲存註解。",
+    "activity": {
+      "created": "在 <document/>（版本 {version}）第 {page} 頁新增了註解。",
+      "replied": "回覆了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "edited": "編輯了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "resolved": "將 <document/>（版本 {version}）第 {page} 頁的註解標記為已解決。",
+      "reopened": "重新開啟了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "deleted": "刪除了 <document/>（版本 {version}）第 {page} 頁的註解。"
+    }
+  },
+  "date_modes": {
+    "both": "開始和結束已知",
+    "deadline_known": "截止日期已知，開始為預估",
+    "due_date_missing": "請設定截止日期：這是此模式下唯一確定的日期。",
+    "external_wait": "外部等待",
+    "external_wait_bar": "等待外部方",
+    "external_wait_filter": "等待外部方",
+    "external_wait_help": "等待組織外部的一方（供應商、實驗室、機關）；工期為預估",
+    "finish_unknown_help": "開始已知，結束未知：工期為預估",
+    "help": "哪些日期是確定的。預估日期不會阻擋相依關係。",
+    "label": "日期模式",
+    "latest_start": "最晚開始",
+    "latest_start_help": "仍能滿足此工作項目及其相依項目截止日期的最晚開始日期",
+    "misses_due_date": "前序工作使此工作項目超過其截止日期",
+    "relation_warning": "{issue} 和 {related} 不符合其相依關係；由於結束日期是預估，因此未強制執行。",
+    "relation_warning_title": "已儲存，但有相依關係警告",
+    "start_known": "開始已知，結束為預估",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始未知：工作必須在截止日期前完成",
+    "start_unknown_latest": "開始 ? · 最晚 {date}"
   },
   "lite": {
     "refresh": "重新整理",

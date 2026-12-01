@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "이니셔티브 없음",
       "of_project": "이 프로젝트의 이니셔티브"
+    },
+    "roadmap": {
+      "title": "로드맵",
+      "chart_title": "목표, 이니셔티브 및 프로젝트",
+      "hidden_projects": "{count, plural, one {볼 수 없는 프로젝트 #개} other {볼 수 없는 프로젝트 #개}}",
+      "projects_span": "프로젝트: {start} – {end}",
+      "projects_start_early": "프로젝트가 이 이니셔티브보다 먼저 시작됩니다",
+      "projects_end_late": "프로젝트가 이 이니셔티브보다 늦게 끝납니다",
+      "initiatives_span": "이니셔티브: {start} – {end}",
+      "initiatives_start_early": "이니셔티브가 이 목표보다 먼저 시작됩니다",
+      "initiatives_end_late": "이니셔티브가 이 목표보다 늦게 끝납니다",
+      "rolled_up_bar": "일부 날짜는 아래 행에서 가져옵니다",
+      "expand": "{name} 펼치기",
+      "collapse": "{name} 접기"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "맞춤 · {scale, number, percent}",
     "zoom_out": "축소"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "프로젝트의 기본 작업 항목 유형에 절차 단계 및 양식 속성을 추가하고 프로젝트 헤더에 절차를 표시합니다.",
+      "needs_default_type": "절차 참조를 켜려면 프로젝트의 기본 작업 항목 유형을 설정하십시오.",
+      "title": "절차 참조"
+    },
+    "form_ref": "양식",
+    "header": {
+      "open_document": "절차 문서 열기",
+      "procedure": "절차",
+      "version": "절차 {version}"
+    },
+    "procedure_ref": "절차 항목",
+    "settings": {
+      "save_error": "절차 정보를 저장하지 못했습니다.",
+      "saved": "절차 정보를 저장했습니다.",
+      "url": "절차 문서 링크",
+      "url_invalid": "http 또는 https 주소를 입력하십시오.",
+      "version": "절차 버전",
+      "version_placeholder": "예: 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "탐색",
+    "tool_pin": "지점에 댓글",
+    "tool_rect": "영역 표시",
+    "page_comment": "페이지 댓글",
+    "toolbar": "주석 도구",
+    "export_xfdf": "XFDF 내보내기",
+    "export_pdf": "주석 포함 PDF",
+    "export_error": "내보내기를 완료할 수 없습니다.",
+    "file_suffix": "주석",
+    "hint_pin": "페이지에서 위치를 클릭한 다음 주석을 작성하세요.",
+    "hint_rect": "페이지를 드래그하여 영역을 표시한 다음 주석을 작성하세요.",
+    "read_only": "이전 버전입니다. 이 버전의 주석은 읽기 전용입니다.",
+    "new_remark": "새 주석 · {page}페이지",
+    "edit_remark": "주석 편집 · {page}페이지",
+    "body_placeholder": "주석 내용을 입력하세요…",
+    "save": "주석 저장",
+    "cancel": "취소",
+    "resolve": "해결됨으로 표시",
+    "reopen": "다시 열기",
+    "resolved": "해결됨",
+    "reply": "답글",
+    "reply_placeholder": "답글을 작성하세요…",
+    "send_reply": "답글 보내기",
+    "edit": "편집",
+    "edited": "편집됨",
+    "delete": "삭제",
+    "list_heading": "{page}페이지의 주석({count})",
+    "empty": "이 페이지에 주석이 없습니다.",
+    "kind_page": "페이지 댓글",
+    "kind_pin": "지점",
+    "kind_rect": "영역",
+    "marker_label": "{author}의 주석: {body}",
+    "save_error": "주석을 저장할 수 없습니다.",
+    "activity": {
+      "created": "<document/>(버전 {version})의 {page}페이지에 주석을 추가했습니다.",
+      "replied": "<document/>(버전 {version})의 {page}페이지 주석에 답글을 달았습니다.",
+      "edited": "<document/>(버전 {version})의 {page}페이지 주석을 편집했습니다.",
+      "resolved": "<document/>(버전 {version})의 {page}페이지 주석을 해결됨으로 표시했습니다.",
+      "reopened": "<document/>(버전 {version})의 {page}페이지 주석을 다시 열었습니다.",
+      "deleted": "<document/>(버전 {version})의 {page}페이지 주석을 삭제했습니다."
+    }
+  },
+  "date_modes": {
+    "both": "시작과 종료 확정",
+    "deadline_known": "기한 확정, 시작 예상",
+    "due_date_missing": "기한을 설정하십시오. 이 모드에서 유일한 확정 날짜입니다.",
+    "external_wait": "외부 대기",
+    "external_wait_bar": "외부 대기 중",
+    "external_wait_filter": "외부 대기 중",
+    "external_wait_help": "조직 외부(공급업체, 연구소, 관공서)를 기다리는 중이며 기간은 예상치입니다",
+    "finish_unknown_help": "시작은 확정, 종료는 미정: 기간은 예상치입니다",
+    "help": "확정된 날짜를 나타냅니다. 예상 날짜는 종속성을 막지 않습니다.",
+    "label": "날짜 모드",
+    "latest_start": "최종 시작일",
+    "latest_start_help": "이 작업 항목과 이에 종속된 항목의 기한을 지킬 수 있는 가장 늦은 시작일",
+    "misses_due_date": "선행 작업 때문에 이 작업 항목이 기한을 넘깁니다",
+    "relation_warning": "{issue}과(와) {related}이(가) 종속성을 충족하지 않습니다. 종료가 예상치이므로 강제되지 않습니다.",
+    "relation_warning_title": "종속성 경고와 함께 저장되었습니다",
+    "start_known": "시작 확정, 종료 예상",
+    "start_unknown": "시작 ?",
+    "start_unknown_help": "시작 미정: 기한까지 작업을 마쳐야 합니다",
+    "start_unknown_latest": "시작 ? · 늦어도 {date}"
   },
   "lite": {
     "refresh": "새로 고침",

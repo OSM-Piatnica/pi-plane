@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Girişim yok",
       "of_project": "Bu projenin girişimleri"
+    },
+    "roadmap": {
+      "title": "Yol haritası",
+      "chart_title": "Hedefler, girişimler ve projeler",
+      "hidden_projects": "{count, plural, one {Göremediğiniz # proje} other {Göremediğiniz # proje}}",
+      "projects_span": "Projeler: {start} – {end}",
+      "projects_start_early": "Projeler bu girişimden önce başlıyor",
+      "projects_end_late": "Projeler bu girişimden sonra bitiyor",
+      "initiatives_span": "Girişimler: {start} – {end}",
+      "initiatives_start_early": "Girişimler bu hedeften önce başlıyor",
+      "initiatives_end_late": "Girişimler bu hedeften sonra bitiyor",
+      "rolled_up_bar": "Bazı tarihler aşağıdaki satırlardan alınır",
+      "expand": "{name} öğesini genişlet",
+      "collapse": "{name} öğesini daralt"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Sığdır · {scale, number, percent}",
     "zoom_out": "Uzaklaştır"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Projenin varsayılan iş öğesi türüne Prosedür adımı ve Form özelliklerini ekler ve prosedürü proje başlığında gösterir.",
+      "needs_default_type": "Prosedür referanslarını açmak için projeye varsayılan bir iş öğesi türü ayarlayın.",
+      "title": "Prosedür referansları"
+    },
+    "form_ref": "Form",
+    "header": {
+      "open_document": "Prosedür belgesini açın",
+      "procedure": "Prosedür",
+      "version": "Prosedür {version}"
+    },
+    "procedure_ref": "Prosedür maddesi",
+    "settings": {
+      "save_error": "Prosedür bilgileri kaydedilemedi.",
+      "saved": "Prosedür bilgileri kaydedildi.",
+      "url": "Prosedür belgesinin bağlantısı",
+      "url_invalid": "Bir http veya https adresi girin.",
+      "version": "Prosedür sürümü",
+      "version_placeholder": "örn. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Gezin",
+    "tool_pin": "Bir noktaya yorum",
+    "tool_rect": "Alan işaretle",
+    "page_comment": "Sayfa yorumu",
+    "toolbar": "Not araçları",
+    "export_xfdf": "XFDF olarak dışa aktar",
+    "export_pdf": "Notlu PDF",
+    "export_error": "Dışa aktarma yapılamadı.",
+    "file_suffix": "notlar",
+    "hint_pin": "Sayfada bir yere tıklayın, ardından notu yazın.",
+    "hint_rect": "Bir alanı işaretlemek için sayfa üzerinde sürükleyin, ardından notu yazın.",
+    "read_only": "Bu eski bir sürüm: notları salt okunurdur.",
+    "new_remark": "Yeni not · sayfa {page}",
+    "edit_remark": "Notu düzenle · sayfa {page}",
+    "body_placeholder": "Notu açıklayın…",
+    "save": "Notu kaydet",
+    "cancel": "İptal",
+    "resolve": "Çözüldü olarak işaretle",
+    "reopen": "Yeniden aç",
+    "resolved": "çözüldü",
+    "reply": "Yanıtla",
+    "reply_placeholder": "Bir yanıt yazın…",
+    "send_reply": "Yanıtı gönder",
+    "edit": "Düzenle",
+    "edited": "düzenlendi",
+    "delete": "Kaldır",
+    "list_heading": "{page}. sayfadaki notlar ({count})",
+    "empty": "Bu sayfada not yok.",
+    "kind_page": "sayfa yorumu",
+    "kind_pin": "nokta",
+    "kind_rect": "alan",
+    "marker_label": "{author} tarafından not: {body}",
+    "save_error": "Not kaydedilemedi.",
+    "activity": {
+      "created": "<document/> (sürüm {version}) belgesinin {page}. sayfasına bir not ekledi.",
+      "replied": "<document/> (sürüm {version}) belgesinin {page}. sayfasındaki bir nota yanıt verdi.",
+      "edited": "<document/> (sürüm {version}) belgesinin {page}. sayfasındaki bir notu düzenledi.",
+      "resolved": "<document/> (sürüm {version}) belgesinin {page}. sayfasındaki bir notu çözüldü olarak işaretledi.",
+      "reopened": "<document/> (sürüm {version}) belgesinin {page}. sayfasındaki bir notu yeniden açtı.",
+      "deleted": "<document/> (sürüm {version}) belgesinin {page}. sayfasındaki bir notu kaldırdı."
+    }
+  },
+  "date_modes": {
+    "both": "Başlangıç ve bitiş biliniyor",
+    "deadline_known": "Son tarih biliniyor, başlangıç tahmini",
+    "due_date_missing": "Bir son tarih belirleyin: bu modda tek kesin tarih odur.",
+    "external_wait": "Dış bekleme",
+    "external_wait_bar": "Bir dış tarafı bekliyor",
+    "external_wait_filter": "Dış tarafları bekliyor",
+    "external_wait_help": "Kuruluş dışından birini bekleme (tedarikçi, laboratuvar, kurum); süre bir tahmindir",
+    "finish_unknown_help": "Başlangıç biliniyor, bitiş bilinmiyor: süre bir tahmindir",
+    "help": "Hangi tarihlerin kesin olduğu. Tahmini tarihler bağımlılıkları engellemez.",
+    "label": "Tarih modu",
+    "latest_start": "En geç başlangıç",
+    "latest_start_help": "Bu iş öğesinin ve ona bağlı olanların son tarihini hâlâ karşılayan en geç başlangıç",
+    "misses_due_date": "Öncekiler bu iş öğesini son tarihinin ötesine itiyor",
+    "relation_warning": "{issue} ve {related} bağımlılıklarını karşılamıyor; bitiş bir tahmin olduğu için zorunlu tutulmuyor.",
+    "relation_warning_title": "Bir bağımlılık uyarısıyla kaydedildi",
+    "start_known": "Başlangıç biliniyor, bitiş tahmini",
+    "start_unknown": "başlangıç ?",
+    "start_unknown_help": "Başlangıç bilinmiyor: iş son tarihe kadar bitmeli",
+    "start_unknown_latest": "başlangıç ? · en geç {date}"
   },
   "lite": {
     "refresh": "Yenile",

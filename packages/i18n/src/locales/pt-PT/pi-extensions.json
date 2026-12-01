@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Sem iniciativa",
       "of_project": "Iniciativas deste projeto"
+    },
+    "roadmap": {
+      "title": "Roteiro",
+      "chart_title": "Objetivos, iniciativas e projetos",
+      "hidden_projects": "{count, plural, one {# projeto que não lhe é visível} many {# de projetos que não lhe são visíveis} other {# projetos que não lhe são visíveis}}",
+      "projects_span": "Projetos: {start} – {end}",
+      "projects_start_early": "Os projetos começam antes desta iniciativa",
+      "projects_end_late": "Os projetos terminam depois desta iniciativa",
+      "initiatives_span": "Iniciativas: {start} – {end}",
+      "initiatives_start_early": "As iniciativas começam antes deste objetivo",
+      "initiatives_end_late": "As iniciativas terminam depois deste objetivo",
+      "rolled_up_bar": "Algumas datas vêm das linhas abaixo",
+      "expand": "Expandir {name}",
+      "collapse": "Recolher {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Reduzir"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adiciona as propriedades Passo do procedimento e Formulário ao tipo de item de trabalho predefinido do projeto e mostra o procedimento no cabeçalho do projeto.",
+      "needs_default_type": "Defina um tipo de item de trabalho predefinido para o projeto para ativar as referências ao procedimento.",
+      "title": "Referências ao procedimento"
+    },
+    "form_ref": "Formulário",
+    "header": {
+      "open_document": "Abrir o documento do procedimento",
+      "procedure": "Procedimento",
+      "version": "Procedimento {version}"
+    },
+    "procedure_ref": "Ponto do procedimento",
+    "settings": {
+      "save_error": "Não foi possível guardar os dados do procedimento.",
+      "saved": "Dados do procedimento guardados.",
+      "url": "Ligação para o documento do procedimento",
+      "url_invalid": "Introduza um endereço http ou https.",
+      "version": "Versão do procedimento",
+      "version_placeholder": "p. ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Navegar",
+    "tool_pin": "Comentário num ponto",
+    "tool_rect": "Marcar uma área",
+    "page_comment": "Comentário na página",
+    "toolbar": "Ferramentas de observações",
+    "export_xfdf": "Exportar XFDF",
+    "export_pdf": "PDF com observações",
+    "export_error": "Não foi possível efetuar a exportação.",
+    "file_suffix": "observações",
+    "hint_pin": "Clique num local da página e escreva a observação.",
+    "hint_rect": "Arraste sobre a página para marcar uma área e escreva a observação.",
+    "read_only": "Esta é uma versão anterior: as observações são só de leitura.",
+    "new_remark": "Nova observação · página {page}",
+    "edit_remark": "Editar observação · página {page}",
+    "body_placeholder": "Descreva a observação…",
+    "save": "Guardar observação",
+    "cancel": "Cancelar",
+    "resolve": "Marcar como resolvida",
+    "reopen": "Reabrir",
+    "resolved": "resolvida",
+    "reply": "Responder",
+    "reply_placeholder": "Escreva uma resposta…",
+    "send_reply": "Enviar resposta",
+    "edit": "Editar",
+    "edited": "editada",
+    "delete": "Remover",
+    "list_heading": "Observações na página {page} ({count})",
+    "empty": "Nenhuma observação nesta página.",
+    "kind_page": "comentário na página",
+    "kind_pin": "ponto",
+    "kind_rect": "área",
+    "marker_label": "Observação de {author}: {body}",
+    "save_error": "Não foi possível guardar a observação.",
+    "activity": {
+      "created": "adicionou uma observação na página {page} de <document/> (versão {version}).",
+      "replied": "respondeu a uma observação na página {page} de <document/> (versão {version}).",
+      "edited": "editou uma observação na página {page} de <document/> (versão {version}).",
+      "resolved": "resolveu uma observação na página {page} de <document/> (versão {version}).",
+      "reopened": "reabriu uma observação na página {page} de <document/> (versão {version}).",
+      "deleted": "removeu uma observação na página {page} de <document/> (versão {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Início e fim conhecidos",
+    "deadline_known": "Prazo conhecido, início estimado",
+    "due_date_missing": "Defina um prazo: é a única data firme neste modo.",
+    "external_wait": "Espera externa",
+    "external_wait_bar": "À espera de uma parte externa",
+    "external_wait_filter": "À espera de partes externas",
+    "external_wait_help": "Espera por uma parte externa à organização (fornecedor, laboratório, entidade); a duração é uma estimativa",
+    "finish_unknown_help": "Início conhecido, fim desconhecido: a duração é uma estimativa",
+    "help": "Que datas são firmes. As datas estimadas não bloqueiam dependências.",
+    "label": "Modo de datas",
+    "latest_start": "Início mais tardio",
+    "latest_start_help": "Início mais tardio que ainda cumpre o prazo deste item de trabalho e dos que dele dependem",
+    "misses_due_date": "O que vem antes empurra este item de trabalho para lá do prazo",
+    "relation_warning": "{issue} e {related} não cumprem a dependência; não é imposta porque o fim é uma estimativa.",
+    "relation_warning_title": "Guardado com um aviso de dependência",
+    "start_known": "Início conhecido, fim estimado",
+    "start_unknown": "início ?",
+    "start_unknown_help": "Início desconhecido: o trabalho tem de terminar até ao prazo",
+    "start_unknown_latest": "início ? · até {date}"
   },
   "lite": {
     "refresh": "Atualizar",

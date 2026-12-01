@@ -35,6 +35,7 @@ import {
   IssueArchivedAtActivity,
   IssueInboxActivity,
 } from "./actions";
+import { IssueAnnotationActivity } from "./actions/annotation";
 import { IssueRaciActivity } from "./actions/raci";
 
 type TIssueActivityItem = {
@@ -102,6 +103,8 @@ export const IssueActivityItem = observer(function IssueActivityItem(props: TIss
       return <IssueTypeActivity {...componentDefaultProps} />;
     case "raci":
       return <IssueRaciActivity activityId={activityId} ends={ends} />;
+    case "annotation":
+      return <IssueAnnotationActivity activityId={activityId} ends={ends} />;
     default:
       return <AdditionalActivityRoot {...componentDefaultProps} field={activityField} />;
   }

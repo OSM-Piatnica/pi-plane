@@ -6,7 +6,7 @@
 
 from rest_framework import serializers
 
-from plane.db.models import Document, DocumentVersion
+from plane.db.models import Document, DocumentAnnotation, DocumentVersion
 
 from .base import BaseSerializer
 
@@ -69,3 +69,38 @@ class DocumentSerializer(BaseSerializer):
         if versions is None:
             return DocumentVersion.objects.filter(document=document).count()
         return len(versions)
+
+
+class DocumentAnnotationSerializer(BaseSerializer):
+    """A remark or reply on a document version. ``author_name`` lets the exports name authors who left since."""
+
+    author_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = DocumentAnnotation
+        fields = [
+            "id",
+            "document_version",
+            "parent",
+            "page",
+            "kind",
+            "x",
+            "y",
+            "w",
+            "h",
+            "body",
+            "author",
+            "author_name",
+            "created_at",
+            "updated_at",
+            "edited_at",
+            "resolved_by",
+            "resolved_at",
+        ]
+        read_only_fields = fields
+
+    def get_author_name(self, annotation):
+        author = annotation.author
+        if author is None:
+            return ""
+        return author.display_name or f"{author.first_name} {author.last_name}".strip()

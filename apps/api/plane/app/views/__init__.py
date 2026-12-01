@@ -181,6 +181,14 @@ from .project.baseline import (
 )
 from .issue.worklog import IssueWorkLogDetailEndpoint, IssueWorkLogsEndpoint
 from .issue.raci import IssueRaciEndpoint, IssueRaciNotificationPreviewEndpoint, ProjectRaciWarningsEndpoint
+from .issue.approval import (
+    ApprovalCorrectionsEndpoint,
+    ApprovalEndpoint,
+    ApprovalEventsEndpoint,
+    ApprovalStepApproveEndpoint,
+    ApprovalVersionEndpoint,
+    ApprovalWorkflowEndpoint,
+)
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,
@@ -190,6 +198,7 @@ from .document.base import (
     DocumentVersionDownloadEndpoint,
     DocumentVersionEndpoint,
 )
+from .document.annotation import DocumentAnnotationEndpoint, DocumentAnnotationResolveEndpoint
 from .document.library import (
     DocumentLibraryDefaultEndpoint,
     DocumentLibraryEndpoint,
@@ -222,7 +231,11 @@ from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
 
-from .issue.property_value import IssuePropertyValueEndpoint, ProjectIssueTypePropertiesEndpoint
+from .issue.property_value import (
+    IssuePropertyValueEndpoint,
+    ProjectIssueTypePropertiesEndpoint,
+    ProjectProcedureReferencesEndpoint,
+)
 
 from .module.base import (
     ModuleViewSet,

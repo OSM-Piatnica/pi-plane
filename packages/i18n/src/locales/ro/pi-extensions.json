@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Nicio inițiativă",
       "of_project": "Inițiativele acestui proiect"
+    },
+    "roadmap": {
+      "title": "Foaie de parcurs",
+      "chart_title": "Obiective, inițiative și proiecte",
+      "hidden_projects": "{count, plural, one {# proiect pe care nu îl puteți vedea} few {# proiecte pe care nu le puteți vedea} other {# de proiecte pe care nu le puteți vedea}}",
+      "projects_span": "Proiecte: {start} – {end}",
+      "projects_start_early": "Proiectele încep înaintea acestei inițiative",
+      "projects_end_late": "Proiectele se termină după această inițiativă",
+      "initiatives_span": "Inițiative: {start} – {end}",
+      "initiatives_start_early": "Inițiativele încep înaintea acestui obiectiv",
+      "initiatives_end_late": "Inițiativele se termină după acest obiectiv",
+      "rolled_up_bar": "Unele date provin din rândurile de mai jos",
+      "expand": "Extinde {name}",
+      "collapse": "Restrânge {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Potrivire · {scale, number, percent}",
     "zoom_out": "Micșorare"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adaugă proprietățile Pas de procedură și Formular la tipul implicit de element de lucru al proiectului și afișează procedura în antetul proiectului.",
+      "needs_default_type": "Setați un tip implicit de element de lucru pentru proiect pentru a activa referințele la procedură.",
+      "title": "Referințe la procedură"
+    },
+    "form_ref": "Formular",
+    "header": {
+      "open_document": "Deschideți documentul procedurii",
+      "procedure": "Procedură",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Punct din procedură",
+    "settings": {
+      "save_error": "Datele procedurii nu au putut fi salvate.",
+      "saved": "Datele procedurii au fost salvate.",
+      "url": "Link către documentul procedurii",
+      "url_invalid": "Introduceți o adresă http sau https.",
+      "version": "Versiunea procedurii",
+      "version_placeholder": "de ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Navigare",
+    "tool_pin": "Comentariu într-un punct",
+    "tool_rect": "Marcați o zonă",
+    "page_comment": "Comentariu la pagină",
+    "toolbar": "Instrumente pentru observații",
+    "export_xfdf": "Exportați XFDF",
+    "export_pdf": "PDF cu observații",
+    "export_error": "Exportul nu a putut fi realizat.",
+    "file_suffix": "observații",
+    "hint_pin": "Faceți clic pe un loc din pagină, apoi scrieți observația.",
+    "hint_rect": "Trageți pe pagină pentru a marca o zonă, apoi scrieți observația.",
+    "read_only": "Aceasta este o versiune mai veche: observațiile ei sunt doar pentru citire.",
+    "new_remark": "Observație nouă · pagina {page}",
+    "edit_remark": "Editați observația · pagina {page}",
+    "body_placeholder": "Descrieți observația…",
+    "save": "Salvați observația",
+    "cancel": "Anulați",
+    "resolve": "Marcați ca rezolvată",
+    "reopen": "Redeschideți",
+    "resolved": "rezolvată",
+    "reply": "Răspundeți",
+    "reply_placeholder": "Scrieți un răspuns…",
+    "send_reply": "Trimiteți răspunsul",
+    "edit": "Editați",
+    "edited": "editată",
+    "delete": "Eliminați",
+    "list_heading": "Observații pe pagina {page} ({count})",
+    "empty": "Nu există observații pe această pagină.",
+    "kind_page": "comentariu la pagină",
+    "kind_pin": "punct",
+    "kind_rect": "zonă",
+    "marker_label": "Observație de la {author}: {body}",
+    "save_error": "Observația nu a putut fi salvată.",
+    "activity": {
+      "created": "a adăugat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "replied": "a răspuns la o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "edited": "a editat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "resolved": "a rezolvat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "reopened": "a redeschis o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "deleted": "a eliminat o observație pe pagina {page} din <document/> (versiunea {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Început și sfârșit cunoscute",
+    "deadline_known": "Termen cunoscut, început estimat",
+    "due_date_missing": "Setați un termen: este singura dată fermă în acest mod.",
+    "external_wait": "Așteptare externă",
+    "external_wait_bar": "În așteptarea unei părți externe",
+    "external_wait_filter": "În așteptarea părților externe",
+    "external_wait_help": "Așteptare după o parte din afara organizației (furnizor, laborator, instituție); durata este o estimare",
+    "finish_unknown_help": "Început cunoscut, sfârșit necunoscut: durata este o estimare",
+    "help": "Ce date sunt ferme. Datele estimate nu blochează dependențele.",
+    "label": "Mod date",
+    "latest_start": "Cel mai târziu început",
+    "latest_start_help": "Cel mai târziu început care încă respectă termenul acestui element de lucru și al celor care depind de el",
+    "misses_due_date": "Ce vine înainte împinge acest element de lucru dincolo de termen",
+    "relation_warning": "{issue} și {related} nu respectă dependența; nu este impusă deoarece sfârșitul este o estimare.",
+    "relation_warning_title": "Salvat cu un avertisment de dependență",
+    "start_known": "Început cunoscut, sfârșit estimat",
+    "start_unknown": "început ?",
+    "start_unknown_help": "Început necunoscut: lucrul trebuie terminat până la termen",
+    "start_unknown_latest": "început ? · cel târziu {date}"
   },
   "lite": {
     "refresh": "Reîmprospătați",

@@ -293,7 +293,7 @@ export class IssueService extends APIService {
     projectId: string,
     updates: { id: string; start_date?: string; finish_date?: string; target_date?: string }[],
     options?: TRescheduleRequestOptions
-  ): Promise<void> {
+  ): Promise<{ message?: string; relation_warnings?: unknown[] } | undefined> {
     return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-dates/`, {
       updates,
       ...rescheduleFlags(options),

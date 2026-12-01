@@ -146,6 +146,8 @@ def issue_on_results(
         "finish_date",
         "dates_initialized",
         "due_date_at_completion",
+        "date_mode",
+        "is_external_wait",
         "duration",
         "sequence_id",
         "project_id",

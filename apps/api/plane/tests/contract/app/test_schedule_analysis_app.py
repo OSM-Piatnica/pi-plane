@@ -107,6 +107,8 @@ class TestScheduleAnalysis:
             "is_fixed": False,
             # C (3 days) is due on 25 June, so B (2 days) is needed by 22 June and A by 18 June
             "needed_by": "2027-06-18",
+            # A takes 3 working days and is needed by Friday 18 June, so it must start by Wednesday 16 June
+            "latest_start_for_due": "2027-06-16",
         }
         assert body["items"][str(b.id)]["needed_by"] == "2027-06-22"
         assert body["items"][str(c.id)]["needed_by"] is None

@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Geen initiatief",
       "of_project": "Initiatieven van dit project"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Doelen, initiatieven en projecten",
+      "hidden_projects": "{count, plural, one {# project dat je niet kunt zien} other {# projecten die je niet kunt zien}}",
+      "projects_span": "Projecten: {start} – {end}",
+      "projects_start_early": "Projecten beginnen vóór dit initiatief",
+      "projects_end_late": "Projecten eindigen na dit initiatief",
+      "initiatives_span": "Initiatieven: {start} – {end}",
+      "initiatives_start_early": "Initiatieven beginnen vóór dit doel",
+      "initiatives_end_late": "Initiatieven eindigen na dit doel",
+      "rolled_up_bar": "Sommige datums komen uit de rijen hieronder",
+      "expand": "{name} uitvouwen",
+      "collapse": "{name} samenvouwen"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Passend · {scale, number, percent}",
     "zoom_out": "Uitzoomen"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Voegt de eigenschappen Procedurestap en Formulier toe aan het standaard werkitemtype van het project en toont de procedure in de projectkop.",
+      "needs_default_type": "Stel een standaard werkitemtype in voor het project om procedureverwijzingen in te schakelen.",
+      "title": "Procedureverwijzingen"
+    },
+    "form_ref": "Formulier",
+    "header": {
+      "open_document": "Proceduredocument openen",
+      "procedure": "Procedure",
+      "version": "Procedure {version}"
+    },
+    "procedure_ref": "Procedurestap",
+    "settings": {
+      "save_error": "Kan de proceduregegevens niet opslaan.",
+      "saved": "Proceduregegevens opgeslagen.",
+      "url": "Link naar het proceduredocument",
+      "url_invalid": "Voer een http- of https-adres in.",
+      "version": "Procedureversie",
+      "version_placeholder": "bijv. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Bladeren",
+    "tool_pin": "Commentaar op een punt",
+    "tool_rect": "Gebied markeren",
+    "page_comment": "Paginacommentaar",
+    "toolbar": "Hulpmiddelen voor opmerkingen",
+    "export_xfdf": "XFDF exporteren",
+    "export_pdf": "PDF met opmerkingen",
+    "export_error": "De export kon niet worden gemaakt.",
+    "file_suffix": "opmerkingen",
+    "hint_pin": "Klik op een plek op de pagina en schrijf daarna de opmerking.",
+    "hint_rect": "Sleep over de pagina om een gebied te markeren en schrijf daarna de opmerking.",
+    "read_only": "Dit is een oudere versie: de opmerkingen zijn alleen-lezen.",
+    "new_remark": "Nieuwe opmerking · pagina {page}",
+    "edit_remark": "Opmerking bewerken · pagina {page}",
+    "body_placeholder": "Beschrijf de opmerking…",
+    "save": "Opmerking opslaan",
+    "cancel": "Annuleren",
+    "resolve": "Markeren als opgelost",
+    "reopen": "Heropenen",
+    "resolved": "opgelost",
+    "reply": "Beantwoorden",
+    "reply_placeholder": "Schrijf een antwoord…",
+    "send_reply": "Antwoord versturen",
+    "edit": "Bewerken",
+    "edited": "bewerkt",
+    "delete": "Verwijderen",
+    "list_heading": "Opmerkingen op pagina {page} ({count})",
+    "empty": "Geen opmerkingen op deze pagina.",
+    "kind_page": "paginacommentaar",
+    "kind_pin": "punt",
+    "kind_rect": "gebied",
+    "marker_label": "Opmerking van {author}: {body}",
+    "save_error": "De opmerking kon niet worden opgeslagen.",
+    "activity": {
+      "created": "heeft een opmerking op pagina {page} van <document/> (versie {version}) toegevoegd.",
+      "replied": "heeft gereageerd op een opmerking op pagina {page} van <document/> (versie {version}).",
+      "edited": "heeft een opmerking op pagina {page} van <document/> (versie {version}) bewerkt.",
+      "resolved": "heeft een opmerking op pagina {page} van <document/> (versie {version}) opgelost.",
+      "reopened": "heeft een opmerking op pagina {page} van <document/> (versie {version}) heropend.",
+      "deleted": "heeft een opmerking op pagina {page} van <document/> (versie {version}) verwijderd."
+    }
+  },
+  "date_modes": {
+    "both": "Start en einde bekend",
+    "deadline_known": "Vervaldatum bekend, start geschat",
+    "due_date_missing": "Stel een vervaldatum in: in deze modus is dat de enige vaste datum.",
+    "external_wait": "Extern wachten",
+    "external_wait_bar": "Wacht op een externe partij",
+    "external_wait_filter": "Wacht op externe partijen",
+    "external_wait_help": "Wachten op een partij buiten de organisatie (leverancier, lab, instantie); de duur is een schatting",
+    "finish_unknown_help": "Start bekend, einde onbekend: de duur is een schatting",
+    "help": "Welke datums vaststaan. Geschatte datums blokkeren geen afhankelijkheden.",
+    "label": "Datummodus",
+    "latest_start": "Uiterste start",
+    "latest_start_help": "Uiterste start waarmee de vervaldatum van dit werkitem en van de items die ervan afhangen nog wordt gehaald",
+    "misses_due_date": "Wat ervoor komt duwt dit werkitem voorbij zijn vervaldatum",
+    "relation_warning": "{issue} en {related} voldoen niet aan hun afhankelijkheid; die wordt niet afgedwongen omdat het einde een schatting is.",
+    "relation_warning_title": "Opgeslagen met een waarschuwing over een afhankelijkheid",
+    "start_known": "Start bekend, einde geschat",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start onbekend: het werk moet op de vervaldatum klaar zijn",
+    "start_unknown_latest": "start ? · uiterlijk {date}"
   },
   "lite": {
     "refresh": "Vernieuwen",

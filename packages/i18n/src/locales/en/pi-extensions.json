@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "No initiative",
       "of_project": "Initiatives of this project"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Goals, initiatives and projects",
+      "hidden_projects": "{count, plural, one {# project you cannot see} other {# projects you cannot see}}",
+      "projects_span": "Projects: {start} – {end}",
+      "projects_start_early": "Projects start before this initiative",
+      "projects_end_late": "Projects end after this initiative",
+      "initiatives_span": "Initiatives: {start} – {end}",
+      "initiatives_start_early": "Initiatives start before this goal",
+      "initiatives_end_late": "Initiatives end after this goal",
+      "rolled_up_bar": "Some dates come from the rows below",
+      "expand": "Expand {name}",
+      "collapse": "Collapse {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Fit · {scale, number, percent}",
     "zoom_out": "Zoom out"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adds the Procedure step and Form properties to the project's default work item type and shows the procedure in the project header.",
+      "needs_default_type": "Set a default work item type for the project to turn on procedure references.",
+      "title": "Procedure references"
+    },
+    "form_ref": "Form",
+    "header": {
+      "open_document": "Open the procedure document",
+      "procedure": "Procedure",
+      "version": "Procedure {version}"
+    },
+    "procedure_ref": "Procedure step",
+    "settings": {
+      "save_error": "Could not save the procedure details.",
+      "saved": "Procedure details saved.",
+      "url": "Link to the procedure document",
+      "url_invalid": "Enter an http or https address.",
+      "version": "Procedure version",
+      "version_placeholder": "e.g. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Browse",
+    "tool_pin": "Comment at a point",
+    "tool_rect": "Mark an area",
+    "page_comment": "Page comment",
+    "toolbar": "Remark tools",
+    "export_xfdf": "Export XFDF",
+    "export_pdf": "PDF with comments",
+    "export_error": "The export could not be made.",
+    "file_suffix": "comments",
+    "hint_pin": "Click a place on the page, then write the remark.",
+    "hint_rect": "Drag across the page to mark an area, then write the remark.",
+    "read_only": "This is an older version: its remarks are read-only.",
+    "new_remark": "New remark · page {page}",
+    "edit_remark": "Edit remark · page {page}",
+    "body_placeholder": "Describe the remark…",
+    "save": "Save remark",
+    "cancel": "Cancel",
+    "resolve": "Mark as resolved",
+    "reopen": "Reopen",
+    "resolved": "resolved",
+    "reply": "Reply",
+    "reply_placeholder": "Write a reply…",
+    "send_reply": "Send reply",
+    "edit": "Edit",
+    "edited": "edited",
+    "delete": "Remove",
+    "list_heading": "Remarks on page {page} ({count})",
+    "empty": "No remarks on this page.",
+    "kind_page": "page comment",
+    "kind_pin": "point",
+    "kind_rect": "area",
+    "marker_label": "Remark by {author}: {body}",
+    "save_error": "The remark could not be saved.",
+    "activity": {
+      "created": "added a remark on page {page} of <document/> (version {version}).",
+      "replied": "replied to a remark on page {page} of <document/> (version {version}).",
+      "edited": "edited a remark on page {page} of <document/> (version {version}).",
+      "resolved": "resolved a remark on page {page} of <document/> (version {version}).",
+      "reopened": "reopened a remark on page {page} of <document/> (version {version}).",
+      "deleted": "removed a remark on page {page} of <document/> (version {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Start and finish known",
+    "deadline_known": "Due date known, start estimated",
+    "due_date_missing": "Set a due date: it is the only firm date in this mode.",
+    "external_wait": "External wait",
+    "external_wait_bar": "Waiting on an external party",
+    "external_wait_filter": "Waiting on external parties",
+    "external_wait_help": "Waiting on a party outside the organisation (a supplier, a lab, an office); the duration is an estimate",
+    "finish_unknown_help": "Start known, finish unknown: the duration is an estimate",
+    "help": "Which dates are firm. Estimated dates do not block dependencies.",
+    "label": "Date mode",
+    "latest_start": "Latest start",
+    "latest_start_help": "Latest start that still meets the due date of this work item and of those depending on it",
+    "misses_due_date": "What comes before pushes this work item past its due date",
+    "relation_warning": "{issue} and {related} do not meet their dependency; it is not enforced because the finish is an estimate.",
+    "relation_warning_title": "Saved with a dependency warning",
+    "start_known": "Start known, finish estimated",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start unknown: the work must be done by the due date",
+    "start_unknown_latest": "start ? · latest {date}"
   },
   "lite": {
     "refresh": "Refresh",

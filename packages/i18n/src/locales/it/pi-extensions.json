@@ -973,6 +973,20 @@
     "project_list": {
       "no_initiative": "Nessuna iniziativa",
       "of_project": "Iniziative di questo progetto"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Obiettivi, iniziative e progetti",
+      "hidden_projects": "{count, plural, one {# progetto che non può vedere} many {# progetti che non può vedere} other {# progetti che non può vedere}}",
+      "projects_span": "Progetti: {start} – {end}",
+      "projects_start_early": "I progetti iniziano prima di questa iniziativa",
+      "projects_end_late": "I progetti terminano dopo questa iniziativa",
+      "initiatives_span": "Iniziative: {start} – {end}",
+      "initiatives_start_early": "Le iniziative iniziano prima di questo obiettivo",
+      "initiatives_end_late": "Le iniziative terminano dopo questo obiettivo",
+      "rolled_up_bar": "Alcune date provengono dalle righe sottostanti",
+      "expand": "Espandi {name}",
+      "collapse": "Comprimi {name}"
     }
   },
   "raci": {
@@ -1083,6 +1097,92 @@
     "zoom_level": "{scale, number, percent}",
     "zoom_level_fit": "Adatta · {scale, number, percent}",
     "zoom_out": "Riduci"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Aggiunge le proprietà Passo della procedura e Modulo al tipo di elemento di lavoro predefinito del progetto e mostra la procedura nell'intestazione del progetto.",
+      "needs_default_type": "Imposti un tipo di elemento di lavoro predefinito per il progetto per attivare i riferimenti alla procedura.",
+      "title": "Riferimenti alla procedura"
+    },
+    "form_ref": "Modulo",
+    "header": {
+      "open_document": "Apri il documento della procedura",
+      "procedure": "Procedura",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Punto della procedura",
+    "settings": {
+      "save_error": "Impossibile salvare i dati della procedura.",
+      "saved": "Dati della procedura salvati.",
+      "url": "Link al documento della procedura",
+      "url_invalid": "Inserisca un indirizzo http o https.",
+      "version": "Versione della procedura",
+      "version_placeholder": "ad es. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Sfoglia",
+    "tool_pin": "Commento in un punto",
+    "tool_rect": "Contrassegna un’area",
+    "page_comment": "Commento alla pagina",
+    "toolbar": "Strumenti per le osservazioni",
+    "export_xfdf": "Esporta XFDF",
+    "export_pdf": "PDF con osservazioni",
+    "export_error": "Impossibile eseguire l’esportazione.",
+    "file_suffix": "osservazioni",
+    "hint_pin": "Faccia clic su un punto della pagina, quindi scriva l’osservazione.",
+    "hint_rect": "Trascini sulla pagina per contrassegnare un’area, quindi scriva l’osservazione.",
+    "read_only": "Questa è una versione precedente: le osservazioni sono di sola lettura.",
+    "new_remark": "Nuova osservazione · pagina {page}",
+    "edit_remark": "Modifica osservazione · pagina {page}",
+    "body_placeholder": "Descriva l’osservazione…",
+    "save": "Salva osservazione",
+    "cancel": "Annulla",
+    "resolve": "Segna come risolta",
+    "reopen": "Riapri",
+    "resolved": "risolta",
+    "reply": "Rispondi",
+    "reply_placeholder": "Scriva una risposta…",
+    "send_reply": "Invia risposta",
+    "edit": "Modifica",
+    "edited": "modificata",
+    "delete": "Rimuovi",
+    "list_heading": "Osservazioni a pagina {page} ({count})",
+    "empty": "Nessuna osservazione su questa pagina.",
+    "kind_page": "commento alla pagina",
+    "kind_pin": "punto",
+    "kind_rect": "area",
+    "marker_label": "Osservazione di {author}: {body}",
+    "save_error": "Impossibile salvare l’osservazione.",
+    "activity": {
+      "created": "ha aggiunto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "replied": "ha risposto a un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "edited": "ha modificato un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "resolved": "ha risolto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "reopened": "ha riaperto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "deleted": "ha rimosso un’osservazione a pagina {page} di <document/> (versione {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Inizio e fine noti",
+    "deadline_known": "Scadenza nota, inizio stimato",
+    "due_date_missing": "Imposti una scadenza: è l’unica data certa in questa modalità.",
+    "external_wait": "Attesa esterna",
+    "external_wait_bar": "In attesa di una parte esterna",
+    "external_wait_filter": "In attesa di parti esterne",
+    "external_wait_help": "Attesa di una parte esterna all’organizzazione (fornitore, laboratorio, ente); la durata è una stima",
+    "finish_unknown_help": "Inizio noto, fine sconosciuta: la durata è una stima",
+    "help": "Quali date sono certe. Le date stimate non bloccano le dipendenze.",
+    "label": "Modalità date",
+    "latest_start": "Inizio più tardivo",
+    "latest_start_help": "Inizio più tardivo che rispetta ancora la scadenza di questo elemento di lavoro e di quelli che ne dipendono",
+    "misses_due_date": "Ciò che precede spinge questo elemento di lavoro oltre la sua scadenza",
+    "relation_warning": "{issue} e {related} non rispettano la loro dipendenza; non viene imposta perché la fine è una stima.",
+    "relation_warning_title": "Salvato con un avviso di dipendenza",
+    "start_known": "Inizio noto, fine stimata",
+    "start_unknown": "inizio ?",
+    "start_unknown_help": "Inizio sconosciuto: il lavoro deve finire entro la scadenza",
+    "start_unknown_latest": "inizio ? · al più tardi {date}"
   },
   "lite": {
     "refresh": "Aggiorna",

@@ -45,6 +45,12 @@ export interface IPartialProject {
   is_reschedule_offer_enabled?: boolean;
   is_time_tracking_enabled?: boolean;
   is_raci_enabled?: boolean;
+  /** Procedure references: the "Procedure step" and "Form" properties of the default work item type. */
+  is_procedure_reference_enabled?: boolean;
+  /** The version of the procedure the project follows, shown in the project header. */
+  procedure_version?: string | null;
+  /** An http(s) link to the document of the procedure. */
+  procedure_url?: string | null;
   project_lead?: IUserLite | string | null;
   network?: number;
   /** Whether the signed-in user has an open request to join this Private project (gallery list only). */

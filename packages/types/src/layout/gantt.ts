@@ -67,6 +67,8 @@ export type TScheduleAnalysisItem = {
   is_fixed: boolean;
   /** The latest finish that still lets the work items depending on this one meet their due dates. */
   needed_by: string | null;
+  /** The latest start that still meets the work item's own due date and `needed_by`; null without either. */
+  latest_start_for_due?: string | null;
 };
 
 /**
