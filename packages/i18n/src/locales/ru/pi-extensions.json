@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "Без инициативы",
       "of_project": "Инициативы этого проекта"
+    },
+    "roadmap": {
+      "title": "Дорожная карта",
+      "chart_title": "Цели, инициативы и проекты",
+      "hidden_projects": "{count, plural, one {# недоступный вам проект} few {# недоступных вам проекта} many {# недоступных вам проектов} other {# недоступного вам проекта}}",
+      "projects_span": "Проекты: {start} – {end}",
+      "projects_start_early": "Проекты начинаются раньше этой инициативы",
+      "projects_end_late": "Проекты заканчиваются позже этой инициативы",
+      "initiatives_span": "Инициативы: {start} – {end}",
+      "initiatives_start_early": "Инициативы начинаются раньше этой цели",
+      "initiatives_end_late": "Инициативы заканчиваются позже этой цели",
+      "rolled_up_bar": "Часть дат взята из строк ниже",
+      "expand": "Развернуть {name}",
+      "collapse": "Свернуть {name}"
     }
   },
   "raci": {

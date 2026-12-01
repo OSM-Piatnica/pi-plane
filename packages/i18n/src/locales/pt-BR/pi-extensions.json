@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "Sem iniciativa",
       "of_project": "Iniciativas deste projeto"
+    },
+    "roadmap": {
+      "title": "Roteiro",
+      "chart_title": "Objetivos, iniciativas e projetos",
+      "hidden_projects": "{count, plural, one {# projeto que você não pode ver} many {# de projetos que você não pode ver} other {# projetos que você não pode ver}}",
+      "projects_span": "Projetos: {start} – {end}",
+      "projects_start_early": "Os projetos começam antes desta iniciativa",
+      "projects_end_late": "Os projetos terminam depois desta iniciativa",
+      "initiatives_span": "Iniciativas: {start} – {end}",
+      "initiatives_start_early": "As iniciativas começam antes deste objetivo",
+      "initiatives_end_late": "As iniciativas terminam depois deste objetivo",
+      "rolled_up_bar": "Algumas datas vêm das linhas abaixo",
+      "expand": "Expandir {name}",
+      "collapse": "Recolher {name}"
     }
   },
   "raci": {

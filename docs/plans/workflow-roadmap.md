@@ -36,6 +36,7 @@ Updated by every roadmap PR (see "Keeping this plan current" below). Steps not l
 | F1     | merged          | [#472](https://github.com/OSM-Piatnica/pi-plane/pull/472), [#477](https://github.com/OSM-Piatnica/pi-plane/pull/477)                                                            | `0159_initiatives`; `docs/initiatives.md`                                                                                                                                                                                |
 | F2     | merged          | [#545](https://github.com/OSM-Piatnica/pi-plane/pull/545)                                                                                                                       | no migration; Initiatives is the first available feature switch; Epic figure `epic_progress`; see F2                                                                                                                     |
 | F3     | merged          | [#561](https://github.com/OSM-Piatnica/pi-plane/pull/561)                                                                                                                       | no migration; `initiative_ids` on the project list; a goal in the filter means its initiatives' projects; see F3                                                                                                         |
+| F4     | open            | [#590](https://github.com/OSM-Piatnica/pi-plane/pull/590)                                                                                                                       | no migration, no API change; timeline type `INITIATIVE`; hidden projects counted, never named or dated; see F4                                                                                                           |
 | G1     | merged          | [#474](https://github.com/OSM-Piatnica/pi-plane/pull/474)                                                                                                                       | `docs/app-rail.md`                                                                                                                                                                                                       |
 | G2, G3 | merged          | [#480](https://github.com/OSM-Piatnica/pi-plane/pull/480)                                                                                                                       | `0161`; nothing visible until a second app or a feature is available; `docs/workspace-features.md`                                                                                                                       |
 
@@ -557,7 +558,13 @@ Leftovers to reuse: the reserved slug `initiatives`, `EFileAssetType.INITIATIVE_
   - The chip shows in both project navigation modes (breadcrumb and tabs): the first initiative with "+N" and a menu for several. Projects linked or unlinked in the Initiatives app update the list without a reload.
   - The grouping is a display option in memory, like the ordering; it is not saved per user.
 
-**F4. Roadmap timeline: initiatives and their projects on a time axis (reuse `store/timeline/` and the gantt chart blocks). Size M.**
+**F4. Roadmap timeline: initiatives and their projects on a time axis (reuse `store/timeline/` and the gantt chart blocks). Size M. Open: #590.**
+
+- As built (see `docs/initiatives.md`, "Roadmap"), without a migration or an API change:
+  - A "Roadmap" page in the Initiatives app: goals, their initiatives and their projects as rows of the existing timeline, with a new timeline type `INITIATIVE` and its own store. Goals and initiatives fold.
+  - Goals and initiatives keep their own dates; a missing side is taken from the rows below and the bar is hatched, and the work item bracket shows where the rows below overrun. Their bars can be moved and resized by admins and members; project bars are read only.
+  - Projects the person may not see are one row per initiative with their number only, built from `hidden_project_count`; they are never named or dated, and their dates do not count. Archived projects are listed but left out of the span.
+  - No dependency arrows and no milestones on the roadmap; F5's target metric is not shown.
 
 **F5. Goals: goal level, progress across initiatives, optional target metric (name, start, target, current value). Size M.**
 

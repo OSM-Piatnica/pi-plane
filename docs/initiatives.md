@@ -145,5 +145,19 @@ The Initiatives app is a rail app (`/:workspaceSlug/initiatives`, see [`app-rail
 - **Links:** on an initiative, "Add projects" offers the projects the person may link, "Add Epic" searches the Epics they may link, and the unlink button shows only where they may unlink. The API decides; the web mirrors it with `canLinkInProject`. A goal shows the projects and Epics of its initiatives, read only.
 - **Status updates:** a health and a text; the newest health becomes the health of the initiative. Health is only set through updates, in the app and in the API.
 - **Delete** is in the header for a workspace admin, the lead and the creator (`canDeleteInitiative`).
+- **Roadmap:** "Roadmap" under "All initiatives" in the sidebar opens the timeline (next section).
 
 Where things live: `apps/web/app/(all)/[workspaceSlug]/(initiatives)/` (routes, layout, sidebar), `apps/web/components/initiatives/`, `apps/web/store/initiative.store.ts`, `apps/web/services/initiative.service.ts`, `apps/web/helpers/initiatives.ts`, types in `packages/types/src/initiative.ts`, statuses and healths in `packages/constants/src/initiative.ts`, strings under `initiatives` in `pi-extensions.json`.
+
+## Roadmap
+
+`/:workspaceSlug/initiatives/roadmap` shows goals, initiatives and their projects on a time axis (roadmap F4). It is the timeline of the work item views (`components/gantt-chart`, `store/timeline/`), with its own rows; there is no new API.
+
+- **Rows:** each goal, its initiatives and their projects, then the initiatives without a goal with their projects, in the order of the sidebar. A goal and an initiative can be folded; a folded row keeps its bar. A project linked to two initiatives has a row under each.
+- **Bars of goals and initiatives** use their own start and target dates. A side without a date is taken from the rows below (an initiative from its projects, a goal from its initiatives, each initiative counted with its own dates first); such a bar is hatched. Where the rows below start earlier or end later than the own dates, the bracket under the bar turns red, as for work items (`timeline_rollup`).
+- **Project bars** are the project's own start and target dates, read only. An archived project is listed, marked, and left out of the span, as it is left out of the progress.
+- **Projects the person may not see** are one row per initiative with their number only ("2 projects you cannot see"). The roadmap never names or dates them: it builds project rows only from `project_ids`, which leaves them out (the table in "Who can do what"), and their dates do not count in the span. A workspace admin has no such row.
+- **Editing:** workspace admins and members move and resize the bars of goals and initiatives, which saves their own dates through the initiative update; the API decides, and an error comes back as a toast. Project bars and the hidden row cannot be moved.
+- **Click** on a goal or an initiative opens it in the app; on a project, its work items.
+
+Where things live: `apps/web/app/(all)/[workspaceSlug]/(initiatives)/initiatives/roadmap/page.tsx`, `apps/web/components/initiatives/roadmap/`, `apps/web/helpers/initiative-roadmap.ts` (the rows and spans), `apps/web/store/timeline/initiatives-timeline.store.ts` (timeline type `INITIATIVE`), strings under `initiatives.roadmap`.

@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "イニシアチブなし",
       "of_project": "このプロジェクトのイニシアチブ"
+    },
+    "roadmap": {
+      "title": "ロードマップ",
+      "chart_title": "目標、イニシアチブ、プロジェクト",
+      "hidden_projects": "{count, plural, one {表示できないプロジェクト #件} other {表示できないプロジェクト #件}}",
+      "projects_span": "プロジェクト：{start} – {end}",
+      "projects_start_early": "プロジェクトがこのイニシアチブより前に始まります",
+      "projects_end_late": "プロジェクトがこのイニシアチブより後に終わります",
+      "initiatives_span": "イニシアチブ：{start} – {end}",
+      "initiatives_start_early": "イニシアチブがこの目標より前に始まります",
+      "initiatives_end_late": "イニシアチブがこの目標より後に終わります",
+      "rolled_up_bar": "一部の日付は下の行から取得されています",
+      "expand": "{name}を展開",
+      "collapse": "{name}を折りたたむ"
     }
   },
   "raci": {

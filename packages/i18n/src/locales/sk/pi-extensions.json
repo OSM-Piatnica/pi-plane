@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "Bez iniciatívy",
       "of_project": "Iniciatívy tohto projektu"
+    },
+    "roadmap": {
+      "title": "Plán",
+      "chart_title": "Ciele, iniciatívy a projekty",
+      "hidden_projects": "{count, plural, one {# projekt, ktorý nevidíte} few {# projekty, ktoré nevidíte} many {# projektu, ktoré nevidíte} other {# projektov, ktoré nevidíte}}",
+      "projects_span": "Projekty: {start} – {end}",
+      "projects_start_early": "Projekty začínajú pred touto iniciatívou",
+      "projects_end_late": "Projekty končia po tejto iniciatíve",
+      "initiatives_span": "Iniciatívy: {start} – {end}",
+      "initiatives_start_early": "Iniciatívy začínajú pred týmto cieľom",
+      "initiatives_end_late": "Iniciatívy končia po tomto cieli",
+      "rolled_up_bar": "Časť dátumov pochádza z riadkov nižšie",
+      "expand": "Rozbaliť {name}",
+      "collapse": "Zbaliť {name}"
     }
   },
   "raci": {

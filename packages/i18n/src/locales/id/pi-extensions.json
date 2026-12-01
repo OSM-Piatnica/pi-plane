@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "Tanpa inisiatif",
       "of_project": "Inisiatif proyek ini"
+    },
+    "roadmap": {
+      "title": "Peta jalan",
+      "chart_title": "Tujuan, inisiatif, dan proyek",
+      "hidden_projects": "{count, plural, one {# proyek yang tidak dapat Anda lihat} other {# proyek yang tidak dapat Anda lihat}}",
+      "projects_span": "Proyek: {start} – {end}",
+      "projects_start_early": "Proyek dimulai sebelum inisiatif ini",
+      "projects_end_late": "Proyek berakhir setelah inisiatif ini",
+      "initiatives_span": "Inisiatif: {start} – {end}",
+      "initiatives_start_early": "Inisiatif dimulai sebelum tujuan ini",
+      "initiatives_end_late": "Inisiatif berakhir setelah tujuan ini",
+      "rolled_up_bar": "Sebagian tanggal diambil dari baris di bawah",
+      "expand": "Bentangkan {name}",
+      "collapse": "Ciutkan {name}"
     }
   },
   "raci": {

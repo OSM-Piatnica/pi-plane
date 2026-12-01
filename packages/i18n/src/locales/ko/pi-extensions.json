@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "이니셔티브 없음",
       "of_project": "이 프로젝트의 이니셔티브"
+    },
+    "roadmap": {
+      "title": "로드맵",
+      "chart_title": "목표, 이니셔티브 및 프로젝트",
+      "hidden_projects": "{count, plural, one {볼 수 없는 프로젝트 #개} other {볼 수 없는 프로젝트 #개}}",
+      "projects_span": "프로젝트: {start} – {end}",
+      "projects_start_early": "프로젝트가 이 이니셔티브보다 먼저 시작됩니다",
+      "projects_end_late": "프로젝트가 이 이니셔티브보다 늦게 끝납니다",
+      "initiatives_span": "이니셔티브: {start} – {end}",
+      "initiatives_start_early": "이니셔티브가 이 목표보다 먼저 시작됩니다",
+      "initiatives_end_late": "이니셔티브가 이 목표보다 늦게 끝납니다",
+      "rolled_up_bar": "일부 날짜는 아래 행에서 가져옵니다",
+      "expand": "{name} 펼치기",
+      "collapse": "{name} 접기"
     }
   },
   "raci": {

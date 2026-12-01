@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "Geen initiatief",
       "of_project": "Initiatieven van dit project"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Doelen, initiatieven en projecten",
+      "hidden_projects": "{count, plural, one {# project dat je niet kunt zien} other {# projecten die je niet kunt zien}}",
+      "projects_span": "Projecten: {start} – {end}",
+      "projects_start_early": "Projecten beginnen vóór dit initiatief",
+      "projects_end_late": "Projecten eindigen na dit initiatief",
+      "initiatives_span": "Initiatieven: {start} – {end}",
+      "initiatives_start_early": "Initiatieven beginnen vóór dit doel",
+      "initiatives_end_late": "Initiatieven eindigen na dit doel",
+      "rolled_up_bar": "Sommige datums komen uit de rijen hieronder",
+      "expand": "{name} uitvouwen",
+      "collapse": "{name} samenvouwen"
     }
   },
   "raci": {

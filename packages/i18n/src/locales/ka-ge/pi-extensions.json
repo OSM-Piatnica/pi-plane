@@ -967,6 +967,20 @@
     "project_list": {
       "no_initiative": "ინიციატივის გარეშე",
       "of_project": "ამ პროექტის ინიციატივები"
+    },
+    "roadmap": {
+      "title": "საგზაო რუკა",
+      "chart_title": "მიზნები, ინიციატივები და პროექტები",
+      "hidden_projects": "{count, plural, one {# პროექტი, რომელსაც ვერ ხედავთ} other {# პროექტი, რომელსაც ვერ ხედავთ}}",
+      "projects_span": "პროექტები: {start} – {end}",
+      "projects_start_early": "პროექტები ამ ინიციატივამდე იწყება",
+      "projects_end_late": "პროექტები ამ ინიციატივის შემდეგ მთავრდება",
+      "initiatives_span": "ინიციატივები: {start} – {end}",
+      "initiatives_start_early": "ინიციატივები ამ მიზნამდე იწყება",
+      "initiatives_end_late": "ინიციატივები ამ მიზნის შემდეგ მთავრდება",
+      "rolled_up_bar": "ზოგიერთი თარიღი ქვემოთ მოცემული რიგებიდან არის აღებული",
+      "expand": "{name}-ის გაშლა",
+      "collapse": "{name}-ის აკეცვა"
     }
   },
   "raci": {
