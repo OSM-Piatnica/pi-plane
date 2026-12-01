@@ -342,6 +342,8 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
       "mention_id",
       "created_by_id",
       "label_id",
+      "procedure_ref",
+      "form_ref",
       "start_date",
       "finish_date",
       "target_date",

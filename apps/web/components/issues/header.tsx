@@ -24,6 +24,7 @@ import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { CountChip } from "@/components/common/count-chip";
 // constants
 import { HeaderFilters } from "@/components/issues/filters";
+import { ProcedureBadge } from "@/components/issues/procedure-reference/procedure-badge";
 import { RaciWarningsButton } from "@/components/issues/raci/raci-warnings-button";
 // helpers
 // hooks
@@ -108,6 +109,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
         ) : (
           <></>
         )}
+        <ProcedureBadge project={currentProjectDetails} />
       </Header.LeftItem>
       <Header.RightItem>
         <div className="hidden gap-2 md:flex">

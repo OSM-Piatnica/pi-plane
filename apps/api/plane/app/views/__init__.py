@@ -231,7 +231,11 @@ from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
 
-from .issue.property_value import IssuePropertyValueEndpoint, ProjectIssueTypePropertiesEndpoint
+from .issue.property_value import (
+    IssuePropertyValueEndpoint,
+    ProjectIssueTypePropertiesEndpoint,
+    ProjectProcedureReferencesEndpoint,
+)
 
 from .module.base import (
     ModuleViewSet,

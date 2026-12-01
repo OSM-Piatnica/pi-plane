@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Passend · {scale, number, percent}",
     "zoom_out": "Uitzoomen"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Voegt de eigenschappen Procedurestap en Formulier toe aan het standaard werkitemtype van het project en toont de procedure in de projectkop.",
+      "needs_default_type": "Stel een standaard werkitemtype in voor het project om procedureverwijzingen in te schakelen.",
+      "title": "Procedureverwijzingen"
+    },
+    "form_ref": "Formulier",
+    "header": {
+      "open_document": "Proceduredocument openen",
+      "procedure": "Procedure",
+      "version": "Procedure {version}"
+    },
+    "procedure_ref": "Procedurestap",
+    "settings": {
+      "save_error": "Kan de proceduregegevens niet opslaan.",
+      "saved": "Proceduregegevens opgeslagen.",
+      "url": "Link naar het proceduredocument",
+      "url_invalid": "Voer een http- of https-adres in.",
+      "version": "Procedureversie",
+      "version_placeholder": "bijv. 8"
+    }
+  },
   "document_annotations": {
     "browse": "Bladeren",
     "tool_pin": "Commentaar op een punt",

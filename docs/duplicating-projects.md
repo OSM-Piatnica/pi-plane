@@ -15,13 +15,13 @@ settings. There is no feature flag and nothing to configure.
 
 ## What a copy contains
 
-| Always copied                                                                                                         | Copied unless you opt out                         | Copied only if you opt in                                    | Never copied                                                   |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
-| Project settings, feature toggles (cycles, modules, pages, intake, time tracking, work item types, RACI), cover image | Labels, including their hierarchy                 | Members and their roles                                      | Pages                                                          |
-| States, including the triage state                                                                                    | Estimates and their points                        | Cycles, as empty shells                                      | Webhooks and workflows                                         |
-| Links to the work item types the source uses                                                                          | Intake configuration, if the source has intake on | Modules, as empty shells, with their links, lead and members | Web sharing, favourites, drafts, notifications, import history |
-|                                                                                                                       |                                                   | Views, subject to the privacy rules below                    | Comments, attachments, activity, time entries and subscribers  |
-|                                                                                                                       |                                                   | **Work items**, in the background                            |                                                                |
+| Always copied                                                                                                                                                                   | Copied unless you opt out                         | Copied only if you opt in                                    | Never copied                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
+| Project settings, feature toggles (cycles, modules, pages, intake, time tracking, work item types, RACI, procedure references with the procedure version and link), cover image | Labels, including their hierarchy                 | Members and their roles                                      | Pages                                                          |
+| States, including the triage state                                                                                                                                              | Estimates and their points                        | Cycles, as empty shells                                      | Webhooks and workflows                                         |
+| Links to the work item types the source uses                                                                                                                                    | Intake configuration, if the source has intake on | Modules, as empty shells, with their links, lead and members | Web sharing, favourites, drafts, notifications, import history |
+|                                                                                                                                                                                 |                                                   | Views, subject to the privacy rules below                    | Comments, attachments, activity, time entries and subscribers  |
+|                                                                                                                                                                                 |                                                   | **Work items**, in the background                            |                                                                |
 
 The copy always gets a **new name and identifier**, and the person who made it
 becomes its project lead and an admin.
@@ -86,6 +86,10 @@ Cycle and module membership is only carried when the cycles and modules themselv
 property values naming people who are not in the copy lose those people. Images in descriptions are
 copied as files of their own, so deleting either project leaves the other's images alone; an image that
 cannot be copied is removed from the description rather than left pointing at the source.
+
+The procedure step and form of [procedure references](procedure-references.md) are custom property
+values, so they come along with **custom property values**. The copy links the same work item types, so
+their properties are already there.
 
 Only one work item copy runs per workspace at a time (a second is refused with `409`), and a project with
 more than 20,000 work items is refused with `PROJECT_TOO_LARGE_TO_COPY`.

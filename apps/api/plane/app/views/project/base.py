@@ -47,6 +47,7 @@ from plane.db.models.intake import IntakeIssueStatus
 from plane.utils.group_filters import add_group_info, filter_by_groups_param
 from plane.utils.host import base_host
 from plane.utils.initiatives import add_initiative_ids
+from plane.utils.procedure_references import profile_language
 from plane.utils.space import is_space_enabled
 from plane.utils.order_queryset import PROJECT_ORDER_BY_ALLOWLIST, sanitize_order_by
 
@@ -381,7 +382,12 @@ class ProjectViewSet(BaseViewSet):
         serializer = ProjectSerializer(
             project,
             data={**request.data, "intake_view": intake_view},
-            context={"workspace_id": workspace.id},
+            # language and user_id: for the properties that turning on procedure references adds
+            context={
+                "workspace_id": workspace.id,
+                "language": profile_language(request.user),
+                "user_id": request.user.id,
+            },
             partial=True,
         )
 

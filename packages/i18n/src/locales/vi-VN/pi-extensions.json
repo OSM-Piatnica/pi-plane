@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Vừa khung · {scale, number, percent}",
     "zoom_out": "Thu nhỏ"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Thêm thuộc tính Bước quy trình và Biểu mẫu vào loại mục công việc mặc định của dự án và hiển thị quy trình trong tiêu đề dự án.",
+      "needs_default_type": "Hãy đặt loại mục công việc mặc định cho dự án để bật tham chiếu quy trình.",
+      "title": "Tham chiếu quy trình"
+    },
+    "form_ref": "Biểu mẫu",
+    "header": {
+      "open_document": "Mở tài liệu quy trình",
+      "procedure": "Quy trình",
+      "version": "Quy trình {version}"
+    },
+    "procedure_ref": "Mục quy trình",
+    "settings": {
+      "save_error": "Không thể lưu thông tin quy trình.",
+      "saved": "Đã lưu thông tin quy trình.",
+      "url": "Liên kết đến tài liệu quy trình",
+      "url_invalid": "Nhập địa chỉ http hoặc https.",
+      "version": "Phiên bản quy trình",
+      "version_placeholder": "ví dụ: 8"
+    }
+  },
   "document_annotations": {
     "browse": "Duyệt",
     "tool_pin": "Bình luận tại một điểm",

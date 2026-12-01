@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Reduzir"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adiciona as propriedades Etapa do procedimento e Formulário ao tipo de item de trabalho padrão do projeto e mostra o procedimento no cabeçalho do projeto.",
+      "needs_default_type": "Defina um tipo de item de trabalho padrão para o projeto para ativar as referências ao procedimento.",
+      "title": "Referências ao procedimento"
+    },
+    "form_ref": "Formulário",
+    "header": {
+      "open_document": "Abrir o documento do procedimento",
+      "procedure": "Procedimento",
+      "version": "Procedimento {version}"
+    },
+    "procedure_ref": "Item do procedimento",
+    "settings": {
+      "save_error": "Não foi possível salvar os dados do procedimento.",
+      "saved": "Dados do procedimento salvos.",
+      "url": "Link para o documento do procedimento",
+      "url_invalid": "Insira um endereço http ou https.",
+      "version": "Versão do procedimento",
+      "version_placeholder": "ex.: 8"
+    }
+  },
   "document_annotations": {
     "browse": "Navegar",
     "tool_pin": "Comentário em um ponto",

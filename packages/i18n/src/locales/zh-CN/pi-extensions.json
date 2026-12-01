@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "适应窗口 · {scale, number, percent}",
     "zoom_out": "缩小"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "为项目的默认工作项类型添加“规程步骤”和“表单”属性，并在项目标题栏中显示规程。",
+      "needs_default_type": "请为项目设置默认工作项类型，以启用规程引用。",
+      "title": "规程引用"
+    },
+    "form_ref": "表单",
+    "header": {
+      "open_document": "打开规程文档",
+      "procedure": "规程",
+      "version": "规程 {version}"
+    },
+    "procedure_ref": "程序条款",
+    "settings": {
+      "save_error": "无法保存规程详情。",
+      "saved": "规程详情已保存。",
+      "url": "规程文档链接",
+      "url_invalid": "请输入 http 或 https 地址。",
+      "version": "规程版本",
+      "version_placeholder": "例如 8"
+    }
+  },
   "document_annotations": {
     "browse": "浏览",
     "tool_pin": "在某点添加评论",

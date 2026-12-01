@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Ajuster · {scale, number, percent}",
     "zoom_out": "Zoom arrière"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Ajoute les propriétés Étape de procédure et Formulaire au type d'élément de travail par défaut du projet et affiche la procédure dans l'en-tête du projet.",
+      "needs_default_type": "Définissez un type d'élément de travail par défaut pour le projet afin d'activer les références de procédure.",
+      "title": "Références de procédure"
+    },
+    "form_ref": "Formulaire",
+    "header": {
+      "open_document": "Ouvrir le document de la procédure",
+      "procedure": "Procédure",
+      "version": "Procédure {version}"
+    },
+    "procedure_ref": "Point de la procédure",
+    "settings": {
+      "save_error": "Impossible d'enregistrer les détails de la procédure.",
+      "saved": "Détails de la procédure enregistrés.",
+      "url": "Lien vers le document de la procédure",
+      "url_invalid": "Saisissez une adresse http ou https.",
+      "version": "Version de la procédure",
+      "version_placeholder": "p. ex. 8"
+    }
+  },
   "document_annotations": {
     "browse": "Parcourir",
     "tool_pin": "Commentaire sur un point",

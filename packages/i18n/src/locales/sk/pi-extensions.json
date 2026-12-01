@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Prispôsobiť · {scale, number, percent}",
     "zoom_out": "Oddialiť"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Pridá vlastnosti Krok postupu a Formulár k predvolenému typu pracovnej položky projektu a zobrazí postup v hlavičke projektu.",
+      "needs_default_type": "Nastavte pre projekt predvolený typ pracovnej položky, aby ste mohli zapnúť odkazy na postup.",
+      "title": "Odkazy na postup"
+    },
+    "form_ref": "Formulár",
+    "header": {
+      "open_document": "Otvoriť dokument postupu",
+      "procedure": "Postup",
+      "version": "Postup {version}"
+    },
+    "procedure_ref": "Bod procedúry",
+    "settings": {
+      "save_error": "Údaje o postupe sa nepodarilo uložiť.",
+      "saved": "Údaje o postupe boli uložené.",
+      "url": "Odkaz na dokument postupu",
+      "url_invalid": "Zadajte adresu http alebo https.",
+      "version": "Verzia postupu",
+      "version_placeholder": "napr. 8"
+    }
+  },
   "document_annotations": {
     "browse": "Prehliadať",
     "tool_pin": "Komentár v bode",

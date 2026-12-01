@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Alejar"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Añade las propiedades Paso del procedimiento y Formulario al tipo de elemento de trabajo predeterminado del proyecto y muestra el procedimiento en el encabezado del proyecto.",
+      "needs_default_type": "Defina un tipo de elemento de trabajo predeterminado para el proyecto para activar las referencias al procedimiento.",
+      "title": "Referencias al procedimiento"
+    },
+    "form_ref": "Formulario",
+    "header": {
+      "open_document": "Abrir el documento del procedimiento",
+      "procedure": "Procedimiento",
+      "version": "Procedimiento {version}"
+    },
+    "procedure_ref": "Punto del procedimiento",
+    "settings": {
+      "save_error": "No se pudieron guardar los datos del procedimiento.",
+      "saved": "Datos del procedimiento guardados.",
+      "url": "Enlace al documento del procedimiento",
+      "url_invalid": "Introduzca una dirección http o https.",
+      "version": "Versión del procedimiento",
+      "version_placeholder": "p. ej., 8"
+    }
+  },
   "document_annotations": {
     "browse": "Navegar",
     "tool_pin": "Comentario en un punto",

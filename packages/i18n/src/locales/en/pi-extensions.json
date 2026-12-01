@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Fit · {scale, number, percent}",
     "zoom_out": "Zoom out"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adds the Procedure step and Form properties to the project's default work item type and shows the procedure in the project header.",
+      "needs_default_type": "Set a default work item type for the project to turn on procedure references.",
+      "title": "Procedure references"
+    },
+    "form_ref": "Form",
+    "header": {
+      "open_document": "Open the procedure document",
+      "procedure": "Procedure",
+      "version": "Procedure {version}"
+    },
+    "procedure_ref": "Procedure step",
+    "settings": {
+      "save_error": "Could not save the procedure details.",
+      "saved": "Procedure details saved.",
+      "url": "Link to the procedure document",
+      "url_invalid": "Enter an http or https address.",
+      "version": "Procedure version",
+      "version_placeholder": "e.g. 8"
+    }
+  },
   "document_annotations": {
     "browse": "Browse",
     "tool_pin": "Comment at a point",

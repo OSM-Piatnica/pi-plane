@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "맞춤 · {scale, number, percent}",
     "zoom_out": "축소"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "프로젝트의 기본 작업 항목 유형에 절차 단계 및 양식 속성을 추가하고 프로젝트 헤더에 절차를 표시합니다.",
+      "needs_default_type": "절차 참조를 켜려면 프로젝트의 기본 작업 항목 유형을 설정하십시오.",
+      "title": "절차 참조"
+    },
+    "form_ref": "양식",
+    "header": {
+      "open_document": "절차 문서 열기",
+      "procedure": "절차",
+      "version": "절차 {version}"
+    },
+    "procedure_ref": "절차 항목",
+    "settings": {
+      "save_error": "절차 정보를 저장하지 못했습니다.",
+      "saved": "절차 정보를 저장했습니다.",
+      "url": "절차 문서 링크",
+      "url_invalid": "http 또는 https 주소를 입력하십시오.",
+      "version": "절차 버전",
+      "version_placeholder": "예: 8"
+    }
+  },
   "document_annotations": {
     "browse": "탐색",
     "tool_pin": "지점에 댓글",

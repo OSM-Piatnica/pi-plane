@@ -1084,6 +1084,28 @@
     "zoom_level_fit": "Adatta · {scale, number, percent}",
     "zoom_out": "Riduci"
   },
+  "procedure_reference": {
+    "feature": {
+      "description": "Aggiunge le proprietà Passo della procedura e Modulo al tipo di elemento di lavoro predefinito del progetto e mostra la procedura nell'intestazione del progetto.",
+      "needs_default_type": "Imposti un tipo di elemento di lavoro predefinito per il progetto per attivare i riferimenti alla procedura.",
+      "title": "Riferimenti alla procedura"
+    },
+    "form_ref": "Modulo",
+    "header": {
+      "open_document": "Apri il documento della procedura",
+      "procedure": "Procedura",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Punto della procedura",
+    "settings": {
+      "save_error": "Impossibile salvare i dati della procedura.",
+      "saved": "Dati della procedura salvati.",
+      "url": "Link al documento della procedura",
+      "url_invalid": "Inserisca un indirizzo http o https.",
+      "version": "Versione della procedura",
+      "version_placeholder": "ad es. 8"
+    }
+  },
   "document_annotations": {
     "browse": "Sfoglia",
     "tool_pin": "Commento in un punto",
