@@ -20,7 +20,8 @@ Nobody has to set anything up: a person is connected when they sign in to Pi-Pla
 - In each list, a task for every work item **assigned to them**, directly or through a [group](user-groups.md) they
   belong to:
   - title `SER-12 Name of the work item`;
-  - due date and start date of the work item, importance from its priority (urgent and high are high, low is low);
+  - the finish date of the work item as the due date (its due date when it has no finish date), its start date, and
+    importance from its priority (urgent and high are high, low is low);
   - in the notes the project, state and priority, and a link that opens the work item.
 - A work item in a done state is ticked off. A cancelled one, one that is no longer assigned to them, deleted or
   archived, or one of a project they left, disappears; so does a list left empty.

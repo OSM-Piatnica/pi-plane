@@ -117,7 +117,8 @@ def build_task(issue, language):
         "body": {"contentType": "text", "content": f"{' · '.join(details)}\n{issue_url(issue)}"},
         "importance": IMPORTANCE.get(issue.priority, "normal"),
         "status": "completed" if done else "notStarted",
-        "dueDateTime": _date(issue.target_date),
+        # The finish date ("Data zakończenia"); a work item without one falls back to its due date ("Termin")
+        "dueDateTime": _date(issue.finish_date or issue.target_date),
         "startDateTime": _date(issue.start_date),
     }
     return task
@@ -240,8 +241,10 @@ class TodoSync:
             else:
                 made = True
             if not made:
-                # The list is gone in To Do: forget it, the next run makes a new one
-                lists.pop(issue.project_id, None)
+                # The list is gone in To Do (the person deleted it): make a new one and put the task in it now
+                todo_list = self._make_list(issue.project)
+                lists[issue.project_id] = todo_list
+                self._create(issue, todo_list, payload, fingerprint(payload, todo_list.list_id))
 
     def _make_list(self, project):
         name = list_name(project)

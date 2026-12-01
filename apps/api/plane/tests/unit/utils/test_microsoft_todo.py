@@ -184,6 +184,15 @@ class TestPlaneToTodo:
         assert task["linkedResources"][0]["webUrl"].endswith(f"/issues/{issue.id}")
         assert connection.last_synced_at is not None and connection.last_error == ""
 
+    def test_the_due_date_in_todo_is_the_finish_date(self, project, person, connection, todo):
+        _issue(project, person, name="Z datą zakończenia", finish_date=date(2026, 12, 7), target_date=date(2026, 12, 9))
+        _issue(project, person, name="Tylko termin", target_date=date(2026, 12, 9))
+
+        _sync(connection, todo)
+
+        due = {task["title"].split(" ", 1)[1]: task["dueDateTime"]["dateTime"][:10] for task in todo.tasks()}
+        assert due == {"Z datą zakończenia": "2026-12-07", "Tylko termin": "2026-12-09"}
+
     def test_work_items_of_others_and_cancelled_ones_stay_out(self, workspace, project, person, connection, todo):
         _issue(project, _member(workspace, project), name="Someone else's")
         _issue(project, person, name="Cancelled", state=State.objects.get(project=project, group="cancelled"))
@@ -245,10 +254,21 @@ class TestPlaneToTodo:
         todo.lists.clear()
 
         Issue.objects.filter(pk=issue.pk).update(name="Nowa nazwa")
-        _sync(connection, todo)  # the update finds the list gone
-        _sync(connection, todo)  # and the next run makes it again
+        _sync(connection, todo)  # the update finds the list gone and makes it again at once
 
         assert len(todo.lists) == 1 and len(todo.tasks()) == 1
+        assert todo.tasks()[0]["title"].endswith("Nowa nazwa")
+
+    def test_all_tasks_of_a_list_deleted_in_todo_come_back_in_one_run(self, project, person, connection, todo):
+        _issue(project, person, name="Pierwsze")
+        _sync(connection, todo)
+        todo.lists.clear()
+        _issue(project, person, name="Drugie")  # the run has to touch the gone list
+
+        _sync(connection, todo)
+
+        assert len(todo.lists) == 1
+        assert sorted(task["title"].split(" ", 1)[1] for task in todo.tasks()) == ["Drugie", "Pierwsze"]
 
     def test_a_work_item_done_in_plane_is_ticked_off(self, project, person, connection, todo):
         issue = _issue(project, person)
