@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Prepnúť na Projekty",
-      "initiatives": "Prepnúť na Iniciatívy"
+      "initiatives": "Prepnúť na Iniciatívy",
+      "lite": "Prepnúť na Moje úlohy"
     },
     "apps": {
-      "initiatives": "Iniciatívy"
+      "initiatives": "Iniciatívy",
+      "lite": "Moje úlohy"
     }
   },
   "approve": "Schváliť",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Oddelenia dostávajú roly pri pracovných položkách (zodpovedné, schvaľujúce, konzultované, informované). Každý projekt to zapína vo svojich funkciách.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Moje úlohy",
+        "description": "Jednoduchá aplikácia s vlastnými pracovnými položkami každého: čo robiť teraz, čo čaká a čo je po termíne."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Zadajte adresu http alebo https.",
       "version": "Verzia postupu",
       "version_placeholder": "napr. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Prehliadať",
+    "tool_pin": "Komentár v bode",
+    "tool_rect": "Označiť oblasť",
+    "page_comment": "Komentár k strane",
+    "toolbar": "Nástroje pripomienok",
+    "export_xfdf": "Exportovať XFDF",
+    "export_pdf": "PDF s pripomienkami",
+    "export_error": "Export sa nepodarilo vytvoriť.",
+    "file_suffix": "pripomienky",
+    "hint_pin": "Kliknite na miesto na strane a napíšte pripomienku.",
+    "hint_rect": "Ťahaním po strane označte oblasť a napíšte pripomienku.",
+    "read_only": "Toto je staršia verzia: jej pripomienky sú len na čítanie.",
+    "new_remark": "Nová pripomienka · strana {page}",
+    "edit_remark": "Upraviť pripomienku · strana {page}",
+    "body_placeholder": "Opíšte pripomienku…",
+    "save": "Uložiť pripomienku",
+    "cancel": "Zrušiť",
+    "resolve": "Označiť ako vyriešenú",
+    "reopen": "Znova otvoriť",
+    "resolved": "vyriešená",
+    "reply": "Odpovedať",
+    "reply_placeholder": "Napíšte odpoveď…",
+    "send_reply": "Odoslať odpoveď",
+    "edit": "Upraviť",
+    "edited": "upravené",
+    "delete": "Odobrať",
+    "list_heading": "Pripomienky k strane {page} ({count})",
+    "empty": "K tejto strane nie sú žiadne pripomienky.",
+    "kind_page": "komentár k strane",
+    "kind_pin": "bod",
+    "kind_rect": "oblasť",
+    "marker_label": "Pripomienka ({author}): {body}",
+    "save_error": "Pripomienku sa nepodarilo uložiť.",
+    "activity": {
+      "created": "pridal(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "replied": "odpovedal(a) na pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "edited": "upravil(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "resolved": "vyriešil(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "reopened": "znova otvoril(a) pripomienku na strane {page} dokumentu <document/> (verzia {version}).",
+      "deleted": "odobral(a) pripomienku na strane {page} dokumentu <document/> (verzia {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Známy začiatok aj koniec",
+    "deadline_known": "Známy termín, odhadovaný začiatok",
+    "due_date_missing": "Nastavte termín: v tomto režime je to jediný pevný dátum.",
+    "external_wait": "Externé čakanie",
+    "external_wait_bar": "Čaká na externú stranu",
+    "external_wait_filter": "Čaká na externé strany",
+    "external_wait_help": "Čakanie na stranu mimo organizácie (dodávateľa, laboratórium, úrad); trvanie je odhad",
+    "finish_unknown_help": "Známy začiatok, neznámy koniec: trvanie je odhad",
+    "help": "Ktoré dátumy sú pevné. Odhadované dátumy neblokujú závislosti.",
+    "label": "Režim dátumov",
+    "latest_start": "Najneskorší začiatok",
+    "latest_start_help": "Najneskorší začiatok, ktorý ešte dodrží termín tejto pracovnej položky a položiek od nej závislých",
+    "misses_due_date": "Predchádzajúce kroky posúvajú túto pracovnú položku za jej termín",
+    "relation_warning": "{issue} a {related} nespĺňajú svoju závislosť; nie je vynucovaná, pretože koniec je odhad.",
+    "relation_warning_title": "Uložené s upozornením na závislosť",
+    "start_known": "Známy začiatok, odhadovaný koniec",
+    "start_unknown": "začiatok ?",
+    "start_unknown_help": "Neznámy začiatok: práca musí byť hotová do termínu",
+    "start_unknown_latest": "začiatok ? · najneskôr {date}"
+  },
+  "lite": {
+    "refresh": "Obnoviť",
+    "home": {
+      "title": "Dnes a ďalej",
+      "load_error": "Zoznamy sa nepodarilo načítať. Skúste to neskôr.",
+      "truncated": "Zobrazených prvých {shown}.",
+      "empty": {
+        "title": "Teraz pre vás nič nie je",
+        "description": "Tu sa zobrazia otvorené pracovné položky priradené vám."
+      },
+      "sections": {
+        "now": {
+          "title": "Urobiť teraz",
+          "empty": "Nič, čo by ste teraz mohli začať."
+        },
+        "waiting_on_others": {
+          "title": "Čakám na niekoho",
+          "empty": "Žiadna z vašich pracovných položiek nečaká na niekoho iného."
+        },
+        "waiting_on_me": {
+          "title": "Niekto čaká na mňa",
+          "empty": "Nikto nečaká na vašu prácu."
+        },
+        "to_approve": {
+          "title": "Na schválenie",
+          "empty": "Nič na schválenie."
+        },
+        "overdue": {
+          "title": "Po termíne",
+          "empty": "Nič nie je po termíne."
+        }
+      }
+    },
+    "row": {
+      "starts": "Začiatok {date}",
+      "due": "Termín {date}",
+      "planned_finish": "Plánovaný koniec {date} uplynul",
+      "waits_for": "Čaká na",
+      "finish_waits_for": "Koniec čaká na",
+      "held_up_by_mine": "Zdržiava vaša položka",
+      "for_person": "Priradené: {name}",
+      "hidden_links": "{count, plural, one {a # pracovná položka, ktorú nevidíte} few {a # pracovné položky, ktoré nevidíte} many {a # pracovnej položky, ktoré nevidíte} other {a # pracovných položiek, ktoré nevidíte}}"
     }
   }
 }

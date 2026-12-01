@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Basculer vers Projets",
-      "initiatives": "Basculer vers Initiatives"
+      "initiatives": "Basculer vers Initiatives",
+      "lite": "Passer à Mes tâches"
     },
     "apps": {
-      "initiatives": "Initiatives"
+      "initiatives": "Initiatives",
+      "lite": "Mes tâches"
     }
   },
   "approve": "Approuver",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Les services reçoivent des rôles sur les éléments de travail (responsable, approbateur, consulté, informé). Chaque projet l’active dans ses fonctionnalités.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Mes tâches",
+        "description": "Une application simple avec les éléments de travail de chaque personne : quoi faire maintenant, ce qui attend et ce qui est en retard."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Saisissez une adresse http ou https.",
       "version": "Version de la procédure",
       "version_placeholder": "p. ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Parcourir",
+    "tool_pin": "Commentaire sur un point",
+    "tool_rect": "Marquer une zone",
+    "page_comment": "Commentaire de page",
+    "toolbar": "Outils de remarques",
+    "export_xfdf": "Exporter en XFDF",
+    "export_pdf": "PDF avec remarques",
+    "export_error": "L’export n’a pas pu être réalisé.",
+    "file_suffix": "remarques",
+    "hint_pin": "Cliquez sur un endroit de la page, puis rédigez la remarque.",
+    "hint_rect": "Faites glisser sur la page pour marquer une zone, puis rédigez la remarque.",
+    "read_only": "Il s’agit d’une version antérieure : ses remarques sont en lecture seule.",
+    "new_remark": "Nouvelle remarque · page {page}",
+    "edit_remark": "Modifier la remarque · page {page}",
+    "body_placeholder": "Décrivez la remarque…",
+    "save": "Enregistrer la remarque",
+    "cancel": "Annuler",
+    "resolve": "Marquer comme résolue",
+    "reopen": "Rouvrir",
+    "resolved": "résolue",
+    "reply": "Répondre",
+    "reply_placeholder": "Rédigez une réponse…",
+    "send_reply": "Envoyer la réponse",
+    "edit": "Modifier",
+    "edited": "modifiée",
+    "delete": "Supprimer",
+    "list_heading": "Remarques sur la page {page} ({count})",
+    "empty": "Aucune remarque sur cette page.",
+    "kind_page": "commentaire de page",
+    "kind_pin": "point",
+    "kind_rect": "zone",
+    "marker_label": "Remarque de {author} : {body}",
+    "save_error": "La remarque n’a pas pu être enregistrée.",
+    "activity": {
+      "created": "a ajouté une remarque à la page {page} de <document/> (version {version}).",
+      "replied": "a répondu à une remarque à la page {page} de <document/> (version {version}).",
+      "edited": "a modifié une remarque à la page {page} de <document/> (version {version}).",
+      "resolved": "a résolu une remarque à la page {page} de <document/> (version {version}).",
+      "reopened": "a rouvert une remarque à la page {page} de <document/> (version {version}).",
+      "deleted": "a supprimé une remarque à la page {page} de <document/> (version {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Début et fin connus",
+    "deadline_known": "Échéance connue, début estimé",
+    "due_date_missing": "Définissez une échéance : c’est la seule date ferme dans ce mode.",
+    "external_wait": "Attente externe",
+    "external_wait_bar": "En attente d’un tiers externe",
+    "external_wait_filter": "En attente de tiers externes",
+    "external_wait_help": "Attente d’un tiers extérieur à l’organisation (fournisseur, laboratoire, administration) ; la durée est une estimation",
+    "finish_unknown_help": "Début connu, fin inconnue : la durée est une estimation",
+    "help": "Quelles dates sont fermes. Les dates estimées ne bloquent pas les dépendances.",
+    "label": "Mode de dates",
+    "latest_start": "Début au plus tard",
+    "latest_start_help": "Début le plus tardif qui respecte encore l’échéance de cet élément de travail et de ceux qui en dépendent",
+    "misses_due_date": "Ce qui précède repousse cet élément de travail au-delà de son échéance",
+    "relation_warning": "{issue} et {related} ne respectent pas leur dépendance ; elle n’est pas imposée car la fin est une estimation.",
+    "relation_warning_title": "Enregistré avec un avertissement de dépendance",
+    "start_known": "Début connu, fin estimée",
+    "start_unknown": "début ?",
+    "start_unknown_help": "Début inconnu : le travail doit être terminé à l’échéance",
+    "start_unknown_latest": "début ? · au plus tard {date}"
+  },
+  "lite": {
+    "refresh": "Actualiser",
+    "home": {
+      "title": "Aujourd’hui et ensuite",
+      "load_error": "Impossible de charger les listes. Réessayez plus tard.",
+      "truncated": "Affichage des {shown} premiers.",
+      "empty": {
+        "title": "Rien pour vous pour l’instant",
+        "description": "Les éléments de travail ouverts qui vous sont attribués apparaissent ici."
+      },
+      "sections": {
+        "now": {
+          "title": "À faire maintenant",
+          "empty": "Rien que vous puissiez commencer maintenant."
+        },
+        "waiting_on_others": {
+          "title": "En attente de quelqu’un",
+          "empty": "Aucun de vos éléments de travail n’attend quelqu’un d’autre."
+        },
+        "waiting_on_me": {
+          "title": "Quelqu’un m’attend",
+          "empty": "Personne n’attend votre travail."
+        },
+        "to_approve": {
+          "title": "À approuver",
+          "empty": "Rien à approuver."
+        },
+        "overdue": {
+          "title": "En retard",
+          "empty": "Rien n’est en retard."
+        }
+      }
+    },
+    "row": {
+      "starts": "Début le {date}",
+      "due": "Échéance le {date}",
+      "planned_finish": "Fin prévue le {date} dépassée",
+      "waits_for": "Attend",
+      "finish_waits_for": "La fin attend",
+      "held_up_by_mine": "Bloqué par votre élément",
+      "for_person": "Attribué à {name}",
+      "hidden_links": "{count, plural, one {et # élément de travail que vous ne pouvez pas voir} many {et # éléments de travail que vous ne pouvez pas voir} other {et # éléments de travail que vous ne pouvez pas voir}}"
     }
   }
 }

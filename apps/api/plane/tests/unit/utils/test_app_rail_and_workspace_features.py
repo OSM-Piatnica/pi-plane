@@ -46,9 +46,10 @@ def _only_available(monkeypatch, *keys):
 
 @pytest.mark.unit
 class TestAppRailKeys:
-    def test_projects_and_initiatives_are_the_apps(self):
+    def test_projects_initiatives_and_lite_are_the_apps(self):
         assert is_app_rail_app_key("projects")
         assert is_app_rail_app_key("initiatives")
+        assert is_app_rail_app_key("lite")
         assert not is_app_rail_app_key("approvals")
 
     @pytest.mark.parametrize("value", [None, "", 5, ["projects"], {"projects": 1}, "Projects", " projects"])
@@ -58,6 +59,7 @@ class TestAppRailKeys:
     def test_preference_key_needs_the_prefix_and_a_known_app(self):
         assert is_app_rail_preference_key("app_rail:projects")
         assert is_app_rail_preference_key("app_rail:initiatives")
+        assert is_app_rail_preference_key("app_rail:lite")
         for key in [
             "projects",
             "app_rail:",
@@ -79,9 +81,10 @@ class TestAppRailKeys:
 
 @pytest.mark.unit
 class TestWorkspaceFeatureKeys:
-    def test_as_shipped_only_initiatives_and_raci_are_available(self):
+    def test_as_shipped_only_lite_initiatives_and_raci_are_available(self):
         assert list(workspace_features.WORKSPACE_FEATURES) == ["lite", "approvals", "initiatives", "wiki", "raci"]
-        assert available_workspace_feature_keys() == ["initiatives", "raci"]
+        assert available_workspace_feature_keys() == ["lite", "initiatives", "raci"]
+        assert is_available_workspace_feature("lite")
         assert is_available_workspace_feature("initiatives")
         assert is_known_workspace_feature("wiki")
         assert not is_available_workspace_feature("wiki")
@@ -93,7 +96,7 @@ class TestWorkspaceFeatureKeys:
         workspace = _Workspace(_Row("approvals", True), _Row("wiki", True))
 
         assert enabled_workspace_feature_keys(workspace) == []
-        assert workspace_feature_states(workspace) == {"initiatives": False, "raci": False}
+        assert workspace_feature_states(workspace) == {"lite": False, "initiatives": False, "raci": False}
 
     def test_nothing_is_enabled_and_nothing_is_queried_while_nothing_is_available(self, monkeypatch):
         _only_available(monkeypatch)

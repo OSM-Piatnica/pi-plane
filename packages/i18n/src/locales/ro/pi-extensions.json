@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Comută la Proiecte",
-      "initiatives": "Comută la Inițiative"
+      "initiatives": "Comută la Inițiative",
+      "lite": "Comutați la Sarcinile mele"
     },
     "apps": {
-      "initiatives": "Inițiative"
+      "initiatives": "Inițiative",
+      "lite": "Sarcinile mele"
     }
   },
   "approve": "Aprobă",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Departamentele primesc roluri pe elementele de lucru (responsabil, aprobator, consultat, informat). Fiecare proiect îl activează în funcționalitățile sale.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Sarcinile mele",
+        "description": "O aplicație simplă cu activitățile fiecărei persoane: ce este de făcut acum, ce așteaptă și ce a depășit termenul."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Introduceți o adresă http sau https.",
       "version": "Versiunea procedurii",
       "version_placeholder": "de ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Navigare",
+    "tool_pin": "Comentariu într-un punct",
+    "tool_rect": "Marcați o zonă",
+    "page_comment": "Comentariu la pagină",
+    "toolbar": "Instrumente pentru observații",
+    "export_xfdf": "Exportați XFDF",
+    "export_pdf": "PDF cu observații",
+    "export_error": "Exportul nu a putut fi realizat.",
+    "file_suffix": "observații",
+    "hint_pin": "Faceți clic pe un loc din pagină, apoi scrieți observația.",
+    "hint_rect": "Trageți pe pagină pentru a marca o zonă, apoi scrieți observația.",
+    "read_only": "Aceasta este o versiune mai veche: observațiile ei sunt doar pentru citire.",
+    "new_remark": "Observație nouă · pagina {page}",
+    "edit_remark": "Editați observația · pagina {page}",
+    "body_placeholder": "Descrieți observația…",
+    "save": "Salvați observația",
+    "cancel": "Anulați",
+    "resolve": "Marcați ca rezolvată",
+    "reopen": "Redeschideți",
+    "resolved": "rezolvată",
+    "reply": "Răspundeți",
+    "reply_placeholder": "Scrieți un răspuns…",
+    "send_reply": "Trimiteți răspunsul",
+    "edit": "Editați",
+    "edited": "editată",
+    "delete": "Eliminați",
+    "list_heading": "Observații pe pagina {page} ({count})",
+    "empty": "Nu există observații pe această pagină.",
+    "kind_page": "comentariu la pagină",
+    "kind_pin": "punct",
+    "kind_rect": "zonă",
+    "marker_label": "Observație de la {author}: {body}",
+    "save_error": "Observația nu a putut fi salvată.",
+    "activity": {
+      "created": "a adăugat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "replied": "a răspuns la o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "edited": "a editat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "resolved": "a rezolvat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "reopened": "a redeschis o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "deleted": "a eliminat o observație pe pagina {page} din <document/> (versiunea {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Început și sfârșit cunoscute",
+    "deadline_known": "Termen cunoscut, început estimat",
+    "due_date_missing": "Setați un termen: este singura dată fermă în acest mod.",
+    "external_wait": "Așteptare externă",
+    "external_wait_bar": "În așteptarea unei părți externe",
+    "external_wait_filter": "În așteptarea părților externe",
+    "external_wait_help": "Așteptare după o parte din afara organizației (furnizor, laborator, instituție); durata este o estimare",
+    "finish_unknown_help": "Început cunoscut, sfârșit necunoscut: durata este o estimare",
+    "help": "Ce date sunt ferme. Datele estimate nu blochează dependențele.",
+    "label": "Mod date",
+    "latest_start": "Cel mai târziu început",
+    "latest_start_help": "Cel mai târziu început care încă respectă termenul acestui element de lucru și al celor care depind de el",
+    "misses_due_date": "Ce vine înainte împinge acest element de lucru dincolo de termen",
+    "relation_warning": "{issue} și {related} nu respectă dependența; nu este impusă deoarece sfârșitul este o estimare.",
+    "relation_warning_title": "Salvat cu un avertisment de dependență",
+    "start_known": "Început cunoscut, sfârșit estimat",
+    "start_unknown": "început ?",
+    "start_unknown_help": "Început necunoscut: lucrul trebuie terminat până la termen",
+    "start_unknown_latest": "început ? · cel târziu {date}"
+  },
+  "lite": {
+    "refresh": "Reîmprospătați",
+    "home": {
+      "title": "Azi și în continuare",
+      "load_error": "Listele nu au putut fi încărcate. Încercați din nou mai târziu.",
+      "truncated": "Sunt afișate primele {shown}.",
+      "empty": {
+        "title": "Nimic pentru dumneavoastră acum",
+        "description": "Aici apar activitățile deschise atribuite dumneavoastră."
+      },
+      "sections": {
+        "now": {
+          "title": "De făcut acum",
+          "empty": "Nimic ce puteți începe acum."
+        },
+        "waiting_on_others": {
+          "title": "Aștept pe cineva",
+          "empty": "Niciuna dintre activitățile dumneavoastră nu așteaptă pe altcineva."
+        },
+        "waiting_on_me": {
+          "title": "Cineva mă așteaptă",
+          "empty": "Nimeni nu vă așteaptă munca."
+        },
+        "to_approve": {
+          "title": "De aprobat",
+          "empty": "Nimic de aprobat."
+        },
+        "overdue": {
+          "title": "Termen depășit",
+          "empty": "Nimic nu a depășit termenul."
+        }
+      }
+    },
+    "row": {
+      "starts": "Începe pe {date}",
+      "due": "Termen {date}",
+      "planned_finish": "Sfârșitul planificat din {date} a trecut",
+      "waits_for": "Așteaptă",
+      "finish_waits_for": "Sfârșitul așteaptă",
+      "held_up_by_mine": "Reținut de activitatea dumneavoastră",
+      "for_person": "Atribuit lui {name}",
+      "hidden_links": "{count, plural, one {și # activitate pe care nu o puteți vedea} few {și # activități pe care nu le puteți vedea} other {și # de activități pe care nu le puteți vedea}}"
     }
   }
 }

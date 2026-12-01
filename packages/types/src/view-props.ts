@@ -151,6 +151,7 @@ export const WORK_ITEM_FILTER_PROPERTY_KEYS = [
   "is_critical",
   "procedure_ref",
   "form_ref",
+  "is_external_wait",
   "created_at",
   "updated_at",
 ] as const;

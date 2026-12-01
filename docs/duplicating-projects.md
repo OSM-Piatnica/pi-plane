@@ -176,3 +176,4 @@ the copy is created without one and the response says `cover_image:failed` (or
 - **Pages are not copied.** Use the duplicate action on a page.
 - **Cycles and modules arrive empty** unless the work items are copied too.
 - **Workflows are not copied.**
+- **Acceptances are not copied.** Work items of the approval and review kinds stay behind with their versions and decisions; the copy keeps the links to those types, so new [acceptances](acceptance.md) can be made there.

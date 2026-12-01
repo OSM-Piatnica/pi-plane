@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Cambiar a Proyectos",
-      "initiatives": "Cambiar a Iniciativas"
+      "initiatives": "Cambiar a Iniciativas",
+      "lite": "Cambiar a Mis tareas"
     },
     "apps": {
-      "initiatives": "Iniciativas"
+      "initiatives": "Iniciativas",
+      "lite": "Mis tareas"
     }
   },
   "approve": "Aprobar",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Los departamentos reciben roles en los elementos de trabajo (responsable, aprobador, consultado, informado). Cada proyecto lo activa en sus funciones.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Mis tareas",
+        "description": "Una aplicación sencilla con los elementos de trabajo de cada persona: qué hacer ahora, qué espera y qué está atrasado."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Introduzca una dirección http o https.",
       "version": "Versión del procedimiento",
       "version_placeholder": "p. ej., 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Navegar",
+    "tool_pin": "Comentario en un punto",
+    "tool_rect": "Marcar un área",
+    "page_comment": "Comentario de página",
+    "toolbar": "Herramientas de observaciones",
+    "export_xfdf": "Exportar XFDF",
+    "export_pdf": "PDF con observaciones",
+    "export_error": "No se pudo realizar la exportación.",
+    "file_suffix": "observaciones",
+    "hint_pin": "Haga clic en un lugar de la página y luego escriba la observación.",
+    "hint_rect": "Arrastre sobre la página para marcar un área y luego escriba la observación.",
+    "read_only": "Esta es una versión anterior: las observaciones son de solo lectura.",
+    "new_remark": "Nueva observación · página {page}",
+    "edit_remark": "Editar observación · página {page}",
+    "body_placeholder": "Describa la observación…",
+    "save": "Guardar observación",
+    "cancel": "Cancelar",
+    "resolve": "Marcar como resuelta",
+    "reopen": "Reabrir",
+    "resolved": "resuelta",
+    "reply": "Responder",
+    "reply_placeholder": "Escriba una respuesta…",
+    "send_reply": "Enviar respuesta",
+    "edit": "Editar",
+    "edited": "editada",
+    "delete": "Quitar",
+    "list_heading": "Observaciones en la página {page} ({count})",
+    "empty": "No hay observaciones en esta página.",
+    "kind_page": "comentario de página",
+    "kind_pin": "punto",
+    "kind_rect": "área",
+    "marker_label": "Observación de {author}: {body}",
+    "save_error": "No se pudo guardar la observación.",
+    "activity": {
+      "created": "añadió una observación en la página {page} de <document/> (versión {version}).",
+      "replied": "respondió a una observación en la página {page} de <document/> (versión {version}).",
+      "edited": "editó una observación en la página {page} de <document/> (versión {version}).",
+      "resolved": "resolvió una observación en la página {page} de <document/> (versión {version}).",
+      "reopened": "reabrió una observación en la página {page} de <document/> (versión {version}).",
+      "deleted": "quitó una observación en la página {page} de <document/> (versión {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Inicio y fin conocidos",
+    "deadline_known": "Fecha límite conocida, inicio estimado",
+    "due_date_missing": "Establezca una fecha límite: es la única fecha firme en este modo.",
+    "external_wait": "Espera externa",
+    "external_wait_bar": "En espera de una parte externa",
+    "external_wait_filter": "En espera de partes externas",
+    "external_wait_help": "Espera de una parte ajena a la organización (proveedor, laboratorio, organismo); la duración es una estimación",
+    "finish_unknown_help": "Inicio conocido, fin desconocido: la duración es una estimación",
+    "help": "Qué fechas son firmes. Las fechas estimadas no bloquean las dependencias.",
+    "label": "Modo de fechas",
+    "latest_start": "Inicio más tardío",
+    "latest_start_help": "Inicio más tardío que aún cumple la fecha límite de este elemento de trabajo y de los que dependen de él",
+    "misses_due_date": "Lo anterior empuja este elemento de trabajo más allá de su fecha límite",
+    "relation_warning": "{issue} y {related} no cumplen su dependencia; no se aplica porque el fin es una estimación.",
+    "relation_warning_title": "Guardado con una advertencia de dependencia",
+    "start_known": "Inicio conocido, fin estimado",
+    "start_unknown": "inicio ?",
+    "start_unknown_help": "Inicio desconocido: el trabajo debe terminar en la fecha límite",
+    "start_unknown_latest": "inicio ? · a más tardar {date}"
+  },
+  "lite": {
+    "refresh": "Actualizar",
+    "home": {
+      "title": "Hoy y a continuación",
+      "load_error": "No se pudieron cargar las listas. Inténtelo de nuevo más tarde.",
+      "truncated": "Se muestran los primeros {shown}.",
+      "empty": {
+        "title": "Nada para usted por ahora",
+        "description": "Aquí aparecen los elementos de trabajo abiertos asignados a usted."
+      },
+      "sections": {
+        "now": {
+          "title": "Para hacer ahora",
+          "empty": "Nada que pueda empezar ahora."
+        },
+        "waiting_on_others": {
+          "title": "Esperando a alguien",
+          "empty": "Ninguno de sus elementos de trabajo espera a otra persona."
+        },
+        "waiting_on_me": {
+          "title": "Alguien me espera",
+          "empty": "Nadie espera su trabajo."
+        },
+        "to_approve": {
+          "title": "Para aprobar",
+          "empty": "Nada para aprobar."
+        },
+        "overdue": {
+          "title": "Atrasado",
+          "empty": "Nada está atrasado."
+        }
+      }
+    },
+    "row": {
+      "starts": "Empieza el {date}",
+      "due": "Vence el {date}",
+      "planned_finish": "El fin previsto del {date} ya pasó",
+      "waits_for": "Espera a",
+      "finish_waits_for": "El fin espera a",
+      "held_up_by_mine": "Retenido por su elemento",
+      "for_person": "Asignado a {name}",
+      "hidden_links": "{count, plural, one {y # elemento de trabajo que no puede ver} other {y # elementos de trabajo que no puede ver}}"
     }
   }
 }

@@ -40,6 +40,7 @@ The order differs from weekend days: **the person's own choice wins everywhere**
 A date change that would make a dependent work item start or finish too early is not saved straight away. Pi-Plane lists the dependent work items with their new dates and asks whether to move them; on "Move them" the change and the shifts are saved together. The shift follows the chain: a work item that moves takes its own dependents along.
 
 - Work items only move later, never earlier. Each keeps its length in working days of its own project.
+- A dependency on the finish of a work item whose finish is only an estimate (date mode "Start known, finish estimated") is not enforced: the change is saved with a warning and nothing is moved through that finish. See [date-modes.md](date-modes.md).
 - Nothing is offered, and the change stays refused, when a dependent is in a completed or cancelled state, when you may not edit one of them, when more than 100 work items would move, or when the changed work item itself would come too early for something it depends on.
 - Clients of the API get a `400` with `error_code: relation_reschedule_available` and the list in `shifts`, and confirm by sending the same request again with `shift_dependents: true`. This holds for the app API, the public API (`/api/v1/`) and the timeline's bulk date update. For sub-work items, see "Parents and sub-work items" below.
 

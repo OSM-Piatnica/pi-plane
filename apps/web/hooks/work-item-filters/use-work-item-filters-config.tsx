@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useMemo } from "react";
-import { Hourglass } from "lucide-react";
+import { Clock, Hourglass } from "lucide-react";
 import {
   AtOutline,
   CalendarOutline,
@@ -43,6 +43,7 @@ import {
   getCreatedAtFilterConfig,
   getCreatedByFilterConfig,
   getCriticalPathFilterConfig,
+  getExternalWaitFilterConfig,
   getCycleFilterConfig,
   getFileURL,
   getGroupAssigneeFilterConfig,
@@ -289,6 +290,19 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
     [isFilterEnabled, projectId, operatorConfigs]
   );
 
+  // waiting on external parties (SPEC-03): a plain field of the work item, so in every list
+  const externalWaitFilterConfig = useMemo(
+    () =>
+      getExternalWaitFilterConfig<TWorkItemFilterProperty>("is_external_wait")({
+        isEnabled: isFilterEnabled("is_external_wait"),
+        filterIcon: Clock,
+        ...operatorConfigs,
+        // the filter has a "No" of its own
+        allowNegative: false,
+      }),
+    [isFilterEnabled, operatorConfigs]
+  );
+
   // RACI filter configs: where the workspace has RACI on (and, in a project, the project too) and has departments
   const isRaciAvailable =
     isFeatureEnabled("raci") && (projectId ? Boolean(getProjectById(projectId)?.is_raci_enabled) : true);
@@ -483,6 +497,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       ...raciFilterConfigs,
       criticalPathFilterConfig,
       ...procedureReferenceFilterConfigs,
+      externalWaitFilterConfig,
       priorityFilterConfig,
       projectFilterConfig,
       mentionFilterConfig,
@@ -511,6 +526,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       ...Object.fromEntries(
         PROCEDURE_REFERENCE_FILTER_KEYS.map((key, index) => [key, procedureReferenceFilterConfigs[index]])
       ),
+      is_external_wait: externalWaitFilterConfig,
       mention_id: mentionFilterConfig,
       created_by_id: createdByFilterConfig,
       subscriber_id: subscriberFilterConfig,

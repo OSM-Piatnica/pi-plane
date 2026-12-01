@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Přepnout na Projekty",
-      "initiatives": "Přepnout na Iniciativy"
+      "initiatives": "Přepnout na Iniciativy",
+      "lite": "Přepnout na Moje úkoly"
     },
     "apps": {
-      "initiatives": "Iniciativy"
+      "initiatives": "Iniciativy",
+      "lite": "Moje úkoly"
     }
   },
   "approve": "Schválit",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Oddělení dostávají role u pracovních položek (odpovědné, schvalující, konzultované, informované). Každý projekt to zapíná ve svých funkcích.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Moje úkoly",
+        "description": "Jednoduchá aplikace s vlastními pracovními položkami každého: co dělat teď, co čeká a co je po termínu."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Zadejte adresu http nebo https.",
       "version": "Verze postupu",
       "version_placeholder": "např. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Procházet",
+    "tool_pin": "Komentář v bodě",
+    "tool_rect": "Označit oblast",
+    "page_comment": "Komentář ke stránce",
+    "toolbar": "Nástroje připomínek",
+    "export_xfdf": "Exportovat XFDF",
+    "export_pdf": "PDF s připomínkami",
+    "export_error": "Export se nepodařilo vytvořit.",
+    "file_suffix": "připomínky",
+    "hint_pin": "Klikněte na místo na stránce a napište připomínku.",
+    "hint_rect": "Tažením po stránce označte oblast a napište připomínku.",
+    "read_only": "Toto je starší verze: její připomínky jsou jen pro čtení.",
+    "new_remark": "Nová připomínka · stránka {page}",
+    "edit_remark": "Upravit připomínku · stránka {page}",
+    "body_placeholder": "Popište připomínku…",
+    "save": "Uložit připomínku",
+    "cancel": "Zrušit",
+    "resolve": "Označit jako vyřešenou",
+    "reopen": "Znovu otevřít",
+    "resolved": "vyřešená",
+    "reply": "Odpovědět",
+    "reply_placeholder": "Napište odpověď…",
+    "send_reply": "Odeslat odpověď",
+    "edit": "Upravit",
+    "edited": "upraveno",
+    "delete": "Odebrat",
+    "list_heading": "Připomínky ke stránce {page} ({count})",
+    "empty": "K této stránce nejsou žádné připomínky.",
+    "kind_page": "komentář ke stránce",
+    "kind_pin": "bod",
+    "kind_rect": "oblast",
+    "marker_label": "Připomínka ({author}): {body}",
+    "save_error": "Připomínku se nepodařilo uložit.",
+    "activity": {
+      "created": "přidal(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "replied": "odpověděl(a) na připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "edited": "upravil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "resolved": "vyřešil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "reopened": "znovu otevřel(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "deleted": "odebral(a) připomínku na stránce {page} dokumentu <document/> (verze {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Známý začátek i konec",
+    "deadline_known": "Známý termín, odhadovaný začátek",
+    "due_date_missing": "Nastavte termín: v tomto režimu je to jediné pevné datum.",
+    "external_wait": "Externí čekání",
+    "external_wait_bar": "Čeká na externí stranu",
+    "external_wait_filter": "Čeká na externí strany",
+    "external_wait_help": "Čekání na stranu mimo organizaci (dodavatele, laboratoř, úřad); doba trvání je odhad",
+    "finish_unknown_help": "Známý začátek, neznámý konec: doba trvání je odhad",
+    "help": "Která data jsou pevná. Odhadovaná data neblokují závislosti.",
+    "label": "Režim dat",
+    "latest_start": "Nejpozdější začátek",
+    "latest_start_help": "Nejpozdější začátek, který ještě dodrží termín této pracovní položky a položek na ní závislých",
+    "misses_due_date": "Předchozí kroky posouvají tuto pracovní položku za její termín",
+    "relation_warning": "{issue} a {related} nesplňují svou závislost; není vynucována, protože konec je odhad.",
+    "relation_warning_title": "Uloženo s upozorněním na závislost",
+    "start_known": "Známý začátek, odhadovaný konec",
+    "start_unknown": "začátek ?",
+    "start_unknown_help": "Neznámý začátek: práce musí být hotová do termínu",
+    "start_unknown_latest": "začátek ? · nejpozději {date}"
+  },
+  "lite": {
+    "refresh": "Obnovit",
+    "home": {
+      "title": "Dnes a dále",
+      "load_error": "Seznamy se nepodařilo načíst. Zkuste to později.",
+      "truncated": "Zobrazeno prvních {shown}.",
+      "empty": {
+        "title": "Teď pro vás nic není",
+        "description": "Zde se zobrazí otevřené pracovní položky přiřazené vám."
+      },
+      "sections": {
+        "now": {
+          "title": "Udělat teď",
+          "empty": "Nic, co byste teď mohli začít."
+        },
+        "waiting_on_others": {
+          "title": "Čekám na někoho",
+          "empty": "Žádná z vašich pracovních položek nečeká na někoho jiného."
+        },
+        "waiting_on_me": {
+          "title": "Někdo čeká na mě",
+          "empty": "Nikdo nečeká na vaši práci."
+        },
+        "to_approve": {
+          "title": "Ke schválení",
+          "empty": "Nic ke schválení."
+        },
+        "overdue": {
+          "title": "Po termínu",
+          "empty": "Nic není po termínu."
+        }
+      }
+    },
+    "row": {
+      "starts": "Začátek {date}",
+      "due": "Termín {date}",
+      "planned_finish": "Plánovaný konec {date} uplynul",
+      "waits_for": "Čeká na",
+      "finish_waits_for": "Konec čeká na",
+      "held_up_by_mine": "Zdržuje vaše položka",
+      "for_person": "Přiřazeno: {name}",
+      "hidden_links": "{count, plural, one {a # pracovní položka, kterou nevidíte} few {a # pracovní položky, které nevidíte} many {a # pracovní položky, které nevidíte} other {a # pracovních položek, které nevidíte}}"
     }
   }
 }

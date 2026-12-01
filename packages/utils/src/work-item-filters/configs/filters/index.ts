@@ -8,6 +8,7 @@
 export * from "./critical";
 export * from "./cycle";
 export * from "./date";
+export * from "./external-wait";
 export * from "./group";
 export * from "./raci";
 export * from "./label";

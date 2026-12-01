@@ -189,6 +189,9 @@ class IssueFilterSet(BaseFilterSet):
     # available in a list of one project
     is_critical = filters.BooleanFilter(method="filter_is_critical")
 
+    # A wait on someone outside the organisation (``Issue.is_external_wait``, SPEC-03)
+    is_external_wait = filters.BooleanFilter(field_name="is_external_wait")
+
     state_group = filters.CharFilter(field_name="state__group")
     state_group__in = CharInFilter(field_name="state__group", lookup_expr="in")
 

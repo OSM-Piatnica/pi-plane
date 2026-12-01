@@ -18,6 +18,7 @@ from django import apps
 
 # Module imports
 from plane.utils.html_processor import strip_tags
+from plane.utils.work_item_date_modes import DATE_MODE_BOTH, DATE_MODE_CHOICES
 from plane.utils.path_validator import sanitize_filename
 from plane.utils.file_size_limit import get_file_size_limit
 from plane.db.mixins import SoftDeletionManager, ChangeTrackerMixin
@@ -174,6 +175,11 @@ class Issue(ChangeTrackerMixin, ProjectBaseModel):
     finish_date_origin = models.CharField(max_length=16, null=True, blank=True)
     target_date_origin = models.CharField(max_length=16, null=True, blank=True)
     duration = models.PositiveIntegerField(null=True, blank=True)
+    # Which of the dates are firm (SPEC-03, ``plane.utils.work_item_date_modes``): both start and finish (the
+    # default), only the start (the finish is an estimate) or only the due date (start and finish are estimates).
+    date_mode = models.CharField(max_length=16, choices=DATE_MODE_CHOICES, default=DATE_MODE_BOTH)
+    # The work item is a wait on someone outside the organisation (a supplier, a lab, an office): drawn hatched
+    is_external_wait = models.BooleanField(default=False)
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         blank=True,

@@ -100,7 +100,7 @@ describe("APP_RAIL_APPS", () => {
 
   it("registers Initiatives at /:workspaceSlug/initiatives, behind its switch", () => {
     const initiatives = getAppRailApp("initiatives");
-    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "initiatives"]);
+    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "lite", "initiatives"]);
     expect(initiatives.getHref("acme")).toBe("/acme/initiatives/");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/", "acme")).toBe("initiatives");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/abc", "acme")).toBe("initiatives");
@@ -109,6 +109,24 @@ describe("APP_RAIL_APPS", () => {
     const enabled = getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext);
     expect(enabled.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "initiatives"]);
     expect(buildAppRailSwitchCommands(enabled).map((command) => command.keySequence)).toEqual(["g1", "g2"]);
+  });
+
+  it("registers My tasks (Lite) at /:workspaceSlug/my-tasks, behind its switch, for every role", () => {
+    const lite = getAppRailApp("lite");
+    expect(lite.getHref("acme")).toBe("/acme/my-tasks/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks/", "acme")).toBe("lite");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks/board", "acme")).toBe("lite");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks-old/", "acme")).toBe("projects");
+    for (const workspaceRole of [5, 15, 20]) {
+      const on = { ...CONTEXT, features: { ...CONTEXT.features, lite: true }, workspaceRole };
+      expect(getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext).map((app) => app.key)).toEqual<
+        TAppRailAppKey[]
+      >(["projects", "lite"]);
+    }
+    const off = { ...CONTEXT, workspaceRole: 20 };
+    expect(getEnabledAppRailApps(APP_RAIL_APPS, off as TAppRailContext).map((app) => app.key)).toEqual<
+      TAppRailAppKey[]
+    >(["projects"]);
   });
 
   it("uses labels that exist in the English locale", () => {

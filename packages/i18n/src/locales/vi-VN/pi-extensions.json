@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Chuyển sang Dự án",
-      "initiatives": "Chuyển sang Sáng kiến"
+      "initiatives": "Chuyển sang Sáng kiến",
+      "lite": "Chuyển sang Việc của tôi"
     },
     "apps": {
-      "initiatives": "Sáng kiến"
+      "initiatives": "Sáng kiến",
+      "lite": "Việc của tôi"
     }
   },
   "approve": "Phê duyệt",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Các phòng ban nhận vai trò trên mục công việc (chịu trách nhiệm, phê duyệt, tham vấn, được thông báo). Mỗi dự án bật tính năng này trong phần tính năng của mình.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Việc của tôi",
+        "description": "Ứng dụng đơn giản với các mục công việc của mỗi người: việc cần làm ngay, việc đang chờ và việc trễ hạn."
       }
     }
   },
@@ -1098,6 +1104,114 @@
       "url_invalid": "Nhập địa chỉ http hoặc https.",
       "version": "Phiên bản quy trình",
       "version_placeholder": "ví dụ: 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Duyệt",
+    "tool_pin": "Bình luận tại một điểm",
+    "tool_rect": "Đánh dấu vùng",
+    "page_comment": "Bình luận trang",
+    "toolbar": "Công cụ góp ý",
+    "export_xfdf": "Xuất XFDF",
+    "export_pdf": "PDF kèm góp ý",
+    "export_error": "Không thể thực hiện xuất.",
+    "file_suffix": "góp-ý",
+    "hint_pin": "Nhấp vào một vị trí trên trang, rồi viết góp ý.",
+    "hint_rect": "Kéo trên trang để đánh dấu một vùng, rồi viết góp ý.",
+    "read_only": "Đây là phiên bản cũ: các góp ý của phiên bản này chỉ có thể đọc.",
+    "new_remark": "Góp ý mới · trang {page}",
+    "edit_remark": "Sửa góp ý · trang {page}",
+    "body_placeholder": "Mô tả góp ý…",
+    "save": "Lưu góp ý",
+    "cancel": "Hủy",
+    "resolve": "Đánh dấu đã giải quyết",
+    "reopen": "Mở lại",
+    "resolved": "đã giải quyết",
+    "reply": "Trả lời",
+    "reply_placeholder": "Viết câu trả lời…",
+    "send_reply": "Gửi câu trả lời",
+    "edit": "Sửa",
+    "edited": "đã sửa",
+    "delete": "Xóa",
+    "list_heading": "Góp ý trên trang {page} ({count})",
+    "empty": "Trang này chưa có góp ý.",
+    "kind_page": "bình luận trang",
+    "kind_pin": "điểm",
+    "kind_rect": "vùng",
+    "marker_label": "Góp ý của {author}: {body}",
+    "save_error": "Không thể lưu góp ý.",
+    "activity": {
+      "created": "đã thêm một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "replied": "đã trả lời một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "edited": "đã sửa một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "resolved": "đã giải quyết một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "reopened": "đã mở lại một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "deleted": "đã xóa một góp ý trên trang {page} của <document/> (phiên bản {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Biết ngày bắt đầu và kết thúc",
+    "deadline_known": "Biết hạn chót, ngày bắt đầu ước tính",
+    "due_date_missing": "Hãy đặt hạn chót: đó là ngày cố định duy nhất trong chế độ này.",
+    "external_wait": "Chờ bên ngoài",
+    "external_wait_bar": "Đang chờ một bên ngoài",
+    "external_wait_filter": "Đang chờ các bên ngoài",
+    "external_wait_help": "Chờ một bên ngoài tổ chức (nhà cung cấp, phòng thí nghiệm, cơ quan); thời lượng là ước tính",
+    "finish_unknown_help": "Biết ngày bắt đầu, chưa biết ngày kết thúc: thời lượng là ước tính",
+    "help": "Những ngày nào là cố định. Ngày ước tính không chặn các phụ thuộc.",
+    "label": "Chế độ ngày",
+    "latest_start": "Bắt đầu muộn nhất",
+    "latest_start_help": "Ngày bắt đầu muộn nhất vẫn đáp ứng hạn chót của mục công việc này và các mục phụ thuộc vào nó",
+    "misses_due_date": "Các bước trước đẩy mục công việc này quá hạn chót",
+    "relation_warning": "{issue} và {related} không đáp ứng phụ thuộc của chúng; phụ thuộc không bị áp dụng vì ngày kết thúc là ước tính.",
+    "relation_warning_title": "Đã lưu kèm cảnh báo phụ thuộc",
+    "start_known": "Biết ngày bắt đầu, ngày kết thúc ước tính",
+    "start_unknown": "bắt đầu ?",
+    "start_unknown_help": "Chưa biết ngày bắt đầu: công việc phải xong trước hạn chót",
+    "start_unknown_latest": "bắt đầu ? · muộn nhất {date}"
+  },
+  "lite": {
+    "refresh": "Làm mới",
+    "home": {
+      "title": "Hôm nay và tiếp theo",
+      "load_error": "Không thể tải danh sách. Vui lòng thử lại sau.",
+      "truncated": "Đang hiển thị {shown} mục đầu tiên.",
+      "empty": {
+        "title": "Hiện chưa có gì cho bạn",
+        "description": "Các mục công việc đang mở được giao cho bạn sẽ hiển thị ở đây."
+      },
+      "sections": {
+        "now": {
+          "title": "Làm ngay",
+          "empty": "Không có gì bạn có thể bắt đầu ngay."
+        },
+        "waiting_on_others": {
+          "title": "Đang chờ người khác",
+          "empty": "Không mục công việc nào của bạn đang chờ người khác."
+        },
+        "waiting_on_me": {
+          "title": "Có người đang chờ tôi",
+          "empty": "Không ai đang chờ công việc của bạn."
+        },
+        "to_approve": {
+          "title": "Cần phê duyệt",
+          "empty": "Không có gì cần phê duyệt."
+        },
+        "overdue": {
+          "title": "Trễ hạn",
+          "empty": "Không có gì trễ hạn."
+        }
+      }
+    },
+    "row": {
+      "starts": "Bắt đầu {date}",
+      "due": "Hạn chót {date}",
+      "planned_finish": "Đã qua ngày kết thúc dự kiến {date}",
+      "waits_for": "Chờ",
+      "finish_waits_for": "Kết thúc chờ",
+      "held_up_by_mine": "Bị giữ lại bởi mục của bạn",
+      "for_person": "Giao cho {name}",
+      "hidden_links": "{count, plural, one {và # mục công việc bạn không thể xem} other {và # mục công việc bạn không thể xem}}"
     }
   }
 }

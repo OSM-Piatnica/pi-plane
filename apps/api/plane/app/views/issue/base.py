@@ -78,7 +78,7 @@ from plane.utils.host import base_host
 from plane.utils.serializers import writable_data
 from plane.utils.issue_filters import issue_filters
 from plane.utils.issue_reschedule import apply_shifts, decide_for_batch
-from plane.utils.issue_timeline_relation_validation import validate_issue_dates_batch
+from plane.utils.issue_timeline_relation_validation import RelationWarnings, validate_issue_dates_batch
 from plane.utils.order_queryset import order_issue_queryset
 from plane.utils.paginator import GroupedOffsetPaginator, SubGroupedOffsetPaginator
 from plane.utils.timezone_converter import user_timezone_converter
@@ -203,6 +203,8 @@ class IssueListEndpoint(BaseAPIView):
                 "finish_date",
                 "dates_initialized",
                 "due_date_at_completion",
+                "date_mode",
+                "is_external_wait",
                 "duration",
                 "sequence_id",
                 "project_id",
@@ -485,6 +487,8 @@ class IssueViewSet(BaseViewSet):
                     "finish_date",
                     "dates_initialized",
                     "due_date_at_completion",
+                    "date_mode",
+                    "is_external_wait",
                     "duration",
                     "sequence_id",
                     "project_id",
@@ -771,8 +775,13 @@ class IssueViewSet(BaseViewSet):
                 )
             # A defaulted paired date is reported so the client can say so (and offer Undo).
             date_notices = getattr(serializer, "date_notices", [])
-            if date_notices:
-                return Response({"date_notices": date_notices}, status=status.HTTP_200_OK)
+            # Relations broken only through an estimated finish were saved: the client warns about them.
+            relation_warnings = getattr(serializer, "relation_warnings", [])
+            if date_notices or relation_warnings:
+                body = {"date_notices": date_notices}
+                if relation_warnings:
+                    body["relation_warnings"] = relation_warnings
+                return Response(body, status=status.HTTP_200_OK)
             return Response(status=status.HTTP_204_NO_CONTENT)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -936,6 +945,8 @@ class IssuePaginatedViewSet(BaseViewSet):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "project_id",
@@ -1226,7 +1237,8 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
 
         # The whole batch is validated against its own proposed state, so dragging two linked
         # work items at once is not rejected because one of them still sees a stale neighbour.
-        timeline_error = validate_issue_dates_batch(updates, issues_dict)
+        relation_warnings = RelationWarnings()
+        timeline_error = validate_issue_dates_batch(updates, issues_dict, relation_warnings)
         # Work items that come too early for what depends on them can be moved along, and sub-work items can
         # follow their parents, once the person agrees
         decision = decide_for_batch(updates, issues_dict, request.user, timeline_error, request.data)
@@ -1335,7 +1347,11 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
             if reschedule_plan:
                 apply_shifts(reschedule_plan, request.user.id)
 
-        return Response({"message": "Issues updated successfully"}, status=status.HTTP_200_OK)
+        body = {"message": "Issues updated successfully"}
+        # Relations broken only through an estimated finish (date mode `start_known`) were saved: the client warns
+        if relation_warnings:
+            body["relation_warnings"] = relation_warnings.payload()
+        return Response(body, status=status.HTTP_200_OK)
 
 
 class IssueMetaEndpoint(BaseAPIView):
