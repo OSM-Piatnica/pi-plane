@@ -1084,6 +1084,27 @@
     "zoom_level_fit": "Fit · {scale, number, percent}",
     "zoom_out": "Zoom out"
   },
+  "date_modes": {
+    "both": "Start and finish known",
+    "deadline_known": "Due date known, start estimated",
+    "due_date_missing": "Set a due date: it is the only firm date in this mode.",
+    "external_wait": "External wait",
+    "external_wait_bar": "Waiting on an external party",
+    "external_wait_filter": "Waiting on external parties",
+    "external_wait_help": "Waiting on a party outside the organisation (a supplier, a lab, an office); the duration is an estimate",
+    "finish_unknown_help": "Start known, finish unknown: the duration is an estimate",
+    "help": "Which dates are firm. Estimated dates do not block dependencies.",
+    "label": "Date mode",
+    "latest_start": "Latest start",
+    "latest_start_help": "Latest start that still meets the due date of this work item and of those depending on it",
+    "misses_due_date": "What comes before pushes this work item past its due date",
+    "relation_warning": "{issue} and {related} do not meet their dependency; it is not enforced because the finish is an estimate.",
+    "relation_warning_title": "Saved with a dependency warning",
+    "start_known": "Start known, finish estimated",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start unknown: the work must be done by the due date",
+    "start_unknown_latest": "start ? · latest {date}"
+  },
   "lite": {
     "refresh": "Refresh",
     "home": {

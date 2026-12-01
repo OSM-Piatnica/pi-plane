@@ -1084,6 +1084,27 @@
     "zoom_level_fit": "Ajustar · {scale, number, percent}",
     "zoom_out": "Alejar"
   },
+  "date_modes": {
+    "both": "Inicio y fin conocidos",
+    "deadline_known": "Fecha límite conocida, inicio estimado",
+    "due_date_missing": "Establezca una fecha límite: es la única fecha firme en este modo.",
+    "external_wait": "Espera externa",
+    "external_wait_bar": "En espera de una parte externa",
+    "external_wait_filter": "En espera de partes externas",
+    "external_wait_help": "Espera de una parte ajena a la organización (proveedor, laboratorio, organismo); la duración es una estimación",
+    "finish_unknown_help": "Inicio conocido, fin desconocido: la duración es una estimación",
+    "help": "Qué fechas son firmes. Las fechas estimadas no bloquean las dependencias.",
+    "label": "Modo de fechas",
+    "latest_start": "Inicio más tardío",
+    "latest_start_help": "Inicio más tardío que aún cumple la fecha límite de este elemento de trabajo y de los que dependen de él",
+    "misses_due_date": "Lo anterior empuja este elemento de trabajo más allá de su fecha límite",
+    "relation_warning": "{issue} y {related} no cumplen su dependencia; no se aplica porque el fin es una estimación.",
+    "relation_warning_title": "Guardado con una advertencia de dependencia",
+    "start_known": "Inicio conocido, fin estimado",
+    "start_unknown": "inicio ?",
+    "start_unknown_help": "Inicio desconocido: el trabajo debe terminar en la fecha límite",
+    "start_unknown_latest": "inicio ? · a más tardar {date}"
+  },
   "lite": {
     "refresh": "Actualizar",
     "home": {

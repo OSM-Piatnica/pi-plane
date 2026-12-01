@@ -1084,6 +1084,27 @@
     "zoom_level_fit": "Ajuster · {scale, number, percent}",
     "zoom_out": "Zoom arrière"
   },
+  "date_modes": {
+    "both": "Début et fin connus",
+    "deadline_known": "Échéance connue, début estimé",
+    "due_date_missing": "Définissez une échéance : c’est la seule date ferme dans ce mode.",
+    "external_wait": "Attente externe",
+    "external_wait_bar": "En attente d’un tiers externe",
+    "external_wait_filter": "En attente de tiers externes",
+    "external_wait_help": "Attente d’un tiers extérieur à l’organisation (fournisseur, laboratoire, administration) ; la durée est une estimation",
+    "finish_unknown_help": "Début connu, fin inconnue : la durée est une estimation",
+    "help": "Quelles dates sont fermes. Les dates estimées ne bloquent pas les dépendances.",
+    "label": "Mode de dates",
+    "latest_start": "Début au plus tard",
+    "latest_start_help": "Début le plus tardif qui respecte encore l’échéance de cet élément de travail et de ceux qui en dépendent",
+    "misses_due_date": "Ce qui précède repousse cet élément de travail au-delà de son échéance",
+    "relation_warning": "{issue} et {related} ne respectent pas leur dépendance ; elle n’est pas imposée car la fin est une estimation.",
+    "relation_warning_title": "Enregistré avec un avertissement de dépendance",
+    "start_known": "Début connu, fin estimée",
+    "start_unknown": "début ?",
+    "start_unknown_help": "Début inconnu : le travail doit être terminé à l’échéance",
+    "start_unknown_latest": "début ? · au plus tard {date}"
+  },
   "lite": {
     "refresh": "Actualiser",
     "home": {

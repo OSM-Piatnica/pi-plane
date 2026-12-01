@@ -1084,6 +1084,27 @@
     "zoom_level_fit": "Einpassen · {scale, number, percent}",
     "zoom_out": "Verkleinern"
   },
+  "date_modes": {
+    "both": "Start und Ende bekannt",
+    "deadline_known": "Fälligkeitsdatum bekannt, Start geschätzt",
+    "due_date_missing": "Fälligkeitsdatum festlegen: In diesem Modus ist es das einzige feste Datum.",
+    "external_wait": "Externe Wartezeit",
+    "external_wait_bar": "Warten auf eine externe Stelle",
+    "external_wait_filter": "Warten auf externe Stellen",
+    "external_wait_help": "Warten auf eine Stelle außerhalb der Organisation (Lieferant, Labor, Behörde); die Dauer ist geschätzt",
+    "finish_unknown_help": "Start bekannt, Ende unbekannt: die Dauer ist geschätzt",
+    "help": "Welche Daten feststehen. Geschätzte Daten blockieren keine Abhängigkeiten.",
+    "label": "Datumsmodus",
+    "latest_start": "Spätester Start",
+    "latest_start_help": "Spätester Start, mit dem das Fälligkeitsdatum dieses Arbeitselements und der davon abhängigen noch eingehalten wird",
+    "misses_due_date": "Vorangehende Arbeit schiebt dieses Arbeitselement über sein Fälligkeitsdatum",
+    "relation_warning": "{issue} und {related} erfüllen ihre Abhängigkeit nicht; sie wird nicht erzwungen, weil das Ende geschätzt ist.",
+    "relation_warning_title": "Mit einem Abhängigkeitshinweis gespeichert",
+    "start_known": "Start bekannt, Ende geschätzt",
+    "start_unknown": "Start ?",
+    "start_unknown_help": "Start unbekannt: die Arbeit muss bis zum Fälligkeitsdatum erledigt sein",
+    "start_unknown_latest": "Start ? · spätestens {date}"
+  },
   "lite": {
     "refresh": "Aktualisieren",
     "home": {

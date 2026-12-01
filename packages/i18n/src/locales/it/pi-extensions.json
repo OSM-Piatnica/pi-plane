@@ -1084,6 +1084,27 @@
     "zoom_level_fit": "Adatta · {scale, number, percent}",
     "zoom_out": "Riduci"
   },
+  "date_modes": {
+    "both": "Inizio e fine noti",
+    "deadline_known": "Scadenza nota, inizio stimato",
+    "due_date_missing": "Imposti una scadenza: è l’unica data certa in questa modalità.",
+    "external_wait": "Attesa esterna",
+    "external_wait_bar": "In attesa di una parte esterna",
+    "external_wait_filter": "In attesa di parti esterne",
+    "external_wait_help": "Attesa di una parte esterna all’organizzazione (fornitore, laboratorio, ente); la durata è una stima",
+    "finish_unknown_help": "Inizio noto, fine sconosciuta: la durata è una stima",
+    "help": "Quali date sono certe. Le date stimate non bloccano le dipendenze.",
+    "label": "Modalità date",
+    "latest_start": "Inizio più tardivo",
+    "latest_start_help": "Inizio più tardivo che rispetta ancora la scadenza di questo elemento di lavoro e di quelli che ne dipendono",
+    "misses_due_date": "Ciò che precede spinge questo elemento di lavoro oltre la sua scadenza",
+    "relation_warning": "{issue} e {related} non rispettano la loro dipendenza; non viene imposta perché la fine è una stima.",
+    "relation_warning_title": "Salvato con un avviso di dipendenza",
+    "start_known": "Inizio noto, fine stimata",
+    "start_unknown": "inizio ?",
+    "start_unknown_help": "Inizio sconosciuto: il lavoro deve finire entro la scadenza",
+    "start_unknown_latest": "inizio ? · al più tardi {date}"
+  },
   "lite": {
     "refresh": "Aggiorna",
     "home": {

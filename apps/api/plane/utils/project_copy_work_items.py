@@ -237,6 +237,9 @@ def copy_issue_batch(*, sources, target_project, remap, type_ids, properties) ->
                 finish_date_origin=source.finish_date_origin if keep_dates else None,
                 target_date_origin=source.target_date_origin if keep_dates else None,
                 duration=source.duration if keep_dates else None,
+                # which dates are firm, and a wait on someone outside: kept with or without the dates
+                date_mode=source.date_mode,
+                is_external_wait=source.is_external_wait,
                 completed_at=source.completed_at,
                 # `save()` would have derived this; `bulk_create` will not.
                 due_date_at_completion=source.due_date_at_completion,

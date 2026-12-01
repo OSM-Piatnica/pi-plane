@@ -37,6 +37,10 @@ The rules, in short (``docs/critical-path.md`` has them for people):
   ``needed_by``: the latest finish that still lets every open work item downstream meet its due date. A completed or
   cancelled work item stops the chain: its due date, and those beyond it, do not count. It is None when nothing
   counted downstream has a due date. A work item's own due date is not part of its own ``needed_by``.
+* **Latest start for the due dates** (``latest_start_for_due``, SPEC-03): the latest start that still lets the work
+  item finish by its own due date and by its ``needed_by``, keeping its length. The timeline shows it for a work item
+  whose date mode is ``deadline_known`` (``work_item_date_modes``), whose start is only an estimate. None for a
+  completed or cancelled work item, and when neither date is there.
 * **Hierarchy is ignored.** Every dated work item is a node of its own; a parent is not a predecessor of its
   sub-work items and relations of a parent do not pass down to them.
   The analysis also takes a parent with its own dates only, not with the span widened by its sub-work items that the
@@ -278,9 +282,13 @@ def analyse_schedule(items, relations, weekend_days=()):
     critical_ids = []
     for node_id in order:
         node, dates = nodes[node_id], earliest[node_id]
+        latest_start_for_due = None
         if node["is_fixed"]:
             latest_start, latest_finish, total_float = dates["start_date"], dates["finish_date"], None
         else:
+            due_bounds = [bound for bound in (node["due"], needed_by.get(node_id)) if bound is not None]
+            if due_bounds:
+                latest_start_for_due = subtract_working_days(min(due_bounds), node["length"], weekend_days)
             latest_start, latest_finish = latest[node_id]
             total_float = _working_days_between(dates["finish_date"], latest_finish, weekend_days)
         is_critical = total_float is not None and total_float <= 0
@@ -295,6 +303,7 @@ def analyse_schedule(items, relations, weekend_days=()):
             "is_critical": is_critical,
             "is_fixed": node["is_fixed"],
             "needed_by": needed_by.get(node_id),
+            "latest_start_for_due": latest_start_for_due,
         }
 
     # driving relations between critical work items: the successor's earliest date is exactly what the relation asks

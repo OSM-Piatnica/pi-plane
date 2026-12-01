@@ -10,8 +10,8 @@ import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { renderFormattedDate } from "@plane/utils";
 // local imports
-import type { TWorkItemDateNoticeListener } from "./work-item-date-notices";
-import { onWorkItemDateNotice } from "./work-item-date-notices";
+import type { TRelationWarningListener, TWorkItemDateNoticeListener } from "./work-item-date-notices";
+import { onRelationWarnings, onWorkItemDateNotice } from "./work-item-date-notices";
 
 /** Mounted once next to the global `Toast`. */
 export function WorkItemDateNoticeToaster() {
@@ -40,6 +40,21 @@ export function WorkItemDateNoticeToaster() {
       });
     };
     return onWorkItemDateNotice(listener);
+  }, [t]);
+
+  useEffect(() => {
+    const listener: TRelationWarningListener = (warnings) => {
+      setToast({
+        type: "warning",
+        title: t("date_modes.relation_warning_title"),
+        message: warnings
+          .map((warning) =>
+            t("date_modes.relation_warning", { issue: warning.issue_ref, related: warning.related_ref })
+          )
+          .join(" "),
+      });
+    };
+    return onRelationWarnings(listener);
   }, [t]);
 
   return null;
