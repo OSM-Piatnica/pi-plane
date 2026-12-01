@@ -134,7 +134,7 @@ Errors answer `{"error", "error_code"}`: `invalid_kind`, `invalid_page`, `invali
 ## For developers
 
 - Model: `apps/api/plane/db/models/document_annotation.py` (`DocumentAnnotation`), migration
-  `0171_document_annotation`. Rows, not the prototype's XFDF text, so they can be counted and queried.
+  `0172_document_annotation`. Rows, not the prototype's XFDF text, so they can be counted and queried.
 - Rules: `apps/api/plane/utils/document_annotations.py`; views: `apps/api/plane/app/views/document/annotation.py`;
   activity: `annotation_activity` in `apps/api/plane/bgtasks/issue_activities_task.py`.
 - Export logic: `packages/utils/src/annotations/` (tests: `packages/utils/tests/annotations.spec.ts`).

@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Beralih ke Proyek",
-      "initiatives": "Beralih ke Inisiatif"
+      "initiatives": "Beralih ke Inisiatif",
+      "lite": "Beralih ke Tugas saya"
     },
     "apps": {
-      "initiatives": "Inisiatif"
+      "initiatives": "Inisiatif",
+      "lite": "Tugas saya"
     }
   },
   "approve": "Setujui",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Departemen mendapat peran pada item kerja (penanggung jawab, penyetuju, dikonsultasikan, diinformasikan). Setiap proyek mengaktifkannya di fiturnya.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Tugas saya",
+        "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "menandai catatan di halaman {page} pada <document/> (versi {version}) sebagai selesai.",
       "reopened": "membuka kembali catatan di halaman {page} pada <document/> (versi {version}).",
       "deleted": "menghapus catatan di halaman {page} pada <document/> (versi {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Mulai dan selesai diketahui",
+    "deadline_known": "Tenggat diketahui, mulai diperkirakan",
+    "due_date_missing": "Tetapkan tenggat: itu satu-satunya tanggal pasti dalam mode ini.",
+    "external_wait": "Menunggu pihak luar",
+    "external_wait_bar": "Menunggu satu pihak luar",
+    "external_wait_filter": "Menunggu pihak luar",
+    "external_wait_help": "Menunggu pihak di luar organisasi (pemasok, laboratorium, instansi); durasinya perkiraan",
+    "finish_unknown_help": "Mulai diketahui, selesai belum diketahui: durasinya perkiraan",
+    "help": "Tanggal mana yang pasti. Tanggal perkiraan tidak memblokir dependensi.",
+    "label": "Mode tanggal",
+    "latest_start": "Mulai paling lambat",
+    "latest_start_help": "Mulai paling lambat yang masih memenuhi tenggat item kerja ini dan item yang bergantung padanya",
+    "misses_due_date": "Langkah sebelumnya mendorong item kerja ini melewati tenggatnya",
+    "relation_warning": "{issue} dan {related} tidak memenuhi dependensinya; tidak diterapkan karena tanggal selesai adalah perkiraan.",
+    "relation_warning_title": "Disimpan dengan peringatan dependensi",
+    "start_known": "Mulai diketahui, selesai diperkirakan",
+    "start_unknown": "mulai ?",
+    "start_unknown_help": "Mulai belum diketahui: pekerjaan harus selesai sebelum tenggat",
+    "start_unknown_latest": "mulai ? · paling lambat {date}"
+  },
+  "lite": {
+    "refresh": "Muat ulang",
+    "home": {
+      "title": "Hari ini dan berikutnya",
+      "load_error": "Daftar tidak dapat dimuat. Coba lagi nanti.",
+      "truncated": "Menampilkan {shown} pertama.",
+      "empty": {
+        "title": "Belum ada apa pun untuk Anda",
+        "description": "Item kerja terbuka yang ditugaskan kepada Anda muncul di sini."
+      },
+      "sections": {
+        "now": {
+          "title": "Kerjakan sekarang",
+          "empty": "Tidak ada yang dapat Anda mulai sekarang."
+        },
+        "waiting_on_others": {
+          "title": "Menunggu seseorang",
+          "empty": "Tidak ada item kerja Anda yang menunggu orang lain."
+        },
+        "waiting_on_me": {
+          "title": "Seseorang menunggu saya",
+          "empty": "Tidak ada yang menunggu pekerjaan Anda."
+        },
+        "to_approve": {
+          "title": "Perlu disetujui",
+          "empty": "Tidak ada yang perlu disetujui."
+        },
+        "overdue": {
+          "title": "Terlambat",
+          "empty": "Tidak ada yang terlambat."
+        }
+      }
+    },
+    "row": {
+      "starts": "Mulai {date}",
+      "due": "Tenggat {date}",
+      "planned_finish": "Selesai terencana {date} sudah lewat",
+      "waits_for": "Menunggu",
+      "finish_waits_for": "Penyelesaian menunggu",
+      "held_up_by_mine": "Tertahan oleh item Anda",
+      "for_person": "Ditugaskan kepada {name}",
+      "hidden_links": "{count, plural, one {dan # item kerja yang tidak dapat Anda lihat} other {dan # item kerja yang tidak dapat Anda lihat}}"
     }
   }
 }

@@ -35,7 +35,7 @@ catalog:
   pdf-lib: 1.17.1
   react-dom: 19.2.8
   react-is: ^19.2.8
-  react-router: 8.3.0
+  react-router: 8.5.1
   react: 19.2.8
   react-i18next: 16.6.6
   swr: 2.4.2
@@ -112,6 +112,8 @@ overrides:
   "ws@8": 8.22.0
   "ws@7": 7.5.13
   "linkify-it": 5.0.2
+  # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 (Trivy flags it in space and live).
+  cross-spawn: 7.1.0
   "body-parser": 1.20.9
   "js-yaml@4": 4.3.2
   "sanitize-html": 2.18.1

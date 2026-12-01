@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "프로젝트로 전환",
-      "initiatives": "이니셔티브로 전환"
+      "initiatives": "이니셔티브로 전환",
+      "lite": "내 작업으로 전환"
     },
     "apps": {
-      "initiatives": "이니셔티브"
+      "initiatives": "이니셔티브",
+      "lite": "내 작업"
     }
   },
   "approve": "승인",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "부서가 작업 항목에서 역할(실행 책임, 승인, 협의, 통보)을 받습니다. 각 프로젝트가 기능 설정에서 켭니다.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "내 작업",
+        "description": "각자의 작업 항목을 보여 주는 간단한 앱입니다. 지금 할 일, 기다리는 일, 기한이 지난 일을 보여 줍니다."
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "<document/>(버전 {version})의 {page}페이지 주석을 해결됨으로 표시했습니다.",
       "reopened": "<document/>(버전 {version})의 {page}페이지 주석을 다시 열었습니다.",
       "deleted": "<document/>(버전 {version})의 {page}페이지 주석을 삭제했습니다."
+    }
+  },
+  "date_modes": {
+    "both": "시작과 종료 확정",
+    "deadline_known": "기한 확정, 시작 예상",
+    "due_date_missing": "기한을 설정하십시오. 이 모드에서 유일한 확정 날짜입니다.",
+    "external_wait": "외부 대기",
+    "external_wait_bar": "외부 대기 중",
+    "external_wait_filter": "외부 대기 중",
+    "external_wait_help": "조직 외부(공급업체, 연구소, 관공서)를 기다리는 중이며 기간은 예상치입니다",
+    "finish_unknown_help": "시작은 확정, 종료는 미정: 기간은 예상치입니다",
+    "help": "확정된 날짜를 나타냅니다. 예상 날짜는 종속성을 막지 않습니다.",
+    "label": "날짜 모드",
+    "latest_start": "최종 시작일",
+    "latest_start_help": "이 작업 항목과 이에 종속된 항목의 기한을 지킬 수 있는 가장 늦은 시작일",
+    "misses_due_date": "선행 작업 때문에 이 작업 항목이 기한을 넘깁니다",
+    "relation_warning": "{issue}과(와) {related}이(가) 종속성을 충족하지 않습니다. 종료가 예상치이므로 강제되지 않습니다.",
+    "relation_warning_title": "종속성 경고와 함께 저장되었습니다",
+    "start_known": "시작 확정, 종료 예상",
+    "start_unknown": "시작 ?",
+    "start_unknown_help": "시작 미정: 기한까지 작업을 마쳐야 합니다",
+    "start_unknown_latest": "시작 ? · 늦어도 {date}"
+  },
+  "lite": {
+    "refresh": "새로 고침",
+    "home": {
+      "title": "오늘과 다음",
+      "load_error": "목록을 불러올 수 없습니다. 나중에 다시 시도하십시오.",
+      "truncated": "처음 {shown}개를 표시합니다.",
+      "empty": {
+        "title": "지금은 할 일이 없습니다",
+        "description": "나에게 할당된 열린 작업 항목이 여기에 표시됩니다."
+      },
+      "sections": {
+        "now": {
+          "title": "지금 할 일",
+          "empty": "지금 시작할 수 있는 항목이 없습니다."
+        },
+        "waiting_on_others": {
+          "title": "다른 사람을 기다리는 중",
+          "empty": "다른 사람을 기다리는 작업 항목이 없습니다."
+        },
+        "waiting_on_me": {
+          "title": "누군가 나를 기다리는 중",
+          "empty": "내 작업을 기다리는 사람이 없습니다."
+        },
+        "to_approve": {
+          "title": "승인할 항목",
+          "empty": "승인할 항목이 없습니다."
+        },
+        "overdue": {
+          "title": "기한 지남",
+          "empty": "기한이 지난 항목이 없습니다."
+        }
+      }
+    },
+    "row": {
+      "starts": "시작 {date}",
+      "due": "마감 {date}",
+      "planned_finish": "예정 종료일 {date}이 지났습니다",
+      "waits_for": "대기 중:",
+      "finish_waits_for": "종료 대기 중:",
+      "held_up_by_mine": "내 항목이 막고 있음:",
+      "for_person": "담당: {name}",
+      "hidden_links": "{count, plural, one {볼 수 없는 작업 항목 #개 더} other {볼 수 없는 작업 항목 #개 더}}"
     }
   }
 }

@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Overschakelen naar Projecten",
-      "initiatives": "Overschakelen naar Initiatieven"
+      "initiatives": "Overschakelen naar Initiatieven",
+      "lite": "Overschakelen naar Mijn taken"
     },
     "apps": {
-      "initiatives": "Initiatieven"
+      "initiatives": "Initiatieven",
+      "lite": "Mijn taken"
     }
   },
   "approve": "Goedkeuren",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Afdelingen krijgen rollen op werkitems (verantwoordelijk, goedkeurder, geraadpleegd, geïnformeerd). Elk project schakelt het in bij zijn functies.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Mijn taken",
+        "description": "Een eenvoudige app met de eigen werkitems van iedereen: wat nu te doen, wat wacht en wat te laat is."
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "heeft een opmerking op pagina {page} van <document/> (versie {version}) opgelost.",
       "reopened": "heeft een opmerking op pagina {page} van <document/> (versie {version}) heropend.",
       "deleted": "heeft een opmerking op pagina {page} van <document/> (versie {version}) verwijderd."
+    }
+  },
+  "date_modes": {
+    "both": "Start en einde bekend",
+    "deadline_known": "Vervaldatum bekend, start geschat",
+    "due_date_missing": "Stel een vervaldatum in: in deze modus is dat de enige vaste datum.",
+    "external_wait": "Extern wachten",
+    "external_wait_bar": "Wacht op een externe partij",
+    "external_wait_filter": "Wacht op externe partijen",
+    "external_wait_help": "Wachten op een partij buiten de organisatie (leverancier, lab, instantie); de duur is een schatting",
+    "finish_unknown_help": "Start bekend, einde onbekend: de duur is een schatting",
+    "help": "Welke datums vaststaan. Geschatte datums blokkeren geen afhankelijkheden.",
+    "label": "Datummodus",
+    "latest_start": "Uiterste start",
+    "latest_start_help": "Uiterste start waarmee de vervaldatum van dit werkitem en van de items die ervan afhangen nog wordt gehaald",
+    "misses_due_date": "Wat ervoor komt duwt dit werkitem voorbij zijn vervaldatum",
+    "relation_warning": "{issue} en {related} voldoen niet aan hun afhankelijkheid; die wordt niet afgedwongen omdat het einde een schatting is.",
+    "relation_warning_title": "Opgeslagen met een waarschuwing over een afhankelijkheid",
+    "start_known": "Start bekend, einde geschat",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start onbekend: het werk moet op de vervaldatum klaar zijn",
+    "start_unknown_latest": "start ? · uiterlijk {date}"
+  },
+  "lite": {
+    "refresh": "Vernieuwen",
+    "home": {
+      "title": "Vandaag en hierna",
+      "load_error": "De lijsten konden niet worden geladen. Probeer het later opnieuw.",
+      "truncated": "De eerste {shown} worden getoond.",
+      "empty": {
+        "title": "Op dit moment niets voor u",
+        "description": "Open werkitems die aan u zijn toegewezen, verschijnen hier."
+      },
+      "sections": {
+        "now": {
+          "title": "Nu te doen",
+          "empty": "Niets wat u nu kunt beginnen."
+        },
+        "waiting_on_others": {
+          "title": "Wacht op iemand",
+          "empty": "Geen van uw werkitems wacht op iemand anders."
+        },
+        "waiting_on_me": {
+          "title": "Iemand wacht op mij",
+          "empty": "Niemand wacht op uw werk."
+        },
+        "to_approve": {
+          "title": "Goed te keuren",
+          "empty": "Niets goed te keuren."
+        },
+        "overdue": {
+          "title": "Te laat",
+          "empty": "Niets is te laat."
+        }
+      }
+    },
+    "row": {
+      "starts": "Begint op {date}",
+      "due": "Vervalt op {date}",
+      "planned_finish": "Gepland einde {date} is verstreken",
+      "waits_for": "Wacht op",
+      "finish_waits_for": "Einde wacht op",
+      "held_up_by_mine": "Opgehouden door uw item",
+      "for_person": "Toegewezen aan {name}",
+      "hidden_links": "{count, plural, one {en # werkitem dat u niet kunt zien} other {en # werkitems die u niet kunt zien}}"
     }
   }
 }

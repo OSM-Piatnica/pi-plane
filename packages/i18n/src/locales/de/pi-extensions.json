@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Zu Projekte wechseln",
-      "initiatives": "Zu Initiativen wechseln"
+      "initiatives": "Zu Initiativen wechseln",
+      "lite": "Zu Meine Aufgaben wechseln"
     },
     "apps": {
-      "initiatives": "Initiativen"
+      "initiatives": "Initiativen",
+      "lite": "Meine Aufgaben"
     }
   },
   "approve": "Genehmigen",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Abteilungen erhalten Rollen an Arbeitselementen (verantwortlich, genehmigend, konsultiert, informiert). Jedes Projekt schaltet es in seinen Funktionen ein.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "Meine Aufgaben",
+        "description": "Eine einfache App mit den eigenen Arbeitselementen jeder Person: was jetzt zu tun ist, was wartet und was überfällig ist."
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "hat eine Anmerkung auf Seite {page} von <document/> (Version {version}) als erledigt markiert.",
       "reopened": "hat eine Anmerkung auf Seite {page} von <document/> (Version {version}) wieder geöffnet.",
       "deleted": "hat eine Anmerkung auf Seite {page} von <document/> (Version {version}) entfernt."
+    }
+  },
+  "date_modes": {
+    "both": "Start und Ende bekannt",
+    "deadline_known": "Fälligkeitsdatum bekannt, Start geschätzt",
+    "due_date_missing": "Fälligkeitsdatum festlegen: In diesem Modus ist es das einzige feste Datum.",
+    "external_wait": "Externe Wartezeit",
+    "external_wait_bar": "Warten auf eine externe Stelle",
+    "external_wait_filter": "Warten auf externe Stellen",
+    "external_wait_help": "Warten auf eine Stelle außerhalb der Organisation (Lieferant, Labor, Behörde); die Dauer ist geschätzt",
+    "finish_unknown_help": "Start bekannt, Ende unbekannt: die Dauer ist geschätzt",
+    "help": "Welche Daten feststehen. Geschätzte Daten blockieren keine Abhängigkeiten.",
+    "label": "Datumsmodus",
+    "latest_start": "Spätester Start",
+    "latest_start_help": "Spätester Start, mit dem das Fälligkeitsdatum dieses Arbeitselements und der davon abhängigen noch eingehalten wird",
+    "misses_due_date": "Vorangehende Arbeit schiebt dieses Arbeitselement über sein Fälligkeitsdatum",
+    "relation_warning": "{issue} und {related} erfüllen ihre Abhängigkeit nicht; sie wird nicht erzwungen, weil das Ende geschätzt ist.",
+    "relation_warning_title": "Mit einem Abhängigkeitshinweis gespeichert",
+    "start_known": "Start bekannt, Ende geschätzt",
+    "start_unknown": "Start ?",
+    "start_unknown_help": "Start unbekannt: die Arbeit muss bis zum Fälligkeitsdatum erledigt sein",
+    "start_unknown_latest": "Start ? · spätestens {date}"
+  },
+  "lite": {
+    "refresh": "Aktualisieren",
+    "home": {
+      "title": "Heute und als Nächstes",
+      "load_error": "Die Listen konnten nicht geladen werden. Versuchen Sie es später erneut.",
+      "truncated": "Die ersten {shown} werden angezeigt.",
+      "empty": {
+        "title": "Im Moment nichts für Sie",
+        "description": "Hier erscheinen offene Arbeitselemente, die Ihnen zugewiesen sind."
+      },
+      "sections": {
+        "now": {
+          "title": "Jetzt zu tun",
+          "empty": "Nichts, was Sie jetzt beginnen können."
+        },
+        "waiting_on_others": {
+          "title": "Wartet auf jemanden",
+          "empty": "Keines Ihrer Arbeitselemente wartet auf jemand anderen."
+        },
+        "waiting_on_me": {
+          "title": "Jemand wartet auf mich",
+          "empty": "Niemand wartet auf Ihre Arbeit."
+        },
+        "to_approve": {
+          "title": "Zu genehmigen",
+          "empty": "Nichts zu genehmigen."
+        },
+        "overdue": {
+          "title": "Überfällig",
+          "empty": "Nichts ist überfällig."
+        }
+      }
+    },
+    "row": {
+      "starts": "Beginnt am {date}",
+      "due": "Fällig am {date}",
+      "planned_finish": "Geplantes Ende {date} ist überschritten",
+      "waits_for": "Wartet auf",
+      "finish_waits_for": "Ende wartet auf",
+      "held_up_by_mine": "Aufgehalten durch Ihr Element",
+      "for_person": "Zugewiesen an {name}",
+      "hidden_links": "{count, plural, one {und # Arbeitselement, das Sie nicht sehen können} other {und # Arbeitselemente, die Sie nicht sehen können}}"
     }
   }
 }

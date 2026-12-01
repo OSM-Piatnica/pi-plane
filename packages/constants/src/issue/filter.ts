@@ -126,6 +126,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   profile_issues: {
     filters: [
       "priority",
+      "is_external_wait",
       "state_group",
       "label_id",
       "group_assignee_id",
@@ -203,6 +204,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   archived_issues: {
     filters: [
       "priority",
+      "is_external_wait",
       "state_group",
       "state_id",
       "cycle_id",
@@ -259,6 +261,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   my_issues: {
     filters: [
       "priority",
+      "is_external_wait",
       "state_group",
       "label_id",
       "assignee_id",
@@ -324,6 +327,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
     filters: [
       "priority",
       "is_critical",
+      "is_external_wait",
       "state_group",
       "state_id",
       "cycle_id",

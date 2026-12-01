@@ -181,6 +181,14 @@ from .project.baseline import (
 )
 from .issue.worklog import IssueWorkLogDetailEndpoint, IssueWorkLogsEndpoint
 from .issue.raci import IssueRaciEndpoint, IssueRaciNotificationPreviewEndpoint, ProjectRaciWarningsEndpoint
+from .issue.approval import (
+    ApprovalCorrectionsEndpoint,
+    ApprovalEndpoint,
+    ApprovalEventsEndpoint,
+    ApprovalStepApproveEndpoint,
+    ApprovalVersionEndpoint,
+    ApprovalWorkflowEndpoint,
+)
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,

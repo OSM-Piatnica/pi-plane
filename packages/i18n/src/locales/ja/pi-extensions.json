@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "プロジェクトに切り替え",
-      "initiatives": "イニシアチブに切り替え"
+      "initiatives": "イニシアチブに切り替え",
+      "lite": "マイタスクに切り替え"
     },
     "apps": {
-      "initiatives": "イニシアチブ"
+      "initiatives": "イニシアチブ",
+      "lite": "マイタスク"
     }
   },
   "approve": "承認",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "部署に作業項目での役割（実行責任、承認、相談、報告）を割り当てます。各プロジェクトが機能設定で有効にします。",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "マイタスク",
+        "description": "各自の作業項目をまとめたシンプルなアプリです。今やること、待っていること、期限切れのものを表示します。"
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "<document/>（バージョン {version}）の {page} ページの注釈を解決済みにしました。",
       "reopened": "<document/>（バージョン {version}）の {page} ページの注釈を再オープンしました。",
       "deleted": "<document/>（バージョン {version}）の {page} ページの注釈を削除しました。"
+    }
+  },
+  "date_modes": {
+    "both": "開始と終了が確定",
+    "deadline_known": "期日が確定、開始は見積もり",
+    "due_date_missing": "期日を設定してください。このモードで唯一の確定日です。",
+    "external_wait": "外部待ち",
+    "external_wait_bar": "外部の相手を待っています",
+    "external_wait_filter": "外部の相手を待っている",
+    "external_wait_help": "組織外の相手（サプライヤー、検査機関、官公庁）を待っています。期間は見積もりです",
+    "finish_unknown_help": "開始は確定、終了は未定：期間は見積もりです",
+    "help": "どの日付が確定かを示します。見積もりの日付は依存関係をブロックしません。",
+    "label": "日付モード",
+    "latest_start": "最遅開始",
+    "latest_start_help": "この作業項目と、それに依存する作業項目の期日をまだ守れる最も遅い開始日",
+    "misses_due_date": "先行する作業により、この作業項目が期日を過ぎます",
+    "relation_warning": "{issue} と {related} は依存関係を満たしていません。終了が見積もりのため、強制されません。",
+    "relation_warning_title": "依存関係の警告付きで保存しました",
+    "start_known": "開始が確定、終了は見積もり",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始は未定：期日までに作業を終える必要があります",
+    "start_unknown_latest": "開始 ? · 遅くとも {date}"
+  },
+  "lite": {
+    "refresh": "更新",
+    "home": {
+      "title": "今日とこれから",
+      "load_error": "リストを読み込めませんでした。後でもう一度お試しください。",
+      "truncated": "最初の {shown} 件を表示しています。",
+      "empty": {
+        "title": "今は何もありません",
+        "description": "あなたに割り当てられた未完了の作業項目がここに表示されます。"
+      },
+      "sections": {
+        "now": {
+          "title": "今やること",
+          "empty": "今すぐ開始できるものはありません。"
+        },
+        "waiting_on_others": {
+          "title": "他の人を待っている",
+          "empty": "他の人を待っている作業項目はありません。"
+        },
+        "waiting_on_me": {
+          "title": "他の人が私を待っている",
+          "empty": "あなたの作業を待っている人はいません。"
+        },
+        "to_approve": {
+          "title": "承認待ち",
+          "empty": "承認するものはありません。"
+        },
+        "overdue": {
+          "title": "期限切れ",
+          "empty": "期限切れのものはありません。"
+        }
+      }
+    },
+    "row": {
+      "starts": "開始 {date}",
+      "due": "期日 {date}",
+      "planned_finish": "予定終了日 {date} を過ぎています",
+      "waits_for": "待機中：",
+      "finish_waits_for": "終了の待機中：",
+      "held_up_by_mine": "あなたの作業項目が止めています：",
+      "for_person": "担当：{name}",
+      "hidden_links": "{count, plural, one {他に表示できない作業項目が # 件} other {他に表示できない作業項目が # 件}}"
     }
   }
 }

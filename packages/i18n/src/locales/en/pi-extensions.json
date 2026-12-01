@@ -13,10 +13,12 @@
     },
     "switch_to": {
       "projects": "Switch to Projects",
-      "initiatives": "Switch to Initiatives"
+      "initiatives": "Switch to Initiatives",
+      "lite": "Switch to My tasks"
     },
     "apps": {
-      "initiatives": "Initiatives"
+      "initiatives": "Initiatives",
+      "lite": "My tasks"
     }
   },
   "approve": "Approve",
@@ -339,6 +341,10 @@
       "raci": {
         "description": "Departments get roles on work items (responsible, approver, consulted, informed). Each project switches it on in its features.",
         "title": "RACI"
+      },
+      "lite": {
+        "title": "My tasks",
+        "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
       }
     }
   },
@@ -1119,6 +1125,71 @@
       "resolved": "resolved a remark on page {page} of <document/> (version {version}).",
       "reopened": "reopened a remark on page {page} of <document/> (version {version}).",
       "deleted": "removed a remark on page {page} of <document/> (version {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Start and finish known",
+    "deadline_known": "Due date known, start estimated",
+    "due_date_missing": "Set a due date: it is the only firm date in this mode.",
+    "external_wait": "External wait",
+    "external_wait_bar": "Waiting on an external party",
+    "external_wait_filter": "Waiting on external parties",
+    "external_wait_help": "Waiting on a party outside the organisation (a supplier, a lab, an office); the duration is an estimate",
+    "finish_unknown_help": "Start known, finish unknown: the duration is an estimate",
+    "help": "Which dates are firm. Estimated dates do not block dependencies.",
+    "label": "Date mode",
+    "latest_start": "Latest start",
+    "latest_start_help": "Latest start that still meets the due date of this work item and of those depending on it",
+    "misses_due_date": "What comes before pushes this work item past its due date",
+    "relation_warning": "{issue} and {related} do not meet their dependency; it is not enforced because the finish is an estimate.",
+    "relation_warning_title": "Saved with a dependency warning",
+    "start_known": "Start known, finish estimated",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start unknown: the work must be done by the due date",
+    "start_unknown_latest": "start ? · latest {date}"
+  },
+  "lite": {
+    "refresh": "Refresh",
+    "home": {
+      "title": "Today and next",
+      "load_error": "The lists could not be loaded. Try again later.",
+      "truncated": "Showing the first {shown}.",
+      "empty": {
+        "title": "Nothing for you right now",
+        "description": "Open work items assigned to you appear here."
+      },
+      "sections": {
+        "now": {
+          "title": "To do now",
+          "empty": "Nothing you can start right now."
+        },
+        "waiting_on_others": {
+          "title": "Waiting on someone",
+          "empty": "None of your work items is waiting on someone else."
+        },
+        "waiting_on_me": {
+          "title": "Someone is waiting on me",
+          "empty": "Nobody is waiting on your work."
+        },
+        "to_approve": {
+          "title": "To approve",
+          "empty": "Nothing to approve."
+        },
+        "overdue": {
+          "title": "Overdue",
+          "empty": "Nothing is overdue."
+        }
+      }
+    },
+    "row": {
+      "starts": "Starts {date}",
+      "due": "Due {date}",
+      "planned_finish": "Planned finish {date} has passed",
+      "waits_for": "Waits for",
+      "finish_waits_for": "Finish waits for",
+      "held_up_by_mine": "Held up by your",
+      "for_person": "Assigned to {name}",
+      "hidden_links": "{count, plural, one {and # work item you cannot see} other {and # work items you cannot see}}"
     }
   }
 }

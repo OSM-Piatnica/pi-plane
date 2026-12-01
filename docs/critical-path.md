@@ -42,6 +42,8 @@ Days are working days of the project, counted like everywhere else (see [working
 | Parents and sub-work items                    | The hierarchy is ignored. Every dated work item counts on its own; a parent is not a predecessor of its sub-work items and its dependencies do not pass down to them. A parent with dates of its own that span its sub-work items is analysed as one more work item.                                                                                                                                                                                                               |
 | Circles                                       | Work items that depend on each other in a circle are reported (`cycles`). The dependencies inside the circle are left out; those into and out of it still count.                                                                                                                                                                                                                                                                                                                   |
 
+**Latest start for the due dates** (`latest_start_for_due`): the latest start that still meets a work item's own due date and its "needed by", keeping its length; shown for a work item whose due date is its firm date (see [date-modes.md](date-modes.md)).
+
 A gap between two linked work items is float for the earlier one. Example: B is blocked by A, A finishes on Wednesday and B is planned for the following Monday. A can slip by two working days (Thursday and Friday) before B has to move, so A is not critical even when B is.
 
 ## Limits

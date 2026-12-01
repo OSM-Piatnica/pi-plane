@@ -27,6 +27,15 @@ const APP_RAIL_APP_DEFINITIONS: { [TKey in TAppRailAppKey]: TAppRailApp & { key:
     getHref: (workspaceSlug) => `/${workspaceSlug}/`,
     isEnabled: () => true,
   },
+  lite: {
+    key: "lite",
+    i18n_label: "app_rail.apps.lite",
+    i18n_switch_label: "app_rail.switch_to.lite",
+    routeSegments: ["my-tasks"],
+    getHref: (workspaceSlug) => `/${workspaceSlug}/my-tasks/`,
+    // a workspace admin switches it on; every role may use it, guests included (`docs/lite.md`)
+    isEnabled: ({ features, workspaceRole }) => features.lite && workspaceRole !== undefined,
+  },
   initiatives: {
     key: "initiatives",
     i18n_label: "app_rail.apps.initiatives",

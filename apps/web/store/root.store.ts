@@ -42,6 +42,8 @@ import type { IProjectInboxStore } from "./inbox/project-inbox.store";
 import { ProjectInboxStore } from "./inbox/project-inbox.store";
 import type { IInitiativeStore } from "./initiative.store";
 import { InitiativeStore } from "./initiative.store";
+import type { ILiteStore } from "./lite.store";
+import { LiteStore } from "./lite.store";
 import type { IInstanceStore } from "./instance.store";
 import { InstanceStore } from "./instance.store";
 import type { IIssueRootStore } from "./issue/root.store";
@@ -115,6 +117,7 @@ export class RootStore {
   powerK: IPowerKStore;
   initiative: IInitiativeStore;
   documentAnnotation: IDocumentAnnotationStore;
+  lite: ILiteStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -151,6 +154,7 @@ export class RootStore {
     this.scheduleAnalysis = new ScheduleAnalysisStore();
     this.initiative = new InitiativeStore();
     this.documentAnnotation = new DocumentAnnotationStore();
+    this.lite = new LiteStore();
   }
 
   resetOnSignOut() {
@@ -188,5 +192,6 @@ export class RootStore {
     this.scheduleAnalysis = new ScheduleAnalysisStore();
     this.initiative = new InitiativeStore();
     this.documentAnnotation = new DocumentAnnotationStore();
+    this.lite = new LiteStore();
   }
 }

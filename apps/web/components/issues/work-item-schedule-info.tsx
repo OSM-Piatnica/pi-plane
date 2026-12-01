@@ -5,13 +5,15 @@
  */
 
 import { observer } from "mobx-react";
-import { CalendarClock, Hourglass } from "lucide-react";
+import { CalendarClock, CalendarX, Hourglass } from "lucide-react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import type { TIssue, TScheduleAnalysisItem } from "@plane/types";
 import { cn, renderFormattedDate } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
+// helpers
+import { getDateModeHints } from "@/helpers/work-item-date-mode.helper";
 // hooks
 import { useFreshScheduleAnalysisItem } from "@/hooks/use-fresh-schedule-analysis-item";
 
@@ -20,8 +22,16 @@ type Props = {
   projectId: string;
 };
 
-const ScheduleInfoRows = observer(function ScheduleInfoRows({ item }: { item: TScheduleAnalysisItem }) {
+const ScheduleInfoRows = observer(function ScheduleInfoRows({
+  item,
+  issue,
+}: {
+  item: TScheduleAnalysisItem;
+  issue: TIssue;
+}) {
   const { t } = useTranslation();
+  // a work item whose due date is the firm date (date mode "deadline_known") shows the latest start that meets it
+  const hints = getDateModeHints(issue, item);
   const isCritical = item.is_critical;
   // dates are ISO "YYYY-MM-DD" strings, so they compare as text
   const isNeededByMissed = !!item.needed_by && item.earliest_finish > item.needed_by;
@@ -50,6 +60,17 @@ const ScheduleInfoRows = observer(function ScheduleInfoRows({ item }: { item: TS
           </span>
         </SidebarPropertyListItem>
       )}
+      {hints.latestStart && (
+        <SidebarPropertyListItem icon={CalendarX} label={t("date_modes.latest_start")}>
+          <span
+            className={cn("px-2 text-body-xs-regular", hints.missesDueDate ? "text-danger-primary" : "text-secondary")}
+            title={hints.missesDueDate ? t("date_modes.misses_due_date") : t("date_modes.latest_start_help")}
+            data-testid="work-item-latest-start"
+          >
+            {renderFormattedDate(hints.latestStart)}
+          </span>
+        </SidebarPropertyListItem>
+      )}
     </>
   );
 });
@@ -63,5 +84,5 @@ export const WorkItemScheduleInfo = observer(function WorkItemScheduleInfo(props
   const { issue, projectId } = props;
   const item = useFreshScheduleAnalysisItem(issue, { refreshProjectId: projectId });
   if (!item || item.is_fixed || item.total_float === null) return null;
-  return <ScheduleInfoRows item={item} />;
+  return <ScheduleInfoRows item={item} issue={issue} />;
 });

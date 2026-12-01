@@ -36,7 +36,8 @@ import { getBucketContext } from "@/helpers/date-bucket-today";
 import { getRescheduleMoves, getRescheduleOffer } from "@/helpers/reschedule";
 import type { TPairedDateNotice } from "@plane/utils";
 // lib
-import { emitWorkItemDateNotice } from "@/lib/work-item-date-notices";
+import { getRelationWarnings } from "@/helpers/work-item-date-mode.helper";
+import { emitRelationWarnings, emitWorkItemDateNotice } from "@/lib/work-item-date-notices";
 import { workItemSortWithOrderByExtended } from "@/store/issue/helpers/base-issue.store";
 // services
 import { CycleService } from "@/services/cycle.service";
@@ -663,6 +664,9 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
         { ...options, offerSubItems }
       );
 
+      // relations broken only through an estimated finish were saved with a warning
+      emitRelationWarnings(getRelationWarnings(response));
+
       if (initializePairedDate) {
         await this.reconcileDefaultedDates(workspaceSlug, projectId, issueId, issueBeforeUpdate, data, response);
       }
@@ -1015,7 +1019,11 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
       });
 
       try {
-        await this.issueService.updateIssueDates(workspaceSlug, projectId, updates, { offerSubItems: true });
+        const response = await this.issueService.updateIssueDates(workspaceSlug, projectId, updates, {
+          offerSubItems: true,
+        });
+        // relations broken only through an estimated finish were saved with a warning
+        emitRelationWarnings(getRelationWarnings(response));
       } catch (error) {
         // Dates that come too early for what depends on them, or sub-work items that can follow: move those along,
         // if the person agrees
@@ -1032,10 +1040,11 @@ export abstract class BaseIssuesStore implements IBaseIssuesStore {
           });
           return false;
         }
-        await this.issueService.updateIssueDates(workspaceSlug, projectId, updates, {
+        const response = await this.issueService.updateIssueDates(workspaceSlug, projectId, updates, {
           shiftDependents: true,
           moveSubItems,
         });
+        emitRelationWarnings(getRelationWarnings(response));
         await this.syncShiftedWorkItems(getRescheduleMoves(offer, moveSubItems));
       }
       return true;
