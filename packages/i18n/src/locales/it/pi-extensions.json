@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Bloccato dal Suo elemento",
       "for_person": "Assegnato a {name}",
       "hidden_links": "{count, plural, one {e # elemento di lavoro che non può vedere} many {e # elementi di lavoro che non può vedere} other {e # elementi di lavoro che non può vedere}}"
+    },
+    "board": {
+      "title": "Bacheca",
+      "columns": {
+        "todo": "Da fare",
+        "in_progress": "In corso",
+        "done": "Fatto"
+      },
+      "empty_column": "Niente qui",
+      "done_hint": "{count, plural, one {Completati nell’ultimo # giorno} many {Completati negli ultimi # giorni} other {Completati negli ultimi # giorni}}",
+      "truncated": "Sono mostrati i primi {shown} elementi di lavoro.",
+      "move_to": "Sposta in {column}",
+      "no_state": "Questo progetto non ha uno stato per «{column}».",
+      "move_error": "Impossibile spostare l’elemento di lavoro."
+    },
+    "quick_add": {
+      "title": "Aggiunta rapida",
+      "name": "Nome",
+      "name_placeholder": "Nuovo elemento di lavoro",
+      "project": "Progetto",
+      "due_date": "Scadenza",
+      "after": "Dopo l’attività",
+      "after_none": "Nessuna attività precedente",
+      "submit": "Aggiungi",
+      "created": "Elemento di lavoro aggiunto.",
+      "relation_failed": "L’elemento di lavoro è stato aggiunto, ma non è stato possibile collocarlo dopo l’attività scelta.",
+      "error": "Impossibile aggiungere l’elemento di lavoro.",
+      "no_projects": "Non ha alcun progetto in cui aggiungere elementi di lavoro."
+    },
+    "calendar": {
+      "title": "Prossime due settimane",
+      "day_label": "{date}: {count, plural, one {# elemento di lavoro in scadenza} many {# elementi di lavoro in scadenza} other {# elementi di lavoro in scadenza}}"
     }
   }
 }

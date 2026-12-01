@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Retido pelo seu item",
       "for_person": "Atribuído a {name}",
       "hidden_links": "{count, plural, one {e # item de trabalho que não pode ver} many {e # itens de trabalho que não pode ver} other {e # itens de trabalho que não pode ver}}"
+    },
+    "board": {
+      "title": "Quadro",
+      "columns": {
+        "todo": "A fazer",
+        "in_progress": "Em curso",
+        "done": "Concluído"
+      },
+      "empty_column": "Nada aqui",
+      "done_hint": "{count, plural, one {Concluídos no último # dia} many {Concluídos nos últimos # dias} other {Concluídos nos últimos # dias}}",
+      "truncated": "A mostrar os primeiros {shown} itens de trabalho.",
+      "move_to": "Mover para {column}",
+      "no_state": "Este projeto não tem um estado para \"{column}\".",
+      "move_error": "Não foi possível mover o item de trabalho."
+    },
+    "quick_add": {
+      "title": "Adição rápida",
+      "name": "Nome",
+      "name_placeholder": "Novo item de trabalho",
+      "project": "Projeto",
+      "due_date": "Data limite",
+      "after": "Depois da tarefa",
+      "after_none": "Sem tarefa anterior",
+      "submit": "Adicionar",
+      "created": "Item de trabalho adicionado.",
+      "relation_failed": "O item de trabalho foi adicionado, mas não foi possível colocá-lo depois da tarefa escolhida.",
+      "error": "Não foi possível adicionar o item de trabalho.",
+      "no_projects": "Não tem nenhum projeto onde possa adicionar itens de trabalho."
+    },
+    "calendar": {
+      "title": "Próximas duas semanas",
+      "day_label": "{date}: {count, plural, one {# item de trabalho com data limite} many {# itens de trabalho com data limite} other {# itens de trabalho com data limite}}"
     }
   }
 }

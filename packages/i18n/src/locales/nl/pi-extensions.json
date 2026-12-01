@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Opgehouden door uw item",
       "for_person": "Toegewezen aan {name}",
       "hidden_links": "{count, plural, one {en # werkitem dat u niet kunt zien} other {en # werkitems die u niet kunt zien}}"
+    },
+    "board": {
+      "title": "Bord",
+      "columns": {
+        "todo": "Te doen",
+        "in_progress": "Bezig",
+        "done": "Klaar"
+      },
+      "empty_column": "Niets hier",
+      "done_hint": "{count, plural, one {Voltooid in de laatste # dag} other {Voltooid in de laatste # dagen}}",
+      "truncated": "De eerste {shown} werkitems worden getoond.",
+      "move_to": "Verplaatsen naar {column}",
+      "no_state": "Dit project heeft geen status voor ‘{column}’.",
+      "move_error": "Het werkitem kon niet worden verplaatst."
+    },
+    "quick_add": {
+      "title": "Snel toevoegen",
+      "name": "Naam",
+      "name_placeholder": "Nieuw werkitem",
+      "project": "Project",
+      "due_date": "Vervaldatum",
+      "after": "Na taak",
+      "after_none": "Geen vorige taak",
+      "submit": "Toevoegen",
+      "created": "Werkitem toegevoegd.",
+      "relation_failed": "Het werkitem is toegevoegd, maar kon niet na de gekozen taak worden gezet.",
+      "error": "Het werkitem kon niet worden toegevoegd.",
+      "no_projects": "U hebt geen project waarin u werkitems kunt toevoegen."
+    },
+    "calendar": {
+      "title": "Komende twee weken",
+      "day_label": "{date}: {count, plural, one {# werkitem vervalt} other {# werkitems vervallen}}"
     }
   }
 }

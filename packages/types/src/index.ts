@@ -29,6 +29,7 @@ export * from "./focus";
 export * from "./home";
 export * from "./importer";
 export * from "./initiative";
+export * from "./lite";
 export * from "./document-library";
 export * from "./inbox";
 export * from "./instance";

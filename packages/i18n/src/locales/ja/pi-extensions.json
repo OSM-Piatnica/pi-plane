@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "あなたの作業項目が止めています：",
       "for_person": "担当：{name}",
       "hidden_links": "{count, plural, one {他に表示できない作業項目が # 件} other {他に表示できない作業項目が # 件}}"
+    },
+    "board": {
+      "title": "ボード",
+      "columns": {
+        "todo": "未着手",
+        "in_progress": "進行中",
+        "done": "完了"
+      },
+      "empty_column": "ここには何もありません",
+      "done_hint": "{count, plural, one {過去 # 日間に完了} other {過去 # 日間に完了}}",
+      "truncated": "最初の {shown} 件の作業項目を表示しています。",
+      "move_to": "{column}に移動",
+      "no_state": "このプロジェクトには「{column}」の状態がありません。",
+      "move_error": "作業項目を移動できませんでした。"
+    },
+    "quick_add": {
+      "title": "クイック追加",
+      "name": "名前",
+      "name_placeholder": "新しい作業項目",
+      "project": "プロジェクト",
+      "due_date": "期日",
+      "after": "このタスクの後",
+      "after_none": "前のタスクなし",
+      "submit": "追加",
+      "created": "作業項目を追加しました。",
+      "relation_failed": "作業項目は追加されましたが、選択したタスクの後に設定できませんでした。",
+      "error": "作業項目を追加できませんでした。",
+      "no_projects": "作業項目を追加できるプロジェクトがありません。"
+    },
+    "calendar": {
+      "title": "今後 2 週間",
+      "day_label": "{date}：{count, plural, one {期日の作業項目 # 件} other {期日の作業項目 # 件}}"
     }
   }
 }

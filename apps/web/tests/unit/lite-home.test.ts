@@ -15,6 +15,11 @@ vi.mock("@/services/focus.service", () => ({
     getWorkspaceFocus = vi.fn();
   },
 }));
+vi.mock("@/services/lite.service", () => ({
+  LiteService: class {
+    listBoardIssues = vi.fn();
+  },
+}));
 
 const issue = (id: string, overrides: Partial<TFocusIssue> = {}): TFocusIssue => ({
   id,

@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "被您的工作事項阻擋：",
       "for_person": "指派給 {name}",
       "hidden_links": "{count, plural, one {以及 # 個您無法檢視的工作事項} other {以及 # 個您無法檢視的工作事項}}"
+    },
+    "board": {
+      "title": "看板",
+      "columns": {
+        "todo": "待辦",
+        "in_progress": "進行中",
+        "done": "已完成"
+      },
+      "empty_column": "這裡沒有內容",
+      "done_hint": "{count, plural, one {最近 # 天內完成} other {最近 # 天內完成}}",
+      "truncated": "顯示前 {shown} 個工作事項。",
+      "move_to": "移到「{column}」",
+      "no_state": "此專案沒有「{column}」對應的狀態。",
+      "move_error": "無法移動工作事項。"
+    },
+    "quick_add": {
+      "title": "快速新增",
+      "name": "名稱",
+      "name_placeholder": "新工作事項",
+      "project": "專案",
+      "due_date": "截止日期",
+      "after": "在此任務之後",
+      "after_none": "無前置任務",
+      "submit": "新增",
+      "created": "已新增工作事項。",
+      "relation_failed": "工作事項已新增，但無法設定為在所選任務之後。",
+      "error": "無法新增工作事項。",
+      "no_projects": "您沒有可以新增工作事項的專案。"
+    },
+    "calendar": {
+      "title": "未來兩週",
+      "day_label": "{date}：{count, plural, one {# 個工作事項到期} other {# 個工作事項到期}}"
     }
   }
 }

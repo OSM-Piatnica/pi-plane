@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Tertahan oleh item Anda",
       "for_person": "Ditugaskan kepada {name}",
       "hidden_links": "{count, plural, one {dan # item kerja yang tidak dapat Anda lihat} other {dan # item kerja yang tidak dapat Anda lihat}}"
+    },
+    "board": {
+      "title": "Papan",
+      "columns": {
+        "todo": "Akan dikerjakan",
+        "in_progress": "Sedang dikerjakan",
+        "done": "Selesai"
+      },
+      "empty_column": "Tidak ada apa pun",
+      "done_hint": "{count, plural, one {Selesai dalam # hari terakhir} other {Selesai dalam # hari terakhir}}",
+      "truncated": "Menampilkan {shown} item kerja pertama.",
+      "move_to": "Pindahkan ke {column}",
+      "no_state": "Proyek ini tidak memiliki status untuk \"{column}\".",
+      "move_error": "Item kerja tidak dapat dipindahkan."
+    },
+    "quick_add": {
+      "title": "Tambah cepat",
+      "name": "Nama",
+      "name_placeholder": "Item kerja baru",
+      "project": "Proyek",
+      "due_date": "Tenggat",
+      "after": "Setelah tugas",
+      "after_none": "Tanpa tugas sebelumnya",
+      "submit": "Tambah",
+      "created": "Item kerja ditambahkan.",
+      "relation_failed": "Item kerja ditambahkan, tetapi tidak dapat diatur setelah tugas yang dipilih.",
+      "error": "Item kerja tidak dapat ditambahkan.",
+      "no_projects": "Anda tidak memiliki proyek tempat Anda dapat menambahkan item kerja."
+    },
+    "calendar": {
+      "title": "Dua minggu ke depan",
+      "day_label": "{date}: {count, plural, one {# item kerja jatuh tempo} other {# item kerja jatuh tempo}}"
     }
   }
 }

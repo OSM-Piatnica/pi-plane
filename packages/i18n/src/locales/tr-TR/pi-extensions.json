@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Sizin öğeniz tarafından bekletiliyor:",
       "for_person": "Atanan: {name}",
       "hidden_links": "{count, plural, one {ve göremediğiniz # iş öğesi} other {ve göremediğiniz # iş öğesi}}"
+    },
+    "board": {
+      "title": "Pano",
+      "columns": {
+        "todo": "Yapılacak",
+        "in_progress": "Devam ediyor",
+        "done": "Tamamlandı"
+      },
+      "empty_column": "Burada bir şey yok",
+      "done_hint": "{count, plural, one {Son # günde tamamlananlar} other {Son # günde tamamlananlar}}",
+      "truncated": "İlk {shown} iş öğesi gösteriliyor.",
+      "move_to": "{column} sütununa taşı",
+      "no_state": "Bu projede \"{column}\" için bir durum yok.",
+      "move_error": "İş öğesi taşınamadı."
+    },
+    "quick_add": {
+      "title": "Hızlı ekle",
+      "name": "Ad",
+      "name_placeholder": "Yeni iş öğesi",
+      "project": "Proje",
+      "due_date": "Son tarih",
+      "after": "Şu görevden sonra",
+      "after_none": "Önceki görev yok",
+      "submit": "Ekle",
+      "created": "İş öğesi eklendi.",
+      "relation_failed": "İş öğesi eklendi ancak seçilen görevden sonraya ayarlanamadı.",
+      "error": "İş öğesi eklenemedi.",
+      "no_projects": "İş öğesi ekleyebileceğiniz bir projeniz yok."
+    },
+    "calendar": {
+      "title": "Önümüzdeki iki hafta",
+      "day_label": "{date}: {count, plural, one {son tarihi olan # iş öğesi} other {son tarihi olan # iş öğesi}}"
     }
   }
 }

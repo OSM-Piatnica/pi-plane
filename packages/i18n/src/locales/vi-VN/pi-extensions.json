@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Bị giữ lại bởi mục của bạn",
       "for_person": "Giao cho {name}",
       "hidden_links": "{count, plural, one {và # mục công việc bạn không thể xem} other {và # mục công việc bạn không thể xem}}"
+    },
+    "board": {
+      "title": "Bảng",
+      "columns": {
+        "todo": "Cần làm",
+        "in_progress": "Đang làm",
+        "done": "Đã xong"
+      },
+      "empty_column": "Không có gì",
+      "done_hint": "{count, plural, one {Hoàn thành trong # ngày qua} other {Hoàn thành trong # ngày qua}}",
+      "truncated": "Đang hiển thị {shown} mục công việc đầu tiên.",
+      "move_to": "Chuyển sang {column}",
+      "no_state": "Dự án này không có trạng thái cho \"{column}\".",
+      "move_error": "Không thể di chuyển mục công việc."
+    },
+    "quick_add": {
+      "title": "Thêm nhanh",
+      "name": "Tên",
+      "name_placeholder": "Mục công việc mới",
+      "project": "Dự án",
+      "due_date": "Hạn chót",
+      "after": "Sau công việc",
+      "after_none": "Không có công việc trước",
+      "submit": "Thêm",
+      "created": "Đã thêm mục công việc.",
+      "relation_failed": "Đã thêm mục công việc, nhưng không thể đặt nó sau công việc đã chọn.",
+      "error": "Không thể thêm mục công việc.",
+      "no_projects": "Bạn không có dự án nào để thêm mục công việc."
+    },
+    "calendar": {
+      "title": "Hai tuần tới",
+      "day_label": "{date}: {count, plural, one {# mục công việc đến hạn} other {# mục công việc đến hạn}}"
     }
   }
 }

@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Reținut de activitatea dumneavoastră",
       "for_person": "Atribuit lui {name}",
       "hidden_links": "{count, plural, one {și # activitate pe care nu o puteți vedea} few {și # activități pe care nu le puteți vedea} other {și # de activități pe care nu le puteți vedea}}"
+    },
+    "board": {
+      "title": "Panou",
+      "columns": {
+        "todo": "De făcut",
+        "in_progress": "În lucru",
+        "done": "Gata"
+      },
+      "empty_column": "Nimic aici",
+      "done_hint": "{count, plural, one {Finalizate în ultima # zi} few {Finalizate în ultimele # zile} other {Finalizate în ultimele # de zile}}",
+      "truncated": "Sunt afișate primele {shown} activități.",
+      "move_to": "Mutați în {column}",
+      "no_state": "Acest proiect nu are o stare pentru „{column}”.",
+      "move_error": "Activitatea nu a putut fi mutată."
+    },
+    "quick_add": {
+      "title": "Adăugare rapidă",
+      "name": "Nume",
+      "name_placeholder": "Activitate nouă",
+      "project": "Proiect",
+      "due_date": "Termen",
+      "after": "După sarcina",
+      "after_none": "Fără sarcină anterioară",
+      "submit": "Adăugați",
+      "created": "Activitate adăugată.",
+      "relation_failed": "Activitatea a fost adăugată, dar nu a putut fi plasată după sarcina aleasă.",
+      "error": "Activitatea nu a putut fi adăugată.",
+      "no_projects": "Nu aveți niciun proiect în care să puteți adăuga activități."
+    },
+    "calendar": {
+      "title": "Următoarele două săptămâni",
+      "day_label": "{date}: {count, plural, one {# activitate cu termen} few {# activități cu termen} other {# de activități cu termen}}"
     }
   }
 }

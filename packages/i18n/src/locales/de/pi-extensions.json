@@ -1226,6 +1226,38 @@
       "held_up_by_mine": "Aufgehalten durch Ihr Element",
       "for_person": "Zugewiesen an {name}",
       "hidden_links": "{count, plural, one {und # Arbeitselement, das Sie nicht sehen können} other {und # Arbeitselemente, die Sie nicht sehen können}}"
+    },
+    "board": {
+      "title": "Board",
+      "columns": {
+        "todo": "Zu erledigen",
+        "in_progress": "In Arbeit",
+        "done": "Erledigt"
+      },
+      "empty_column": "Hier ist nichts",
+      "done_hint": "{count, plural, one {Erledigt am letzten # Tag} other {Erledigt in den letzten # Tagen}}",
+      "truncated": "Die ersten {shown} Arbeitselemente werden angezeigt.",
+      "move_to": "Nach {column} verschieben",
+      "no_state": "Dieses Projekt hat keinen Status für „{column}“.",
+      "move_error": "Das Arbeitselement konnte nicht verschoben werden."
+    },
+    "quick_add": {
+      "title": "Schnell hinzufügen",
+      "name": "Name",
+      "name_placeholder": "Neues Arbeitselement",
+      "project": "Projekt",
+      "due_date": "Fälligkeitsdatum",
+      "after": "Nach Aufgabe",
+      "after_none": "Keine vorherige Aufgabe",
+      "submit": "Hinzufügen",
+      "created": "Arbeitselement hinzugefügt.",
+      "relation_failed": "Das Arbeitselement wurde hinzugefügt, konnte aber nicht nach der gewählten Aufgabe eingeplant werden.",
+      "error": "Das Arbeitselement konnte nicht hinzugefügt werden.",
+      "no_projects": "Sie haben kein Projekt, in dem Sie Arbeitselemente hinzufügen können."
+    },
+    "calendar": {
+      "title": "Nächste zwei Wochen",
+      "day_label": "{date}: {count, plural, one {# Arbeitselement fällig} other {# Arbeitselemente fällig}}"
     }
   }
 }
