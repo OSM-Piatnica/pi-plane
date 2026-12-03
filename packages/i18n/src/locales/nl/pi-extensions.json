@@ -9,7 +9,8 @@
       "default_app": "Standaardapp",
       "default_app_description": "De app die wordt geopend wanneer je deze werkruimte opent.",
       "heading": "Apps",
-      "last_used_app": "Laatst gebruikte app"
+      "last_used_app": "Laatst gebruikte app",
+      "workspace_default": "Standaard van de werkruimte: {app}"
     },
     "switch_to": {
       "projects": "Overschakelen naar Projecten",
@@ -1259,5 +1260,15 @@
       "title": "Komende twee weken",
       "day_label": "{date}: {count, plural, one {# werkitem vervalt} other {# werkitems vervallen}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "De app waarin mensen terechtkomen wanneer ze de werkruimte openen en geen eigen standaardapp hebben gekozen.",
+    "none": "Geen standaard",
+    "roles": {
+      "admin": "Beheerders",
+      "guest": "Gasten",
+      "member": "Leden"
+    },
+    "title": "Standaardapp per rol"
   }
 }

@@ -9,7 +9,8 @@
       "default_app": "Varsayılan uygulama",
       "default_app_description": "Bu çalışma alanına girdiğinizde açılan uygulama.",
       "heading": "Uygulamalar",
-      "last_used_app": "Son kullanılan uygulama"
+      "last_used_app": "Son kullanılan uygulama",
+      "workspace_default": "Çalışma alanı varsayılanı: {app}"
     },
     "switch_to": {
       "projects": "Projeler'e geç",
@@ -1259,5 +1260,15 @@
       "title": "Önümüzdeki iki hafta",
       "day_label": "{date}: {count, plural, one {son tarihi olan # iş öğesi} other {son tarihi olan # iş öğesi}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Kişiler çalışma alanına girdiğinde, kendi varsayılan uygulamalarını seçmemişlerse açılan uygulama.",
+    "none": "Varsayılan yok",
+    "roles": {
+      "admin": "Yöneticiler",
+      "guest": "Konuklar",
+      "member": "Üyeler"
+    },
+    "title": "Role göre varsayılan uygulama"
   }
 }

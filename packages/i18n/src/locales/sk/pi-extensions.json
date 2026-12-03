@@ -9,7 +9,8 @@
       "default_app": "Predvolená aplikácia",
       "default_app_description": "Aplikácia, ktorá sa otvorí pri vstupe do tohto pracovného priestoru.",
       "heading": "Aplikácie",
-      "last_used_app": "Naposledy použitá aplikácia"
+      "last_used_app": "Naposledy použitá aplikácia",
+      "workspace_default": "Predvolená aplikácia pracovného priestoru: {app}"
     },
     "switch_to": {
       "projects": "Prepnúť na Projekty",
@@ -1259,5 +1260,15 @@
       "title": "Najbližšie dva týždne",
       "day_label": "{date}: {count, plural, one {# pracovná položka s termínom} few {# pracovné položky s termínom} many {# pracovnej položky s termínom} other {# pracovných položiek s termínom}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikácia, v ktorej ľudia skončia po vstupe do pracovného priestoru, ak si nezvolili vlastnú predvolenú aplikáciu.",
+    "none": "Bez predvolenej aplikácie",
+    "roles": {
+      "admin": "Správcovia",
+      "guest": "Hostia",
+      "member": "Členovia"
+    },
+    "title": "Predvolená aplikácia podľa roly"
   }
 }

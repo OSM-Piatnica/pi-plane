@@ -9,7 +9,8 @@
       "default_app": "Aplicativo padrão",
       "default_app_description": "O aplicativo que abre quando você entra neste espaço de trabalho.",
       "heading": "Aplicativos",
-      "last_used_app": "Último aplicativo usado"
+      "last_used_app": "Último aplicativo usado",
+      "workspace_default": "Padrão do espaço de trabalho: {app}"
     },
     "switch_to": {
       "projects": "Alternar para Projetos",
@@ -1259,5 +1260,15 @@
       "title": "Próximas duas semanas",
       "day_label": "{date}: {count, plural, one {# item de trabalho vence} many {# itens de trabalho vencem} other {# itens de trabalho vencem}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "O aplicativo em que as pessoas entram ao acessar o espaço de trabalho quando não escolheram um aplicativo padrão próprio.",
+    "none": "Sem aplicativo padrão",
+    "roles": {
+      "admin": "Administradores",
+      "guest": "Convidados",
+      "member": "Membros"
+    },
+    "title": "Aplicativo padrão por função"
   }
 }

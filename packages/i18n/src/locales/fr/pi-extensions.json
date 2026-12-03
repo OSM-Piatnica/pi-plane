@@ -9,7 +9,8 @@
       "default_app": "Application par défaut",
       "default_app_description": "L’application qui s’ouvre à l’entrée dans cet espace de travail.",
       "heading": "Applications",
-      "last_used_app": "Dernière application utilisée"
+      "last_used_app": "Dernière application utilisée",
+      "workspace_default": "Valeur par défaut de l’espace de travail : {app}"
     },
     "switch_to": {
       "projects": "Basculer vers Projets",
@@ -1259,5 +1260,15 @@
       "title": "Deux prochaines semaines",
       "day_label": "{date} : {count, plural, one {# élément de travail à échéance} many {# éléments de travail à échéance} other {# éléments de travail à échéance}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "L’application dans laquelle arrivent les personnes qui entrent dans l’espace de travail et n’ont pas choisi leur propre application par défaut.",
+    "none": "Aucune application par défaut",
+    "roles": {
+      "admin": "Administrateurs",
+      "guest": "Invités",
+      "member": "Membres"
+    },
+    "title": "Application par défaut selon le rôle"
   }
 }

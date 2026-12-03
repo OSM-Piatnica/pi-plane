@@ -9,7 +9,8 @@
       "default_app": "Ứng dụng mặc định",
       "default_app_description": "Ứng dụng sẽ mở khi bạn vào không gian làm việc này.",
       "heading": "Ứng dụng",
-      "last_used_app": "Ứng dụng dùng gần đây nhất"
+      "last_used_app": "Ứng dụng dùng gần đây nhất",
+      "workspace_default": "Mặc định của không gian làm việc: {app}"
     },
     "switch_to": {
       "projects": "Chuyển sang Dự án",
@@ -1259,5 +1260,15 @@
       "title": "Hai tuần tới",
       "day_label": "{date}: {count, plural, one {# mục công việc đến hạn} other {# mục công việc đến hạn}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Ứng dụng mở ra khi mọi người vào không gian làm việc mà chưa chọn ứng dụng mặc định riêng.",
+    "none": "Không có mặc định",
+    "roles": {
+      "admin": "Quản trị viên",
+      "guest": "Khách",
+      "member": "Thành viên"
+    },
+    "title": "Ứng dụng mặc định theo vai trò"
   }
 }

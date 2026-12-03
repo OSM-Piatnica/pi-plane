@@ -9,7 +9,8 @@
       "default_app": "Aplicação predefinida",
       "default_app_description": "A aplicação que abre ao entrar neste espaço de trabalho.",
       "heading": "Aplicações",
-      "last_used_app": "Última aplicação utilizada"
+      "last_used_app": "Última aplicação utilizada",
+      "workspace_default": "Predefinição do espaço de trabalho: {app}"
     },
     "switch_to": {
       "projects": "Mudar para Projetos",
@@ -1259,5 +1260,15 @@
       "title": "Próximas duas semanas",
       "day_label": "{date}: {count, plural, one {# item de trabalho com data limite} many {# itens de trabalho com data limite} other {# itens de trabalho com data limite}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "A aplicação em que as pessoas entram ao aceder ao espaço de trabalho quando não escolheram uma aplicação predefinida própria.",
+    "none": "Sem aplicação predefinida",
+    "roles": {
+      "admin": "Administradores",
+      "guest": "Convidados",
+      "member": "Membros"
+    },
+    "title": "Aplicação predefinida por função"
   }
 }

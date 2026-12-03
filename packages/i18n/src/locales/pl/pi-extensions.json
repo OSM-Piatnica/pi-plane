@@ -9,7 +9,8 @@
       "default_app": "Aplikacja domyślna",
       "default_app_description": "Aplikacja otwierana po wejściu do tej przestrzeni roboczej.",
       "heading": "Aplikacje",
-      "last_used_app": "Ostatnio używana aplikacja"
+      "last_used_app": "Ostatnio używana aplikacja",
+      "workspace_default": "Domyślna aplikacja przestrzeni roboczej: {app}"
     },
     "switch_to": {
       "projects": "Przełącz na Projekty",
@@ -1273,5 +1274,15 @@
       "title": "Najbliższe dwa tygodnie",
       "day_label": "{date}: {count, plural, one {# element pracy z terminem} few {# elementy pracy z terminem} many {# elementów pracy z terminem} other {# elementu pracy z terminem}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikacja, w której lądują osoby po wejściu do przestrzeni roboczej, jeśli nie wybrały własnej aplikacji domyślnej.",
+    "none": "Brak aplikacji domyślnej",
+    "roles": {
+      "admin": "Administratorzy",
+      "guest": "Goście",
+      "member": "Członkowie"
+    },
+    "title": "Aplikacja domyślna dla roli"
   }
 }

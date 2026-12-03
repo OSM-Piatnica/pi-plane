@@ -20,6 +20,7 @@ import {
 } from "@plane/utils";
 import type { TAppRailArrangement } from "@plane/utils";
 import { useWorkspace } from "@/hooks/store/use-workspace";
+import { useWorkspaceDefaultApps } from "@/hooks/use-workspace-default-apps";
 import { APP_RAIL_APP_ICONS } from "./registry-icons";
 import { useAppRailApps } from "./use-app-rail-apps";
 
@@ -44,6 +45,7 @@ export const AppRailPreferencesSection = observer(function AppRailPreferencesSec
   } = useWorkspace();
 
   const workspaceSlug = routeWorkspaceSlug?.toString();
+  const { roleDefaultAppKey } = useWorkspaceDefaultApps(workspaceSlug);
   if (!workspaceSlug || !hasMultipleApps) return null;
 
   const { items } = arrangeAppRailApps(enabledApps, getNavigationPreferences(workspaceSlug));
@@ -66,8 +68,15 @@ export const AppRailPreferencesSection = observer(function AppRailPreferencesSec
     updateProjectNavigationPreferences(workspaceSlug, { default_app: appKey || null }).catch(showError);
   };
 
+  // what a person who has not chosen gets: the workspace default of their role when it is usable, else the last used app
+  const workspaceDefaultApp = enabledApps.find((app) => app.key === roleDefaultAppKey);
   const defaultAppOptions = [
-    { value: NO_DEFAULT_APP, label: t("app_rail.preferences.last_used_app") },
+    {
+      value: NO_DEFAULT_APP,
+      label: workspaceDefaultApp
+        ? t("app_rail.preferences.workspace_default", { app: t(workspaceDefaultApp.i18n_label) })
+        : t("app_rail.preferences.last_used_app"),
+    },
     ...enabledApps.map((app) => ({ value: app.key as string, label: t(app.i18n_label) })),
   ];
 

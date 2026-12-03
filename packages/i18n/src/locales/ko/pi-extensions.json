@@ -9,7 +9,8 @@
       "default_app": "기본 앱",
       "default_app_description": "이 워크스페이스에 들어올 때 열리는 앱입니다.",
       "heading": "앱",
-      "last_used_app": "마지막으로 사용한 앱"
+      "last_used_app": "마지막으로 사용한 앱",
+      "workspace_default": "워크스페이스 기본값: {app}"
     },
     "switch_to": {
       "projects": "프로젝트로 전환",
@@ -1259,5 +1260,15 @@
       "title": "앞으로 2주",
       "day_label": "{date}: {count, plural, one {마감 작업 항목 #개} other {마감 작업 항목 #개}}"
     }
+  },
+  "workspace_default_apps": {
+    "description": "워크스페이스에 들어갈 때 열리는 앱입니다. 본인이 기본 앱을 선택하지 않은 경우에 적용됩니다.",
+    "none": "기본값 없음",
+    "roles": {
+      "admin": "관리자",
+      "guest": "게스트",
+      "member": "멤버"
+    },
+    "title": "역할별 기본 앱"
   }
 }

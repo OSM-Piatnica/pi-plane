@@ -68,6 +68,7 @@ from .workspace.favorite import (
 from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.user_preference import WorkspaceUserPreferenceViewSet
 from .workspace.feature import WorkspaceFeatureEndpoint
+from .workspace.default_app import WorkspaceDefaultAppEndpoint
 
 from .workspace.member import (
     WorkSpaceMemberViewSet,

@@ -27,6 +27,8 @@ import type {
   IWorkspaceSidebarNavigationItem,
   IWorkspaceSidebarNavigation,
   IWorkspaceUserPropertiesResponse,
+  TWorkspaceDefaultAppRole,
+  TWorkspaceDefaultApps,
 } from "@plane/types";
 // services
 import { APIService } from "@/services/api.service";
@@ -431,6 +433,27 @@ export class WorkspaceService extends APIService {
     data: Record<string, boolean>
   ): Promise<Record<string, boolean>> {
     return this.patch(`/api/workspaces/${workspaceSlug}/features/`, data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** The default app of the caller's role; workspace admins also get every role's (E4) */
+  async getWorkspaceDefaultApps(workspaceSlug: string): Promise<TWorkspaceDefaultApps> {
+    return this.get(`/api/workspaces/${workspaceSlug}/default-apps/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** Sets (app key) or clears (null) the default app of roles; admins only */
+  async updateWorkspaceDefaultApps(
+    workspaceSlug: string,
+    data: Partial<Record<TWorkspaceDefaultAppRole, string | null>>
+  ): Promise<TWorkspaceDefaultApps> {
+    return this.patch(`/api/workspaces/${workspaceSlug}/default-apps/`, data)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
