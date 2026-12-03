@@ -99,7 +99,12 @@
       "blocked_by_added": "bu iş öğesini <value/> tarafından engellenen olarak işaretledi",
       "blocked_by_removed": "“engellenen” ilişkisini kaldırdı",
       "generic_updated": "iş öğesini güncelledi",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "<value/> sürümünü onaya ekledi",
+      "approval_step_unlocked": "onay adımınızı (<value/>) kullanılabilir hâle getirdi",
+      "approval_step_approved": "<value/> adımını onayladı",
+      "approval_corrections_requested": "<value/> sürümü için düzeltme istedi",
+      "approval_approved": "<value/> sürümünü onayladı"
     },
     "access_request": {
       "approved": "<value/> projesine katılma isteğinizi onayladı",

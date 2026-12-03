@@ -193,5 +193,13 @@
     "message": "Správa:",
     "reply": "Odpovedzte na tento e-mail a odpoveď pôjde priamo používateľovi {sender}.",
     "note": "Poznámka: Tento e-mail bol odoslaný na adresu <span>{email}</span>, pretože ste správcom tohto pracovného priestoru."
+  },
+  "approval_updates": {
+    "title": "Schválenie",
+    "version_added": "<strong>{actor}</strong> pridal(a) verziu {version} na schválenie.",
+    "step_unlocked": "Váš krok schválenia <strong>{step}</strong> je teraz dostupný (verzia {version}).",
+    "step_approved": "<strong>{actor}</strong> schválil(a) krok <strong>{step}</strong> vo verzii {version}.",
+    "corrections_requested": "<strong>{actor}</strong> požiadal(a) o opravy verzie {version}.",
+    "approved": "<strong>{actor}</strong> schválil(a) verziu {version}: všetky kroky sú schválené."
   }
 }
