@@ -99,7 +99,12 @@
       "blocked_by_added": "ha contrassegnato questo elemento di lavoro come bloccato da",
       "blocked_by_removed": "ha rimosso la relazione «bloccato da»",
       "generic_updated": "ha aggiornato l’elemento di lavoro",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "ha aggiunto la versione <value/> per l’approvazione",
+      "approval_step_unlocked": "ha reso disponibile il Suo passaggio di approvazione <value/>",
+      "approval_step_approved": "ha approvato il passaggio <value/>",
+      "approval_corrections_requested": "ha richiesto correzioni alla versione <value/>",
+      "approval_approved": "ha approvato la versione <value/>"
     },
     "access_request": {
       "approved": "ha approvato la tua richiesta di unirti a <value/>",

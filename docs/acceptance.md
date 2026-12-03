@@ -2,7 +2,7 @@
 
 An acceptance is a work item of the kind _approval_ that takes one document through approval, version after version. Each person who must approve it has a **step**, and a version is approved when every step has approved it. The rules are those of the Studio opakowań v5 prototype (sections "Workflow akceptacji" and "Równoległe i zawsze dostępne akceptacje" of its README). The server side is ported from its `dist/workflow.js` as `plane.utils.approval.engine`, which keeps the same function boundaries so the two can be compared.
 
-This page describes the API (roadmap step C1) and, from [the screens](#on-the-work-item-c4), the acceptance panel (C4).
+This page describes the API (roadmap step C1), the notifications (C5) and, from [the screens](#on-the-work-item-c4), the acceptance panel (C4). The annotations a request for corrections can point at come with C3.
 
 ## Work items
 
@@ -60,6 +60,27 @@ Approvals are given on the latest version only. The conditions are checked again
 ## Requests for corrections
 
 A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters), or at least one open remark on the version ([annotations](annotations.md)) when the comment is left empty. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
+
+## Notifications
+
+Roadmap step C5. The service queues the notifications where it writes its events, after the transaction has committed and the lock on the acceptance is released (`plane.utils.approval.notifications`, task `plane.bgtasks.approval_notification_task`). A change that is refused tells nobody. Each person gets an entry in the inbox, written in their language by the web app, and an email log that the email tasks send at once or in the digest, as for any work item update. The entry names the work item, the version number and the person who acted.
+
+| Event                    | Who is told                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| New version              | the approvers of the steps that need approval on it (a step that keeps its approval, restart off, is not asked) |
+| A step becomes available | the approver of that step, when a decision unlocked it                                                          |
+| Corrections requested    | the owners and every approver                                                                                   |
+| Version approved         | the owners, every approver and the subscribers of the work item                                                 |
+| A step approved          | nobody directly: the next approver hears "available", and departments by role (below)                           |
+
+- **Owners** are the assignees of the acceptance work item, directly or through a group.
+- **Not the actor.** The person who made the change is never told. A person who qualifies for several events of one action hears one, the most important (approved, corrections, new version, available, step approved).
+- **Departments (RACI).** With RACI on for the workspace and the project, the people of the departments with a role on the work item also hear the events the workspace's notification matrix gives that role (Settings → Departments): "approval requested" for a new version, "approved or rejected" for a step approved, corrections requested and the final approval (the last also "final version"). The inbox entry has the RACI sender. Nobody is told twice: a person who is also addressed directly is told as that. "Available" reaches no department, since it is a message to the approver.
+- **Who may be told.** Only active members of the project who can see the work item. A guest of a project that does not show everything to guests sees only the work items they created, so they hear nothing about other acceptances, except those they approve or own (as the endpoints allow). The text of a request for corrections goes only into the notifications of people who may see it, which is everyone who is told.
+- **Email** follows the preferences of each person, as for work item updates: it is sent when "Property changes" or "State changes" is on, and the final approval also when "Work item completed" is on (on by default). The inbox entry is made either way. People on an hourly or daily digest get the events in it. The email is written in the language of the profile; it names the step and the version, and for corrections it quotes the comment (one line, at most 500 characters).
+- **Due dates of steps** use the existing work item due reminder (the step sub-item is assigned to its approver); nothing new is built for them.
+
+Left out: webhook events `approval.*` (the webhook subscriptions are fields of the `Webhook` model, which needs a migration), and notifications for a change of the workflow that resets the approvals or unlocks a step.
 
 ## API
 

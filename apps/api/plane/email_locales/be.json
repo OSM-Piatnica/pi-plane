@@ -201,5 +201,13 @@
     "message": "Паведамленне:",
     "reply": "Адкажыце на гэты ліст, каб адказаць {sender} непасрэдна.",
     "note": "Заўвага: гэты ліст адпраўлены на адрас <span>{email}</span>, бо вы адміністратар гэтай працоўнай прасторы."
+  },
+  "approval_updates": {
+    "title": "Зацвярджэнне",
+    "version_added": "<strong>{actor}</strong>: версія {version} дададзена на зацвярджэнне.",
+    "step_unlocked": "Ваш этап зацвярджэння <strong>{step}</strong> цяпер даступны (версія {version}).",
+    "step_approved": "<strong>{actor}</strong>: этап <strong>{step}</strong> зацверджаны ў версіі {version}.",
+    "corrections_requested": "<strong>{actor}</strong>: запатрабаваны праўкі да версіі {version}.",
+    "approved": "<strong>{actor}</strong>: версія {version} зацверджана, усе этапы зацверджаны."
   }
 }

@@ -41,6 +41,14 @@ from plane.db.models import (
     State,
 )
 from plane.utils.approval import engine
+from plane.utils.approval.notifications import (
+    APPROVED as EVENT_APPROVED,
+    CORRECTIONS_REQUESTED as EVENT_CORRECTIONS_REQUESTED,
+    STEP_APPROVED as EVENT_STEP_APPROVED,
+    STEP_UNLOCKED as EVENT_STEP_UNLOCKED,
+    VERSION_ADDED as EVENT_VERSION_ADDED,
+    queue_approval_notifications,
+)
 from plane.utils.document_annotations import open_annotation_count
 from plane.utils.project_issue_types import ensure_project_kind_type
 from plane.utils.user_groups import group_ids_of_user
@@ -663,6 +671,13 @@ def add_version(approval, document_version, actor) -> ApprovalVersion:
     if new["approved"]:
         record(approval, ApprovalEventVerb.APPROVED, actor, version=version, payload={"number": number})
     sync_states(approval, actor, steps=steps)
+    # C5: the steps that need approval on the new version (carried decisions excepted), and the end of it all
+    carried_ids = {carried["step_id"] for carried in new["approvals"]}
+    needing = [step["id"] for step in new["workflow"] if step["id"] not in carried_ids]
+    events = [{"event": EVENT_VERSION_ADDED, "step_ids": needing}]
+    if new["approved"]:
+        events.append({"event": EVENT_APPROVED, "step_ids": []})
+    queue_approval_notifications(approval, actor, version, events)
     return version
 
 
@@ -685,6 +700,7 @@ def approve_step(approval, step, actor, version_number=None) -> ApprovalDecision
     state = engine_state(approval, latest=latest)
     version = state["versions"][-1]
     now = timezone.now()
+    available_before = {available["id"] for available in engine.available_approvals(version)}
     try:
         engine.approve_next(version, str(step.id), now.isoformat())
     except engine.WorkflowError as error:
@@ -713,6 +729,16 @@ def approve_step(approval, step, actor, version_number=None) -> ApprovalDecision
         latest.save(update_fields=["approved_at", "approved_by", "updated_at"])
         record(approval, ApprovalEventVerb.APPROVED, actor, version=latest, payload={"number": latest.number})
     sync_states(approval, actor, state=state)
+    # C5: the steps this decision made available, and the end of it all
+    unlocked = [
+        available["id"] for available in engine.available_approvals(version) if available["id"] not in available_before
+    ]
+    events = [{"event": EVENT_STEP_APPROVED, "step_ids": [str(step.id)]}]
+    if unlocked:
+        events.append({"event": EVENT_STEP_UNLOCKED, "step_ids": unlocked})
+    if version["approved"]:
+        events.append({"event": EVENT_APPROVED, "step_ids": []})
+    queue_approval_notifications(approval, actor, latest, events)
     return decision
 
 
@@ -766,4 +792,10 @@ def request_corrections(approval, actor, comment) -> CorrectionRequest:
         comment=f"requested corrections to version {latest.number}",
     )
     sync_states(approval, actor, state=state)
+    queue_approval_notifications(
+        approval,
+        actor,
+        latest,
+        [{"event": EVENT_CORRECTIONS_REQUESTED, "step_ids": [], "correction_id": str(correction.id)}],
+    )
     return correction

@@ -193,5 +193,13 @@
     "message": "Повідомлення:",
     "reply": "Дайте відповідь на цей лист, щоб відповісти {sender} напряму.",
     "note": "Примітка: цей лист надіслано на адресу <span>{email}</span>, оскільки ви адміністратор цього робочого простору."
+  },
+  "approval_updates": {
+    "title": "Погодження",
+    "version_added": "<strong>{actor}</strong>: додано версію {version} на погодження.",
+    "step_unlocked": "Ваш етап погодження <strong>{step}</strong> тепер доступний (версія {version}).",
+    "step_approved": "<strong>{actor}</strong>: погоджено етап <strong>{step}</strong> у версії {version}.",
+    "corrections_requested": "<strong>{actor}</strong>: запитано виправлення до версії {version}.",
+    "approved": "<strong>{actor}</strong>: погоджено версію {version}, усі етапи погоджені."
   }
 }

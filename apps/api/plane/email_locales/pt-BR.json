@@ -185,5 +185,13 @@
     "message": "Mensagem:",
     "reply": "Responda a este e-mail para responder diretamente a {sender}.",
     "note": "Observação: este e-mail foi enviado para <span>{email}</span> porque você é administrador deste espaço de trabalho."
+  },
+  "approval_updates": {
+    "title": "Aprovação",
+    "version_added": "<strong>{actor}</strong> adicionou a versão {version} para aprovação.",
+    "step_unlocked": "A sua etapa de aprovação <strong>{step}</strong> está disponível agora (versão {version}).",
+    "step_approved": "<strong>{actor}</strong> aprovou a etapa <strong>{step}</strong> na versão {version}.",
+    "corrections_requested": "<strong>{actor}</strong> solicitou correções na versão {version}.",
+    "approved": "<strong>{actor}</strong> aprovou a versão {version}: todas as etapas foram aprovadas."
   }
 }
