@@ -30,6 +30,7 @@ import { WorkItemPlanningDates } from "@/components/issues/work-item-planning-da
 import { GroupAssigneeSelect } from "@/components/workspace/user-groups/group-assignee-select";
 import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
+import { useIsSystemManagedWorkItem } from "@/components/acceptance";
 import { StateSelect } from "@/components/dropdowns/state/state-select";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
@@ -68,6 +69,8 @@ export const IssueDetailsSidebar = observer(function IssueDetailsSidebar(props: 
   } = useIssueDetail();
   const { getUserDetails } = useMember();
   const { getStateById } = useProjectState();
+  // the engine moves the state of an acceptance and of its steps: no manual control
+  const isStateManaged = useIsSystemManagedWorkItem(workspaceSlug, issueId);
   const issue = getIssueById(issueId);
   if (!issue) return <></>;
 
@@ -90,17 +93,19 @@ export const IssueDetailsSidebar = observer(function IssueDetailsSidebar(props: 
             listClassName={`mt-4 mb-2 space-y-2.5 truncate ${!isEditable ? "opacity-60" : ""}`}
           >
             <SidebarPropertyListItem propertyKey="state" icon={StateOutline} label={t("common.state")}>
-              <StateSelect
-                testId="work-item-state-select"
-                value={issue?.state_id}
-                onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { state_id: val })}
-                projectId={projectId}
-                issueId={issueId}
-                filterAvailableStateIds
-                disabled={!isEditable}
-                variant="select-ghost-md"
-                tooltip
-              />
+              <div className="w-full" title={isStateManaged ? t("approval.state_managed") : undefined}>
+                <StateSelect
+                  testId="work-item-state-select"
+                  value={issue?.state_id}
+                  onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { state_id: val })}
+                  projectId={projectId}
+                  issueId={issueId}
+                  filterAvailableStateIds
+                  disabled={!isEditable || isStateManaged}
+                  variant="select-ghost-md"
+                  tooltip
+                />
+              </div>
             </SidebarPropertyListItem>
 
             <SidebarPropertyListItem propertyKey="assignees" icon={MembersOutline} label={t("common.assignees")}>

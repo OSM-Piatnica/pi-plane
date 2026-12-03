@@ -2,7 +2,7 @@
 
 An acceptance is a work item of the kind _approval_ that takes one document through approval, version after version. Each person who must approve it has a **step**, and a version is approved when every step has approved it. The rules are those of the Studio opakowań v5 prototype (sections "Workflow akceptacji" and "Równoległe i zawsze dostępne akceptacje" of its README). The server side is ported from its `dist/workflow.js` as `plane.utils.approval.engine`, which keeps the same function boundaries so the two can be compared.
 
-This page describes the API (roadmap step C1) and the notifications (C5). The screens on the work item come with C4, and the annotations a request for corrections can point at come with C3.
+This page describes the API (roadmap step C1), the notifications (C5) and, from [the screens](#on-the-work-item-c4), the acceptance panel (C4). The annotations a request for corrections can point at come with C3.
 
 ## Work items
 
@@ -59,7 +59,7 @@ Approvals are given on the latest version only. The conditions are checked again
 
 ## Requests for corrections
 
-A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters). Once annotations exist (C3), an open annotation on the version will do instead. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
+A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters), or at least one open remark on the version ([annotations](annotations.md)) when the comment is left empty. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
 
 ## Notifications
 
@@ -99,6 +99,27 @@ All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_
 | `GET /events/`                   | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested                                                                                                                                          |
 
 Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
+
+## On the work item (C4)
+
+A work item of the _approval_ kind shows an **Acceptance** panel in the work item detail and in the peek view (`apps/web/components/acceptance/`). It is read by everyone who sees the work item, guests who approve a step included.
+
+- **Header.** The status (preparation, in approval, corrections requested, approved), "n / m approved", and "Configure workflow" for owners and project admins.
+- **Versions**, newest first: thumbnail (the newest six; each reads the whole file), author, date, state and approvals given. "Show steps" shows the steps of that version, "Open" opens it in the document viewer with remarks and compare ([annotations](annotations.md)). An older version shows its own copy of the workflow and its own decisions, read-only; a decision carried from an earlier version shows author, date and "kept from version n".
+- **Steps** of the shown version: status, approver, due date (red when late), unlock rule, restart switch, and for the person's own available steps **Approve**. **Choose approval** lists the steps the person may approve now. Only the approver approves, so unlike the prototype nobody approves on behalf of another person.
+- **Request corrections** asks for a comment; when the latest version has open remarks the comment is optional (decision 2, the server counts them with `open_annotation_count`).
+- **Add version** (owners and project admins who are members, not guests) picks a file and uploads it to the [document store](document-store.md), then sends it for approval. The first file makes a new document of the work item, later ones new versions of it.
+- **Configure workflow**: add, reorder and remove steps; name, approver (members and guests of the project), due date, unlock rule with a prerequisite picker, restart switch per step and for all. Cycles, missing prerequisites, empty names and a removal that other steps depend on are shown at the step before saving, and a change that resets the approvals of the latest version asks first (the same rule as the server: order, names, approvers, unlock conditions, added or removed steps).
+- **History** tab: the events of the acceptance.
+- **Timeline bar**: "v2 · 3/5 approved", or "corrections requested". It reads the acceptance once per bar in view.
+- **State**: the manual state control of approval and review work items is disabled in the properties; a refused change shows a translated message.
+
+### Uploading a version
+
+`helpers/document-upload.ts` and `DocumentUploadButton` do the B3 upload: begin, send the bytes as the store asks, finish with the SHA-256 computed in the browser (`Sha256` in `@plane/utils`, hashed slice by slice so large files stay out of memory).
+
+- **Native store**: the file is hashed, then sent by a form POST (S3) or one PUT (Azure) to the signed address, without cookies.
+- **SharePoint**: ranges of the file (the size the API names, a multiple of 320 KiB) are PUT to the upload session with `Content-Range` and hashed as they go; a failed range is retried twice. This needs the browser to reach Microsoft directly (CORS), which is not verified until B1; if the API answers `proxy`, the uploader refuses with `upload_unsupported`.
 
 ## Elsewhere
 

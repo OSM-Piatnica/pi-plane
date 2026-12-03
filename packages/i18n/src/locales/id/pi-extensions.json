@@ -328,7 +328,9 @@
     "select_placeholder": "Tipe",
     "system_managed": {
       "change_refused": "Tipe item kerja ini dikelola oleh sistem. Item kerja tidak dapat dialihkan ke tipe ini atau dari tipe ini ke tipe lain.",
-      "tooltip": "Tipe ini ditetapkan oleh sistem. Tidak dapat diubah."
+      "tooltip": "Tipe ini ditetapkan oleh sistem. Tidak dapat diubah.",
+      "state_refused": "Akseptasi memindahkan status item kerja ini. Status tidak dapat diubah secara manual.",
+      "review_refused": "Item kerja tinjauan dibuat sebagai langkah akseptasi. Item ini tidak dapat dibuat secara manual."
     }
   },
   "workspace_features": {
@@ -1259,5 +1261,189 @@
       "title": "Dua minggu ke depan",
       "day_label": "{date}: {count, plural, one {# item kerja jatuh tempo} other {# item kerja jatuh tempo}}"
     }
+  },
+  "approval": {
+    "title": "Akseptasi",
+    "configure_workflow": "Atur alur kerja",
+    "tabs": {
+      "approval": "Persetujuan"
+    },
+    "add_version": "Tambah versi",
+    "choose_approval": "Pilih persetujuan",
+    "request_corrections": "Minta perbaikan",
+    "versions": "Versi",
+    "steps": "Langkah persetujuan",
+    "steps_of_version": "Langkah persetujuan versi {number}",
+    "older_version_note": "Versi lama: langkah dan keputusannya dipertahankan apa adanya dan tidak dapat diubah. Persetujuan berlaku untuk versi terbaru.",
+    "all_steps_required": "Semua langkah wajib, termasuk yang selalu tersedia.",
+    "load_error": "Akseptasi tidak dapat dimuat.",
+    "state_managed": "Akseptasi memindahkan status item kerja ini.",
+    "approved_count": "{approved} / {total} disetujui",
+    "version_number": "Versi {number}",
+    "show_steps": "Tampilkan langkah",
+    "open_version": "Buka",
+    "version_state": {
+      "approved": "Disetujui",
+      "corrections": "Perbaikan diminta",
+      "in_approval": "Dalam persetujuan",
+      "older": "Versi lama"
+    },
+    "status": {
+      "preparation": "Persiapan",
+      "in_approval": "Dalam persetujuan",
+      "corrections_requested": "Perbaikan diminta",
+      "approved": "Disetujui"
+    },
+    "banner": {
+      "preparation": "Tambahkan versi pertama berkas untuk memulai persetujuan.",
+      "corrections_requested": "Perbaikan diminta. Tambahkan versi baru untuk melanjutkan persetujuan.",
+      "approved": "Semua langkah telah menyetujui versi ini."
+    },
+    "unlock": {
+      "always": "Selalu tersedia",
+      "sequential": "Setelah semua langkah sebelumnya",
+      "from_start": "Sejak awal, tanpa syarat",
+      "after": "Setelah: {steps}"
+    },
+    "removed_step": "Langkah yang dihapus",
+    "step_state": {
+      "available": "Tersedia untuk disetujui",
+      "incomplete": "Belum selesai",
+      "paused": "Memerlukan versi yang sudah diperbaiki",
+      "waiting_for": "Menunggu: {steps}"
+    },
+    "due_on": "sebelum {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "dipertahankan dari versi {version}",
+    "restart_on": "↻ Dimulai ulang setelah versi baru",
+    "restart_off": "Mempertahankan persetujuannya",
+    "approve_step": "Setujui: {name}",
+    "corrections": {
+      "title": "Perbaikan untuk versi {number}",
+      "description": "Semua persetujuan dihentikan sementara sampai versi baru ditambahkan.",
+      "label": "Jelaskan perubahan yang diperlukan",
+      "placeholder": "Mis. ubah teks atau perbaiki pisau potong…",
+      "comment_required": "Komentar wajib diisi.",
+      "open_remarks": "Catatan terbuka pada versi ini dihitung sebagai alasan: {count}. Komentar bersifat opsional.",
+      "submit": "Minta perbaikan"
+    },
+    "choose": {
+      "title": "Pilih persetujuan",
+      "none": "Saat ini tidak ada langkah yang dapat Anda setujui."
+    },
+    "editor": {
+      "title": "Alur kerja persetujuan",
+      "description": "Tentukan orang, tanggal jatuh tempo, dan syarat pembukaan. Langkah dengan syarat yang sama dapat disetujui secara paralel. Setiap langkah diperlukan untuk menyelesaikan persetujuan.",
+      "restart_all": "Versi baru memulai ulang semua persetujuan",
+      "restart_all_hint": "Matikan untuk suatu langkah agar persetujuan sebelumnya yang sudah selesai tetap dipertahankan.",
+      "step_number": "Langkah {number}",
+      "move_up": "Pindahkan langkah {number} ke atas",
+      "move_down": "Pindahkan langkah {number} ke bawah",
+      "remove_step": "Hapus langkah {number}",
+      "remove_blocked": "Hapus dulu ketergantungan pada langkah ini dari: {steps}.",
+      "unnamed_step": "Langkah tanpa nama",
+      "name": "Nama langkah",
+      "name_placeholder": "Mis. Konten, Merek, Prapencetakan",
+      "approver": "Penyetuju",
+      "approver_placeholder": "Pilih seseorang",
+      "no_due_date": "Tanpa tanggal jatuh tempo",
+      "unlock": "Pembukaan",
+      "unlock_sequential": "Setelah semua langkah sebelumnya",
+      "unlock_custom": "Setelah langkah terpilih / paralel",
+      "unlock_always": "Selalu tersedia",
+      "prerequisites": "Persetujuan yang diperlukan untuk langkah {number}",
+      "prerequisites_hint": "Pilih setiap syarat. Jika tidak ada yang dipilih, langkah tersedia sejak awal.",
+      "no_other_steps": "Tambahkan langkah lain untuk menentukan syarat.",
+      "restart_step": "Mulai ulang setelah versi baru",
+      "restart_step_aria": "Langkah {number} dimulai ulang setelah versi baru",
+      "add_step": "Tambah langkah",
+      "notice": "Mengubah urutan, nama, penyetuju, atau syarat pembukaan akan mereset persetujuan versi saat ini. Mengubah tanggal jatuh tempo atau sakelar mulai ulang akan mempertahankan keputusan.",
+      "reset_notice": "Perubahan ini mereset persetujuan yang sudah diberikan pada versi {number}.",
+      "reset_title": "Reset persetujuan versi {number}?",
+      "reset_description": "Keputusan yang sudah diberikan pada versi ini dihapus dan persetujuannya dimulai lagi. Versi lama tidak berubah.",
+      "back": "Kembali",
+      "save_and_reset": "Simpan dan reset persetujuan",
+      "issues": {
+        "empty_workflow": "Alur kerja memerlukan setidaknya satu langkah.",
+        "name_required": "Beri nama pada langkah.",
+        "approver_required": "Pilih siapa yang menyetujui langkah ini.",
+        "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
+        "missing_dependency": "Langkah menunggu langkah yang tidak ada.",
+        "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah."
+      }
+    },
+    "history": {
+      "load_error": "Riwayat tidak dapat dimuat.",
+      "empty": "Belum ada kejadian.",
+      "created": "{actor} membuat akseptasi.",
+      "version_added": "{actor} menambahkan versi {number} untuk persetujuan ({kept} dari {steps} persetujuan dipertahankan).",
+      "step_approved": "{actor} menyetujui {step} pada versi {number}.",
+      "approved": "Versi {number} telah disetujui.",
+      "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
+      "workflow_changed": "{actor} mengubah alur kerja.",
+      "approvals_reset": "Persetujuan versi {number} telah direset."
+    },
+    "toasts": {
+      "approved": "Disetujui.",
+      "approve_failed": "Langkah tidak dapat disetujui.",
+      "corrections_requested": "Perbaikan diminta.",
+      "corrections_failed": "Perbaikan tidak dapat diminta.",
+      "version_added": "Versi ditambahkan untuk persetujuan.",
+      "version_failed": "Berkas berhasil diunggah, tetapi tidak dapat dikirim untuk persetujuan.",
+      "workflow_saved": "Alur kerja disimpan.",
+      "workflow_saved_reset": "Alur kerja disimpan. Persetujuan versi {number} telah direset.",
+      "workflow_failed": "Alur kerja tidak dapat disimpan."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} disetujui",
+      "corrections_requested": "perbaikan diminta"
+    },
+    "errors": {
+      "not_an_approval": "Item kerja ini bukan akseptasi.",
+      "forbidden": "Anda tidak diizinkan melihat item kerja ini.",
+      "not_found": "Tidak ditemukan.",
+      "not_allowed": "Hanya pemilik akseptasi atau admin proyek yang dapat melakukan ini.",
+      "not_approver": "Hanya orang yang ditugaskan pada suatu langkah yang dapat menyetujuinya.",
+      "step_not_available": "Langkah ini belum dapat disetujui.",
+      "review_blocked": "Perbaikan diminta. Tambahkan versi yang sudah diperbaiki terlebih dahulu.",
+      "not_latest_version": "Persetujuan hanya dapat diberikan pada versi terbaru.",
+      "no_version": "Tambahkan versi berkas terlebih dahulu.",
+      "comment_required": "Jelaskan perbaikannya, atau tambahkan catatan pada versi terlebih dahulu.",
+      "comment_too_long": "Komentar terlalu panjang.",
+      "empty_workflow": "Alur kerja memerlukan setidaknya satu langkah.",
+      "duplicate_step": "Langkah harus berbeda.",
+      "invalid_unlock_mode": "Aturan pembukaan tidak valid.",
+      "missing_dependency": "Syarat pembukaan merujuk ke langkah yang telah dihapus.",
+      "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
+      "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah.",
+      "invalid_approver": "Penyetuju harus anggota aktif proyek.",
+      "approver_required": "Setiap langkah memerlukan penyetuju.",
+      "name_required": "Setiap langkah memerlukan nama.",
+      "name_too_long": "Nama langkah terlalu panjang.",
+      "too_many_steps": "Alur kerja memiliki paling banyak 50 langkah.",
+      "invalid_due_date": "Tanggal jatuh tempo tidak valid.",
+      "other_work_item": "Berkas milik item kerja lain.",
+      "other_document": "Setiap versi akseptasi harus merupakan versi dari berkas yang sama.",
+      "state_group_missing": "Proyek tidak memiliki status dalam grup yang dibutuhkan akseptasi. Tambahkan satu di pengaturan proyek.",
+      "invalid_type": "Jenis berkas ini tidak dapat diunggah.",
+      "invalid_size": "Berkas kosong atau ukurannya tidak valid.",
+      "file_too_large": "Berkas lebih besar dari yang diizinkan.",
+      "type_changed": "Versi baru harus berjenis sama dengan berkas pertama.",
+      "changed_externally": "Berkas diubah di SharePoint setelah versi terakhir.",
+      "name_taken": "Berkas dengan nama ini sudah ada di pustaka.",
+      "upload_incomplete": "Berkas belum tiba di penyimpanan secara lengkap. Coba lagi.",
+      "size_mismatch": "Berkas yang tersimpan tidak berukuran sesuai yang diumumkan. Coba lagi.",
+      "upload_expired": "Pengunggahan memakan waktu terlalu lama. Coba lagi.",
+      "not_configured": "Penyimpanan dokumen tidak tersedia.",
+      "throttled": "Penyimpanan sedang sibuk. Coba lagi sebentar lagi.",
+      "upload_unsupported": "Penyimpanan ini tidak dapat menerima unggahan dari peramban.",
+      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan."
+    }
+  },
+  "document_upload": {
+    "failed": "Berkas tidak dapat diunggah.",
+    "uploading": "Mengunggah… {percent}%",
+    "checking": "Memeriksa berkas… {percent}%",
+    "finishing": "Menyelesaikan…"
   }
 }

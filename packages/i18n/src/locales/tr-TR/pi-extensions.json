@@ -328,7 +328,9 @@
     "select_placeholder": "Tür",
     "system_managed": {
       "change_refused": "Bu iş öğesi türü sistem tarafından yönetilir. Bir iş öğesi bu türe geçirilemez veya bu türden başka bir türe değiştirilemez.",
-      "tooltip": "Bu türü sistem belirler. Değiştirilemez."
+      "tooltip": "Bu türü sistem belirler. Değiştirilemez.",
+      "state_refused": "Kabul, bu iş öğesinin durumunu değiştirir. El ile değiştirilemez.",
+      "review_refused": "İnceleme iş öğesi, bir kabulün adımı olarak oluşturulur. El ile oluşturulamaz."
     }
   },
   "workspace_features": {
@@ -1259,5 +1261,189 @@
       "title": "Önümüzdeki iki hafta",
       "day_label": "{date}: {count, plural, one {son tarihi olan # iş öğesi} other {son tarihi olan # iş öğesi}}"
     }
+  },
+  "approval": {
+    "title": "Kabul",
+    "configure_workflow": "İş akışını yapılandır",
+    "tabs": {
+      "approval": "Onay"
+    },
+    "add_version": "Sürüm ekle",
+    "choose_approval": "Onay seç",
+    "request_corrections": "Düzeltme iste",
+    "versions": "Sürümler",
+    "steps": "Onay adımları",
+    "steps_of_version": "{number}. sürümün onay adımları",
+    "older_version_note": "Eski sürüm: adımları ve kararları olduğu gibi korunur ve değiştirilemez. Onaylar en son sürüm için geçerlidir.",
+    "all_steps_required": "Her zaman kullanılabilir olanlar dahil tüm adımlar zorunludur.",
+    "load_error": "Kabul yüklenemedi.",
+    "state_managed": "Kabul, bu iş öğesinin durumunu değiştirir.",
+    "approved_count": "{approved} / {total} onaylandı",
+    "version_number": "Sürüm {number}",
+    "show_steps": "Adımları göster",
+    "open_version": "Aç",
+    "version_state": {
+      "approved": "Onaylandı",
+      "corrections": "Düzeltme istendi",
+      "in_approval": "Onayda",
+      "older": "Eski sürüm"
+    },
+    "status": {
+      "preparation": "Hazırlık",
+      "in_approval": "Onayda",
+      "corrections_requested": "Düzeltme istendi",
+      "approved": "Onaylandı"
+    },
+    "banner": {
+      "preparation": "Onayı başlatmak için dosyanın ilk sürümünü ekleyin.",
+      "corrections_requested": "Düzeltme istendi. Onaya devam etmek için yeni bir sürüm ekleyin.",
+      "approved": "Tüm adımlar bu sürümü onayladı."
+    },
+    "unlock": {
+      "always": "Her zaman kullanılabilir",
+      "sequential": "Önceki tüm adımlardan sonra",
+      "from_start": "Baştan itibaren, koşulsuz",
+      "after": "Sonra: {steps}"
+    },
+    "removed_step": "Kaldırılan adım",
+    "step_state": {
+      "available": "Onay için kullanılabilir",
+      "incomplete": "Tamamlanmadı",
+      "paused": "Düzeltilmiş bir sürüm gerekiyor",
+      "waiting_for": "Bekleniyor: {steps}"
+    },
+    "due_on": "son tarih: {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "{version}. sürümden korundu",
+    "restart_on": "↻ Yeni sürümden sonra yeniden başlar",
+    "restart_off": "Onayını korur",
+    "approve_step": "Onayla: {name}",
+    "corrections": {
+      "title": "{number}. sürüm için düzeltmeler",
+      "description": "Yeni bir sürüm eklenene kadar tüm onaylar duraklatılır.",
+      "label": "Gereken değişiklikleri açıklayın",
+      "placeholder": "Örn. metni değiştirin veya kesim kalıbını düzeltin…",
+      "comment_required": "Yorum zorunludur.",
+      "open_remarks": "Bu sürümdeki açık notlar gerekçe sayılır: {count}. Yorum isteğe bağlıdır.",
+      "submit": "Düzeltme iste"
+    },
+    "choose": {
+      "title": "Onay seç",
+      "none": "Şu anda onaylayabileceğiniz bir adım yok."
+    },
+    "editor": {
+      "title": "Onay iş akışı",
+      "description": "Kişileri, son tarihleri ve kilit açma koşullarını belirleyin. Aynı koşullara sahip adımlar paralel olarak onaylanabilir. Onayın tamamlanması için her adım gereklidir.",
+      "restart_all": "Yeni sürüm tüm onayları yeniden başlatır",
+      "restart_all_hint": "Bir adımın daha önce tamamlanmış onayını korumasını istiyorsanız bunu kapatın.",
+      "step_number": "{number}. adım",
+      "move_up": "{number}. adımı yukarı taşı",
+      "move_down": "{number}. adımı aşağı taşı",
+      "remove_step": "{number}. adımı kaldır",
+      "remove_blocked": "Önce şu adımlardaki bu adıma olan bağımlılıkları kaldırın: {steps}.",
+      "unnamed_step": "Adsız adım",
+      "name": "Adım adı",
+      "name_placeholder": "Örn. İçerik, Marka, Baskı öncesi",
+      "approver": "Onaylayan",
+      "approver_placeholder": "Bir kişi seçin",
+      "no_due_date": "Son tarih yok",
+      "unlock": "Kilit açma",
+      "unlock_sequential": "Önceki tüm adımlardan sonra",
+      "unlock_custom": "Seçili adımlardan sonra / paralel",
+      "unlock_always": "Her zaman kullanılabilir",
+      "prerequisites": "{number}. adım için gereken onaylar",
+      "prerequisites_hint": "Tüm koşulları seçin. Hiçbiri seçilmezse adım baştan itibaren kullanılabilir.",
+      "no_other_steps": "Koşul belirlemek için başka adımlar ekleyin.",
+      "restart_step": "Yeni sürümden sonra yeniden başlat",
+      "restart_step_aria": "{number}. adım yeni sürümden sonra yeniden başlar",
+      "add_step": "Adım ekle",
+      "notice": "Sırayı, adları, onaylayanları veya kilit açma koşullarını değiştirmek mevcut sürümün onaylarını sıfırlar. Son tarihleri veya yeniden başlatma anahtarlarını değiştirmek kararları korur.",
+      "reset_notice": "Bu değişiklik, {number}. sürümde verilmiş onayları sıfırlar.",
+      "reset_title": "{number}. sürümün onayları sıfırlansın mı?",
+      "reset_description": "Bu sürümde verilmiş kararlar silinir ve onayı yeniden başlar. Eski sürümler değişmez.",
+      "back": "Geri",
+      "save_and_reset": "Kaydet ve onayları sıfırla",
+      "issues": {
+        "empty_workflow": "İş akışında en az bir adım olmalıdır.",
+        "name_required": "Adıma bir ad verin.",
+        "approver_required": "Bu adımı kimin onaylayacağını seçin.",
+        "self_dependency": "Bir adım kendi onayını bekleyemez.",
+        "missing_dependency": "Adım, var olmayan bir adımı bekliyor.",
+        "cycle": "Kilit açma koşulları bir döngü oluşturuyor. Koşulları veya adımların sırasını değiştirin."
+      }
+    },
+    "history": {
+      "load_error": "Geçmiş yüklenemedi.",
+      "empty": "Henüz hiçbir şey olmadı.",
+      "created": "{actor} kabulü oluşturdu.",
+      "version_added": "{actor}, {number}. sürümü onaya ekledi ({steps} onaydan {kept} tanesi korundu).",
+      "step_approved": "{actor}, {number}. sürümde {step} adımını onayladı.",
+      "approved": "{number}. sürüm onaylandı.",
+      "corrections_requested": "{actor}, {number}. sürüm için düzeltme istedi.",
+      "workflow_changed": "{actor} iş akışını değiştirdi.",
+      "approvals_reset": "{number}. sürümün onayları sıfırlandı."
+    },
+    "toasts": {
+      "approved": "Onaylandı.",
+      "approve_failed": "Adım onaylanamadı.",
+      "corrections_requested": "Düzeltme istendi.",
+      "corrections_failed": "Düzeltme istenemedi.",
+      "version_added": "Sürüm onaya eklendi.",
+      "version_failed": "Dosya yüklendi ancak onaya gönderilemedi.",
+      "workflow_saved": "İş akışı kaydedildi.",
+      "workflow_saved_reset": "İş akışı kaydedildi. {number}. sürümün onayları sıfırlandı.",
+      "workflow_failed": "İş akışı kaydedilemedi."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} onaylandı",
+      "corrections_requested": "düzeltme istendi"
+    },
+    "errors": {
+      "not_an_approval": "Bu iş öğesi bir kabul değil.",
+      "forbidden": "Bu iş öğesini görüntüleme izniniz yok.",
+      "not_found": "Bulunamadı.",
+      "not_allowed": "Bunu yalnızca kabulün sahibi veya bir proje yöneticisi yapabilir.",
+      "not_approver": "Bir adımı yalnızca o adıma atanan kişi onaylayabilir.",
+      "step_not_available": "Bu adım henüz onaylanamaz.",
+      "review_blocked": "Düzeltme istendi. Önce düzeltilmiş bir sürüm ekleyin.",
+      "not_latest_version": "Onaylar yalnızca en son sürümde mümkündür.",
+      "no_version": "Önce dosyanın bir sürümünü ekleyin.",
+      "comment_required": "Düzeltmeleri açıklayın veya önce sürüme bir not ekleyin.",
+      "comment_too_long": "Yorum çok uzun.",
+      "empty_workflow": "İş akışında en az bir adım olmalıdır.",
+      "duplicate_step": "Adımlar birbirinden farklı olmalıdır.",
+      "invalid_unlock_mode": "Geçersiz kilit açma kuralı.",
+      "missing_dependency": "Bir kilit açma koşulu, kaldırılmış bir adımı gösteriyor.",
+      "self_dependency": "Bir adım kendi onayını bekleyemez.",
+      "cycle": "Kilit açma koşulları bir döngü oluşturuyor. Koşulları veya adımların sırasını değiştirin.",
+      "invalid_approver": "Onaylayan, projenin etkin bir üyesi olmalıdır.",
+      "approver_required": "Her adımın bir onaylayanı olmalıdır.",
+      "name_required": "Her adımın bir adı olmalıdır.",
+      "name_too_long": "Bir adım adı çok uzun.",
+      "too_many_steps": "Bir iş akışında en fazla 50 adım olabilir.",
+      "invalid_due_date": "Bir son tarih geçerli değil.",
+      "other_work_item": "Dosya başka bir iş öğesine ait.",
+      "other_document": "Bir kabulün her sürümü aynı dosyanın sürümü olmalıdır.",
+      "state_group_missing": "Projede, kabulün ihtiyaç duyduğu gruba ait bir durum yok. Proje ayarlarından bir tane ekleyin.",
+      "invalid_type": "Bu dosya türü yüklenemez.",
+      "invalid_size": "Dosya boş veya boyutu geçerli değil.",
+      "file_too_large": "Dosya izin verilenden büyük.",
+      "type_changed": "Yeni sürüm, ilk sürümle aynı dosya türünde olmalıdır.",
+      "changed_externally": "Dosya, son sürümden sonra SharePoint'te değiştirildi.",
+      "name_taken": "Kitaplıkta bu ada sahip bir dosya zaten var.",
+      "upload_incomplete": "Dosya depolama alanına tam olarak ulaşmadı. Tekrar deneyin.",
+      "size_mismatch": "Depolanan dosyanın boyutu bildirilen boyutta değil. Tekrar deneyin.",
+      "upload_expired": "Yükleme çok uzun sürdü. Tekrar deneyin.",
+      "not_configured": "Belge deposu kullanılamıyor.",
+      "throttled": "Depolama alanı meşgul. Birazdan tekrar deneyin.",
+      "upload_unsupported": "Bu depolama alanı tarayıcıdan yükleme kabul edemez.",
+      "upload_failed": "Dosya depolama alanına gönderilemedi."
+    }
+  },
+  "document_upload": {
+    "failed": "Dosya yüklenemedi.",
+    "uploading": "Yükleniyor… {percent}%",
+    "checking": "Dosya denetleniyor… {percent}%",
+    "finishing": "Tamamlanıyor…"
   }
 }

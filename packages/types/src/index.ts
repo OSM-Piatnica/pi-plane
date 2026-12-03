@@ -75,3 +75,5 @@ export * from "./workspace-views";
 export * from "./gantt-timeline";
 export * from "./pagination";
 export * from "./document-annotation";
+export * from "./approval";
+export * from "./document";

@@ -17,6 +17,7 @@ import type { TTimelineColorBy } from "@plane/types";
 import { GANTT_TIMELINE_TYPE } from "@plane/types";
 import { findTotalDaysInRange, generateWorkItemLink } from "@plane/utils";
 // components
+import { AcceptanceBarLabel } from "@/components/acceptance";
 import { getTimelineDatesText } from "@/components/gantt-chart/blocks/due-marker";
 import { SIDEBAR_WIDTH_VAR } from "@/components/gantt-chart/constants";
 import { isBlockRolledUp } from "@/components/gantt-chart/views/helpers";
@@ -190,6 +191,11 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
             >
               {issueDetails?.name}
             </div>
+            <AcceptanceBarLabel
+              workspaceSlug={workspaceSlug}
+              projectId={issueDetails?.project_id ?? undefined}
+              issueId={issueId}
+            />
             {isEpic && (
               <IssueStats
                 issueId={issueId}

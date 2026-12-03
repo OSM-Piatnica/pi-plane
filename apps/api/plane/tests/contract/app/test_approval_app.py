@@ -22,7 +22,10 @@ from plane.db.models import (
     Approval,
     ApprovalDecision,
     ApprovalStep,
+    ApprovalVersion,
     Document,
+    DocumentAnnotation,
+    DocumentAnnotationKind,
     DocumentVersion,
     Issue,
     IssueAssignee,
@@ -937,6 +940,34 @@ class TestCorrections:
         assert response.data["error_code"] == "comment_required"
         too_long = self._comment(acceptance, people["owner"], comment="x" * 2001)
         assert too_long.data["error_code"] == "comment_too_long"
+
+    def test_an_open_annotation_on_the_version_replaces_the_comment(self, acceptance, people):
+        _add_version(acceptance, people, 1)
+        document_version = ApprovalVersion.objects.get(approval__issue=acceptance, number=1).document_version
+        remark = DocumentAnnotation.objects.create(
+            document_version=document_version,
+            page=1,
+            kind=DocumentAnnotationKind.PAGE,
+            body="The barcode is cut off",
+            author=people["anna"],
+            project=acceptance.project,
+            workspace=acceptance.workspace,
+        )
+        # A remark that is resolved no longer counts
+        remark.resolved_at = timezone.now()
+        remark.resolved_by = people["anna"]
+        remark.save()
+        refused = self._comment(acceptance, people["owner"], comment="")
+        assert refused.status_code == status.HTTP_400_BAD_REQUEST
+        assert refused.data["error_code"] == "comment_required"
+
+        remark.resolved_at = None
+        remark.resolved_by = None
+        remark.save()
+        response = self._comment(acceptance, people["owner"], comment="")
+
+        assert response.status_code == status.HTTP_200_OK, response.data
+        assert response.data["status"] == "corrections_requested"
 
     def test_not_before_the_first_version(self, acceptance, people):
         response = self._comment(acceptance, people["owner"])
