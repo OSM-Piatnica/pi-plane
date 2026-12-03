@@ -41,6 +41,7 @@ from plane.db.models import (
     State,
 )
 from plane.utils.approval import engine
+from plane.utils.document_annotations import open_annotation_count
 from plane.utils.project_issue_types import ensure_project_kind_type
 from plane.utils.user_groups import group_ids_of_user
 
@@ -713,14 +714,6 @@ def approve_step(approval, step, actor, version_number=None) -> ApprovalDecision
         record(approval, ApprovalEventVerb.APPROVED, actor, version=latest, payload={"number": latest.number})
     sync_states(approval, actor, state=state)
     return decision
-
-
-def open_annotation_count(version) -> int:
-    """
-    The open (unresolved) annotations on the document version of an approval version. Annotations come with step
-    C3; until then there are none, so a request for corrections needs a comment.
-    """
-    return 0
 
 
 def request_corrections(approval, actor, comment) -> CorrectionRequest:

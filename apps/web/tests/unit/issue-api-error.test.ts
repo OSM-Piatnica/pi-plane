@@ -11,6 +11,8 @@ import { getIssueApiErrorMessage } from "../../helpers/issue-api-error";
 const entries: Record<string, string> = {
   "issue.edit_restricted": "Only assignees may change this.",
   "work_item_types.system_managed.change_refused": "The system manages this type.",
+  "work_item_types.system_managed.state_refused": "The acceptance moves the state of this work item.",
+  "work_item_types.system_managed.review_refused": "A review is made as a step of an acceptance.",
   "issue.relation.conflict.self": "{issue} cannot be related to itself.",
   "issue.relation.conflict.date.blocked_by": "{issue} cannot start until {related} is finished.",
   "issue.relation.conflict.lag_suffix": " Relation lag: {lag} d.",
@@ -64,6 +66,14 @@ describe("getIssueApiErrorMessage", () => {
     // without a translation the server's sentence is shown, never the bare fallback
     expect(getIssueApiErrorMessage(error, "fallback", (key) => key)).toBe("English text");
     expect(getIssueApiErrorMessage(error, "fallback")).toBe("English text");
+  });
+
+  it("says in the user's language that the acceptance owns the state of its work items", () => {
+    const state = { error: "English text", error_code: "WORK_ITEM_STATE_SYSTEM_MANAGED" };
+    expect(getIssueApiErrorMessage(state, "fallback", t)).toBe("The acceptance moves the state of this work item.");
+    expect(getIssueApiErrorMessage(state, "fallback", (key) => key)).toBe("English text");
+    const review = { error: "English text", error_code: "WORK_ITEM_REVIEW_CREATED_BY_WORKFLOW" };
+    expect(getIssueApiErrorMessage(review, "fallback", t)).toBe("A review is made as a step of an acceptance.");
   });
 
   it("reads codes that a serializer wrapped in a list", () => {

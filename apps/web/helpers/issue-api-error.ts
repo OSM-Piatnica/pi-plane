@@ -33,10 +33,17 @@ const EDIT_RESTRICTED_CODE = "work_item_edit_restricted";
 // review): `SYSTEM_MANAGED_TYPE_CODE` in plane/utils/project_issue_types.py
 export const WORK_ITEM_TYPE_SYSTEM_MANAGED_CODE = "WORK_ITEM_TYPE_SYSTEM_MANAGED";
 
+// The state of an approval or review work item is moved by the acceptance engine, never by hand: `STATE_SYSTEM_MANAGED_CODE`
+// in plane/utils/approval/hooks.py. A review work item is made only as a step of an acceptance (`REVIEW_CREATED_BY_WORKFLOW_CODE`).
+export const WORK_ITEM_STATE_SYSTEM_MANAGED_CODE = "WORK_ITEM_STATE_SYSTEM_MANAGED";
+export const WORK_ITEM_REVIEW_CREATED_BY_WORKFLOW_CODE = "WORK_ITEM_REVIEW_CREATED_BY_WORKFLOW";
+
 // Codes that have one translated sentence each
 const CODE_MESSAGE_KEYS: Record<string, string> = {
   [EDIT_RESTRICTED_CODE]: "issue.edit_restricted",
   [WORK_ITEM_TYPE_SYSTEM_MANAGED_CODE]: "work_item_types.system_managed.change_refused",
+  [WORK_ITEM_STATE_SYSTEM_MANAGED_CODE]: "work_item_types.system_managed.state_refused",
+  [WORK_ITEM_REVIEW_CREATED_BY_WORKFLOW_CODE]: "work_item_types.system_managed.review_refused",
 };
 
 const RELATION_SHAPE_KEYS: Record<string, string> = {

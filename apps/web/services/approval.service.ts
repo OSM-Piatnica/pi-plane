@@ -1,0 +1,124 @@
+/**
+ * Copyright (c) 2026-present Okręgowa Spółdzielnia Mleczarska w Piątnicy
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+// plane imports
+import { API_BASE_URL } from "@plane/constants";
+import type {
+  TApproval,
+  TApprovalEvent,
+  TApprovalStepPayload,
+  TApprovalVersionDetail,
+  TApprovalVersionSummary,
+  TApprovalWorkflowResult,
+} from "@plane/types";
+// services
+import { APIService } from "@/services/api.service";
+
+/** The acceptance of a work item of kind approval (C1, docs/acceptance.md). Errors are `{error, error_code}`. */
+export class ApprovalService extends APIService {
+  constructor() {
+    super(API_BASE_URL);
+  }
+
+  private url(workspaceSlug: string, projectId: string, issueId: string, suffix = ""): string {
+    return `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/approval/${suffix}`;
+  }
+
+  async retrieve(workspaceSlug: string, projectId: string, issueId: string): Promise<TApproval> {
+    return this.get(this.url(workspaceSlug, projectId, issueId))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async replaceWorkflow(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    steps: TApprovalStepPayload[]
+  ): Promise<TApprovalWorkflowResult> {
+    return this.put(this.url(workspaceSlug, projectId, issueId, "workflow/"), { steps })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async listVersions(workspaceSlug: string, projectId: string, issueId: string): Promise<TApprovalVersionSummary[]> {
+    return this.get(this.url(workspaceSlug, projectId, issueId, "versions/"))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async retrieveVersion(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    number: number
+  ): Promise<TApprovalVersionDetail> {
+    return this.get(this.url(workspaceSlug, projectId, issueId, `versions/${number}/`))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async addVersion(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    documentVersionId: string
+  ): Promise<TApprovalVersionDetail> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, "versions/"), {
+      document_version_id: documentVersionId,
+    })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async approveStep(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string,
+    version?: number
+  ): Promise<TApproval> {
+    return this.post(
+      this.url(workspaceSlug, projectId, issueId, `steps/${stepId}/approve/`),
+      version ? { version } : {}
+    )
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async requestCorrections(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    comment: string
+  ): Promise<TApproval> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, "request-corrections/"), { comment })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async listEvents(workspaceSlug: string, projectId: string, issueId: string): Promise<TApprovalEvent[]> {
+    return this.get(this.url(workspaceSlug, projectId, issueId, "events/"))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+}

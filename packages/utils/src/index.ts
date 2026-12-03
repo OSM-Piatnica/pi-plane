@@ -53,3 +53,5 @@ export * from "./user-group-filter";
 export * from "./raci";
 export * from "./procedure-reference";
 export * from "./annotations";
+export * from "./approval";
+export * from "./sha256";

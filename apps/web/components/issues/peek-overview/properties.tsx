@@ -22,6 +22,7 @@ import {
   UserOutline,
 } from "@makeplane/propel/icons";
 // components
+import { useIsSystemManagedWorkItem } from "@/components/acceptance";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import { WorkItemPlanningDates } from "@/components/issues/work-item-planning-dates";
@@ -63,6 +64,8 @@ export const PeekOverviewProperties = observer(function PeekOverviewProperties(p
   } = useIssueDetail();
   const { getStateById } = useProjectState();
   const { getUserDetails } = useMember();
+  // the engine moves the state of an acceptance and of its steps: no manual control
+  const isStateManaged = useIsSystemManagedWorkItem(workspaceSlug, issueId);
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return <></>;
@@ -81,17 +84,19 @@ export const PeekOverviewProperties = observer(function PeekOverviewProperties(p
         listClassName={`mt-3 w-full space-y-3 ${disabled ? "opacity-60" : ""}`}
       >
         <SidebarPropertyListItem propertyKey="state" icon={StateOutline} label={t("common.state")}>
-          <StateSelect
-            testId="work-item-state-select"
-            value={issue?.state_id}
-            onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { state_id: val })}
-            projectId={projectId}
-            issueId={issueId}
-            filterAvailableStateIds
-            disabled={disabled}
-            variant="select-ghost-md"
-            tooltip
-          />
+          <div className="w-full" title={isStateManaged ? t("approval.state_managed") : undefined}>
+            <StateSelect
+              testId="work-item-state-select"
+              value={issue?.state_id}
+              onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { state_id: val })}
+              projectId={projectId}
+              issueId={issueId}
+              filterAvailableStateIds
+              disabled={disabled || isStateManaged}
+              variant="select-ghost-md"
+              tooltip
+            />
+          </div>
         </SidebarPropertyListItem>
 
         <SidebarPropertyListItem propertyKey="assignees" icon={MembersOutline} label={t("common.assignees")}>

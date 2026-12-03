@@ -328,7 +328,9 @@
     "select_placeholder": "Tip",
     "system_managed": {
       "change_refused": "Acest tip de activitate este gestionat de sistem. O activitate nu poate fi trecută la acest tip și nici de la acest tip la altul.",
-      "tooltip": "Acest tip este stabilit de sistem. Nu poate fi modificat."
+      "tooltip": "Acest tip este stabilit de sistem. Nu poate fi modificat.",
+      "state_refused": "Acceptarea schimbă starea acestei activități. Nu poate fi schimbată manual.",
+      "review_refused": "O activitate de revizuire se creează ca etapă a unei acceptări. Nu poate fi creată manual."
     }
   },
   "workspace_features": {
@@ -1259,5 +1261,189 @@
       "title": "Următoarele două săptămâni",
       "day_label": "{date}: {count, plural, one {# activitate cu termen} few {# activități cu termen} other {# de activități cu termen}}"
     }
+  },
+  "approval": {
+    "title": "Acceptare",
+    "configure_workflow": "Configurează fluxul",
+    "tabs": {
+      "approval": "Aprobare"
+    },
+    "add_version": "Adaugă versiune",
+    "choose_approval": "Alege aprobarea",
+    "request_corrections": "Solicită corecturi",
+    "versions": "Versiuni",
+    "steps": "Etapele aprobării",
+    "steps_of_version": "Etapele aprobării pentru versiunea {number}",
+    "older_version_note": "Versiune mai veche: etapele și deciziile ei sunt păstrate așa cum au fost și nu pot fi modificate. Aprobările se aplică ultimei versiuni.",
+    "all_steps_required": "Toate etapele sunt obligatorii, inclusiv cele care sunt mereu disponibile.",
+    "load_error": "Acceptarea nu a putut fi încărcată.",
+    "state_managed": "Acceptarea schimbă starea acestei activități.",
+    "approved_count": "{approved} / {total} aprobate",
+    "version_number": "Versiunea {number}",
+    "show_steps": "Arată etapele",
+    "open_version": "Deschide",
+    "version_state": {
+      "approved": "Aprobată",
+      "corrections": "Corecturi solicitate",
+      "in_approval": "În aprobare",
+      "older": "Versiune mai veche"
+    },
+    "status": {
+      "preparation": "Pregătire",
+      "in_approval": "În aprobare",
+      "corrections_requested": "Corecturi solicitate",
+      "approved": "Aprobată"
+    },
+    "banner": {
+      "preparation": "Adaugă prima versiune a fișierului pentru a începe aprobarea.",
+      "corrections_requested": "Au fost solicitate corecturi. Adaugă o versiune nouă pentru a continua aprobarea.",
+      "approved": "Toate etapele au aprobat această versiune."
+    },
+    "unlock": {
+      "always": "Mereu disponibilă",
+      "sequential": "După toate etapele anterioare",
+      "from_start": "De la început, fără condiții",
+      "after": "După: {steps}"
+    },
+    "removed_step": "Etapă eliminată",
+    "step_state": {
+      "available": "Disponibilă pentru aprobare",
+      "incomplete": "Neterminată",
+      "paused": "Necesită o versiune corectată",
+      "waiting_for": "Se așteaptă: {steps}"
+    },
+    "due_on": "până la {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "păstrată din versiunea {version}",
+    "restart_on": "↻ Reîncepe după o versiune nouă",
+    "restart_off": "Își păstrează aprobarea",
+    "approve_step": "Aprobă: {name}",
+    "corrections": {
+      "title": "Corecturi pentru versiunea {number}",
+      "description": "Toate aprobările sunt suspendate până când se adaugă o versiune nouă.",
+      "label": "Descrie modificările necesare",
+      "placeholder": "De ex. schimbă textul sau corectează cuțitul de tăiere…",
+      "comment_required": "Comentariul este obligatoriu.",
+      "open_remarks": "Observațiile deschise la această versiune țin loc de motiv: {count}. Comentariul este opțional.",
+      "submit": "Solicită corecturi"
+    },
+    "choose": {
+      "title": "Alege aprobarea",
+      "none": "Nicio etapă nu este disponibilă acum pentru aprobarea ta."
+    },
+    "editor": {
+      "title": "Fluxul de aprobare",
+      "description": "Stabilește persoanele, datele limită și condițiile de deblocare. Etapele cu aceleași condiții pot fi aprobate în paralel. Fiecare etapă este necesară pentru a finaliza aprobarea.",
+      "restart_all": "O versiune nouă reia toate aprobările",
+      "restart_all_hint": "Dezactivează pentru o etapă ca să-și păstreze aprobarea anterioară, deja finalizată.",
+      "step_number": "Etapa {number}",
+      "move_up": "Mută etapa {number} mai sus",
+      "move_down": "Mută etapa {number} mai jos",
+      "remove_step": "Elimină etapa {number}",
+      "remove_blocked": "Mai întâi elimină dependențele de această etapă din: {steps}.",
+      "unnamed_step": "Etapă fără nume",
+      "name": "Numele etapei",
+      "name_placeholder": "De ex. Conținut, Brand, Prepress",
+      "approver": "Aprobator",
+      "approver_placeholder": "Alege o persoană",
+      "no_due_date": "Fără dată limită",
+      "unlock": "Deblocare",
+      "unlock_sequential": "După toate etapele anterioare",
+      "unlock_custom": "După etape selectate / în paralel",
+      "unlock_always": "Mereu disponibilă",
+      "prerequisites": "Aprobări necesare pentru etapa {number}",
+      "prerequisites_hint": "Alege toate condițiile. Dacă nu alegi niciuna, etapa este disponibilă de la început.",
+      "no_other_steps": "Adaugă alte etape pentru a stabili condiții.",
+      "restart_step": "Reia după o versiune nouă",
+      "restart_step_aria": "Etapa {number} se reia după o versiune nouă",
+      "add_step": "Adaugă etapă",
+      "notice": "Schimbarea ordinii, a numelor, a aprobatorilor sau a condițiilor de deblocare resetează aprobările versiunii curente. Schimbarea datelor limită sau a comutatoarelor de reluare păstrează deciziile.",
+      "reset_notice": "Această modificare resetează aprobările deja date pentru versiunea {number}.",
+      "reset_title": "Resetezi aprobările versiunii {number}?",
+      "reset_description": "Deciziile deja date pentru această versiune sunt șterse, iar aprobarea ei reîncepe. Versiunile mai vechi nu se modifică.",
+      "back": "Înapoi",
+      "save_and_reset": "Salvează și resetează aprobările",
+      "issues": {
+        "empty_workflow": "Fluxul are nevoie de cel puțin o etapă.",
+        "name_required": "Dă etapei un nume.",
+        "approver_required": "Alege cine aprobă această etapă.",
+        "self_dependency": "O etapă nu poate aștepta propria aprobare.",
+        "missing_dependency": "Etapa așteaptă o etapă care nu există.",
+        "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor."
+      }
+    },
+    "history": {
+      "load_error": "Istoricul nu a putut fi încărcat.",
+      "empty": "Nu s-a întâmplat nimic încă.",
+      "created": "{actor} a creat acceptarea.",
+      "version_added": "{actor} a adăugat versiunea {number} spre aprobare ({kept} din {steps} aprobări păstrate).",
+      "step_approved": "{actor} a aprobat {step} la versiunea {number}.",
+      "approved": "Versiunea {number} este aprobată.",
+      "corrections_requested": "{actor} a solicitat corecturi pentru versiunea {number}.",
+      "workflow_changed": "{actor} a modificat fluxul.",
+      "approvals_reset": "Aprobările versiunii {number} au fost resetate."
+    },
+    "toasts": {
+      "approved": "Aprobat.",
+      "approve_failed": "Etapa nu a putut fi aprobată.",
+      "corrections_requested": "Corecturi solicitate.",
+      "corrections_failed": "Corecturile nu au putut fi solicitate.",
+      "version_added": "Versiune adăugată spre aprobare.",
+      "version_failed": "Fișierul a fost încărcat, dar nu a putut fi trimis spre aprobare.",
+      "workflow_saved": "Flux salvat.",
+      "workflow_saved_reset": "Flux salvat. Aprobările versiunii {number} au fost resetate.",
+      "workflow_failed": "Fluxul nu a putut fi salvat."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} aprobate",
+      "corrections_requested": "corecturi solicitate"
+    },
+    "errors": {
+      "not_an_approval": "Această activitate nu este o acceptare.",
+      "forbidden": "Nu ai permisiunea de a vedea această activitate.",
+      "not_found": "Nu a fost găsit.",
+      "not_allowed": "Doar un proprietar al acceptării sau un administrator de proiect poate face asta.",
+      "not_approver": "Doar persoana atribuită unei etape o poate aproba.",
+      "step_not_available": "Această etapă nu poate fi încă aprobată.",
+      "review_blocked": "Au fost solicitate corecturi. Adaugă mai întâi o versiune corectată.",
+      "not_latest_version": "Aprobările sunt posibile doar pentru ultima versiune.",
+      "no_version": "Adaugă mai întâi o versiune a fișierului.",
+      "comment_required": "Descrie corecturile sau adaugă mai întâi o observație la versiune.",
+      "comment_too_long": "Comentariul este prea lung.",
+      "empty_workflow": "Fluxul are nevoie de cel puțin o etapă.",
+      "duplicate_step": "Etapele trebuie să fie diferite.",
+      "invalid_unlock_mode": "Regulă de deblocare nevalidă.",
+      "missing_dependency": "O condiție de deblocare indică o etapă care a fost eliminată.",
+      "self_dependency": "O etapă nu poate aștepta propria aprobare.",
+      "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor.",
+      "invalid_approver": "Un aprobator trebuie să fie un membru activ al proiectului.",
+      "approver_required": "Fiecare etapă are nevoie de un aprobator.",
+      "name_required": "Fiecare etapă are nevoie de un nume.",
+      "name_too_long": "Numele unei etape este prea lung.",
+      "too_many_steps": "Un flux poate avea cel mult 50 de etape.",
+      "invalid_due_date": "O dată limită nu este validă.",
+      "other_work_item": "Fișierul aparține altei activități.",
+      "other_document": "Fiecare versiune a unei acceptări trebuie să fie o versiune a aceluiași fișier.",
+      "state_group_missing": "Proiectul nu are nicio stare în grupul de care are nevoie acceptarea. Adaugă una în setările proiectului.",
+      "invalid_type": "Acest tip de fișier nu poate fi încărcat.",
+      "invalid_size": "Fișierul este gol sau dimensiunea lui nu este validă.",
+      "file_too_large": "Fișierul este mai mare decât este permis.",
+      "type_changed": "O versiune nouă trebuie să fie de același tip de fișier ca prima.",
+      "changed_externally": "Fișierul a fost modificat în SharePoint după ultima versiune.",
+      "name_taken": "Există deja un fișier cu acest nume în bibliotecă.",
+      "upload_incomplete": "Fișierul nu a ajuns complet în spațiul de stocare. Încearcă din nou.",
+      "size_mismatch": "Fișierul stocat nu are dimensiunea anunțată. Încearcă din nou.",
+      "upload_expired": "Încărcarea a durat prea mult. Încearcă din nou.",
+      "not_configured": "Depozitul de documente nu este disponibil.",
+      "throttled": "Spațiul de stocare este ocupat. Încearcă din nou peste puțin timp.",
+      "upload_unsupported": "Acest spațiu de stocare nu poate primi încărcări din browser.",
+      "upload_failed": "Fișierul nu a putut fi trimis în spațiul de stocare."
+    }
+  },
+  "document_upload": {
+    "failed": "Fișierul nu a putut fi încărcat.",
+    "uploading": "Se încarcă… {percent}%",
+    "checking": "Se verifică fișierul… {percent}%",
+    "finishing": "Se finalizează…"
   }
 }

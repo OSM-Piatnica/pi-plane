@@ -328,7 +328,9 @@
     "select_placeholder": "類型",
     "system_managed": {
       "change_refused": "此工作項目類型由系統管理。工作項目無法切換為此類型，也無法從此類型切換為其他類型。",
-      "tooltip": "此類型由系統設定，無法變更。"
+      "tooltip": "此類型由系統設定，無法變更。",
+      "state_refused": "驗收會變更此工作事項的狀態。無法手動變更。",
+      "review_refused": "審查工作事項是作為驗收的一個步驟建立的。無法手動建立。"
     }
   },
   "workspace_features": {
@@ -1259,5 +1261,189 @@
       "title": "未來兩週",
       "day_label": "{date}：{count, plural, one {# 個工作事項到期} other {# 個工作事項到期}}"
     }
+  },
+  "approval": {
+    "title": "驗收",
+    "configure_workflow": "設定工作流程",
+    "tabs": {
+      "approval": "核准"
+    },
+    "add_version": "新增版本",
+    "choose_approval": "選擇核准",
+    "request_corrections": "要求修改",
+    "versions": "版本",
+    "steps": "核准步驟",
+    "steps_of_version": "版本 {number} 的核准步驟",
+    "older_version_note": "舊版本：其步驟與決定將維持原樣，無法變更。核准適用於最新版本。",
+    "all_steps_required": "所有步驟皆為必要，包括一律可用的步驟。",
+    "load_error": "無法載入驗收。",
+    "state_managed": "驗收會變更此工作事項的狀態。",
+    "approved_count": "已核准 {approved} / {total}",
+    "version_number": "版本 {number}",
+    "show_steps": "顯示步驟",
+    "open_version": "開啟",
+    "version_state": {
+      "approved": "已核准",
+      "corrections": "已要求修改",
+      "in_approval": "核准中",
+      "older": "舊版本"
+    },
+    "status": {
+      "preparation": "準備中",
+      "in_approval": "核准中",
+      "corrections_requested": "已要求修改",
+      "approved": "已核准"
+    },
+    "banner": {
+      "preparation": "新增檔案的第一個版本以開始核准。",
+      "corrections_requested": "已要求修改。請新增版本以繼續核准。",
+      "approved": "所有步驟皆已核准此版本。"
+    },
+    "unlock": {
+      "always": "一律可用",
+      "sequential": "在所有先前的步驟之後",
+      "from_start": "從一開始，無條件",
+      "after": "在以下步驟之後：{steps}"
+    },
+    "removed_step": "已移除的步驟",
+    "step_state": {
+      "available": "可核准",
+      "incomplete": "未完成",
+      "paused": "需要修改後的版本",
+      "waiting_for": "等待：{steps}"
+    },
+    "due_on": "截止 {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "沿用自版本 {version}",
+    "restart_on": "↻ 新版本後重新開始",
+    "restart_off": "保留其核准",
+    "approve_step": "核准：{name}",
+    "corrections": {
+      "title": "對版本 {number} 的修改",
+      "description": "在新增版本之前，所有核准都將暫停。",
+      "label": "請描述需要的變更",
+      "placeholder": "例如：修改文字或更正刀模線……",
+      "comment_required": "留言為必填。",
+      "open_remarks": "此版本上未處理的備註將作為理由：{count} 則。留言為選填。",
+      "submit": "要求修改"
+    },
+    "choose": {
+      "title": "選擇核准",
+      "none": "目前沒有可供您核准的步驟。"
+    },
+    "editor": {
+      "title": "核准工作流程",
+      "description": "設定人員、截止日期與解鎖條件。條件相同的步驟可以平行核准。所有步驟皆為完成核准所必要。",
+      "restart_all": "新版本會重新開始所有核准",
+      "restart_all_hint": "為某個步驟關閉此項，可保留其先前已完成的核准。",
+      "step_number": "步驟 {number}",
+      "move_up": "將步驟 {number} 上移",
+      "move_down": "將步驟 {number} 下移",
+      "remove_step": "移除步驟 {number}",
+      "remove_blocked": "請先從以下步驟中移除對此步驟的相依性：{steps}。",
+      "unnamed_step": "未命名的步驟",
+      "name": "步驟名稱",
+      "name_placeholder": "例如：內容、品牌、印前",
+      "approver": "核准者",
+      "approver_placeholder": "選擇人員",
+      "no_due_date": "無截止日期",
+      "unlock": "解鎖",
+      "unlock_sequential": "在所有先前的步驟之後",
+      "unlock_custom": "在所選步驟之後 / 平行",
+      "unlock_always": "一律可用",
+      "prerequisites": "步驟 {number} 所需的核准",
+      "prerequisites_hint": "請選擇所有條件。若未選擇，該步驟從一開始即可用。",
+      "no_other_steps": "新增其他步驟以設定條件。",
+      "restart_step": "新版本後重新開始",
+      "restart_step_aria": "步驟 {number} 會在新版本後重新開始",
+      "add_step": "新增步驟",
+      "notice": "變更順序、名稱、核准者或解鎖條件會重設目前版本的核准。變更截止日期或重新開始開關則會保留已有的決定。",
+      "reset_notice": "此變更將重設版本 {number} 上已作出的核准。",
+      "reset_title": "重設版本 {number} 的核准？",
+      "reset_description": "此版本上已作出的決定將被清除，其核准將重新開始。舊版本不會變更。",
+      "back": "返回",
+      "save_and_reset": "儲存並重設核准",
+      "issues": {
+        "empty_workflow": "工作流程至少需要一個步驟。",
+        "name_required": "請為步驟命名。",
+        "approver_required": "請選擇此步驟的核准者。",
+        "self_dependency": "步驟不能等待其自身的核准。",
+        "missing_dependency": "該步驟正在等待一個不存在的步驟。",
+        "cycle": "解鎖條件形成了循環。請變更條件或步驟順序。"
+      }
+    },
+    "history": {
+      "load_error": "無法載入歷史。",
+      "empty": "尚無任何紀錄。",
+      "created": "{actor} 建立了驗收。",
+      "version_added": "{actor} 新增了版本 {number} 以供核准（保留了 {steps} 項核准中的 {kept} 項）。",
+      "step_approved": "{actor} 在版本 {number} 上核准了 {step}。",
+      "approved": "版本 {number} 已核准。",
+      "corrections_requested": "{actor} 要求修改版本 {number}。",
+      "workflow_changed": "{actor} 變更了工作流程。",
+      "approvals_reset": "版本 {number} 的核准已重設。"
+    },
+    "toasts": {
+      "approved": "已核准。",
+      "approve_failed": "無法核准該步驟。",
+      "corrections_requested": "已要求修改。",
+      "corrections_failed": "無法要求修改。",
+      "version_added": "已新增版本以供核准。",
+      "version_failed": "檔案已上傳，但無法送交核准。",
+      "workflow_saved": "工作流程已儲存。",
+      "workflow_saved_reset": "工作流程已儲存。版本 {number} 的核准已重設。",
+      "workflow_failed": "無法儲存工作流程。"
+    },
+    "bar": {
+      "progress": "v{version} · 已核准 {approved}/{total}",
+      "corrections_requested": "已要求修改"
+    },
+    "errors": {
+      "not_an_approval": "此工作事項不是驗收。",
+      "forbidden": "您無權檢視此工作事項。",
+      "not_found": "找不到。",
+      "not_allowed": "只有驗收的擁有者或專案管理員可以執行此操作。",
+      "not_approver": "只有被指派到步驟的人員才能核准該步驟。",
+      "step_not_available": "此步驟尚無法核准。",
+      "review_blocked": "已要求修改。請先新增修改後的版本。",
+      "not_latest_version": "只能對最新版本進行核准。",
+      "no_version": "請先新增檔案的版本。",
+      "comment_required": "請描述修改內容，或先在該版本上新增備註。",
+      "comment_too_long": "留言過長。",
+      "empty_workflow": "工作流程至少需要一個步驟。",
+      "duplicate_step": "步驟不能重複。",
+      "invalid_unlock_mode": "解鎖規則無效。",
+      "missing_dependency": "某個解鎖條件指向了已被移除的步驟。",
+      "self_dependency": "步驟不能等待其自身的核准。",
+      "cycle": "解鎖條件形成了循環。請變更條件或步驟順序。",
+      "invalid_approver": "核准者必須是專案的活躍成員。",
+      "approver_required": "每個步驟都需要核准者。",
+      "name_required": "每個步驟都需要名稱。",
+      "name_too_long": "步驟名稱過長。",
+      "too_many_steps": "一個工作流程最多有 50 個步驟。",
+      "invalid_due_date": "截止日期無效。",
+      "other_work_item": "該檔案屬於另一個工作事項。",
+      "other_document": "驗收的每個版本都必須是同一檔案的版本。",
+      "state_group_missing": "專案中沒有驗收所需群組的狀態。請在專案設定中新增。",
+      "invalid_type": "無法上傳此類型的檔案。",
+      "invalid_size": "檔案為空或其大小無效。",
+      "file_too_large": "檔案超出允許的大小。",
+      "type_changed": "新版本必須與第一個版本為同一類型的檔案。",
+      "changed_externally": "上一個版本之後，檔案已在 SharePoint 中被變更。",
+      "name_taken": "檔案庫中已存在同名檔案。",
+      "upload_incomplete": "檔案尚未完整抵達儲存空間。請重試。",
+      "size_mismatch": "已儲存檔案的大小與宣告的大小不符。請重試。",
+      "upload_expired": "上傳耗時過長。請重試。",
+      "not_configured": "文件儲存庫無法使用。",
+      "throttled": "儲存空間忙碌中。請稍後重試。",
+      "upload_unsupported": "此儲存空間不支援從瀏覽器上傳。",
+      "upload_failed": "無法將檔案傳送到儲存空間。"
+    }
+  },
+  "document_upload": {
+    "failed": "無法上傳檔案。",
+    "uploading": "上傳中…{percent}%",
+    "checking": "正在檢查檔案…{percent}%",
+    "finishing": "即將完成…"
   }
 }

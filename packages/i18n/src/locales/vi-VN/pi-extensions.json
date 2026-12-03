@@ -328,7 +328,9 @@
     "select_placeholder": "Loại",
     "system_managed": {
       "change_refused": "Loại mục công việc này do hệ thống quản lý. Không thể chuyển một mục công việc sang loại này hoặc từ loại này sang loại khác.",
-      "tooltip": "Hệ thống đặt loại này. Không thể thay đổi."
+      "tooltip": "Hệ thống đặt loại này. Không thể thay đổi.",
+      "state_refused": "Nghiệm thu sẽ chuyển trạng thái của mục công việc này. Không thể thay đổi thủ công.",
+      "review_refused": "Mục công việc xem xét được tạo thành một bước của bản nghiệm thu. Không thể tạo thủ công."
     }
   },
   "workspace_features": {
@@ -1259,5 +1261,189 @@
       "title": "Hai tuần tới",
       "day_label": "{date}: {count, plural, one {# mục công việc đến hạn} other {# mục công việc đến hạn}}"
     }
+  },
+  "approval": {
+    "title": "Nghiệm thu",
+    "configure_workflow": "Cấu hình quy trình",
+    "tabs": {
+      "approval": "Phê duyệt"
+    },
+    "add_version": "Thêm phiên bản",
+    "choose_approval": "Chọn phê duyệt",
+    "request_corrections": "Yêu cầu chỉnh sửa",
+    "versions": "Phiên bản",
+    "steps": "Các bước phê duyệt",
+    "steps_of_version": "Các bước phê duyệt của phiên bản {number}",
+    "older_version_note": "Phiên bản cũ hơn: các bước và quyết định của phiên bản này được giữ nguyên và không thể thay đổi. Việc phê duyệt áp dụng cho phiên bản mới nhất.",
+    "all_steps_required": "Tất cả các bước đều bắt buộc, kể cả những bước luôn khả dụng.",
+    "load_error": "Không thể tải bản nghiệm thu.",
+    "state_managed": "Nghiệm thu sẽ chuyển trạng thái của mục công việc này.",
+    "approved_count": "Đã duyệt {approved} / {total}",
+    "version_number": "Phiên bản {number}",
+    "show_steps": "Hiện các bước",
+    "open_version": "Mở",
+    "version_state": {
+      "approved": "Đã duyệt",
+      "corrections": "Đã yêu cầu chỉnh sửa",
+      "in_approval": "Đang phê duyệt",
+      "older": "Phiên bản cũ hơn"
+    },
+    "status": {
+      "preparation": "Chuẩn bị",
+      "in_approval": "Đang phê duyệt",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa",
+      "approved": "Đã duyệt"
+    },
+    "banner": {
+      "preparation": "Thêm phiên bản đầu tiên của tệp để bắt đầu phê duyệt.",
+      "corrections_requested": "Đã có yêu cầu chỉnh sửa. Hãy thêm phiên bản mới để tiếp tục phê duyệt.",
+      "approved": "Mọi bước đều đã duyệt phiên bản này."
+    },
+    "unlock": {
+      "always": "Luôn khả dụng",
+      "sequential": "Sau tất cả các bước trước",
+      "from_start": "Ngay từ đầu, không có điều kiện",
+      "after": "Sau: {steps}"
+    },
+    "removed_step": "Bước đã xóa",
+    "step_state": {
+      "available": "Sẵn sàng để phê duyệt",
+      "incomplete": "Chưa hoàn thành",
+      "paused": "Cần phiên bản đã chỉnh sửa",
+      "waiting_for": "Đang chờ: {steps}"
+    },
+    "due_on": "trước {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "giữ lại từ phiên bản {version}",
+    "restart_on": "↻ Bắt đầu lại sau phiên bản mới",
+    "restart_off": "Giữ nguyên phê duyệt",
+    "approve_step": "Phê duyệt: {name}",
+    "corrections": {
+      "title": "Chỉnh sửa cho phiên bản {number}",
+      "description": "Mọi phê duyệt sẽ tạm dừng cho đến khi có phiên bản mới.",
+      "label": "Mô tả các thay đổi cần thiết",
+      "placeholder": "Ví dụ: đổi nội dung văn bản hoặc sửa khuôn bế…",
+      "comment_required": "Cần có bình luận.",
+      "open_remarks": "Các ghi chú đang mở trên phiên bản này được tính là lý do: {count}. Bình luận không bắt buộc.",
+      "submit": "Yêu cầu chỉnh sửa"
+    },
+    "choose": {
+      "title": "Chọn phê duyệt",
+      "none": "Hiện không có bước nào để bạn phê duyệt."
+    },
+    "editor": {
+      "title": "Quy trình phê duyệt",
+      "description": "Đặt người phụ trách, hạn chót và điều kiện mở khóa. Các bước có cùng điều kiện có thể được phê duyệt song song. Mỗi bước đều cần thiết để hoàn tất phê duyệt.",
+      "restart_all": "Phiên bản mới sẽ bắt đầu lại mọi phê duyệt",
+      "restart_all_hint": "Tắt tùy chọn này ở một bước để giữ lại phê duyệt đã hoàn thành trước đó.",
+      "step_number": "Bước {number}",
+      "move_up": "Chuyển bước {number} lên",
+      "move_down": "Chuyển bước {number} xuống",
+      "remove_step": "Xóa bước {number}",
+      "remove_blocked": "Trước tiên hãy xóa các phụ thuộc vào bước này khỏi: {steps}.",
+      "unnamed_step": "Bước chưa đặt tên",
+      "name": "Tên bước",
+      "name_placeholder": "Ví dụ: Nội dung, Thương hiệu, Tiền in ấn",
+      "approver": "Người phê duyệt",
+      "approver_placeholder": "Chọn một người",
+      "no_due_date": "Không có hạn chót",
+      "unlock": "Mở khóa",
+      "unlock_sequential": "Sau tất cả các bước trước",
+      "unlock_custom": "Sau các bước đã chọn / song song",
+      "unlock_always": "Luôn khả dụng",
+      "prerequisites": "Các phê duyệt cần có cho bước {number}",
+      "prerequisites_hint": "Chọn mọi điều kiện. Nếu không chọn điều kiện nào, bước sẽ khả dụng ngay từ đầu.",
+      "no_other_steps": "Hãy thêm các bước khác để đặt điều kiện.",
+      "restart_step": "Bắt đầu lại sau phiên bản mới",
+      "restart_step_aria": "Bước {number} bắt đầu lại sau phiên bản mới",
+      "add_step": "Thêm bước",
+      "notice": "Thay đổi thứ tự, tên, người phê duyệt hoặc điều kiện mở khóa sẽ đặt lại các phê duyệt của phiên bản hiện tại. Thay đổi hạn chót hoặc công tắc bắt đầu lại sẽ giữ nguyên các quyết định.",
+      "reset_notice": "Thay đổi này sẽ đặt lại các phê duyệt đã có trên phiên bản {number}.",
+      "reset_title": "Đặt lại các phê duyệt của phiên bản {number}?",
+      "reset_description": "Các quyết định đã có trên phiên bản này sẽ bị xóa và quá trình phê duyệt bắt đầu lại. Các phiên bản cũ hơn không bị thay đổi.",
+      "back": "Quay lại",
+      "save_and_reset": "Lưu và đặt lại phê duyệt",
+      "issues": {
+        "empty_workflow": "Quy trình cần ít nhất một bước.",
+        "name_required": "Hãy đặt tên cho bước.",
+        "approver_required": "Hãy chọn người phê duyệt bước này.",
+        "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
+        "missing_dependency": "Bước đang chờ một bước không tồn tại.",
+        "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước."
+      }
+    },
+    "history": {
+      "load_error": "Không thể tải lịch sử.",
+      "empty": "Chưa có gì xảy ra.",
+      "created": "{actor} đã tạo bản nghiệm thu.",
+      "version_added": "{actor} đã thêm phiên bản {number} để phê duyệt (giữ lại {kept} trên {steps} phê duyệt).",
+      "step_approved": "{actor} đã phê duyệt {step} trên phiên bản {number}.",
+      "approved": "Phiên bản {number} đã được duyệt.",
+      "corrections_requested": "{actor} đã yêu cầu chỉnh sửa phiên bản {number}.",
+      "workflow_changed": "{actor} đã thay đổi quy trình.",
+      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại."
+    },
+    "toasts": {
+      "approved": "Đã duyệt.",
+      "approve_failed": "Không thể phê duyệt bước này.",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa.",
+      "corrections_failed": "Không thể yêu cầu chỉnh sửa.",
+      "version_added": "Đã thêm phiên bản để phê duyệt.",
+      "version_failed": "Tệp đã được tải lên nhưng không thể gửi để phê duyệt.",
+      "workflow_saved": "Đã lưu quy trình.",
+      "workflow_saved_reset": "Đã lưu quy trình. Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "workflow_failed": "Không thể lưu quy trình."
+    },
+    "bar": {
+      "progress": "v{version} · đã duyệt {approved}/{total}",
+      "corrections_requested": "đã yêu cầu chỉnh sửa"
+    },
+    "errors": {
+      "not_an_approval": "Mục công việc này không phải là bản nghiệm thu.",
+      "forbidden": "Bạn không có quyền xem mục công việc này.",
+      "not_found": "Không tìm thấy.",
+      "not_allowed": "Chỉ chủ sở hữu của bản nghiệm thu hoặc quản trị viên dự án mới có thể thực hiện việc này.",
+      "not_approver": "Chỉ người được giao cho một bước mới có thể phê duyệt bước đó.",
+      "step_not_available": "Bước này chưa thể được phê duyệt.",
+      "review_blocked": "Đã có yêu cầu chỉnh sửa. Trước tiên hãy thêm phiên bản đã chỉnh sửa.",
+      "not_latest_version": "Chỉ có thể phê duyệt trên phiên bản mới nhất.",
+      "no_version": "Trước tiên hãy thêm một phiên bản của tệp.",
+      "comment_required": "Hãy mô tả các chỉnh sửa, hoặc thêm ghi chú vào phiên bản trước.",
+      "comment_too_long": "Bình luận quá dài.",
+      "empty_workflow": "Quy trình cần ít nhất một bước.",
+      "duplicate_step": "Các bước phải khác nhau.",
+      "invalid_unlock_mode": "Quy tắc mở khóa không hợp lệ.",
+      "missing_dependency": "Một điều kiện mở khóa trỏ tới bước đã bị xóa.",
+      "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
+      "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước.",
+      "invalid_approver": "Người phê duyệt phải là thành viên đang hoạt động của dự án.",
+      "approver_required": "Mỗi bước cần có người phê duyệt.",
+      "name_required": "Mỗi bước cần có tên.",
+      "name_too_long": "Tên của một bước quá dài.",
+      "too_many_steps": "Một quy trình có tối đa 50 bước.",
+      "invalid_due_date": "Một hạn chót không hợp lệ.",
+      "other_work_item": "Tệp thuộc về mục công việc khác.",
+      "other_document": "Mọi phiên bản của một bản nghiệm thu phải là phiên bản của cùng một tệp.",
+      "state_group_missing": "Dự án không có trạng thái nào trong nhóm mà bản nghiệm thu cần. Hãy thêm một trạng thái trong phần cài đặt dự án.",
+      "invalid_type": "Không thể tải lên loại tệp này.",
+      "invalid_size": "Tệp trống hoặc kích thước không hợp lệ.",
+      "file_too_large": "Tệp lớn hơn mức cho phép.",
+      "type_changed": "Phiên bản mới phải cùng loại tệp với phiên bản đầu tiên.",
+      "changed_externally": "Tệp đã bị thay đổi trên SharePoint sau phiên bản cuối cùng.",
+      "name_taken": "Đã có tệp trùng tên trong thư viện.",
+      "upload_incomplete": "Tệp chưa đến được kho lưu trữ đầy đủ. Hãy thử lại.",
+      "size_mismatch": "Tệp đã lưu không có kích thước như đã thông báo. Hãy thử lại.",
+      "upload_expired": "Quá trình tải lên mất quá nhiều thời gian. Hãy thử lại.",
+      "not_configured": "Kho tài liệu không khả dụng.",
+      "throttled": "Kho lưu trữ đang bận. Hãy thử lại sau giây lát.",
+      "upload_unsupported": "Kho lưu trữ này không nhận tải lên từ trình duyệt.",
+      "upload_failed": "Không thể gửi tệp đến kho lưu trữ."
+    }
+  },
+  "document_upload": {
+    "failed": "Không thể tải tệp lên.",
+    "uploading": "Đang tải lên… {percent}%",
+    "checking": "Đang kiểm tra tệp… {percent}%",
+    "finishing": "Đang hoàn tất…"
   }
 }
