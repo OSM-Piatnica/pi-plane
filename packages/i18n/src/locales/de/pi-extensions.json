@@ -987,6 +987,30 @@
       "rolled_up_bar": "Einige Daten stammen aus den Zeilen darunter",
       "expand": "{name} aufklappen",
       "collapse": "{name} zuklappen"
+    },
+    "metric": {
+      "title": "Zielkennzahl",
+      "add": "Zielkennzahl hinzufügen",
+      "edit": "Bearbeiten",
+      "remove": "Kennzahl entfernen",
+      "name": "Name der Kennzahl",
+      "name_placeholder": "Zum Beispiel: Umsatz mit neuen Verpackungen",
+      "unit": "Einheit",
+      "start": "Startwert",
+      "target": "Zielwert",
+      "current": "Aktueller Wert",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "invalid_number": "Nur Zahlen eingeben. Ein Punkt oder ein Komma trennt die Dezimalstellen.",
+      "name_required": "Eine Kennzahl mit Werten benötigt einen Namen.",
+      "no_figure": "Start-, Ziel- und aktuellen Wert eingeben, um den Fortschritt zu sehen.",
+      "reached": "Ziel erreicht",
+      "goes_down": "Der Zielwert liegt unter dem Startwert: Der Wert soll sinken.",
+      "percent": "{percentage} % des Weges zum Ziel",
+      "range": "Von {start} bis {target}",
+      "empty": "Keine Zielkennzahl. Fügen Sie eine hinzu, um neben dem Arbeitsfortschritt eine Größe wie den Umsatz zu verfolgen.",
+      "list_tooltip": "{name}: {percentage} % des Weges zum Ziel",
+      "update_value": "Neuer Wert für {name}"
     }
   },
   "raci": {

@@ -987,6 +987,30 @@
       "rolled_up_bar": "Một số ngày được lấy từ các hàng bên dưới",
       "expand": "Mở rộng {name}",
       "collapse": "Thu gọn {name}"
+    },
+    "metric": {
+      "title": "Chỉ số mục tiêu",
+      "add": "Thêm chỉ số mục tiêu",
+      "edit": "Sửa",
+      "remove": "Xóa chỉ số",
+      "name": "Tên chỉ số",
+      "name_placeholder": "Ví dụ: doanh thu từ bao bì mới",
+      "unit": "Đơn vị",
+      "start": "Giá trị ban đầu",
+      "target": "Giá trị mục tiêu",
+      "current": "Giá trị hiện tại",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "invalid_number": "Chỉ nhập số. Dấu chấm hoặc dấu phẩy ngăn cách phần thập phân.",
+      "name_required": "Chỉ số có giá trị phải có tên.",
+      "no_figure": "Nhập giá trị ban đầu, mục tiêu và hiện tại để xem tiến độ.",
+      "reached": "Đã đạt mục tiêu",
+      "goes_down": "Mục tiêu thấp hơn giá trị ban đầu: giá trị cần giảm.",
+      "percent": "{percentage}% quãng đường đến mục tiêu",
+      "range": "Từ {start} đến {target}",
+      "empty": "Chưa có chỉ số mục tiêu. Hãy thêm để theo dõi một con số như doanh thu bên cạnh tiến độ công việc.",
+      "list_tooltip": "{name}: {percentage}% quãng đường đến mục tiêu",
+      "update_value": "Giá trị mới của {name}"
     }
   },
   "raci": {

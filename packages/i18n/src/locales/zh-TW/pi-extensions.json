@@ -987,6 +987,30 @@
       "rolled_up_bar": "部分日期取自下方的列",
       "expand": "展開 {name}",
       "collapse": "收合 {name}"
+    },
+    "metric": {
+      "title": "目標指標",
+      "add": "新增目標指標",
+      "edit": "編輯",
+      "remove": "移除指標",
+      "name": "指標名稱",
+      "name_placeholder": "例如：新包裝的營收",
+      "unit": "單位",
+      "start": "起始值",
+      "target": "目標值",
+      "current": "目前值",
+      "save": "儲存",
+      "cancel": "取消",
+      "invalid_number": "請只輸入數字。小數點可用句點或逗號。",
+      "name_required": "有數值的指標需要名稱。",
+      "no_figure": "輸入起始值、目標值和目前值即可查看進度。",
+      "reached": "已達成目標",
+      "goes_down": "目標值低於起始值：該值應當下降。",
+      "percent": "已完成目標的 {percentage}%",
+      "range": "從 {start} 到 {target}",
+      "empty": "尚無目標指標。新增後，可在工作進度旁追蹤營收等數字。",
+      "list_tooltip": "{name}：已完成目標的 {percentage}%",
+      "update_value": "{name} 的新值"
     }
   },
   "raci": {

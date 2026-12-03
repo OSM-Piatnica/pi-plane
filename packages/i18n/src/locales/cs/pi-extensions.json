@@ -987,6 +987,30 @@
       "rolled_up_bar": "Část dat pochází z řádků níže",
       "expand": "Rozbalit {name}",
       "collapse": "Sbalit {name}"
+    },
+    "metric": {
+      "title": "Cílová metrika",
+      "add": "Přidat cílovou metriku",
+      "edit": "Upravit",
+      "remove": "Odebrat metriku",
+      "name": "Název metriky",
+      "name_placeholder": "Například: tržby z nových obalů",
+      "unit": "Jednotka",
+      "start": "Počáteční hodnota",
+      "target": "Cílová hodnota",
+      "current": "Aktuální hodnota",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "invalid_number": "Zadejte pouze čísla. Desetinná místa oddělte tečkou nebo čárkou.",
+      "name_required": "Metrika s hodnotami musí mít název.",
+      "no_figure": "Zadejte počáteční, cílovou a aktuální hodnotu, aby se zobrazil postup.",
+      "reached": "Cíl dosažen",
+      "goes_down": "Cíl je pod počáteční hodnotou: hodnota má klesat.",
+      "percent": "{percentage} % cesty k cíli",
+      "range": "Od {start} do {target}",
+      "empty": "Žádná cílová metrika. Přidejte ji, abyste vedle postupu práce sledovali číslo, například tržby.",
+      "list_tooltip": "{name}: {percentage} % cesty k cíli",
+      "update_value": "Nová hodnota: {name}"
     }
   },
   "raci": {

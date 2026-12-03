@@ -24,6 +24,7 @@ One model with two levels (`kind`):
 | `status`                            | `planned` (default), `active`, `paused`, `completed`, `cancelled`.                                                      |
 | `health`                            | `on_track`, `at_risk`, `off_track`, or empty when nobody has judged it yet. Read only: set by the newest status update. |
 | `logo_props`, `color`, `sort_order` | Presentation. A new one goes to the end of the list.                                                                    |
+| `metric_*`                          | An optional target metric (below). Goals and initiatives both have one.                                                 |
 
 Linked to an initiative:
 
@@ -93,25 +94,45 @@ What stays linked but is not shown:
 
 The list endpoint uses a fixed number of queries, whatever the number of initiatives. It is not paginated.
 
+## Target metric
+
+A goal (or an initiative) can follow one figure of its own next to the work: revenue from new packaging, a complaint rate, a count. It is entered by hand and is a separate figure: **it is never mixed into the work progress**, which counts work items, in the same way as `epic_progress` is kept apart.
+
+| Field                                             | Notes                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `metric_name`                                     | Up to 255 characters. Empty means no metric. Values without a name are refused (400).                        |
+| `metric_unit`                                     | Optional label, up to 32 characters (`PLN`, `%`, `pcs`).                                                     |
+| `metric_start`, `metric_target`, `metric_current` | Numbers with up to 14 whole digits and 6 decimals, or `null`. Sent and returned as JSON numbers.             |
+| `metric_progress` (read only)                     | `null` while the start, the target or the current value is empty; otherwise `{percent, reached, direction}`. |
+
+- `percent` is the share of the way from the start to the target, from 0 to 100 (rounded to one decimal; a value that moved away from the target shows 0, one past the target shows 100). `reached` is true when the target is met or passed.
+- A target **below the start** is a metric that should go down: the same arithmetic gives the share of the way, and `direction` is `down`. Equal start and target is accepted, `direction` is `flat`, and the target is reached only while the current value equals it. A current value of `0` is a value, `null` is empty.
+- Everything is set with `PATCH /<id>/` (or on create). Changing the name, unit and values together removes the metric when they are all emptied.
+- The current value can also come with a **status update**: `POST /<id>/updates/` takes an optional `metric_value`, which is stored on the update (history) and becomes the current value. An update without one leaves the current value as it was. A value for something without a metric name answers 400.
+- Permissions are those of the initiative endpoints: workspace admins and members edit, guests get 403, and the endpoints answer 403 while the `initiatives` feature is off. The metric does not depend on projects, so it is the same for everybody who may read the initiative (no hidden parts).
+- The pure arithmetic is `metric_progress` in `apps/api/plane/utils/initiative_metric.py`.
+
+In the app, the detail page has a "Target metric" block under the work progress (figure and bar, with a form to set, edit or remove it; decimals with a point or a comma). The status update form offers a value field when the initiative has a metric, and each update shows its value. The list shows a small "name: N%" chip. The roadmap does not show the metric.
+
 ## API
 
 All under `/api/workspaces/<slug>/initiatives/` (session API of the app).
 
-| Method and path                       | What it does                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `GET /`                               | List. Filters: `kind`, `status` (comma separated), `parent` (a goal id, or `none`), `project` (a project id). |
-| `POST /`                              | Create. `name` is required.                                                                                   |
-| `GET /<id>/`                          | One initiative or goal with progress.                                                                         |
-| `PATCH /<id>/`                        | Change fields. `kind` cannot be changed; `health` is ignored (it comes from status updates).                  |
-| `DELETE /<id>/`                       | Delete (workspace admin, lead or creator).                                                                    |
-| `POST /<id>/projects/`                | Link projects: `{"project_ids": [...]}`. Projects already linked are skipped. Returns the initiative.         |
-| `DELETE /<id>/projects/<project_id>/` | Unlink a project.                                                                                             |
-| `GET /<id>/epics/`                    | The linked Epics the person may see (`epic_ids`), each with its own figure (below).                           |
-| `POST /<id>/epics/`                   | Link Epics: `{"epic_ids": [...]}`. Returns the initiative.                                                    |
-| `GET /<id>/epics/search/`             | Epics the person may link: `?search=` matches the name or the number (`12` or `ABC-12`). At most 20.          |
-| `DELETE /<id>/epics/<epic_id>/`       | Unlink an Epic.                                                                                               |
-| `GET /<id>/updates/`                  | Status updates, newest first.                                                                                 |
-| `POST /<id>/updates/`                 | Add an update: `{"health": "at_risk", "text": "..."}`. The health becomes the health of the initiative.       |
+| Method and path                       | What it does                                                                                                                                                                       |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /`                               | List. Filters: `kind`, `status` (comma separated), `parent` (a goal id, or `none`), `project` (a project id).                                                                      |
+| `POST /`                              | Create. `name` is required.                                                                                                                                                        |
+| `GET /<id>/`                          | One initiative or goal with progress.                                                                                                                                              |
+| `PATCH /<id>/`                        | Change fields. `kind` cannot be changed; `health` is ignored (it comes from status updates).                                                                                       |
+| `DELETE /<id>/`                       | Delete (workspace admin, lead or creator).                                                                                                                                         |
+| `POST /<id>/projects/`                | Link projects: `{"project_ids": [...]}`. Projects already linked are skipped. Returns the initiative.                                                                              |
+| `DELETE /<id>/projects/<project_id>/` | Unlink a project.                                                                                                                                                                  |
+| `GET /<id>/epics/`                    | The linked Epics the person may see (`epic_ids`), each with its own figure (below).                                                                                                |
+| `POST /<id>/epics/`                   | Link Epics: `{"epic_ids": [...]}`. Returns the initiative.                                                                                                                         |
+| `GET /<id>/epics/search/`             | Epics the person may link: `?search=` matches the name or the number (`12` or `ABC-12`). At most 20.                                                                               |
+| `DELETE /<id>/epics/<epic_id>/`       | Unlink an Epic.                                                                                                                                                                    |
+| `GET /<id>/updates/`                  | Status updates, newest first.                                                                                                                                                      |
+| `POST /<id>/updates/`                 | Add an update: `{"health": "at_risk", "text": "...", "metric_value": 12.5}`. The health becomes the health of the initiative; the optional value becomes its current metric value. |
 
 Notes:
 
@@ -143,7 +164,7 @@ The Initiatives app is a rail app (`/:workspaceSlug/initiatives`, see [`app-rail
 - **List:** the same grouping, with the progress of the linked projects, health, dates, status and lead. Status and dates can be changed in the row. "New goal" and "New initiative" create one and open it.
 - **Detail:** name, description (the rich text editor), both progress figures with a note when they are partial, the initiatives of a goal, the linked projects and Epics, and status updates. The properties panel on the right (status, health, lead, dates, goal, creator) folds with the button in the header; the state is the theme store's `initiativesSidebarCollapsed`.
 - **Links:** on an initiative, "Add projects" offers the projects the person may link, "Add Epic" searches the Epics they may link, and the unlink button shows only where they may unlink. The API decides; the web mirrors it with `canLinkInProject`. A goal shows the projects and Epics of its initiatives, read only.
-- **Status updates:** a health and a text; the newest health becomes the health of the initiative. Health is only set through updates, in the app and in the API.
+- **Status updates:** a health, a text and, when there is a target metric, an optional value; the newest health becomes the health of the initiative and a value becomes the current value of the metric. Health is only set through updates, in the app and in the API.
 - **Delete** is in the header for a workspace admin, the lead and the creator (`canDeleteInitiative`).
 - **Roadmap:** "Roadmap" under "All initiatives" in the sidebar opens the timeline (next section).
 

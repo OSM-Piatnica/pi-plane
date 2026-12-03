@@ -987,6 +987,30 @@
       "rolled_up_bar": "Certaines dates proviennent des lignes ci-dessous",
       "expand": "Développer {name}",
       "collapse": "Réduire {name}"
+    },
+    "metric": {
+      "title": "Indicateur cible",
+      "add": "Ajouter un indicateur cible",
+      "edit": "Modifier",
+      "remove": "Supprimer l’indicateur",
+      "name": "Nom de l’indicateur",
+      "name_placeholder": "Par exemple : chiffre d’affaires des nouveaux emballages",
+      "unit": "Unité",
+      "start": "Valeur de départ",
+      "target": "Valeur cible",
+      "current": "Valeur actuelle",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "invalid_number": "Saisissez uniquement des nombres. Un point ou une virgule marque les décimales.",
+      "name_required": "Un indicateur avec des valeurs doit avoir un nom.",
+      "no_figure": "Saisissez les valeurs de départ, cible et actuelle pour voir la progression.",
+      "reached": "Cible atteinte",
+      "goes_down": "La cible est inférieure au départ : la valeur doit diminuer.",
+      "percent": "{percentage} % du chemin vers la cible",
+      "range": "De {start} à {target}",
+      "empty": "Aucun indicateur cible. Ajoutez-en un pour suivre un chiffre, comme le chiffre d’affaires, à côté de l’avancement du travail.",
+      "list_tooltip": "{name} : {percentage} % du chemin vers la cible",
+      "update_value": "Nouvelle valeur de {name}"
     }
   },
   "raci": {

@@ -65,7 +65,7 @@ export interface IInitiativeStore {
   createUpdate: (
     workspaceSlug: string,
     initiativeId: string,
-    data: { health: TInitiativeHealth; text: string }
+    data: { health: TInitiativeHealth; text: string; metric_value?: number | null }
   ) => Promise<TInitiativeUpdate>;
 }
 
@@ -264,7 +264,7 @@ export class InitiativeStore implements IInitiativeStore {
   createUpdate = async (
     workspaceSlug: string,
     initiativeId: string,
-    data: { health: TInitiativeHealth; text: string }
+    data: { health: TInitiativeHealth; text: string; metric_value?: number | null }
   ) => {
     const update = await this.service.createUpdate(workspaceSlug, initiativeId, data);
     if (this.workspaceSlug === workspaceSlug)
@@ -275,6 +275,14 @@ export class InitiativeStore implements IInitiativeStore {
         // the health of the update becomes the health of the initiative
         if (initiative) this.initiativeMap[initiativeId] = { ...initiative, health: update.health };
       });
+    // the value became the current value; the API worked out the progress towards the target
+    if (update.metric_value != null) {
+      try {
+        this.put(workspaceSlug, await this.service.retrieve(workspaceSlug, initiativeId));
+      } catch {
+        // the update was saved; the figure refreshes with the next load
+      }
+    }
     return update;
   };
 }

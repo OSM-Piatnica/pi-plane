@@ -987,6 +987,30 @@
       "rolled_up_bar": "Some dates come from the rows below",
       "expand": "Expand {name}",
       "collapse": "Collapse {name}"
+    },
+    "metric": {
+      "title": "Target metric",
+      "add": "Add target metric",
+      "edit": "Edit",
+      "remove": "Remove metric",
+      "name": "Metric name",
+      "name_placeholder": "For example: revenue from new packaging",
+      "unit": "Unit",
+      "start": "Start value",
+      "target": "Target value",
+      "current": "Current value",
+      "save": "Save",
+      "cancel": "Cancel",
+      "invalid_number": "Enter numbers only. A point or a comma marks the decimals.",
+      "name_required": "A metric with values needs a name.",
+      "no_figure": "Enter the start, target and current values to see progress.",
+      "reached": "Target reached",
+      "goes_down": "The target is below the start: the value should go down.",
+      "percent": "{percentage}% of the way to the target",
+      "range": "From {start} to {target}",
+      "empty": "No target metric. Add one to follow a figure such as revenue next to the work progress.",
+      "list_tooltip": "{name}: {percentage}% of the way to the target",
+      "update_value": "New value of {name}"
     }
   },
   "raci": {

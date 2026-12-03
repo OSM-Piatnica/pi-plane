@@ -987,6 +987,30 @@
       "rolled_up_bar": "Sebagian tanggal diambil dari baris di bawah",
       "expand": "Bentangkan {name}",
       "collapse": "Ciutkan {name}"
+    },
+    "metric": {
+      "title": "Metrik target",
+      "add": "Tambahkan metrik target",
+      "edit": "Ubah",
+      "remove": "Hapus metrik",
+      "name": "Nama metrik",
+      "name_placeholder": "Contoh: pendapatan dari kemasan baru",
+      "unit": "Satuan",
+      "start": "Nilai awal",
+      "target": "Nilai target",
+      "current": "Nilai saat ini",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "invalid_number": "Masukkan angka saja. Titik atau koma menandai desimal.",
+      "name_required": "Metrik yang memiliki nilai harus memiliki nama.",
+      "no_figure": "Masukkan nilai awal, target, dan saat ini untuk melihat kemajuan.",
+      "reached": "Target tercapai",
+      "goes_down": "Target berada di bawah nilai awal: nilai harus turun.",
+      "percent": "{percentage}% menuju target",
+      "range": "Dari {start} ke {target}",
+      "empty": "Belum ada metrik target. Tambahkan untuk memantau angka seperti pendapatan di samping kemajuan pekerjaan.",
+      "list_tooltip": "{name}: {percentage}% menuju target",
+      "update_value": "Nilai baru {name}"
     }
   },
   "raci": {
