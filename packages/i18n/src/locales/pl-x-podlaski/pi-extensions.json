@@ -1272,6 +1272,32 @@
     "calendar": {
       "title": "Najbliższe dwa tygodnie",
       "day_label": "{date}: {count, plural, one {# element pracy z terminem} few {# elementy pracy z terminem} many {# elementów pracy z terminem} other {# elementu pracy z terminem}}"
+    },
+    "detail": {
+      "open_in_projects": "Otwórz w Projektach",
+      "unavailable_title": "To zadanie jest niedostępne",
+      "unavailable_description": "Nie istnieje albo nie masz do niego dostępu.",
+      "assign_to_me": "Przypisz mnie",
+      "checklist_progress": "{done} z {total} gotowe",
+      "approval_note": "To zadanie jest akceptacją. Jej wersje, kroki i historia są w aplikacji Projekty.",
+      "review": {
+        "title": "Decyzja w przeglądzie",
+        "status": {
+          "locked": "Czeka na wcześniejsze kroki",
+          "paused": "Wstrzymane: zgłoszono poprawki",
+          "available": "Gotowe do decyzji",
+          "approved": "Zatwierdzone"
+        },
+        "approver": "Zatwierdzający: {name}",
+        "acceptance": "Część akceptacji",
+        "decided": "Zatwierdził(a) {name}, {date}",
+        "request_corrections": "Zgłoś poprawki",
+        "comment_label": "Co trzeba poprawić? (wymagane)",
+        "approved_toast": "Zatwierdzono.",
+        "corrections_toast": "Zgłoszono poprawki.",
+        "error": "Nie udało się zapisać decyzji.",
+        "load_error": "Nie udało się wczytać akceptacji."
+      }
     }
   }
 }

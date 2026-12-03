@@ -34,6 +34,8 @@ export const extendedRoutes: RouteConfigEntry[] = [
       layout("./(all)/[workspaceSlug]/(lite)/layout.tsx", [
         route(":workspaceSlug/my-tasks", "./(all)/[workspaceSlug]/(lite)/my-tasks/page.tsx"),
         route(":workspaceSlug/my-tasks/board", "./(all)/[workspaceSlug]/(lite)/my-tasks/board/page.tsx"),
+        // a work item by its key, `/my-tasks/ABC-12`; "board" is not a key, so it never reaches this route
+        route(":workspaceSlug/my-tasks/:workItem", "./(all)/[workspaceSlug]/(lite)/my-tasks/[workItem]/page.tsx"),
       ]),
     ]),
   ]),

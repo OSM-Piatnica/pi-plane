@@ -1258,6 +1258,32 @@
     "calendar": {
       "title": "Nächste zwei Wochen",
       "day_label": "{date}: {count, plural, one {# Arbeitselement fällig} other {# Arbeitselemente fällig}}"
+    },
+    "detail": {
+      "open_in_projects": "In Projekten öffnen",
+      "unavailable_title": "Dieses Arbeitselement ist nicht verfügbar",
+      "unavailable_description": "Es existiert nicht oder Sie dürfen es nicht sehen.",
+      "assign_to_me": "Mir zuweisen",
+      "checklist_progress": "{done} von {total} erledigt",
+      "approval_note": "Dieses Arbeitselement ist eine Abnahme. Ihre Versionen, Schritte und der Verlauf sind in der Projekte-App.",
+      "review": {
+        "title": "Prüfentscheidung",
+        "status": {
+          "locked": "Wartet auf frühere Schritte",
+          "paused": "Pausiert: Korrekturen angefordert",
+          "available": "Bereit für eine Entscheidung",
+          "approved": "Genehmigt"
+        },
+        "approver": "Genehmiger: {name}",
+        "acceptance": "Teil der Abnahme",
+        "decided": "Genehmigt von {name} am {date}",
+        "request_corrections": "Korrekturen anfordern",
+        "comment_label": "Was muss korrigiert werden? (erforderlich)",
+        "approved_toast": "Genehmigt.",
+        "corrections_toast": "Korrekturen angefordert.",
+        "error": "Die Entscheidung konnte nicht gespeichert werden.",
+        "load_error": "Die Abnahme konnte nicht geladen werden."
+      }
     }
   }
 }

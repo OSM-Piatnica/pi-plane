@@ -1258,6 +1258,32 @@
     "calendar": {
       "title": "Hai tuần tới",
       "day_label": "{date}: {count, plural, one {# mục công việc đến hạn} other {# mục công việc đến hạn}}"
+    },
+    "detail": {
+      "open_in_projects": "Mở trong Dự án",
+      "unavailable_title": "Mục công việc này không khả dụng",
+      "unavailable_description": "Mục này không tồn tại hoặc bạn không có quyền xem.",
+      "assign_to_me": "Giao cho tôi",
+      "checklist_progress": "Đã xong {done}/{total}",
+      "approval_note": "Mục công việc này là một bản nghiệm thu. Các phiên bản, bước và lịch sử của nó nằm trong ứng dụng Dự án.",
+      "review": {
+        "title": "Quyết định đánh giá",
+        "status": {
+          "locked": "Đang chờ các bước trước",
+          "paused": "Tạm dừng: đã yêu cầu chỉnh sửa",
+          "available": "Sẵn sàng để quyết định",
+          "approved": "Đã phê duyệt"
+        },
+        "approver": "Người phê duyệt: {name}",
+        "acceptance": "Thuộc bản nghiệm thu",
+        "decided": "{name} đã phê duyệt vào {date}",
+        "request_corrections": "Yêu cầu chỉnh sửa",
+        "comment_label": "Cần chỉnh sửa gì? (bắt buộc)",
+        "approved_toast": "Đã phê duyệt.",
+        "corrections_toast": "Đã yêu cầu chỉnh sửa.",
+        "error": "Không thể lưu quyết định.",
+        "load_error": "Không thể tải bản nghiệm thu."
+      }
     }
   }
 }
