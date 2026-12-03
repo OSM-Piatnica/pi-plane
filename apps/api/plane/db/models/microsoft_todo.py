@@ -11,16 +11,17 @@ from .base import BaseModel
 
 
 class MicrosoftTodoConnection(BaseModel):
-    """A person's link to their Microsoft To Do: the refresh token Entra gave at their last sign-in, encrypted."""
+    """A person's link to their Microsoft To Do: the refresh token Entra gave when they connected, encrypted."""
 
     class Status(models.TextChoices):
         ACTIVE = "active", "Active"
-        # Microsoft no longer accepts the token (password reset, consent withdrawn, expired): a new sign-in fixes it
+        # Microsoft no longer accepts the token (password reset, consent withdrawn, expired): connecting again fixes it
         NEEDS_SIGN_IN = "needs_sign_in", "Needs sign-in"
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="microsoft_todo")
-    # The Entra object id (oid) of the account the token belongs to
+    # The Entra object id (oid) of the account the token belongs to, and its address (shown in the profile settings)
     object_id = models.CharField(max_length=64)
+    account_email = models.CharField(max_length=255, blank=True, default="")
     # Encrypted with plane.license.utils.encryption; never written to a log or an answer
     refresh_token = models.TextField(blank=True, default="")
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.ACTIVE)

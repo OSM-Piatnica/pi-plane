@@ -62,8 +62,6 @@ class OidcProvider(OauthAdapter):
         self.state = state
         # Only held for the length of this sign-in, to read the person's groups once they are let in
         self._provider_access_token = None
-        # Only held for the length of this sign-in, for the spec's after_sign_in (the Microsoft To Do connection)
-        self._token_response = None
         # The user an existing account is being linked to (see find_existing_user); None for everybody else
         self.linking_user = None
         # Runs once the sign-in has committed, so that nothing is queued for a user that the rollback then removes
@@ -131,7 +129,6 @@ class OidcProvider(OauthAdapter):
         # Only who the person is gets kept: the tokens are not needed after this point, except the one that reads groups
         if self.spec.reads_groups(self.config):
             self._provider_access_token = token_response.get("access_token")
-        self._token_response = token_response
         super().set_token_data({"claims": claims})
 
     def set_user_data(self):
@@ -176,7 +173,6 @@ class OidcProvider(OauthAdapter):
             with transaction.atomic():
                 user = self.complete_login_or_signup()
                 self._sync_groups(user)
-                self._after_sign_in(user)
                 return user
         except IntegrityError as exc:
             # A concurrent sign-in of the same person won the race
@@ -271,18 +267,3 @@ class OidcProvider(OauthAdapter):
                 user.is_password_autoset = True
                 update_fields += ["password", "is_password_autoset"]
             user.save(update_fields=update_fields)
-
-    def _after_sign_in(self, user):
-        """The spec's own step once the person is let in; a failure here never stops them signing in."""
-        try:
-            with transaction.atomic():
-                self.spec.after_sign_in(
-                    user,
-                    token_response=self._token_response or {},
-                    claims=self.token_data["claims"],
-                    config=self.config,
-                )
-        except Exception as exc:  # noqa: BLE001 - signing in matters more
-            self.logger.warning("After sign-in step of %s failed: %s", self.provider, type(exc).__name__)
-        finally:
-            self._token_response = None

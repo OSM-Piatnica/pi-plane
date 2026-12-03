@@ -7,7 +7,8 @@ See the LICENSE file for details.
 # Microsoft To Do
 
 Pi-Plane puts each person's work items in their Microsoft To Do, and closes a work item when they tick it off there.
-Nobody has to set anything up: a person is connected when they sign in to Pi-Plane with Microsoft.
+Each person connects their own To Do once, in **Profile settings → Connections → Connect Microsoft To Do**. Signing in
+to Pi-Plane does not change.
 
 > [!NOTE]
 > Built against the documentation of Microsoft Graph and tested against a fake To Do only. Try it with a few people
@@ -50,21 +51,28 @@ of their tasks were ticked off, then it sends what changed in Pi-Plane. A task i
 changes. Changes made in Pi-Plane reach To Do within about 5 minutes.
 
 Microsoft does not let an application create To Do tasks on its own (the application permission is not supported for
-creating tasks), so Pi-Plane acts as the person, with the delegated permission `Tasks.ReadWrite`. When the switch is
-on, the Microsoft sign-in also asks for `offline_access`, and Pi-Plane keeps the refresh token of the person's last
-sign-in, encrypted (`microsoft_todo_connections`). A token Microsoft no longer accepts (password reset, consent
-withdrawn, unused for a long time) marks the connection as needing a sign-in; signing in with Microsoft again
-reconnects the person.
+creating tasks), so Pi-Plane acts as the person, with the delegated permission `Tasks.ReadWrite`. **Connect Microsoft
+To Do** sends them to Microsoft (`/auth/microsoft-todo/`, OAuth 2.0 with PKCE); when they come back
+(`/auth/microsoft-todo/callback/`) Pi-Plane keeps their refresh token, encrypted (`microsoft_todo_connections`), and
+starts the first sync. A token Microsoft no longer accepts (password reset, consent withdrawn, unused for a long time)
+marks the connection as needing a new connect; the card in Connections then shows **Connect again**. **Disconnect**
+stops the sync; lists already in To Do stay there.
 
 ## Turning it on
 
-1. **Entra admin center**, the app registration used for the Microsoft sign-in ([single sign-on](sso.md)) → **API
-   permissions → Add a permission → Microsoft Graph → Delegated permissions**: `Tasks.ReadWrite` and `offline_access`.
-   Then **Grant admin consent** for the tenant. Without the consent people are asked for it at sign-in, or cannot sign
-   in at all if user consent is not allowed in the tenant.
-2. **God mode → Authentication → Microsoft**: switch on **Microsoft To Do** (or set `ENTRA_SYNC_TODO=1`).
-3. People are connected the next time they sign in with Microsoft. Anybody already signed in has to sign out and in
-   again once.
+1. **Microsoft Entra admin center → App registrations → New registration**, single tenant, with the redirect URI
+   (platform **Web**) `<your Pi-Plane URL>/auth/microsoft-todo/callback/`, for example
+   `https://plane.example.com/auth/microsoft-todo/callback/` (`http://localhost:8000/auth/microsoft-todo/callback/`
+   on a local setup).
+2. **API permissions → Add a permission → Microsoft Graph → Delegated permissions**: `Tasks.ReadWrite`,
+   `offline_access` (and `User.Read`, there by default). Then **Grant admin consent** for the tenant, or send an
+   administrator `https://login.microsoftonline.com/<tenant ID>/adminconsent?client_id=<client ID>`. Without the consent
+   people are asked for it when they connect, or cannot connect if user consent is not allowed in the tenant.
+3. **Certificates & secrets → New client secret**; copy its value.
+4. **God mode → Integrations → Microsoft To Do**: the directory (tenant) ID, the application (client) ID and the
+   secret, then switch it on. Or set `IS_MICROSOFT_TODO_ENABLED=1`, `MICROSOFT_TODO_TENANT_ID`,
+   `MICROSOFT_TODO_CLIENT_ID` and `MICROSOFT_TODO_CLIENT_SECRET` in `apps/api/.env` (saved values in God mode win).
+5. People see **Microsoft To Do** under Profile settings → Connections.
 
-The worker needs outbound HTTPS to `login.microsoftonline.com` and `graph.microsoft.com`. Switching it off stops the
-sync; what is already in people's To Do stays there.
+The API and the worker need outbound HTTPS to `login.microsoftonline.com` and `graph.microsoft.com`. Switching it off
+hides the card and stops the sync; what is already in people's To Do stays there.

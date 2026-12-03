@@ -11,9 +11,6 @@ from plane.db.models import GroupSource
 from . import groups
 from .spec import OidcClaimsError, OidcConfigField, OidcIdentity, OidcProviderSpec
 
-# Asked for when people's work items go to their Microsoft To Do: offline_access brings the refresh token
-ENTRA_TODO_SCOPES = f"offline_access {groups.GRAPH_ROOT}Tasks.ReadWrite"
-
 
 def _split_name(claims):
     first_name = claims.get("given_name") or ""
@@ -129,17 +126,6 @@ class EntraSpec(OidcProviderSpec):
                         "people synced from on-premises Active Directory: blank for cloud-only accounts."
                     ),
                 ),
-                OidcConfigField(
-                    name="SYNC_TODO",
-                    label="Microsoft To Do",
-                    default="0",
-                    kind="switch",
-                    help=(
-                        "Put each person's work items in their Microsoft To Do and close a work item when it is "
-                        "ticked off there. Asks for the delegated permissions Tasks.ReadWrite and offline_access; "
-                        "a person is connected the next time they sign in with Microsoft."
-                    ),
-                ),
             ),
         )
 
@@ -147,25 +133,12 @@ class EntraSpec(OidcProviderSpec):
         return str(config.get("SYNC_GROUPS")) == "1"
 
     def request_scopes(self, config):
-        scopes = [self.scopes]
-        if self.reads_groups(config):
-            scopes.append(groups.ENTRA_GROUPS_SCOPE)
-            if groups.KIND_ADMIN_UNITS in groups.entra_kinds(config):
-                scopes.append(groups.ENTRA_ADMIN_UNITS_SCOPE)
-        if self.syncs_todo(config):
-            scopes.append(ENTRA_TODO_SCOPES)
+        if not self.reads_groups(config):
+            return self.scopes
+        scopes = [self.scopes, groups.ENTRA_GROUPS_SCOPE]
+        if groups.KIND_ADMIN_UNITS in groups.entra_kinds(config):
+            scopes.append(groups.ENTRA_ADMIN_UNITS_SCOPE)
         return " ".join(scopes)
-
-    def syncs_todo(self, config):
-        """Whether people's work items go to their Microsoft To Do (see plane.utils.microsoft_todo)."""
-        return str(config.get("SYNC_TODO")) == "1"
-
-    def after_sign_in(self, user, *, token_response, claims, config):
-        if not self.syncs_todo(config):
-            return
-        from plane.utils.microsoft_todo.connection import store_connection
-
-        store_connection(user, refresh_token=token_response.get("refresh_token"), object_id=claims.get("oid"))
 
     def fetch_groups(self, *, access_token, email, claims, config):
         return groups.fetch_entra_groups(access_token, groups.entra_kinds(config))

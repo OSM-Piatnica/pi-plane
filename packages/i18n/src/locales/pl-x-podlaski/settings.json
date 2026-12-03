@@ -129,6 +129,24 @@
         "title": "Brak subskrybowanych elementów pracy",
         "description": "Subskrybuj interesujące Cię elementy pracy, a pojawią się tutaj."
       }
+    },
+    "microsoft_todo": {
+      "description": "Zadania z Pi-Plane w Microsoft To Do, jedna lista na projekt. Odhaczenie zadania w To Do oznacza je w Pi-Plane jako wykonane.",
+      "connect": "Połącz z Microsoft To Do",
+      "disconnect": "Odłącz",
+      "reconnect": "Połącz ponownie",
+      "connected_as": "Połączono jako {email}",
+      "last_synced": "Ostatnia synchronizacja: {time}",
+      "first_sync": "Pierwsza synchronizacja może potrwać kilka minut.",
+      "needs_sign_in": "Microsoft nie akceptuje już tego połączenia. Połącz ponownie, aby zadania nadal się synchronizowały.",
+      "disconnect_note": "Odłączenie zatrzymuje synchronizację. Listy, które są już w Microsoft To Do, pozostaną.",
+      "disconnected": "Odłączono Microsoft To Do.",
+      "result": {
+        "connected": "Połączono z Microsoft To Do. Zadania pojawią się tam w ciągu kilku minut.",
+        "denied": "Łączenie zostało anulowane w Microsoft.",
+        "failed": "Nie udało się połączyć z Microsoft To Do. Spróbuj ponownie.",
+        "unavailable": "Microsoft To Do nie jest dostępne w tym Pi-Plane."
+      }
     }
   },
   "themes": {

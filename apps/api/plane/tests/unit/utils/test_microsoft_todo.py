@@ -13,7 +13,6 @@ from urllib.parse import parse_qs
 import httpx
 import pytest
 
-from plane.authentication.provider.oidc.providers import ENTRA_TODO_SCOPES, EntraSpec
 from plane.bgtasks.microsoft_todo_task import _run, stack_microsoft_todo_syncs
 from plane.db.models import (
     Issue,
@@ -424,39 +423,6 @@ class TestConnection:
 
     def test_a_sign_in_without_a_refresh_token_connects_nobody(self, person):
         assert store_connection(person, refresh_token=None, object_id="oid") is None
-        assert not MicrosoftTodoConnection.objects.filter(user=person).exists()
-
-
-@pytest.mark.unit
-class TestEntraScopes:
-    def test_the_todo_switch_asks_for_tasks_and_offline_access(self):
-        spec = EntraSpec()
-        assert ENTRA_TODO_SCOPES not in spec.request_scopes({"SYNC_TODO": "0"})
-        scopes = spec.request_scopes({"SYNC_TODO": "1"})
-        assert "offline_access" in scopes and "https://graph.microsoft.com/Tasks.ReadWrite" in scopes
-        assert scopes.startswith("openid profile email")
-
-    def test_the_todo_switch_does_not_need_the_groups_switch(self):
-        scopes = EntraSpec().request_scopes({"SYNC_TODO": "1", "SYNC_GROUPS": "1"})
-        assert "User.Read" in scopes and "Tasks.ReadWrite" in scopes
-
-    def test_signing_in_with_the_switch_on_connects_the_person(self, db):
-        person = UserFactory()
-        EntraSpec().after_sign_in(
-            person,
-            token_response={"refresh_token": "from-sign-in", "access_token": "a"},
-            claims={"oid": "the-oid"},
-            config={"SYNC_TODO": "1"},
-        )
-
-        connection = MicrosoftTodoConnection.objects.get(user=person)
-        assert connection.object_id == "the-oid" and decrypt_data(connection.refresh_token) == "from-sign-in"
-
-    def test_signing_in_with_the_switch_off_connects_nobody(self, db):
-        person = UserFactory()
-        EntraSpec().after_sign_in(
-            person, token_response={"refresh_token": "x"}, claims={"oid": "o"}, config={"SYNC_TODO": "0"}
-        )
         assert not MicrosoftTodoConnection.objects.filter(user=person).exists()
 
 
