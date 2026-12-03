@@ -6,7 +6,8 @@
 
 // Documents of the document store, as `.../projects/<id>/documents/` answers them. See `docs/document-store.md`.
 
-export type TDocumentProvider = "native" | "sharepoint";
+import type { TDocumentProvider } from "./document-library";
+
 export type TDocumentChecksumStatus = "pending" | "verified" | "mismatch";
 
 export type TDocumentVersion = {
