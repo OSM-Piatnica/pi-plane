@@ -38,7 +38,7 @@ from plane.utils.email_i18n import translate, user_language
 from plane.utils.user_groups import group_ids_of_user
 
 from .client import TodoNotFoundError
-from .complete import Outcome, complete_as
+from .complete import Outcome, complete_as, create_as, set_due_as
 
 logger = logging.getLogger("plane.worker")
 
@@ -48,6 +48,8 @@ MAX_TITLE = 255
 # Due and start dates are days; noon UTC is the same day in every time zone people work in
 DATE_TIME = "{date}T12:00:00.0000000"
 IMPORTANCE = {"urgent": "high", "high": "high", "medium": "normal", "low": "low", "none": "normal"}
+# A task the person adds in To Do: the star is a high priority, otherwise none (as Pi-Plane's own default)
+PRIORITY_OF_IMPORTANCE = {"high": "high"}
 
 
 @dataclass
@@ -57,6 +59,10 @@ class SyncResult:
     removed: int = 0
     closed_in_plane: int = 0
     reopened_in_todo: int = 0
+    dates_in_plane: int = 0
+    dates_refused: int = 0
+    made_in_plane: int = 0
+    not_made: int = 0
 
 
 # ---------------------------------------------------------------------------------------------- what should be there
@@ -117,11 +123,23 @@ def build_task(issue, language):
         "body": {"contentType": "text", "content": f"{' · '.join(details)}\n{issue_url(issue)}"},
         "importance": IMPORTANCE.get(issue.priority, "normal"),
         "status": "completed" if done else "notStarted",
-        # The finish date ("Data zakończenia"); a work item without one falls back to its due date ("Termin")
-        "dueDateTime": _date(issue.finish_date or issue.target_date),
-        "startDateTime": _date(issue.start_date),
     }
+    due = due_of(issue)
+    task["dueDateTime"] = _date(due)
+    # To Do does not show a start date: a task with only one shows it as its due date. So the start date goes
+    # along only with a due date, and a work item with just a start date has no date in To Do (null clears it).
+    task["startDateTime"] = _date(issue.start_date) if due else None
     return task
+
+
+def due_of(issue):
+    """The day a work item is due in To Do: its finish date ("Data zakończenia"), else its due date ("Termin")."""
+    return issue.finish_date or issue.target_date
+
+
+def due_field(issue):
+    """The work item field that day comes from, so a due date changed in To Do goes back to the same field."""
+    return "finish_date" if issue.finish_date else "target_date"
 
 
 def _date(value):
@@ -149,11 +167,13 @@ class TodoSync:
         self.client = client
         self.language = user_language(self.user)
         self.result = SyncResult()
+        # Lists holding tasks the person added in To Do that are not work items: never deleted as empty
+        self.lists_with_their_tasks = set()
 
     def run(self):
         issues = {issue.id: issue for issue in assigned_issues(self.user)}
-        # Inbound first: what the person ticked off counts before Pi-Plane's view is sent out again
-        self.pull_completions(issues)
+        # Inbound first: what the person changed in To Do counts before Pi-Plane's view is sent out again
+        self.pull(issues)
         self.push(issues)
         self.remove_empty_lists()
         self.connection.last_synced_at = timezone.now()
@@ -163,41 +183,124 @@ class TodoSync:
 
     # ------------------------------------------------------------------ To Do → Pi-Plane
 
-    def pull_completions(self, issues):
-        """Close in Pi-Plane what the person ticked off in To Do since Pi-Plane last sent it as open."""
-        pending = MicrosoftTodoTask.objects.filter(
-            connection=self.connection, sent_completed=False, completion_handled=False
-        ).select_related("todo_list", "issue", "issue__state", "issue__project", "issue__workspace")
-        by_list = {}
-        for task in pending:
-            by_list.setdefault(task.todo_list, []).append(task)
+    def pull(self, issues):
+        """Take over in Pi-Plane what the person did in To Do since Pi-Plane last sent it: a tick closes the work
+        item, a changed due date becomes its finish or due date, a task added to a Pi-Plane list becomes a work item.
+        Each of them as the person, under every rule."""
+        # all_objects: a task whose work item went is still Pi-Plane's own until push() removes it
+        known = list(
+            MicrosoftTodoTask.all_objects.filter(connection=self.connection).select_related(
+                "todo_list", "issue", "issue__state", "issue__project", "issue__workspace"
+            )
+        )
+        known_ids = {task.task_id for task in known}
+        by_list = {
+            todo_list: []
+            for todo_list in MicrosoftTodoList.objects.filter(connection=self.connection).select_related(
+                "project", "project__workspace"
+            )
+        }
+        for task in known:
+            if task.deleted_at is None and task.todo_list in by_list:
+                by_list[task.todo_list].append(task)
         for todo_list, tasks in by_list.items():
             try:
-                ticked = self.client.completed_task_ids(todo_list.list_id)
+                states = self.client.task_states(todo_list.list_id)
             except TodoNotFoundError:
                 # The person deleted the list: push() makes it again
                 MicrosoftTodoList.objects.filter(pk=todo_list.pk).delete(soft=False)
                 continue
             for task in tasks:
-                if task.task_id not in ticked:
-                    continue
+                state = states.get(task.task_id)
                 issue = issues.get(task.issue_id)
+                if state is None or issue is None:
+                    continue  # deleted in To Do (push() makes it again), or no longer theirs (push() removes it)
+                issue = self._pull_due(task, issue, state)
+                issues[issue.id] = issue
+                if state.completed and not task.sent_completed and not task.completion_handled:
+                    issues[issue.id] = self._pull_completion(task, issue)
+            for task_id, state in states.items():
+                if task_id in known_ids:
+                    continue
+                issue = self._pull_new(todo_list, task_id, state)
                 if issue is None:
-                    continue  # no longer theirs: push() removes the task
-                outcome = complete_as(self.user, issue)
-                if outcome is Outcome.DONE:
-                    self.result.closed_in_plane += 1
-                    issue.refresh_from_db()
-                    issues[issue.id] = issue
-                    task.completion_handled = True
-                    task.save(update_fields=["completion_handled", "updated_at"], disable_auto_set_user=True)
-                elif outcome is Outcome.APPROVAL_REQUESTED:
-                    # Stays ticked off in To Do while the approval is pending; acted on once
-                    task.completion_handled = True
-                    task.save(update_fields=["completion_handled", "updated_at"], disable_auto_set_user=True)
+                    self.lists_with_their_tasks.add(todo_list.pk)
                 else:
-                    # Pi-Plane does not let them close it: untick it, so To Do does not say it is done
-                    self._untick(task)
+                    issues[issue.id] = issue
+
+    def _pull_new(self, todo_list, task_id, state):
+        """A task the person added to a Pi-Plane list in To Do: a work item of that project, assigned to them, and
+        from then on a task like the others (push() gives it the work item's number and link). None when not made."""
+        if task_id in (todo_list.ignored_task_ids or []):
+            return None
+        issue = None
+        if not state.completed:  # one already ticked off is nothing to do any more
+            issue = create_as(
+                self.user,
+                todo_list.project,
+                task_id,
+                name=state.title,
+                priority=PRIORITY_OF_IMPORTANCE.get(state.importance, "none"),
+                target_date=state.due if state.due_readable else None,
+            )
+        if issue is None:
+            self.result.not_made += 1
+            todo_list.ignored_task_ids = [*(todo_list.ignored_task_ids or []), task_id]
+            todo_list.save(update_fields=["ignored_task_ids", "updated_at"], disable_auto_set_user=True)
+            return None
+        MicrosoftTodoTask.all_objects.update_or_create(
+            connection=self.connection,
+            issue=issue,
+            defaults={
+                "todo_list": todo_list,
+                "task_id": task_id,
+                # Nothing sent yet: push() sends the work item as Pi-Plane shows it
+                "fingerprint": "",
+                "sent_completed": False,
+                "completion_handled": False,
+                "sent_due": due_of(issue),
+                "deleted_at": None,
+            },
+        )
+        try:
+            self.client.link_task(todo_list.list_id, task_id, _linked_resource(issue)[0])
+        except TodoNotFoundError:
+            pass  # deleted in To Do meanwhile: push() makes it again
+        self.result.made_in_plane += 1
+        return Issue.issue_objects.select_related("project", "state", "workspace").get(pk=issue.pk)
+
+    def _pull_due(self, task, issue, state):
+        """A due date the person changed (or cleared) in To Do; the work item, read again when it changed."""
+        if not state.due_readable or state.due == task.sent_due:
+            return issue
+        if due_of(issue) != task.sent_due:
+            # Changed in Pi-Plane as well since it was sent: Pi-Plane wins, push() sends its date out again
+            return issue
+        outcome = set_due_as(self.user, issue, due_field(issue), state.due)
+        if outcome is Outcome.DONE:
+            self.result.dates_in_plane += 1
+            return issue
+        # Pi-Plane does not take it (a guest, the edit rule, the dates rules): send Pi-Plane's date out again
+        self.result.dates_refused += 1
+        task.fingerprint = ""
+        task.save(update_fields=["fingerprint", "updated_at"], disable_auto_set_user=True)
+        return issue
+
+    def _pull_completion(self, task, issue):
+        outcome = complete_as(self.user, issue)
+        if outcome is Outcome.DONE:
+            self.result.closed_in_plane += 1
+            issue.refresh_from_db()
+            task.completion_handled = True
+            task.save(update_fields=["completion_handled", "updated_at"], disable_auto_set_user=True)
+        elif outcome is Outcome.APPROVAL_REQUESTED:
+            # Stays ticked off in To Do while the approval is pending; acted on once
+            task.completion_handled = True
+            task.save(update_fields=["completion_handled", "updated_at"], disable_auto_set_user=True)
+        else:
+            # Pi-Plane does not let them close it: untick it, so To Do does not say it is done
+            self._untick(task)
+        return issue
 
     def _untick(self, task):
         try:
@@ -280,6 +383,7 @@ class TodoSync:
                 "fingerprint": digest,
                 "sent_completed": payload["status"] == "completed",
                 "completion_handled": False,
+                "sent_due": due_of(issue),
                 "deleted_at": None,
             },
         )
@@ -295,11 +399,12 @@ class TodoSync:
             return self._create(issue, todo_list, payload, digest)
         task.fingerprint = digest
         task.sent_completed = payload["status"] == "completed"
+        task.sent_due = due_of(issue)
         # Sent as open again (reopened in Pi-Plane): a new tick in To Do counts again
         if not task.sent_completed:
             task.completion_handled = False
         task.save(
-            update_fields=["fingerprint", "sent_completed", "completion_handled", "updated_at"],
+            update_fields=["fingerprint", "sent_completed", "completion_handled", "sent_due", "updated_at"],
             disable_auto_set_user=True,
         )
         self.result.updated += 1
@@ -315,6 +420,8 @@ class TodoSync:
 
     def remove_empty_lists(self):
         for todo_list in MicrosoftTodoList.objects.filter(connection=self.connection):
+            if todo_list.pk in self.lists_with_their_tasks:
+                continue  # the person's own tasks are in it
             if MicrosoftTodoTask.all_objects.filter(todo_list=todo_list).exists():
                 continue
             try:

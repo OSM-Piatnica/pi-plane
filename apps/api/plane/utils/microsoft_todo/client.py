@@ -16,6 +16,8 @@ Nothing here writes a token or the client secret to a log or into an error.
 import json as json_module
 import logging
 import time
+from dataclasses import dataclass
+from datetime import datetime, time as day_time, timedelta
 from urllib.parse import quote, urlsplit
 
 import httpx
@@ -34,6 +36,42 @@ THROTTLED_STATUSES = (429, 503)
 MAX_ATTEMPTS = 3
 MAX_WAIT = 30.0
 MAX_PAGES = 50
+NOON = day_time(12, 0)
+
+
+@dataclass(frozen=True)
+class TaskState:
+    """What Pi-Plane reads of a task in To Do: the tick and the due date it takes over, and for a task the person added
+    there themselves, its title and importance."""
+
+    completed: bool
+    # The due day, or None when the task has none
+    due: object = None
+    # False when the due date came in a shape this code does not read: then it is left alone
+    due_readable: bool = True
+    title: str = ""
+    # "low", "normal" or "high" (the star)
+    importance: str = "normal"
+
+
+def due_day(value):
+    """The day of a Graph ``dueDateTime``; ``(readable, day)``.
+
+    To Do keeps a due date as the start of that day in the person's time zone, given in UTC (``2026-12-24T23:00``
+    is 25 December in Poland). Twelve hours later is always the right day, wherever the person works between UTC-11
+    and UTC+12. Noon UTC is what Pi-Plane sends: that day.
+    """
+    if not value:
+        return True, None
+    try:
+        if str(value.get("timeZone") or "UTC").upper() not in ("UTC", "ETC/UTC"):
+            return False, None
+        moment = datetime.fromisoformat(str(value["dateTime"])[:19])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False, None
+    if moment.time() == NOON:
+        return True, moment.date()
+    return True, (moment + timedelta(hours=12)).date()
 
 
 class TodoError(Exception):
@@ -207,6 +245,15 @@ class TodoClient:
             json=task,
         )
 
+    def link_task(self, list_id, task_id, resource):
+        """Adds a link (a linkedResource) to a task that is already there."""
+        self.request(
+            "POST",
+            f"/me/todo/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}/linkedResources",
+            what="task link",
+            json=resource,
+        )
+
     def delete_task(self, list_id, task_id):
         self.request(
             "DELETE",
@@ -214,14 +261,23 @@ class TodoClient:
             what="task deletion",
         )
 
-    def completed_task_ids(self, list_id):
-        """The ids of the tasks of the list that are ticked off."""
-        return {
-            task["id"]
-            for task in self._pages(
-                f"/me/todo/lists/{quote(list_id, safe='')}/tasks",
-                what="task list",
-                params={"$filter": "status eq 'completed'", "$select": "id,status", "$top": "100"},
+    def task_states(self, list_id):
+        """Every task of the list by id: whether it is ticked off and its due day (see ``TaskState``)."""
+        states = {}
+        for task in self._pages(
+            f"/me/todo/lists/{quote(list_id, safe='')}/tasks",
+            what="task list",
+            # No $select: Graph answers 400 when it names the title, which a task added in To Do needs
+            params={"$top": "100"},
+        ):
+            if not (isinstance(task, dict) and task.get("id")):
+                continue
+            readable, due = due_day(task.get("dueDateTime"))
+            states[task["id"]] = TaskState(
+                completed=task.get("status") == "completed",
+                due=due,
+                due_readable=readable,
+                title=str(task.get("title") or ""),
+                importance=str(task.get("importance") or "normal"),
             )
-            if isinstance(task, dict) and task.get("id")
-        }
+        return states

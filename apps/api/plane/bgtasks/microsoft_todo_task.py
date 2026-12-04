@@ -62,12 +62,17 @@ def _run(connection, settings, transport=None):
         with client:
             result = TodoSync(connection, client).run()
         logger.info(
-            "Microsoft To Do synced: %s created, %s updated, %s removed, %s closed in Pi-Plane, %s unticked",
+            "Microsoft To Do synced: %s created, %s updated, %s removed, %s closed in Pi-Plane, %s unticked, "
+            "%s due dates taken over, %s due dates refused, %s work items made from To Do, %s not made",
             result.created,
             result.updated,
             result.removed,
             result.closed_in_plane,
             result.reopened_in_todo,
+            result.dates_in_plane,
+            result.dates_refused,
+            result.made_in_plane,
+            result.not_made,
         )
     except TodoAuthError as exc:
         connection.status = MicrosoftTodoConnection.Status.NEEDS_SIGN_IN

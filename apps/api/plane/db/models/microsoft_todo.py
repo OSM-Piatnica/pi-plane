@@ -46,6 +46,9 @@ class MicrosoftTodoList(BaseModel):
     project = models.ForeignKey("db.Project", on_delete=models.CASCADE, related_name="microsoft_todo_lists")
     list_id = models.CharField(max_length=255)
     display_name = models.CharField(max_length=255)
+    # Tasks the person added to this list in To Do that Pi-Plane did not make into work items (a guest, a rule
+    # refused it, ticked off already): left alone, and not tried again on every run
+    ignored_task_ids = models.JSONField(default=list, blank=True)
 
     class Meta:
         verbose_name = "Microsoft To Do list"
@@ -73,6 +76,8 @@ class MicrosoftTodoTask(BaseModel):
     sent_completed = models.BooleanField(default=False)
     # The person ticked the task off in To Do and Pi-Plane has acted on it (so it does not act twice)
     completion_handled = models.BooleanField(default=False)
+    # The due day last sent (None: sent without one). A different day in To Do means the person changed it there
+    sent_due = models.DateField(null=True, blank=True)
 
     class Meta:
         verbose_name = "Microsoft To Do task"

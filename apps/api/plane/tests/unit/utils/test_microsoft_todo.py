@@ -86,16 +86,25 @@ class FakeTodo:
                 task_id = f"task-{uuid.uuid4().hex[:8]}"
                 todo_list["tasks"][task_id] = dict(body)
                 return httpx.Response(201, json={"id": task_id, **body})
-            assert request.url.params["$filter"] == "status eq 'completed'"
-            done = [
-                {"id": tid, "status": "completed"}
+            # Graph answers 400 to a $select naming the title (seen against a real tenant)
+            assert "title" not in request.url.params.get("$select", "")
+            listed = [
+                {
+                    "id": tid,
+                    "title": t.get("title"),
+                    "status": t.get("status", "notStarted"),
+                    "importance": t.get("importance", "normal"),
+                    "dueDateTime": t.get("dueDateTime"),
+                }
                 for tid, t in todo_list["tasks"].items()
-                if t["status"] == "completed"
             ]
-            return httpx.Response(200, json={"value": done})
+            return httpx.Response(200, json={"value": listed})
         task_id = parts[2]
         if task_id not in todo_list["tasks"]:
             return httpx.Response(404, json={"error": {"code": "ErrorItemNotFound"}})
+        if parts[3:] == ["linkedResources"] and request.method == "POST":
+            todo_list["tasks"][task_id].setdefault("linkedResources", []).append(body)
+            return httpx.Response(201, json=body)
         if request.method == "PATCH":
             todo_list["tasks"][task_id].update(body)
             return httpx.Response(200, json={"id": task_id})
@@ -106,6 +115,25 @@ class FakeTodo:
 
     def tasks(self):
         return [task for todo_list in self.lists.values() for task in todo_list["tasks"].values()]
+
+    def set_due(self, title_start, date_time):
+        """The person sets (or with None clears) a due date in To Do, as To Do keeps it: midnight local, in UTC."""
+        (task,) = [task for task in self.tasks() if task["title"].startswith(title_start)]
+        task["dueDateTime"] = {"dateTime": date_time, "timeZone": "UTC"} if date_time else None
+
+    def due(self, title_start):
+        (task,) = [task for task in self.tasks() if task["title"].startswith(title_start)]
+        return (task.get("dueDateTime") or {}).get("dateTime", "")[:10] or None
+
+    def add_task(self, list_name, title, *, importance="normal", due=None, status="notStarted"):
+        """The person adds a task to a list in To Do themselves."""
+        (list_id,) = [lid for lid, entry in self.lists.items() if entry["displayName"] == list_name]
+        task_id = f"own-{uuid.uuid4().hex[:8]}"
+        task = {"title": title, "status": status, "importance": importance}
+        if due:
+            task["dueDateTime"] = {"dateTime": due, "timeZone": "UTC"}
+        self.lists[list_id]["tasks"][task_id] = task
+        return task_id
 
     def tick_all(self):
         for task in self.tasks():
@@ -191,6 +219,28 @@ class TestPlaneToTodo:
 
         due = {task["title"].split(" ", 1)[1]: task["dueDateTime"]["dateTime"][:10] for task in todo.tasks()}
         assert due == {"Z datą zakończenia": "2026-12-07", "Tylko termin": "2026-12-09"}
+
+    def test_a_start_date_alone_is_not_shown_as_the_due_date(self, project, person, connection, todo):
+        # To Do shows the start date of a task without a due date as its due date
+        issue = _issue(project, person, name="Tylko data rozpoczęcia", start_date=date(2026, 11, 18))
+        _issue(
+            project, person, name="Rozpoczęcie i termin", start_date=date(2026, 12, 10), target_date=date(2026, 12, 23)
+        )
+
+        _sync(connection, todo)
+
+        tasks = {task["title"].split(" ", 1)[1]: task for task in todo.tasks()}
+        assert tasks["Tylko data rozpoczęcia"].get("dueDateTime") is None
+        assert tasks["Tylko data rozpoczęcia"].get("startDateTime") is None
+        assert tasks["Rozpoczęcie i termin"]["dueDateTime"]["dateTime"].startswith("2026-12-23")
+        assert tasks["Rozpoczęcie i termin"]["startDateTime"]["dateTime"].startswith("2026-12-10")
+
+        # A task sent earlier with the start date loses it at the next sync
+        issue.start_date = date(2026, 11, 19)
+        issue.save()
+        _sync(connection, todo)
+        tasks = {task["title"].split(" ", 1)[1]: task for task in todo.tasks()}
+        assert tasks["Tylko data rozpoczęcia"].get("dueDateTime") is None
 
     def test_work_items_of_others_and_cancelled_ones_stay_out(self, workspace, project, person, connection, todo):
         _issue(project, _member(workspace, project), name="Someone else's")
@@ -446,3 +496,188 @@ class TestSchedule:
         ):
             stack_microsoft_todo_syncs()
         delay.assert_called_once_with(str(connection.id))
+
+
+@pytest.mark.django_db
+class TestDueDateFromTodo:
+    """A due date the person changes in To Do becomes the work item's finish or due date, as them."""
+
+    def test_a_due_date_set_in_todo_becomes_the_due_date(self, project, person, connection, todo):
+        issue = _issue(project, person, start_date=date(2026, 12, 3))
+        _sync(connection, todo)
+        # 24 December 23:00 UTC is 25 December in Poland, where the person picked it
+        todo.set_due(f"SER-{issue.sequence_id}", "2026-12-24T23:00:00.0000000")
+
+        _sync(connection, todo)
+
+        issue.refresh_from_db()
+        assert issue.target_date == date(2026, 12, 25) and issue.finish_date is None
+        assert issue.updated_by_id == person.id
+        assert todo.due(f"SER-{issue.sequence_id}") == "2026-12-25"
+        assert MicrosoftTodoTask.objects.get(issue=issue).sent_due == date(2026, 12, 25)
+
+    def test_it_goes_to_the_finish_date_when_that_was_sent(self, project, person, connection, todo):
+        issue = _issue(project, person, finish_date=date(2026, 12, 7), target_date=date(2026, 12, 9))
+        _sync(connection, todo)
+        todo.set_due(f"SER-{issue.sequence_id}", "2026-12-08T23:00:00.0000000")
+
+        _sync(connection, todo)
+
+        issue.refresh_from_db()
+        assert issue.finish_date == date(2026, 12, 9) and issue.target_date == date(2026, 12, 9)
+
+    def test_cleared_in_todo_clears_it_in_plane(self, project, person, connection, todo):
+        issue = _issue(project, person, target_date=date(2026, 12, 9))
+        _sync(connection, todo)
+        todo.set_due(f"SER-{issue.sequence_id}", None)
+
+        _sync(connection, todo)
+
+        issue.refresh_from_db()
+        assert issue.target_date is None
+
+    def test_a_date_sent_by_plane_is_not_taken_back(self, project, person, connection, todo):
+        # To Do keeps the noon Pi-Plane sends as midnight: still the same day, so nothing changes
+        issue = _issue(project, person, target_date=date(2026, 12, 9))
+        _sync(connection, todo)
+        todo.set_due(f"SER-{issue.sequence_id}", "2026-12-09T00:00:00.0000000")
+        updated_at = Issue.objects.get(pk=issue.pk).updated_at
+
+        _sync(connection, todo)
+
+        assert Issue.objects.get(pk=issue.pk).updated_at == updated_at
+
+    def test_changed_in_both_pi_plane_wins(self, project, person, connection, todo):
+        issue = _issue(project, person, target_date=date(2026, 12, 9))
+        _sync(connection, todo)
+        todo.set_due(f"SER-{issue.sequence_id}", "2026-12-19T23:00:00.0000000")
+        issue.target_date = date(2026, 12, 12)
+        issue.save()
+
+        _sync(connection, todo)
+
+        issue.refresh_from_db()
+        assert issue.target_date == date(2026, 12, 12)
+        assert todo.due(f"SER-{issue.sequence_id}") == "2026-12-12"
+
+    def test_a_guest_cannot_and_todo_gets_pi_planes_date_back(self, workspace, project, connection, todo):
+        guest = _member(workspace, project, role=5)
+        guest_connection = store_connection(guest, refresh_token="guest-token", object_id=str(uuid.uuid4()))
+        issue = _issue(project, guest, target_date=date(2026, 12, 9))
+        _sync(guest_connection, todo)
+        todo.set_due(f"SER-{issue.sequence_id}", "2026-12-19T23:00:00.0000000")
+
+        _sync(guest_connection, todo)
+
+        issue.refresh_from_db()
+        assert issue.target_date == date(2026, 12, 9)
+        assert todo.due(f"SER-{issue.sequence_id}") == "2026-12-09"
+
+
+class TestDueDay:
+    @pytest.mark.parametrize(
+        "value, expected",
+        [
+            (None, (True, None)),
+            ({"dateTime": "2026-12-24T23:00:00.0000000", "timeZone": "UTC"}, (True, date(2026, 12, 25))),
+            ({"dateTime": "2026-12-23T00:00:00.0000000", "timeZone": "UTC"}, (True, date(2026, 12, 23))),
+            ({"dateTime": "2026-12-23T12:00:00.0000000", "timeZone": "UTC"}, (True, date(2026, 12, 23))),
+            ({"dateTime": "2026-12-23T05:00:00.0000000", "timeZone": "UTC"}, (True, date(2026, 12, 23))),
+            ({"dateTime": "2026-12-23T00:00:00", "timeZone": "Pacific Standard Time"}, (False, None)),
+            ({"dateTime": "not a date", "timeZone": "UTC"}, (False, None)),
+        ],
+    )
+    def test_the_day_of_a_graph_due_date(self, value, expected):
+        from plane.utils.microsoft_todo.client import due_day
+
+        assert due_day(value) == expected
+
+
+@pytest.mark.django_db
+class TestTaskAddedInTodo:
+    """A task the person adds to a Pi-Plane list in To Do becomes a work item of that project, assigned to them."""
+
+    LIST = "Pi-Plane · Produkcja serów"
+
+    def test_it_becomes_a_work_item_assigned_to_them(self, project, person, connection, todo):
+        _issue(project, person)
+        _sync(connection, todo)
+        task_id = todo.add_task(self.LIST, "Raport działania", importance="high", due="2026-12-30T23:00:00.0000000")
+
+        _sync(connection, todo)
+
+        issue = Issue.issue_objects.get(project=project, name="Raport działania")
+        assert list(issue.assignees.all()) == [person]
+        assert issue.created_by_id == person.id
+        assert issue.priority == "high" and issue.target_date == date(2026, 12, 31)
+        assert (issue.external_source, issue.external_id) == ("microsoft_todo", task_id)
+        # The same task in To Do, now with the work item's number and link
+        (list_id,) = todo.lists
+        task = todo.lists[list_id]["tasks"][task_id]
+        assert task["title"] == f"SER-{issue.sequence_id} Raport działania"
+        assert task["linkedResources"][0]["webUrl"].endswith(f"/issues/{issue.id}")
+        assert MicrosoftTodoTask.objects.get(issue=issue).task_id == task_id
+
+    def test_made_once_and_then_synced_like_the_others(self, project, person, connection, todo):
+        _issue(project, person)
+        _sync(connection, todo)
+        todo.add_task(self.LIST, "Raport działania")
+        _sync(connection, todo)
+
+        _sync(connection, todo)
+        todo.tick_all()
+        _sync(connection, todo)
+
+        (issue,) = Issue.issue_objects.filter(project=project, name="Raport działania")
+        assert issue.state.group == "completed"
+        assert len(todo.tasks()) == 2
+
+    def test_a_guest_cannot_and_the_task_stays_as_it_is(self, workspace, project, todo):
+        guest = _member(workspace, project, role=5)
+        guest_connection = store_connection(guest, refresh_token="guest-token", object_id=str(uuid.uuid4()))
+        _issue(project, guest)
+        _sync(guest_connection, todo)
+        task_id = todo.add_task(self.LIST, "Notatka gościa")
+
+        _sync(guest_connection, todo)
+        _sync(guest_connection, todo)
+
+        assert not Issue.issue_objects.filter(name="Notatka gościa").exists()
+        (list_id,) = todo.lists
+        assert todo.lists[list_id]["tasks"][task_id]["title"] == "Notatka gościa"
+        assert MicrosoftTodoList.objects.get(connection=guest_connection).ignored_task_ids == [task_id]
+
+    def test_a_list_holding_their_own_tasks_is_not_deleted(self, workspace, project, todo):
+        guest = _member(workspace, project, role=5)
+        guest_connection = store_connection(guest, refresh_token="guest-token", object_id=str(uuid.uuid4()))
+        issue = _issue(project, guest)
+        _sync(guest_connection, todo)
+        todo.add_task(self.LIST, "Notatka gościa")
+        IssueAssignee.objects.filter(issue=issue).delete()
+
+        _sync(guest_connection, todo)
+
+        assert [entry["displayName"] for entry in todo.lists.values()] == [self.LIST]
+        assert [task["title"] for task in todo.tasks()] == ["Notatka gościa"]
+
+    def test_one_ticked_off_already_is_left_alone(self, project, person, connection, todo):
+        _issue(project, person)
+        _sync(connection, todo)
+        todo.add_task(self.LIST, "Już zrobione", status="completed")
+
+        _sync(connection, todo)
+
+        assert not Issue.issue_objects.filter(name="Już zrobione").exists()
+
+    def test_tasks_in_other_lists_are_never_taken(self, project, person, connection, todo):
+        _issue(project, person)
+        _sync(connection, todo)
+        todo.lists["private"] = {
+            "displayName": "Zakupy",
+            "tasks": {"own-1": {"title": "Mleko", "status": "notStarted"}},
+        }
+
+        _sync(connection, todo)
+
+        assert not Issue.issue_objects.filter(name="Mleko").exists()
+        assert todo.lists["private"]["tasks"]["own-1"]["title"] == "Mleko"
