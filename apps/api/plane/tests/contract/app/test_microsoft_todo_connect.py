@@ -8,6 +8,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from django.conf import settings as django_settings
 from django.test import Client
 
 from plane.authentication.provider.oidc.client import OidcProtocolError
@@ -152,6 +153,57 @@ class TestCallback:
         with patch(f"{VIEWS}.client.post_form") as token:
             other.get("/auth/microsoft-todo/callback/", {"code": "c", "state": query["state"]})
         token.assert_not_called()
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestBackToTheSamePage:
+    """The person comes back to the page they clicked "Connect" on, e.g. a project with the settings window open."""
+
+    PAGE = "/osm/projects/f2af3ef9-8b87-4894-8ead-b618ba68fd8e/issues/"
+
+    def _connect_from(self, browser, next_path):
+        response = browser.get("/auth/microsoft-todo/", {"next_path": next_path})
+        return {k: v[0] for k, v in parse_qs(urlsplit(response["Location"]).query).items()}
+
+    def _finish(self, browser, query):
+        with (
+            patch(f"{VIEWS}.client.post_form", return_value={"access_token": "a", "refresh_token": "r"}),
+            patch(f"{VIEWS}.client.get_json_with_bearer", return_value={"id": "oid", "mail": "jan@piatnica.test"}),
+            patch("plane.bgtasks.microsoft_todo_task.sync_microsoft_todo.delay"),
+        ):
+            return browser.get("/auth/microsoft-todo/callback/", {"code": "c", "state": query["state"]})
+
+    def test_back_to_the_page_with_the_result(self, browser, enabled):
+        response = self._finish(browser, self._connect_from(browser, self.PAGE))
+        location = urlsplit(response["Location"])
+        assert location.path == self.PAGE
+        assert parse_qs(location.query) == {"microsoft_todo": ["connected"]}
+
+    def test_the_page_keeps_its_own_query(self, browser, enabled):
+        query = self._connect_from(browser, f"{self.PAGE}?layout=list&microsoft_todo=failed")
+        response = browser.get("/auth/microsoft-todo/callback/", {"error": "access_denied", "state": query["state"]})
+        location = urlsplit(response["Location"])
+        assert location.path == self.PAGE
+        assert parse_qs(location.query) == {"layout": ["list"], "microsoft_todo": ["denied"]}
+
+    @pytest.mark.parametrize(
+        "unsafe",
+        ["https://evil.example/", "//evil.example/", "/\evil.example/", "/osm/../../etc", "javascript:alert(1)"],
+    )
+    def test_an_unsafe_page_is_never_followed(self, browser, enabled, unsafe):
+        response = self._finish(browser, self._connect_from(browser, unsafe))
+        location = urlsplit(response["Location"])
+        app = urlsplit(django_settings.APP_BASE_URL or django_settings.WEB_URL)
+        # Always Pi-Plane's own address; at most a harmless path on it, never another site
+        assert (location.scheme, location.netloc) == (app.scheme, app.netloc)
+        assert not location.path.startswith("//") and ".." not in location.path
+
+    def test_switched_off_also_goes_back_to_the_page(self, browser):
+        with patch(f"{VIEWS}.get_todo_settings", return_value=TodoSettings(enabled=False)):
+            response = browser.get("/auth/microsoft-todo/", {"next_path": self.PAGE})
+        location = urlsplit(response["Location"])
+        assert location.path == self.PAGE and parse_qs(location.query) == {"microsoft_todo": ["unavailable"]}
 
 
 @pytest.mark.contract

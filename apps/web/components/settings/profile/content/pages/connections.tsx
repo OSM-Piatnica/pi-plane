@@ -18,12 +18,14 @@ import { ProfileSettingsHeading } from "@/components/settings/profile/heading";
 // hooks
 import { useCalendarLocale } from "@/hooks/use-calendar-locale";
 // services
-import { MicrosoftTodoService } from "@/services/microsoft-todo.service";
+import {
+  currentPathForMicrosoftTodo,
+  MICROSOFT_TODO_RESULT_PARAM as RESULT_PARAM,
+  MicrosoftTodoService,
+} from "@/services/microsoft-todo.service";
 
 const microsoftTodoService = new MicrosoftTodoService();
 const MICROSOFT_TODO_CONNECTION = "MICROSOFT_TODO_CONNECTION";
-// How the API tells this page, after the trip to Microsoft, how connecting went
-const RESULT_PARAM = "microsoft_todo";
 const RESULTS = ["connected", "denied", "failed", "unavailable"] as const;
 type TResult = (typeof RESULTS)[number];
 
@@ -57,7 +59,8 @@ export const ConnectionsProfileSettings = observer(function ConnectionsProfileSe
   }, [t]);
 
   const connect = () => {
-    window.location.href = microsoftTodoService.connectURL();
+    // Back to this very page afterwards: the settings page, or any page with the settings window open
+    window.location.href = microsoftTodoService.connectURL(currentPathForMicrosoftTodo());
   };
 
   const disconnect = async () => {

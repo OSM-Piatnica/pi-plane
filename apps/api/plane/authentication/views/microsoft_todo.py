@@ -11,13 +11,14 @@ The redirect URI registered in Entra is ``<Pi-Plane address>/auth/microsoft-todo
 
 import logging
 import secrets
-from urllib.parse import quote, urlencode
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from django.http import HttpResponseRedirect
 from django.views import View
 
 from plane.authentication.provider.oidc import client
 from plane.authentication.utils.host import base_host
+from plane.utils.path_validator import validate_next_path
 from plane.utils.microsoft_todo.connection import get_todo_settings, store_connection
 
 logger = logging.getLogger("plane.authentication")
@@ -31,20 +32,27 @@ SETTINGS_PATH = "/settings/profile/connections"
 SESSION_STATE = "microsoft_todo_state"
 SESSION_VERIFIER = "microsoft_todo_verifier"
 SESSION_USER = "microsoft_todo_user"
+# The page the person clicked "Connect" on; they come back to it
+SESSION_NEXT = "microsoft_todo_next"
+RESULT_PARAM = "microsoft_todo"
 
 
 def callback_url(request):
     return f"{'https' if request.is_secure() else 'http'}://{request.get_host()}/auth/microsoft-todo/callback/"
 
 
-def _back_to_settings(request, result):
-    """Back to the Connections tab of the profile settings; ``result`` says how it went (the page shows it)."""
+def _back_to_settings(request, result, next_path=""):
+    """Back to the page the person clicked "Connect" on (a safe relative path), else the Connections tab of the
+    profile settings; ``result`` says how it went (the page shows it and opens the Connections tab)."""
     base = base_host(request=request, is_app=True).rstrip("/")
-    return HttpResponseRedirect(f"{base}{SETTINGS_PATH}?{urlencode({'microsoft_todo': result})}")
+    _, _, path, query, _ = urlsplit(validate_next_path(next_path) or SETTINGS_PATH)
+    params = [(key, value) for key, value in parse_qsl(query, keep_blank_values=True) if key != RESULT_PARAM]
+    params.append((RESULT_PARAM, result))
+    return HttpResponseRedirect(f"{base}{urlunsplit(('', '', path, urlencode(params), ''))}")
 
 
 def _forget(request):
-    for key in (SESSION_STATE, SESSION_VERIFIER, SESSION_USER):
+    for key in (SESSION_STATE, SESSION_VERIFIER, SESSION_USER, SESSION_NEXT):
         request.session.pop(key, None)
 
 
@@ -54,15 +62,17 @@ class MicrosoftTodoConnectEndpoint(View):
     def get(self, request):
         if not request.user.is_authenticated:
             return HttpResponseRedirect(base_host(request=request, is_app=True))
+        next_path = validate_next_path(request.GET.get("next_path", ""))
         settings = get_todo_settings()
         if not settings.enabled:
-            return _back_to_settings(request, "unavailable")
+            return _back_to_settings(request, "unavailable", next_path)
 
         state = secrets.token_urlsafe(32)
         verifier, challenge = client.new_pkce_pair()
         request.session[SESSION_STATE] = state
         request.session[SESSION_VERIFIER] = verifier
         request.session[SESSION_USER] = str(request.user.id)
+        request.session[SESSION_NEXT] = next_path
         params = {
             "client_id": settings.client_id,
             "response_type": "code",
@@ -87,21 +97,22 @@ class MicrosoftTodoCallbackEndpoint(View):
         expected_state = request.session.get(SESSION_STATE)
         verifier = request.session.get(SESSION_VERIFIER)
         user_id = request.session.get(SESSION_USER)
+        next_path = request.session.get(SESSION_NEXT) or ""
         _forget(request)
 
         if not request.user.is_authenticated or (user_id and str(request.user.id) != user_id):
             return HttpResponseRedirect(base_host(request=request, is_app=True))
         state = request.GET.get("state") or ""
         if not (expected_state and verifier and secrets.compare_digest(state.encode(), expected_state.encode())):
-            return _back_to_settings(request, "failed")
+            return _back_to_settings(request, "failed", next_path)
         if request.GET.get("error"):
             # access_denied: the person cancelled, or the tenant does not let them consent
             logger.info("Microsoft To Do: connecting refused by Microsoft (%s)", request.GET.get("error"))
-            return _back_to_settings(request, "denied")
+            return _back_to_settings(request, "denied", next_path)
         settings = get_todo_settings()
         code = request.GET.get("code")
         if not settings.enabled or not code:
-            return _back_to_settings(request, "failed")
+            return _back_to_settings(request, "failed", next_path)
 
         token_url = f"{LOGIN_ROOT}/{quote(settings.tenant_id, safe='')}/oauth2/v2.0/token"
         try:
@@ -123,7 +134,7 @@ class MicrosoftTodoCallbackEndpoint(View):
         except client.OidcProtocolError as exc:
             # Only the kind of failure, never Microsoft's text or a token
             logger.warning("Microsoft To Do: connecting failed (%s)", type(exc).__name__)
-            return _back_to_settings(request, "failed")
+            return _back_to_settings(request, "failed", next_path)
 
         connection = store_connection(
             request.user,
@@ -132,9 +143,9 @@ class MicrosoftTodoCallbackEndpoint(View):
             account_email=str(me.get("mail") or me.get("userPrincipalName") or ""),
         )
         if connection is None:
-            return _back_to_settings(request, "failed")
+            return _back_to_settings(request, "failed", next_path)
 
         from plane.bgtasks.microsoft_todo_task import sync_microsoft_todo
 
         sync_microsoft_todo.delay(str(connection.id))
-        return _back_to_settings(request, "connected")
+        return _back_to_settings(request, "connected", next_path)

@@ -7,6 +7,16 @@
 import { API_BASE_URL } from "@plane/constants";
 import { APIService } from "@/services/api.service";
 
+/** How the API says, after the trip to Microsoft, how connecting went (added to the page the person came back to) */
+export const MICROSOFT_TODO_RESULT_PARAM = "microsoft_todo";
+
+/** The current page without the result parameter: where the person comes back to after Microsoft */
+export function currentPathForMicrosoftTodo(): string {
+  const url = new URL(window.location.href);
+  url.searchParams.delete(MICROSOFT_TODO_RESULT_PARAM);
+  return `${url.pathname}${url.search}`;
+}
+
 export type TMicrosoftTodoConnection = {
   /** Switched on in God mode (Integrations → Microsoft To Do); otherwise nothing is shown */
   available: boolean;
@@ -22,9 +32,10 @@ export class MicrosoftTodoService extends APIService {
     super(API_BASE_URL);
   }
 
-  /** Where the browser goes to connect: the API sends it on to Microsoft */
-  connectURL(): string {
-    return `${API_BASE_URL}/auth/microsoft-todo/`;
+  /** Where the browser goes to connect: the API sends it on to Microsoft, and back to ``nextPath`` afterwards */
+  connectURL(nextPath?: string): string {
+    const query = nextPath ? `?${new URLSearchParams({ next_path: nextPath }).toString()}` : "";
+    return `${API_BASE_URL}/auth/microsoft-todo/${query}`;
   }
 
   async fetchConnection(): Promise<TMicrosoftTodoConnection> {
