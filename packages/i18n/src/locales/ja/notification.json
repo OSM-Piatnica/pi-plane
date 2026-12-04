@@ -99,7 +99,12 @@
       "blocked_by_added": "この作業項目を <value/> によってブロックされているものとしてマークしました",
       "blocked_by_removed": "「ブロックされている」関係を削除しました",
       "generic_updated": "作業項目を更新しました",
-      "end_punctuation": "。"
+      "end_punctuation": "。",
+      "approval_version_added": "がバージョン <value/> を承認に追加しました",
+      "approval_step_unlocked": "があなたの承認ステップ <value/> を利用可能にしました",
+      "approval_step_approved": "がステップ <value/> を承認しました",
+      "approval_corrections_requested": "がバージョン <value/> の修正を依頼しました",
+      "approval_approved": "がバージョン <value/> を承認しました"
     },
     "access_request": {
       "approved": "<value/> への参加リクエストを承認しました",

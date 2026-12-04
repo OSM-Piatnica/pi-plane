@@ -99,7 +99,12 @@
       "blocked_by_added": "oznaczył(a) ten element pracy jako blokowany przez",
       "blocked_by_removed": "usunął(a) relację „blokowany przez”",
       "generic_updated": "zaktualizował(a) element pracy",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "dodał(a) wersję <value/> do akceptacji",
+      "approval_step_unlocked": "udostępnił(a) Twój etap akceptacji <value/>",
+      "approval_step_approved": "zaakceptował(a) etap <value/>",
+      "approval_corrections_requested": "zgłosił(a) poprawki do wersji <value/>",
+      "approval_approved": "zaakceptował(a) wersję <value/>"
     },
     "access_request": {
       "approved": "zatwierdził(a) Twoją prośbę o dołączenie do <value/>",

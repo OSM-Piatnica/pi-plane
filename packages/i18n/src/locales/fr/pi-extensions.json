@@ -328,7 +328,9 @@
     "select_placeholder": "Type",
     "system_managed": {
       "change_refused": "Ce type d'élément de travail est géré par le système. Un élément de travail ne peut pas passer à ce type ni le quitter.",
-      "tooltip": "Ce type est défini par le système. Il ne peut pas être modifié."
+      "tooltip": "Ce type est défini par le système. Il ne peut pas être modifié.",
+      "state_refused": "L’acceptation fait évoluer l’état de cet élément de travail. Il ne peut pas être modifié à la main.",
+      "review_refused": "Un élément de travail de relecture est créé comme étape d’une acceptation. Il ne peut pas être créé à la main."
     }
   },
   "workspace_features": {
@@ -1285,5 +1287,189 @@
         "load_error": "La validation n'a pas pu être chargée."
       }
     }
+  },
+  "approval": {
+    "title": "Acceptation",
+    "configure_workflow": "Configurer le workflow",
+    "tabs": {
+      "approval": "Approbation"
+    },
+    "add_version": "Ajouter une version",
+    "choose_approval": "Choisir l’approbation",
+    "request_corrections": "Demander des corrections",
+    "versions": "Versions",
+    "steps": "Étapes d’approbation",
+    "steps_of_version": "Étapes d’approbation de la version {number}",
+    "older_version_note": "Version antérieure : ses étapes et décisions sont conservées telles quelles et ne peuvent pas être modifiées. Les approbations s’appliquent à la dernière version.",
+    "all_steps_required": "Toutes les étapes sont obligatoires, y compris celles qui sont toujours disponibles.",
+    "load_error": "L’acceptation n’a pas pu être chargée.",
+    "state_managed": "L’acceptation fait évoluer l’état de cet élément de travail.",
+    "approved_count": "{approved} / {total} approuvées",
+    "version_number": "Version {number}",
+    "show_steps": "Afficher les étapes",
+    "open_version": "Ouvrir",
+    "version_state": {
+      "approved": "Approuvée",
+      "corrections": "Corrections demandées",
+      "in_approval": "En approbation",
+      "older": "Version antérieure"
+    },
+    "status": {
+      "preparation": "Préparation",
+      "in_approval": "En approbation",
+      "corrections_requested": "Corrections demandées",
+      "approved": "Approuvée"
+    },
+    "banner": {
+      "preparation": "Ajoutez la première version du fichier pour démarrer l’approbation.",
+      "corrections_requested": "Des corrections ont été demandées. Ajoutez une nouvelle version pour poursuivre l’approbation.",
+      "approved": "Chaque étape a approuvé cette version."
+    },
+    "unlock": {
+      "always": "Toujours disponible",
+      "sequential": "Après toutes les étapes précédentes",
+      "from_start": "Dès le début, sans condition",
+      "after": "Après : {steps}"
+    },
+    "removed_step": "Étape supprimée",
+    "step_state": {
+      "available": "Disponible pour approbation",
+      "incomplete": "Non terminée",
+      "paused": "Nécessite une version corrigée",
+      "waiting_for": "En attente de : {steps}"
+    },
+    "due_on": "avant le {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "conservée de la version {version}",
+    "restart_on": "↻ Redémarre après une nouvelle version",
+    "restart_off": "Conserve son approbation",
+    "approve_step": "Approuver : {name}",
+    "corrections": {
+      "title": "Corrections de la version {number}",
+      "description": "Toutes les approbations sont suspendues jusqu’à l’ajout d’une nouvelle version.",
+      "label": "Décrivez les modifications nécessaires",
+      "placeholder": "Ex. modifier le texte ou corriger la ligne de découpe…",
+      "comment_required": "Un commentaire est obligatoire.",
+      "open_remarks": "Les remarques ouvertes sur cette version tiennent lieu de motif : {count}. Le commentaire est facultatif.",
+      "submit": "Demander des corrections"
+    },
+    "choose": {
+      "title": "Choisir l’approbation",
+      "none": "Aucune étape n’est disponible pour votre approbation pour le moment."
+    },
+    "editor": {
+      "title": "Workflow d’approbation",
+      "description": "Définissez les personnes, les échéances et les conditions de déblocage. Les étapes ayant les mêmes conditions peuvent être approuvées en parallèle. Chaque étape est requise pour terminer l’approbation.",
+      "restart_all": "Une nouvelle version redémarre toutes les approbations",
+      "restart_all_hint": "Désactivez-le pour une étape afin de conserver son approbation précédente, déjà terminée.",
+      "step_number": "Étape {number}",
+      "move_up": "Monter l’étape {number}",
+      "move_down": "Descendre l’étape {number}",
+      "remove_step": "Supprimer l’étape {number}",
+      "remove_blocked": "Supprimez d’abord les dépendances à cette étape dans : {steps}.",
+      "unnamed_step": "Étape sans nom",
+      "name": "Nom de l’étape",
+      "name_placeholder": "Ex. Contenu, Marque, Prépresse",
+      "approver": "Approbateur",
+      "approver_placeholder": "Choisir une personne",
+      "no_due_date": "Aucune échéance",
+      "unlock": "Déblocage",
+      "unlock_sequential": "Après toutes les étapes précédentes",
+      "unlock_custom": "Après des étapes choisies / en parallèle",
+      "unlock_always": "Toujours disponible",
+      "prerequisites": "Approbations requises pour l’étape {number}",
+      "prerequisites_hint": "Cochez chaque condition. Sans aucune condition, l’étape est disponible dès le début.",
+      "no_other_steps": "Ajoutez d’autres étapes pour définir des conditions.",
+      "restart_step": "Redémarrer après une nouvelle version",
+      "restart_step_aria": "L’étape {number} redémarre après une nouvelle version",
+      "add_step": "Ajouter une étape",
+      "notice": "Modifier l’ordre, les noms, les approbateurs ou les conditions de déblocage réinitialise les approbations de la version actuelle. Modifier les échéances ou les commutateurs de redémarrage conserve les décisions.",
+      "reset_notice": "Cette modification réinitialise les approbations déjà données sur la version {number}.",
+      "reset_title": "Réinitialiser les approbations de la version {number} ?",
+      "reset_description": "Les décisions déjà prises sur cette version sont effacées et son approbation recommence. Les versions antérieures ne sont pas modifiées.",
+      "back": "Retour",
+      "save_and_reset": "Enregistrer et réinitialiser les approbations",
+      "issues": {
+        "empty_workflow": "Le workflow nécessite au moins une étape.",
+        "name_required": "Donnez un nom à l’étape.",
+        "approver_required": "Choisissez qui approuve cette étape.",
+        "self_dependency": "Une étape ne peut pas attendre sa propre approbation.",
+        "missing_dependency": "L’étape attend une étape qui n’existe pas.",
+        "cycle": "Les conditions de déblocage forment un cycle. Modifiez les conditions ou l’ordre des étapes."
+      }
+    },
+    "history": {
+      "load_error": "L’historique n’a pas pu être chargé.",
+      "empty": "Rien ne s’est encore passé.",
+      "created": "{actor} a créé l’acceptation.",
+      "version_added": "{actor} a ajouté la version {number} pour approbation ({kept} approbations conservées sur {steps}).",
+      "step_approved": "{actor} a approuvé {step} sur la version {number}.",
+      "approved": "La version {number} est approuvée.",
+      "corrections_requested": "{actor} a demandé des corrections de la version {number}.",
+      "workflow_changed": "{actor} a modifié le workflow.",
+      "approvals_reset": "Les approbations de la version {number} ont été réinitialisées."
+    },
+    "toasts": {
+      "approved": "Approuvé.",
+      "approve_failed": "L’étape n’a pas pu être approuvée.",
+      "corrections_requested": "Corrections demandées.",
+      "corrections_failed": "Les corrections n’ont pas pu être demandées.",
+      "version_added": "Version ajoutée pour approbation.",
+      "version_failed": "Le fichier a été téléversé, mais il n’a pas pu être envoyé pour approbation.",
+      "workflow_saved": "Workflow enregistré.",
+      "workflow_saved_reset": "Workflow enregistré. Les approbations de la version {number} ont été réinitialisées.",
+      "workflow_failed": "Le workflow n’a pas pu être enregistré."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} approuvées",
+      "corrections_requested": "corrections demandées"
+    },
+    "errors": {
+      "not_an_approval": "Cet élément de travail n’est pas une acceptation.",
+      "forbidden": "Vous n’êtes pas autorisé à consulter cet élément de travail.",
+      "not_found": "Introuvable.",
+      "not_allowed": "Seul un propriétaire de l’acceptation ou un administrateur du projet peut effectuer cette action.",
+      "not_approver": "Seule la personne affectée à une étape peut l’approuver.",
+      "step_not_available": "Cette étape ne peut pas encore être approuvée.",
+      "review_blocked": "Des corrections ont été demandées. Ajoutez d’abord une version corrigée.",
+      "not_latest_version": "Les approbations ne sont possibles que sur la dernière version.",
+      "no_version": "Ajoutez d’abord une version du fichier.",
+      "comment_required": "Décrivez les corrections, ou ajoutez d’abord une remarque à la version.",
+      "comment_too_long": "Le commentaire est trop long.",
+      "empty_workflow": "Le workflow nécessite au moins une étape.",
+      "duplicate_step": "Les étapes doivent être différentes.",
+      "invalid_unlock_mode": "Règle de déblocage non valide.",
+      "missing_dependency": "Une condition de déblocage pointe vers une étape qui a été supprimée.",
+      "self_dependency": "Une étape ne peut pas attendre sa propre approbation.",
+      "cycle": "Les conditions de déblocage forment un cycle. Modifiez les conditions ou l’ordre des étapes.",
+      "invalid_approver": "Un approbateur doit être un membre actif du projet.",
+      "approver_required": "Chaque étape nécessite un approbateur.",
+      "name_required": "Chaque étape nécessite un nom.",
+      "name_too_long": "Le nom d’une étape est trop long.",
+      "too_many_steps": "Un workflow compte au plus 50 étapes.",
+      "invalid_due_date": "Une échéance n’est pas valide.",
+      "other_work_item": "Le fichier appartient à un autre élément de travail.",
+      "other_document": "Chaque version d’une acceptation doit être une version du même fichier.",
+      "state_group_missing": "Le projet n’a aucun état dans le groupe dont l’acceptation a besoin. Ajoutez-en un dans les paramètres du projet.",
+      "invalid_type": "Ce type de fichier ne peut pas être téléversé.",
+      "invalid_size": "Le fichier est vide ou sa taille n’est pas valide.",
+      "file_too_large": "Le fichier est plus volumineux que la taille autorisée.",
+      "type_changed": "Une nouvelle version doit être du même type de fichier que la première.",
+      "changed_externally": "Le fichier a été modifié dans SharePoint après la dernière version.",
+      "name_taken": "Un fichier portant ce nom existe déjà dans la bibliothèque.",
+      "upload_incomplete": "Le fichier n’est pas arrivé en entier dans le stockage. Réessayez.",
+      "size_mismatch": "Le fichier stocké n’a pas la taille annoncée. Réessayez.",
+      "upload_expired": "Le téléversement a pris trop de temps. Réessayez.",
+      "not_configured": "Le stockage de documents n’est pas disponible.",
+      "throttled": "Le stockage est occupé. Réessayez dans un instant.",
+      "upload_unsupported": "Ce stockage ne peut pas recevoir de téléversements depuis le navigateur.",
+      "upload_failed": "Le fichier n’a pas pu être envoyé au stockage."
+    }
+  },
+  "document_upload": {
+    "failed": "Le fichier n’a pas pu être téléversé.",
+    "uploading": "Téléversement… {percent} %",
+    "checking": "Vérification du fichier… {percent} %",
+    "finishing": "Finalisation…"
   }
 }

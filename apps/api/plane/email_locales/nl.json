@@ -185,5 +185,13 @@
     "message": "Bericht:",
     "reply": "Beantwoord deze e-mail om {sender} rechtstreeks te antwoorden.",
     "note": "Opmerking: deze e-mail is verstuurd naar <span>{email}</span> omdat u beheerder bent van deze werkruimte."
+  },
+  "approval_updates": {
+    "title": "Goedkeuring",
+    "version_added": "<strong>{actor}</strong> heeft versie {version} ter goedkeuring toegevoegd.",
+    "step_unlocked": "Uw goedkeuringsstap <strong>{step}</strong> is nu beschikbaar (versie {version}).",
+    "step_approved": "<strong>{actor}</strong> heeft de stap <strong>{step}</strong> van versie {version} goedgekeurd.",
+    "corrections_requested": "<strong>{actor}</strong> heeft correcties gevraagd voor versie {version}.",
+    "approved": "<strong>{actor}</strong> heeft versie {version} goedgekeurd: alle stappen zijn goedgekeurd."
   }
 }

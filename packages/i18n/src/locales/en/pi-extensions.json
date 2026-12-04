@@ -328,7 +328,9 @@
     "select_placeholder": "Type",
     "system_managed": {
       "change_refused": "The system manages this work item type. A work item cannot be switched to it or away from it.",
-      "tooltip": "The system sets this type. It cannot be changed."
+      "tooltip": "The system sets this type. It cannot be changed.",
+      "state_refused": "The acceptance moves the state of this work item. It cannot be changed by hand.",
+      "review_refused": "A review work item is made as a step of an acceptance. It cannot be created by hand."
     }
   },
   "workspace_features": {
@@ -1285,5 +1287,189 @@
         "load_error": "The acceptance could not be loaded."
       }
     }
+  },
+  "approval": {
+    "title": "Acceptance",
+    "configure_workflow": "Configure workflow",
+    "tabs": {
+      "approval": "Approval"
+    },
+    "add_version": "Add version",
+    "choose_approval": "Choose approval",
+    "request_corrections": "Request corrections",
+    "versions": "Versions",
+    "steps": "Approval steps",
+    "steps_of_version": "Approval steps of version {number}",
+    "older_version_note": "Older version: its steps and decisions are kept as they were and cannot be changed. Approvals apply to the latest version.",
+    "all_steps_required": "All steps are required, including the ones that are always available.",
+    "load_error": "The acceptance could not be loaded.",
+    "state_managed": "The acceptance moves the state of this work item.",
+    "approved_count": "{approved} / {total} approved",
+    "version_number": "Version {number}",
+    "show_steps": "Show steps",
+    "open_version": "Open",
+    "version_state": {
+      "approved": "Approved",
+      "corrections": "Corrections requested",
+      "in_approval": "In approval",
+      "older": "Older version"
+    },
+    "status": {
+      "preparation": "Preparation",
+      "in_approval": "In approval",
+      "corrections_requested": "Corrections requested",
+      "approved": "Approved"
+    },
+    "banner": {
+      "preparation": "Add the first version of the file to start the approval.",
+      "corrections_requested": "Corrections were requested. Add a new version to continue the approval.",
+      "approved": "Every step approved this version."
+    },
+    "unlock": {
+      "always": "Always available",
+      "sequential": "After all earlier steps",
+      "from_start": "From the start, no conditions",
+      "after": "After: {steps}"
+    },
+    "removed_step": "Removed step",
+    "step_state": {
+      "available": "Available for approval",
+      "incomplete": "Not completed",
+      "paused": "Needs a corrected version",
+      "waiting_for": "Waiting for: {steps}"
+    },
+    "due_on": "by {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "kept from version {version}",
+    "restart_on": "↻ Restarts after a new version",
+    "restart_off": "Keeps its approval",
+    "approve_step": "Approve: {name}",
+    "corrections": {
+      "title": "Corrections to version {number}",
+      "description": "All approvals pause until a new version is added.",
+      "label": "Describe the changes that are needed",
+      "placeholder": "E.g. change the text or correct the die line…",
+      "comment_required": "A comment is required.",
+      "open_remarks": "Open remarks on this version count as the reason: {count}. The comment is optional.",
+      "submit": "Request corrections"
+    },
+    "choose": {
+      "title": "Choose approval",
+      "none": "No step is available for you to approve now."
+    },
+    "editor": {
+      "title": "Approval workflow",
+      "description": "Set the people, due dates and unlock conditions. Steps with the same conditions can be approved in parallel. Every step is required to complete the approval.",
+      "restart_all": "A new version restarts all approvals",
+      "restart_all_hint": "Turn it off for a step to keep its earlier, completed approval.",
+      "step_number": "Step {number}",
+      "move_up": "Move step {number} up",
+      "move_down": "Move step {number} down",
+      "remove_step": "Remove step {number}",
+      "remove_blocked": "First remove the dependencies on this step from: {steps}.",
+      "unnamed_step": "Step without a name",
+      "name": "Step name",
+      "name_placeholder": "E.g. Content, Brand, Prepress",
+      "approver": "Approver",
+      "approver_placeholder": "Choose a person",
+      "no_due_date": "No due date",
+      "unlock": "Unlock",
+      "unlock_sequential": "After all earlier steps",
+      "unlock_custom": "After selected steps / in parallel",
+      "unlock_always": "Always available",
+      "prerequisites": "Approvals required for step {number}",
+      "prerequisites_hint": "Pick every condition. With none picked, the step is available from the start.",
+      "no_other_steps": "Add other steps to set conditions.",
+      "restart_step": "Restart after a new version",
+      "restart_step_aria": "Step {number} restarts after a new version",
+      "add_step": "Add step",
+      "notice": "Changing the order, names, approvers or unlock conditions resets the approvals of the current version. Changing due dates or restart switches keeps the decisions.",
+      "reset_notice": "This change resets the approvals already given on version {number}.",
+      "reset_title": "Reset the approvals of version {number}?",
+      "reset_description": "The decisions already given on this version are cleared and its approval starts again. Older versions are not changed.",
+      "back": "Back",
+      "save_and_reset": "Save and reset approvals",
+      "issues": {
+        "empty_workflow": "The workflow needs at least one step.",
+        "name_required": "Give the step a name.",
+        "approver_required": "Choose who approves this step.",
+        "self_dependency": "A step cannot wait for its own approval.",
+        "missing_dependency": "The step waits for a step that does not exist.",
+        "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps."
+      }
+    },
+    "history": {
+      "load_error": "The history could not be loaded.",
+      "empty": "Nothing has happened yet.",
+      "created": "{actor} created the acceptance.",
+      "version_added": "{actor} added version {number} for approval ({kept} of {steps} approvals kept).",
+      "step_approved": "{actor} approved {step} on version {number}.",
+      "approved": "Version {number} is approved.",
+      "corrections_requested": "{actor} requested corrections to version {number}.",
+      "workflow_changed": "{actor} changed the workflow.",
+      "approvals_reset": "The approvals of version {number} were reset."
+    },
+    "toasts": {
+      "approved": "Approved.",
+      "approve_failed": "The step could not be approved.",
+      "corrections_requested": "Corrections requested.",
+      "corrections_failed": "Corrections could not be requested.",
+      "version_added": "Version added for approval.",
+      "version_failed": "The file was uploaded, but it could not be sent for approval.",
+      "workflow_saved": "Workflow saved.",
+      "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
+      "workflow_failed": "The workflow could not be saved."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} approved",
+      "corrections_requested": "corrections requested"
+    },
+    "errors": {
+      "not_an_approval": "This work item is not an acceptance.",
+      "forbidden": "You are not allowed to view this work item.",
+      "not_found": "Not found.",
+      "not_allowed": "Only an owner of the acceptance or a project admin can do this.",
+      "not_approver": "Only the person assigned to a step can approve it.",
+      "step_not_available": "This step cannot be approved yet.",
+      "review_blocked": "Corrections were requested. Add a corrected version first.",
+      "not_latest_version": "Approvals are possible only on the latest version.",
+      "no_version": "Add a version of the file first.",
+      "comment_required": "Describe the corrections, or add a remark to the version first.",
+      "comment_too_long": "The comment is too long.",
+      "empty_workflow": "The workflow needs at least one step.",
+      "duplicate_step": "Steps must be different.",
+      "invalid_unlock_mode": "Invalid unlock rule.",
+      "missing_dependency": "An unlock condition points at a step that was removed.",
+      "self_dependency": "A step cannot wait for its own approval.",
+      "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps.",
+      "invalid_approver": "An approver must be an active member of the project.",
+      "approver_required": "Every step needs an approver.",
+      "name_required": "Every step needs a name.",
+      "name_too_long": "A step name is too long.",
+      "too_many_steps": "A workflow has at most 50 steps.",
+      "invalid_due_date": "A due date is not valid.",
+      "other_work_item": "The file belongs to another work item.",
+      "other_document": "Every version of an acceptance must be a version of the same file.",
+      "state_group_missing": "The project has no state in the group the acceptance needs. Add one in the project settings.",
+      "invalid_type": "This type of file cannot be uploaded.",
+      "invalid_size": "The file is empty or its size is not valid.",
+      "file_too_large": "The file is larger than allowed.",
+      "type_changed": "A new version must be the same type of file as the first one.",
+      "changed_externally": "The file was changed in SharePoint after the last version.",
+      "name_taken": "A file with this name already exists in the library.",
+      "upload_incomplete": "The file has not arrived in the storage completely. Try again.",
+      "size_mismatch": "The stored file is not the size that was announced. Try again.",
+      "upload_expired": "The upload took too long. Try again.",
+      "not_configured": "The document store is not available.",
+      "throttled": "The storage is busy. Try again in a moment.",
+      "upload_unsupported": "This storage cannot take uploads from the browser.",
+      "upload_failed": "The file could not be sent to the storage."
+    }
+  },
+  "document_upload": {
+    "failed": "The file could not be uploaded.",
+    "uploading": "Uploading… {percent}%",
+    "checking": "Checking the file… {percent}%",
+    "finishing": "Finishing…"
   }
 }

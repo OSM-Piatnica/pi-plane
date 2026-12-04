@@ -99,7 +99,12 @@
       "blocked_by_added": "— гэты працоўны элемент пазначаны як заблакаваны элементам",
       "blocked_by_removed": "— прыбрана сувязь «заблакаваны элементам»",
       "generic_updated": "— працоўны элемент абноўлены",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "— версія <value/> дададзена на зацвярджэнне",
+      "approval_step_unlocked": "— ваш этап зацвярджэння <value/> стаў даступным",
+      "approval_step_approved": "— этап <value/> зацверджаны",
+      "approval_corrections_requested": "— запатрабаваны праўкі да версіі <value/>",
+      "approval_approved": "— версія <value/> зацверджана"
     },
     "access_request": {
       "approved": "— ваш запыт на далучэнне да <value/> ухвалены",

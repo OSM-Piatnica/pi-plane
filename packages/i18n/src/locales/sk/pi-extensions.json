@@ -328,7 +328,9 @@
     "select_placeholder": "Typ",
     "system_managed": {
       "change_refused": "Tento typ pracovnej položky spravuje systém. Pracovnú položku nemožno na tento typ prepnúť ani z neho previesť na iný.",
-      "tooltip": "Tento typ nastavuje systém. Nemožno ho zmeniť."
+      "tooltip": "Tento typ nastavuje systém. Nemožno ho zmeniť.",
+      "state_refused": "Akceptácia mení stav tejto pracovnej položky. Nemožno ho zmeniť ručne.",
+      "review_refused": "Pracovná položka revízie vzniká ako krok akceptácie. Nemožno ju vytvoriť ručne."
     }
   },
   "workspace_features": {
@@ -1285,5 +1287,189 @@
         "load_error": "Akceptáciu sa nepodarilo načítať."
       }
     }
+  },
+  "approval": {
+    "title": "Akceptácia",
+    "configure_workflow": "Nastaviť workflow",
+    "tabs": {
+      "approval": "Schvaľovanie"
+    },
+    "add_version": "Pridať verziu",
+    "choose_approval": "Vybrať akceptáciu",
+    "request_corrections": "Požiadať o úpravy",
+    "versions": "Verzie",
+    "steps": "Kroky schvaľovania",
+    "steps_of_version": "Kroky schvaľovania verzie {number}",
+    "older_version_note": "Staršia verzia: jej kroky a rozhodnutia zostávajú bez zmeny a nemožno ich upravovať. Schválenia sa týkajú najnovšej verzie.",
+    "all_steps_required": "Všetky kroky sú povinné, vrátane tých, ktoré sú vždy dostupné.",
+    "load_error": "Akceptáciu sa nepodarilo načítať.",
+    "state_managed": "Akceptácia mení stav tejto pracovnej položky.",
+    "approved_count": "Schválené {approved} / {total}",
+    "version_number": "Verzia {number}",
+    "show_steps": "Zobraziť kroky",
+    "open_version": "Otvoriť",
+    "version_state": {
+      "approved": "Schválená",
+      "corrections": "Vyžiadané úpravy",
+      "in_approval": "V schvaľovaní",
+      "older": "Staršia verzia"
+    },
+    "status": {
+      "preparation": "Príprava",
+      "in_approval": "V schvaľovaní",
+      "corrections_requested": "Vyžiadané úpravy",
+      "approved": "Schválené"
+    },
+    "banner": {
+      "preparation": "Pridajte prvú verziu súboru a začnite schvaľovanie.",
+      "corrections_requested": "Boli vyžiadané úpravy. Pridajte novú verziu a pokračujte v schvaľovaní.",
+      "approved": "Každý krok túto verziu schválil."
+    },
+    "unlock": {
+      "always": "Vždy dostupný",
+      "sequential": "Po všetkých skorších krokoch",
+      "from_start": "Od začiatku, bez podmienok",
+      "after": "Po: {steps}"
+    },
+    "removed_step": "Odstránený krok",
+    "step_state": {
+      "available": "Pripravený na schválenie",
+      "incomplete": "Nedokončené",
+      "paused": "Vyžaduje opravenú verziu",
+      "waiting_for": "Čaká na: {steps}"
+    },
+    "due_on": "do {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "prevzaté z verzie {version}",
+    "restart_on": "↻ Reštart po novej verzii",
+    "restart_off": "Schválenie zostáva",
+    "approve_step": "Schváliť: {name}",
+    "corrections": {
+      "title": "Úpravy verzie {number}",
+      "description": "Všetky schvaľovania sú pozastavené, kým sa nepridá nová verzia.",
+      "label": "Opíšte, aké zmeny sú potrebné",
+      "placeholder": "Napr. zmeňte text alebo opravte výsekový nástroj…",
+      "comment_required": "Komentár je povinný.",
+      "open_remarks": "Otvorené pripomienky k tejto verzii sa počítajú ako dôvod: {count}. Komentár je nepovinný.",
+      "submit": "Požiadať o úpravy"
+    },
+    "choose": {
+      "title": "Vybrať akceptáciu",
+      "none": "Teraz nie je k dispozícii žiadny krok, ktorý by ste mohli schváliť."
+    },
+    "editor": {
+      "title": "Workflow schvaľovania",
+      "description": "Nastavte osoby, termíny a podmienky odomknutia. Kroky s rovnakými podmienkami možno schvaľovať súbežne. Na dokončenie akceptácie je potrebný každý krok.",
+      "restart_all": "Nová verzia reštartuje všetky schválenia",
+      "restart_all_hint": "U kroku to vypnite, aby zostalo jeho skoršie dokončené schválenie.",
+      "step_number": "Krok {number}",
+      "move_up": "Presunúť krok {number} hore",
+      "move_down": "Presunúť krok {number} dole",
+      "remove_step": "Odstrániť krok {number}",
+      "remove_blocked": "Najprv odstráňte závislosti od tohto kroku z: {steps}.",
+      "unnamed_step": "Krok bez názvu",
+      "name": "Názov kroku",
+      "name_placeholder": "Napr. Obsah, Značka, Prepress",
+      "approver": "Schvaľovateľ",
+      "approver_placeholder": "Vyberte osobu",
+      "no_due_date": "Bez termínu",
+      "unlock": "Odomknutie",
+      "unlock_sequential": "Po všetkých skorších krokoch",
+      "unlock_custom": "Po vybraných krokoch / súbežne",
+      "unlock_always": "Vždy dostupný",
+      "prerequisites": "Schválenia požadované pre krok {number}",
+      "prerequisites_hint": "Zaškrtnite všetky podmienky. Ak nezaškrtnete žiadnu, krok je dostupný od začiatku.",
+      "no_other_steps": "Pridajte ďalšie kroky a nastavte podmienky.",
+      "restart_step": "Reštart po novej verzii",
+      "restart_step_aria": "Krok {number} sa po novej verzii reštartuje",
+      "add_step": "Pridať krok",
+      "notice": "Zmena poradia, názvov, schvaľovateľov alebo podmienok odomknutia vynuluje schválenia aktuálnej verzie. Zmena termínov alebo prepínačov reštartu rozhodnutia zachová.",
+      "reset_notice": "Táto zmena vynuluje schválenia, ktoré už boli udelené pri verzii {number}.",
+      "reset_title": "Vynulovať schválenia verzie {number}?",
+      "reset_description": "Rozhodnutia už urobené pri tejto verzii sa vymažú a jej schvaľovanie začne odznova. Staršie verzie sa nemenia.",
+      "back": "Späť",
+      "save_and_reset": "Uložiť a vynulovať schválenia",
+      "issues": {
+        "empty_workflow": "Workflow potrebuje aspoň jeden krok.",
+        "name_required": "Pomenujte krok.",
+        "approver_required": "Vyberte, kto tento krok schvaľuje.",
+        "self_dependency": "Krok nemôže čakať na vlastné schválenie.",
+        "missing_dependency": "Krok čaká na krok, ktorý neexistuje.",
+        "cycle": "Podmienky odomknutia tvoria cyklus. Zmeňte podmienky alebo poradie krokov."
+      }
+    },
+    "history": {
+      "load_error": "Históriu sa nepodarilo načítať.",
+      "empty": "Zatiaľ sa nič nestalo.",
+      "created": "{actor} vytvoril(a) akceptáciu.",
+      "version_added": "{actor} pridal(a) verziu {number} na schválenie (zachované {kept} z {steps} schválení).",
+      "step_approved": "{actor} schválil(a) krok {step} pri verzii {number}.",
+      "approved": "Verzia {number} je schválená.",
+      "corrections_requested": "{actor} vyžiadal(a) úpravy verzie {number}.",
+      "workflow_changed": "{actor} zmenil(a) workflow.",
+      "approvals_reset": "Schválenia verzie {number} boli vynulované."
+    },
+    "toasts": {
+      "approved": "Schválené.",
+      "approve_failed": "Krok sa nepodarilo schváliť.",
+      "corrections_requested": "Úpravy vyžiadané.",
+      "corrections_failed": "Úpravy sa nepodarilo vyžiadať.",
+      "version_added": "Verzia pridaná na schválenie.",
+      "version_failed": "Súbor bol nahraný, ale nepodarilo sa ho odoslať na schválenie.",
+      "workflow_saved": "Workflow uložené.",
+      "workflow_saved_reset": "Workflow uložené. Schválenia verzie {number} boli vynulované.",
+      "workflow_failed": "Workflow sa nepodarilo uložiť."
+    },
+    "bar": {
+      "progress": "v{version} · schválené {approved}/{total}",
+      "corrections_requested": "vyžiadané úpravy"
+    },
+    "errors": {
+      "not_an_approval": "Táto pracovná položka nie je akceptácia.",
+      "forbidden": "Nemáte oprávnenie zobraziť túto pracovnú položku.",
+      "not_found": "Nenájdené.",
+      "not_allowed": "Môže to urobiť len vlastník akceptácie alebo správca projektu.",
+      "not_approver": "Krok môže schváliť len osoba, ktorá je k nemu priradená.",
+      "step_not_available": "Tento krok zatiaľ nemožno schváliť.",
+      "review_blocked": "Boli vyžiadané úpravy. Najprv pridajte opravenú verziu.",
+      "not_latest_version": "Schvaľovať možno len najnovšiu verziu.",
+      "no_version": "Najprv pridajte verziu súboru.",
+      "comment_required": "Opíšte úpravy, alebo najprv pridajte k verzii pripomienku.",
+      "comment_too_long": "Komentár je príliš dlhý.",
+      "empty_workflow": "Workflow potrebuje aspoň jeden krok.",
+      "duplicate_step": "Kroky musia byť rôzne.",
+      "invalid_unlock_mode": "Neplatné pravidlo odomknutia.",
+      "missing_dependency": "Podmienka odomknutia odkazuje na krok, ktorý bol odstránený.",
+      "self_dependency": "Krok nemôže čakať na vlastné schválenie.",
+      "cycle": "Podmienky odomknutia tvoria cyklus. Zmeňte podmienky alebo poradie krokov.",
+      "invalid_approver": "Schvaľovateľom musí byť aktívny člen projektu.",
+      "approver_required": "Každý krok potrebuje schvaľovateľa.",
+      "name_required": "Každý krok potrebuje názov.",
+      "name_too_long": "Názov kroku je príliš dlhý.",
+      "too_many_steps": "Workflow môže mať najviac 50 krokov.",
+      "invalid_due_date": "Termín nie je platný.",
+      "other_work_item": "Súbor patrí k inej pracovnej položke.",
+      "other_document": "Každá verzia akceptácie musí byť verziou toho istého súboru.",
+      "state_group_missing": "Projekt nemá stav v skupine, ktorú akceptácia potrebuje. Pridajte ho v nastaveniach projektu.",
+      "invalid_type": "Súbor tohto typu nemožno nahrať.",
+      "invalid_size": "Súbor je prázdny alebo je jeho veľkosť neplatná.",
+      "file_too_large": "Súbor je väčší, než je povolené.",
+      "type_changed": "Nová verzia musí byť súborom rovnakého typu ako prvá.",
+      "changed_externally": "Súbor bol po poslednej verzii zmenený v SharePointe.",
+      "name_taken": "Súbor s týmto názvom už v knižnici existuje.",
+      "upload_incomplete": "Súbor nedorazil do úložiska celý. Skúste to znova.",
+      "size_mismatch": "Uložený súbor nemá oznámenú veľkosť. Skúste to znova.",
+      "upload_expired": "Nahrávanie trvalo príliš dlho. Skúste to znova.",
+      "not_configured": "Úložisko dokumentov nie je dostupné.",
+      "throttled": "Úložisko je vyťažené. Skúste to o chvíľu znova.",
+      "upload_unsupported": "Toto úložisko neprijíma nahrávanie z prehliadača.",
+      "upload_failed": "Súbor sa nepodarilo odoslať do úložiska."
+    }
+  },
+  "document_upload": {
+    "failed": "Súbor sa nepodarilo nahrať.",
+    "uploading": "Nahrávanie… {percent}%",
+    "checking": "Kontrola súboru… {percent}%",
+    "finishing": "Dokončovanie…"
   }
 }
