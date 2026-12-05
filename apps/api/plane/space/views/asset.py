@@ -47,7 +47,7 @@ class EntityAssetEndpoint(BaseAPIView):
 
     def get(self, request, anchor, pk):
         # Get the deploy board
-        deploy_board = DeployBoard.objects.filter(anchor=anchor).first()
+        deploy_board = DeployBoard.objects.filter(anchor=anchor, entity_name="project").first()
         # Check if the project is published
         if not deploy_board:
             return Response(
@@ -64,16 +64,22 @@ class EntityAssetEndpoint(BaseAPIView):
         ).values("id")
         allowed = Q(
             entity_type=FileAsset.EntityTypeContext.ISSUE_DESCRIPTION,
-        ) & (Q(issue__isnull=True) | Q(issue_id__in=visible_issue_ids))
+            issue_id__in=visible_issue_ids,
+        )
         allowed |= Q(
             entity_type=FileAsset.EntityTypeContext.COMMENT_DESCRIPTION,
             comment__access="EXTERNAL",
             comment__issue_id__in=visible_issue_ids,
         )
         if request.user.is_authenticated:
+            # not yet bound to a work item or comment: only for the person who uploaded it
             allowed |= Q(
                 entity_type=FileAsset.EntityTypeContext.COMMENT_DESCRIPTION,
                 comment__isnull=True,
+                created_by=request.user,
+            ) | Q(
+                entity_type=FileAsset.EntityTypeContext.ISSUE_DESCRIPTION,
+                issue__isnull=True,
                 created_by=request.user,
             )
         # scope to the board's project to prevent cross-project IDOR
@@ -108,7 +114,7 @@ class EntityAssetEndpoint(BaseAPIView):
 
     def post(self, request, anchor):
         # Get the deploy board
-        deploy_board = DeployBoard.objects.filter(anchor=anchor).first()
+        deploy_board = DeployBoard.objects.filter(anchor=anchor, entity_name="project").first()
         # Check if the project is published
         if not deploy_board:
             return Response({"error": "Project is not published"}, status=status.HTTP_404_NOT_FOUND)
@@ -206,7 +212,7 @@ class EntityAssetEndpoint(BaseAPIView):
 
     def patch(self, request, anchor, pk):
         # Get the deploy board
-        deploy_board = DeployBoard.objects.filter(anchor=anchor).first()
+        deploy_board = DeployBoard.objects.filter(anchor=anchor, entity_name="project").first()
         # Check if the project is published
         if not deploy_board:
             return Response({"error": "Project is not published"}, status=status.HTTP_404_NOT_FOUND)
