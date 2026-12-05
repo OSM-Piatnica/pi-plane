@@ -38,3 +38,27 @@ export type TLiteQuickAddData = {
   /** The work item the new one comes after: it gets a "blocked by" relation to it, and nothing else */
   after_issue_id: string | null;
 };
+
+/** The status of an approval step on the latest version (`docs/acceptance.md`) */
+export type TLiteApprovalStepStatus = "locked" | "paused" | "available" | "approved";
+
+/** One step of an acceptance, as the approval endpoint answers it; only the fields the Lite detail reads */
+export type TLiteApprovalStep = {
+  id: string;
+  /** The step's own work item, of the review type */
+  issue_id: string;
+  name: string;
+  approver_id: string | null;
+  status: TLiteApprovalStepStatus;
+  decision: { decided_by: string | null; decided_at: string | null; carried: boolean } | null;
+};
+
+/** The acceptance of a work item of kind approval, as `GET .../issues/<id>/approval/` answers it (subset) */
+export type TLiteApproval = {
+  id: string;
+  /** The acceptance's work item, the parent of its review work items */
+  issue_id: string;
+  steps: TLiteApprovalStep[];
+  my_available_step_ids: string[];
+  can_request_corrections: boolean;
+};

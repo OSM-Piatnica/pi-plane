@@ -329,7 +329,9 @@
     "select_placeholder": "Type",
     "system_managed": {
       "change_refused": "Dit werkitemtype wordt door het systeem beheerd. Een werkitem kan niet naar dit type of van dit type naar een ander worden gewijzigd.",
-      "tooltip": "Het systeem stelt dit type in. Het kan niet worden gewijzigd."
+      "tooltip": "Het systeem stelt dit type in. Het kan niet worden gewijzigd.",
+      "state_refused": "De acceptatie verandert de status van dit werkitem. Die kan niet met de hand worden gewijzigd.",
+      "review_refused": "Een beoordelingswerkitem ontstaat als stap van een acceptatie. Het kan niet met de hand worden aangemaakt."
     }
   },
   "workspace_features": {
@@ -1259,6 +1261,32 @@
     "calendar": {
       "title": "Komende twee weken",
       "day_label": "{date}: {count, plural, one {# werkitem vervalt} other {# werkitems vervallen}}"
+    },
+    "detail": {
+      "open_in_projects": "Openen in Projecten",
+      "unavailable_title": "Dit werkitem is niet beschikbaar",
+      "unavailable_description": "Het bestaat niet, of je mag het niet zien.",
+      "assign_to_me": "Aan mij toewijzen",
+      "checklist_progress": "{done} van {total} klaar",
+      "approval_note": "Dit werkitem is een acceptatie. De versies, stappen en geschiedenis ervan staan in de Projecten-app.",
+      "review": {
+        "title": "Beoordelingsbesluit",
+        "status": {
+          "locked": "Wacht op eerdere stappen",
+          "paused": "Gepauzeerd: correcties gevraagd",
+          "available": "Klaar voor een besluit",
+          "approved": "Goedgekeurd"
+        },
+        "approver": "Goedkeurder: {name}",
+        "acceptance": "Onderdeel van acceptatie",
+        "decided": "Goedgekeurd door {name} op {date}",
+        "request_corrections": "Correcties vragen",
+        "comment_label": "Wat moet er verbeterd worden? (verplicht)",
+        "approved_toast": "Goedgekeurd.",
+        "corrections_toast": "Correcties gevraagd.",
+        "error": "Het besluit kon niet worden opgeslagen.",
+        "load_error": "De acceptatie kon niet worden geladen."
+      }
     }
   },
   "workspace_default_apps": {
@@ -1270,5 +1298,189 @@
       "member": "Leden"
     },
     "title": "Standaardapp per rol"
+  },
+  "approval": {
+    "title": "Acceptatie",
+    "configure_workflow": "Workflow configureren",
+    "tabs": {
+      "approval": "Goedkeuring"
+    },
+    "add_version": "Versie toevoegen",
+    "choose_approval": "Goedkeuring kiezen",
+    "request_corrections": "Correcties aanvragen",
+    "versions": "Versies",
+    "steps": "Goedkeuringsstappen",
+    "steps_of_version": "Goedkeuringsstappen van versie {number}",
+    "older_version_note": "Oudere versie: de stappen en beslissingen blijven zoals ze waren en kunnen niet worden gewijzigd. Goedkeuringen gelden voor de nieuwste versie.",
+    "all_steps_required": "Alle stappen zijn verplicht, ook de stappen die altijd beschikbaar zijn.",
+    "load_error": "De acceptatie kon niet worden geladen.",
+    "state_managed": "De acceptatie verandert de status van dit werkitem.",
+    "approved_count": "{approved} / {total} goedgekeurd",
+    "version_number": "Versie {number}",
+    "show_steps": "Stappen tonen",
+    "open_version": "Openen",
+    "version_state": {
+      "approved": "Goedgekeurd",
+      "corrections": "Correcties aangevraagd",
+      "in_approval": "In goedkeuring",
+      "older": "Oudere versie"
+    },
+    "status": {
+      "preparation": "Voorbereiding",
+      "in_approval": "In goedkeuring",
+      "corrections_requested": "Correcties aangevraagd",
+      "approved": "Goedgekeurd"
+    },
+    "banner": {
+      "preparation": "Voeg de eerste versie van het bestand toe om de goedkeuring te starten.",
+      "corrections_requested": "Er zijn correcties aangevraagd. Voeg een nieuwe versie toe om de goedkeuring voort te zetten.",
+      "approved": "Elke stap heeft deze versie goedgekeurd."
+    },
+    "unlock": {
+      "always": "Altijd beschikbaar",
+      "sequential": "Na alle voorgaande stappen",
+      "from_start": "Vanaf het begin, zonder voorwaarden",
+      "after": "Na: {steps}"
+    },
+    "removed_step": "Verwijderde stap",
+    "step_state": {
+      "available": "Beschikbaar voor goedkeuring",
+      "incomplete": "Niet voltooid",
+      "paused": "Heeft een gecorrigeerde versie nodig",
+      "waiting_for": "Wacht op: {steps}"
+    },
+    "due_on": "uiterlijk {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "behouden uit versie {version}",
+    "restart_on": "↻ Start opnieuw na een nieuwe versie",
+    "restart_off": "Behoudt zijn goedkeuring",
+    "approve_step": "Goedkeuren: {name}",
+    "corrections": {
+      "title": "Correcties op versie {number}",
+      "description": "Alle goedkeuringen worden gepauzeerd totdat een nieuwe versie is toegevoegd.",
+      "label": "Beschrijf de benodigde wijzigingen",
+      "placeholder": "Bijv. de tekst wijzigen of de stanslijn corrigeren…",
+      "comment_required": "Een opmerking is verplicht.",
+      "open_remarks": "Openstaande opmerkingen bij deze versie gelden als reden: {count}. De opmerking is optioneel.",
+      "submit": "Correcties aanvragen"
+    },
+    "choose": {
+      "title": "Goedkeuring kiezen",
+      "none": "Er is nu geen stap beschikbaar die u kunt goedkeuren."
+    },
+    "editor": {
+      "title": "Goedkeuringsworkflow",
+      "description": "Stel de personen, vervaldatums en ontgrendelvoorwaarden in. Stappen met dezelfde voorwaarden kunnen parallel worden goedgekeurd. Elke stap is verplicht om de goedkeuring af te ronden.",
+      "restart_all": "Een nieuwe versie start alle goedkeuringen opnieuw",
+      "restart_all_hint": "Zet dit uit voor een stap om zijn eerdere, voltooide goedkeuring te behouden.",
+      "step_number": "Stap {number}",
+      "move_up": "Stap {number} omhoog verplaatsen",
+      "move_down": "Stap {number} omlaag verplaatsen",
+      "remove_step": "Stap {number} verwijderen",
+      "remove_blocked": "Verwijder eerst de afhankelijkheden van deze stap uit: {steps}.",
+      "unnamed_step": "Stap zonder naam",
+      "name": "Naam van de stap",
+      "name_placeholder": "Bijv. Inhoud, Merk, Prepress",
+      "approver": "Goedkeurder",
+      "approver_placeholder": "Kies een persoon",
+      "no_due_date": "Geen vervaldatum",
+      "unlock": "Ontgrendelen",
+      "unlock_sequential": "Na alle voorgaande stappen",
+      "unlock_custom": "Na geselecteerde stappen / parallel",
+      "unlock_always": "Altijd beschikbaar",
+      "prerequisites": "Vereiste goedkeuringen voor stap {number}",
+      "prerequisites_hint": "Kies elke voorwaarde. Als u er geen kiest, is de stap vanaf het begin beschikbaar.",
+      "no_other_steps": "Voeg andere stappen toe om voorwaarden in te stellen.",
+      "restart_step": "Opnieuw starten na een nieuwe versie",
+      "restart_step_aria": "Stap {number} start opnieuw na een nieuwe versie",
+      "add_step": "Stap toevoegen",
+      "notice": "Het wijzigen van de volgorde, namen, goedkeurders of ontgrendelvoorwaarden zet de goedkeuringen van de huidige versie terug. Het wijzigen van vervaldatums of herstartschakelaars behoudt de beslissingen.",
+      "reset_notice": "Deze wijziging zet de al gegeven goedkeuringen van versie {number} terug.",
+      "reset_title": "De goedkeuringen van versie {number} terugzetten?",
+      "reset_description": "De al genomen beslissingen over deze versie worden gewist en de goedkeuring begint opnieuw. Oudere versies blijven ongewijzigd.",
+      "back": "Terug",
+      "save_and_reset": "Opslaan en goedkeuringen terugzetten",
+      "issues": {
+        "empty_workflow": "De workflow heeft minstens één stap nodig.",
+        "name_required": "Geef de stap een naam.",
+        "approver_required": "Kies wie deze stap goedkeurt.",
+        "self_dependency": "Een stap kan niet wachten op zijn eigen goedkeuring.",
+        "missing_dependency": "De stap wacht op een stap die niet bestaat.",
+        "cycle": "De ontgrendelvoorwaarden vormen een cirkel. Wijzig de voorwaarden of de volgorde van de stappen."
+      }
+    },
+    "history": {
+      "load_error": "De geschiedenis kon niet worden geladen.",
+      "empty": "Er is nog niets gebeurd.",
+      "created": "{actor} heeft de acceptatie aangemaakt.",
+      "version_added": "{actor} heeft versie {number} toegevoegd voor goedkeuring ({kept} van {steps} goedkeuringen behouden).",
+      "step_approved": "{actor} heeft {step} goedgekeurd op versie {number}.",
+      "approved": "Versie {number} is goedgekeurd.",
+      "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
+      "workflow_changed": "{actor} heeft de workflow gewijzigd.",
+      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet."
+    },
+    "toasts": {
+      "approved": "Goedgekeurd.",
+      "approve_failed": "De stap kon niet worden goedgekeurd.",
+      "corrections_requested": "Correcties aangevraagd.",
+      "corrections_failed": "Correcties konden niet worden aangevraagd.",
+      "version_added": "Versie toegevoegd voor goedkeuring.",
+      "version_failed": "Het bestand is geüpload, maar kon niet ter goedkeuring worden verstuurd.",
+      "workflow_saved": "Workflow opgeslagen.",
+      "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
+      "workflow_failed": "De workflow kon niet worden opgeslagen."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} goedgekeurd",
+      "corrections_requested": "correcties aangevraagd"
+    },
+    "errors": {
+      "not_an_approval": "Dit werkitem is geen acceptatie.",
+      "forbidden": "U mag dit werkitem niet bekijken.",
+      "not_found": "Niet gevonden.",
+      "not_allowed": "Alleen een eigenaar van de acceptatie of een projectbeheerder kan dit doen.",
+      "not_approver": "Alleen de aan een stap toegewezen persoon kan die goedkeuren.",
+      "step_not_available": "Deze stap kan nog niet worden goedgekeurd.",
+      "review_blocked": "Er zijn correcties aangevraagd. Voeg eerst een gecorrigeerde versie toe.",
+      "not_latest_version": "Goedkeuringen zijn alleen mogelijk op de nieuwste versie.",
+      "no_version": "Voeg eerst een versie van het bestand toe.",
+      "comment_required": "Beschrijf de correcties of voeg eerst een opmerking bij de versie toe.",
+      "comment_too_long": "De opmerking is te lang.",
+      "empty_workflow": "De workflow heeft minstens één stap nodig.",
+      "duplicate_step": "Stappen moeten verschillend zijn.",
+      "invalid_unlock_mode": "Ongeldige ontgrendelregel.",
+      "missing_dependency": "Een ontgrendelvoorwaarde verwijst naar een stap die is verwijderd.",
+      "self_dependency": "Een stap kan niet wachten op zijn eigen goedkeuring.",
+      "cycle": "De ontgrendelvoorwaarden vormen een cirkel. Wijzig de voorwaarden of de volgorde van de stappen.",
+      "invalid_approver": "Een goedkeurder moet een actief lid van het project zijn.",
+      "approver_required": "Elke stap heeft een goedkeurder nodig.",
+      "name_required": "Elke stap heeft een naam nodig.",
+      "name_too_long": "De naam van een stap is te lang.",
+      "too_many_steps": "Een workflow heeft maximaal 50 stappen.",
+      "invalid_due_date": "Een vervaldatum is ongeldig.",
+      "other_work_item": "Het bestand hoort bij een ander werkitem.",
+      "other_document": "Elke versie van een acceptatie moet een versie van hetzelfde bestand zijn.",
+      "state_group_missing": "Het project heeft geen status in de groep die de acceptatie nodig heeft. Voeg er een toe in de projectinstellingen.",
+      "invalid_type": "Dit type bestand kan niet worden geüpload.",
+      "invalid_size": "Het bestand is leeg of de grootte is ongeldig.",
+      "file_too_large": "Het bestand is groter dan toegestaan.",
+      "type_changed": "Een nieuwe versie moet hetzelfde type bestand zijn als de eerste.",
+      "changed_externally": "Het bestand is na de laatste versie gewijzigd in SharePoint.",
+      "name_taken": "Er bestaat al een bestand met deze naam in de bibliotheek.",
+      "upload_incomplete": "Het bestand is niet volledig aangekomen in de opslag. Probeer het opnieuw.",
+      "size_mismatch": "Het opgeslagen bestand heeft niet de aangekondigde grootte. Probeer het opnieuw.",
+      "upload_expired": "De upload duurde te lang. Probeer het opnieuw.",
+      "not_configured": "De documentopslag is niet beschikbaar.",
+      "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
+      "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
+      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd."
+    }
+  },
+  "document_upload": {
+    "failed": "Het bestand kon niet worden geüpload.",
+    "uploading": "Uploaden… {percent}%",
+    "checking": "Bestand controleren… {percent}%",
+    "finishing": "Afronden…"
   }
 }

@@ -329,7 +329,9 @@
     "select_placeholder": "Typ",
     "system_managed": {
       "change_refused": "Dieser Arbeitselementtyp wird vom System verwaltet. Ein Arbeitselement kann weder zu diesem Typ noch von ihm zu einem anderen gewechselt werden.",
-      "tooltip": "Dieser Typ wird vom System festgelegt und kann nicht geändert werden."
+      "tooltip": "Dieser Typ wird vom System festgelegt und kann nicht geändert werden.",
+      "state_refused": "Die Abnahme ändert den Status dieses Arbeitselements. Er kann nicht von Hand geändert werden.",
+      "review_refused": "Ein Prüf-Arbeitselement entsteht als Schritt einer Abnahme. Es kann nicht von Hand erstellt werden."
     }
   },
   "workspace_features": {
@@ -1259,6 +1261,32 @@
     "calendar": {
       "title": "Nächste zwei Wochen",
       "day_label": "{date}: {count, plural, one {# Arbeitselement fällig} other {# Arbeitselemente fällig}}"
+    },
+    "detail": {
+      "open_in_projects": "In Projekten öffnen",
+      "unavailable_title": "Dieses Arbeitselement ist nicht verfügbar",
+      "unavailable_description": "Es existiert nicht oder Sie dürfen es nicht sehen.",
+      "assign_to_me": "Mir zuweisen",
+      "checklist_progress": "{done} von {total} erledigt",
+      "approval_note": "Dieses Arbeitselement ist eine Abnahme. Ihre Versionen, Schritte und der Verlauf sind in der Projekte-App.",
+      "review": {
+        "title": "Prüfentscheidung",
+        "status": {
+          "locked": "Wartet auf frühere Schritte",
+          "paused": "Pausiert: Korrekturen angefordert",
+          "available": "Bereit für eine Entscheidung",
+          "approved": "Genehmigt"
+        },
+        "approver": "Genehmiger: {name}",
+        "acceptance": "Teil der Abnahme",
+        "decided": "Genehmigt von {name} am {date}",
+        "request_corrections": "Korrekturen anfordern",
+        "comment_label": "Was muss korrigiert werden? (erforderlich)",
+        "approved_toast": "Genehmigt.",
+        "corrections_toast": "Korrekturen angefordert.",
+        "error": "Die Entscheidung konnte nicht gespeichert werden.",
+        "load_error": "Die Abnahme konnte nicht geladen werden."
+      }
     }
   },
   "workspace_default_apps": {
@@ -1270,5 +1298,189 @@
       "member": "Mitglieder"
     },
     "title": "Standard-App je Rolle"
+  },
+  "approval": {
+    "title": "Abnahme",
+    "configure_workflow": "Workflow konfigurieren",
+    "tabs": {
+      "approval": "Genehmigung"
+    },
+    "add_version": "Version hinzufügen",
+    "choose_approval": "Genehmigung auswählen",
+    "request_corrections": "Korrekturen anfordern",
+    "versions": "Versionen",
+    "steps": "Genehmigungsschritte",
+    "steps_of_version": "Genehmigungsschritte der Version {number}",
+    "older_version_note": "Ältere Version: Ihre Schritte und Entscheidungen bleiben unverändert erhalten und können nicht geändert werden. Genehmigungen gelten für die neueste Version.",
+    "all_steps_required": "Alle Schritte sind erforderlich, auch die, die immer verfügbar sind.",
+    "load_error": "Die Abnahme konnte nicht geladen werden.",
+    "state_managed": "Die Abnahme ändert den Status dieses Arbeitselements.",
+    "approved_count": "{approved} / {total} genehmigt",
+    "version_number": "Version {number}",
+    "show_steps": "Schritte anzeigen",
+    "open_version": "Öffnen",
+    "version_state": {
+      "approved": "Genehmigt",
+      "corrections": "Korrekturen angefordert",
+      "in_approval": "In Genehmigung",
+      "older": "Ältere Version"
+    },
+    "status": {
+      "preparation": "Vorbereitung",
+      "in_approval": "In Genehmigung",
+      "corrections_requested": "Korrekturen angefordert",
+      "approved": "Genehmigt"
+    },
+    "banner": {
+      "preparation": "Fügen Sie die erste Version der Datei hinzu, um die Genehmigung zu starten.",
+      "corrections_requested": "Es wurden Korrekturen angefordert. Fügen Sie eine neue Version hinzu, um die Genehmigung fortzusetzen.",
+      "approved": "Alle Schritte haben diese Version genehmigt."
+    },
+    "unlock": {
+      "always": "Immer verfügbar",
+      "sequential": "Nach allen vorherigen Schritten",
+      "from_start": "Von Anfang an, ohne Bedingungen",
+      "after": "Nach: {steps}"
+    },
+    "removed_step": "Entfernter Schritt",
+    "step_state": {
+      "available": "Zur Genehmigung verfügbar",
+      "incomplete": "Nicht abgeschlossen",
+      "paused": "Benötigt eine korrigierte Version",
+      "waiting_for": "Wartet auf: {steps}"
+    },
+    "due_on": "bis {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "übernommen aus Version {version}",
+    "restart_on": "↻ Startet nach einer neuen Version neu",
+    "restart_off": "Behält ihre Genehmigung",
+    "approve_step": "Genehmigen: {name}",
+    "corrections": {
+      "title": "Korrekturen an Version {number}",
+      "description": "Alle Genehmigungen pausieren, bis eine neue Version hinzugefügt wird.",
+      "label": "Beschreiben Sie die erforderlichen Änderungen",
+      "placeholder": "Z. B. Text ändern oder die Stanzform korrigieren…",
+      "comment_required": "Ein Kommentar ist erforderlich.",
+      "open_remarks": "Offene Anmerkungen zu dieser Version gelten als Begründung: {count}. Der Kommentar ist optional.",
+      "submit": "Korrekturen anfordern"
+    },
+    "choose": {
+      "title": "Genehmigung auswählen",
+      "none": "Derzeit ist kein Schritt für Ihre Genehmigung verfügbar."
+    },
+    "editor": {
+      "title": "Genehmigungsworkflow",
+      "description": "Legen Sie Personen, Fälligkeitsdaten und Freischaltbedingungen fest. Schritte mit denselben Bedingungen können parallel genehmigt werden. Jeder Schritt ist für den Abschluss der Genehmigung erforderlich.",
+      "restart_all": "Eine neue Version startet alle Genehmigungen neu",
+      "restart_all_hint": "Deaktivieren Sie die Option für einen Schritt, um seine frühere, abgeschlossene Genehmigung zu behalten.",
+      "step_number": "Schritt {number}",
+      "move_up": "Schritt {number} nach oben verschieben",
+      "move_down": "Schritt {number} nach unten verschieben",
+      "remove_step": "Schritt {number} entfernen",
+      "remove_blocked": "Entfernen Sie zuerst die Abhängigkeiten von diesem Schritt in: {steps}.",
+      "unnamed_step": "Schritt ohne Namen",
+      "name": "Schrittname",
+      "name_placeholder": "Z. B. Inhalt, Marke, Druckvorstufe",
+      "approver": "Genehmigende Person",
+      "approver_placeholder": "Person auswählen",
+      "no_due_date": "Kein Fälligkeitsdatum",
+      "unlock": "Freischaltung",
+      "unlock_sequential": "Nach allen vorherigen Schritten",
+      "unlock_custom": "Nach ausgewählten Schritten / parallel",
+      "unlock_always": "Immer verfügbar",
+      "prerequisites": "Erforderliche Genehmigungen für Schritt {number}",
+      "prerequisites_hint": "Wählen Sie alle Bedingungen aus. Ohne Auswahl ist der Schritt von Anfang an verfügbar.",
+      "no_other_steps": "Fügen Sie weitere Schritte hinzu, um Bedingungen festzulegen.",
+      "restart_step": "Nach einer neuen Version neu starten",
+      "restart_step_aria": "Schritt {number} startet nach einer neuen Version neu",
+      "add_step": "Schritt hinzufügen",
+      "notice": "Wenn Sie Reihenfolge, Namen, genehmigende Personen oder Freischaltbedingungen ändern, werden die Genehmigungen der aktuellen Version zurückgesetzt. Wenn Sie Fälligkeitsdaten oder Neustart-Schalter ändern, bleiben die Entscheidungen erhalten.",
+      "reset_notice": "Diese Änderung setzt die bereits erteilten Genehmigungen der Version {number} zurück.",
+      "reset_title": "Genehmigungen der Version {number} zurücksetzen?",
+      "reset_description": "Die bereits getroffenen Entscheidungen zu dieser Version werden gelöscht und die Genehmigung beginnt von vorn. Ältere Versionen bleiben unverändert.",
+      "back": "Zurück",
+      "save_and_reset": "Speichern und Genehmigungen zurücksetzen",
+      "issues": {
+        "empty_workflow": "Der Workflow benötigt mindestens einen Schritt.",
+        "name_required": "Geben Sie dem Schritt einen Namen.",
+        "approver_required": "Wählen Sie, wer diesen Schritt genehmigt.",
+        "self_dependency": "Ein Schritt kann nicht auf seine eigene Genehmigung warten.",
+        "missing_dependency": "Der Schritt wartet auf einen Schritt, der nicht existiert.",
+        "cycle": "Die Freischaltbedingungen bilden einen Zyklus. Ändern Sie die Bedingungen oder die Reihenfolge der Schritte."
+      }
+    },
+    "history": {
+      "load_error": "Der Verlauf konnte nicht geladen werden.",
+      "empty": "Es ist noch nichts passiert.",
+      "created": "{actor} hat die Abnahme erstellt.",
+      "version_added": "{actor} hat Version {number} zur Genehmigung hinzugefügt ({kept} von {steps} Genehmigungen übernommen).",
+      "step_approved": "{actor} hat {step} in Version {number} genehmigt.",
+      "approved": "Version {number} ist genehmigt.",
+      "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
+      "workflow_changed": "{actor} hat den Workflow geändert.",
+      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt."
+    },
+    "toasts": {
+      "approved": "Genehmigt.",
+      "approve_failed": "Der Schritt konnte nicht genehmigt werden.",
+      "corrections_requested": "Korrekturen angefordert.",
+      "corrections_failed": "Korrekturen konnten nicht angefordert werden.",
+      "version_added": "Version zur Genehmigung hinzugefügt.",
+      "version_failed": "Die Datei wurde hochgeladen, konnte aber nicht zur Genehmigung gesendet werden.",
+      "workflow_saved": "Workflow gespeichert.",
+      "workflow_saved_reset": "Workflow gespeichert. Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "workflow_failed": "Der Workflow konnte nicht gespeichert werden."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} genehmigt",
+      "corrections_requested": "Korrekturen angefordert"
+    },
+    "errors": {
+      "not_an_approval": "Dieses Arbeitselement ist keine Abnahme.",
+      "forbidden": "Sie dürfen dieses Arbeitselement nicht ansehen.",
+      "not_found": "Nicht gefunden.",
+      "not_allowed": "Nur ein Verantwortlicher der Abnahme oder ein Projektadministrator kann das tun.",
+      "not_approver": "Nur die einem Schritt zugewiesene Person kann ihn genehmigen.",
+      "step_not_available": "Dieser Schritt kann noch nicht genehmigt werden.",
+      "review_blocked": "Es wurden Korrekturen angefordert. Fügen Sie zuerst eine korrigierte Version hinzu.",
+      "not_latest_version": "Genehmigungen sind nur für die neueste Version möglich.",
+      "no_version": "Fügen Sie zuerst eine Version der Datei hinzu.",
+      "comment_required": "Beschreiben Sie die Korrekturen oder fügen Sie zuerst eine Anmerkung zur Version hinzu.",
+      "comment_too_long": "Der Kommentar ist zu lang.",
+      "empty_workflow": "Der Workflow benötigt mindestens einen Schritt.",
+      "duplicate_step": "Die Schritte müssen verschieden sein.",
+      "invalid_unlock_mode": "Ungültige Freischaltregel.",
+      "missing_dependency": "Eine Freischaltbedingung verweist auf einen Schritt, der entfernt wurde.",
+      "self_dependency": "Ein Schritt kann nicht auf seine eigene Genehmigung warten.",
+      "cycle": "Die Freischaltbedingungen bilden einen Zyklus. Ändern Sie die Bedingungen oder die Reihenfolge der Schritte.",
+      "invalid_approver": "Eine genehmigende Person muss ein aktives Projektmitglied sein.",
+      "approver_required": "Jeder Schritt benötigt eine genehmigende Person.",
+      "name_required": "Jeder Schritt benötigt einen Namen.",
+      "name_too_long": "Ein Schrittname ist zu lang.",
+      "too_many_steps": "Ein Workflow hat höchstens 50 Schritte.",
+      "invalid_due_date": "Ein Fälligkeitsdatum ist ungültig.",
+      "other_work_item": "Die Datei gehört zu einem anderen Arbeitselement.",
+      "other_document": "Jede Version einer Abnahme muss eine Version derselben Datei sein.",
+      "state_group_missing": "Das Projekt hat keinen Status in der Gruppe, die die Abnahme benötigt. Fügen Sie in den Projekteinstellungen einen hinzu.",
+      "invalid_type": "Dieser Dateityp kann nicht hochgeladen werden.",
+      "invalid_size": "Die Datei ist leer oder ihre Größe ist ungültig.",
+      "file_too_large": "Die Datei ist größer als erlaubt.",
+      "type_changed": "Eine neue Version muss denselben Dateityp wie die erste haben.",
+      "changed_externally": "Die Datei wurde nach der letzten Version in SharePoint geändert.",
+      "name_taken": "In der Bibliothek existiert bereits eine Datei mit diesem Namen.",
+      "upload_incomplete": "Die Datei ist nicht vollständig im Speicher angekommen. Versuchen Sie es erneut.",
+      "size_mismatch": "Die gespeicherte Datei hat nicht die angekündigte Größe. Versuchen Sie es erneut.",
+      "upload_expired": "Der Upload hat zu lange gedauert. Versuchen Sie es erneut.",
+      "not_configured": "Der Dokumentspeicher ist nicht verfügbar.",
+      "throttled": "Der Speicher ist ausgelastet. Versuchen Sie es gleich erneut.",
+      "upload_unsupported": "Dieser Speicher kann keine Uploads aus dem Browser entgegennehmen.",
+      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden."
+    }
+  },
+  "document_upload": {
+    "failed": "Die Datei konnte nicht hochgeladen werden.",
+    "uploading": "Wird hochgeladen… {percent} %",
+    "checking": "Datei wird geprüft… {percent} %",
+    "finishing": "Wird abgeschlossen…"
   }
 }

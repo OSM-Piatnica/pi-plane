@@ -9,18 +9,15 @@
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // plane imports
-import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/components/popover";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { ControlLink } from "@plane/blocks/layout";
-import { useTranslation } from "@plane/i18n";
 import type { TTimelineColorBy } from "@plane/types";
 import { GANTT_TIMELINE_TYPE } from "@plane/types";
 import { findTotalDaysInRange, generateWorkItemLink } from "@plane/utils";
 // components
-import { getTimelineDatesText } from "@/components/gantt-chart/blocks/due-marker";
-import { SIDEBAR_WIDTH_VAR } from "@/components/gantt-chart/constants";
 import { isBlockRolledUp } from "@/components/gantt-chart/views/helpers";
 // helpers
+import { getGanttBlockShape } from "@/helpers/gantt-block.helper";
 import { isWorkItemCritical } from "@/helpers/schedule-analysis.helper";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -33,11 +30,10 @@ import { useScheduleAnalysis } from "@/hooks/use-schedule-analysis";
 import { useTimeLineChart } from "@/hooks/use-timeline-chart";
 import { IssueIdentifier } from "@/components/issues/issue-details/issue-identifier";
 import { ProcedureFormChip } from "@/components/issues/procedure-reference/form-chip";
-import { IssueStats } from "@/components/issues/issue-layouts/issue-stats";
 // local imports
-import { WorkItemPreviewCard } from "../../preview-card";
 import { getBlockViewDetails } from "../utils";
-import { GanttDateModeOverlays, useGanttDateModeOverlay } from "./date-mode-overlays";
+import { GanttBar, GanttPartialDateMarker } from "./block-parts";
+import { useGanttDateModeOverlay } from "./date-mode-overlays";
 import { GanttMilestoneMarker } from "./milestone-marker";
 import { useIssueGanttBarColor } from "./use-issue-gantt-bar-color";
 import { useMilestoneMarkerDates } from "./use-milestone-marker-dates";
@@ -66,7 +62,6 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
   const { handleRedirection } = useIssuePeekOverviewRedirection(isEpic);
   const { getBlockById } = useTimeLineChart(GANTT_TIMELINE_TYPE.ISSUE);
   const { isCriticalPathEnabled, scheduleAnalysis } = useScheduleAnalysis();
-  const { t } = useTranslation();
 
   // derived values
   const issueDetails = getIssueById(issueId);
@@ -89,9 +84,6 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
   // date mode and external wait (SPEC-03)
   const { hints: dateModeHints, dueWindowWidth } = useGanttDateModeOverlay(issueId, issueDetails);
 
-  const hasStart = !!issueDetails?.start_date;
-  const hasFinish = !!issueDetails?.finish_date;
-
   // a milestone is a point in the schedule: a diamond at its finish date, red when that is after its due date
   const milestoneDates = useMilestoneMarkerDates(workspaceSlug, issueDetails, isRolledUp);
   if (milestoneDates) {
@@ -107,111 +99,36 @@ export const IssueGanttBlock = observer(function IssueGanttBlock(props: TGanttBl
     );
   }
 
-  // only a start or only a finish: a labeled marker, never a bar with an invented end
-  if (hasStart !== hasFinish && !isRolledUp) {
+  const shape = getGanttBlockShape(
+    { startDate: issueDetails?.start_date, finishDate: issueDetails?.finish_date },
+    isRolledUp
+  );
+  if (shape === "partial-marker") {
     return (
-      <Tooltip
-        disabled={isMobile}
-        layout="stacked"
-        label={getTimelineDatesText(
-          {
-            start: issueDetails?.start_date,
-            finish: issueDetails?.finish_date,
-            due: issueDetails?.target_date,
-          },
-          t
-        )}
-      >
-        <div
-          id={`issue-${issueId}`}
-          className="relative flex h-full w-full cursor-pointer items-center justify-center"
-          // oxlint-disable-next-line prefer-tag-over-role -- the marker holds block content a <button> cannot contain
-          role="button"
-          tabIndex={0}
-          onClick={handleIssuePeekOverview}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") handleIssuePeekOverview();
-          }}
-        >
-          <div className="h-3.5 w-3.5 rotate-45 rounded-xs" style={{ backgroundColor: barColor }} />
-          <div
-            className={`absolute flex max-w-[260px] items-center gap-1 truncate text-13 whitespace-nowrap text-primary ${
-              hasStart ? "left-full pl-2" : "right-full pr-2"
-            }`}
-          >
-            <span className="rounded-sm bg-layer-1 px-1 text-11 font-medium text-secondary">
-              {hasStart ? t("issue.dates.timeline.start_only") : t("issue.dates.timeline.finish_only")}
-            </span>
-            <span className="truncate">{issueDetails?.name}</span>
-          </div>
-        </div>
-      </Tooltip>
+      <GanttPartialDateMarker
+        issueId={issueId}
+        issue={issueDetails}
+        color={barColor}
+        isMobile={isMobile}
+        onOpen={handleIssuePeekOverview}
+      />
     );
   }
 
   return (
-    <Popover>
-      <PopoverTrigger
-        openOnHover
-        delay={100}
-        render={
-          // react-doctor-disable-next-line click-events-have-key-events, no-static-element-interactions -- render target of PopoverTrigger, which supplies the interactive role, focus and keyboard handling
-          <div // oxlint-disable-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- same reason
-            id={`issue-${issueId}`}
-            className="space-between relative flex h-full w-full cursor-pointer items-center rounded-sm"
-            style={blockStyle}
-            onClick={handleIssuePeekOverview}
-          >
-            <div className="absolute top-0 left-0 h-full w-full bg-surface-1/50" />
-            {isRolledUp && (
-              // hatched like a rolled-up bar in project plans: the dates come from the work items below
-              <div
-                aria-hidden
-                title={t("timeline_rollup.rolled_up_bar")}
-                className="absolute top-0 left-0 h-full w-full rounded-sm border border-dashed border-strong"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(135deg, transparent 0 5px, rgba(128, 128, 128, 0.28) 5px 10px)",
-                }}
-              />
-            )}
-            <GanttDateModeOverlays hints={dateModeHints} dueWindowWidth={dueWindowWidth} />
-            {isCritical && (
-              // on the critical path: a delay of this work item moves the end of the project
-              <div
-                title={t("schedule_analysis.critical_bar")}
-                className="pointer-events-none absolute -inset-px rounded-sm border-2 border-danger-strong"
-                data-testid="gantt-critical-bar"
-              />
-            )}
-            <div
-              className="sticky w-auto flex-1 truncate overflow-hidden px-2.5 py-1 text-13 text-primary"
-              style={{ left: SIDEBAR_WIDTH_VAR }}
-            >
-              {issueDetails?.name}
-            </div>
-            {isEpic && (
-              <IssueStats
-                issueId={issueId}
-                className="sticky mx-2 w-auto flex-shrink-0 justify-end truncate overflow-hidden font-medium text-primary"
-                showProgressText={duration >= 2}
-              />
-            )}
-          </div>
-        }
-      />
-      <PopoverContent side="bottom" align="start" sideOffset={8}>
-        {issueDetails && issueDetails?.project_id && (
-          <WorkItemPreviewCard
-            projectId={issueDetails.project_id}
-            stateDetails={{
-              id: issueDetails.state_id ?? undefined,
-            }}
-            workItem={issueDetails}
-          />
-        )}
-      </PopoverContent>
-    </Popover>
+    <GanttBar
+      issueId={issueId}
+      issue={issueDetails}
+      blockStyle={blockStyle}
+      isEpic={isEpic}
+      isRolledUp={isRolledUp}
+      isCritical={isCritical}
+      dateModeHints={dateModeHints}
+      dueWindowWidth={dueWindowWidth}
+      durationDays={duration}
+      workspaceSlug={workspaceSlug}
+      onOpen={handleIssuePeekOverview}
+    />
   );
 });
 

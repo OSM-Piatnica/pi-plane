@@ -24,6 +24,8 @@ import {
 } from "@/components/workspace-notifications/notification-card/content";
 import { renderTaggedText } from "@/helpers/tagged-text";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
+// local imports
+import { getApprovalNotificationContent } from "./approval-content";
 
 // Types
 export type TNotificationFieldData = {
@@ -105,6 +107,8 @@ export const BASE_NOTIFICATION_CONTENT_MAP: TNotificationContentMap = {
     action: t("notification.content.mentioned_you"),
     value: null,
   }),
+  // events of an acceptance (C5): the verb is the event, the value the version number, or the step for step events
+  approval: getApprovalNotificationContent,
   description: ({ newValue, t }) => ({
     action: t("notification.content.description_updated"),
     value: stripAndTruncateHTML(newValue || "", 55),

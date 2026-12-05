@@ -14,7 +14,6 @@ import { ContentWrapper } from "@/components/core/content-wrapper";
 import { LiteBoard } from "@/components/lite/board";
 import { LiteCalendarStrip } from "@/components/lite/calendar-strip";
 import { LitePageHeader } from "@/components/lite/page-header";
-import { LitePeekOverview } from "@/components/lite/peek-overview";
 import { LiteQuickAdd } from "@/components/lite/quick-add";
 import { toLiteDay } from "@/helpers/lite-board";
 import { useLite } from "@/hooks/store/use-lite";
@@ -67,7 +66,6 @@ function LiteBoardPage() {
           {body()}
         </div>
       </ContentWrapper>
-      <LitePeekOverview onClose={refresh} />
     </>
   );
 }

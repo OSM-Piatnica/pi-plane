@@ -329,7 +329,9 @@
     "select_placeholder": "类型",
     "system_managed": {
       "change_refused": "此工作项类型由系统管理。工作项不能切换为此类型，也不能从此类型切换为其他类型。",
-      "tooltip": "此类型由系统设置，无法更改。"
+      "tooltip": "此类型由系统设置，无法更改。",
+      "state_refused": "验收会变更此工作项的状态。无法手动更改。",
+      "review_refused": "评审工作项是作为验收的一个步骤创建的。无法手动创建。"
     }
   },
   "workspace_features": {
@@ -1259,6 +1261,32 @@
     "calendar": {
       "title": "未来两周",
       "day_label": "{date}：{count, plural, one {# 个工作项到期} other {# 个工作项到期}}"
+    },
+    "detail": {
+      "open_in_projects": "在项目中打开",
+      "unavailable_title": "此工作项不可用",
+      "unavailable_description": "它不存在，或您无权查看。",
+      "assign_to_me": "分配给我",
+      "checklist_progress": "已完成 {done}/{total}",
+      "approval_note": "此工作项是一项验收。其版本、步骤和历史记录在项目应用中。",
+      "review": {
+        "title": "审核决定",
+        "status": {
+          "locked": "正在等待前面的步骤",
+          "paused": "已暂停：已请求修改",
+          "available": "可以做决定",
+          "approved": "已批准"
+        },
+        "approver": "批准人：{name}",
+        "acceptance": "所属验收",
+        "decided": "{name} 于 {date} 批准",
+        "request_corrections": "请求修改",
+        "comment_label": "需要修改什么？（必填）",
+        "approved_toast": "已批准。",
+        "corrections_toast": "已请求修改。",
+        "error": "无法保存决定。",
+        "load_error": "无法加载验收。"
+      }
     }
   },
   "workspace_default_apps": {
@@ -1270,5 +1298,189 @@
       "member": "成员"
     },
     "title": "按角色设置默认应用"
+  },
+  "approval": {
+    "title": "验收",
+    "configure_workflow": "配置工作流",
+    "tabs": {
+      "approval": "审批"
+    },
+    "add_version": "添加版本",
+    "choose_approval": "选择审批",
+    "request_corrections": "请求修改",
+    "versions": "版本",
+    "steps": "审批步骤",
+    "steps_of_version": "版本 {number} 的审批步骤",
+    "older_version_note": "旧版本：其步骤和决定将保持原样，无法更改。审批适用于最新版本。",
+    "all_steps_required": "所有步骤均为必需，包括始终可用的步骤。",
+    "load_error": "无法加载验收。",
+    "state_managed": "验收会变更此工作项的状态。",
+    "approved_count": "已批准 {approved} / {total}",
+    "version_number": "版本 {number}",
+    "show_steps": "显示步骤",
+    "open_version": "打开",
+    "version_state": {
+      "approved": "已批准",
+      "corrections": "已请求修改",
+      "in_approval": "审批中",
+      "older": "旧版本"
+    },
+    "status": {
+      "preparation": "准备中",
+      "in_approval": "审批中",
+      "corrections_requested": "已请求修改",
+      "approved": "已批准"
+    },
+    "banner": {
+      "preparation": "添加文件的第一个版本以开始审批。",
+      "corrections_requested": "已请求修改。请添加新版本以继续审批。",
+      "approved": "所有步骤均已批准此版本。"
+    },
+    "unlock": {
+      "always": "始终可用",
+      "sequential": "在所有前面的步骤之后",
+      "from_start": "从一开始，无条件",
+      "after": "在以下步骤之后：{steps}"
+    },
+    "removed_step": "已移除的步骤",
+    "step_state": {
+      "available": "可审批",
+      "incomplete": "未完成",
+      "paused": "需要修改后的版本",
+      "waiting_for": "等待：{steps}"
+    },
+    "due_on": "截止 {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "沿用自版本 {version}",
+    "restart_on": "↻ 新版本后重新开始",
+    "restart_off": "保留其审批",
+    "approve_step": "批准：{name}",
+    "corrections": {
+      "title": "对版本 {number} 的修改",
+      "description": "在添加新版本之前，所有审批都将暂停。",
+      "label": "请描述需要的更改",
+      "placeholder": "例如：修改文字或更正刀版线……",
+      "comment_required": "评论为必填项。",
+      "open_remarks": "此版本上未处理的备注将作为理由：{count} 条。评论为可选项。",
+      "submit": "请求修改"
+    },
+    "choose": {
+      "title": "选择审批",
+      "none": "目前没有可供您批准的步骤。"
+    },
+    "editor": {
+      "title": "审批工作流",
+      "description": "设置人员、截止日期和解锁条件。条件相同的步骤可以并行审批。所有步骤均为完成审批所必需。",
+      "restart_all": "新版本会重新开始所有审批",
+      "restart_all_hint": "为某个步骤关闭此项，可保留其之前已完成的审批。",
+      "step_number": "步骤 {number}",
+      "move_up": "将步骤 {number} 上移",
+      "move_down": "将步骤 {number} 下移",
+      "remove_step": "移除步骤 {number}",
+      "remove_blocked": "请先从以下步骤中移除对此步骤的依赖：{steps}。",
+      "unnamed_step": "未命名的步骤",
+      "name": "步骤名称",
+      "name_placeholder": "例如：内容、品牌、印前",
+      "approver": "审批人",
+      "approver_placeholder": "选择人员",
+      "no_due_date": "无截止日期",
+      "unlock": "解锁",
+      "unlock_sequential": "在所有前面的步骤之后",
+      "unlock_custom": "在所选步骤之后 / 并行",
+      "unlock_always": "始终可用",
+      "prerequisites": "步骤 {number} 所需的审批",
+      "prerequisites_hint": "请选择所有条件。若不选择，该步骤从一开始即可用。",
+      "no_other_steps": "添加其他步骤以设置条件。",
+      "restart_step": "新版本后重新开始",
+      "restart_step_aria": "步骤 {number} 会在新版本后重新开始",
+      "add_step": "添加步骤",
+      "notice": "更改顺序、名称、审批人或解锁条件会重置当前版本的审批。更改截止日期或重新开始开关则会保留已有决定。",
+      "reset_notice": "此更改将重置版本 {number} 上已作出的审批。",
+      "reset_title": "重置版本 {number} 的审批？",
+      "reset_description": "此版本上已作出的决定将被清除，其审批将重新开始。旧版本不会更改。",
+      "back": "返回",
+      "save_and_reset": "保存并重置审批",
+      "issues": {
+        "empty_workflow": "工作流至少需要一个步骤。",
+        "name_required": "请为步骤命名。",
+        "approver_required": "请选择此步骤的审批人。",
+        "self_dependency": "步骤不能等待其自身的审批。",
+        "missing_dependency": "该步骤正在等待一个不存在的步骤。",
+        "cycle": "解锁条件形成了循环。请更改条件或步骤顺序。"
+      }
+    },
+    "history": {
+      "load_error": "无法加载历史。",
+      "empty": "尚无任何记录。",
+      "created": "{actor} 创建了验收。",
+      "version_added": "{actor} 添加了版本 {number} 以供审批（保留了 {steps} 项审批中的 {kept} 项）。",
+      "step_approved": "{actor} 在版本 {number} 上批准了 {step}。",
+      "approved": "版本 {number} 已批准。",
+      "corrections_requested": "{actor} 请求修改版本 {number}。",
+      "workflow_changed": "{actor} 更改了工作流。",
+      "approvals_reset": "版本 {number} 的审批已重置。"
+    },
+    "toasts": {
+      "approved": "已批准。",
+      "approve_failed": "无法批准该步骤。",
+      "corrections_requested": "已请求修改。",
+      "corrections_failed": "无法请求修改。",
+      "version_added": "已添加版本以供审批。",
+      "version_failed": "文件已上传，但无法发送审批。",
+      "workflow_saved": "工作流已保存。",
+      "workflow_saved_reset": "工作流已保存。版本 {number} 的审批已重置。",
+      "workflow_failed": "无法保存工作流。"
+    },
+    "bar": {
+      "progress": "v{version} · 已批准 {approved}/{total}",
+      "corrections_requested": "已请求修改"
+    },
+    "errors": {
+      "not_an_approval": "此工作项不是验收。",
+      "forbidden": "您无权查看此工作项。",
+      "not_found": "未找到。",
+      "not_allowed": "只有验收的所有者或项目管理员可以执行此操作。",
+      "not_approver": "只有分配给步骤的人员才能批准该步骤。",
+      "step_not_available": "此步骤尚无法批准。",
+      "review_blocked": "已请求修改。请先添加修改后的版本。",
+      "not_latest_version": "只能对最新版本进行审批。",
+      "no_version": "请先添加文件的版本。",
+      "comment_required": "请描述修改内容，或先在该版本上添加备注。",
+      "comment_too_long": "评论过长。",
+      "empty_workflow": "工作流至少需要一个步骤。",
+      "duplicate_step": "步骤不能重复。",
+      "invalid_unlock_mode": "解锁规则无效。",
+      "missing_dependency": "某个解锁条件指向了已被移除的步骤。",
+      "self_dependency": "步骤不能等待其自身的审批。",
+      "cycle": "解锁条件形成了循环。请更改条件或步骤顺序。",
+      "invalid_approver": "审批人必须是项目的活跃成员。",
+      "approver_required": "每个步骤都需要审批人。",
+      "name_required": "每个步骤都需要名称。",
+      "name_too_long": "步骤名称过长。",
+      "too_many_steps": "一个工作流最多有 50 个步骤。",
+      "invalid_due_date": "截止日期无效。",
+      "other_work_item": "该文件属于另一个工作项。",
+      "other_document": "验收的每个版本都必须是同一文件的版本。",
+      "state_group_missing": "项目中没有验收所需分组的状态。请在项目设置中添加。",
+      "invalid_type": "无法上传此类型的文件。",
+      "invalid_size": "文件为空或其大小无效。",
+      "file_too_large": "文件超出允许的大小。",
+      "type_changed": "新版本必须与第一个版本为同一类型的文件。",
+      "changed_externally": "上一个版本之后，文件已在 SharePoint 中被更改。",
+      "name_taken": "文件库中已存在同名文件。",
+      "upload_incomplete": "文件尚未完整到达存储。请重试。",
+      "size_mismatch": "已存储文件的大小与声明的大小不符。请重试。",
+      "upload_expired": "上传耗时过长。请重试。",
+      "not_configured": "文档存储不可用。",
+      "throttled": "存储正忙。请稍后重试。",
+      "upload_unsupported": "此存储不支持从浏览器上传。",
+      "upload_failed": "无法将文件发送到存储。"
+    }
+  },
+  "document_upload": {
+    "failed": "无法上传文件。",
+    "uploading": "正在上传…{percent}%",
+    "checking": "正在检查文件…{percent}%",
+    "finishing": "即将完成…"
   }
 }

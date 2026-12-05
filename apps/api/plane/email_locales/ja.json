@@ -177,5 +177,13 @@
     "message": "メッセージ:",
     "reply": "このメールに返信すると、{sender} さんに直接返信できます。",
     "note": "注: このメールは、あなたがこのワークスペースの管理者であるため、<span>{email}</span> に送信されました。"
+  },
+  "approval_updates": {
+    "title": "承認",
+    "version_added": "<strong>{actor}</strong> がバージョン {version} を承認に追加しました。",
+    "step_unlocked": "あなたの承認ステップ <strong>{step}</strong> が利用可能になりました(バージョン {version})。",
+    "step_approved": "<strong>{actor}</strong> がバージョン {version} のステップ <strong>{step}</strong> を承認しました。",
+    "corrections_requested": "<strong>{actor}</strong> がバージョン {version} の修正を依頼しました。",
+    "approved": "<strong>{actor}</strong> がバージョン {version} を承認しました。すべてのステップが承認済みです。"
   }
 }

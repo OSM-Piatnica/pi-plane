@@ -99,7 +99,12 @@
       "blocked_by_added": "heeft dit werkitem gemarkeerd als geblokkeerd door <value/>",
       "blocked_by_removed": "heeft de relatie ‘geblokkeerd door’ verwijderd",
       "generic_updated": "heeft het werkitem bijgewerkt",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "heeft versie <value/> ter goedkeuring toegevoegd",
+      "approval_step_unlocked": "heeft uw goedkeuringsstap <value/> beschikbaar gemaakt",
+      "approval_step_approved": "heeft de stap <value/> goedgekeurd",
+      "approval_corrections_requested": "heeft correcties gevraagd voor versie <value/>",
+      "approval_approved": "heeft versie <value/> goedgekeurd"
     },
     "access_request": {
       "approved": "heeft uw verzoek om lid te worden van <value/> goedgekeurd",
