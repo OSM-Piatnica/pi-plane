@@ -6,7 +6,8 @@
 
 ``GET /api/public/assets/v2/anchor/<anchor>/<asset>/`` is open to everyone. It serves the images of work item
 descriptions the public lists contain and of EXTERNAL comments; the images of Internal comments, of drafts and
-archived work items, and uploads that belong to no comment yet are not public.
+archived work items are not public, and an upload not bound to a work item or comment yet is for its uploader only.
+Only a project board serves assets.
 """
 
 from datetime import date
@@ -130,3 +131,30 @@ class TestSpaceAssetVisibility:
         )
         asset.save(created_by_id=shared["owner"].id)
         assert get(shared, asset).status_code == status.HTTP_404_NOT_FOUND
+
+    def test_unbound_description_image_is_for_its_uploader_only(self, shared):
+        asset = make_asset(shared, FileAsset.EntityTypeContext.ISSUE_DESCRIPTION)
+        assert get(shared, asset).status_code == status.HTTP_404_NOT_FOUND
+        uploader = APIClient()
+        uploader.force_authenticate(user=shared["owner"])
+        assert get(shared, asset, uploader).status_code == status.HTTP_302_FOUND
+
+    def test_board_that_is_not_a_project_serves_nothing(self, shared):
+        asset = make_asset(shared, FileAsset.EntityTypeContext.ISSUE_DESCRIPTION, issue=make_issue(shared))
+        DeployBoard.objects.filter(pk=shared["board"].pk).update(entity_name="page")
+        assert get(shared, asset).status_code == status.HTTP_404_NOT_FOUND
+
+    def test_board_that_is_not_a_project_takes_no_upload_or_update(self, shared):
+        DeployBoard.objects.filter(pk=shared["board"].pk).update(entity_name="page", is_comments_enabled=True)
+        client = APIClient()
+        client.force_authenticate(user=shared["owner"])
+        anchor = shared["board"].anchor
+        post = client.post(
+            f"/api/public/assets/v2/anchor/{anchor}/",
+            {"name": "a.png", "type": "image/png", "size": 10, "entity_type": "COMMENT_DESCRIPTION"},
+            format="json",
+        )
+        assert post.status_code == status.HTTP_404_NOT_FOUND
+        asset = make_asset(shared, FileAsset.EntityTypeContext.COMMENT_DESCRIPTION)
+        patch = client.patch(ASSET_URL.format(anchor=anchor, pk=asset.id), {"attributes": {}}, format="json")
+        assert patch.status_code == status.HTTP_404_NOT_FOUND
