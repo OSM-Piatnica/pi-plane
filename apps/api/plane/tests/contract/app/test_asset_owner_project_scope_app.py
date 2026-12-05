@@ -121,7 +121,7 @@ class TestDraftAssets:
 @pytest.mark.django_db
 class TestForwardFix:
     def test_workspace_post_records_project(self, session_client, workspace, foreign_issue, project):
-        with mock.patch("plane.app.views.asset.v2.S3Storage") as storage:
+        with mock.patch("plane.app.views.asset.v2.get_storage") as storage:
             storage.return_value.generate_presigned_post.return_value = {"url": "u", "fields": {}}
             response = session_client.post(
                 f"/api/assets/v2/workspaces/{workspace.slug}/",
@@ -148,7 +148,7 @@ class TestReviewFollowUps:
         # A newer link to a project the uploader does not belong to must not be recorded
         other = Project.objects.create(name="Other", identifier="OT", workspace=workspace, created_by=create_user)
         ProjectPage.objects.create(workspace=workspace, project=other, page=page)
-        with mock.patch("plane.app.views.asset.v2.S3Storage") as storage:
+        with mock.patch("plane.app.views.asset.v2.get_storage") as storage:
             storage.return_value.generate_presigned_post.return_value = {"url": "u", "fields": {}}
             response = session_client.post(
                 f"/api/assets/v2/workspaces/{workspace.slug}/",
