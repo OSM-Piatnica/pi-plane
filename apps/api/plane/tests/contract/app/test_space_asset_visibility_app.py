@@ -6,7 +6,8 @@
 
 ``GET /api/public/assets/v2/anchor/<anchor>/<asset>/`` is open to everyone. It serves the images of work item
 descriptions the public lists contain and of EXTERNAL comments; the images of Internal comments, of drafts and
-archived work items, and uploads not bound to a work item or comment yet are for their uploader only. Only a project board serves assets.
+archived work items are not public, and an upload not bound to a work item or comment yet is for its uploader only.
+Only a project board serves assets.
 """
 
 from datetime import date
