@@ -1004,6 +1004,30 @@
       "rolled_up_bar": "Część dat pochodzi z wierszy poniżej",
       "expand": "Rozwiń {name}",
       "collapse": "Zwiń {name}"
+    },
+    "metric": {
+      "title": "Wskaźnik docelowy",
+      "add": "Dodaj wskaźnik docelowy",
+      "edit": "Edytuj",
+      "remove": "Usuń wskaźnik",
+      "name": "Nazwa wskaźnika",
+      "name_placeholder": "Na przykład: przychód z nowych opakowań",
+      "unit": "Jednostka",
+      "start": "Wartość początkowa",
+      "target": "Wartość docelowa",
+      "current": "Wartość bieżąca",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "invalid_number": "Wpisz same liczby. Przecinek lub kropka oddziela część dziesiętną.",
+      "name_required": "Wskaźnik z wartościami musi mieć nazwę.",
+      "no_figure": "Wpisz wartość początkową, docelową i bieżącą, aby zobaczyć postęp.",
+      "reached": "Cel osiągnięty",
+      "goes_down": "Wartość docelowa jest niższa od początkowej: wartość powinna spadać.",
+      "percent": "{percentage}% drogi do celu",
+      "range": "Od {start} do {target}",
+      "empty": "Brak wskaźnika docelowego. Dodaj go, aby obok postępu prac śledzić wielkość, na przykład przychód.",
+      "list_tooltip": "{name}: {percentage}% drogi do celu",
+      "update_value": "Nowa wartość: {name}"
     }
   },
   "raci": {

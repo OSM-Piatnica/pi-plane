@@ -990,6 +990,30 @@
       "rolled_up_bar": "Algunas fechas proceden de las filas inferiores",
       "expand": "Expandir {name}",
       "collapse": "Contraer {name}"
+    },
+    "metric": {
+      "title": "Métrica objetivo",
+      "add": "Añadir métrica objetivo",
+      "edit": "Editar",
+      "remove": "Quitar la métrica",
+      "name": "Nombre de la métrica",
+      "name_placeholder": "Por ejemplo: ingresos de los nuevos envases",
+      "unit": "Unidad",
+      "start": "Valor inicial",
+      "target": "Valor objetivo",
+      "current": "Valor actual",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "invalid_number": "Introduzca solo números. Un punto o una coma marca los decimales.",
+      "name_required": "Una métrica con valores necesita un nombre.",
+      "no_figure": "Introduzca los valores inicial, objetivo y actual para ver el progreso.",
+      "reached": "Objetivo alcanzado",
+      "goes_down": "El objetivo es inferior al valor inicial: el valor debe bajar.",
+      "percent": "{percentage} % del camino hacia el objetivo",
+      "range": "De {start} a {target}",
+      "empty": "Sin métrica objetivo. Añada una para seguir una cifra, como los ingresos, junto al progreso del trabajo.",
+      "list_tooltip": "{name}: {percentage} % del camino hacia el objetivo",
+      "update_value": "Nuevo valor de {name}"
     }
   },
   "raci": {

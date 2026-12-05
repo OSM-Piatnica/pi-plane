@@ -16,7 +16,12 @@ import { getDate, renderFormattedPayloadDate } from "@plane/utils";
 import { ListItem } from "@/components/core/list";
 import { DateRangeSelect } from "@/components/dropdowns/date-select";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
-import { getInitiativeErrorMessage, getInitiativeProgressPercentage } from "@/helpers/initiatives";
+import {
+  getInitiativeErrorMessage,
+  getInitiativeProgressPercentage,
+  getMetricPercentage,
+  hasMetricProgress,
+} from "@/helpers/initiatives";
 import { useInitiative } from "@/hooks/store/use-initiative";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useStartOfTheWeek } from "@/hooks/use-start-of-the-week";
@@ -69,6 +74,18 @@ const InitiativeListRow = observer(function InitiativeListRow(props: TRowProps) 
       }
       actionableItems={
         <>
+          {hasMetricProgress(initiative) && (
+            <Tooltip
+              label={t("initiatives.metric.list_tooltip", {
+                name: initiative.metric_name,
+                percentage: getMetricPercentage(initiative) ?? 0,
+              })}
+            >
+              <span className="max-w-40 truncate rounded-sm border-[0.5px] border-strong px-1.5 text-11 text-tertiary">
+                {`${initiative.metric_name}: ${getMetricPercentage(initiative) ?? 0}%`}
+              </span>
+            </Tooltip>
+          )}
           <InitiativeHealthBadge health={initiative.health} />
           <DateRangeSelect
             variant="select-ghost-md"

@@ -990,6 +990,30 @@
       "rolled_up_bar": "Unele date provin din rândurile de mai jos",
       "expand": "Extinde {name}",
       "collapse": "Restrânge {name}"
+    },
+    "metric": {
+      "title": "Indicator țintă",
+      "add": "Adăugați un indicator țintă",
+      "edit": "Editați",
+      "remove": "Eliminați indicatorul",
+      "name": "Numele indicatorului",
+      "name_placeholder": "De exemplu: venituri din ambalajele noi",
+      "unit": "Unitate",
+      "start": "Valoare inițială",
+      "target": "Valoare țintă",
+      "current": "Valoare curentă",
+      "save": "Salvați",
+      "cancel": "Anulați",
+      "invalid_number": "Introduceți doar numere. Un punct sau o virgulă marchează zecimalele.",
+      "name_required": "Un indicator cu valori trebuie să aibă un nume.",
+      "no_figure": "Introduceți valoarea inițială, cea țintă și cea curentă pentru a vedea progresul.",
+      "reached": "Țintă atinsă",
+      "goes_down": "Ținta este sub valoarea inițială: valoarea trebuie să scadă.",
+      "percent": "{percentage}% din drumul spre țintă",
+      "range": "De la {start} la {target}",
+      "empty": "Niciun indicator țintă. Adăugați unul pentru a urmări o valoare, de exemplu veniturile, lângă progresul lucrărilor.",
+      "list_tooltip": "{name}: {percentage}% din drumul spre țintă",
+      "update_value": "Valoare nouă pentru {name}"
     }
   },
   "raci": {

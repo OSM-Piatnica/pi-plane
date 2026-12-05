@@ -990,6 +990,30 @@
       "rolled_up_bar": "部分日期取自下方的行",
       "expand": "展开 {name}",
       "collapse": "折叠 {name}"
+    },
+    "metric": {
+      "title": "目标指标",
+      "add": "添加目标指标",
+      "edit": "编辑",
+      "remove": "移除指标",
+      "name": "指标名称",
+      "name_placeholder": "例如：新包装的收入",
+      "unit": "单位",
+      "start": "起始值",
+      "target": "目标值",
+      "current": "当前值",
+      "save": "保存",
+      "cancel": "取消",
+      "invalid_number": "请只输入数字。小数点可用句点或逗号。",
+      "name_required": "带有数值的指标需要名称。",
+      "no_figure": "输入起始值、目标值和当前值即可查看进度。",
+      "reached": "已达成目标",
+      "goes_down": "目标值低于起始值：该值应当下降。",
+      "percent": "已完成目标的 {percentage}%",
+      "range": "从 {start} 到 {target}",
+      "empty": "暂无目标指标。添加后，可在工作进度旁跟踪收入等数字。",
+      "list_tooltip": "{name}：已完成目标的 {percentage}%",
+      "update_value": "{name} 的新值"
     }
   },
   "raci": {

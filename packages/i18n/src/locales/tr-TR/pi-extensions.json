@@ -990,6 +990,30 @@
       "rolled_up_bar": "Bazı tarihler aşağıdaki satırlardan alınır",
       "expand": "{name} öğesini genişlet",
       "collapse": "{name} öğesini daralt"
+    },
+    "metric": {
+      "title": "Hedef metrik",
+      "add": "Hedef metrik ekle",
+      "edit": "Düzenle",
+      "remove": "Metriği kaldır",
+      "name": "Metrik adı",
+      "name_placeholder": "Örneğin: yeni ambalajlardan gelen gelir",
+      "unit": "Birim",
+      "start": "Başlangıç değeri",
+      "target": "Hedef değer",
+      "current": "Güncel değer",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "invalid_number": "Yalnızca sayı girin. Ondalık basamakları nokta veya virgül ayırır.",
+      "name_required": "Değerleri olan bir metriğin adı olmalıdır.",
+      "no_figure": "İlerlemeyi görmek için başlangıç, hedef ve güncel değerleri girin.",
+      "reached": "Hedefe ulaşıldı",
+      "goes_down": "Hedef başlangıç değerinin altında: değerin düşmesi gerekir.",
+      "percent": "Hedefe giden yolun %{percentage}’i",
+      "range": "{start} değerinden {target} değerine",
+      "empty": "Hedef metrik yok. İş ilerlemesinin yanında gelir gibi bir değeri izlemek için ekleyin.",
+      "list_tooltip": "{name}: hedefe giden yolun %{percentage}’i",
+      "update_value": "{name} için yeni değer"
     }
   },
   "raci": {

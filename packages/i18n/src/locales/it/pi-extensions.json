@@ -990,6 +990,30 @@
       "rolled_up_bar": "Alcune date provengono dalle righe sottostanti",
       "expand": "Espandi {name}",
       "collapse": "Comprimi {name}"
+    },
+    "metric": {
+      "title": "Metrica obiettivo",
+      "add": "Aggiungi metrica obiettivo",
+      "edit": "Modifica",
+      "remove": "Rimuovi la metrica",
+      "name": "Nome della metrica",
+      "name_placeholder": "Ad esempio: ricavi dai nuovi imballaggi",
+      "unit": "Unità",
+      "start": "Valore iniziale",
+      "target": "Valore obiettivo",
+      "current": "Valore attuale",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "invalid_number": "Inserisca solo numeri. Un punto o una virgola indica i decimali.",
+      "name_required": "Una metrica con valori deve avere un nome.",
+      "no_figure": "Inserisca i valori iniziale, obiettivo e attuale per vedere l’avanzamento.",
+      "reached": "Obiettivo raggiunto",
+      "goes_down": "L’obiettivo è inferiore al valore iniziale: il valore deve diminuire.",
+      "percent": "{percentage}% del percorso verso l’obiettivo",
+      "range": "Da {start} a {target}",
+      "empty": "Nessuna metrica obiettivo. Ne aggiunga una per seguire una cifra, come i ricavi, accanto all’avanzamento del lavoro.",
+      "list_tooltip": "{name}: {percentage}% del percorso verso l’obiettivo",
+      "update_value": "Nuovo valore di {name}"
     }
   },
   "raci": {

@@ -990,6 +990,30 @@
       "rolled_up_bar": "Algumas datas vêm das linhas abaixo",
       "expand": "Expandir {name}",
       "collapse": "Recolher {name}"
+    },
+    "metric": {
+      "title": "Métrica alvo",
+      "add": "Adicionar métrica alvo",
+      "edit": "Editar",
+      "remove": "Remover métrica",
+      "name": "Nome da métrica",
+      "name_placeholder": "Por exemplo: receita das novas embalagens",
+      "unit": "Unidade",
+      "start": "Valor inicial",
+      "target": "Valor alvo",
+      "current": "Valor atual",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "invalid_number": "Introduza apenas números. Um ponto ou uma vírgula indica as casas decimais.",
+      "name_required": "Uma métrica com valores precisa de um nome.",
+      "no_figure": "Introduza os valores inicial, alvo e atual para ver o progresso.",
+      "reached": "Alvo atingido",
+      "goes_down": "O alvo é inferior ao valor inicial: o valor deve diminuir.",
+      "percent": "{percentage}% do caminho até ao alvo",
+      "range": "De {start} a {target}",
+      "empty": "Sem métrica alvo. Adicione uma para acompanhar um valor, como a receita, ao lado do progresso do trabalho.",
+      "list_tooltip": "{name}: {percentage}% do caminho até ao alvo",
+      "update_value": "Novo valor de {name}"
     }
   },
   "raci": {

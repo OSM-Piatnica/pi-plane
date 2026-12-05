@@ -23,6 +23,16 @@ export type TInitiativeProgress = {
   cancelled: number;
 };
 
+/**
+ * How far the target metric has travelled from its start to its target, or null while a value is empty.
+ * Apart from the work progress. `direction` is `down` when the target is below the start, `flat` when equal.
+ */
+export type TInitiativeMetricProgress = {
+  percent: number;
+  reached: boolean;
+  direction: "up" | "down" | "flat";
+};
+
 /** A goal or an initiative as the API returns it, with what the person may see of its links and progress */
 export type TInitiative = {
   id: string;
@@ -41,6 +51,13 @@ export type TInitiative = {
   logo_props: Record<string, unknown>;
   color: string;
   sort_order: number;
+  /** An optional target metric (empty name = none). The values are entered by hand and can have decimals */
+  metric_name: string;
+  metric_unit: string;
+  metric_start: number | null;
+  metric_target: number | null;
+  metric_current: number | null;
+  metric_progress: TInitiativeMetricProgress | null;
   created_at: string;
   updated_at: string;
   created_by: string | null;
@@ -72,6 +89,11 @@ export type TInitiativeFormData = Partial<
     | "status"
     | "logo_props"
     | "color"
+    | "metric_name"
+    | "metric_unit"
+    | "metric_start"
+    | "metric_target"
+    | "metric_current"
   >
 >;
 
@@ -83,6 +105,8 @@ export type TInitiativeUpdate = {
   author_detail?: IUserLite;
   health: TInitiativeHealth;
   text: string;
+  /** The value of the target metric this update carried; it became the current value */
+  metric_value: number | null;
   created_at: string;
 };
 

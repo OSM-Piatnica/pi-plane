@@ -1083,3 +1083,154 @@ class TestInitiativeDescriptionImages:
         response = self._upload(_as(_person(workspace, "guest", GUEST)))
 
         assert response.status_code == 403
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestInitiativeTargetMetric:
+    METRIC = {
+        "metric_name": "Revenue from new packaging",
+        "metric_unit": "PLN",
+        "metric_start": 100,
+        "metric_target": 200,
+    }
+
+    def test_a_goal_has_no_metric_until_one_is_set(self, session_client, workspace):
+        goal = _create(session_client, kind="goal").data
+
+        assert goal["metric_name"] == "" and goal["metric_unit"] == ""
+        assert goal["metric_start"] is None and goal["metric_target"] is None and goal["metric_current"] is None
+        assert goal["metric_progress"] is None
+
+    def test_a_metric_is_set_with_decimals_and_its_progress_is_apart_from_the_work_progress(
+        self, session_client, workspace
+    ):
+        created = _create(session_client, kind="goal", **self.METRIC, metric_current="125.5")
+
+        assert created.status_code == 201, created.data
+        assert created.data["metric_name"] == "Revenue from new packaging"
+        assert created.data["metric_current"] == 125.5
+        assert created.data["metric_progress"] == {"percent": 25.5, "reached": False, "direction": "up"}
+        assert created.data["progress"]["total_issues"] == 0
+
+    def test_an_initiative_can_have_a_metric_too(self, session_client, workspace):
+        created = _create(session_client, **self.METRIC, metric_current=150)
+
+        assert created.status_code == 201
+        assert created.data["metric_progress"]["percent"] == 50.0
+
+    def test_a_target_below_the_start_is_a_metric_that_goes_down(self, session_client, workspace):
+        goal = _create(
+            session_client,
+            kind="goal",
+            metric_name="Complaints",
+            metric_start=10,
+            metric_target=2,
+            metric_current=6,
+        ).data
+
+        assert goal["metric_progress"] == {"percent": 50.0, "reached": False, "direction": "down"}
+
+    def test_equal_start_and_target_are_accepted(self, session_client, workspace):
+        goal = _create(
+            session_client, kind="goal", metric_name="Share", metric_start=5, metric_target=5, metric_current=5
+        ).data
+
+        assert goal["metric_progress"] == {"percent": 100.0, "reached": True, "direction": "flat"}
+
+    def test_the_current_value_is_changed_and_cleared_with_a_patch(self, session_client, workspace):
+        goal = _create(session_client, kind="goal", **self.METRIC).data
+        url = _url(goal["id"])
+
+        changed = session_client.patch(url, {"metric_current": 130}, format="json")
+        cleared = session_client.patch(url, {"metric_current": None}, format="json")
+
+        assert changed.status_code == 200 and changed.data["metric_progress"]["percent"] == 30.0
+        assert cleared.status_code == 200
+        assert cleared.data["metric_current"] is None and cleared.data["metric_progress"] is None
+        assert cleared.data["metric_name"] == "Revenue from new packaging"
+
+    def test_the_whole_metric_can_be_removed(self, session_client, workspace):
+        goal = _create(session_client, kind="goal", **self.METRIC, metric_current=150).data
+
+        removed = session_client.patch(
+            _url(goal["id"]),
+            {
+                "metric_name": "",
+                "metric_unit": "",
+                "metric_start": None,
+                "metric_target": None,
+                "metric_current": None,
+            },
+            format="json",
+        )
+
+        assert removed.status_code == 200, removed.data
+        assert removed.data["metric_name"] == "" and removed.data["metric_progress"] is None
+
+    def test_values_need_a_name(self, session_client, workspace):
+        assert _create(session_client, kind="goal", metric_start=1, metric_target=2).status_code == 400
+        goal = _create(session_client, kind="goal", **self.METRIC).data
+
+        assert session_client.patch(_url(goal["id"]), {"metric_name": "  "}, format="json").status_code == 400
+        assert Initiative.objects.get(pk=goal["id"]).metric_name == "Revenue from new packaging"
+
+    def test_a_name_alone_is_a_metric_without_a_figure(self, session_client, workspace):
+        goal = _create(session_client, kind="goal", metric_name="Customer satisfaction").data
+
+        assert goal["metric_name"] == "Customer satisfaction"
+        assert goal["metric_progress"] is None
+
+    def test_values_must_be_numbers_that_fit(self, session_client, workspace):
+        assert _create(session_client, metric_name="X", metric_start="a lot").status_code == 400
+        assert _create(session_client, metric_name="X", metric_target="1.0000001").status_code == 400
+        assert _create(session_client, metric_name="X", metric_current="123456789012345").status_code == 400
+        assert _create(session_client, metric_name="X" * 256).status_code == 400
+        assert _create(session_client, metric_name="X", metric_unit="u" * 33).status_code == 400
+
+    def test_a_status_update_can_carry_the_current_value(self, session_client, workspace):
+        goal = _create(session_client, kind="goal", **self.METRIC).data
+        updates_url = _url(goal["id"], "updates/")
+
+        first = session_client.post(
+            updates_url, {"health": "on_track", "text": "First month", "metric_value": 120}, format="json"
+        )
+        second = session_client.post(updates_url, {"health": "at_risk", "text": "No figure"}, format="json")
+
+        assert first.status_code == 201, first.data
+        assert first.data["metric_value"] == 120.0
+        assert second.status_code == 201 and second.data["metric_value"] is None
+        read = session_client.get(_url(goal["id"])).data
+        # The update without a value leaves the current value as it was
+        assert read["metric_current"] == 120.0
+        assert read["metric_progress"]["percent"] == 20.0
+        listed = session_client.get(updates_url).data
+        assert sorted(row["metric_value"] is None for row in listed) == [False, True]
+
+    def test_an_update_cannot_carry_a_value_for_what_has_no_metric(self, session_client, workspace):
+        goal = _create(session_client, kind="goal").data
+
+        response = session_client.post(
+            _url(goal["id"], "updates/"), {"health": "on_track", "metric_value": 5}, format="json"
+        )
+
+        assert response.status_code == 400
+        assert not InitiativeUpdate.objects.filter(initiative_id=goal["id"]).exists()
+
+    def test_a_guest_cannot_set_a_metric_and_a_member_can(self, session_client, workspace):
+        goal = _create(session_client, kind="goal").data
+
+        guest = _as(_person(workspace, "guest", GUEST)).patch(_url(goal["id"]), {"metric_name": "Mine"}, format="json")
+        member = _as(_person(workspace, "member")).patch(_url(goal["id"]), {"metric_name": "Theirs"}, format="json")
+
+        assert guest.status_code == 403
+        assert member.status_code == 200 and member.data["metric_name"] == "Theirs"
+
+    def test_the_list_carries_the_metric_of_every_row(self, session_client, workspace):
+        _create(session_client, name="With metric", kind="goal", **self.METRIC, metric_current=150)
+        _create(session_client, name="No metric")
+
+        rows = {row["name"]: row for row in session_client.get(INITIATIVES).data}
+
+        assert rows["With metric"]["metric_progress"]["percent"] == 50.0
+        assert rows["No metric"]["metric_progress"] is None

@@ -990,6 +990,30 @@
       "rolled_up_bar": "一部の日付は下の行から取得されています",
       "expand": "{name}を展開",
       "collapse": "{name}を折りたたむ"
+    },
+    "metric": {
+      "title": "目標指標",
+      "add": "目標指標を追加",
+      "edit": "編集",
+      "remove": "指標を削除",
+      "name": "指標名",
+      "name_placeholder": "例：新パッケージの売上",
+      "unit": "単位",
+      "start": "開始値",
+      "target": "目標値",
+      "current": "現在値",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "invalid_number": "数値のみ入力してください。小数点にはピリオドまたはカンマを使います。",
+      "name_required": "値のある指標には名前が必要です。",
+      "no_figure": "開始値、目標値、現在値を入力すると進捗が表示されます。",
+      "reached": "目標を達成しました",
+      "goes_down": "目標値が開始値より低いため、値を下げる指標です。",
+      "percent": "目標まで {percentage}%",
+      "range": "{start} から {target} まで",
+      "empty": "目標指標がありません。追加すると、作業の進捗と並べて売上などの数値を追跡できます。",
+      "list_tooltip": "{name}：目標まで {percentage}%",
+      "update_value": "{name} の新しい値"
     }
   },
   "raci": {

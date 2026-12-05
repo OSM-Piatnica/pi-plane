@@ -78,6 +78,42 @@ export const getInitiativeIdsByGoal = (tree: readonly TInitiativeTreeNode[]): Re
 export const canReadInitiatives = (workspaceRole: EUserWorkspaceRoles | number | undefined): boolean =>
   workspaceRole === EUserWorkspaceRoles.ADMIN || workspaceRole === EUserWorkspaceRoles.MEMBER;
 
+/** What a person typed into a number field of the target metric: empty is null, anything else not a number is invalid */
+export type TMetricInput = { valid: true; value: number | null } | { valid: false };
+
+/**
+ * Reads a value of the target metric. Takes a point or a comma as the decimal separator and ignores
+ * spaces (also non-breaking) between digit groups; empty text is an empty value, not zero.
+ */
+export const parseMetricInput = (text: string): TMetricInput => {
+  const cleaned = text.replace(/[\s  ]/g, "").replace(",", ".");
+  if (cleaned === "") return { valid: true, value: null };
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return { valid: false };
+  const value = Number(cleaned);
+  // the API stores 14 whole digits and 6 decimals
+  if (!Number.isFinite(value) || Math.abs(value) >= 1e14) return { valid: false };
+  return { valid: true, value };
+};
+
+/** A value of the target metric for an input field: no thousands separator, a point for the decimals */
+export const metricValueToInput = (value: number | null | undefined): string =>
+  value === null || value === undefined ? "" : String(value);
+
+/** A value of the target metric with its unit, in the grouping of the language; "-" while it is empty */
+export const formatMetricValue = (value: number | null | undefined, unit: string, locale?: string): string => {
+  if (value === null || value === undefined) return "-";
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value);
+  return unit ? `${number} ${unit}` : number;
+};
+
+/** The whole percentage of the way covered towards the target (rounded down), or undefined while it cannot be said */
+export const getMetricPercentage = (initiative: Pick<TInitiative, "metric_progress">): number | undefined =>
+  initiative.metric_progress ? Math.floor(initiative.metric_progress.percent) : undefined;
+
+/** Whether the metric has a name and the three values, so that a figure can be shown */
+export const hasMetricProgress = (initiative: Pick<TInitiative, "metric_name" | "metric_progress">): boolean =>
+  !!initiative.metric_name && initiative.metric_progress !== null;
+
 /**
  * The message of a failed initiative request: the API answers `{ error }` or, for a refused
  * field, `{ field: [message] }`. Anything else gets the general message.
