@@ -61,7 +61,7 @@
     "react": "catalog:",
     "sharp": "^0.35.5",
     "uuid": "catalog:",
-    "ws": "8.22.0",
+    "ws": "8.23.0",
     "y-protocols": "^1.0.6",
     "yjs": "^13.6.20",
     "zod": "^4.6.6"
