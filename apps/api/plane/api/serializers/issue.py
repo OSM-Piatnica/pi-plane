@@ -506,6 +506,7 @@ class IssueSerializer(BaseSerializer):
                         pk__in=IssueAssignee.objects.filter(issue=instance).values_list("assignee_id", flat=True)
                     ),
                     many=True,
+                    context=self.context,
                 ).data
             else:
                 data["assignees"] = [
@@ -1099,7 +1100,9 @@ class IssueExpandSerializer(BaseSerializer):
     def get_assignees(self, obj):
         expand = self.context.get("expand", [])
         if "assignees" in expand:
-            return UserLiteSerializer([ia.assignee for ia in obj.issue_assignee.all()], many=True).data
+            return UserLiteSerializer(
+                [ia.assignee for ia in obj.issue_assignee.all()], many=True, context=self.context
+            ).data
         return [ia.assignee_id for ia in obj.issue_assignee.all()]
 
     class Meta:
