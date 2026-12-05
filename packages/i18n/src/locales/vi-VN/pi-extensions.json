@@ -1262,6 +1262,8 @@
         "done": "Đã xong"
       },
       "empty_column": "Không có gì",
+      "show_more": "Hiện thêm {count}",
+      "show_fewer": "Thu gọn",
       "done_hint": "{count, plural, one {Hoàn thành trong # ngày qua} other {Hoàn thành trong # ngày qua}}",
       "truncated": "Đang hiển thị {shown} mục công việc đầu tiên.",
       "move_to": "Chuyển sang {column}",

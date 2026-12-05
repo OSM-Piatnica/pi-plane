@@ -1262,6 +1262,8 @@
         "done": "Gata"
       },
       "empty_column": "Nimic aici",
+      "show_more": "Afișează încă {count}",
+      "show_fewer": "Afișează mai puține",
       "done_hint": "{count, plural, one {Finalizate în ultima # zi} few {Finalizate în ultimele # zile} other {Finalizate în ultimele # de zile}}",
       "truncated": "Sunt afișate primele {shown} activități.",
       "move_to": "Mutați în {column}",

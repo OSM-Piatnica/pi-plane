@@ -1262,6 +1262,8 @@
         "done": "已完成"
       },
       "empty_column": "这里没有内容",
+      "show_more": "再显示 {count} 项",
+      "show_fewer": "收起",
       "done_hint": "{count, plural, one {最近 # 天内完成} other {最近 # 天内完成}}",
       "truncated": "显示前 {shown} 个工作项。",
       "move_to": "移到“{column}”",

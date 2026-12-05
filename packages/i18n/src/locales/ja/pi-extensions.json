@@ -1262,6 +1262,8 @@
         "done": "完了"
       },
       "empty_column": "ここには何もありません",
+      "show_more": "さらに{count}件を表示",
+      "show_fewer": "表示を減らす",
       "done_hint": "{count, plural, one {過去 # 日間に完了} other {過去 # 日間に完了}}",
       "truncated": "最初の {shown} 件の作業項目を表示しています。",
       "move_to": "{column}に移動",

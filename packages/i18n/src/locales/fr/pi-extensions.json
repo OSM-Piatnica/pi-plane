@@ -1262,6 +1262,8 @@
         "done": "Terminé"
       },
       "empty_column": "Rien ici",
+      "show_more": "Afficher {count} de plus",
+      "show_fewer": "Afficher moins",
       "done_hint": "{count, plural, one {Terminés le dernier # jour} many {Terminés les # derniers jours} other {Terminés les # derniers jours}}",
       "truncated": "Affichage des {shown} premiers éléments de travail.",
       "move_to": "Déplacer vers {column}",
