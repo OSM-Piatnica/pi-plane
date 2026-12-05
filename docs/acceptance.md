@@ -2,7 +2,7 @@
 
 An acceptance is a work item of the kind _approval_ that takes one document through approval, version after version. Each person who must approve it has a **step**, and a version is approved when every step has approved it. The rules are those of the Studio opakowań v5 prototype (sections "Workflow akceptacji" and "Równoległe i zawsze dostępne akceptacje" of its README). The server side is ported from its `dist/workflow.js` as `plane.utils.approval.engine`, which keeps the same function boundaries so the two can be compared.
 
-This page describes the API (roadmap step C1). The screens on the work item come with C4, and the annotations a request for corrections can point at come with C3.
+This page describes the API (roadmap step C1), the notifications (C5) and, from [the screens](#on-the-work-item-c4), the acceptance panel (C4). The annotations a request for corrections can point at come with C3.
 
 ## Work items
 
@@ -59,7 +59,28 @@ Approvals are given on the latest version only. The conditions are checked again
 
 ## Requests for corrections
 
-A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters). Once annotations exist (C3), an open annotation on the version will do instead. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
+A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters), or at least one open remark on the version ([annotations](annotations.md)) when the comment is left empty. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
+
+## Notifications
+
+Roadmap step C5. The service queues the notifications where it writes its events, after the transaction has committed and the lock on the acceptance is released (`plane.utils.approval.notifications`, task `plane.bgtasks.approval_notification_task`). A change that is refused tells nobody. Each person gets an entry in the inbox, written in their language by the web app, and an email log that the email tasks send at once or in the digest, as for any work item update. The entry names the work item, the version number and the person who acted.
+
+| Event                    | Who is told                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| New version              | the approvers of the steps that need approval on it (a step that keeps its approval, restart off, is not asked) |
+| A step becomes available | the approver of that step, when a decision unlocked it                                                          |
+| Corrections requested    | the owners and every approver                                                                                   |
+| Version approved         | the owners, every approver and the subscribers of the work item                                                 |
+| A step approved          | nobody directly: the next approver hears "available", and departments by role (below)                           |
+
+- **Owners** are the assignees of the acceptance work item, directly or through a group.
+- **Not the actor.** The person who made the change is never told. A person who qualifies for several events of one action hears one, the most important (approved, corrections, new version, available, step approved).
+- **Departments (RACI).** With RACI on for the workspace and the project, the people of the departments with a role on the work item also hear the events the workspace's notification matrix gives that role (Settings → Departments): "approval requested" for a new version, "approved or rejected" for a step approved, corrections requested and the final approval (the last also "final version"). The inbox entry has the RACI sender. Nobody is told twice: a person who is also addressed directly is told as that. "Available" reaches no department, since it is a message to the approver.
+- **Who may be told.** Only active members of the project who can see the work item. A guest of a project that does not show everything to guests sees only the work items they created, so they hear nothing about other acceptances, except those they approve or own (as the endpoints allow). The text of a request for corrections goes only into the notifications of people who may see it, which is everyone who is told.
+- **Email** follows the preferences of each person, as for work item updates: it is sent when "Property changes" or "State changes" is on, and the final approval also when "Work item completed" is on (on by default). The inbox entry is made either way. People on an hourly or daily digest get the events in it. The email is written in the language of the profile; it names the step and the version, and for corrections it quotes the comment (one line, at most 500 characters).
+- **Due dates of steps** use the existing work item due reminder (the step sub-item is assigned to its approver); nothing new is built for them.
+
+Left out: webhook events `approval.*` (the webhook subscriptions are fields of the `Webhook` model, which needs a migration), and notifications for a change of the workflow that resets the approvals or unlocks a step.
 
 ## API
 
@@ -78,6 +99,27 @@ All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_
 | `GET /events/`                   | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested                                                                                                                                          |
 
 Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
+
+## On the work item (C4)
+
+A work item of the _approval_ kind shows an **Acceptance** panel in the work item detail and in the peek view (`apps/web/components/acceptance/`). It is read by everyone who sees the work item, guests who approve a step included.
+
+- **Header.** The status (preparation, in approval, corrections requested, approved), "n / m approved", and "Configure workflow" for owners and project admins.
+- **Versions**, newest first: thumbnail (the newest six; each reads the whole file), author, date, state and approvals given. "Show steps" shows the steps of that version, "Open" opens it in the document viewer with remarks and compare ([annotations](annotations.md)). An older version shows its own copy of the workflow and its own decisions, read-only; a decision carried from an earlier version shows author, date and "kept from version n".
+- **Steps** of the shown version: status, approver, due date (red when late), unlock rule, restart switch, and for the person's own available steps **Approve**. **Choose approval** lists the steps the person may approve now. Only the approver approves, so unlike the prototype nobody approves on behalf of another person.
+- **Request corrections** asks for a comment; when the latest version has open remarks the comment is optional (decision 2, the server counts them with `open_annotation_count`).
+- **Add version** (owners and project admins who are members, not guests) picks a file and uploads it to the [document store](document-store.md), then sends it for approval. The first file makes a new document of the work item, later ones new versions of it.
+- **Configure workflow**: add, reorder and remove steps; name, approver (members and guests of the project), due date, unlock rule with a prerequisite picker, restart switch per step and for all. Cycles, missing prerequisites, empty names and a removal that other steps depend on are shown at the step before saving, and a change that resets the approvals of the latest version asks first (the same rule as the server: order, names, approvers, unlock conditions, added or removed steps).
+- **History** tab: the events of the acceptance.
+- **Timeline bar**: "v2 · 3/5 approved", or "corrections requested". It reads the acceptance once per bar in view.
+- **State**: the manual state control of approval and review work items is disabled in the properties; a refused change shows a translated message.
+
+### Uploading a version
+
+`helpers/document-upload.ts` and `DocumentUploadButton` do the B3 upload: begin, send the bytes as the store asks, finish with the SHA-256 computed in the browser (`Sha256` in `@plane/utils`, hashed slice by slice so large files stay out of memory).
+
+- **Native store**: the file is hashed, then sent by a form POST (S3) or one PUT (Azure) to the signed address, without cookies.
+- **SharePoint**: ranges of the file (the size the API names, a multiple of 320 KiB) are PUT to the upload session with `Content-Range` and hashed as they go; a failed range is retried twice. This needs the browser to reach Microsoft directly (CORS), which is not verified until B1; if the API answers `proxy`, the uploader refuses with `upload_unsupported`.
 
 ## Elsewhere
 

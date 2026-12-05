@@ -142,6 +142,9 @@ const fakeLiteApi = () => ({
   createIssue: vi.fn().mockResolvedValue({ id: "new", sequence_id: 9, state_id: "todo" }),
   updateIssueState: vi.fn().mockResolvedValue(undefined),
   addBlockedBy: vi.fn().mockResolvedValue(undefined),
+  getApproval: vi.fn(),
+  approveStep: vi.fn(),
+  requestCorrections: vi.fn(),
 });
 const focusApi = { getWorkspaceFocus: vi.fn() };
 

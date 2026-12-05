@@ -99,7 +99,12 @@
       "blocked_by_added": "marked this work item as blocked by",
       "blocked_by_removed": "removed the blocked-by relation",
       "generic_updated": "updated the work item",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "added version <value/> for approval",
+      "approval_step_unlocked": "made your approval step <value/> available",
+      "approval_step_approved": "approved the step <value/>",
+      "approval_corrections_requested": "requested corrections to version <value/>",
+      "approval_approved": "approved version <value/>"
     },
     "access_request": {
       "approved": "approved your request to join <value/>",

@@ -328,7 +328,9 @@
     "select_placeholder": "Tipo",
     "system_managed": {
       "change_refused": "Este tipo de item de trabalho é gerido pelo sistema. Um item de trabalho não pode ser alterado para este tipo nem deste tipo para outro.",
-      "tooltip": "Este tipo é definido pelo sistema. Não pode ser alterado."
+      "tooltip": "Este tipo é definido pelo sistema. Não pode ser alterado.",
+      "state_refused": "A aceitação altera o estado deste item de trabalho. Não pode ser alterado manualmente.",
+      "review_refused": "Um item de trabalho de revisão é criado como passo de uma aceitação. Não pode ser criado manualmente."
     }
   },
   "workspace_features": {
@@ -1282,6 +1284,216 @@
     "calendar": {
       "title": "Próximas duas semanas",
       "day_label": "{date}: {count, plural, one {# item de trabalho com data limite} many {# itens de trabalho com data limite} other {# itens de trabalho com data limite}}"
+    },
+    "detail": {
+      "open_in_projects": "Abrir em Projetos",
+      "unavailable_title": "Este item de trabalho não está disponível",
+      "unavailable_description": "Não existe ou não tem permissão para o ver.",
+      "assign_to_me": "Atribuir a mim",
+      "checklist_progress": "{done} de {total} concluídos",
+      "approval_note": "Este item de trabalho é uma aceitação. As suas versões, etapas e histórico estão na aplicação Projetos.",
+      "review": {
+        "title": "Decisão da revisão",
+        "status": {
+          "locked": "A aguardar etapas anteriores",
+          "paused": "Em pausa: correções pedidas",
+          "available": "Pronto para decisão",
+          "approved": "Aprovado"
+        },
+        "approver": "Aprovador: {name}",
+        "acceptance": "Parte da aceitação",
+        "decided": "Aprovado por {name} em {date}",
+        "request_corrections": "Pedir correções",
+        "comment_label": "O que tem de ser corrigido? (obrigatório)",
+        "approved_toast": "Aprovado.",
+        "corrections_toast": "Correções pedidas.",
+        "error": "Não foi possível guardar a decisão.",
+        "load_error": "Não foi possível carregar a aceitação."
+      }
     }
+  },
+  "approval": {
+    "title": "Aceitação",
+    "configure_workflow": "Configurar fluxo de trabalho",
+    "tabs": {
+      "approval": "Aprovação"
+    },
+    "add_version": "Adicionar versão",
+    "choose_approval": "Escolher aprovação",
+    "request_corrections": "Pedir correções",
+    "versions": "Versões",
+    "steps": "Passos de aprovação",
+    "steps_of_version": "Passos de aprovação da versão {number}",
+    "older_version_note": "Versão anterior: os seus passos e decisões são mantidos como estavam e não podem ser alterados. As aprovações aplicam-se à versão mais recente.",
+    "all_steps_required": "Todos os passos são obrigatórios, incluindo os que estão sempre disponíveis.",
+    "load_error": "Não foi possível carregar a aceitação.",
+    "state_managed": "A aceitação altera o estado deste item de trabalho.",
+    "approved_count": "{approved} / {total} aprovados",
+    "version_number": "Versão {number}",
+    "show_steps": "Mostrar passos",
+    "open_version": "Abrir",
+    "version_state": {
+      "approved": "Aprovada",
+      "corrections": "Correções pedidas",
+      "in_approval": "Em aprovação",
+      "older": "Versão anterior"
+    },
+    "status": {
+      "preparation": "Preparação",
+      "in_approval": "Em aprovação",
+      "corrections_requested": "Correções pedidas",
+      "approved": "Aprovada"
+    },
+    "banner": {
+      "preparation": "Adicione a primeira versão do ficheiro para iniciar a aprovação.",
+      "corrections_requested": "Foram pedidas correções. Adicione uma nova versão para continuar a aprovação.",
+      "approved": "Todos os passos aprovaram esta versão."
+    },
+    "unlock": {
+      "always": "Sempre disponível",
+      "sequential": "Após todos os passos anteriores",
+      "from_start": "Desde o início, sem condições",
+      "after": "Após: {steps}"
+    },
+    "removed_step": "Passo removido",
+    "step_state": {
+      "available": "Disponível para aprovação",
+      "incomplete": "Não concluído",
+      "paused": "Precisa de uma versão corrigida",
+      "waiting_for": "A aguardar: {steps}"
+    },
+    "due_on": "até {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "mantida da versão {version}",
+    "restart_on": "↻ Reinicia após uma nova versão",
+    "restart_off": "Mantém a sua aprovação",
+    "approve_step": "Aprovar: {name}",
+    "corrections": {
+      "title": "Correções à versão {number}",
+      "description": "Todas as aprovações ficam em pausa até ser adicionada uma nova versão.",
+      "label": "Descreva as alterações necessárias",
+      "placeholder": "Ex.: alterar o texto ou corrigir a linha de corte…",
+      "comment_required": "É obrigatório um comentário.",
+      "open_remarks": "As observações em aberto nesta versão contam como motivo: {count}. O comentário é opcional.",
+      "submit": "Pedir correções"
+    },
+    "choose": {
+      "title": "Escolher aprovação",
+      "none": "Neste momento, nenhum passo está disponível para aprovar."
+    },
+    "editor": {
+      "title": "Fluxo de trabalho de aprovação",
+      "description": "Defina as pessoas, as datas limite e as condições de desbloqueio. Os passos com as mesmas condições podem ser aprovados em paralelo. Todos os passos são obrigatórios para concluir a aprovação.",
+      "restart_all": "Uma nova versão reinicia todas as aprovações",
+      "restart_all_hint": "Desative num passo para manter a sua aprovação anterior, já concluída.",
+      "step_number": "Passo {number}",
+      "move_up": "Mover o passo {number} para cima",
+      "move_down": "Mover o passo {number} para baixo",
+      "remove_step": "Remover o passo {number}",
+      "remove_blocked": "Remova primeiro as dependências deste passo em: {steps}.",
+      "unnamed_step": "Passo sem nome",
+      "name": "Nome do passo",
+      "name_placeholder": "Ex.: Conteúdo, Marca, Pré-impressão",
+      "approver": "Aprovador",
+      "approver_placeholder": "Escolha uma pessoa",
+      "no_due_date": "Sem data limite",
+      "unlock": "Desbloqueio",
+      "unlock_sequential": "Após todos os passos anteriores",
+      "unlock_custom": "Após passos selecionados / em paralelo",
+      "unlock_always": "Sempre disponível",
+      "prerequisites": "Aprovações necessárias para o passo {number}",
+      "prerequisites_hint": "Marque cada condição. Se não marcar nenhuma, o passo fica disponível desde o início.",
+      "no_other_steps": "Adicione outros passos para definir condições.",
+      "restart_step": "Reiniciar após uma nova versão",
+      "restart_step_aria": "O passo {number} reinicia após uma nova versão",
+      "add_step": "Adicionar passo",
+      "notice": "Alterar a ordem, os nomes, os aprovadores ou as condições de desbloqueio repõe as aprovações da versão atual. Alterar as datas limite ou os interruptores de reinício mantém as decisões.",
+      "reset_notice": "Esta alteração repõe as aprovações já dadas na versão {number}.",
+      "reset_title": "Repor as aprovações da versão {number}?",
+      "reset_description": "As decisões já tomadas nesta versão são apagadas e a aprovação recomeça. As versões anteriores não são alteradas.",
+      "back": "Voltar",
+      "save_and_reset": "Guardar e repor aprovações",
+      "issues": {
+        "empty_workflow": "O fluxo de trabalho precisa de pelo menos um passo.",
+        "name_required": "Dê um nome ao passo.",
+        "approver_required": "Escolha quem aprova este passo.",
+        "self_dependency": "Um passo não pode esperar pela sua própria aprovação.",
+        "missing_dependency": "O passo espera por um passo que não existe.",
+        "cycle": "As condições de desbloqueio formam um ciclo. Altere as condições ou a ordem dos passos."
+      }
+    },
+    "history": {
+      "load_error": "Não foi possível carregar o histórico.",
+      "empty": "Ainda não aconteceu nada.",
+      "created": "{actor} criou a aceitação.",
+      "version_added": "{actor} adicionou a versão {number} para aprovação ({kept} de {steps} aprovações mantidas).",
+      "step_approved": "{actor} aprovou {step} na versão {number}.",
+      "approved": "A versão {number} está aprovada.",
+      "corrections_requested": "{actor} pediu correções à versão {number}.",
+      "workflow_changed": "{actor} alterou o fluxo de trabalho.",
+      "approvals_reset": "As aprovações da versão {number} foram repostas."
+    },
+    "toasts": {
+      "approved": "Aprovado.",
+      "approve_failed": "Não foi possível aprovar o passo.",
+      "corrections_requested": "Correções pedidas.",
+      "corrections_failed": "Não foi possível pedir as correções.",
+      "version_added": "Versão adicionada para aprovação.",
+      "version_failed": "O ficheiro foi carregado, mas não foi possível enviá-lo para aprovação.",
+      "workflow_saved": "Fluxo de trabalho guardado.",
+      "workflow_saved_reset": "Fluxo de trabalho guardado. As aprovações da versão {number} foram repostas.",
+      "workflow_failed": "Não foi possível guardar o fluxo de trabalho."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} aprovados",
+      "corrections_requested": "correções pedidas"
+    },
+    "errors": {
+      "not_an_approval": "Este item de trabalho não é uma aceitação.",
+      "forbidden": "Não tem permissão para ver este item de trabalho.",
+      "not_found": "Não encontrado.",
+      "not_allowed": "Apenas um responsável pela aceitação ou um administrador do projeto pode fazer isto.",
+      "not_approver": "Apenas a pessoa atribuída a um passo o pode aprovar.",
+      "step_not_available": "Este passo ainda não pode ser aprovado.",
+      "review_blocked": "Foram pedidas correções. Adicione primeiro uma versão corrigida.",
+      "not_latest_version": "As aprovações só são possíveis na versão mais recente.",
+      "no_version": "Adicione primeiro uma versão do ficheiro.",
+      "comment_required": "Descreva as correções ou adicione primeiro uma observação à versão.",
+      "comment_too_long": "O comentário é demasiado longo.",
+      "empty_workflow": "O fluxo de trabalho precisa de pelo menos um passo.",
+      "duplicate_step": "Os passos têm de ser diferentes.",
+      "invalid_unlock_mode": "Regra de desbloqueio inválida.",
+      "missing_dependency": "Uma condição de desbloqueio aponta para um passo que foi removido.",
+      "self_dependency": "Um passo não pode esperar pela sua própria aprovação.",
+      "cycle": "As condições de desbloqueio formam um ciclo. Altere as condições ou a ordem dos passos.",
+      "invalid_approver": "Um aprovador tem de ser um membro ativo do projeto.",
+      "approver_required": "Cada passo precisa de um aprovador.",
+      "name_required": "Cada passo precisa de um nome.",
+      "name_too_long": "O nome de um passo é demasiado longo.",
+      "too_many_steps": "Um fluxo de trabalho tem no máximo 50 passos.",
+      "invalid_due_date": "Uma data limite não é válida.",
+      "other_work_item": "O ficheiro pertence a outro item de trabalho.",
+      "other_document": "Todas as versões de uma aceitação têm de ser versões do mesmo ficheiro.",
+      "state_group_missing": "O projeto não tem nenhum estado no grupo de que a aceitação precisa. Adicione um nas definições do projeto.",
+      "invalid_type": "Este tipo de ficheiro não pode ser carregado.",
+      "invalid_size": "O ficheiro está vazio ou o seu tamanho não é válido.",
+      "file_too_large": "O ficheiro é maior do que o permitido.",
+      "type_changed": "Uma nova versão tem de ser do mesmo tipo de ficheiro que a primeira.",
+      "changed_externally": "O ficheiro foi alterado no SharePoint após a última versão.",
+      "name_taken": "Já existe um ficheiro com este nome na biblioteca.",
+      "upload_incomplete": "O ficheiro não chegou completo ao armazenamento. Tente novamente.",
+      "size_mismatch": "O ficheiro armazenado não tem o tamanho anunciado. Tente novamente.",
+      "upload_expired": "O carregamento demorou demasiado. Tente novamente.",
+      "not_configured": "O repositório de documentos não está disponível.",
+      "throttled": "O armazenamento está ocupado. Tente novamente dentro de instantes.",
+      "upload_unsupported": "Este armazenamento não aceita carregamentos a partir do navegador.",
+      "upload_failed": "Não foi possível enviar o ficheiro para o armazenamento."
+    }
+  },
+  "document_upload": {
+    "failed": "Não foi possível carregar o ficheiro.",
+    "uploading": "A carregar… {percent}%",
+    "checking": "A verificar o ficheiro… {percent}%",
+    "finishing": "A concluir…"
   }
 }

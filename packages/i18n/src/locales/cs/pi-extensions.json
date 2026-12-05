@@ -328,7 +328,9 @@
     "select_placeholder": "Typ",
     "system_managed": {
       "change_refused": "Tento typ pracovní položky spravuje systém. Pracovní položku nelze na tento typ přepnout ani z něj převést na jiný.",
-      "tooltip": "Tento typ nastavuje systém. Nelze jej změnit."
+      "tooltip": "Tento typ nastavuje systém. Nelze jej změnit.",
+      "state_refused": "Akceptace mění stav této pracovní položky. Nelze ho změnit ručně.",
+      "review_refused": "Pracovní položka revize vzniká jako krok akceptace. Nelze ji vytvořit ručně."
     }
   },
   "workspace_features": {
@@ -1282,6 +1284,216 @@
     "calendar": {
       "title": "Příští dva týdny",
       "day_label": "{date}: {count, plural, one {# pracovní položka s termínem} few {# pracovní položky s termínem} many {# pracovní položky s termínem} other {# pracovních položek s termínem}}"
+    },
+    "detail": {
+      "open_in_projects": "Otevřít v Projektech",
+      "unavailable_title": "Tato pracovní položka není dostupná",
+      "unavailable_description": "Neexistuje, nebo ji nemáte oprávnění vidět.",
+      "assign_to_me": "Přiřadit mně",
+      "checklist_progress": "Hotovo {done} z {total}",
+      "approval_note": "Tato pracovní položka je akceptace. Její verze, kroky a historie jsou v aplikaci Projekty.",
+      "review": {
+        "title": "Rozhodnutí o kontrole",
+        "status": {
+          "locked": "Čeká na dřívější kroky",
+          "paused": "Pozastaveno: vyžádány opravy",
+          "available": "Připraveno k rozhodnutí",
+          "approved": "Schváleno"
+        },
+        "approver": "Schvalovatel: {name}",
+        "acceptance": "Součást akceptace",
+        "decided": "Schválil(a) {name} dne {date}",
+        "request_corrections": "Vyžádat opravy",
+        "comment_label": "Co je třeba opravit? (povinné)",
+        "approved_toast": "Schváleno.",
+        "corrections_toast": "Opravy vyžádány.",
+        "error": "Rozhodnutí se nepodařilo uložit.",
+        "load_error": "Akceptaci se nepodařilo načíst."
+      }
     }
+  },
+  "approval": {
+    "title": "Akceptace",
+    "configure_workflow": "Nastavit workflow",
+    "tabs": {
+      "approval": "Schvalování"
+    },
+    "add_version": "Přidat verzi",
+    "choose_approval": "Vybrat akceptaci",
+    "request_corrections": "Požádat o úpravy",
+    "versions": "Verze",
+    "steps": "Kroky schvalování",
+    "steps_of_version": "Kroky schvalování verze {number}",
+    "older_version_note": "Starší verze: její kroky a rozhodnutí zůstávají beze změny a nelze je upravovat. Schválení se týkají nejnovější verze.",
+    "all_steps_required": "Všechny kroky jsou povinné, včetně těch, které jsou vždy dostupné.",
+    "load_error": "Akceptaci se nepodařilo načíst.",
+    "state_managed": "Akceptace mění stav této pracovní položky.",
+    "approved_count": "Schváleno {approved} / {total}",
+    "version_number": "Verze {number}",
+    "show_steps": "Zobrazit kroky",
+    "open_version": "Otevřít",
+    "version_state": {
+      "approved": "Schválena",
+      "corrections": "Vyžádány úpravy",
+      "in_approval": "Ve schvalování",
+      "older": "Starší verze"
+    },
+    "status": {
+      "preparation": "Příprava",
+      "in_approval": "Ve schvalování",
+      "corrections_requested": "Vyžádány úpravy",
+      "approved": "Schváleno"
+    },
+    "banner": {
+      "preparation": "Přidejte první verzi souboru a zahajte schvalování.",
+      "corrections_requested": "Byly vyžádány úpravy. Přidejte novou verzi a pokračujte ve schvalování.",
+      "approved": "Každý krok tuto verzi schválil."
+    },
+    "unlock": {
+      "always": "Vždy dostupný",
+      "sequential": "Po všech dřívějších krocích",
+      "from_start": "Od začátku, bez podmínek",
+      "after": "Po: {steps}"
+    },
+    "removed_step": "Odebraný krok",
+    "step_state": {
+      "available": "Připraven ke schválení",
+      "incomplete": "Nedokončeno",
+      "paused": "Vyžaduje opravenou verzi",
+      "waiting_for": "Čeká na: {steps}"
+    },
+    "due_on": "do {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "převzato z verze {version}",
+    "restart_on": "↻ Restart po nové verzi",
+    "restart_off": "Schválení zůstává",
+    "approve_step": "Schválit: {name}",
+    "corrections": {
+      "title": "Úpravy verze {number}",
+      "description": "Všechna schvalování jsou pozastavena, dokud nebude přidána nová verze.",
+      "label": "Popište, jaké změny jsou potřeba",
+      "placeholder": "Např. změňte text nebo opravte výsekový nástroj…",
+      "comment_required": "Komentář je povinný.",
+      "open_remarks": "Otevřené připomínky k této verzi se počítají jako důvod: {count}. Komentář je nepovinný.",
+      "submit": "Požádat o úpravy"
+    },
+    "choose": {
+      "title": "Vybrat akceptaci",
+      "none": "Teď není k dispozici žádný krok, který byste mohli schválit."
+    },
+    "editor": {
+      "title": "Workflow schvalování",
+      "description": "Nastavte osoby, termíny a podmínky odemknutí. Kroky se stejnými podmínkami lze schvalovat souběžně. K dokončení akceptace je nutný každý krok.",
+      "restart_all": "Nová verze restartuje všechna schválení",
+      "restart_all_hint": "U kroku to vypněte, aby zůstalo jeho dřívější dokončené schválení.",
+      "step_number": "Krok {number}",
+      "move_up": "Přesunout krok {number} nahoru",
+      "move_down": "Přesunout krok {number} dolů",
+      "remove_step": "Odebrat krok {number}",
+      "remove_blocked": "Nejprve odeberte závislosti na tomto kroku z: {steps}.",
+      "unnamed_step": "Krok bez názvu",
+      "name": "Název kroku",
+      "name_placeholder": "Např. Obsah, Značka, Prepress",
+      "approver": "Schvalovatel",
+      "approver_placeholder": "Vyberte osobu",
+      "no_due_date": "Bez termínu",
+      "unlock": "Odemknutí",
+      "unlock_sequential": "Po všech dřívějších krocích",
+      "unlock_custom": "Po vybraných krocích / souběžně",
+      "unlock_always": "Vždy dostupný",
+      "prerequisites": "Schválení požadovaná pro krok {number}",
+      "prerequisites_hint": "Zaškrtněte všechny podmínky. Pokud nezaškrtnete žádnou, je krok dostupný od začátku.",
+      "no_other_steps": "Přidejte další kroky a nastavte podmínky.",
+      "restart_step": "Restart po nové verzi",
+      "restart_step_aria": "Krok {number} se po nové verzi restartuje",
+      "add_step": "Přidat krok",
+      "notice": "Změna pořadí, názvů, schvalovatelů nebo podmínek odemknutí vynuluje schválení aktuální verze. Změna termínů nebo přepínačů restartu rozhodnutí zachová.",
+      "reset_notice": "Tato změna vynuluje schválení, která již byla udělena u verze {number}.",
+      "reset_title": "Vynulovat schválení verze {number}?",
+      "reset_description": "Rozhodnutí již učiněná u této verze budou smazána a její schvalování začne znovu. Starší verze se nemění.",
+      "back": "Zpět",
+      "save_and_reset": "Uložit a vynulovat schválení",
+      "issues": {
+        "empty_workflow": "Workflow potřebuje alespoň jeden krok.",
+        "name_required": "Pojmenujte krok.",
+        "approver_required": "Vyberte, kdo tento krok schvaluje.",
+        "self_dependency": "Krok nemůže čekat na vlastní schválení.",
+        "missing_dependency": "Krok čeká na krok, který neexistuje.",
+        "cycle": "Podmínky odemknutí tvoří cyklus. Změňte podmínky nebo pořadí kroků."
+      }
+    },
+    "history": {
+      "load_error": "Historii se nepodařilo načíst.",
+      "empty": "Zatím se nic nestalo.",
+      "created": "{actor} vytvořil(a) akceptaci.",
+      "version_added": "{actor} přidal(a) verzi {number} ke schválení (zachováno {kept} z {steps} schválení).",
+      "step_approved": "{actor} schválil(a) krok {step} u verze {number}.",
+      "approved": "Verze {number} je schválena.",
+      "corrections_requested": "{actor} vyžádal(a) úpravy verze {number}.",
+      "workflow_changed": "{actor} změnil(a) workflow.",
+      "approvals_reset": "Schválení verze {number} byla vynulována."
+    },
+    "toasts": {
+      "approved": "Schváleno.",
+      "approve_failed": "Krok se nepodařilo schválit.",
+      "corrections_requested": "Úpravy vyžádány.",
+      "corrections_failed": "Úpravy se nepodařilo vyžádat.",
+      "version_added": "Verze přidána ke schválení.",
+      "version_failed": "Soubor byl nahrán, ale nepodařilo se ho odeslat ke schválení.",
+      "workflow_saved": "Workflow uloženo.",
+      "workflow_saved_reset": "Workflow uloženo. Schválení verze {number} byla vynulována.",
+      "workflow_failed": "Workflow se nepodařilo uložit."
+    },
+    "bar": {
+      "progress": "v{version} · schváleno {approved}/{total}",
+      "corrections_requested": "vyžádány úpravy"
+    },
+    "errors": {
+      "not_an_approval": "Tato pracovní položka není akceptace.",
+      "forbidden": "Nemáte oprávnění zobrazit tuto pracovní položku.",
+      "not_found": "Nenalezeno.",
+      "not_allowed": "Může to udělat jen vlastník akceptace nebo správce projektu.",
+      "not_approver": "Krok může schválit jen osoba, která je k němu přiřazena.",
+      "step_not_available": "Tento krok zatím nelze schválit.",
+      "review_blocked": "Byly vyžádány úpravy. Nejprve přidejte opravenou verzi.",
+      "not_latest_version": "Schvalovat lze jen nejnovější verzi.",
+      "no_version": "Nejprve přidejte verzi souboru.",
+      "comment_required": "Popište úpravy, nebo nejprve přidejte k verzi připomínku.",
+      "comment_too_long": "Komentář je příliš dlouhý.",
+      "empty_workflow": "Workflow potřebuje alespoň jeden krok.",
+      "duplicate_step": "Kroky musí být různé.",
+      "invalid_unlock_mode": "Neplatné pravidlo odemknutí.",
+      "missing_dependency": "Podmínka odemknutí odkazuje na krok, který byl odebrán.",
+      "self_dependency": "Krok nemůže čekat na vlastní schválení.",
+      "cycle": "Podmínky odemknutí tvoří cyklus. Změňte podmínky nebo pořadí kroků.",
+      "invalid_approver": "Schvalovatelem musí být aktivní člen projektu.",
+      "approver_required": "Každý krok potřebuje schvalovatele.",
+      "name_required": "Každý krok potřebuje název.",
+      "name_too_long": "Název kroku je příliš dlouhý.",
+      "too_many_steps": "Workflow může mít nejvýše 50 kroků.",
+      "invalid_due_date": "Termín není platný.",
+      "other_work_item": "Soubor patří k jiné pracovní položce.",
+      "other_document": "Každá verze akceptace musí být verzí téhož souboru.",
+      "state_group_missing": "Projekt nemá stav ve skupině, kterou akceptace potřebuje. Přidejte ho v nastavení projektu.",
+      "invalid_type": "Soubor tohoto typu nelze nahrát.",
+      "invalid_size": "Soubor je prázdný nebo je jeho velikost neplatná.",
+      "file_too_large": "Soubor je větší, než je povoleno.",
+      "type_changed": "Nová verze musí být souborem stejného typu jako první.",
+      "changed_externally": "Soubor byl po poslední verzi změněn v SharePointu.",
+      "name_taken": "Soubor s tímto názvem už v knihovně existuje.",
+      "upload_incomplete": "Soubor nedorazil do úložiště celý. Zkuste to znovu.",
+      "size_mismatch": "Uložený soubor nemá oznámenou velikost. Zkuste to znovu.",
+      "upload_expired": "Nahrávání trvalo příliš dlouho. Zkuste to znovu.",
+      "not_configured": "Úložiště dokumentů není dostupné.",
+      "throttled": "Úložiště je vytížené. Zkuste to za chvíli znovu.",
+      "upload_unsupported": "Toto úložiště nepřijímá nahrávání z prohlížeče.",
+      "upload_failed": "Soubor se nepodařilo odeslat do úložiště."
+    }
+  },
+  "document_upload": {
+    "failed": "Soubor se nepodařilo nahrát.",
+    "uploading": "Nahrávání… {percent}%",
+    "checking": "Kontrola souboru… {percent}%",
+    "finishing": "Dokončování…"
   }
 }

@@ -177,5 +177,13 @@
     "message": "Pesan:",
     "reply": "Balas email ini untuk menjawab {sender} secara langsung.",
     "note": "Catatan: Email ini dikirim ke <span>{email}</span> karena Anda adalah admin ruang kerja ini."
+  },
+  "approval_updates": {
+    "title": "Persetujuan",
+    "version_added": "<strong>{actor}</strong> menambahkan versi {version} untuk persetujuan.",
+    "step_unlocked": "Langkah persetujuan Anda <strong>{step}</strong> kini tersedia (versi {version}).",
+    "step_approved": "<strong>{actor}</strong> menyetujui langkah <strong>{step}</strong> pada versi {version}.",
+    "corrections_requested": "<strong>{actor}</strong> meminta perbaikan pada versi {version}.",
+    "approved": "<strong>{actor}</strong> menyetujui versi {version}: semua langkah telah disetujui."
   }
 }

@@ -99,7 +99,12 @@
       "blocked_by_added": "ეს სამუშაო ელემენტი დაბლოკილად მონიშნა:",
       "blocked_by_removed": "კავშირი „დაბლოკილია“ წაშალა",
       "generic_updated": "სამუშაო ელემენტი განაახლა",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "დაამატა ვერსია <value/> დასამტკიცებლად",
+      "approval_step_unlocked": "გახსნა თქვენი დამტკიცების ეტაპი <value/>",
+      "approval_step_approved": "დაამტკიცა ეტაპი <value/>",
+      "approval_corrections_requested": "მოითხოვა ვერსიის <value/> შესწორება",
+      "approval_approved": "დაამტკიცა ვერსია <value/>"
     },
     "access_request": {
       "approved": "დაამტკიცა თქვენი მოთხოვნა <value/>-ში გაწევრიანებაზე",

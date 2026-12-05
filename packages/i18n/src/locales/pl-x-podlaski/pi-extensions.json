@@ -334,7 +334,9 @@
     "select_placeholder": "Typ",
     "system_managed": {
       "change_refused": "Tym typem elementu roboczego zarządza system. Elementu roboczego nie można przełączyć na ten typ ani z niego na inny.",
-      "tooltip": "Ten typ ustawia system. Nie można go zmienić."
+      "tooltip": "Ten typ ustawia system. Nie można go zmienić.",
+      "state_refused": "Akceptacja zmienia stan tego elementu pracy. Nie można go zmienić ręcznie.",
+      "review_refused": "Element pracy recenzji powstaje jako krok akceptacji. Nie można go utworzyć ręcznie."
     }
   },
   "workspace_analytics": {
@@ -1296,6 +1298,216 @@
     "calendar": {
       "title": "Najbliższe dwa tygodnie",
       "day_label": "{date}: {count, plural, one {# element pracy z terminem} few {# elementy pracy z terminem} many {# elementów pracy z terminem} other {# elementu pracy z terminem}}"
+    },
+    "detail": {
+      "open_in_projects": "Otwórz w Projektach",
+      "unavailable_title": "To zadanie jest niedostępne",
+      "unavailable_description": "Nie istnieje albo nie masz do niego dostępu.",
+      "assign_to_me": "Przypisz mnie",
+      "checklist_progress": "{done} z {total} gotowe",
+      "approval_note": "To zadanie jest akceptacją. Jej wersje, kroki i historia są w aplikacji Projekty.",
+      "review": {
+        "title": "Decyzja w przeglądzie",
+        "status": {
+          "locked": "Czeka na wcześniejsze kroki",
+          "paused": "Wstrzymane: zgłoszono poprawki",
+          "available": "Gotowe do decyzji",
+          "approved": "Zatwierdzone"
+        },
+        "approver": "Zatwierdzający: {name}",
+        "acceptance": "Część akceptacji",
+        "decided": "Zatwierdził(a) {name}, {date}",
+        "request_corrections": "Zgłoś poprawki",
+        "comment_label": "Co trzeba poprawić? (wymagane)",
+        "approved_toast": "Zatwierdzono.",
+        "corrections_toast": "Zgłoszono poprawki.",
+        "error": "Nie udało się zapisać decyzji.",
+        "load_error": "Nie udało się wczytać akceptacji."
+      }
     }
+  },
+  "approval": {
+    "title": "Akceptacja",
+    "configure_workflow": "Konfiguruj workflow",
+    "tabs": {
+      "approval": "Akceptacja"
+    },
+    "add_version": "Dodaj wersję",
+    "choose_approval": "Wybierz akceptację",
+    "request_corrections": "Zgłoś poprawki",
+    "versions": "Wersje",
+    "steps": "Kroki akceptacji",
+    "steps_of_version": "Kroki akceptacji wersji {number}",
+    "older_version_note": "Starsza wersja: jej kroki i decyzje zostają bez zmian i nie można ich modyfikować. Zatwierdzenia dotyczą najnowszej wersji.",
+    "all_steps_required": "Wszystkie kroki są wymagane, także te, które są zawsze dostępne.",
+    "load_error": "Nie udało się wczytać akceptacji.",
+    "state_managed": "Akceptacja zmienia stan tego elementu pracy.",
+    "approved_count": "Zatwierdzono {approved} / {total}",
+    "version_number": "Wersja {number}",
+    "show_steps": "Pokaż kroki",
+    "open_version": "Otwórz",
+    "version_state": {
+      "approved": "Zatwierdzona",
+      "corrections": "Zgłoszono poprawki",
+      "in_approval": "W akceptacji",
+      "older": "Starsza wersja"
+    },
+    "status": {
+      "preparation": "Przygotowanie",
+      "in_approval": "W akceptacji",
+      "corrections_requested": "Zgłoszono poprawki",
+      "approved": "Zatwierdzona"
+    },
+    "banner": {
+      "preparation": "Dodaj pierwszą wersję pliku, żeby rozpocząć akceptację.",
+      "corrections_requested": "Zgłoszono poprawki. Dodaj nową wersję, żeby kontynuować akceptację.",
+      "approved": "Każdy krok zatwierdził tę wersję."
+    },
+    "unlock": {
+      "always": "Zawsze dostępny",
+      "sequential": "Po wszystkich wcześniejszych krokach",
+      "from_start": "Od początku — bez warunków",
+      "after": "Po: {steps}"
+    },
+    "removed_step": "Usunięty krok",
+    "step_state": {
+      "available": "Gotowy do zatwierdzenia",
+      "incomplete": "Niezakończony",
+      "paused": "Wymaga poprawionej wersji",
+      "waiting_for": "Czeka na: {steps}"
+    },
+    "due_on": "do {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "zachowano z wersji {version}",
+    "restart_on": "↻ Restart po nowej wersji",
+    "restart_off": "Zachowuje akceptację",
+    "approve_step": "Zatwierdź: {name}",
+    "corrections": {
+      "title": "Poprawki do wersji {number}",
+      "description": "Wszystkie zatwierdzenia są wstrzymane do czasu dodania nowej wersji.",
+      "label": "Opisz, jakie zmiany są potrzebne",
+      "placeholder": "Np. zmień tekst albo popraw wykrojnik…",
+      "comment_required": "Komentarz jest wymagany.",
+      "open_remarks": "Otwarte uwagi do tej wersji liczą się jako powód: {count}. Komentarz jest opcjonalny.",
+      "submit": "Zgłoś poprawki"
+    },
+    "choose": {
+      "title": "Wybierz akceptację",
+      "none": "Nie ma teraz żadnego kroku, który możesz zatwierdzić."
+    },
+    "editor": {
+      "title": "Workflow akceptacji",
+      "description": "Ustaw osoby, terminy i warunki odblokowania. Kroki z takimi samymi warunkami można zatwierdzać równolegle. Do zakończenia akceptacji wymagany jest każdy krok.",
+      "restart_all": "Nowa wersja restartuje wszystkie akceptacje",
+      "restart_all_hint": "Wyłącz tę opcję dla kroku, żeby zachować jego wcześniejszą, zakończoną akceptację.",
+      "step_number": "Krok {number}",
+      "move_up": "Przesuń krok {number} w górę",
+      "move_down": "Przesuń krok {number} w dół",
+      "remove_step": "Usuń krok {number}",
+      "remove_blocked": "Najpierw usuń zależności od tego kroku w: {steps}.",
+      "unnamed_step": "Krok bez nazwy",
+      "name": "Nazwa kroku",
+      "name_placeholder": "Np. Treść, Marka, Prepress",
+      "approver": "Zatwierdzający",
+      "approver_placeholder": "Wybierz osobę",
+      "no_due_date": "Bez terminu",
+      "unlock": "Odblokowanie",
+      "unlock_sequential": "Po wszystkich wcześniejszych krokach",
+      "unlock_custom": "Po wybranych krokach / równolegle",
+      "unlock_always": "Zawsze dostępny",
+      "prerequisites": "Zatwierdzenia wymagane dla kroku {number}",
+      "prerequisites_hint": "Zaznacz wszystkie warunki. Jeśli nic nie zaznaczysz, krok jest dostępny od początku.",
+      "no_other_steps": "Dodaj inne kroki, żeby ustawić warunki.",
+      "restart_step": "Restart po nowej wersji",
+      "restart_step_aria": "Krok {number} restartuje się po nowej wersji",
+      "add_step": "Dodaj krok",
+      "notice": "Zmiana kolejności, nazw, osób zatwierdzających albo warunków odblokowania resetuje zatwierdzenia bieżącej wersji. Zmiana terminów albo przełączników restartu zachowuje decyzje.",
+      "reset_notice": "Ta zmiana resetuje zatwierdzenia już udzielone dla wersji {number}.",
+      "reset_title": "Zresetować zatwierdzenia wersji {number}?",
+      "reset_description": "Decyzje już podjęte dla tej wersji zostaną wyczyszczone, a jej akceptacja rozpocznie się od nowa. Starsze wersje pozostają bez zmian.",
+      "back": "Wstecz",
+      "save_and_reset": "Zapisz i zresetuj zatwierdzenia",
+      "issues": {
+        "empty_workflow": "Workflow musi mieć co najmniej jeden krok.",
+        "name_required": "Nadaj krokowi nazwę.",
+        "approver_required": "Wybierz, kto zatwierdza ten krok.",
+        "self_dependency": "Krok nie może czekać na własne zatwierdzenie.",
+        "missing_dependency": "Krok czeka na krok, który nie istnieje.",
+        "cycle": "Warunki odblokowania tworzą cykl. Zmień warunki albo kolejność kroków."
+      }
+    },
+    "history": {
+      "load_error": "Nie udało się wczytać historii.",
+      "empty": "Nic się jeszcze nie wydarzyło.",
+      "created": "{actor} utworzył(a) akceptację.",
+      "version_added": "{actor} dodał(a) wersję {number} do akceptacji (zachowano {kept} z {steps} zatwierdzeń).",
+      "step_approved": "{actor} zatwierdził(a) krok {step} w wersji {number}.",
+      "approved": "Wersja {number} została zatwierdzona.",
+      "corrections_requested": "{actor} zgłosił(a) poprawki do wersji {number}.",
+      "workflow_changed": "{actor} zmienił(a) workflow.",
+      "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane."
+    },
+    "toasts": {
+      "approved": "Zatwierdzono.",
+      "approve_failed": "Nie udało się zatwierdzić kroku.",
+      "corrections_requested": "Zgłoszono poprawki.",
+      "corrections_failed": "Nie udało się zgłosić poprawek.",
+      "version_added": "Dodano wersję do akceptacji.",
+      "version_failed": "Plik został przesłany, ale nie udało się skierować go do akceptacji.",
+      "workflow_saved": "Zapisano workflow.",
+      "workflow_saved_reset": "Zapisano workflow. Zatwierdzenia wersji {number} zostały zresetowane.",
+      "workflow_failed": "Nie udało się zapisać workflow."
+    },
+    "bar": {
+      "progress": "w{version} · zatwierdzono {approved}/{total}",
+      "corrections_requested": "zgłoszono poprawki"
+    },
+    "errors": {
+      "not_an_approval": "Ten element pracy nie jest akceptacją.",
+      "forbidden": "Nie masz uprawnień do wyświetlenia tego elementu pracy.",
+      "not_found": "Nie znaleziono.",
+      "not_allowed": "Może to zrobić tylko właściciel akceptacji albo administrator projektu.",
+      "not_approver": "Krok może zatwierdzić tylko osoba do niego przypisana.",
+      "step_not_available": "Tego kroku nie można jeszcze zatwierdzić.",
+      "review_blocked": "Zgłoszono poprawki. Najpierw dodaj poprawioną wersję.",
+      "not_latest_version": "Zatwierdzać można tylko najnowszą wersję.",
+      "no_version": "Najpierw dodaj wersję pliku.",
+      "comment_required": "Opisz poprawki albo najpierw dodaj uwagę do wersji.",
+      "comment_too_long": "Komentarz jest za długi.",
+      "empty_workflow": "Workflow musi mieć co najmniej jeden krok.",
+      "duplicate_step": "Kroki muszą być różne.",
+      "invalid_unlock_mode": "Nieprawidłowa reguła odblokowania.",
+      "missing_dependency": "Warunek odblokowania wskazuje krok, który został usunięty.",
+      "self_dependency": "Krok nie może czekać na własne zatwierdzenie.",
+      "cycle": "Warunki odblokowania tworzą cykl. Zmień warunki albo kolejność kroków.",
+      "invalid_approver": "Zatwierdzającym musi być aktywny członek projektu.",
+      "approver_required": "Każdy krok wymaga zatwierdzającego.",
+      "name_required": "Każdy krok wymaga nazwy.",
+      "name_too_long": "Nazwa kroku jest za długa.",
+      "too_many_steps": "Workflow może mieć co najwyżej 50 kroków.",
+      "invalid_due_date": "Termin jest nieprawidłowy.",
+      "other_work_item": "Plik należy do innego elementu pracy.",
+      "other_document": "Każda wersja akceptacji musi być wersją tego samego pliku.",
+      "state_group_missing": "Projekt nie ma stanu w grupie, której potrzebuje akceptacja. Dodaj go w ustawieniach projektu.",
+      "invalid_type": "Nie można przesłać pliku tego typu.",
+      "invalid_size": "Plik jest pusty albo jego rozmiar jest nieprawidłowy.",
+      "file_too_large": "Plik jest większy, niż dozwolono.",
+      "type_changed": "Nowa wersja musi być plikiem tego samego typu co pierwsza.",
+      "changed_externally": "Plik został zmieniony w SharePoint po ostatniej wersji.",
+      "name_taken": "Plik o tej nazwie już istnieje w bibliotece.",
+      "upload_incomplete": "Plik nie dotarł do magazynu w całości. Spróbuj jeszcze raz.",
+      "size_mismatch": "Zapisany plik nie ma zapowiedzianego rozmiaru. Spróbuj jeszcze raz.",
+      "upload_expired": "Przesyłanie trwało zbyt długo. Spróbuj jeszcze raz.",
+      "not_configured": "Magazyn dokumentów jest niedostępny.",
+      "throttled": "Magazyn jest zajęty. Spróbuj jeszcze raz za chwilę.",
+      "upload_unsupported": "Ten magazyn nie przyjmuje plików przesyłanych z przeglądarki.",
+      "upload_failed": "Nie udało się wysłać pliku do magazynu."
+    }
+  },
+  "document_upload": {
+    "failed": "Nie udało się przesłać pliku.",
+    "uploading": "Przesyłanie… {percent}%",
+    "checking": "Sprawdzanie pliku… {percent}%",
+    "finishing": "Kończenie…"
   }
 }

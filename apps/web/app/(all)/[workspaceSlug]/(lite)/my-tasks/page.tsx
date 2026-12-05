@@ -12,7 +12,6 @@ import { useTranslation } from "@plane/i18n";
 import { ContentWrapper } from "@/components/core/content-wrapper";
 import { LiteHome } from "@/components/lite/home";
 import { LitePageHeader } from "@/components/lite/page-header";
-import { LitePeekOverview } from "@/components/lite/peek-overview";
 import { useLite } from "@/hooks/store/use-lite";
 
 /** The Lite home, "Today and next" (`docs/lite.md`) */
@@ -32,7 +31,6 @@ function LiteHomePage() {
       <ContentWrapper>
         <LiteHome workspaceSlug={slug} hasError={!!error} />
       </ContentWrapper>
-      <LitePeekOverview onClose={refresh} />
     </>
   );
 }
