@@ -50,6 +50,7 @@ Updated by every roadmap PR (see "Keeping this plan current" below). Steps not l
 | F5     | open            | [#597](https://github.com/OSM-Piatnica/pi-plane/pull/597)                                                                                                                       | `0175_initiative_target_metric`; metric on goals and initiatives, apart from work progress; deviations: [#601](https://github.com/OSM-Piatnica/pi-plane/issues/601); see F5                                              |
 | G1     | merged          | [#474](https://github.com/OSM-Piatnica/pi-plane/pull/474)                                                                                                                       | `docs/app-rail.md`                                                                                                                                                                                                       |
 | G2, G3 | merged          | [#480](https://github.com/OSM-Piatnica/pi-plane/pull/480)                                                                                                                       | `0161`; nothing visible until a second app or a feature is available; `docs/workspace-features.md`                                                                                                                       |
+| G5     | open            | (PR link follows)                                                                                                                                                               | no migration; hint kept in `localStorage` per person; `AppEmptyState`; Approvals left as a seam; `docs/app-rail.md`                                                                                                      |
 
 ### Keeping this plan current
 
@@ -678,6 +679,7 @@ Stickies stay under Projects and Home (they are personal notes, not a destinatio
 **G5. Onboarding and empty states. Size S.**
 
 - First-run hint that explains the rail; empty states in each app that say what it is for and link to the full Projects app.
+- As built: no migration. The hint is a card (`<AppRailHint>`) shown once to a person with two or more apps whose rail is on screen; the dismissal is in `localStorage` per person and device, not per workspace, because a per-person flag in the profile or `WorkspaceUserProperties` would need a column. Empty states: a shared `AppEmptyState` for My tasks (home, board, detail) and the Initiatives roadmap; the Initiatives list gains "Open Projects". Left out: the Approvals app (C6, not merged: see the seam in `docs/app-rail.md`), the per-section texts of My tasks home and the Initiatives sidebar note (unchanged). See `docs/app-rail.md`.
 
 ## 9. Order and parallel work
 
