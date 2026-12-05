@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "앞으로 2주",
       "day_label": "{date}: {count, plural, one {마감 작업 항목 #개} other {마감 작업 항목 #개}}"
+    },
+    "detail": {
+      "open_in_projects": "프로젝트에서 열기",
+      "unavailable_title": "이 작업 항목을 사용할 수 없습니다",
+      "unavailable_description": "존재하지 않거나 볼 수 있는 권한이 없습니다.",
+      "assign_to_me": "나에게 할당",
+      "checklist_progress": "{total}개 중 {done}개 완료",
+      "approval_note": "이 작업 항목은 수락입니다. 버전, 단계, 기록은 프로젝트 앱에 있습니다.",
+      "review": {
+        "title": "검토 결정",
+        "status": {
+          "locked": "이전 단계를 기다리는 중",
+          "paused": "일시 중지됨: 수정 요청됨",
+          "available": "결정 가능",
+          "approved": "승인됨"
+        },
+        "approver": "승인자: {name}",
+        "acceptance": "속한 수락",
+        "decided": "{name}님이 {date}에 승인",
+        "request_corrections": "수정 요청",
+        "comment_label": "무엇을 수정해야 하나요? (필수)",
+        "approved_toast": "승인했습니다.",
+        "corrections_toast": "수정을 요청했습니다.",
+        "error": "결정을 저장하지 못했습니다.",
+        "load_error": "수락을 불러오지 못했습니다."
+      }
     }
   },
   "approval": {

@@ -5,7 +5,14 @@
  */
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
-import type { TFocus, TLiteBoardColumnKey, TLiteBoardIssue, TLiteQuickAddData, TStateGroups } from "@plane/types";
+import type {
+  TFocus,
+  TLiteApproval,
+  TLiteBoardColumnKey,
+  TLiteBoardIssue,
+  TLiteQuickAddData,
+  TStateGroups,
+} from "@plane/types";
 import { buildLiteHomeSections } from "@/helpers/lite";
 import type { TLiteHomeSection } from "@/helpers/lite";
 import { getLiteBoardDoneSince, groupLiteBoardIssues, LITE_BOARD_OPEN_GROUPS } from "@/helpers/lite-board";
@@ -13,7 +20,16 @@ import { FocusService } from "@/services/focus.service";
 import { LiteService } from "@/services/lite.service";
 
 type TFocusApi = Pick<FocusService, "getWorkspaceFocus">;
-type TLiteApi = Pick<LiteService, "listBoardIssues" | "createIssue" | "updateIssueState" | "addBlockedBy">;
+type TLiteApi = Pick<
+  LiteService,
+  | "listBoardIssues"
+  | "createIssue"
+  | "updateIssueState"
+  | "addBlockedBy"
+  | "getApproval"
+  | "approveStep"
+  | "requestCorrections"
+>;
 
 /** Work items per focus list on the Lite home; the API allows up to 200 */
 export const LITE_FOCUS_LIMIT = 100;
@@ -40,6 +56,19 @@ export interface ILiteStore {
   /** More open work items match than the board holds */
   isBoardTruncated: boolean;
   boardColumns: Record<TLiteBoardColumnKey, TLiteBoardIssue[]>;
+  /** The acceptances of review work items opened in the detail, by the acceptance's work item id */
+  approvals: Record<string, TLiteApproval>;
+  getApproval: (approvalIssueId: string | null | undefined) => TLiteApproval | undefined;
+  fetchApproval: (workspaceSlug: string, projectId: string, approvalIssueId: string) => Promise<TLiteApproval>;
+  /** Approves a step, then reloads the acceptance (the error of a refused decision is rethrown) */
+  approveStep: (workspaceSlug: string, projectId: string, approvalIssueId: string, stepId: string) => Promise<void>;
+  /** Requests corrections with a comment, then reloads the acceptance */
+  requestCorrections: (
+    workspaceSlug: string,
+    projectId: string,
+    approvalIssueId: string,
+    comment: string
+  ) => Promise<void>;
   fetchFocus: (workspaceSlug: string) => Promise<TFocus>;
   fetchBoard: (workspaceSlug: string, userId: string, today: string) => Promise<void>;
   /** Moves a work item to another state at once, and back when the request fails (the error is rethrown) */
@@ -59,6 +88,7 @@ export class LiteStore implements ILiteStore {
   workspaceSlug: string | undefined = undefined;
   boardIssues: TLiteBoardIssue[] | undefined = undefined;
   isBoardTruncated = false;
+  approvals: Record<string, TLiteApproval> = {};
   private focusService: TFocusApi;
   private liteService: TLiteApi;
 
@@ -68,6 +98,10 @@ export class LiteStore implements ILiteStore {
       workspaceSlug: observable,
       boardIssues: observable.ref,
       isBoardTruncated: observable,
+      approvals: observable.ref,
+      fetchApproval: action,
+      approveStep: action,
+      requestCorrections: action,
       focusService: false,
       liteService: false,
       homeSections: computed,
@@ -95,7 +129,30 @@ export class LiteStore implements ILiteStore {
     this.focus = undefined;
     this.boardIssues = undefined;
     this.isBoardTruncated = false;
+    this.approvals = {};
   }
+
+  getApproval = (approvalIssueId: string | null | undefined): TLiteApproval | undefined =>
+    approvalIssueId ? this.approvals[approvalIssueId] : undefined;
+
+  fetchApproval = async (workspaceSlug: string, projectId: string, approvalIssueId: string): Promise<TLiteApproval> => {
+    this.selectWorkspace(workspaceSlug);
+    const approval = await this.liteService.getApproval(workspaceSlug, projectId, approvalIssueId);
+    runInAction(() => {
+      if (this.workspaceSlug === workspaceSlug) this.approvals = { ...this.approvals, [approvalIssueId]: approval };
+    });
+    return approval;
+  };
+
+  approveStep = async (workspaceSlug: string, projectId: string, approvalIssueId: string, stepId: string) => {
+    await this.liteService.approveStep(workspaceSlug, projectId, approvalIssueId, stepId);
+    await this.fetchApproval(workspaceSlug, projectId, approvalIssueId);
+  };
+
+  requestCorrections = async (workspaceSlug: string, projectId: string, approvalIssueId: string, comment: string) => {
+    await this.liteService.requestCorrections(workspaceSlug, projectId, approvalIssueId, comment.trim());
+    await this.fetchApproval(workspaceSlug, projectId, approvalIssueId);
+  };
 
   fetchFocus = async (workspaceSlug: string): Promise<TFocus> => {
     this.selectWorkspace(workspaceSlug);

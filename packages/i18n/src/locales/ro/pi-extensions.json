@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Următoarele două săptămâni",
       "day_label": "{date}: {count, plural, one {# activitate cu termen} few {# activități cu termen} other {# de activități cu termen}}"
+    },
+    "detail": {
+      "open_in_projects": "Deschide în Proiecte",
+      "unavailable_title": "Acest element de lucru nu este disponibil",
+      "unavailable_description": "Nu există sau nu aveți voie să îl vedeți.",
+      "assign_to_me": "Atribuie-mi",
+      "checklist_progress": "{done} din {total} finalizate",
+      "approval_note": "Acest element de lucru este o acceptare. Versiunile, pașii și istoricul ei sunt în aplicația Proiecte.",
+      "review": {
+        "title": "Decizia de revizuire",
+        "status": {
+          "locked": "Așteaptă pașii anteriori",
+          "paused": "În pauză: s-au cerut corecturi",
+          "available": "Gata pentru decizie",
+          "approved": "Aprobat"
+        },
+        "approver": "Aprobator: {name}",
+        "acceptance": "Parte din acceptare",
+        "decided": "Aprobat de {name} la {date}",
+        "request_corrections": "Cere corecturi",
+        "comment_label": "Ce trebuie corectat? (obligatoriu)",
+        "approved_toast": "Aprobat.",
+        "corrections_toast": "Corecturi cerute.",
+        "error": "Decizia nu a putut fi salvată.",
+        "load_error": "Acceptarea nu a putut fi încărcată."
+      }
     }
   },
   "approval": {

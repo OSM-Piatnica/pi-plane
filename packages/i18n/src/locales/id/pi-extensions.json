@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Dua minggu ke depan",
       "day_label": "{date}: {count, plural, one {# item kerja jatuh tempo} other {# item kerja jatuh tempo}}"
+    },
+    "detail": {
+      "open_in_projects": "Buka di Proyek",
+      "unavailable_title": "Item kerja ini tidak tersedia",
+      "unavailable_description": "Item ini tidak ada, atau Anda tidak boleh melihatnya.",
+      "assign_to_me": "Tugaskan ke saya",
+      "checklist_progress": "{done} dari {total} selesai",
+      "approval_note": "Item kerja ini adalah penerimaan. Versi, langkah, dan riwayatnya ada di aplikasi Proyek.",
+      "review": {
+        "title": "Keputusan tinjauan",
+        "status": {
+          "locked": "Menunggu langkah sebelumnya",
+          "paused": "Dijeda: perbaikan diminta",
+          "available": "Siap untuk diputuskan",
+          "approved": "Disetujui"
+        },
+        "approver": "Penyetuju: {name}",
+        "acceptance": "Bagian dari penerimaan",
+        "decided": "Disetujui oleh {name} pada {date}",
+        "request_corrections": "Minta perbaikan",
+        "comment_label": "Apa yang perlu diperbaiki? (wajib)",
+        "approved_toast": "Disetujui.",
+        "corrections_toast": "Perbaikan diminta.",
+        "error": "Keputusan tidak dapat disimpan.",
+        "load_error": "Penerimaan tidak dapat dimuat."
+      }
     }
   },
   "approval": {

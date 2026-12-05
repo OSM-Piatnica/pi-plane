@@ -9,12 +9,13 @@ import { PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { ControlLink } from "@plane/blocks/layout";
 import { useTranslation } from "@plane/i18n";
 import type { TFocusIssue, TFocusLink } from "@plane/types";
-import { cn, generateWorkItemLink } from "@plane/utils";
+import { cn } from "@plane/utils";
 import { getFocusIssueKey } from "@/helpers/lite";
+import { getLiteWorkItemPath } from "@/helpers/lite-detail";
 import type { TLiteHomeRow, TLiteHomeSectionKey } from "@/helpers/lite";
-import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProjectState } from "@/hooks/store/use-project-state";
+import { useAppRouter } from "@/hooks/use-app-router";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
 
 type Props = {
@@ -95,25 +96,19 @@ const FocusRowDetails = observer(function FocusRowDetails(props: {
 });
 
 /**
- * One work item on the Lite home. A click opens the work item's peek view (the simple detail of step E3 is not
- * built yet); Ctrl or Cmd and click opens its page in a new tab.
+ * One work item on the Lite home. A click opens its simple detail (`/my-tasks/<KEY>-<n>/`); Ctrl or Cmd and click
+ * opens it in a new tab.
  */
 export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
   const { workspaceSlug, sectionKey, row } = props;
   const { issue } = row;
   const { t } = useTranslation();
   const { formatDate } = useLocalizedDates();
-  const { setPeekIssue } = useIssueDetail();
+  const router = useAppRouter();
   const { getStateById } = useProjectState();
   const state = getStateById(issue.state_id);
 
-  const href = generateWorkItemLink({
-    workspaceSlug,
-    projectId: issue.project_id,
-    issueId: issue.id,
-    projectIdentifier: issue.project_identifier,
-    sequenceId: issue.sequence_id,
-  });
+  const href = getLiteWorkItemPath(workspaceSlug, issue.project_identifier, issue.sequence_id);
 
   const isDueOverdue = sectionKey === "overdue" && row.overdue.includes("due");
 
@@ -121,8 +116,7 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
     <li className="border-b border-subtle last:border-b-0">
       <ControlLink
         href={href}
-        target="_blank"
-        onClick={() => setPeekIssue({ workspaceSlug, projectId: issue.project_id, issueId: issue.id })}
+        onClick={() => router.push(href)}
         className="flex w-full items-start gap-3 px-3 py-2.5 hover:bg-layer-transparent-hover focus-visible:bg-layer-transparent-hover focus-visible:outline-none"
       >
         <StateGroupIcon

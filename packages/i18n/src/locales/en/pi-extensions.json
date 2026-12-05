@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Next two weeks",
       "day_label": "{date}: {count, plural, one {# work item due} other {# work items due}}"
+    },
+    "detail": {
+      "open_in_projects": "Open in Projects",
+      "unavailable_title": "This work item is not available",
+      "unavailable_description": "It does not exist, or you may not see it.",
+      "assign_to_me": "Assign to me",
+      "checklist_progress": "{done} of {total} done",
+      "approval_note": "This work item is an acceptance. Its versions, steps and history are in the Projects app.",
+      "review": {
+        "title": "Review decision",
+        "status": {
+          "locked": "Waiting for earlier steps",
+          "paused": "Paused: corrections requested",
+          "available": "Ready for a decision",
+          "approved": "Approved"
+        },
+        "approver": "Approver: {name}",
+        "acceptance": "Part of acceptance",
+        "decided": "Approved by {name} on {date}",
+        "request_corrections": "Request corrections",
+        "comment_label": "What has to be corrected? (required)",
+        "approved_toast": "Approved.",
+        "corrections_toast": "Corrections requested.",
+        "error": "The decision could not be saved.",
+        "load_error": "The acceptance could not be loaded."
+      }
     }
   },
   "approval": {

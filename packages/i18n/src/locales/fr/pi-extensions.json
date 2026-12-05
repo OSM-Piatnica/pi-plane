@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Deux prochaines semaines",
       "day_label": "{date} : {count, plural, one {# élément de travail à échéance} many {# éléments de travail à échéance} other {# éléments de travail à échéance}}"
+    },
+    "detail": {
+      "open_in_projects": "Ouvrir dans Projets",
+      "unavailable_title": "Cet élément de travail n'est pas disponible",
+      "unavailable_description": "Il n'existe pas ou vous ne pouvez pas le voir.",
+      "assign_to_me": "M'assigner",
+      "checklist_progress": "{done} sur {total} terminés",
+      "approval_note": "Cet élément de travail est une validation. Ses versions, étapes et son historique sont dans l'application Projets.",
+      "review": {
+        "title": "Décision de revue",
+        "status": {
+          "locked": "En attente des étapes précédentes",
+          "paused": "En pause : corrections demandées",
+          "available": "Prêt pour une décision",
+          "approved": "Approuvé"
+        },
+        "approver": "Approbateur : {name}",
+        "acceptance": "Fait partie de la validation",
+        "decided": "Approuvé par {name} le {date}",
+        "request_corrections": "Demander des corrections",
+        "comment_label": "Que faut-il corriger ? (obligatoire)",
+        "approved_toast": "Approuvé.",
+        "corrections_toast": "Corrections demandées.",
+        "error": "La décision n'a pas pu être enregistrée.",
+        "load_error": "La validation n'a pas pu être chargée."
+      }
     }
   },
   "approval": {

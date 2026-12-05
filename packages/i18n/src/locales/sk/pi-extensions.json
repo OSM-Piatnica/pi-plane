@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Najbližšie dva týždne",
       "day_label": "{date}: {count, plural, one {# pracovná položka s termínom} few {# pracovné položky s termínom} many {# pracovnej položky s termínom} other {# pracovných položiek s termínom}}"
+    },
+    "detail": {
+      "open_in_projects": "Otvoriť v Projektoch",
+      "unavailable_title": "Táto pracovná položka nie je dostupná",
+      "unavailable_description": "Neexistuje, alebo ju nemáte oprávnenie vidieť.",
+      "assign_to_me": "Priradiť mne",
+      "checklist_progress": "Hotovo {done} z {total}",
+      "approval_note": "Táto pracovná položka je akceptácia. Jej verzie, kroky a história sú v aplikácii Projekty.",
+      "review": {
+        "title": "Rozhodnutie o kontrole",
+        "status": {
+          "locked": "Čaká na skoršie kroky",
+          "paused": "Pozastavené: vyžiadané opravy",
+          "available": "Pripravené na rozhodnutie",
+          "approved": "Schválené"
+        },
+        "approver": "Schvaľovateľ: {name}",
+        "acceptance": "Súčasť akceptácie",
+        "decided": "Schválil(a) {name} dňa {date}",
+        "request_corrections": "Vyžiadať opravy",
+        "comment_label": "Čo treba opraviť? (povinné)",
+        "approved_toast": "Schválené.",
+        "corrections_toast": "Opravy vyžiadané.",
+        "error": "Rozhodnutie sa nepodarilo uložiť.",
+        "load_error": "Akceptáciu sa nepodarilo načítať."
+      }
     }
   },
   "approval": {

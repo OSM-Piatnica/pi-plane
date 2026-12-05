@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Komende twee weken",
       "day_label": "{date}: {count, plural, one {# werkitem vervalt} other {# werkitems vervallen}}"
+    },
+    "detail": {
+      "open_in_projects": "Openen in Projecten",
+      "unavailable_title": "Dit werkitem is niet beschikbaar",
+      "unavailable_description": "Het bestaat niet, of je mag het niet zien.",
+      "assign_to_me": "Aan mij toewijzen",
+      "checklist_progress": "{done} van {total} klaar",
+      "approval_note": "Dit werkitem is een acceptatie. De versies, stappen en geschiedenis ervan staan in de Projecten-app.",
+      "review": {
+        "title": "Beoordelingsbesluit",
+        "status": {
+          "locked": "Wacht op eerdere stappen",
+          "paused": "Gepauzeerd: correcties gevraagd",
+          "available": "Klaar voor een besluit",
+          "approved": "Goedgekeurd"
+        },
+        "approver": "Goedkeurder: {name}",
+        "acceptance": "Onderdeel van acceptatie",
+        "decided": "Goedgekeurd door {name} op {date}",
+        "request_corrections": "Correcties vragen",
+        "comment_label": "Wat moet er verbeterd worden? (verplicht)",
+        "approved_toast": "Goedgekeurd.",
+        "corrections_toast": "Correcties gevraagd.",
+        "error": "Het besluit kon niet worden opgeslagen.",
+        "load_error": "De acceptatie kon niet worden geladen."
+      }
     }
   },
   "approval": {

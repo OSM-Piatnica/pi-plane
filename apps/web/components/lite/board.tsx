@@ -14,13 +14,14 @@ import { ControlLink } from "@plane/blocks/layout";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { TLiteBoardColumnKey, TLiteBoardIssue } from "@plane/types";
-import { cn, generateWorkItemLink } from "@plane/utils";
+import { cn } from "@plane/utils";
 import { getLiteErrorMessage } from "@/helpers/lite";
+import { getLiteWorkItemPath } from "@/helpers/lite-detail";
 import { getLiteBoardTargetStateId, LITE_BOARD_COLUMNS, LITE_BOARD_DONE_DAYS } from "@/helpers/lite-board";
-import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useLite } from "@/hooks/store/use-lite";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
+import { useAppRouter } from "@/hooks/use-app-router";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
 
 const DRAG_TYPE = "application/x-pi-plane-lite-issue";
@@ -36,11 +37,12 @@ const LiteBoardCard = observer(function LiteBoardCard(props: {
   const { workspaceSlug, issue, columnIndex, onMove } = props;
   const { t } = useTranslation();
   const { formatDate } = useLocalizedDates();
-  const { setPeekIssue } = useIssueDetail();
+  const router = useAppRouter();
   const { getProjectIdentifierById } = useProject();
   const { getStateById } = useProjectState();
   const identifier = getProjectIdentifierById(issue.project_id) ?? "";
   const state = getStateById(issue.state_id);
+  const href = getLiteWorkItemPath(workspaceSlug, identifier, issue.sequence_id);
   const previous = LITE_BOARD_COLUMNS[columnIndex - 1];
   const next = LITE_BOARD_COLUMNS[columnIndex + 1];
 
@@ -54,15 +56,8 @@ const LiteBoardCard = observer(function LiteBoardCard(props: {
       className="flex cursor-grab flex-col gap-1 rounded-md border border-subtle bg-surface-1 p-2 active:cursor-grabbing"
     >
       <ControlLink
-        href={generateWorkItemLink({
-          workspaceSlug,
-          projectId: issue.project_id,
-          issueId: issue.id,
-          projectIdentifier: identifier,
-          sequenceId: issue.sequence_id,
-        })}
-        target="_blank"
-        onClick={() => setPeekIssue({ workspaceSlug, projectId: issue.project_id, issueId: issue.id })}
+        href={href}
+        onClick={() => router.push(href)}
         className="flex min-w-0 items-start gap-2 focus-visible:outline-none"
       >
         <StateGroupIcon

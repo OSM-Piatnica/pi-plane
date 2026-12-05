@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Önümüzdeki iki hafta",
       "day_label": "{date}: {count, plural, one {son tarihi olan # iş öğesi} other {son tarihi olan # iş öğesi}}"
+    },
+    "detail": {
+      "open_in_projects": "Projeler'de aç",
+      "unavailable_title": "Bu iş öğesi kullanılamıyor",
+      "unavailable_description": "Mevcut değil ya da görme izniniz yok.",
+      "assign_to_me": "Bana ata",
+      "checklist_progress": "{total} işten {done} tanesi tamamlandı",
+      "approval_note": "Bu iş öğesi bir kabuldür. Sürümleri, adımları ve geçmişi Projeler uygulamasındadır.",
+      "review": {
+        "title": "İnceleme kararı",
+        "status": {
+          "locked": "Önceki adımlar bekleniyor",
+          "paused": "Duraklatıldı: düzeltme istendi",
+          "available": "Karar için hazır",
+          "approved": "Onaylandı"
+        },
+        "approver": "Onaylayan: {name}",
+        "acceptance": "Kabulün parçası",
+        "decided": "{name} tarafından {date} tarihinde onaylandı",
+        "request_corrections": "Düzeltme iste",
+        "comment_label": "Neyin düzeltilmesi gerekiyor? (zorunlu)",
+        "approved_toast": "Onaylandı.",
+        "corrections_toast": "Düzeltme istendi.",
+        "error": "Karar kaydedilemedi.",
+        "load_error": "Kabul yüklenemedi."
+      }
     }
   },
   "approval": {

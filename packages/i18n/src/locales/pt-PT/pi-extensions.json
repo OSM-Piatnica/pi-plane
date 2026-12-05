@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "Próximas duas semanas",
       "day_label": "{date}: {count, plural, one {# item de trabalho com data limite} many {# itens de trabalho com data limite} other {# itens de trabalho com data limite}}"
+    },
+    "detail": {
+      "open_in_projects": "Abrir em Projetos",
+      "unavailable_title": "Este item de trabalho não está disponível",
+      "unavailable_description": "Não existe ou não tem permissão para o ver.",
+      "assign_to_me": "Atribuir a mim",
+      "checklist_progress": "{done} de {total} concluídos",
+      "approval_note": "Este item de trabalho é uma aceitação. As suas versões, etapas e histórico estão na aplicação Projetos.",
+      "review": {
+        "title": "Decisão da revisão",
+        "status": {
+          "locked": "A aguardar etapas anteriores",
+          "paused": "Em pausa: correções pedidas",
+          "available": "Pronto para decisão",
+          "approved": "Aprovado"
+        },
+        "approver": "Aprovador: {name}",
+        "acceptance": "Parte da aceitação",
+        "decided": "Aprovado por {name} em {date}",
+        "request_corrections": "Pedir correções",
+        "comment_label": "O que tem de ser corrigido? (obrigatório)",
+        "approved_toast": "Aprovado.",
+        "corrections_toast": "Correções pedidas.",
+        "error": "Não foi possível guardar a decisão.",
+        "load_error": "Não foi possível carregar a aceitação."
+      }
     }
   },
   "approval": {

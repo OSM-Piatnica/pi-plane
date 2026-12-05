@@ -1260,6 +1260,32 @@
     "calendar": {
       "title": "未來兩週",
       "day_label": "{date}：{count, plural, one {# 個工作事項到期} other {# 個工作事項到期}}"
+    },
+    "detail": {
+      "open_in_projects": "在專案中開啟",
+      "unavailable_title": "此工作項目無法使用",
+      "unavailable_description": "它不存在，或您無權查看。",
+      "assign_to_me": "指派給我",
+      "checklist_progress": "已完成 {done}/{total}",
+      "approval_note": "此工作項目是一項驗收。其版本、步驟和歷史記錄在專案應用程式中。",
+      "review": {
+        "title": "審核決定",
+        "status": {
+          "locked": "正在等待前面的步驟",
+          "paused": "已暫停：已要求修改",
+          "available": "可以做決定",
+          "approved": "已核准"
+        },
+        "approver": "核准者：{name}",
+        "acceptance": "所屬驗收",
+        "decided": "{name} 於 {date} 核准",
+        "request_corrections": "要求修改",
+        "comment_label": "需要修改什麼？（必填）",
+        "approved_toast": "已核准。",
+        "corrections_toast": "已要求修改。",
+        "error": "無法儲存決定。",
+        "load_error": "無法載入驗收。"
+      }
     }
   },
   "approval": {
