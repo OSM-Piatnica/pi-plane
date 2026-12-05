@@ -74,6 +74,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
   const [isEditing, setIsEditing] = useState(false);
   const [isChoosing, setIsChoosing] = useState(false);
   const [isRequesting, setIsRequesting] = useState(false);
+  const [delegatingStepId, setDelegatingStepId] = useState<string | undefined>(undefined);
   const [tab, setTab] = useState<string>("approval");
 
   const {
@@ -193,10 +194,12 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
               isLoading={isViewingOlder && !olderDetail}
               isPaused={isPaused}
               approvableIds={approval.my_available_step_ids}
+              delegableIds={disabled ? [] : (approval.delegable_step_ids ?? [])}
               busyStepId={busyStepId}
               onApprove={(stepId) => {
                 if (!disabled) void approve(stepId);
               }}
+              onDelegate={setDelegatingStepId}
             />
           </div>
         </TabsPanel>
@@ -215,6 +218,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
       <AcceptanceDialogs
         workspaceSlug={workspaceSlug}
         projectId={projectId}
+        issueId={issueId}
         approval={approval}
         initialDraft={draftFromSteps(approval.steps)}
         myAvailable={myAvailable}
@@ -222,10 +226,12 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
         isEditing={isEditing}
         isChoosing={isChoosing}
         isRequesting={isRequesting}
+        delegatingStep={approval.steps.find((step) => step.id === delegatingStepId)}
         openRemarks={countOpenRemarks}
         onCloseEditor={() => setIsEditing(false)}
         onCloseChoosing={() => setIsChoosing(false)}
         onCloseRequesting={() => setIsRequesting(false)}
+        onCloseDelegating={() => setDelegatingStepId(undefined)}
         onSaveWorkflow={saveWorkflow}
         onApprove={(stepId) => void approve(stepId)}
         onSubmitCorrections={requestCorrections}

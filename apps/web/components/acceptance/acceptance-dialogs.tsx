@@ -16,11 +16,13 @@ import { useUser } from "@/hooks/store/user";
 // local imports
 import { ChooseApprovalDialog } from "./choose-approval-dialog";
 import { CorrectionsDialog } from "./corrections-dialog";
+import { DelegateStepDialog } from "./delegate-step-dialog";
 import { WorkflowEditorDialog } from "./workflow-editor-dialog";
 
 type TProps = {
   workspaceSlug: string;
   projectId: string;
+  issueId: string;
   approval: TApproval;
   initialDraft: TWorkflowDraftStep[];
   myAvailable: TApprovalStep[];
@@ -28,11 +30,14 @@ type TProps = {
   isEditing: boolean;
   isChoosing: boolean;
   isRequesting: boolean;
+  /** The step being handed to someone else (C8a). */
+  delegatingStep: TApprovalStep | undefined;
   /** The open remarks of the latest version; read when the corrections dialog renders. */
   openRemarks: () => number;
   onCloseEditor: () => void;
   onCloseChoosing: () => void;
   onCloseRequesting: () => void;
+  onCloseDelegating: () => void;
   onSaveWorkflow: (draft: TWorkflowDraftStep[]) => Promise<void>;
   onApprove: (stepId: string) => void;
   onSubmitCorrections: (comment: string) => Promise<void>;
@@ -43,6 +48,7 @@ export const AcceptanceDialogs = observer(function AcceptanceDialogs(props: TPro
   const {
     workspaceSlug,
     projectId,
+    issueId,
     approval,
     initialDraft,
     myAvailable,
@@ -50,10 +56,12 @@ export const AcceptanceDialogs = observer(function AcceptanceDialogs(props: TPro
     isEditing,
     isChoosing,
     isRequesting,
+    delegatingStep,
     openRemarks,
     onCloseEditor,
     onCloseChoosing,
     onCloseRequesting,
+    onCloseDelegating,
     onSaveWorkflow,
     onApprove,
     onSubmitCorrections,
@@ -67,6 +75,7 @@ export const AcceptanceDialogs = observer(function AcceptanceDialogs(props: TPro
         <WorkflowEditorDialog
           workspaceSlug={workspaceSlug}
           projectId={projectId}
+          issueId={issueId}
           initial={initialDraft}
           latest={
             approval.latest_version && approval.current_version
@@ -94,6 +103,15 @@ export const AcceptanceDialogs = observer(function AcceptanceDialogs(props: TPro
           openRemarks={openRemarks()}
           onClose={onCloseRequesting}
           onSubmit={onSubmitCorrections}
+        />
+      )}
+      {delegatingStep && (
+        <DelegateStepDialog
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          step={delegatingStep}
+          onClose={onCloseDelegating}
         />
       )}
     </>

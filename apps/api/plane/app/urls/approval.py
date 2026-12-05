@@ -5,10 +5,13 @@
 from django.urls import path
 
 from plane.app.views import (
+    ApprovalApproverSuggestionsEndpoint,
     ApprovalCorrectionsEndpoint,
     ApprovalEndpoint,
     ApprovalEventsEndpoint,
     ApprovalStepApproveEndpoint,
+    ApprovalStepDelegateEndpoint,
+    ApprovalStepDelegatesEndpoint,
     ApprovalVersionEndpoint,
     ApprovalWorkflowEndpoint,
 )
@@ -34,6 +37,22 @@ urlpatterns = [
         f"{APPROVAL}/request-corrections/",
         ApprovalCorrectionsEndpoint.as_view(),
         name="issue-approval-request-corrections",
+    ),
+    # C8a: approvers suggested from RACI, delegation of a step
+    path(
+        f"{APPROVAL}/approver-suggestions/",
+        ApprovalApproverSuggestionsEndpoint.as_view(),
+        name="issue-approval-approver-suggestions",
+    ),
+    path(
+        f"{APPROVAL}/steps/<uuid:step_id>/delegates/",
+        ApprovalStepDelegatesEndpoint.as_view(),
+        name="issue-approval-step-delegates",
+    ),
+    path(
+        f"{APPROVAL}/steps/<uuid:step_id>/delegate/",
+        ApprovalStepDelegateEndpoint.as_view(),
+        name="issue-approval-step-delegate",
     ),
     path(f"{APPROVAL}/events/", ApprovalEventsEndpoint.as_view(), name="issue-approval-events"),
 ]

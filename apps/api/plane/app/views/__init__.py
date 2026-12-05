@@ -190,6 +190,11 @@ from .issue.approval import (
     ApprovalVersionEndpoint,
     ApprovalWorkflowEndpoint,
 )
+from .issue.approval_delegation import (
+    ApprovalApproverSuggestionsEndpoint,
+    ApprovalStepDelegateEndpoint,
+    ApprovalStepDelegatesEndpoint,
+)
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,

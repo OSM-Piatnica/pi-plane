@@ -15,7 +15,9 @@ Events and their direct recipients (the person who made the change is never told
 * ``step_unlocked``: the approver of a step the last decision made available;
 * ``corrections_requested``: the owners of the acceptance and every approver;
 * ``approved``: the owners, every approver and the subscribers of the work item;
-* ``step_approved``: nobody directly (the next approver hears ``step_unlocked``).
+* ``step_approved``: nobody directly (the next approver hears ``step_unlocked``);
+* ``delegated`` (C8a): the new approver of the step. The person who handed it over is never told (the history has it),
+  and no department hears about it.
 
 The owners are the assignees of the acceptance work item, directly or through a group. On top of them the people of
 the departments with a RACI role on the work item hear about the events the workspace's matrix gives their role
@@ -43,9 +45,10 @@ STEP_UNLOCKED = "step_unlocked"
 STEP_APPROVED = "step_approved"
 CORRECTIONS_REQUESTED = "corrections_requested"
 APPROVED = "approved"
+DELEGATED = "delegated"
 
 # A person who qualifies for several events of one action hears about the first of these
-EVENT_PRIORITY = (APPROVED, CORRECTIONS_REQUESTED, VERSION_ADDED, STEP_UNLOCKED, STEP_APPROVED)
+EVENT_PRIORITY = (APPROVED, CORRECTIONS_REQUESTED, VERSION_ADDED, STEP_UNLOCKED, DELEGATED, STEP_APPROVED)
 
 DIRECT = "direct"
 RACI = "raci"
@@ -60,6 +63,7 @@ ADMIN_ROLE = 20
 RACI_EVENTS = {
     VERSION_ADDED: ("approval_requested",),
     STEP_UNLOCKED: (),
+    DELEGATED: (),
     STEP_APPROVED: ("approval_decided",),
     CORRECTIONS_REQUESTED: ("approval_decided",),
     APPROVED: ("approval_decided", "completed"),
@@ -77,7 +81,7 @@ def direct_recipients(event, *, owner_ids, approver_by_step, step_ids=(), subscr
     about (needing approval on a new version, or newly unlocked).
     """
     found = defaultdict(list)
-    if event in (VERSION_ADDED, STEP_UNLOCKED):
+    if event in (VERSION_ADDED, STEP_UNLOCKED, DELEGATED):
         for step_id in step_ids:
             approver = approver_by_step.get(str(step_id))
             if approver is not None:

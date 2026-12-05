@@ -9,6 +9,8 @@ import { API_BASE_URL } from "@plane/constants";
 import type {
   TApproval,
   TApprovalEvent,
+  TApproverSuggestions,
+  TDelegationCandidate,
   TApprovalStepPayload,
   TApprovalVersionDetail,
   TApprovalVersionSummary,
@@ -116,6 +118,46 @@ export class ApprovalService extends APIService {
 
   async listEvents(workspaceSlug: string, projectId: string, issueId: string): Promise<TApprovalEvent[]> {
     return this.get(this.url(workspaceSlug, projectId, issueId, "events/"))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** C8a: the people of the RACI approver departments who may approve a step (owners and project admins only). */
+  async approverSuggestions(workspaceSlug: string, projectId: string, issueId: string): Promise<TApproverSuggestions> {
+    return this.get(this.url(workspaceSlug, projectId, issueId, "approver-suggestions/"))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** C8a: who the caller may hand a step to. */
+  async delegates(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string
+  ): Promise<{ candidates: TDelegationCandidate[] }> {
+    return this.get(this.url(workspaceSlug, projectId, issueId, `steps/${stepId}/delegates/`))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** C8a: hand a step to another approver. Answers the acceptance. */
+  async delegateStep(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string,
+    approverId: string
+  ): Promise<TApproval> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, `steps/${stepId}/delegate/`), {
+      approver_id: approverId,
+    })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
