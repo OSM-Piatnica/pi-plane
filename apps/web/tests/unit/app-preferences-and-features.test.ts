@@ -11,6 +11,7 @@ import {
   APP_RAIL_LAST_USED_APP_STORAGE_KEY_PREFIX,
   APP_RAIL_PREFERENCE_KEY_PREFIX,
   GROUPED_WORKSPACE_SETTINGS,
+  WORKSPACE_DEFAULT_APP_ROLES,
   WORKSPACE_FEATURE_LIST,
   WORKSPACE_SETTINGS,
   WORKSPACE_SETTINGS_ACCESS,
@@ -382,5 +383,28 @@ describe("WorkspaceFeatureStore.updateFeature", () => {
 
     await expect(store.updateFeature("elsewhere", "approvals", true)).rejects.toThrow("Workspace not found");
     expect(request).not.toHaveBeenCalled();
+  });
+});
+
+describe("the default app per role (E4) and the API", () => {
+  const source = readApiSource("workspace_default_apps.py");
+
+  it("lists the same roles", () => {
+    const block = source.match(/^DEFAULT_APP_ROLES = \{([^}]*)\}/m)?.[1] ?? "";
+    expect([...block.matchAll(/"(\w+)":/g)].map((match) => match[1])).toEqual([...WORKSPACE_DEFAULT_APP_ROLES]);
+  });
+
+  it("has a feature rule for every app of the rail", () => {
+    const block = source.match(/^APP_REQUIRED_FEATURES = \{([^}]*)\}/m)?.[1] ?? "";
+    expect([...block.matchAll(/"(\w+)":/g)].map((match) => match[1]).toSorted()).toEqual(
+      APP_RAIL_APPS.map((rail) => rail.key).toSorted()
+    );
+  });
+
+  it("has the strings of the settings section in the English locale", () => {
+    for (const key of ["title", "description", "none", "roles.admin", "roles.member", "roles.guest"]) {
+      expect(hasEnglishString(`workspace_default_apps.${key}`)).toBe(true);
+    }
+    expect(hasEnglishString("app_rail.preferences.workspace_default")).toBe(true);
   });
 });

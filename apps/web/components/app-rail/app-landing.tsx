@@ -12,6 +12,7 @@ import { isWorkspaceRootPath, resolveAppRailLanding } from "@plane/utils";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+import { useWorkspaceDefaultApps } from "@/hooks/use-workspace-default-apps";
 import {
   createAppRailLandingSession,
   getAppRailLandingSessionKey,
@@ -34,7 +35,7 @@ type Props = {
 
 /**
  * Sends a user who enters a workspace at its root to their app: the default app they chose,
- * else the app they last used here, else the root as before. A deep link is never redirected.
+ * else the workspace default of their role, else the app they last used here, else the root as before. A deep link is never redirected.
  * It also remembers the last used app. See "Default app and landing" in `docs/app-rail.md`.
  * The decisions are in `landing-session.ts`; this component only carries them out.
  *
@@ -52,6 +53,8 @@ export const AppRailLanding = observer(function AppRailLanding({ children }: Pro
   const sessionKey = getAppRailLandingSessionKey(currentUser?.id, workspaceSlug);
   // the user's workspace properties carry `default_app`; undefined until they have loaded
   const properties = workspaceSlug ? getProjectNavigationPreferences(workspaceSlug) : undefined;
+  // the workspace default for the user's role (E4); only asked for while there is more than one app
+  const roleDefault = useWorkspaceDefaultApps(hasMultipleApps ? workspaceSlug : undefined);
 
   const view = getAppRailLandingView({
     session: landingSession.state,
@@ -66,7 +69,8 @@ export const AppRailLanding = observer(function AppRailLanding({ children }: Pro
         workspaceSlug,
         defaultAppKey: properties?.default_app,
         lastUsedAppKey: hasMultipleApps && workspaceSlug ? readLastUsedApp(workspaceSlug) : undefined,
-        isDefaultAppKnown: properties !== undefined,
+        roleDefaultAppKey: roleDefault.roleDefaultAppKey,
+        isDefaultAppKnown: properties !== undefined && roleDefault.isSettled,
       }),
   });
   const isReadyToSettle = view.settle !== undefined;

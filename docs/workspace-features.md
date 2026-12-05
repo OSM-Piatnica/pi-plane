@@ -45,6 +45,10 @@ described in [`raci.md`](./raci.md).
   switch. While no feature is available the page is not in the sidebar or the command palette
   (`isWorkspaceSettingsItemAvailable`), and its address leads back to the general settings.
 
+The same page also holds "Default app per role", the app each workspace role lands in (E4, see
+[`app-rail.md`](./app-rail.md), "Default app per role"). The apps an admin may choose depend on
+these switches: an app whose switch is off cannot be a default.
+
 ## Making a feature available
 
 When the feature behind a key is built:

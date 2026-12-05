@@ -9,7 +9,8 @@
       "default_app": "既定のアプリ",
       "default_app_description": "このワークスペースを開いたときに表示されるアプリです。",
       "heading": "アプリ",
-      "last_used_app": "最後に使用したアプリ"
+      "last_used_app": "最後に使用したアプリ",
+      "workspace_default": "ワークスペースの既定: {app}"
     },
     "switch_to": {
       "projects": "プロジェクトに切り替え",
@@ -1287,6 +1288,16 @@
         "load_error": "承諾を読み込めませんでした。"
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "ワークスペースに入ったときに開くアプリです。本人が既定のアプリを選んでいない場合に使われます。",
+    "none": "既定なし",
+    "roles": {
+      "admin": "管理者",
+      "guest": "ゲスト",
+      "member": "メンバー"
+    },
+    "title": "ロールごとの既定のアプリ"
   },
   "approval": {
     "title": "承認",
