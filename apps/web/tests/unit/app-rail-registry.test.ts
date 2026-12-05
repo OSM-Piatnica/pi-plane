@@ -100,7 +100,12 @@ describe("APP_RAIL_APPS", () => {
 
   it("registers Initiatives at /:workspaceSlug/initiatives, behind its switch", () => {
     const initiatives = getAppRailApp("initiatives");
-    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "lite", "approvals", "initiatives"]);
+    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>([
+      "projects",
+      "lite",
+      "approvals",
+      "initiatives",
+    ]);
     expect(initiatives.getHref("acme")).toBe("/acme/initiatives/");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/", "acme")).toBe("initiatives");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/abc", "acme")).toBe("initiatives");

@@ -5,7 +5,6 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { observer } from "mobx-react";
 import { Badge } from "@makeplane/propel/components/badge";
 import type { BadgeVariant } from "@makeplane/propel/components/badge";
 import { useTranslation } from "@plane/i18n";
@@ -75,18 +74,22 @@ export function ApprovalCardMeta(props: { card: TApprovalCard }) {
   return (
     <p className="flex flex-wrap items-center gap-x-2 text-12 text-tertiary">
       <span>
-        {card.version === null ? t("approvals_app.card.no_version") : t("approvals_app.card.version", { number: card.version })}
+        {card.version === null
+          ? t("approvals_app.card.no_version")
+          : t("approvals_app.card.version", { number: card.version })}
       </span>
       {card.totalSteps > 0 && (
         <span>{t("approvals_app.card.steps", { approved: card.approvedSteps, total: card.totalSteps })}</span>
       )}
-      {card.waitingForMe && <span className="font-medium text-accent-primary">{t("approvals_app.card.waiting_for_you")}</span>}
+      {card.waitingForMe && (
+        <span className="font-medium text-accent-primary">{t("approvals_app.card.waiting_for_you")}</span>
+      )}
     </p>
   );
 }
 
 /** The owners and the due date, in red when the acceptance is late: the foot of a card */
-export const ApprovalCardFoot = observer(function ApprovalCardFoot(props: { card: TApprovalCard }) {
+export function ApprovalCardFoot(props: { card: TApprovalCard }) {
   const { card } = props;
   const { t } = useTranslation();
   const { formatDate } = useLocalizedDates();
@@ -102,4 +105,4 @@ export const ApprovalCardFoot = observer(function ApprovalCardFoot(props: { card
       </span>
     </div>
   );
-});
+}

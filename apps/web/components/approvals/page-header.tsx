@@ -32,11 +32,7 @@ export function ApprovalsPageHeader(props: Props) {
   const { t } = useTranslation();
   const appName = t("app_rail.apps.approvals");
   const appLink = (
-    <BreadcrumbLink
-      label={appName}
-      href={appHref}
-      icon={<ApproverOutline className="size-4 text-tertiary" />}
-    />
+    <BreadcrumbLink label={appName} href={appHref} icon={<ApproverOutline className="size-4 text-tertiary" />} />
   );
 
   return (

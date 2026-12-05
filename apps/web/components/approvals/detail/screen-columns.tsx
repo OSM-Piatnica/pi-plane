@@ -4,7 +4,6 @@
  * See the LICENSE file for details.
  */
 
-import { observer } from "mobx-react";
 import { Tab, Tabs, TabsList, TabsPanel } from "@makeplane/propel/components/tabs";
 import { useState } from "react";
 import { useTranslation } from "@plane/i18n";
@@ -42,7 +41,7 @@ export function VersionsColumn(props: { screen: TScreen }) {
 }
 
 /** The middle: the file of the version picked, with the remarks and their tools (C3). */
-export const ViewerColumn = observer(function ViewerColumn(props: { screen: TScreen; workspaceSlug: string; projectId: string }) {
+export function ViewerColumn(props: { screen: TScreen; workspaceSlug: string; projectId: string }) {
   const { screen, workspaceSlug, projectId } = props;
   const { t } = useTranslation();
   const { shownRow, sourceOf } = screen;
@@ -63,18 +62,16 @@ export const ViewerColumn = observer(function ViewerColumn(props: { screen: TScr
           }}
         />
       ) : (
-        <p className="p-6 text-13 text-tertiary">
-          {shownRow ? t("loading") : t("approvals_app.detail.no_version")}
-        </p>
+        <p className="p-6 text-13 text-tertiary">{shownRow ? t("loading") : t("approvals_app.detail.no_version")}</p>
       )}
     </section>
   );
-});
+}
 
 type TSideProps = TIds & { screen: TScreen; approval: TApproval };
 
 /** The right column: the status, the actions, the steps of the version shown, and the history. */
-export const StepsColumn = observer(function StepsColumn(props: TSideProps) {
+export function StepsColumn(props: TSideProps) {
   const { screen, approval, workspaceSlug, projectId, issueId } = props;
   const { t } = useTranslation();
   const [tab, setTab] = useState("approval");
@@ -132,4 +129,4 @@ export const StepsColumn = observer(function StepsColumn(props: TSideProps) {
       </Tabs>
     </aside>
   );
-});
+}

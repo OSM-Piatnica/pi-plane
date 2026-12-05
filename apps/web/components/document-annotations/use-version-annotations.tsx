@@ -55,7 +55,11 @@ type TRenderers = {
  * the panel under the page with the tools, and their state. The modal and the inline pane share it. Older versions are
  * read-only. Remarks are offered on PDFs only.
  */
-export const useVersionAnnotations = (version: TDocumentVersionRef, source: TDocumentSource, isActive: boolean): TRenderers => {
+export const useVersionAnnotations = (
+  version: TDocumentVersionRef,
+  source: TDocumentSource,
+  isActive: boolean
+): TRenderers => {
   const { t } = useTranslation();
   const store = useDocumentAnnotation();
   const { data: currentUser } = useUser();

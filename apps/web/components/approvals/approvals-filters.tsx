@@ -80,7 +80,13 @@ export const ApprovalsFilters = observer(function ApprovalsFilters() {
         onChange={(order) => setFilters({ orderBy: (order as TApprovalListOrder | undefined) ?? "due" })}
       />
       {countActiveFilters(filters) > 0 && (
-        <Button variant="ghost" size="md" stretch="auto" label={t("approvals_app.filters.clear")} onClick={clearFilters} />
+        <Button
+          variant="ghost"
+          size="md"
+          stretch="auto"
+          label={t("approvals_app.filters.clear")}
+          onClick={clearFilters}
+        />
       )}
     </div>
   );

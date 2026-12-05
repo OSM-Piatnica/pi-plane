@@ -44,13 +44,20 @@ const ViewToggle = observer(function ViewToggle() {
   const { t } = useTranslation();
   const { view, setView } = useApprovalList();
   return (
-    <div className="flex overflow-hidden rounded-md border border-subtle" role="group" aria-label={t("approvals_app.views.label")}>
+    <div
+      className="flex overflow-hidden rounded-md border border-subtle"
+      role="group"
+      aria-label={t("approvals_app.views.label")}
+    >
       {APPROVAL_LIST_VIEWS.map((item) => (
         <button
           key={item}
           type="button"
           aria-pressed={view === item}
-          className={cn("h-8 px-3 text-13", view === item ? "bg-layer-transparent-active text-primary" : "text-secondary")}
+          className={cn(
+            "h-8 px-3 text-13",
+            view === item ? "bg-layer-transparent-active text-primary" : "text-secondary"
+          )}
           onClick={() => setView(item)}
         >
           {t(`approvals_app.views.${item}`)}
@@ -75,7 +82,9 @@ export const ApprovalsToolbar = observer(function ApprovalsToolbar(props: Props)
         variant={isFiltersOpen ? "primary" : "secondary"}
         size="md"
         stretch="auto"
-        label={active > 0 ? t("approvals_app.filters.button_active", { count: active }) : t("approvals_app.filters.button")}
+        label={
+          active > 0 ? t("approvals_app.filters.button_active", { count: active }) : t("approvals_app.filters.button")
+        }
         aria-expanded={isFiltersOpen}
         onClick={onToggleFilters}
       />
