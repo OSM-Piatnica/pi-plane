@@ -18,6 +18,11 @@ from .base import BaseModel
 from .project import ProjectBaseModel
 
 
+# ``FileAsset.external_source`` of a work item attachment that is a document of the store (B5): the row has no object in
+# Pi-Plane's bucket, ``external_id`` is the ID of the ``Document``. See ``docs/document-store.md``.
+DOCUMENT_ATTACHMENT_SOURCE = "pi_plane_document"
+
+
 class DocumentProvider(models.TextChoices):
     """Where the bytes of a document live."""
 

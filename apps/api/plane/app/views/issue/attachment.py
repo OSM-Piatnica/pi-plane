@@ -30,6 +30,48 @@ from plane.utils.path_validator import sanitize_filename
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
 from plane.utils.host import base_host
 from plane.utils.file_size_limit import get_file_size_limit
+from plane.utils.document_store.attachments import attached_documents, is_document_attachment
+
+
+def attachments_data(assets):
+    """The attachments serialized as one list: native files and SharePoint documents (B5), documents in two queries."""
+    assets = list(assets)
+    serializer = IssueAttachmentSerializer(
+        assets, many=True, context={"attached_documents": attached_documents(assets)}
+    )
+    return serializer.data
+
+
+def document_attachment_redirect(request, slug, project_id, asset):
+    """
+    The download of a SharePoint attachment: a redirect through the document store to the latest recorded version of
+    its document, with the checks of ``DocumentVersionDownloadEndpoint`` (a version whose checksum does not match is
+    refused). Nothing here touches Pi-Plane's own bucket.
+    """
+    from plane.utils.document_store.attachments import attachment_document
+    from plane.utils.document_store.base import DocumentStoreError
+    from plane.utils.document_store.service import store_for_document
+    from plane.db.models import ChecksumStatus
+
+    document, version = attachment_document(asset)
+    if document is None or version is None:
+        return Response(
+            {"error": "The document of this attachment no longer exists.", "error_code": "document_missing"},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+    if version.checksum_status == ChecksumStatus.MISMATCH and request.query_params.get("accept_mismatch") != "true":
+        return Response(
+            {
+                "error": "The stored file of this version does not match what was uploaded.",
+                "error_code": "checksum_mismatch",
+            },
+            status=status.HTTP_409_CONFLICT,
+        )
+    try:
+        url = store_for_document(document, request=request).download_url(document, version)
+    except DocumentStoreError as error:
+        return Response({"error": error.message, "error_code": error.code}, status=error.http_status)
+    return HttpResponseRedirect(url)
 
 
 class IssueAttachmentEndpoint(BaseAPIView):
@@ -114,8 +156,7 @@ class IssueAttachmentEndpoint(BaseAPIView):
             workspace__slug=slug,
             project_id=project_id,
         )
-        serializer = IssueAttachmentSerializer(issue_attachments, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(attachments_data(issue_attachments), status=status.HTTP_200_OK)
 
 
 class IssueAttachmentV2Endpoint(BaseAPIView):
@@ -218,6 +259,10 @@ class IssueAttachmentV2Endpoint(BaseAPIView):
             # Get the asset
             asset = FileAsset.objects.get(id=pk, workspace__slug=slug, project_id=project_id, issue_id=issue_id)
 
+            # A SharePoint file: the document store serves it
+            if is_document_attachment(asset):
+                return document_attachment_redirect(request, slug, project_id, asset)
+
             # Check if the asset is uploaded
             if not asset.is_uploaded:
                 return Response(
@@ -241,9 +286,8 @@ class IssueAttachmentV2Endpoint(BaseAPIView):
             project_id=project_id,
             is_uploaded=True,
         )
-        # Serialize the attachments
-        serializer = IssueAttachmentSerializer(issue_attachments, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        # Serialize the attachments: native files and SharePoint documents in one list
+        return Response(attachments_data(issue_attachments), status=status.HTTP_200_OK)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
     @restrict_work_item_changes(param="issue_id")
@@ -256,6 +300,9 @@ class IssueAttachmentV2Endpoint(BaseAPIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
         issue_attachment = FileAsset.objects.get(pk=pk, workspace__slug=slug, project_id=project_id, issue_id=issue_id)
+        if is_document_attachment(issue_attachment):
+            # Nothing was uploaded to Pi-Plane's storage, so there is nothing to confirm or to read metadata of
+            return Response(status=status.HTTP_204_NO_CONTENT)
         serializer = IssueAttachmentSerializer(issue_attachment)
 
         # Send this activity only if the attachment is not uploaded before

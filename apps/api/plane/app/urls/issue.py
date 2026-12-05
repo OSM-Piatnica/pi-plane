@@ -27,6 +27,10 @@ from plane.app.views import (
     IssuePaginatedViewSet,
     IssueDetailEndpoint,
     IssueAttachmentV2Endpoint,
+    IssueDocumentAttachmentBrowseEndpoint,
+    IssueDocumentAttachmentEndpoint,
+    IssueDocumentAttachmentLinkEndpoint,
+    IssueDocumentAttachmentTargetEndpoint,
     IssueBulkUpdateDateEndpoint,
     IssueDateRollupEndpoint,
     ProjectScheduleAnalysisEndpoint,
@@ -44,6 +48,8 @@ from plane.app.views import (
     IssueDetailIdentifierEndpoint,
     IssuePropertyValueEndpoint,
 )
+
+DOCUMENT_ATTACHMENTS = "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/document-attachments"
 
 urlpatterns = [
     path(
@@ -155,6 +161,27 @@ urlpatterns = [
         "assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/attachments/<uuid:pk>/",
         IssueAttachmentV2Endpoint.as_view(),
         name="project-issue-attachments",
+    ),
+    # SharePoint files as attachments (B5, docs/document-store.md)
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/target/",
+        IssueDocumentAttachmentTargetEndpoint.as_view(),
+        name="project-issue-document-attachment-target",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/",
+        IssueDocumentAttachmentEndpoint.as_view(),
+        name="project-issue-document-attachments",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/browse/",
+        IssueDocumentAttachmentBrowseEndpoint.as_view(),
+        name="project-issue-document-attachment-browse",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/link/",
+        IssueDocumentAttachmentLinkEndpoint.as_view(),
+        name="project-issue-document-attachment-link",
     ),
     ## End Issues
     ## Issue Activity

@@ -167,6 +167,7 @@ class DocumentUploadEndpoint(BaseAPIView):
                 issue=issue,
                 document=document,
                 replace_external_change=data.get("replace_external_change") is True,
+                require_sharepoint=data.get("provider") == "sharepoint",
                 request=request,
             )
         except (DocumentRequestError, DocumentStoreError) as error:
