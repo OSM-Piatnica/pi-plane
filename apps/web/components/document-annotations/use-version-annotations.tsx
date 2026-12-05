@@ -45,7 +45,7 @@ export const CompareMarkers = observer(function CompareMarkers(props: {
 type TRenderers = {
   annotatable: boolean;
   renderOverlay: (page: TRenderedPage) => ReactNode;
-  renderFooter: (args: { page: TRenderedPage }) => ReactNode;
+  renderFooter: (state: { page: number }) => ReactNode;
   /** Puts the tool and the remark being written back to Browse; call it when the viewer closes. */
   reset: () => void;
 };
