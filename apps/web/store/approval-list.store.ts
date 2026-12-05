@@ -139,6 +139,7 @@ export class ApprovalListStore implements IApprovalListStore {
     this.isLoading = true;
     this.error = undefined;
     try {
+      // oxlint-disable-next-line no-await-in-loop -- pages depend on the running count
       const response = await this.fetchPage(workspaceSlug, 0, this.pageSize());
       runInAction(() => {
         if (generation !== this.generation) return;
@@ -164,6 +165,7 @@ export class ApprovalListStore implements IApprovalListStore {
     const generation = this.generation;
     this.isLoadingMore = true;
     try {
+      // oxlint-disable-next-line no-await-in-loop -- pages depend on the running count
       const response = await this.fetchPage(workspaceSlug, this.items.length, this.pageSize());
       runInAction(() => {
         if (generation !== this.generation) return;
@@ -184,6 +186,7 @@ export class ApprovalListStore implements IApprovalListStore {
   fetchAllForExport = async (workspaceSlug: string): Promise<TApprovalListItem[]> => {
     const all: TApprovalListItem[] = [];
     while (all.length < APPROVAL_CSV_LIMIT) {
+      // oxlint-disable-next-line no-await-in-loop -- pages depend on the running count
       const response = await this.fetchPage(workspaceSlug, all.length, APPROVAL_BOARD_PAGE_SIZE);
       all.push(...response.results);
       if (response.results.length === 0 || all.length >= response.count) break;

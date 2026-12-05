@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "프로젝트로 전환",
       "initiatives": "이니셔티브로 전환",
-      "lite": "내 작업으로 전환"
+      "lite": "내 작업으로 전환",
+      "approvals": "승인으로 전환"
     },
     "apps": {
       "initiatives": "이니셔티브",
-      "lite": "내 작업"
+      "lite": "내 작업",
+      "approvals": "승인"
     }
   },
   "approve": "승인",
@@ -348,6 +350,10 @@
       "lite": {
         "title": "내 작업",
         "description": "각자의 작업 항목을 보여 주는 간단한 앱입니다. 지금 할 일, 기다리는 일, 기한이 지난 일을 보여 줍니다."
+      },
+      "approvals": {
+        "title": "승인",
+        "description": "모든 승인을 한곳에서 확인하는 앱입니다. 카드, 목록, 단계별 보드, 파일을 검토하는 전체 화면 페이지를 제공합니다."
       }
     }
   },
@@ -1506,5 +1512,102 @@
     "uploading": "업로드 중… {percent}%",
     "checking": "파일 확인 중… {percent}%",
     "finishing": "마무리하는 중…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "내 승인 대기",
+      "owned": "내가 소유",
+      "all": "전체"
+    },
+    "views": {
+      "label": "보기",
+      "cards": "카드",
+      "board": "보드",
+      "list": "목록"
+    },
+    "stages": {
+      "preparation": "준비 중",
+      "in_approval": "승인 중",
+      "corrections_requested": "수정 요청됨",
+      "approved": "승인됨"
+    },
+    "table": {
+      "name": "작업 항목",
+      "stage": "단계",
+      "version": "버전",
+      "steps": "절차",
+      "due_date": "기한",
+      "owner": "소유자"
+    },
+    "csv": {
+      "key": "키",
+      "name": "이름",
+      "stage": "단계",
+      "version": "버전",
+      "steps": "승인된 절차",
+      "due_date": "기한",
+      "owner": "소유자",
+      "approvers_now": "승인 대기 대상"
+    },
+    "search_label": "승인 검색",
+    "search_placeholder": "이름 또는 키로 검색",
+    "refresh": "새로고침",
+    "load_error": "승인을 불러오지 못했습니다.",
+    "load_more": "더 불러오기",
+    "shown": "{total}개 중 {shown}개 표시 중",
+    "board_partial": "보드에는 지금까지 불러온 승인이 표시됩니다. 나머지를 보려면 더 불러오세요.",
+    "card": {
+      "version": "버전 {number}",
+      "no_version": "아직 버전 없음",
+      "steps": "{approved} / {total}개 절차 승인됨",
+      "waiting_for_you": "내 승인 대기 중",
+      "no_owner": "소유자 없음",
+      "no_due_date": "기한 없음"
+    },
+    "filters": {
+      "button": "필터",
+      "button_active": "필터({count})",
+      "clear": "필터 지우기",
+      "stage": "단계",
+      "all_stages": "모든 단계",
+      "project": "프로젝트",
+      "all_projects": "모든 프로젝트",
+      "owner": "소유자",
+      "approver": "승인자",
+      "anyone": "누구나",
+      "due_from": "기한 시작",
+      "due_to": "기한 종료",
+      "overdue": "기한 초과만",
+      "sort": "정렬 기준",
+      "order": {
+        "due": "기한",
+        "-updated": "최근 업데이트",
+        "name": "이름"
+      }
+    },
+    "empty": {
+      "title_waiting": "승인을 기다리는 항목이 없습니다",
+      "description_waiting": "결정이 필요한 승인이 여기에 표시됩니다.",
+      "title_owned": "소유한 승인이 없습니다",
+      "description_owned": "내가 소유한 작업 항목의 승인이 여기에 표시됩니다.",
+      "title_all": "아직 승인이 없습니다",
+      "description_all": "작업 항목에서 파일이 승인 요청되면 승인이 여기에 표시됩니다.",
+      "filtered_title": "일치하는 승인이 없습니다",
+      "filtered_description": "더 보려면 필터를 변경하거나 지우세요."
+    },
+    "export": {
+      "button": "CSV 내보내기",
+      "title": "내보내기 불완전",
+      "capped": "파일에는 처음 {limit}개의 승인만 포함되어 있습니다.",
+      "failed": "내보내기에 실패했습니다. 다시 시도하세요."
+    },
+    "detail": {
+      "title": "승인",
+      "back": "승인 목록으로 돌아가기",
+      "viewer": "파일 뷰어",
+      "no_version": "이 승인에는 아직 버전이 없습니다.",
+      "unavailable_title": "승인을 사용할 수 없습니다",
+      "unavailable_description": "승인을 불러오지 못했습니다."
+    }
   }
 }

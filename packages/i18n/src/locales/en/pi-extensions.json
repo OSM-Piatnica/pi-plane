@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Switch to Projects",
       "initiatives": "Switch to Initiatives",
-      "lite": "Switch to My tasks"
+      "lite": "Switch to My tasks",
+      "approvals": "Switch to Approvals"
     },
     "apps": {
       "initiatives": "Initiatives",
-      "lite": "My tasks"
+      "lite": "My tasks",
+      "approvals": "Approvals"
     }
   },
   "approve": "Approve",
@@ -348,6 +350,10 @@
       "lite": {
         "title": "My tasks",
         "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
+      },
+      "approvals": {
+        "title": "Approvals",
+        "description": "An app with every acceptance in one place: cards, a list and a board by stage, and a full-screen page to review a file."
       }
     }
   },
@@ -1506,5 +1512,102 @@
     "uploading": "Uploading… {percent}%",
     "checking": "Checking the file… {percent}%",
     "finishing": "Finishing…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Waiting for my approval",
+      "owned": "Owned by me",
+      "all": "All"
+    },
+    "views": {
+      "label": "View",
+      "cards": "Cards",
+      "board": "Board",
+      "list": "List"
+    },
+    "stages": {
+      "preparation": "Preparation",
+      "in_approval": "In approval",
+      "corrections_requested": "Corrections requested",
+      "approved": "Approved"
+    },
+    "table": {
+      "name": "Work item",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps",
+      "due_date": "Due date",
+      "owner": "Owner"
+    },
+    "csv": {
+      "key": "Key",
+      "name": "Name",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps approved",
+      "due_date": "Due date",
+      "owner": "Owner",
+      "approvers_now": "Waiting for"
+    },
+    "search_label": "Search approvals",
+    "search_placeholder": "Search by name or key",
+    "refresh": "Refresh",
+    "load_error": "The approvals could not be loaded.",
+    "load_more": "Load more",
+    "shown": "Showing {shown} of {total}",
+    "board_partial": "The board shows the approvals loaded so far. Load more to see the rest.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "No version yet",
+      "steps": "{approved} / {total} steps approved",
+      "waiting_for_you": "Waiting for you",
+      "no_owner": "No owner",
+      "no_due_date": "No due date"
+    },
+    "filters": {
+      "button": "Filters",
+      "button_active": "Filters ({count})",
+      "clear": "Clear filters",
+      "stage": "Stage",
+      "all_stages": "All stages",
+      "project": "Project",
+      "all_projects": "All projects",
+      "owner": "Owner",
+      "approver": "Approver",
+      "anyone": "Anyone",
+      "due_from": "Due from",
+      "due_to": "Due to",
+      "overdue": "Overdue only",
+      "sort": "Sort by",
+      "order": {
+        "due": "Due date",
+        "-updated": "Recently updated",
+        "name": "Name"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nothing waits for your approval",
+      "description_waiting": "Approvals that need your decision appear here.",
+      "title_owned": "You own no approvals",
+      "description_owned": "Approvals of work items you own appear here.",
+      "title_all": "No approvals yet",
+      "description_all": "Approvals appear here once a file is sent for acceptance in a work item.",
+      "filtered_title": "No approvals match",
+      "filtered_description": "Change or clear the filters to see more."
+    },
+    "export": {
+      "button": "Export CSV",
+      "title": "Export incomplete",
+      "capped": "The file holds the first {limit} approvals only.",
+      "failed": "The export failed. Try again."
+    },
+    "detail": {
+      "title": "Approval",
+      "back": "Back to approvals",
+      "viewer": "File viewer",
+      "no_version": "This approval has no version yet.",
+      "unavailable_title": "The approval is not available",
+      "unavailable_description": "The approval could not be loaded."
+    }
   }
 }

@@ -20,7 +20,7 @@ export const usePersonOptions = (): TFilterOption[] => {
   return (workspaceMemberIds ?? [])
     .map((id) => ({ value: id, label: getUserDetails(id)?.display_name ?? "" }))
     .filter((option) => option.label)
-    .sort(byLabel);
+    .toSorted(byLabel);
 };
 
 /** The projects the person belongs to as options of a select */
@@ -29,5 +29,5 @@ export const useProjectOptions = (): TFilterOption[] => {
   return joinedProjectIds
     .map((id) => ({ value: id, label: getPartialProjectById(id)?.name ?? "" }))
     .filter((option) => option.label)
-    .sort(byLabel);
+    .toSorted(byLabel);
 };

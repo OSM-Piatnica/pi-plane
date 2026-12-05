@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Overschakelen naar Projecten",
       "initiatives": "Overschakelen naar Initiatieven",
-      "lite": "Overschakelen naar Mijn taken"
+      "lite": "Overschakelen naar Mijn taken",
+      "approvals": "Overschakelen naar Acceptaties"
     },
     "apps": {
       "initiatives": "Initiatieven",
-      "lite": "Mijn taken"
+      "lite": "Mijn taken",
+      "approvals": "Acceptaties"
     }
   },
   "approve": "Goedkeuren",
@@ -348,6 +350,10 @@
       "lite": {
         "title": "Mijn taken",
         "description": "Een eenvoudige app met de eigen werkitems van iedereen: wat nu te doen, wat wacht en wat te laat is."
+      },
+      "approvals": {
+        "title": "Acceptaties",
+        "description": "Een app met alle acceptaties op één plek: kaarten, een lijst en een bord per fase, en een pagina op volledig scherm om een bestand te beoordelen."
       }
     }
   },
@@ -1506,5 +1512,102 @@
     "uploading": "Uploaden… {percent}%",
     "checking": "Bestand controleren… {percent}%",
     "finishing": "Afronden…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Wacht op mijn goedkeuring",
+      "owned": "Van mij",
+      "all": "Alle"
+    },
+    "views": {
+      "label": "Weergave",
+      "cards": "Kaarten",
+      "board": "Bord",
+      "list": "Lijst"
+    },
+    "stages": {
+      "preparation": "Voorbereiding",
+      "in_approval": "In goedkeuring",
+      "corrections_requested": "Correcties aangevraagd",
+      "approved": "Goedgekeurd"
+    },
+    "table": {
+      "name": "Werkitem",
+      "stage": "Fase",
+      "version": "Versie",
+      "steps": "Stappen",
+      "due_date": "Vervaldatum",
+      "owner": "Eigenaar"
+    },
+    "csv": {
+      "key": "Sleutel",
+      "name": "Naam",
+      "stage": "Fase",
+      "version": "Versie",
+      "steps": "Goedgekeurde stappen",
+      "due_date": "Vervaldatum",
+      "owner": "Eigenaar",
+      "approvers_now": "Wacht op"
+    },
+    "search_label": "Acceptaties zoeken",
+    "search_placeholder": "Zoeken op naam of sleutel",
+    "refresh": "Vernieuwen",
+    "load_error": "De acceptaties konden niet worden geladen.",
+    "load_more": "Meer laden",
+    "shown": "{shown} van {total} weergegeven",
+    "board_partial": "Het bord toont de tot nu toe geladen acceptaties. Laad meer om de rest te zien.",
+    "card": {
+      "version": "Versie {number}",
+      "no_version": "Nog geen versie",
+      "steps": "{approved} / {total} stappen goedgekeurd",
+      "waiting_for_you": "Wacht op u",
+      "no_owner": "Geen eigenaar",
+      "no_due_date": "Geen vervaldatum"
+    },
+    "filters": {
+      "button": "Filters",
+      "button_active": "Filters ({count})",
+      "clear": "Filters wissen",
+      "stage": "Fase",
+      "all_stages": "Alle fases",
+      "project": "Project",
+      "all_projects": "Alle projecten",
+      "owner": "Eigenaar",
+      "approver": "Goedkeurder",
+      "anyone": "Iedereen",
+      "due_from": "Vervalt vanaf",
+      "due_to": "Vervalt tot",
+      "overdue": "Alleen verlopen",
+      "sort": "Sorteren op",
+      "order": {
+        "due": "Vervaldatum",
+        "-updated": "Recent bijgewerkt",
+        "name": "Naam"
+      }
+    },
+    "empty": {
+      "title_waiting": "Niets wacht op uw goedkeuring",
+      "description_waiting": "Acceptaties die uw beslissing vereisen verschijnen hier.",
+      "title_owned": "U bezit geen acceptaties",
+      "description_owned": "Acceptaties van werkitems die u bezit verschijnen hier.",
+      "title_all": "Nog geen acceptaties",
+      "description_all": "Acceptaties verschijnen hier zodra een bestand ter acceptatie wordt verstuurd in een werkitem.",
+      "filtered_title": "Geen acceptaties gevonden",
+      "filtered_description": "Wijzig of wis de filters om meer te zien."
+    },
+    "export": {
+      "button": "CSV exporteren",
+      "title": "Export onvolledig",
+      "capped": "Het bestand bevat alleen de eerste {limit} acceptaties.",
+      "failed": "De export is mislukt. Probeer het opnieuw."
+    },
+    "detail": {
+      "title": "Acceptatie",
+      "back": "Terug naar acceptaties",
+      "viewer": "Bestandsviewer",
+      "no_version": "Deze acceptatie heeft nog geen versie.",
+      "unavailable_title": "De acceptatie is niet beschikbaar",
+      "unavailable_description": "De acceptatie kon niet worden geladen."
+    }
   }
 }

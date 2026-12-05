@@ -39,11 +39,11 @@ export function ApprovalThumbnail(props: { card: TApprovalCard; workspaceSlug: s
   useEffect(() => {
     const element = ref.current;
     if (!element || isVisible) return;
-    const observer = new IntersectionObserver((entries) => {
+    const intersection = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) setIsVisible(true);
     });
-    observer.observe(element);
-    return () => observer.disconnect();
+    intersection.observe(element);
+    return () => intersection.disconnect();
   }, [isVisible]);
 
   const { document } = card;
