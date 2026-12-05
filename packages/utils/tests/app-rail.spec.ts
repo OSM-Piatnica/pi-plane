@@ -504,6 +504,24 @@ describe("getAppRailLandingRedirect", () => {
     expect(landing({ defaultAppKey: "approvals", lastUsedAppKey: "wiki" })).toBe("/acme/approvals/");
   });
 
+  it("goes to the default of the user's role when they have no default of their own", () => {
+    expect(landing({ roleDefaultAppKey: "approvals" })).toBe("/acme/approvals/");
+  });
+
+  it("prefers the user's own default over the role default, and the role default over the last used app", () => {
+    expect(landing({ defaultAppKey: "wiki", roleDefaultAppKey: "approvals" })).toBe("/acme/wiki/");
+    expect(landing({ roleDefaultAppKey: "approvals", lastUsedAppKey: "wiki" })).toBe("/acme/approvals/");
+  });
+
+  it("falls back cleanly when the role default was switched off or is not for the user", () => {
+    expect(landing({ enabledApps: [projects, wiki], roleDefaultAppKey: "approvals", lastUsedAppKey: "wiki" })).toBe(
+      "/acme/wiki/"
+    );
+    expect(landing({ enabledApps: [projects, wiki], roleDefaultAppKey: "approvals" })).toBeUndefined();
+    expect(landing({ roleDefaultAppKey: null })).toBeUndefined();
+    expect(landing({ roleDefaultAppKey: "nonsense" })).toBeUndefined();
+  });
+
   it("never redirects a deep link", () => {
     for (const pathname of ["/acme/projects/p1/issues/", "/acme/wiki/", "/acme/settings/", "/acme/notifications/"]) {
       expect(landing({ pathname, defaultAppKey: "approvals", lastUsedAppKey: "wiki" })).toBeUndefined();
@@ -559,6 +577,13 @@ describe("resolveAppRailLanding", () => {
     expect(resolveAppRailLanding({ ...input, defaultAppKey: "approvals" })).toEqual({
       isPending: false,
       redirectTo: "/acme/approvals/",
+    });
+  });
+
+  it("sends a user without a default of their own to the default of their role", () => {
+    expect(resolveAppRailLanding({ ...input, roleDefaultAppKey: "wiki" })).toEqual({
+      isPending: false,
+      redirectTo: "/acme/wiki/",
     });
   });
 

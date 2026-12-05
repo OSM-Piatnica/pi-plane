@@ -10,7 +10,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0173_project_procedure_reference"),
+        ("db", "0174_workspace_default_app_per_role"),
     ]
 
     operations = [

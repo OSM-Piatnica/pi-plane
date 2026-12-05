@@ -9,7 +9,8 @@
       "default_app": "默认应用",
       "default_app_description": "进入此工作区时打开的应用。",
       "heading": "应用",
-      "last_used_app": "上次使用的应用"
+      "last_used_app": "上次使用的应用",
+      "workspace_default": "工作区默认：{app}"
     },
     "switch_to": {
       "projects": "切换到项目",
@@ -1311,6 +1312,16 @@
         "load_error": "无法加载验收。"
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "进入工作区时打开的应用。仅在本人未选择默认应用时生效。",
+    "none": "无默认",
+    "roles": {
+      "admin": "管理员",
+      "guest": "访客",
+      "member": "成员"
+    },
+    "title": "按角色设置默认应用"
   },
   "approval": {
     "title": "验收",

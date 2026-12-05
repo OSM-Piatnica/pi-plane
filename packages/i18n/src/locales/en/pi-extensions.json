@@ -9,7 +9,8 @@
       "default_app": "Default app",
       "default_app_description": "The app that opens when you enter this workspace.",
       "heading": "Apps",
-      "last_used_app": "Last used app"
+      "last_used_app": "Last used app",
+      "workspace_default": "Workspace default: {app}"
     },
     "switch_to": {
       "projects": "Switch to Projects",
@@ -1311,6 +1312,16 @@
         "load_error": "The acceptance could not be loaded."
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "The app people land in when they enter the workspace and have not chosen a default app of their own.",
+    "none": "No default",
+    "roles": {
+      "admin": "Admins",
+      "guest": "Guests",
+      "member": "Members"
+    },
+    "title": "Default app per role"
   },
   "approval": {
     "title": "Acceptance",

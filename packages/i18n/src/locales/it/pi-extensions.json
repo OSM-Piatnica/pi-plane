@@ -9,7 +9,8 @@
       "default_app": "App predefinita",
       "default_app_description": "L’app che si apre all’ingresso in questo spazio di lavoro.",
       "heading": "App",
-      "last_used_app": "Ultima app utilizzata"
+      "last_used_app": "Ultima app utilizzata",
+      "workspace_default": "Predefinita dello spazio di lavoro: {app}"
     },
     "switch_to": {
       "projects": "Passa a Progetti",
@@ -1311,6 +1312,16 @@
         "load_error": "Non è stato possibile caricare l'accettazione."
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "L’app in cui le persone entrano quando accedono allo spazio di lavoro e non hanno scelto una propria app predefinita.",
+    "none": "Nessuna app predefinita",
+    "roles": {
+      "admin": "Amministratori",
+      "guest": "Ospiti",
+      "member": "Membri"
+    },
+    "title": "App predefinita per ruolo"
   },
   "approval": {
     "title": "Accettazione",

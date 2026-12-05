@@ -50,3 +50,21 @@ export type TAppRailApp<TKey extends string = TAppRailAppKey> = {
   /** Whether the app is offered to this user in this workspace */
   isEnabled: (context: TAppRailContext) => boolean;
 };
+
+/** The workspace roles a default app can be set for, in the order the settings page lists them */
+export type TWorkspaceDefaultAppRole = "admin" | "member" | "guest";
+
+/**
+ * The answer of `GET /api/workspaces/:slug/default-apps/` (see `docs/app-rail.md`, "Default app per
+ * role"). Every member gets `role` and `default_app`; only workspace admins get the other two.
+ */
+export type TWorkspaceDefaultApps = {
+  /** The caller's workspace role */
+  role: TWorkspaceDefaultAppRole;
+  /** The workspace default that applies to the caller's role; null when none or no longer usable */
+  default_app: string | null;
+  /** Admins only: what applies to each role now */
+  role_defaults?: Record<TWorkspaceDefaultAppRole, string | null>;
+  /** Admins only: the apps each role may be given now */
+  options?: Record<TWorkspaceDefaultAppRole, string[]>;
+};

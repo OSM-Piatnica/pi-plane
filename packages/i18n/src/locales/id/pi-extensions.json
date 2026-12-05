@@ -9,7 +9,8 @@
       "default_app": "Aplikasi default",
       "default_app_description": "Aplikasi yang terbuka saat Anda masuk ke ruang kerja ini.",
       "heading": "Aplikasi",
-      "last_used_app": "Aplikasi yang terakhir digunakan"
+      "last_used_app": "Aplikasi yang terakhir digunakan",
+      "workspace_default": "Default ruang kerja: {app}"
     },
     "switch_to": {
       "projects": "Beralih ke Proyek",
@@ -1311,6 +1312,16 @@
         "load_error": "Penerimaan tidak dapat dimuat."
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikasi yang terbuka saat orang masuk ke ruang kerja dan belum memilih aplikasi default sendiri.",
+    "none": "Tanpa default",
+    "roles": {
+      "admin": "Admin",
+      "guest": "Tamu",
+      "member": "Anggota"
+    },
+    "title": "Aplikasi default per peran"
   },
   "approval": {
     "title": "Akseptasi",

@@ -9,7 +9,8 @@
       "default_app": "Aplicație implicită",
       "default_app_description": "Aplicația care se deschide la intrarea în acest spațiu de lucru.",
       "heading": "Aplicații",
-      "last_used_app": "Ultima aplicație folosită"
+      "last_used_app": "Ultima aplicație folosită",
+      "workspace_default": "Implicită a spațiului de lucru: {app}"
     },
     "switch_to": {
       "projects": "Comută la Proiecte",
@@ -1311,6 +1312,16 @@
         "load_error": "Acceptarea nu a putut fi încărcată."
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "Aplicația în care ajung persoanele când intră în spațiul de lucru și nu și-au ales o aplicație implicită proprie.",
+    "none": "Fără aplicație implicită",
+    "roles": {
+      "admin": "Administratori",
+      "guest": "Invitați",
+      "member": "Membri"
+    },
+    "title": "Aplicația implicită pe rol"
   },
   "approval": {
     "title": "Acceptare",

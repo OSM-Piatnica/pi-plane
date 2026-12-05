@@ -28,3 +28,6 @@ export const APP_RAIL_PREFERENCE_KEY_PREFIX = "app_rail:";
 
 /** `localStorage` key of the app a user last used in a workspace: this prefix plus the workspace slug */
 export const APP_RAIL_LAST_USED_APP_STORAGE_KEY_PREFIX = "APP_RAIL_LAST_APP_";
+
+/** The workspace roles a workspace admin can set a default app for, in the order of the settings page */
+export const WORKSPACE_DEFAULT_APP_ROLES = ["admin", "member", "guest"] as const;

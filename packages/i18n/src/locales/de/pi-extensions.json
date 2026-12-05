@@ -9,7 +9,8 @@
       "default_app": "Standard-App",
       "default_app_description": "Die App, die beim Öffnen dieses Arbeitsbereichs angezeigt wird.",
       "heading": "Apps",
-      "last_used_app": "Zuletzt verwendete App"
+      "last_used_app": "Zuletzt verwendete App",
+      "workspace_default": "Standard des Arbeitsbereichs: {app}"
     },
     "switch_to": {
       "projects": "Zu Projekte wechseln",
@@ -1311,6 +1312,16 @@
         "load_error": "Die Abnahme konnte nicht geladen werden."
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "Die App, in der Personen beim Betreten des Arbeitsbereichs landen, wenn sie keine eigene Standard-App gewählt haben.",
+    "none": "Kein Standard",
+    "roles": {
+      "admin": "Administratoren",
+      "guest": "Gäste",
+      "member": "Mitglieder"
+    },
+    "title": "Standard-App je Rolle"
   },
   "approval": {
     "title": "Abnahme",

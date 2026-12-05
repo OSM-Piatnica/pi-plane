@@ -9,7 +9,8 @@
       "default_app": "預設應用程式",
       "default_app_description": "進入此工作區時開啟的應用程式。",
       "heading": "應用程式",
-      "last_used_app": "上次使用的應用程式"
+      "last_used_app": "上次使用的應用程式",
+      "workspace_default": "工作區預設：{app}"
     },
     "switch_to": {
       "projects": "切換至專案",
@@ -1311,6 +1312,16 @@
         "load_error": "無法載入驗收。"
       }
     }
+  },
+  "workspace_default_apps": {
+    "description": "進入工作區時開啟的應用程式。僅在本人未選擇預設應用程式時生效。",
+    "none": "無預設",
+    "roles": {
+      "admin": "管理員",
+      "guest": "訪客",
+      "member": "成員"
+    },
+    "title": "依角色設定預設應用程式"
   },
   "approval": {
     "title": "驗收",
