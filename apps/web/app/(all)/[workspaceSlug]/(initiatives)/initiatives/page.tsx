@@ -15,6 +15,7 @@ import { Header } from "@plane/blocks/layout";
 import { Loader } from "@plane/blocks/skeleton";
 import { useTranslation } from "@plane/i18n";
 import type { TInitiativeKind } from "@plane/types";
+import { getAppRailApp } from "@/components/app-rail/registry";
 import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { AppHeader } from "@/components/core/app-header";
 import { ContentWrapper } from "@/components/core/content-wrapper";
@@ -22,11 +23,13 @@ import { PageHead } from "@/components/core/page-title";
 import { CreateInitiativeModal } from "@/components/initiatives/create-modal";
 import { InitiativesList } from "@/components/initiatives/list";
 import { useInitiative } from "@/hooks/store/use-initiative";
+import { useAppRouter } from "@/hooks/use-app-router";
 
 function InitiativesPage() {
   const { t } = useTranslation();
   const { workspaceSlug } = useParams();
   const slug = workspaceSlug?.toString() ?? "";
+  const router = useAppRouter();
   const { tree, isListLoaded } = useInitiative();
   const [creating, setCreating] = useState<TInitiativeKind | undefined>(undefined);
 
@@ -88,6 +91,11 @@ function InitiativesPage() {
                   onClick: () => setCreating("initiative"),
                 },
                 { label: t("initiatives.new_goal"), variant: "secondary", onClick: () => setCreating("goal") },
+                {
+                  label: t("app_rail.open_projects"),
+                  variant: "link",
+                  onClick: () => router.push(getAppRailApp("projects").getHref(slug)),
+                },
               ]}
             />
           </div>

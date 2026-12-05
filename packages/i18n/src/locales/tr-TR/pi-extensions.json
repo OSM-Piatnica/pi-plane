@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Girişimler",
       "lite": "Görevlerim"
+    },
+    "open_projects": "Projeler'i aç",
+    "hint": {
+      "title": "Uygulamalarınız solda",
+      "description": "Soldaki çubuk, bu çalışma alanının uygulamaları arasında geçiş yapar: {apps}. Birine geçmek için G tuşuna, ardından bir sayıya basın.",
+      "dismiss": "Anladım"
     }
   },
   "approve": "Onayla",
@@ -1014,6 +1020,10 @@
       "empty": "Hedef metrik yok. İş ilerlemesinin yanında gelir gibi bir değeri izlemek için ekleyin.",
       "list_tooltip": "{name}: hedefe giden yolun %{percentage}’i",
       "update_value": "{name} için yeni değer"
+    },
+    "roadmap_empty": {
+      "title": "Yol haritasında henüz bir şey yok",
+      "description": "Yol haritası hedefleri ve girişimleri zaman çizelgesinde gösterir. Burada görmek için tarihli bir tane oluşturun."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "İlk {shown} gösteriliyor.",
       "empty": {
         "title": "Şu anda size ait bir şey yok",
-        "description": "Size atanmış açık iş öğeleri burada görünür."
+        "description": "Henüz size atanmış bir şey yok. Size atanan iş öğeleri burada görünür; geri kalan her şey Projeler'dedir."
       },
       "sections": {
         "now": {
@@ -1266,7 +1276,11 @@
       "truncated": "İlk {shown} iş öğesi gösteriliyor.",
       "move_to": "{column} sütununa taşı",
       "no_state": "Bu projede \"{column}\" için bir durum yok.",
-      "move_error": "İş öğesi taşınamadı."
+      "move_error": "İş öğesi taşınamadı.",
+      "empty": {
+        "title": "Panonuz boş",
+        "description": "Pano, size atanan iş öğelerini Yapılacak, Devam ediyor ve Tamamlandı sütunlarına ayırır. Üstlenebileceğiniz işi Projeler'de bulabilirsiniz."
+      }
     },
     "quick_add": {
       "title": "Hızlı ekle",
@@ -1310,7 +1324,8 @@
         "corrections_toast": "Düzeltme istendi.",
         "error": "Karar kaydedilemedi.",
         "load_error": "Kabul yüklenemedi."
-      }
+      },
+      "back": "Görevlerim'e dön"
     }
   },
   "workspace_default_apps": {

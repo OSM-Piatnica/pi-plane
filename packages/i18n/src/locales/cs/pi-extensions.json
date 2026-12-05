@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniciativy",
       "lite": "Moje úkoly"
+    },
+    "open_projects": "Otevřít Projekty",
+    "hint": {
+      "title": "Vaše aplikace jsou vlevo",
+      "description": "Lišta vlevo přepíná mezi aplikacemi tohoto pracovního prostoru: {apps}. Stiskněte G a poté číslo, abyste přešli na některou z nich.",
+      "dismiss": "Rozumím"
     }
   },
   "approve": "Schválit",
@@ -1014,6 +1020,10 @@
       "empty": "Žádná cílová metrika. Přidejte ji, abyste vedle postupu práce sledovali číslo, například tržby.",
       "list_tooltip": "{name}: {percentage} % cesty k cíli",
       "update_value": "Nová hodnota: {name}"
+    },
+    "roadmap_empty": {
+      "title": "V plánu zatím nic není",
+      "description": "Plán zobrazuje cíle a iniciativy na časové ose. Vytvořte jednu s daty, aby se zde zobrazila."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Zobrazeno prvních {shown}.",
       "empty": {
         "title": "Teď pro vás nic není",
-        "description": "Zde se zobrazí otevřené pracovní položky přiřazené vám."
+        "description": "Zatím vám nic není přiřazeno. Přiřazené pracovní položky se zobrazí zde; vše ostatní je v Projektech."
       },
       "sections": {
         "now": {
@@ -1266,7 +1276,11 @@
       "truncated": "Zobrazeno prvních {shown} pracovních položek.",
       "move_to": "Přesunout do: {column}",
       "no_state": "Tento projekt nemá stav pro „{column}“.",
-      "move_error": "Pracovní položku se nepodařilo přesunout."
+      "move_error": "Pracovní položku se nepodařilo přesunout.",
+      "empty": {
+        "title": "Vaše tabule je prázdná",
+        "description": "Tabule řadí vám přiřazené pracovní položky do sloupců K udělání, Probíhá a Hotovo. Práci k převzetí najdete v Projektech."
+      }
     },
     "quick_add": {
       "title": "Rychlé přidání",
@@ -1310,7 +1324,8 @@
         "corrections_toast": "Opravy vyžádány.",
         "error": "Rozhodnutí se nepodařilo uložit.",
         "load_error": "Akceptaci se nepodařilo načíst."
-      }
+      },
+      "back": "Zpět na Moje úkoly"
     }
   },
   "workspace_default_apps": {

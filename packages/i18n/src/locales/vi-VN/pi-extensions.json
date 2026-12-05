@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Sáng kiến",
       "lite": "Việc của tôi"
+    },
+    "open_projects": "Mở Dự án",
+    "hint": {
+      "title": "Các ứng dụng của bạn ở bên trái",
+      "description": "Thanh bên trái cho phép chuyển giữa các ứng dụng của không gian làm việc này: {apps}. Nhấn G, rồi nhấn một số để chuyển tới ứng dụng đó.",
+      "dismiss": "Đã hiểu"
     }
   },
   "approve": "Phê duyệt",
@@ -1014,6 +1020,10 @@
       "empty": "Chưa có chỉ số mục tiêu. Hãy thêm để theo dõi một con số như doanh thu bên cạnh tiến độ công việc.",
       "list_tooltip": "{name}: {percentage}% quãng đường đến mục tiêu",
       "update_value": "Giá trị mới của {name}"
+    },
+    "roadmap_empty": {
+      "title": "Lộ trình chưa có gì",
+      "description": "Lộ trình hiển thị các mục tiêu và sáng kiến trên một dòng thời gian. Hãy tạo một mục có ngày để xem tại đây."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Đang hiển thị {shown} mục đầu tiên.",
       "empty": {
         "title": "Hiện chưa có gì cho bạn",
-        "description": "Các mục công việc đang mở được giao cho bạn sẽ hiển thị ở đây."
+        "description": "Bạn chưa được giao việc nào. Các mục công việc được giao cho bạn sẽ xuất hiện ở đây; mọi thứ khác nằm trong Dự án."
       },
       "sections": {
         "now": {
@@ -1266,7 +1276,11 @@
       "truncated": "Đang hiển thị {shown} mục công việc đầu tiên.",
       "move_to": "Chuyển sang {column}",
       "no_state": "Dự án này không có trạng thái cho \"{column}\".",
-      "move_error": "Không thể di chuyển mục công việc."
+      "move_error": "Không thể di chuyển mục công việc.",
+      "empty": {
+        "title": "Bảng của bạn đang trống",
+        "description": "Bảng xếp các mục công việc được giao cho bạn vào Cần làm, Đang làm và Đã xong. Hãy tìm việc để nhận trong Dự án."
+      }
     },
     "quick_add": {
       "title": "Thêm nhanh",
@@ -1310,7 +1324,8 @@
         "corrections_toast": "Đã yêu cầu chỉnh sửa.",
         "error": "Không thể lưu quyết định.",
         "load_error": "Không thể tải bản nghiệm thu."
-      }
+      },
+      "back": "Quay lại Việc của tôi"
     }
   },
   "workspace_default_apps": {
