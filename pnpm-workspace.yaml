@@ -91,7 +91,7 @@ overrides:
   "markdown-it": 14.3.3
   rollup: 4.59.0
   "minimatch@3": 3.1.4
-  "minimatch@10": 11.0.7
+  "minimatch@10": 11.0.10
   "serialize-javascript": 7.0.5
   "ajv@6": 6.14.0
   "ajv@8": 8.18.0
@@ -110,10 +110,12 @@ overrides:
   "form-data": 4.0.6
   morgan: 1.12.1
   "ws@8": 8.23.0
-  "ws@7": 7.5.13
+  "ws@7": 7.5.14
   "linkify-it": 5.0.2
-  # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 (Trivy flags it in space and live).
-  cross-spawn: 7.1.0
+  # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 and a Windows command injection fixed in 7.1.1.
+  cross-spawn: 7.1.1
+  # terser < 5.51.3 leaks sourcesContent of input sourcemaps (build time, via vite).
+  terser: 5.51.3
   "body-parser": 1.20.9
   "js-yaml@4": 4.3.2
   "sanitize-html": 2.18.1
