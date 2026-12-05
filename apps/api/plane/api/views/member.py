@@ -20,6 +20,7 @@ from plane.api.serializers import (
     WorkspaceMemberLiteAPISerializer,
     ProjectMemberLiteAPISerializer,
 )
+from plane.api.serializers.user import is_workspace_guest
 from plane.db.models import Workspace, WorkspaceMember, Project, ProjectMember
 from plane.utils.project_groups import (
     FROM_GROUP_ONLY_MESSAGE,
@@ -27,7 +28,7 @@ from plane.utils.project_groups import (
     remove_member,
     set_direct_role,
 )
-from plane.utils.permissions import ProjectMemberPermission, WorkSpaceAdminPermission, ProjectAdminPermission, ROLE
+from plane.utils.permissions import ProjectMemberPermission, WorkSpaceAdminPermission, ProjectAdminPermission
 from plane.utils.openapi import (
     WORKSPACE_SLUG_PARAMETER,
     PROJECT_ID_PARAMETER,
@@ -47,16 +48,14 @@ def member_fields(request, slug, serializer_class):
     """Fields of a member serializer the caller may see: workspace guests do not get
     email addresses, as in the web app's workspace member list."""
     fields = list(serializer_class.Meta.fields)
-    if not WorkspaceMember.objects.filter(
-        workspace__slug=slug, member=request.user, is_active=True, role__gt=ROLE.GUEST.value
-    ).exists():
+    if is_workspace_guest(request.user, slug):
         fields = [field for field in fields if field != "email"]
     return fields
 
 
-def _user_with_group_fields(project_member, user, fields=None):
+def _user_with_group_fields(project_member, user, fields=None, request=None):
     """The user as the public API lists them, with how their project membership comes about."""
-    data = dict(UserLiteSerializer(user, fields=fields).data)
+    data = dict(UserLiteSerializer(user, fields=fields, context={"request": request}).data)
     data["via_group"] = project_member.via_group
     data["group_role"] = project_member.group_role
     data["direct_role"] = project_member.direct_role
@@ -119,7 +118,7 @@ class WorkspaceMemberAPIEndpoint(BaseAPIView):
         # Get all the users with their roles
         users_with_roles = []
         for workspace_member in workspace_members:
-            user_data = UserLiteSerializer(workspace_member.member).data
+            user_data = UserLiteSerializer(workspace_member.member, context={"request": request}).data
             user_data["role"] = workspace_member.role
             users_with_roles.append(user_data)
 
@@ -178,7 +177,8 @@ class ProjectMemberListCreateAPIEndpoint(BaseAPIView):
         )
         fields = member_fields(request, slug, UserLiteSerializer)
         users = [
-            _user_with_group_fields(project_member, project_member.member, fields) for project_member in project_members
+            _user_with_group_fields(project_member, project_member.member, fields, request)
+            for project_member in project_members
         ]
         return Response(users, status=status.HTTP_200_OK)
 
@@ -233,7 +233,7 @@ class ProjectMemberDetailAPIEndpoint(ProjectMemberListCreateAPIEndpoint):
         )
         fields = member_fields(request, slug, UserLiteSerializer)
         return Response(
-            _user_with_group_fields(project_member, project_member.member, fields), status=status.HTTP_200_OK
+            _user_with_group_fields(project_member, project_member.member, fields, request), status=status.HTTP_200_OK
         )
 
     @extend_schema(
