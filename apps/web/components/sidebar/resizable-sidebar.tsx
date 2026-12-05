@@ -37,7 +37,7 @@ export function ResizableSidebar({
   showPeek = false,
   togglePeek,
   peekDuration = 500,
-  isCollapsed = false,
+  isCollapsed: isCollapsedProp,
   toggleCollapsed: toggleCollapsedProp,
   onCollapsedChange,
   width,
@@ -60,6 +60,9 @@ export function ResizableSidebar({
   const initialWidthRef = useRef<number>(0);
   const initialMouseXRef = useRef<number>(0);
   // hooks
+  // undefined means the store has not decided yet (nothing saved, window not measured): show it open, but do not
+  // write that default back, or it overrides the collapse a child already made below 768px
+  const isCollapsed = isCollapsedProp ?? false;
   const { isMobile } = usePlatformOS();
   const { t } = useTranslation();
   // handlers
@@ -179,8 +182,8 @@ export function ResizableSidebar({
   }, [width, onWidthChange]);
 
   useEffect(() => {
-    onCollapsedChange?.(isCollapsed);
-  }, [isCollapsed, onCollapsedChange]);
+    if (isCollapsedProp !== undefined) onCollapsedChange?.(isCollapsedProp);
+  }, [isCollapsedProp, onCollapsedChange]);
 
   return (
     <>
