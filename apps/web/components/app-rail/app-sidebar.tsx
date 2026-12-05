@@ -6,6 +6,7 @@
 
 import type { ComponentType } from "react";
 import type { TAppRailAppKey } from "@plane/types";
+import { ApprovalsAppSidebar } from "@/app/(all)/[workspaceSlug]/(approvals)/_sidebar";
 import { InitiativesAppSidebar } from "@/app/(all)/[workspaceSlug]/(initiatives)/_sidebar";
 import { LiteAppSidebar } from "@/app/(all)/[workspaceSlug]/(lite)/_sidebar";
 import { ProjectAppSidebar } from "@/app/(all)/[workspaceSlug]/(projects)/_sidebar";
@@ -20,6 +21,7 @@ import { ProjectAppSidebar } from "@/app/(all)/[workspaceSlug]/(projects)/_sideb
 const APP_RAIL_APP_SIDEBARS: Partial<Record<TAppRailAppKey, ComponentType>> = {
   projects: ProjectAppSidebar,
   lite: LiteAppSidebar,
+  approvals: ApprovalsAppSidebar,
   initiatives: InitiativesAppSidebar,
 };
 

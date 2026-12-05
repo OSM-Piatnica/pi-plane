@@ -4,25 +4,12 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
 import { observer } from "mobx-react";
-import useSWR from "swr";
-import { useTranslation } from "@plane/i18n";
-import type { TDocumentAnnotation, TDocumentVersionRef } from "@plane/types";
-import { setToast } from "@plane/blocks/toast";
-import { DocumentViewerModal, getPreviewKind } from "@/components/document-viewer";
-import type { TDocumentSource, TRenderedPage } from "@/components/document-viewer";
-import { useDocumentAnnotation } from "@/hooks/store/use-document-annotation";
-import { useUser } from "@/hooks/store/user";
-import { AnnotationOverlay } from "./annotation-overlay";
-import { AnnotationPanel } from "./annotation-panel";
-import { exportAnnotations } from "./export";
-import type { TAnnotationExportFormat } from "./export";
-import { draftToCreate, exportFileName, remarksOnPage, toExportNotes, versionKey } from "./helpers";
-import type { TAnnotationDraft, TAnnotationTool } from "./types";
+import { DocumentViewerModal } from "@/components/document-viewer";
+import { CompareMarkers, isPdfSource, useVersionAnnotations } from "./use-version-annotations";
+import type { TAnnotatedVersion } from "./use-version-annotations";
 
-/** A version of a document as the viewer shows it: the file, and where its remarks live. */
-export type TAnnotatedVersion = { source: TDocumentSource; version: TDocumentVersionRef };
+export type { TAnnotatedVersion } from "./use-version-annotations";
 
 type TDocumentVersionViewerProps = {
   isOpen: boolean;
@@ -31,20 +18,6 @@ type TDocumentVersionViewerProps = {
   /** Other versions to compare with; their remarks are shown read-only. */
   compareWith?: TAnnotatedVersion[];
 };
-
-const isPdf = (source: TDocumentSource) => getPreviewKind(source.mimeType, source.name) === "pdf";
-
-/** Read-only markers of a version shown in a compare panel. */
-const CompareMarkers = observer(function CompareMarkers(props: { version: TDocumentVersionRef; page: TRenderedPage }) {
-  const { version, page } = props;
-  const { getAnnotations, fetchAnnotations } = useDocumentAnnotation();
-  useSWR(`DOCUMENT_ANNOTATIONS_${versionKey(version)}`, () => fetchAnnotations(version), {
-    revalidateOnFocus: false,
-  });
-  return (
-    <AnnotationOverlay page={page} remarks={remarksOnPage(getAnnotations(version) ?? [], page.page)} tool="view" />
-  );
-});
 
 /**
  * The document viewer for one version of a document from the document store, with its remarks (roadmap step C3):
@@ -56,68 +29,12 @@ const CompareMarkers = observer(function CompareMarkers(props: { version: TDocum
 export const DocumentVersionViewer = observer(function DocumentVersionViewer(props: TDocumentVersionViewerProps) {
   const { isOpen, onClose, current, compareWith = [] } = props;
   const { source, version } = current;
-  const { t } = useTranslation();
-  const store = useDocumentAnnotation();
-  const { data: currentUser } = useUser();
-  const [tool, setTool] = useState<TAnnotationTool>("view");
-  const [draft, setDraft] = useState<TAnnotationDraft | undefined>(undefined);
-  const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
-  const [exporting, setExporting] = useState<TAnnotationExportFormat | undefined>(undefined);
-  const annotatable = isPdf(source);
-  const readOnly = !version.isLatest;
-
-  useSWR(
-    isOpen && annotatable ? `DOCUMENT_ANNOTATIONS_${versionKey(version)}` : null,
-    () => store.fetchAnnotations(version),
-    { revalidateOnFocus: false }
-  );
-  const annotations = store.getAnnotations(version);
-
-  const fail = () =>
-    setToast({ type: "error", title: t("toast.error"), message: t("document_annotations.save_error") });
-
-  const changeTool = (next: TAnnotationTool) => {
-    setDraft(undefined);
-    setTool(next);
-  };
-
-  const startDraft = (next: TAnnotationDraft | undefined) => {
-    setDraft(next);
-    setTool("view");
-  };
-
-  const select = (annotation: TDocumentAnnotation) => {
-    setSelectedId(annotation.id);
-    setDraft(undefined);
-  };
-
-  const save = async (value: TAnnotationDraft, body: string) => {
-    if (value.mode === "edit") {
-      await store.editAnnotation(version, value.annotationId, body);
-    } else {
-      const created = await store.addAnnotation(version, draftToCreate(value, body));
-      setSelectedId(created.id);
-    }
-    setDraft(undefined);
-  };
-
-  const exportAs = async (format: TAnnotationExportFormat) => {
-    setExporting(format);
-    try {
-      const suffix = `-v${version.number}-${t("document_annotations.file_suffix")}`;
-      const name = exportFileName(source.name, suffix, format === "pdf" ? "pdf" : "xfdf");
-      await exportAnnotations(source, toExportNotes(annotations ?? []), format, name);
-    } catch {
-      setToast({ type: "error", title: t("toast.error"), message: t("document_annotations.export_error") });
-    } finally {
-      setExporting(undefined);
-    }
-  };
+  const annotations = useVersionAnnotations(version, source, isOpen);
 
   const compareCandidates = compareWith.map((item) => item.source);
   const compareVersions = new Map(compareWith.map((item) => [item.source.id, item.version]));
 
-  if (!annotatable)
+  if (!annotations.annotatable)
     return (
       <DocumentViewerModal isOpen={isOpen} onClose={onClose} source={source} compareCandidates={compareCandidates} />
     );
@@ -126,53 +43,17 @@ export const DocumentVersionViewer = observer(function DocumentVersionViewer(pro
     <DocumentViewerModal
       isOpen={isOpen}
       onClose={() => {
-        setDraft(undefined);
-        setTool("view");
+        annotations.reset();
         onClose();
       }}
       source={source}
       compareCandidates={compareCandidates}
-      renderOverlay={(page) => (
-        <AnnotationOverlay
-          page={page}
-          remarks={remarksOnPage(annotations ?? [], page.page)}
-          tool={readOnly ? "view" : tool}
-          draft={draft}
-          selectedId={selectedId}
-          onSelect={select}
-          onDraw={readOnly ? undefined : startDraft}
-        />
-      )}
+      renderOverlay={annotations.renderOverlay}
       renderCompareOverlay={(other, page) => {
         const otherVersion = compareVersions.get(other.id);
-        return otherVersion && isPdf(other) ? <CompareMarkers version={otherVersion} page={page} /> : null;
+        return otherVersion && isPdfSource(other) ? <CompareMarkers version={otherVersion} page={page} /> : null;
       }}
-      renderFooter={({ page }) => (
-        <AnnotationPanel
-          page={page}
-          annotations={annotations}
-          tool={tool}
-          draft={draft}
-          selectedId={selectedId}
-          readOnly={readOnly}
-          exporting={exporting}
-          currentUserId={currentUser?.id}
-          onToolChange={changeTool}
-          onDraft={startDraft}
-          onSelect={select}
-          onSave={save}
-          onReply={async (parentId, body) => {
-            await store.reply(version, parentId, body);
-          }}
-          onToggleResolved={(annotation) => {
-            store.setResolved(version, annotation.id, annotation.resolved_at === null).catch(fail);
-          }}
-          onRemove={(annotation) => {
-            store.removeAnnotation(version, annotation.id).catch(fail);
-          }}
-          onExport={(format) => void exportAs(format)}
-        />
-      )}
+      renderFooter={annotations.renderFooter}
     />
   );
 });
