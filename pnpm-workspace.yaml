@@ -109,7 +109,7 @@ overrides:
   tmp: 0.2.7
   "form-data": 4.0.6
   morgan: 1.12.1
-  "ws@8": 8.22.0
+  "ws@8": 8.23.0
   "ws@7": 7.5.13
   "linkify-it": 5.0.2
   # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 (Trivy flags it in space and live).
