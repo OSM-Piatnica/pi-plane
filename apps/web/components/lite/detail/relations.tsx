@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import { useTranslation } from "@plane/i18n";
 import type { TIssueRelationTypes } from "@plane/types";
+import { LITE_TOUCH_CLASS } from "@/helpers/lite-mobile";
 import { getLiteWorkItemPath } from "@/helpers/lite-detail";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
@@ -56,7 +57,7 @@ export const LiteDetailRelations = observer(function LiteDetailRelations(props: 
                 <li key={issue.id}>
                   <LiteDetailLink
                     href={getLiteWorkItemPath(workspaceSlug, identifier, issue.sequence_id)}
-                    className="flex items-center gap-2 px-3 py-2 hover:bg-layer-transparent-hover focus-visible:outline-none"
+                    className={`flex items-center gap-2 px-3 py-2 hover:bg-layer-transparent-hover focus-visible:outline-none ${LITE_TOUCH_CLASS}`}
                   >
                     <StateGroupIcon
                       stateGroup={state?.group ?? "backlog"}

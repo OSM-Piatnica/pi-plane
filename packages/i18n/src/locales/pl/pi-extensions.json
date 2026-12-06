@@ -22,6 +22,12 @@
       "initiatives": "Inicjatywy",
       "lite": "Moje zadania",
       "approvals": "Akceptacje"
+    },
+    "open_projects": "Otwórz Projekty",
+    "hint": {
+      "title": "Twoje aplikacje są po lewej",
+      "description": "Pasek po lewej stronie przełącza między aplikacjami tej przestrzeni roboczej: {apps}. Naciśnij G, a potem cyfrę, aby przejść do wybranej.",
+      "dismiss": "Rozumiem"
     }
   },
   "appearance": "Wygląd",
@@ -1034,6 +1040,10 @@
       "empty": "Brak wskaźnika docelowego. Dodaj go, aby obok postępu prac śledzić wielkość, na przykład przychód.",
       "list_tooltip": "{name}: {percentage}% drogi do celu",
       "update_value": "Nowa wartość: {name}"
+    },
+    "roadmap_empty": {
+      "title": "Na mapie drogowej jeszcze nic nie ma",
+      "description": "Mapa drogowa pokazuje cele i inicjatywy na osi czasu. Utwórz jedną z datami, aby zobaczyć ją tutaj."
     }
   },
   "raci": {
@@ -1239,7 +1249,7 @@
       "truncated": "Pokazano pierwsze {shown}.",
       "empty": {
         "title": "Na razie nic dla Ciebie",
-        "description": "Tutaj pojawią się otwarte elementy pracy przypisane do Ciebie."
+        "description": "Nic nie jest jeszcze do Ciebie przypisane. Przypisane Ci elementy pracy pojawią się tutaj; wszystko inne jest w Projektach."
       },
       "sections": {
         "now": {
@@ -1282,11 +1292,17 @@
         "done": "Gotowe"
       },
       "empty_column": "Nic tu nie ma",
+      "show_more": "Pokaż jeszcze {count}",
+      "show_fewer": "Pokaż mniej",
       "done_hint": "{count, plural, one {Ukończone w ostatnim # dniu} few {Ukończone w ostatnich # dniach} many {Ukończone w ostatnich # dniach} other {Ukończone w ostatnich # dnia}}",
       "truncated": "Pokazano tylko część elementów pracy: {shown}.",
       "move_to": "Przenieś do: {column}",
       "no_state": "Ten projekt nie ma stanu dla kolumny „{column}”.",
-      "move_error": "Nie udało się przenieść elementu pracy."
+      "move_error": "Nie udało się przenieść elementu pracy.",
+      "empty": {
+        "title": "Twoja tablica jest pusta",
+        "description": "Tablica układa przypisane Ci elementy pracy w kolumnach: Do zrobienia, W toku i Gotowe. Pracy do podjęcia szukaj w Projektach."
+      }
     },
     "quick_add": {
       "title": "Szybkie dodawanie",
@@ -1330,7 +1346,8 @@
         "corrections_toast": "Zgłoszono poprawki.",
         "error": "Nie udało się zapisać decyzji.",
         "load_error": "Nie udało się wczytać akceptacji."
-      }
+      },
+      "back": "Wróć do Moich zadań"
     }
   },
   "workspace_default_apps": {

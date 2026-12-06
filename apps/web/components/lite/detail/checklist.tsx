@@ -9,6 +9,7 @@ import { useTranslation } from "@plane/i18n";
 import { EIssueServiceType } from "@plane/types";
 import { cn, getIssueTypeKind, isSystemManagedKind } from "@plane/utils";
 import { useSubIssueOperations } from "@/components/issues/issue-detail-widgets/sub-issues/helper";
+import { LITE_TOUCH_CLASS } from "@/helpers/lite-mobile";
 import { getLiteChecklistProgress, getLiteChecklistStateId, getLiteWorkItemPath } from "@/helpers/lite-detail";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
@@ -66,13 +67,13 @@ export const LiteDetailChecklist = observer(function LiteDetailChecklist(props: 
           );
           const identifier = getProjectIdentifierById(subIssue.project_id);
           return (
-            <li key={subIssue.id} className="flex items-center gap-3 px-3 py-2">
+            <li key={subIssue.id} className={cn("flex items-center gap-3 px-3 py-2", LITE_TOUCH_CLASS)}>
               <input
                 type="checkbox"
                 checked={isTicked}
                 disabled={disabled || isManaged || group === "cancelled"}
                 aria-label={subIssue.name}
-                className="size-4 shrink-0 accent-[var(--background-color-accent-primary)]"
+                className="size-4 shrink-0 accent-[var(--background-color-accent-primary)] max-md:size-6"
                 onChange={() => {
                   const stateId = getLiteChecklistStateId(getProjectStates(subIssue.project_id), !isTicked);
                   if (!stateId) return;

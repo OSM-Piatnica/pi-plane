@@ -21,6 +21,7 @@ import { IssueAttachmentsCollapsibleContent } from "@/components/issues/issue-de
 import { NameDescriptionUpdateStatus } from "@/components/issues/issue-update-status";
 import { IssueTitleInput } from "@/components/issues/title-input";
 import { getProjectsWorkItemPath } from "@/helpers/lite-detail";
+import { LITE_TOUCH_CLASS } from "@/helpers/lite-mobile";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -83,15 +84,15 @@ export const LiteWorkItemDetail = observer(function LiteWorkItemDetail(props: Pr
   const disabled = !isEditable;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 md:p-6">
+    <div className="group/detail mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 md:p-6">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-13 font-medium text-tertiary">{`${identifier}-${issue.sequence_id}`}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3">
             <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />
             <a
               href={getProjectsWorkItemPath(workspaceSlug, identifier, issue.sequence_id)}
-              className="text-13 font-medium text-accent-primary hover:underline"
+              className={`inline-flex items-center text-13 font-medium text-accent-primary hover:underline ${LITE_TOUCH_CLASS}`}
             >
               {t("lite.detail.open_in_projects")}
             </a>
@@ -158,7 +159,7 @@ export const LiteWorkItemDetail = observer(function LiteWorkItemDetail(props: Pr
       <LiteDetailRelations workspaceSlug={workspaceSlug} issueId={issueId} />
 
       <section aria-labelledby="lite-detail-attachments" className="space-y-2">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 max-md:[&_button]:min-h-11">
           <h2 id="lite-detail-attachments" className="text-h5-medium text-primary">
             {t("common.attachments")}
           </h2>
@@ -180,7 +181,7 @@ export const LiteWorkItemDetail = observer(function LiteWorkItemDetail(props: Pr
         />
       </section>
 
-      <section aria-labelledby="lite-detail-comments" className="space-y-3">
+      <section aria-labelledby="lite-detail-comments" className="space-y-3 max-md:[&_button[type=submit]]:min-h-11">
         <h2 id="lite-detail-comments" className="text-h5-medium text-primary">
           {t("common.comments")}
         </h2>

@@ -22,6 +22,12 @@
       "initiatives": "イニシアチブ",
       "lite": "マイタスク",
       "approvals": "承認"
+    },
+    "open_projects": "プロジェクトを開く",
+    "hint": {
+      "title": "アプリは左側にあります",
+      "description": "左側のバーで、このワークスペースのアプリ（{apps}）を切り替えられます。G を押してから数字を押すと、そのアプリに移動します。",
+      "dismiss": "了解"
     }
   },
   "approve": "承認",
@@ -1020,6 +1026,10 @@
       "empty": "目標指標がありません。追加すると、作業の進捗と並べて売上などの数値を追跡できます。",
       "list_tooltip": "{name}：目標まで {percentage}%",
       "update_value": "{name} の新しい値"
+    },
+    "roadmap_empty": {
+      "title": "ロードマップにはまだ何もありません",
+      "description": "ロードマップには、目標とイニシアチブが時間軸上に表示されます。日付を付けて作成すると、ここに表示されます。"
     }
   },
   "raci": {
@@ -1225,7 +1235,7 @@
       "truncated": "最初の {shown} 件を表示しています。",
       "empty": {
         "title": "今は何もありません",
-        "description": "あなたに割り当てられた未完了の作業項目がここに表示されます。"
+        "description": "まだ割り当てられた項目はありません。割り当てられた作業項目はここに表示されます。それ以外はプロジェクトにあります。"
       },
       "sections": {
         "now": {
@@ -1268,11 +1278,17 @@
         "done": "完了"
       },
       "empty_column": "ここには何もありません",
+      "show_more": "さらに{count}件を表示",
+      "show_fewer": "表示を減らす",
       "done_hint": "{count, plural, one {過去 # 日間に完了} other {過去 # 日間に完了}}",
       "truncated": "最初の {shown} 件の作業項目を表示しています。",
       "move_to": "{column}に移動",
       "no_state": "このプロジェクトには「{column}」の状態がありません。",
-      "move_error": "作業項目を移動できませんでした。"
+      "move_error": "作業項目を移動できませんでした。",
+      "empty": {
+        "title": "ボードは空です",
+        "description": "ボードには、割り当てられた作業項目が「未着手」「進行中」「完了」に分けて表示されます。取り組む作業はプロジェクトで探せます。"
+      }
     },
     "quick_add": {
       "title": "クイック追加",
@@ -1316,7 +1332,8 @@
         "corrections_toast": "修正を依頼しました。",
         "error": "判断を保存できませんでした。",
         "load_error": "承諾を読み込めませんでした。"
-      }
+      },
+      "back": "マイタスクに戻る"
     }
   },
   "workspace_default_apps": {
