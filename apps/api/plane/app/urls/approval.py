@@ -11,12 +11,15 @@ from plane.app.views import (
     ApprovalStepApproveEndpoint,
     ApprovalVersionEndpoint,
     ApprovalWorkflowEndpoint,
+    WorkspaceApprovalListEndpoint,
 )
 
 # Acceptance of a work item of kind approval (C1, docs/acceptance.md)
 APPROVAL = "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/approval"
 
 urlpatterns = [
+    # The acceptances the person may see, for the Approvals app (C6, docs/approvals-app.md)
+    path("workspaces/<str:slug>/approvals/", WorkspaceApprovalListEndpoint.as_view(), name="workspace-approvals"),
     path(f"{APPROVAL}/", ApprovalEndpoint.as_view(), name="issue-approval"),
     path(f"{APPROVAL}/workflow/", ApprovalWorkflowEndpoint.as_view(), name="issue-approval-workflow"),
     path(f"{APPROVAL}/versions/", ApprovalVersionEndpoint.as_view(), name="issue-approval-versions"),

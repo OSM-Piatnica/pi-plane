@@ -56,7 +56,7 @@ class TestAppRules:
         assert is_app_usable_for_role("initiatives", 15, ["initiatives"])
         assert is_app_usable_for_role("initiatives", 20, ["initiatives"])
 
-    @pytest.mark.parametrize("app", ["approvals", "", None, 3, "Lite"])
+    @pytest.mark.parametrize("app", ["wiki", "", None, 3, "Lite"])
     def test_unknown_apps_are_not_usable(self, app):
         assert not is_app_usable_for_role(app, 20, ["lite", "initiatives"])
 
@@ -66,6 +66,11 @@ class TestAppRules:
             "admin": ["projects", "lite", "initiatives"],
             "member": ["projects", "lite", "initiatives"],
             "guest": ["projects", "lite"],
+        }
+        assert role_default_app_options(["approvals"]) == {
+            "admin": ["projects", "approvals"],
+            "member": ["projects", "approvals"],
+            "guest": ["projects", "approvals"],
         }
 
 
@@ -77,7 +82,7 @@ class TestErrors:
     def test_valid_app_has_no_error(self):
         assert role_default_app_error("lite", 5, ["lite"]) is None
 
-    @pytest.mark.parametrize("app", ["approvals", 3, ["lite"], ""])
+    @pytest.mark.parametrize("app", ["wiki", 3, ["lite"], ""])
     def test_unknown_app(self, app):
         assert role_default_app_error(app, 20, ["lite"]) == "Unknown app"
 
