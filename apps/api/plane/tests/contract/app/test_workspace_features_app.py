@@ -44,30 +44,35 @@ def approvals_available(monkeypatch):
 @pytest.mark.contract
 @pytest.mark.django_db
 class TestWorkspaceFeaturesAsShipped:
-    """My tasks (Lite), Initiatives and RACI are built and can be switched; nothing else can."""
+    """My tasks (Lite), Initiatives, the wiki and RACI are built and can be switched; nothing else can."""
 
     def test_known_keys_and_available_ones(self):
         assert set(WORKSPACE_FEATURES) == {"lite", "approvals", "initiatives", "wiki", "raci"}
-        assert [key for key, available in WORKSPACE_FEATURES.items() if available] == ["lite", "initiatives", "raci"]
+        assert [key for key, available in WORKSPACE_FEATURES.items() if available] == [
+            "lite",
+            "initiatives",
+            "wiki",
+            "raci",
+        ]
 
     def test_read_lists_the_available_features_off_by_default(self, session_client, workspace):
         response = session_client.get(URL.format(slug=workspace.slug))
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data == {"lite": False, "initiatives": False, "raci": False}
+        assert response.data == {"lite": False, "initiatives": False, "wiki": False, "raci": False}
 
     def test_initiatives_can_be_switched_on(self, session_client, workspace):
         response = session_client.patch(URL.format(slug=workspace.slug), {"initiatives": True}, format="json")
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data == {"lite": False, "initiatives": True, "raci": False}
+        assert response.data == {"lite": False, "initiatives": True, "wiki": False, "raci": False}
         assert [row["enabled_features"] for row in session_client.get(WORKSPACES_URL).data] == [["initiatives"]]
 
     def test_lite_can_be_switched_on(self, session_client, workspace):
         response = session_client.patch(URL.format(slug=workspace.slug), {"lite": True}, format="json")
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data == {"lite": True, "initiatives": False, "raci": False}
+        assert response.data == {"lite": True, "initiatives": False, "wiki": False, "raci": False}
         assert [row["enabled_features"] for row in session_client.get(WORKSPACES_URL).data] == [["lite"]]
 
     @pytest.mark.parametrize("key", [key for key, available in WORKSPACE_FEATURES.items() if not available])
@@ -150,7 +155,7 @@ class TestWorkspaceFeatureSwitches:
         "payload",
         [
             {"unknown_feature": True},
-            {"wiki": True},  # known, not available
+            {"approvals": True},  # known, not available
             {"approvals": "yes"},
             {"approvals": 1},
             {"approvals": None},
@@ -166,11 +171,11 @@ class TestWorkspaceFeatureSwitches:
 
     def test_one_wrong_entry_saves_nothing(self, session_client, workspace):
         response = session_client.patch(
-            URL.format(slug=workspace.slug), {"approvals": True, "wiki": True}, format="json"
+            URL.format(slug=workspace.slug), {"initiatives": True, "approvals": True}, format="json"
         )
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
-        assert set(response.data) == {"wiki"}
+        assert set(response.data) == {"approvals"}
         assert not WorkspaceFeature.objects.filter(workspace=workspace).exists()
 
     def test_switch_is_per_workspace(self, session_client, workspace, create_user):

@@ -46,10 +46,11 @@ def _only_available(monkeypatch, *keys):
 
 @pytest.mark.unit
 class TestAppRailKeys:
-    def test_projects_initiatives_and_lite_are_the_apps(self):
+    def test_projects_initiatives_lite_and_wiki_are_the_apps(self):
         assert is_app_rail_app_key("projects")
         assert is_app_rail_app_key("initiatives")
         assert is_app_rail_app_key("lite")
+        assert is_app_rail_app_key("wiki")
         assert not is_app_rail_app_key("approvals")
 
     @pytest.mark.parametrize("value", [None, "", 5, ["projects"], {"projects": 1}, "Projects", " projects"])
@@ -83,24 +84,30 @@ class TestAppRailKeys:
 class TestWorkspaceFeatureKeys:
     def test_as_shipped_only_lite_initiatives_and_raci_are_available(self):
         assert list(workspace_features.WORKSPACE_FEATURES) == ["lite", "approvals", "initiatives", "wiki", "raci"]
-        assert available_workspace_feature_keys() == ["lite", "initiatives", "raci"]
+        assert available_workspace_feature_keys() == ["lite", "initiatives", "wiki", "raci"]
         assert is_available_workspace_feature("lite")
         assert is_available_workspace_feature("initiatives")
         assert is_known_workspace_feature("wiki")
-        assert not is_available_workspace_feature("wiki")
+        assert is_available_workspace_feature("wiki")
+        assert not is_available_workspace_feature("approvals")
         assert is_available_workspace_feature("raci")
         assert not is_known_workspace_feature("unknown")
         assert not is_available_workspace_feature("unknown")
 
     def test_a_row_of_a_feature_that_is_not_built_is_not_reported(self):
-        workspace = _Workspace(_Row("approvals", True), _Row("wiki", True))
+        workspace = _Workspace(_Row("approvals", True))
 
         assert enabled_workspace_feature_keys(workspace) == []
-        assert workspace_feature_states(workspace) == {"lite": False, "initiatives": False, "raci": False}
+        assert workspace_feature_states(workspace) == {
+            "lite": False,
+            "initiatives": False,
+            "wiki": False,
+            "raci": False,
+        }
 
     def test_nothing_is_enabled_and_nothing_is_queried_while_nothing_is_available(self, monkeypatch):
         _only_available(monkeypatch)
-        workspace = _Workspace(_Row("approvals", True), _Row("wiki", True))
+        workspace = _Workspace(_Row("approvals", True))
 
         assert enabled_workspace_feature_keys(workspace) == []
         assert workspace_feature_states(workspace) == {}
@@ -108,9 +115,9 @@ class TestWorkspaceFeatureKeys:
 
     def test_enabled_keys_are_the_available_ones_that_are_switched_on(self, monkeypatch):
         _only_available(monkeypatch, "approvals", "lite")
-        # wiki is on in the table but not available; lite is available but off; a stray key is ignored
+        # a feature that is not in the available list is ignored; lite is available but off; a stray key is ignored
         workspace = _Workspace(
-            _Row("wiki", True), _Row("approvals", True), _Row("lite", False), _Row("removed_feature", True)
+            _Row("initiatives", True), _Row("approvals", True), _Row("lite", False), _Row("removed_feature", True)
         )
 
         assert available_workspace_feature_keys() == ["lite", "approvals"]

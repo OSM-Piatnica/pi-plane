@@ -42,7 +42,7 @@ def two_apps(monkeypatch):
 @pytest.mark.django_db
 class TestDefaultApp:
     def test_projects_lite_and_initiatives_are_known(self):
-        assert APP_RAIL_APP_KEYS == ("projects", "lite", "initiatives")
+        assert APP_RAIL_APP_KEYS == ("projects", "lite", "initiatives", "wiki")
 
     def test_lite_is_accepted(self, session_client, workspace):
         response = session_client.patch(
