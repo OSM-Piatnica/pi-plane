@@ -104,7 +104,8 @@
       "approval_step_unlocked": "открыл(а) ваш этап согласования <value/>",
       "approval_step_approved": "согласовал(а) этап <value/>",
       "approval_corrections_requested": "запросил(а) исправления к версии <value/>",
-      "approval_approved": "согласовал(а) версию <value/>"
+      "approval_approved": "согласовал(а) версию <value/>",
+      "approval_escalated": "Срок этапа согласования <value/> истёк"
     },
     "access_request": {
       "approved": "одобрил(а) ваш запрос на доступ к <value/>",

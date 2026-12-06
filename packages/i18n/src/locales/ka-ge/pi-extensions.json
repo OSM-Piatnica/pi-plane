@@ -1465,7 +1465,8 @@
       "approved": "{number} ვერსია დამტკიცებულია.",
       "corrections_requested": "{actor}-მა მოითხოვა {number} ვერსიის შესწორებები.",
       "workflow_changed": "{actor}-მა შეცვალა სამუშაო პროცესი.",
-      "approvals_reset": "{number} ვერსიის დამტკიცებები გაბათილდა."
+      "approvals_reset": "{number} ვერსიის დამტკიცებები გაბათილდა.",
+      "escalated": "ეტაპი {step}: ვადა გავიდა, ესკალაცია შესრულდა."
     },
     "toasts": {
       "approved": "დამტკიცებულია.",

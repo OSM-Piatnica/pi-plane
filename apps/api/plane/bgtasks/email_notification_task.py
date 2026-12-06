@@ -306,10 +306,15 @@ def send_email_notification(issue_id, notification_data, receiver_id, email_noti
                     )
 
             # the name the summary line names: the first actor with property changes, else the first commenter
+            # (an escalation is an event of the system: with nothing else in the email there is no one to name)
             lead = (
                 (template_data[0] if template_data else comments[0])["actor_detail"]
                 if (template_data or comments)
-                else (approvals[0]["actor_detail"] if approvals else {})
+                else (
+                    approvals[0]["actor_detail"]
+                    if approvals and any(a["key"] != "approval_updates.escalated" for a in approvals)
+                    else {}
+                )
             )
             lead_actor = f"{lead.get('first_name', '')} {lead.get('last_name', '')}".strip()
 

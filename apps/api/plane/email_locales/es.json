@@ -192,6 +192,7 @@
     "step_unlocked": "Su paso de aprobación <strong>{step}</strong> ya está disponible (versión {version}).",
     "step_approved": "<strong>{actor}</strong> aprobó el paso <strong>{step}</strong> en la versión {version}.",
     "corrections_requested": "<strong>{actor}</strong> solicitó correcciones de la versión {version}.",
-    "approved": "<strong>{actor}</strong> aprobó la versión {version}: todos los pasos están aprobados."
+    "approved": "<strong>{actor}</strong> aprobó la versión {version}: todos los pasos están aprobados.",
+    "escalated": "Venció el plazo del paso de aprobación <strong>{step}</strong> (versión {version})."
   }
 }

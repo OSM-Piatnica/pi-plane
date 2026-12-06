@@ -200,6 +200,7 @@
     "step_unlocked": "Ваш этап согласования <strong>{step}</strong> теперь доступен (версия {version}).",
     "step_approved": "<strong>{actor}</strong> согласовал(а) этап <strong>{step}</strong> в версии {version}.",
     "corrections_requested": "<strong>{actor}</strong> запросил(а) исправления к версии {version}.",
-    "approved": "<strong>{actor}</strong> согласовал(а) версию {version}: все этапы согласованы."
+    "approved": "<strong>{actor}</strong> согласовал(а) версию {version}: все этапы согласованы.",
+    "escalated": "Срок этапа согласования <strong>{step}</strong> истёк (версия {version})."
   }
 }

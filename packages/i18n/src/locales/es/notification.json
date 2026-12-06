@@ -104,7 +104,8 @@
       "approval_step_unlocked": "habilitó su paso de aprobación <value/>",
       "approval_step_approved": "aprobó el paso <value/>",
       "approval_corrections_requested": "solicitó correcciones de la versión <value/>",
-      "approval_approved": "aprobó la versión <value/>"
+      "approval_approved": "aprobó la versión <value/>",
+      "approval_escalated": "Venció el plazo del paso de aprobación <value/>"
     },
     "access_request": {
       "approved": "aprobó tu solicitud para unirte a <value/>",

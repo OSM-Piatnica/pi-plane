@@ -187,6 +187,7 @@ class ApprovalEventVerb(models.TextChoices):
     CORRECTIONS_REQUESTED = "corrections_requested", "Corrections requested"
     WORKFLOW_CHANGED = "workflow_changed", "Workflow changed"
     APPROVALS_RESET = "approvals_reset", "Approvals reset"
+    ESCALATED = "escalated", "Escalated"
 
 
 class ApprovalEvent(ProjectBaseModel):

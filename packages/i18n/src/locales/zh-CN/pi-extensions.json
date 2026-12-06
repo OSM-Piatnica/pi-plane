@@ -1465,7 +1465,8 @@
       "approved": "版本 {number} 已批准。",
       "corrections_requested": "{actor} 请求修改版本 {number}。",
       "workflow_changed": "{actor} 更改了工作流。",
-      "approvals_reset": "版本 {number} 的审批已重置。"
+      "approvals_reset": "版本 {number} 的审批已重置。",
+      "escalated": "步骤 {step}:已超过截止日期,已升级处理。"
     },
     "toasts": {
       "approved": "已批准。",

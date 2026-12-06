@@ -208,6 +208,7 @@
     "step_unlocked": "Ваш этап зацвярджэння <strong>{step}</strong> цяпер даступны (версія {version}).",
     "step_approved": "<strong>{actor}</strong>: этап <strong>{step}</strong> зацверджаны ў версіі {version}.",
     "corrections_requested": "<strong>{actor}</strong>: запатрабаваны праўкі да версіі {version}.",
-    "approved": "<strong>{actor}</strong>: версія {version} зацверджана, усе этапы зацверджаны."
+    "approved": "<strong>{actor}</strong>: версія {version} зацверджана, усе этапы зацверджаны.",
+    "escalated": "Тэрмін этапу зацвярджэння <strong>{step}</strong> мінуў (версія {version})."
   }
 }

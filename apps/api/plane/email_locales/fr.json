@@ -192,6 +192,7 @@
     "step_unlocked": "Votre étape d’approbation <strong>{step}</strong> est maintenant disponible (version {version}).",
     "step_approved": "<strong>{actor}</strong> a approuvé l’étape <strong>{step}</strong> de la version {version}.",
     "corrections_requested": "<strong>{actor}</strong> a demandé des corrections pour la version {version}.",
-    "approved": "<strong>{actor}</strong> a approuvé la version {version} : toutes les étapes sont approuvées."
+    "approved": "<strong>{actor}</strong> a approuvé la version {version} : toutes les étapes sont approuvées.",
+    "escalated": "L’échéance de l’étape d’approbation <strong>{step}</strong> est dépassée (version {version})."
   }
 }

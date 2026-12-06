@@ -1465,7 +1465,8 @@
       "approved": "バージョン{number}が承認されました。",
       "corrections_requested": "{actor}がバージョン{number}への修正を依頼しました。",
       "workflow_changed": "{actor}がワークフローを変更しました。",
-      "approvals_reset": "バージョン{number}の承認がリセットされました。"
+      "approvals_reset": "バージョン{number}の承認がリセットされました。",
+      "escalated": "ステップ {step}:期限切れ、エスカレーションしました。"
     },
     "toasts": {
       "approved": "承認しました。",

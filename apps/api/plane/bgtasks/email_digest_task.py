@@ -77,7 +77,9 @@ def build_issue_rows(logs, web_url, actor_names, language):
         row["count"] += 1
         if activity.get("field") == "comment":
             row["comments"] += 1
-        row["actors"][str(log.triggered_by_id)] += 1
+        # (the escalation of a step is an event of the system: the receiver stands in as its trigger, so no name)
+        if (data.get("approval") or {}).get("event") != "escalated":
+            row["actors"][str(log.triggered_by_id)] += 1
 
     for row in rows.values():
         row["actors"] = ", ".join(

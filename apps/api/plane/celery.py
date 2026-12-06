@@ -68,6 +68,11 @@ app.conf.beat_schedule = {
         "task": "plane.bgtasks.work_item_due_reminder_task.stack_due_reminders",
         "schedule": crontab(minute=0),  # Every hour
     },
+    # Escalates the approval steps that are late (once each); the task knows which are, so any tick will do
+    "check-every-hour-to-escalate-overdue-approval-steps": {
+        "task": "plane.bgtasks.approval_escalation_task.escalate_overdue_approval_steps",
+        "schedule": crontab(minute=20),  # Every hour
+    },
     # Ticks hourly, the task itself sends daily digests only at EMAIL_DIGEST_DAILY_HOUR in its own timezone
     "check-every-hour-to-send-email-digests": {
         "task": "plane.bgtasks.email_digest_task.stack_email_digests",

@@ -104,7 +104,8 @@
       "approval_step_unlocked": "a făcut disponibil pasul dvs. de aprobare <value/>",
       "approval_step_approved": "a aprobat pasul <value/>",
       "approval_corrections_requested": "a cerut corecturi pentru versiunea <value/>",
-      "approval_approved": "a aprobat versiunea <value/>"
+      "approval_approved": "a aprobat versiunea <value/>",
+      "approval_escalated": "Termenul pasului de aprobare <value/> a expirat"
     },
     "access_request": {
       "approved": "a aprobat cererea ta de a te alătura <value/>",

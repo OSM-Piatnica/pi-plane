@@ -104,7 +104,8 @@
       "approval_step_unlocked": "sprístupnil(a) váš krok schválenia <value/>",
       "approval_step_approved": "schválil(a) krok <value/>",
       "approval_corrections_requested": "požiadal(a) o opravy verzie <value/>",
-      "approval_approved": "schválil(a) verziu <value/>"
+      "approval_approved": "schválil(a) verziu <value/>",
+      "approval_escalated": "Termín kroku schválenia <value/> uplynul"
     },
     "access_request": {
       "approved": "schválil(a) vašu žiadosť o pripojenie k <value/>",

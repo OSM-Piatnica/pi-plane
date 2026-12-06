@@ -192,6 +192,7 @@
     "step_unlocked": "Onay adımınız <strong>{step}</strong> artık kullanılabilir ({version} sürümü).",
     "step_approved": "<strong>{actor}</strong> {version} sürümünde <strong>{step}</strong> adımını onayladı.",
     "corrections_requested": "<strong>{actor}</strong> {version} sürümü için düzeltme istedi.",
-    "approved": "<strong>{actor}</strong> {version} sürümünü onayladı: tüm adımlar onaylandı."
+    "approved": "<strong>{actor}</strong> {version} sürümünü onayladı: tüm adımlar onaylandı.",
+    "escalated": "<strong>{step}</strong> onay adımının son tarihi geçti ({version} sürümü)."
   }
 }

@@ -1465,7 +1465,8 @@
       "approved": "버전 {number}이(가) 승인되었습니다.",
       "corrections_requested": "{actor}님이 버전 {number}에 대한 수정을 요청했습니다.",
       "workflow_changed": "{actor}님이 워크플로를 변경했습니다.",
-      "approvals_reset": "버전 {number}의 승인이 초기화되었습니다."
+      "approvals_reset": "버전 {number}의 승인이 초기화되었습니다.",
+      "escalated": "단계 {step}: 기한 초과, 에스컬레이션되었습니다."
     },
     "toasts": {
       "approved": "승인되었습니다.",

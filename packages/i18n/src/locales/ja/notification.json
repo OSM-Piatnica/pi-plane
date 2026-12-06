@@ -104,7 +104,8 @@
       "approval_step_unlocked": "があなたの承認ステップ <value/> を利用可能にしました",
       "approval_step_approved": "がステップ <value/> を承認しました",
       "approval_corrections_requested": "がバージョン <value/> の修正を依頼しました",
-      "approval_approved": "がバージョン <value/> を承認しました"
+      "approval_approved": "がバージョン <value/> を承認しました",
+      "approval_escalated": "承認ステップ <value/> の期限が過ぎました"
     },
     "access_request": {
       "approved": "<value/> への参加リクエストを承認しました",

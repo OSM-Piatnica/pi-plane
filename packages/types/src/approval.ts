@@ -118,7 +118,8 @@ export type TApprovalEventVerb =
   | "approved"
   | "corrections_requested"
   | "workflow_changed"
-  | "approvals_reset";
+  | "approvals_reset"
+  | "escalated";
 
 export type TApprovalEvent = {
   id: string;

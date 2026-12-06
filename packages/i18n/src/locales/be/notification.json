@@ -104,7 +104,8 @@
       "approval_step_unlocked": "— ваш этап зацвярджэння <value/> стаў даступным",
       "approval_step_approved": "— этап <value/> зацверджаны",
       "approval_corrections_requested": "— запатрабаваны праўкі да версіі <value/>",
-      "approval_approved": "— версія <value/> зацверджана"
+      "approval_approved": "— версія <value/> зацверджана",
+      "approval_escalated": "Тэрмін этапу зацвярджэння <value/> мінуў"
     },
     "access_request": {
       "approved": "— ваш запыт на далучэнне да <value/> ухвалены",

@@ -184,6 +184,7 @@
     "step_unlocked": "Bước phê duyệt <strong>{step}</strong> của bạn hiện đã khả dụng (phiên bản {version}).",
     "step_approved": "<strong>{actor}</strong> đã phê duyệt bước <strong>{step}</strong> ở phiên bản {version}.",
     "corrections_requested": "<strong>{actor}</strong> đã yêu cầu chỉnh sửa phiên bản {version}.",
-    "approved": "<strong>{actor}</strong> đã phê duyệt phiên bản {version}: mọi bước đều đã được phê duyệt."
+    "approved": "<strong>{actor}</strong> đã phê duyệt phiên bản {version}: mọi bước đều đã được phê duyệt.",
+    "escalated": "Đã quá hạn bước phê duyệt <strong>{step}</strong> (phiên bản {version})."
   }
 }
