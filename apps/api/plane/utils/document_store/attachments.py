@@ -67,6 +67,10 @@ def mime_type_for(name: str) -> str:
     lowered = str(name or "").lower()
     extension = "." + lowered.rsplit(".", 1)[-1] if "." in lowered else ""
     guessed = _EXTRA_TYPES.get(extension) or mimetypes.guess_type(lowered)[0] or ""
+    # The settings list takes "application/octet-stream" (for .obj files), and `mimetypes` answers it for .exe and
+    # other binaries it knows no better: a generic type says nothing about what the file is, so it is not accepted.
+    if guessed == "application/octet-stream":
+        return ""
     return guessed if guessed in settings.ATTACHMENT_MIME_TYPES else ""
 
 

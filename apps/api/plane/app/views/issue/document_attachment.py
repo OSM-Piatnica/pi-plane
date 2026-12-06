@@ -162,7 +162,7 @@ class IssueDocumentAttachmentEndpoint(BaseAPIView):
         except (DocumentRequestError, DocumentStoreError) as error:
             return _store_error(error)
         document = version.document
-        if document.provider != DocumentProvider.SHAREPOINT or document.issue_id != issue.id:
+        if document.provider != DocumentProvider.SHAREPOINT or str(document.issue_id) != str(issue.id):
             # An upload of something else (another work item, or Pi-Plane's own storage): not an attachment here
             return _error(
                 "This upload is not a SharePoint file of this work item.",

@@ -346,7 +346,7 @@ class TestUploadToSharePoint:
         )
         assert asset.is_uploaded and asset.created_by_id == create_user.id
         jobs.checksum.assert_called_once()
-        assert jobs.created.delay.call_args.kwargs["type"] == "attachment.jobs.created"
+        assert jobs.created.delay.call_args.kwargs["type"] == "attachment.activity.created"
         jobs.checksum.assert_called_once_with(str(DocumentVersion.objects.get().id))
 
     def test_finishing_twice_answers_the_same_attachment_and_logs_once(
@@ -500,7 +500,7 @@ class TestLinkExistingFile:
         # nothing was written to SharePoint
         assert not any(r.method == "POST" and "createUploadSession" in r.url.path for r in graph.item_requests())
         assert len(graph.items) == 1
-        assert jobs.created.delay.call_args.kwargs["type"] == "attachment.jobs.created"
+        assert jobs.created.delay.call_args.kwargs["type"] == "attachment.activity.created"
 
     def test_links_by_pasted_address(self, session_client, project, issue, library, sharepoint, graph):
         graph.add_file("Pi-Plane/PACK/Label front.pdf")
