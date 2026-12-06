@@ -111,8 +111,10 @@ export function StepsColumn(props: TSideProps) {
               isLoading={versions.isViewingOlder && !versions.olderDetail}
               isPaused={approval.status === "corrections_requested"}
               approvableIds={approval.my_available_step_ids}
+              delegableIds={approval.delegable_step_ids ?? []}
               busyStepId={actions.busyStepId}
               onApprove={(stepId) => void actions.approve(stepId)}
+              onDelegate={dialogs.setDelegatingStepId}
             />
           </div>
         </TabsPanel>

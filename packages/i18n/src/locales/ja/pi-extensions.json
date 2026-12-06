@@ -1454,7 +1454,9 @@
         "self_dependency": "ステップは自身の承認を待つことはできません。",
         "missing_dependency": "ステップが存在しないステップを待っています。",
         "cycle": "解除条件が循環しています。条件またはステップの順序を変更してください。"
-      }
+      },
+      "suggestions_title": "候補（RACI）：",
+      "suggestion_aria": "{name}を承認者にする"
     },
     "history": {
       "load_error": "履歴を読み込めませんでした。",
@@ -1465,7 +1467,8 @@
       "approved": "バージョン{number}が承認されました。",
       "corrections_requested": "{actor}がバージョン{number}への修正を依頼しました。",
       "workflow_changed": "{actor}がワークフローを変更しました。",
-      "approvals_reset": "バージョン{number}の承認がリセットされました。"
+      "approvals_reset": "バージョン{number}の承認がリセットされました。",
+      "delegated": "{actor}が{step}を{from}から{to}に委任しました。"
     },
     "toasts": {
       "approved": "承認しました。",
@@ -1476,7 +1479,9 @@
       "version_failed": "ファイルはアップロードされましたが、承認に送信できませんでした。",
       "workflow_saved": "ワークフローを保存しました。",
       "workflow_saved_reset": "ワークフローを保存しました。バージョン{number}の承認がリセットされました。",
-      "workflow_failed": "ワークフローを保存できませんでした。"
+      "workflow_failed": "ワークフローを保存できませんでした。",
+      "delegated": "ステップを委任しました。",
+      "delegate_failed": "ステップを委任できませんでした。"
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 承認済み",
@@ -1521,7 +1526,22 @@
       "not_configured": "ドキュメントストアを利用できません。",
       "throttled": "ストレージが混み合っています。しばらくしてからもう一度お試しください。",
       "upload_unsupported": "このストレージはブラウザーからのアップロードに対応していません。",
-      "upload_failed": "ファイルをストレージに送信できませんでした。"
+      "upload_failed": "ファイルをストレージに送信できませんでした。",
+      "delegate_not_allowed": "ステップを委任できるのは、そのステップの承認者、受入れの所有者、またはプロジェクト管理者のみです。",
+      "no_department": "承認者がどの部署にも属していないため、このステップを委任できるのはプロジェクト管理者のみです。",
+      "other_department": "ステップは、承認者と同じ部署の人にのみ委任できます。",
+      "step_decided": "このステップはすでに判断済みのため、委任できません。",
+      "same_approver": "この人はすでにこのステップの承認者です。"
+    },
+    "delegate": {
+      "action": "委任",
+      "action_aria": "ステップ「{name}」を委任",
+      "title": "ステップを委任",
+      "description": "{step}を{approver}と同じ部署の人に引き継ぎます。すでに出た判断は、判断した人に残ります。",
+      "label": "新しい承認者",
+      "placeholder": "担当者を選択",
+      "none": "このステップを引き継げる人がいません。ステップは承認者の部署の人に委任できます。プロジェクト管理者はプロジェクト内の誰でも選べます。",
+      "submit": "委任"
     }
   },
   "document_upload": {

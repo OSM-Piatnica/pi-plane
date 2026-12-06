@@ -34,6 +34,7 @@ from plane.settings.redis import redis_instance
 from plane.utils.approval.notifications import (
     APPROVED,
     CORRECTIONS_REQUESTED,
+    DELEGATED,
     RACI,
     SENDER,
     STEP_APPROVED,
@@ -53,6 +54,7 @@ TITLES = {
     STEP_APPROVED: "approved the step {steps}",
     CORRECTIONS_REQUESTED: "requested corrections to version {version}",
     APPROVED: "approved version {version}",
+    DELEGATED: "delegated the step {steps} to you",
 }
 
 
@@ -129,7 +131,7 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
             names = [step_names[step_id] for step_id in entry["step_ids"] if step_id in step_names]
             steps = ", ".join(names)
             # the value the inbox entry shows: the step for step events, the version number for the others
-            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED) else str(number or "")
+            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED, DELEGATED) else str(number or "")
             activity = {
                 "id": str(uuid.uuid4()),
                 "verb": event,

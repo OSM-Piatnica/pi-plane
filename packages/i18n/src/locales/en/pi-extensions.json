@@ -1454,7 +1454,9 @@
         "self_dependency": "A step cannot wait for its own approval.",
         "missing_dependency": "The step waits for a step that does not exist.",
         "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps."
-      }
+      },
+      "suggestions_title": "Suggested (RACI):",
+      "suggestion_aria": "Use {name} as the approver"
     },
     "history": {
       "load_error": "The history could not be loaded.",
@@ -1465,7 +1467,8 @@
       "approved": "Version {number} is approved.",
       "corrections_requested": "{actor} requested corrections to version {number}.",
       "workflow_changed": "{actor} changed the workflow.",
-      "approvals_reset": "The approvals of version {number} were reset."
+      "approvals_reset": "The approvals of version {number} were reset.",
+      "delegated": "{actor} delegated {step} from {from} to {to}."
     },
     "toasts": {
       "approved": "Approved.",
@@ -1476,7 +1479,9 @@
       "version_failed": "The file was uploaded, but it could not be sent for approval.",
       "workflow_saved": "Workflow saved.",
       "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
-      "workflow_failed": "The workflow could not be saved."
+      "workflow_failed": "The workflow could not be saved.",
+      "delegated": "Step delegated.",
+      "delegate_failed": "The step could not be delegated."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approved",
@@ -1521,7 +1526,22 @@
       "not_configured": "The document store is not available.",
       "throttled": "The storage is busy. Try again in a moment.",
       "upload_unsupported": "This storage cannot take uploads from the browser.",
-      "upload_failed": "The file could not be sent to the storage."
+      "upload_failed": "The file could not be sent to the storage.",
+      "delegate_not_allowed": "Only the approver of this step, an owner of the acceptance or a project admin can delegate it.",
+      "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
+      "other_department": "A step can only be delegated to someone in the same department as its approver.",
+      "step_decided": "This step is already decided, so it can no longer be delegated.",
+      "same_approver": "This person already approves the step."
+    },
+    "delegate": {
+      "action": "Delegate",
+      "action_aria": "Delegate step {name}",
+      "title": "Delegate step",
+      "description": "Hand {step} over to someone in the same department as {approver}. A decision already given stays with the person who gave it.",
+      "label": "New approver",
+      "placeholder": "Choose a person",
+      "none": "There is nobody to hand this step to. A step can go to people in the approver's department; a project admin can choose anyone in the project.",
+      "submit": "Delegate"
     }
   },
   "document_upload": {

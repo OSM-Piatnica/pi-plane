@@ -1454,7 +1454,9 @@
         "self_dependency": "Krok nemůže čekat na vlastní schválení.",
         "missing_dependency": "Krok čeká na krok, který neexistuje.",
         "cycle": "Podmínky odemknutí tvoří cyklus. Změňte podmínky nebo pořadí kroků."
-      }
+      },
+      "suggestions_title": "Návrhy (RACI):",
+      "suggestion_aria": "Zvolit {name} jako schvalovatele"
     },
     "history": {
       "load_error": "Historii se nepodařilo načíst.",
@@ -1465,7 +1467,8 @@
       "approved": "Verze {number} je schválena.",
       "corrections_requested": "{actor} vyžádal(a) úpravy verze {number}.",
       "workflow_changed": "{actor} změnil(a) workflow.",
-      "approvals_reset": "Schválení verze {number} byla vynulována."
+      "approvals_reset": "Schválení verze {number} byla vynulována.",
+      "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}."
     },
     "toasts": {
       "approved": "Schváleno.",
@@ -1476,7 +1479,9 @@
       "version_failed": "Soubor byl nahrán, ale nepodařilo se ho odeslat ke schválení.",
       "workflow_saved": "Workflow uloženo.",
       "workflow_saved_reset": "Workflow uloženo. Schválení verze {number} byla vynulována.",
-      "workflow_failed": "Workflow se nepodařilo uložit."
+      "workflow_failed": "Workflow se nepodařilo uložit.",
+      "delegated": "Krok byl delegován.",
+      "delegate_failed": "Krok se nepodařilo delegovat."
     },
     "bar": {
       "progress": "v{version} · schváleno {approved}/{total}",
@@ -1521,7 +1526,22 @@
       "not_configured": "Úložiště dokumentů není dostupné.",
       "throttled": "Úložiště je vytížené. Zkuste to za chvíli znovu.",
       "upload_unsupported": "Toto úložiště nepřijímá nahrávání z prohlížeče.",
-      "upload_failed": "Soubor se nepodařilo odeslat do úložiště."
+      "upload_failed": "Soubor se nepodařilo odeslat do úložiště.",
+      "delegate_not_allowed": "Krok může delegovat jen jeho schvalovatel, vlastník schvalování nebo správce projektu.",
+      "no_department": "Schvalovatel nepatří do žádného oddělení, takže krok může delegovat jen správce projektu.",
+      "other_department": "Krok lze delegovat jen někomu ze stejného oddělení jako jeho schvalovatel.",
+      "step_decided": "O tomto kroku je již rozhodnuto, takže jej nelze delegovat.",
+      "same_approver": "Tato osoba už krok schvaluje."
+    },
+    "delegate": {
+      "action": "Delegovat",
+      "action_aria": "Delegovat krok {name}",
+      "title": "Delegovat krok",
+      "description": "Předejte {step} někomu ze stejného oddělení jako {approver}. Již učiněné rozhodnutí zůstává u osoby, která je učinila.",
+      "label": "Nový schvalovatel",
+      "placeholder": "Vyberte osobu",
+      "none": "Není komu tento krok předat. Krok lze předat lidem z oddělení schvalovatele; správce projektu může vybrat kohokoli z projektu.",
+      "submit": "Delegovat"
     }
   },
   "document_upload": {

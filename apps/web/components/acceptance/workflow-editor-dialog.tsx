@@ -25,6 +25,7 @@ import type { TWorkflowDraftStep, TWorkflowIssue } from "@plane/utils";
 import { useMember } from "@/hooks/store/use-member";
 import { useStartOfTheWeek } from "@/hooks/use-start-of-the-week";
 // local imports
+import { useApproverSuggestions } from "./use-approver-suggestions";
 import { UNLOCK_MODES, useWorkflowDraft, useWorkflowSave } from "./use-workflow-editor";
 import type { TUnlockOption } from "./use-workflow-editor";
 import { WorkflowNotices, WorkflowResetWarning, WorkflowRestartAll, WorkflowStepCard } from "./workflow-editor-parts";
@@ -32,6 +33,8 @@ import { WorkflowNotices, WorkflowResetWarning, WorkflowRestartAll, WorkflowStep
 type TProps = {
   workspaceSlug: string;
   projectId: string;
+  /** The acceptance's work item, for the approvers suggested from RACI (C8a). */
+  issueId: string;
   /** The workflow as it is saved. */
   initial: TWorkflowDraftStep[];
   /** The version whose approvals a change can reset, and how many decisions it holds; none before the first version. */
@@ -56,6 +59,7 @@ export const WorkflowEditorDialog = observer(function WorkflowEditorDialog(props
   const {
     workspaceSlug,
     projectId,
+    issueId,
     initial,
     latest,
     defaultApproverId,
@@ -97,6 +101,7 @@ export const WorkflowEditorDialog = observer(function WorkflowEditorDialog(props
     revalidateOnFocus: false,
   });
   const memberIds = getProjectMemberIds(projectId, true) ?? [];
+  const suggestions = useApproverSuggestions(workspaceSlug, projectId, issueId);
 
   const issueText = (issue: TWorkflowIssue) => t(`approval.editor.issues.${issue.code}`);
   const unlockOptions: TUnlockOption[] = UNLOCK_MODES.map((value) => ({
@@ -136,6 +141,7 @@ export const WorkflowEditorDialog = observer(function WorkflowEditorDialog(props
                         stepIssues={issues.filter((issue) => issue.stepKey === step.key)}
                         removeBlocked={removeBlockedKey === step.key}
                         memberIds={memberIds}
+                        suggestions={suggestions}
                         unlockOptions={unlockOptions}
                         startOfTheWeek={startOfTheWeek}
                         issueText={issueText}

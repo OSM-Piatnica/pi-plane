@@ -11,16 +11,18 @@ import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { Switch } from "@makeplane/propel/components/switch";
 import { Select } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
-import type { EStartOfTheWeek, TApprovalUnlockMode } from "@plane/types";
+import type { EStartOfTheWeek, TApproverSuggestion, TApprovalUnlockMode } from "@plane/types";
 import {
   getDate,
   getDependents,
   getUnlockModeChange,
+  getVisibleSuggestions,
   renderFormattedPayloadDate,
   toggleDependency,
 } from "@plane/utils";
 import type { TWorkflowDraftStep, TWorkflowIssue } from "@plane/utils";
 // local imports
+import { ApproverSuggestions } from "./approver-suggestions";
 import type { TUnlockOption } from "./use-workflow-editor";
 // components
 import { DateSelect } from "@/components/dropdowns/date-select";
@@ -35,6 +37,8 @@ type TStepCardProps = {
   stepIssues: TWorkflowIssue[];
   removeBlocked: boolean;
   memberIds: string[];
+  /** People suggested from the RACI approver departments (C8a); one click fills the approver. */
+  suggestions: TApproverSuggestion[];
   unlockOptions: TUnlockOption[];
   startOfTheWeek: EStartOfTheWeek;
   issueText: (issue: TWorkflowIssue) => string;
@@ -52,6 +56,7 @@ export const WorkflowStepCard = (props: TStepCardProps) => {
     stepIssues,
     removeBlocked,
     memberIds,
+    suggestions,
     unlockOptions,
     startOfTheWeek,
     issueText,
@@ -109,6 +114,7 @@ export const WorkflowStepCard = (props: TStepCardProps) => {
       <WorkflowStepFields
         step={step}
         memberIds={memberIds}
+        suggestions={suggestions}
         unlockOptions={unlockOptions}
         startOfTheWeek={startOfTheWeek}
         patch={patch}
@@ -145,13 +151,14 @@ export const WorkflowStepCard = (props: TStepCardProps) => {
 type TFieldsProps = {
   step: TWorkflowDraftStep;
   memberIds: string[];
+  suggestions: TApproverSuggestion[];
   unlockOptions: TUnlockOption[];
   startOfTheWeek: EStartOfTheWeek;
   patch: TPatch;
 };
 
 const WorkflowStepFields = (props: TFieldsProps) => {
-  const { step, memberIds, unlockOptions, startOfTheWeek, patch } = props;
+  const { step, memberIds, suggestions, unlockOptions, startOfTheWeek, patch } = props;
   const { t } = useTranslation();
   const selectedUnlock = unlockOptions.find((option) => option.value === step.mode) ?? null;
   return (
@@ -183,6 +190,10 @@ const WorkflowStepFields = (props: TFieldsProps) => {
           variant="select-md"
           placeholder={t("approval.editor.approver_placeholder")}
           className="w-full"
+        />
+        <ApproverSuggestions
+          people={getVisibleSuggestions(suggestions, step.approverId)}
+          onPick={(id) => patch(step.key, { approverId: id })}
         />
       </div>
       <div>

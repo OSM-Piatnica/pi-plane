@@ -1468,7 +1468,9 @@
         "self_dependency": "Krok nie może czekać na własne zatwierdzenie.",
         "missing_dependency": "Krok czeka na krok, który nie istnieje.",
         "cycle": "Warunki odblokowania tworzą cykl. Zmień warunki albo kolejność kroków."
-      }
+      },
+      "suggestions_title": "Sugestie (RACI):",
+      "suggestion_aria": "Wybierz {name} jako zatwierdzającego"
     },
     "history": {
       "load_error": "Nie udało się wczytać historii.",
@@ -1479,7 +1481,8 @@
       "approved": "Wersja {number} została zatwierdzona.",
       "corrections_requested": "{actor} zgłosił(a) poprawki do wersji {number}.",
       "workflow_changed": "{actor} zmienił(a) workflow.",
-      "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane."
+      "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane.",
+      "delegated": "{actor} przekazał(a) krok {step} od {from} do {to}."
     },
     "toasts": {
       "approved": "Zatwierdzono.",
@@ -1490,7 +1493,9 @@
       "version_failed": "Plik został przesłany, ale nie udało się skierować go do akceptacji.",
       "workflow_saved": "Zapisano workflow.",
       "workflow_saved_reset": "Zapisano workflow. Zatwierdzenia wersji {number} zostały zresetowane.",
-      "workflow_failed": "Nie udało się zapisać workflow."
+      "workflow_failed": "Nie udało się zapisać workflow.",
+      "delegated": "Krok został przekazany.",
+      "delegate_failed": "Nie udało się przekazać kroku."
     },
     "bar": {
       "progress": "w{version} · zatwierdzono {approved}/{total}",
@@ -1535,7 +1540,22 @@
       "not_configured": "Magazyn dokumentów jest niedostępny.",
       "throttled": "Magazyn jest zajęty. Spróbuj jeszcze raz za chwilę.",
       "upload_unsupported": "Ten magazyn nie przyjmuje plików przesyłanych z przeglądarki.",
-      "upload_failed": "Nie udało się wysłać pliku do magazynu."
+      "upload_failed": "Nie udało się wysłać pliku do magazynu.",
+      "delegate_not_allowed": "Krok może przekazać tylko jego zatwierdzający, właściciel akceptacji lub administrator projektu.",
+      "no_department": "Zatwierdzający nie należy do żadnego działu, więc krok może przekazać tylko administrator projektu.",
+      "other_department": "Krok można przekazać tylko osobie z tego samego działu co jego zatwierdzający.",
+      "step_decided": "Ten krok jest już rozstrzygnięty, więc nie można go już przekazać.",
+      "same_approver": "Ta osoba już zatwierdza ten krok."
+    },
+    "delegate": {
+      "action": "Deleguj",
+      "action_aria": "Deleguj krok {name}",
+      "title": "Deleguj krok",
+      "description": "Przekaż krok {step} osobie z tego samego działu co {approver}. Decyzja już podjęta zostaje przy osobie, która ją podjęła.",
+      "label": "Nowy zatwierdzający",
+      "placeholder": "Wybierz osobę",
+      "none": "Nie ma komu przekazać tego kroku. Krok można przekazać osobom z działu zatwierdzającego; administrator projektu może wybrać dowolną osobę z projektu.",
+      "submit": "Deleguj"
     }
   },
   "document_upload": {

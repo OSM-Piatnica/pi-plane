@@ -200,6 +200,7 @@
     "step_unlocked": "Váš krok schválení <strong>{step}</strong> je nyní dostupný (verze {version}).",
     "step_approved": "<strong>{actor}</strong> schválil(a) krok <strong>{step}</strong> ve verzi {version}.",
     "corrections_requested": "<strong>{actor}</strong> požádal(a) o opravy verze {version}.",
-    "approved": "<strong>{actor}</strong> schválil(a) verzi {version}: všechny kroky jsou schváleny."
+    "approved": "<strong>{actor}</strong> schválil(a) verzi {version}: všechny kroky jsou schváleny.",
+    "delegated": "<strong>{actor}</strong> vám delegoval(a) krok schválení <strong>{step}</strong>."
   }
 }

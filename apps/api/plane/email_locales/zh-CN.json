@@ -184,6 +184,7 @@
     "step_unlocked": "您的审批步骤 <strong>{step}</strong> 现已可用(版本 {version})。",
     "step_approved": "<strong>{actor}</strong> 批准了版本 {version} 的步骤 <strong>{step}</strong>。",
     "corrections_requested": "<strong>{actor}</strong> 要求修改版本 {version}。",
-    "approved": "<strong>{actor}</strong> 批准了版本 {version}:所有步骤均已批准。"
+    "approved": "<strong>{actor}</strong> 批准了版本 {version}:所有步骤均已批准。",
+    "delegated": "<strong>{actor}</strong> 将审批步骤 <strong>{step}</strong> 委派给了您。"
   }
 }

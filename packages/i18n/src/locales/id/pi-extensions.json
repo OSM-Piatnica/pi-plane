@@ -1454,7 +1454,9 @@
         "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
         "missing_dependency": "Langkah menunggu langkah yang tidak ada.",
         "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah."
-      }
+      },
+      "suggestions_title": "Saran (RACI):",
+      "suggestion_aria": "Pilih {name} sebagai penyetuju"
     },
     "history": {
       "load_error": "Riwayat tidak dapat dimuat.",
@@ -1465,7 +1467,8 @@
       "approved": "Versi {number} telah disetujui.",
       "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
       "workflow_changed": "{actor} mengubah alur kerja.",
-      "approvals_reset": "Persetujuan versi {number} telah direset."
+      "approvals_reset": "Persetujuan versi {number} telah direset.",
+      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
     },
     "toasts": {
       "approved": "Disetujui.",
@@ -1476,7 +1479,9 @@
       "version_failed": "Berkas berhasil diunggah, tetapi tidak dapat dikirim untuk persetujuan.",
       "workflow_saved": "Alur kerja disimpan.",
       "workflow_saved_reset": "Alur kerja disimpan. Persetujuan versi {number} telah direset.",
-      "workflow_failed": "Alur kerja tidak dapat disimpan."
+      "workflow_failed": "Alur kerja tidak dapat disimpan.",
+      "delegated": "Langkah didelegasikan.",
+      "delegate_failed": "Langkah tidak dapat didelegasikan."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} disetujui",
@@ -1521,7 +1526,22 @@
       "not_configured": "Penyimpanan dokumen tidak tersedia.",
       "throttled": "Penyimpanan sedang sibuk. Coba lagi sebentar lagi.",
       "upload_unsupported": "Penyimpanan ini tidak dapat menerima unggahan dari peramban.",
-      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan."
+      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan.",
+      "delegate_not_allowed": "Hanya penyetuju langkah ini, pemilik penerimaan, atau admin proyek yang dapat mendelegasikannya.",
+      "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
+      "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
+      "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
+      "same_approver": "Orang ini sudah menyetujui langkah tersebut."
+    },
+    "delegate": {
+      "action": "Delegasikan",
+      "action_aria": "Delegasikan langkah {name}",
+      "title": "Delegasikan langkah",
+      "description": "Serahkan {step} kepada seseorang dari departemen yang sama dengan {approver}. Keputusan yang sudah diberikan tetap pada orang yang memberikannya.",
+      "label": "Penyetuju baru",
+      "placeholder": "Pilih seseorang",
+      "none": "Tidak ada orang yang dapat menerima langkah ini. Langkah dapat diserahkan kepada orang di departemen penyetuju; admin proyek dapat memilih siapa pun di proyek.",
+      "submit": "Delegasikan"
     }
   },
   "document_upload": {

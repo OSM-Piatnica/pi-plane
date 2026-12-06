@@ -200,6 +200,7 @@
     "step_unlocked": "Pasul dvs. de aprobare <strong>{step}</strong> este acum disponibil (versiunea {version}).",
     "step_approved": "<strong>{actor}</strong> a aprobat pasul <strong>{step}</strong> din versiunea {version}.",
     "corrections_requested": "<strong>{actor}</strong> a cerut corecturi pentru versiunea {version}.",
-    "approved": "<strong>{actor}</strong> a aprobat versiunea {version}: toți pașii sunt aprobați."
+    "approved": "<strong>{actor}</strong> a aprobat versiunea {version}: toți pașii sunt aprobați.",
+    "delegated": "<strong>{actor}</strong> v-a delegat pasul de aprobare <strong>{step}</strong>."
   }
 }

@@ -69,6 +69,7 @@ export const ApprovalScreen = observer(function ApprovalScreen(props: TProps) {
           <AcceptanceDialogs
             workspaceSlug={workspaceSlug}
             projectId={projectId}
+            issueId={issueId}
             approval={approval}
             initialDraft={screen.initialDraft}
             myAvailable={screen.myAvailable}
@@ -76,10 +77,12 @@ export const ApprovalScreen = observer(function ApprovalScreen(props: TProps) {
             isEditing={dialogs.isEditing}
             isChoosing={dialogs.isChoosing}
             isRequesting={dialogs.isRequesting}
+            delegatingStep={approval.steps.find((step) => step.id === dialogs.delegatingStepId)}
             openRemarks={screen.countOpenRemarks}
             onCloseEditor={() => dialogs.setIsEditing(false)}
             onCloseChoosing={() => dialogs.setIsChoosing(false)}
             onCloseRequesting={() => dialogs.setIsRequesting(false)}
+            onCloseDelegating={() => dialogs.setDelegatingStepId(undefined)}
             onSaveWorkflow={actions.saveWorkflow}
             onApprove={(stepId) => void actions.approve(stepId)}
             onSubmitCorrections={actions.requestCorrections}

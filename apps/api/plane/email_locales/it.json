@@ -192,6 +192,7 @@
     "step_unlocked": "Il Suo passaggio di approvazione <strong>{step}</strong> è ora disponibile (versione {version}).",
     "step_approved": "<strong>{actor}</strong> ha approvato il passaggio <strong>{step}</strong> nella versione {version}.",
     "corrections_requested": "<strong>{actor}</strong> ha richiesto correzioni alla versione {version}.",
-    "approved": "<strong>{actor}</strong> ha approvato la versione {version}: tutti i passaggi sono approvati."
+    "approved": "<strong>{actor}</strong> ha approvato la versione {version}: tutti i passaggi sono approvati.",
+    "delegated": "<strong>{actor}</strong> Le ha delegato il passaggio di approvazione <strong>{step}</strong>."
   }
 }

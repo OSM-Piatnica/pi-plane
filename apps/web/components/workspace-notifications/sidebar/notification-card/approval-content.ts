@@ -11,6 +11,7 @@ export const APPROVAL_NOTIFICATION_TEXT_KEYS: Record<string, string> = {
   step_approved: "notification.content.approval_step_approved",
   corrections_requested: "notification.content.approval_corrections_requested",
   approved: "notification.content.approval_approved",
+  delegated: "notification.content.approval_delegated",
 };
 
 /**

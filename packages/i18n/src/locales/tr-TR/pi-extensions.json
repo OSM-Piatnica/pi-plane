@@ -1454,7 +1454,9 @@
         "self_dependency": "Bir adım kendi onayını bekleyemez.",
         "missing_dependency": "Adım, var olmayan bir adımı bekliyor.",
         "cycle": "Kilit açma koşulları bir döngü oluşturuyor. Koşulları veya adımların sırasını değiştirin."
-      }
+      },
+      "suggestions_title": "Öneriler (RACI):",
+      "suggestion_aria": "{name} kişisini onaylayan olarak seç"
     },
     "history": {
       "load_error": "Geçmiş yüklenemedi.",
@@ -1465,7 +1467,8 @@
       "approved": "{number}. sürüm onaylandı.",
       "corrections_requested": "{actor}, {number}. sürüm için düzeltme istedi.",
       "workflow_changed": "{actor} iş akışını değiştirdi.",
-      "approvals_reset": "{number}. sürümün onayları sıfırlandı."
+      "approvals_reset": "{number}. sürümün onayları sıfırlandı.",
+      "delegated": "{actor}, {step} adımını {from} kişisinden {to} kişisine devretti."
     },
     "toasts": {
       "approved": "Onaylandı.",
@@ -1476,7 +1479,9 @@
       "version_failed": "Dosya yüklendi ancak onaya gönderilemedi.",
       "workflow_saved": "İş akışı kaydedildi.",
       "workflow_saved_reset": "İş akışı kaydedildi. {number}. sürümün onayları sıfırlandı.",
-      "workflow_failed": "İş akışı kaydedilemedi."
+      "workflow_failed": "İş akışı kaydedilemedi.",
+      "delegated": "Adım devredildi.",
+      "delegate_failed": "Adım devredilemedi."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} onaylandı",
@@ -1521,7 +1526,22 @@
       "not_configured": "Belge deposu kullanılamıyor.",
       "throttled": "Depolama alanı meşgul. Birazdan tekrar deneyin.",
       "upload_unsupported": "Bu depolama alanı tarayıcıdan yükleme kabul edemez.",
-      "upload_failed": "Dosya depolama alanına gönderilemedi."
+      "upload_failed": "Dosya depolama alanına gönderilemedi.",
+      "delegate_not_allowed": "Bir adımı yalnızca onaylayanı, kabulün sahibi veya bir proje yöneticisi devredebilir.",
+      "no_department": "Onaylayan hiçbir departmana ait değil; bu adımı yalnızca bir proje yöneticisi devredebilir.",
+      "other_department": "Bir adım yalnızca onaylayanıyla aynı departmandaki birine devredilebilir.",
+      "step_decided": "Bu adım için karar zaten verilmiş, bu yüzden artık devredilemez.",
+      "same_approver": "Bu kişi adımı zaten onaylıyor."
+    },
+    "delegate": {
+      "action": "Devret",
+      "action_aria": "{name} adımını devret",
+      "title": "Adımı devret",
+      "description": "{step} adımını {approver} ile aynı departmandaki birine devredin. Verilmiş bir karar, onu veren kişide kalır.",
+      "label": "Yeni onaylayan",
+      "placeholder": "Bir kişi seçin",
+      "none": "Bu adımı devredecek kimse yok. Bir adım, onaylayanın departmanındaki kişilere devredilebilir; proje yöneticisi projedeki herkesi seçebilir.",
+      "submit": "Devret"
     }
   },
   "document_upload": {

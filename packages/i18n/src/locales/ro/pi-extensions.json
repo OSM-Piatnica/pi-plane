@@ -1454,7 +1454,9 @@
         "self_dependency": "O etapă nu poate aștepta propria aprobare.",
         "missing_dependency": "Etapa așteaptă o etapă care nu există.",
         "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor."
-      }
+      },
+      "suggestions_title": "Sugestii (RACI):",
+      "suggestion_aria": "Alegeți-l pe {name} ca aprobator"
     },
     "history": {
       "load_error": "Istoricul nu a putut fi încărcat.",
@@ -1465,7 +1467,8 @@
       "approved": "Versiunea {number} este aprobată.",
       "corrections_requested": "{actor} a solicitat corecturi pentru versiunea {number}.",
       "workflow_changed": "{actor} a modificat fluxul.",
-      "approvals_reset": "Aprobările versiunii {number} au fost resetate."
+      "approvals_reset": "Aprobările versiunii {number} au fost resetate.",
+      "delegated": "{actor} a delegat {step} de la {from} la {to}."
     },
     "toasts": {
       "approved": "Aprobat.",
@@ -1476,7 +1479,9 @@
       "version_failed": "Fișierul a fost încărcat, dar nu a putut fi trimis spre aprobare.",
       "workflow_saved": "Flux salvat.",
       "workflow_saved_reset": "Flux salvat. Aprobările versiunii {number} au fost resetate.",
-      "workflow_failed": "Fluxul nu a putut fi salvat."
+      "workflow_failed": "Fluxul nu a putut fi salvat.",
+      "delegated": "Pas delegat.",
+      "delegate_failed": "Pasul nu a putut fi delegat."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprobate",
@@ -1521,7 +1526,22 @@
       "not_configured": "Depozitul de documente nu este disponibil.",
       "throttled": "Spațiul de stocare este ocupat. Încearcă din nou peste puțin timp.",
       "upload_unsupported": "Acest spațiu de stocare nu poate primi încărcări din browser.",
-      "upload_failed": "Fișierul nu a putut fi trimis în spațiul de stocare."
+      "upload_failed": "Fișierul nu a putut fi trimis în spațiul de stocare.",
+      "delegate_not_allowed": "Doar aprobatorul acestui pas, un proprietar al acceptării sau un administrator al proiectului îl poate delega.",
+      "no_department": "Aprobatorul nu aparține niciunui departament, deci doar un administrator al proiectului poate delega acest pas.",
+      "other_department": "Un pas poate fi delegat doar unei persoane din același departament cu aprobatorul său.",
+      "step_decided": "Acest pas este deja decis, deci nu mai poate fi delegat.",
+      "same_approver": "Această persoană aprobă deja pasul."
+    },
+    "delegate": {
+      "action": "Deleagă",
+      "action_aria": "Deleagă pasul {name}",
+      "title": "Deleagă pasul",
+      "description": "Predați {step} unei persoane din același departament cu {approver}. O decizie deja luată rămâne la persoana care a luat-o.",
+      "label": "Aprobator nou",
+      "placeholder": "Alegeți o persoană",
+      "none": "Nu există nimeni căruia să i se poată preda acest pas. Un pas poate merge la persoane din departamentul aprobatorului; un administrator al proiectului poate alege orice persoană din proiect.",
+      "submit": "Deleagă"
     }
   },
   "document_upload": {

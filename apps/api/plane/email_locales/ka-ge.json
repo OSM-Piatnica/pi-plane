@@ -192,6 +192,7 @@
     "step_unlocked": "თქვენი დამტკიცების ეტაპი <strong>{step}</strong> ახლა ხელმისაწვდომია (ვერსია {version}).",
     "step_approved": "<strong>{actor}</strong> დაამტკიცა ეტაპი <strong>{step}</strong> ვერსიაში {version}.",
     "corrections_requested": "<strong>{actor}</strong> მოითხოვა ვერსიის {version} შესწორება.",
-    "approved": "<strong>{actor}</strong> დაამტკიცა ვერსია {version}: ყველა ეტაპი დამტკიცებულია."
+    "approved": "<strong>{actor}</strong> დაამტკიცა ვერსია {version}: ყველა ეტაპი დამტკიცებულია.",
+    "delegated": "<strong>{actor}</strong>-მა თქვენ დაგიდელეგირათ დამტკიცების ეტაპი <strong>{step}</strong>."
   }
 }
