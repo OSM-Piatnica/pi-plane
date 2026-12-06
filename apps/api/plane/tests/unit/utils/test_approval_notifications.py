@@ -307,6 +307,14 @@ class TestTheEmail:
         assert polish != english
         assert "2" in polish and "2" in english
 
+    def test_a_delegated_step_names_the_person_and_the_step_in_both_languages(self):
+        polish = _visible(self.render("pl", [self.approval("delegated")]))
+        english = _visible(self.render("en", [self.approval("delegated")]))
+
+        assert "Jan Kowalski delegated the approval step Brand to you." in english
+        assert "Jan Kowalski" in polish and "Brand" in polish and polish != english
+        assert "approval_updates" not in polish + english
+
     def test_the_actor_and_the_step_are_named(self):
         text = _visible(self.render("en", [self.approval("step_approved")]))
 

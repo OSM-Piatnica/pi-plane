@@ -1431,7 +1431,9 @@
         "self_dependency": "Une étape ne peut pas attendre sa propre approbation.",
         "missing_dependency": "L’étape attend une étape qui n’existe pas.",
         "cycle": "Les conditions de déblocage forment un cycle. Modifiez les conditions ou l’ordre des étapes."
-      }
+      },
+      "suggestions_title": "Suggestions (RACI) :",
+      "suggestion_aria": "Choisir {name} comme approbateur"
     },
     "history": {
       "load_error": "L’historique n’a pas pu être chargé.",
@@ -1442,7 +1444,8 @@
       "approved": "La version {number} est approuvée.",
       "corrections_requested": "{actor} a demandé des corrections de la version {number}.",
       "workflow_changed": "{actor} a modifié le workflow.",
-      "approvals_reset": "Les approbations de la version {number} ont été réinitialisées."
+      "approvals_reset": "Les approbations de la version {number} ont été réinitialisées.",
+      "delegated": "{actor} a délégué {step} de {from} à {to}."
     },
     "toasts": {
       "approved": "Approuvé.",
@@ -1453,7 +1456,9 @@
       "version_failed": "Le fichier a été téléversé, mais il n’a pas pu être envoyé pour approbation.",
       "workflow_saved": "Workflow enregistré.",
       "workflow_saved_reset": "Workflow enregistré. Les approbations de la version {number} ont été réinitialisées.",
-      "workflow_failed": "Le workflow n’a pas pu être enregistré."
+      "workflow_failed": "Le workflow n’a pas pu être enregistré.",
+      "delegated": "Étape déléguée.",
+      "delegate_failed": "L’étape n’a pas pu être déléguée."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approuvées",
@@ -1498,7 +1503,22 @@
       "not_configured": "Le stockage de documents n’est pas disponible.",
       "throttled": "Le stockage est occupé. Réessayez dans un instant.",
       "upload_unsupported": "Ce stockage ne peut pas recevoir de téléversements depuis le navigateur.",
-      "upload_failed": "Le fichier n’a pas pu être envoyé au stockage."
+      "upload_failed": "Le fichier n’a pas pu être envoyé au stockage.",
+      "delegate_not_allowed": "Seuls l’approbateur de cette étape, un propriétaire de l’acceptation ou un administrateur du projet peuvent la déléguer.",
+      "no_department": "L’approbateur n’appartient à aucun service : seul un administrateur du projet peut déléguer cette étape.",
+      "other_department": "Une étape ne peut être déléguée qu’à une personne du même service que son approbateur.",
+      "step_decided": "Cette étape est déjà décidée ; elle ne peut plus être déléguée.",
+      "same_approver": "Cette personne approuve déjà l’étape."
+    },
+    "delegate": {
+      "action": "Déléguer",
+      "action_aria": "Déléguer l’étape {name}",
+      "title": "Déléguer l’étape",
+      "description": "Confiez {step} à une personne du même service que {approver}. Une décision déjà prise reste à la personne qui l’a prise.",
+      "label": "Nouvel approbateur",
+      "placeholder": "Choisir une personne",
+      "none": "Personne ne peut reprendre cette étape. Une étape peut être confiée aux personnes du service de l’approbateur ; un administrateur du projet peut choisir n’importe quelle personne du projet.",
+      "submit": "Déléguer"
     }
   },
   "document_upload": {

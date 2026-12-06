@@ -1431,7 +1431,9 @@
         "self_dependency": "Een stap kan niet wachten op zijn eigen goedkeuring.",
         "missing_dependency": "De stap wacht op een stap die niet bestaat.",
         "cycle": "De ontgrendelvoorwaarden vormen een cirkel. Wijzig de voorwaarden of de volgorde van de stappen."
-      }
+      },
+      "suggestions_title": "Suggesties (RACI):",
+      "suggestion_aria": "{name} kiezen als goedkeurder"
     },
     "history": {
       "load_error": "De geschiedenis kon niet worden geladen.",
@@ -1442,7 +1444,8 @@
       "approved": "Versie {number} is goedgekeurd.",
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
-      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet."
+      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
+      "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
@@ -1453,7 +1456,9 @@
       "version_failed": "Het bestand is geüpload, maar kon niet ter goedkeuring worden verstuurd.",
       "workflow_saved": "Workflow opgeslagen.",
       "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
-      "workflow_failed": "De workflow kon niet worden opgeslagen."
+      "workflow_failed": "De workflow kon niet worden opgeslagen.",
+      "delegated": "Stap gedelegeerd.",
+      "delegate_failed": "De stap kon niet worden gedelegeerd."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} goedgekeurd",
@@ -1498,7 +1503,22 @@
       "not_configured": "De documentopslag is niet beschikbaar.",
       "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
       "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
-      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd."
+      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd.",
+      "delegate_not_allowed": "Alleen de goedkeurder van deze stap, een eigenaar van de acceptatie of een projectbeheerder kan hem delegeren.",
+      "no_department": "De goedkeurder hoort bij geen enkele afdeling, dus alleen een projectbeheerder kan deze stap delegeren.",
+      "other_department": "Een stap kan alleen worden gedelegeerd aan iemand uit dezelfde afdeling als de goedkeurder.",
+      "step_decided": "Deze stap is al beslist en kan niet meer worden gedelegeerd.",
+      "same_approver": "Deze persoon keurt de stap al goed."
+    },
+    "delegate": {
+      "action": "Delegeren",
+      "action_aria": "Stap {name} delegeren",
+      "title": "Stap delegeren",
+      "description": "Draag {step} over aan iemand uit dezelfde afdeling als {approver}. Een beslissing die al is genomen blijft bij degene die haar nam.",
+      "label": "Nieuwe goedkeurder",
+      "placeholder": "Kies een persoon",
+      "none": "Er is niemand aan wie deze stap kan worden overgedragen. Een stap kan naar mensen van de afdeling van de goedkeurder; een projectbeheerder kan iedereen in het project kiezen.",
+      "submit": "Delegeren"
     }
   },
   "document_upload": {

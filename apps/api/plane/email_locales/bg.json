@@ -192,6 +192,7 @@
     "step_unlocked": "Вашият етап на одобрение <strong>{step}</strong> вече е достъпен (версия {version}).",
     "step_approved": "<strong>{actor}</strong> одобри етапа <strong>{step}</strong> във версия {version}.",
     "corrections_requested": "<strong>{actor}</strong> поиска корекции към версия {version}.",
-    "approved": "<strong>{actor}</strong> одобри версия {version}: всички етапи са одобрени."
+    "approved": "<strong>{actor}</strong> одобри версия {version}: всички етапи са одобрени.",
+    "delegated": "<strong>{actor}</strong> ви делегира стъпката на одобрение <strong>{step}</strong>."
   }
 }

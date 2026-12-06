@@ -104,7 +104,8 @@
       "approval_step_unlocked": "开放了您的审批步骤 <value/>",
       "approval_step_approved": "批准了步骤 <value/>",
       "approval_corrections_requested": "要求修改版本 <value/>",
-      "approval_approved": "批准了版本 <value/>"
+      "approval_approved": "批准了版本 <value/>",
+      "approval_delegated": "将审批步骤 <value/> 委派给了您"
     },
     "access_request": {
       "approved": "批准了您加入 <value/> 的请求",

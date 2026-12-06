@@ -1431,7 +1431,9 @@
         "self_dependency": "Um passo não pode esperar pela sua própria aprovação.",
         "missing_dependency": "O passo espera por um passo que não existe.",
         "cycle": "As condições de desbloqueio formam um ciclo. Altere as condições ou a ordem dos passos."
-      }
+      },
+      "suggestions_title": "Sugestões (RACI):",
+      "suggestion_aria": "Usar {name} como aprovador"
     },
     "history": {
       "load_error": "Não foi possível carregar o histórico.",
@@ -1442,7 +1444,8 @@
       "approved": "A versão {number} está aprovada.",
       "corrections_requested": "{actor} pediu correções à versão {number}.",
       "workflow_changed": "{actor} alterou o fluxo de trabalho.",
-      "approvals_reset": "As aprovações da versão {number} foram repostas."
+      "approvals_reset": "As aprovações da versão {number} foram repostas.",
+      "delegated": "{actor} delegou {step} de {from} para {to}."
     },
     "toasts": {
       "approved": "Aprovado.",
@@ -1453,7 +1456,9 @@
       "version_failed": "O ficheiro foi carregado, mas não foi possível enviá-lo para aprovação.",
       "workflow_saved": "Fluxo de trabalho guardado.",
       "workflow_saved_reset": "Fluxo de trabalho guardado. As aprovações da versão {number} foram repostas.",
-      "workflow_failed": "Não foi possível guardar o fluxo de trabalho."
+      "workflow_failed": "Não foi possível guardar o fluxo de trabalho.",
+      "delegated": "Passo delegado.",
+      "delegate_failed": "Não foi possível delegar o passo."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprovados",
@@ -1498,7 +1503,22 @@
       "not_configured": "O repositório de documentos não está disponível.",
       "throttled": "O armazenamento está ocupado. Tente novamente dentro de instantes.",
       "upload_unsupported": "Este armazenamento não aceita carregamentos a partir do navegador.",
-      "upload_failed": "Não foi possível enviar o ficheiro para o armazenamento."
+      "upload_failed": "Não foi possível enviar o ficheiro para o armazenamento.",
+      "delegate_not_allowed": "Apenas o aprovador deste passo, um responsável pela aceitação ou um administrador do projeto o pode delegar.",
+      "no_department": "O aprovador não pertence a nenhum departamento; apenas um administrador do projeto pode delegar este passo.",
+      "other_department": "Um passo só pode ser delegado a alguém do mesmo departamento do aprovador.",
+      "step_decided": "Este passo já foi decidido e já não pode ser delegado.",
+      "same_approver": "Esta pessoa já aprova o passo."
+    },
+    "delegate": {
+      "action": "Delegar",
+      "action_aria": "Delegar o passo {name}",
+      "title": "Delegar passo",
+      "description": "Passe {step} a alguém do mesmo departamento de {approver}. Uma decisão já tomada fica com a pessoa que a tomou.",
+      "label": "Novo aprovador",
+      "placeholder": "Escolher uma pessoa",
+      "none": "Não há ninguém a quem passar este passo. Um passo pode ir para pessoas do departamento do aprovador; um administrador do projeto pode escolher qualquer pessoa do projeto.",
+      "submit": "Delegar"
     }
   },
   "document_upload": {
