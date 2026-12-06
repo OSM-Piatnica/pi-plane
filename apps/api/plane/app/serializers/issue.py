@@ -873,7 +873,19 @@ class IssueLinkLiteSerializer(BaseSerializer):
 
 
 class IssueAttachmentSerializer(BaseSerializer):
+    """
+    A work item attachment. ``source`` says where the file is kept: ``native`` (Pi-Plane's own storage) or
+    ``sharepoint`` (a document of the store attached to the work item, B5). A SharePoint attachment also names its
+    document and version, the address of the file in SharePoint and the checksum status of that version. The view
+    passes ``attached_documents`` (``plane.utils.document_store.attachments``) for a list, so a list takes two queries.
+    """
+
     asset_url = serializers.CharField(read_only=True)
+    source = serializers.SerializerMethodField()
+    document_id = serializers.SerializerMethodField()
+    document_version = serializers.SerializerMethodField()
+    web_url = serializers.SerializerMethodField()
+    checksum_status = serializers.SerializerMethodField()
 
     class Meta:
         model = FileAsset
@@ -890,6 +902,48 @@ class IssueAttachmentSerializer(BaseSerializer):
 
     def validate_asset(self, value):
         return validate_uploaded_file(value)
+
+    def _document(self, asset):
+        from plane.utils.document_store.attachments import attachment_document
+
+        return attachment_document(asset, self.context.get("attached_documents"))
+
+    def get_source(self, asset):
+        from plane.utils.document_store.attachments import is_document_attachment
+
+        if not is_document_attachment(asset):
+            return "native"
+        document, _ = self._document(asset)
+        return document.provider if document is not None else "sharepoint"
+
+    def get_document_id(self, asset):
+        document, _ = self._document(asset)
+        return str(document.id) if document is not None else None
+
+    def get_document_version(self, asset):
+        _, version = self._document(asset)
+        return version.number if version is not None else None
+
+    def get_web_url(self, asset):
+        document, _ = self._document(asset)
+        return document.web_url if document is not None else ""
+
+    def get_checksum_status(self, asset):
+        _, version = self._document(asset)
+        return version.checksum_status if version is not None else None
+
+    def to_representation(self, asset):
+        data = super().to_representation(asset)
+        document, version = self._document(asset)
+        if document is not None:
+            # The file as it is now: its latest version and the name it was given in the store
+            data["attributes"] = {
+                **(data.get("attributes") or {}),
+                "name": document.name,
+                "type": document.mime_type,
+                "size": version.size if version is not None else 0,
+            }
+        return data
 
 
 class IssueAttachmentLiteSerializer(DynamicBaseSerializer):
