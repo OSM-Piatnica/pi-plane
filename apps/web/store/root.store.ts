@@ -29,6 +29,8 @@ import { CycleFilterStore } from "./cycle_filter.store";
 import type { IDashboardStore } from "./dashboard.store";
 import type { IApprovalStore } from "./approval.store";
 import { ApprovalStore } from "./approval.store";
+import type { IApprovalListStore } from "./approval-list.store";
+import { ApprovalListStore } from "./approval-list.store";
 import type { IDocumentAnnotationStore } from "./document-annotation.store";
 import { DocumentAnnotationStore } from "./document-annotation.store";
 import { DashboardStore } from "./dashboard.store";
@@ -123,6 +125,7 @@ export class RootStore {
   initiative: IInitiativeStore;
   documentAnnotation: IDocumentAnnotationStore;
   approval: IApprovalStore;
+  approvalList: IApprovalListStore;
   lite: ILiteStore;
 
   constructor() {
@@ -162,6 +165,7 @@ export class RootStore {
     this.initiative = new InitiativeStore();
     this.documentAnnotation = new DocumentAnnotationStore();
     this.approval = new ApprovalStore();
+    this.approvalList = new ApprovalListStore();
     this.lite = new LiteStore();
   }
 
@@ -202,6 +206,7 @@ export class RootStore {
     this.initiative = new InitiativeStore();
     this.documentAnnotation = new DocumentAnnotationStore();
     this.approval = new ApprovalStore();
+    this.approvalList = new ApprovalListStore();
     this.lite = new LiteStore();
   }
 }

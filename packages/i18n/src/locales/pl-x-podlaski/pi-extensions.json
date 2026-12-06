@@ -16,12 +16,14 @@
       "projects": "Przełącz na Projekty",
       "initiatives": "Przełącz na Inicjatywy",
       "lite": "Przełącz na Moje zadania",
-      "wiki": "Przełącz na Wiki"
+      "wiki": "Przełącz na Wiki",
+      "approvals": "Przejdź do Akceptacji"
     },
     "apps": {
       "initiatives": "Inicjatywy",
       "lite": "Moje zadania",
-      "wiki": "Wiki"
+      "wiki": "Wiki",
+      "approvals": "Akceptacje"
     },
     "open_projects": "Otwórz Projekty",
     "hint": {
@@ -374,6 +376,10 @@
       "wiki": {
         "title": "Wiki",
         "description": "Strony należące do przestrzeni roboczej, z zagnieżdżaniem, obok stron projektów, w których uczestniczysz."
+      },
+      "approvals": {
+        "title": "Akceptacje",
+        "description": "Aplikacja z wszystkimi akceptacjami w jednym miejscu: karty, lista i tablica według etapów oraz pełnoekranowa strona do przeglądu pliku."
       }
     }
   },
@@ -1565,5 +1571,102 @@
     "create_failed": "Nie udało się utworzyć strony.",
     "move_failed": "Nie udało się przenieść strony. Nie może trafić pod samą siebie ani pod własne podstrony, a zagnieżdżenie ma limit głębokości.",
     "moved": "Strona przeniesiona."
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Czekają na moją akceptację",
+      "owned": "Moje",
+      "all": "Wszystkie"
+    },
+    "views": {
+      "label": "Widok",
+      "cards": "Karty",
+      "board": "Tablica",
+      "list": "Lista"
+    },
+    "stages": {
+      "preparation": "Przygotowanie",
+      "in_approval": "W akceptacji",
+      "corrections_requested": "Zgłoszono poprawki",
+      "approved": "Zatwierdzona"
+    },
+    "table": {
+      "name": "Element pracy",
+      "stage": "Etap",
+      "version": "Wersja",
+      "steps": "Kroki",
+      "due_date": "Termin",
+      "owner": "Właściciel"
+    },
+    "csv": {
+      "key": "Klucz",
+      "name": "Nazwa",
+      "stage": "Etap",
+      "version": "Wersja",
+      "steps": "Zatwierdzone kroki",
+      "due_date": "Termin",
+      "owner": "Właściciel",
+      "approvers_now": "Oczekuje na"
+    },
+    "search_label": "Szukaj akceptacji",
+    "search_placeholder": "Szukaj według nazwy lub klucza",
+    "refresh": "Odśwież",
+    "load_error": "Nie udało się wczytać akceptacji.",
+    "load_more": "Wczytaj więcej",
+    "shown": "Wyświetlono {shown} z {total}",
+    "board_partial": "Tablica pokazuje dotąd wczytane akceptacje. Wczytaj więcej, żeby zobaczyć resztę.",
+    "card": {
+      "version": "Wersja {number}",
+      "no_version": "Brak wersji",
+      "steps": "{approved} / {total} zatwierdzonych kroków",
+      "waiting_for_you": "Czeka na Ciebie",
+      "no_owner": "Brak właściciela",
+      "no_due_date": "Brak terminu"
+    },
+    "filters": {
+      "button": "Filtry",
+      "button_active": "Filtry ({count})",
+      "clear": "Wyczyść filtry",
+      "stage": "Etap",
+      "all_stages": "Wszystkie etapy",
+      "project": "Projekt",
+      "all_projects": "Wszystkie projekty",
+      "owner": "Właściciel",
+      "approver": "Akceptujący",
+      "anyone": "Ktokolwiek",
+      "due_from": "Termin od",
+      "due_to": "Termin do",
+      "overdue": "Tylko po terminie",
+      "sort": "Sortuj według",
+      "order": {
+        "due": "Termin",
+        "-updated": "Ostatnio zaktualizowane",
+        "name": "Nazwa"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nic nie czeka na Twoją akceptację",
+      "description_waiting": "Tutaj pojawią się akceptacje wymagające Twojej decyzji.",
+      "title_owned": "Nie masz własnych akceptacji",
+      "description_owned": "Tutaj pojawią się akceptacje elementów pracy, których jesteś właścicielem.",
+      "title_all": "Brak akceptacji",
+      "description_all": "Akceptacje pojawią się tutaj, gdy plik zostanie wysłany do akceptacji w elemencie pracy.",
+      "filtered_title": "Brak pasujących akceptacji",
+      "filtered_description": "Zmień lub wyczyść filtry, żeby zobaczyć więcej."
+    },
+    "export": {
+      "button": "Eksportuj CSV",
+      "title": "Eksport niekompletny",
+      "capped": "Plik zawiera tylko pierwsze {limit} akceptacji.",
+      "failed": "Eksport się nie powiódł. Spróbuj jeszcze raz."
+    },
+    "detail": {
+      "title": "Akceptacja",
+      "back": "Wróć do akceptacji",
+      "viewer": "Przeglądarka plików",
+      "no_version": "Ta akceptacja nie ma jeszcze wersji.",
+      "unavailable_title": "Akceptacja jest niedostępna",
+      "unavailable_description": "Nie udało się wczytać akceptacji."
+    }
   }
 }

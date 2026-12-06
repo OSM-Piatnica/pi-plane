@@ -24,7 +24,13 @@ ROLE_GUEST = 5
 DEFAULT_APP_ROLES = {"admin": ROLE_ADMIN, "member": ROLE_MEMBER, "guest": ROLE_GUEST}
 
 # app -> the workspace feature that has to be switched on for it (none for Projects)
-APP_REQUIRED_FEATURES = {"projects": None, "lite": "lite", "initiatives": "initiatives", "wiki": "wiki"}
+APP_REQUIRED_FEATURES = {
+    "projects": None,
+    "lite": "lite",
+    "initiatives": "initiatives",
+    "approvals": "approvals",
+    "wiki": "wiki",
+}
 
 # app -> the lowest workspace role that may use it (every role when missing)
 APP_MIN_ROLES = {"initiatives": ROLE_MEMBER, "wiki": ROLE_MEMBER}

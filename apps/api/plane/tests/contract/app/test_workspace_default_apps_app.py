@@ -190,7 +190,7 @@ class TestWriteDefaultApps:
         "payload",
         [
             {"owner": "projects"},  # unknown role
-            {"guest": "approvals"},  # unknown app
+            {"guest": "demo_app"},  # unknown app
             {"guest": 5},
             {"guest": ["projects"]},
             {"guest": ""},

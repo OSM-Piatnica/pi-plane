@@ -22,7 +22,12 @@ export const WORKSPACE_FEATURES: { [TKey in TWorkspaceFeatureKey]: TWorkspaceFea
     i18n_title: "workspace_features.items.lite.title",
     i18n_description: "workspace_features.items.lite.description",
   },
-  approvals: { key: "approvals", isAvailable: false },
+  approvals: {
+    key: "approvals",
+    isAvailable: true,
+    i18n_title: "workspace_features.items.approvals.title",
+    i18n_description: "workspace_features.items.approvals.description",
+  },
   initiatives: {
     key: "initiatives",
     isAvailable: true,

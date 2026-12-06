@@ -100,7 +100,13 @@ describe("APP_RAIL_APPS", () => {
 
   it("registers Initiatives at /:workspaceSlug/initiatives, behind its switch", () => {
     const initiatives = getAppRailApp("initiatives");
-    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "lite", "initiatives", "wiki"]);
+    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>([
+      "projects",
+      "lite",
+      "approvals",
+      "initiatives",
+      "wiki",
+    ]);
     expect(initiatives.getHref("acme")).toBe("/acme/initiatives/");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/", "acme")).toBe("initiatives");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/abc", "acme")).toBe("initiatives");
@@ -135,6 +141,24 @@ describe("APP_RAIL_APPS", () => {
       expect(getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext).map((app) => app.key)).toEqual<
         TAppRailAppKey[]
       >(["projects", "lite"]);
+    }
+    const off = { ...CONTEXT, workspaceRole: 20 };
+    expect(getEnabledAppRailApps(APP_RAIL_APPS, off as TAppRailContext).map((app) => app.key)).toEqual<
+      TAppRailAppKey[]
+    >(["projects"]);
+  });
+
+  it("registers Approvals at /:workspaceSlug/approvals, behind its switch, for every role", () => {
+    const approvals = getAppRailApp("approvals");
+    expect(approvals.getHref("acme")).toBe("/acme/approvals/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals/", "acme")).toBe("approvals");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals/p1/i1", "acme")).toBe("approvals");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals-old/", "acme")).toBe("projects");
+    for (const workspaceRole of [5, 15, 20]) {
+      const on = { ...CONTEXT, features: { ...CONTEXT.features, approvals: true }, workspaceRole };
+      expect(getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext).map((app) => app.key)).toEqual<
+        TAppRailAppKey[]
+      >(["projects", "approvals"]);
     }
     const off = { ...CONTEXT, workspaceRole: 20 };
     expect(getEnabledAppRailApps(APP_RAIL_APPS, off as TAppRailContext).map((app) => app.key)).toEqual<

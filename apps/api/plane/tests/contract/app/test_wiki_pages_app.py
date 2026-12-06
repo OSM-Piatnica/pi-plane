@@ -184,7 +184,7 @@ class TestCreateAndRead:
 
         rows = session_client.get(_url(workspace)).data
 
-        assert [row["id"] for row in rows] == [wiki.id]
+        assert [row["id"] for row in rows] == [str(wiki.id)]
 
     def test_private_pages_are_listed_for_their_owner_only(self, session_client, workspace, create_user, member):
         _wiki_page(workspace, member, "Private", access=Page.PRIVATE_ACCESS)
@@ -206,8 +206,8 @@ class TestCreateAndRead:
         live = _wiki_page(workspace, create_user, "Live")
         old = _wiki_page(workspace, create_user, "Old", archived_at="2026-01-01")
 
-        assert [r["id"] for r in session_client.get(_url(workspace)).data] == [live.id]
-        assert [r["id"] for r in session_client.get(_url(workspace) + "?archived=true").data] == [old.id]
+        assert [r["id"] for r in session_client.get(_url(workspace)).data] == [str(live.id)]
+        assert [r["id"] for r in session_client.get(_url(workspace) + "?archived=true").data] == [str(old.id)]
 
     def test_soft_deleted_pages_are_gone(self, session_client, workspace, create_user):
         page = _wiki_page(workspace, create_user)
