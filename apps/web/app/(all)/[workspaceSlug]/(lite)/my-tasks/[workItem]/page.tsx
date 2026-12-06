@@ -10,6 +10,7 @@ import { useParams } from "next/navigation";
 import useSWR from "swr";
 import { Loader } from "@plane/blocks/skeleton";
 import { useTranslation } from "@plane/i18n";
+import { AppEmptyState } from "@/components/app-rail/app-empty-state";
 import { ContentWrapper } from "@/components/core/content-wrapper";
 import { LiteWorkItemDetail } from "@/components/lite/detail/work-item-detail";
 import { LitePageHeader } from "@/components/lite/page-header";
@@ -62,17 +63,13 @@ function LiteWorkItemPage() {
   const body = () => {
     if (!key || (error && !data)) {
       return (
-        <div className="mx-auto flex max-w-xl flex-col gap-2 p-6">
-          <h1 className="text-h5-medium text-primary">{t("lite.detail.unavailable_title")}</h1>
-          <p className="text-13 text-tertiary">{t("lite.detail.unavailable_description")}</p>
-          {key && (
-            <a
-              href={getProjectsWorkItemPath(slug, key.identifier, key.sequenceId)}
-              className="text-13 text-accent-primary hover:underline"
-            >
-              {t("lite.detail.open_in_projects")}
-            </a>
-          )}
+        <div className="p-6">
+          <AppEmptyState
+            title={t("lite.detail.unavailable_title")}
+            description={t("lite.detail.unavailable_description")}
+            action={{ label: t("lite.detail.back"), href: `/${slug}/my-tasks/` }}
+            withProjectsLink
+          />
         </div>
       );
     }

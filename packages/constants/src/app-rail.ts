@@ -31,3 +31,6 @@ export const APP_RAIL_LAST_USED_APP_STORAGE_KEY_PREFIX = "APP_RAIL_LAST_APP_";
 
 /** The workspace roles a workspace admin can set a default app for, in the order of the settings page */
 export const WORKSPACE_DEFAULT_APP_ROLES = ["admin", "member", "guest"] as const;
+
+/** `localStorage` key of the first-run hint about the rail: this prefix plus the user's id (set once dismissed) */
+export const APP_RAIL_HINT_DISMISSED_STORAGE_KEY_PREFIX = "APP_RAIL_HINT_DISMISSED_";

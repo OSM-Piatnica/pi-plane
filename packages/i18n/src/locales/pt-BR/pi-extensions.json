@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniciativas",
       "lite": "Minhas tarefas"
+    },
+    "open_projects": "Abrir Projetos",
+    "hint": {
+      "title": "Seus aplicativos estão à esquerda",
+      "description": "A barra à esquerda alterna entre os aplicativos deste espaço de trabalho: {apps}. Pressione G e depois um número para ir a um deles.",
+      "dismiss": "Entendi"
     }
   },
   "approve": "Aprovar",
@@ -1014,6 +1020,10 @@
       "empty": "Sem métrica-alvo. Adicione uma para acompanhar um valor, como a receita, ao lado do progresso do trabalho.",
       "list_tooltip": "{name}: {percentage}% do caminho até a meta",
       "update_value": "Novo valor de {name}"
+    },
+    "roadmap_empty": {
+      "title": "Ainda não há nada no roteiro",
+      "description": "O roteiro mostra metas e iniciativas em uma linha do tempo. Crie uma com datas para vê-la aqui."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Mostrando os primeiros {shown}.",
       "empty": {
         "title": "Nada para você agora",
-        "description": "Os itens de trabalho abertos atribuídos a você aparecem aqui."
+        "description": "Ainda não há nada atribuído a você. Os itens de trabalho atribuídos a você aparecem aqui; todo o resto está em Projetos."
       },
       "sections": {
         "now": {
@@ -1262,11 +1272,17 @@
         "done": "Concluído"
       },
       "empty_column": "Nada aqui",
+      "show_more": "Mostrar mais {count}",
+      "show_fewer": "Mostrar menos",
       "done_hint": "{count, plural, one {Concluídos no último # dia} many {Concluídos nos últimos # dias} other {Concluídos nos últimos # dias}}",
       "truncated": "Mostrando os primeiros {shown} itens de trabalho.",
       "move_to": "Mover para {column}",
       "no_state": "Este projeto não tem um estado para \"{column}\".",
-      "move_error": "Não foi possível mover o item de trabalho."
+      "move_error": "Não foi possível mover o item de trabalho.",
+      "empty": {
+        "title": "Seu quadro está vazio",
+        "description": "O quadro organiza os itens de trabalho atribuídos a você em A fazer, Em andamento e Concluído. Encontre trabalho para assumir em Projetos."
+      }
     },
     "quick_add": {
       "title": "Adição rápida",
@@ -1310,7 +1326,8 @@
         "corrections_toast": "Correções solicitadas.",
         "error": "Não foi possível salvar a decisão.",
         "load_error": "Não foi possível carregar a aceitação."
-      }
+      },
+      "back": "Voltar para Minhas tarefas"
     }
   },
   "workspace_default_apps": {

@@ -15,6 +15,7 @@ import { StateSelect } from "@/components/dropdowns/state/state-select";
 import { WorkItemPlanningDates } from "@/components/issues/work-item-planning-dates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProjectState } from "@/hooks/store/use-project-state";
+import { LITE_TOUCH_BUTTONS_CLASS } from "@/helpers/lite-mobile";
 import { useUser } from "@/hooks/store/user";
 
 type Props = {
@@ -48,8 +49,9 @@ export const LiteDetailProperties = observer(function LiteDetailProperties(props
   const userId = currentUser?.id;
   const canAssignToMe = !disabled && !!userId && !assigneeIds.includes(userId);
 
+  // on a phone every control here, the selects and date buttons included, is 44px high
   return (
-    <div className="space-y-3">
+    <div className={`space-y-3 ${LITE_TOUCH_BUTTONS_CLASS}`}>
       <SidebarPropertyListItem icon={StateOutline} label={t("common.state")}>
         <StateSelect
           testId="lite-detail-state-select"
