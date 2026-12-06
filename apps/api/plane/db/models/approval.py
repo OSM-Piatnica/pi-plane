@@ -106,6 +106,12 @@ class ApprovalVersion(ProjectBaseModel):
     approved_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
+    # C8b: a version sent by mistake is withdrawn, not deleted. It keeps its number and stays in the history, and the
+    # acceptance goes back to the version before it.
+    withdrawn_at = models.DateTimeField(null=True, blank=True)
+    withdrawn_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
 
     class Meta:
         verbose_name = "Approval Version"
@@ -179,6 +185,49 @@ class CorrectionRequest(ProjectBaseModel):
         return f"{self.version_id}: {self.requested_by_id}"
 
 
+class CorrectionAnswerOutcome(models.TextChoices):
+    FIXED = "fixed", "Fixed"
+    EXPLAINED = "explained", "Explained"
+
+
+class CorrectionAnswer(ProjectBaseModel):
+    """
+    The owner's answer to one item of a request for corrections (C8b): the item is the request's own reason
+    (``annotation`` empty) or one remark on the version it was made on. The answer is "fixed" or "explained" with a
+    short text, and is shown to the approvers next to the next version.
+    """
+
+    correction_request = models.ForeignKey(CorrectionRequest, on_delete=models.CASCADE, related_name="answers")
+    annotation = models.ForeignKey(
+        "db.DocumentAnnotation", on_delete=models.CASCADE, null=True, blank=True, related_name="+"
+    )
+    outcome = models.CharField(max_length=20, choices=CorrectionAnswerOutcome.choices)
+    text = models.TextField(blank=True, default="")
+    answered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        verbose_name = "Correction Answer"
+        verbose_name_plural = "Correction Answers"
+        db_table = "approval_correction_answers"
+        ordering = ("answered_at",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["correction_request", "annotation"],
+                condition=Q(deleted_at__isnull=True, annotation__isnull=False),
+                name="correction_answer_unique_annotation",
+            ),
+            models.UniqueConstraint(
+                fields=["correction_request"],
+                condition=Q(deleted_at__isnull=True, annotation__isnull=True),
+                name="correction_answer_unique_general",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.correction_request_id}: {self.outcome}"
+
+
 class ApprovalEventVerb(models.TextChoices):
     CREATED = "created", "Created"
     VERSION_ADDED = "version_added", "Version added"
@@ -187,6 +236,8 @@ class ApprovalEventVerb(models.TextChoices):
     CORRECTIONS_REQUESTED = "corrections_requested", "Corrections requested"
     WORKFLOW_CHANGED = "workflow_changed", "Workflow changed"
     APPROVALS_RESET = "approvals_reset", "Approvals reset"
+    CORRECTIONS_ANSWERED = "corrections_answered", "Corrections answered"
+    VERSION_WITHDRAWN = "version_withdrawn", "Version withdrawn"
 
 
 class ApprovalEvent(ProjectBaseModel):

@@ -190,6 +190,7 @@ from .issue.approval import (
     ApprovalVersionEndpoint,
     ApprovalWorkflowEndpoint,
 )
+from .issue.approval_reasons import ApprovalCorrectionAnswersEndpoint, ApprovalVersionWithdrawEndpoint
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,

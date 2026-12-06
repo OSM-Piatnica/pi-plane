@@ -18,6 +18,7 @@ import datetime
 import uuid
 
 from django.db import transaction
+from django.db.models import Max
 from django.utils import timezone
 
 from plane.db.models import (
@@ -137,7 +138,8 @@ def version_dict(version: ApprovalVersion | None) -> dict | None:
 
 
 def latest_version(approval) -> ApprovalVersion | None:
-    return ApprovalVersion.objects.filter(approval=approval).order_by("-number").first()
+    """The newest version that was not withdrawn (C8b): a withdrawn version is history, not the state."""
+    return ApprovalVersion.objects.filter(approval=approval, withdrawn_at__isnull=True).order_by("-number").first()
 
 
 def engine_state(approval, steps=None, latest=None) -> dict:
@@ -619,7 +621,8 @@ def add_version(approval, document_version, actor) -> ApprovalVersion:
             )
 
     steps = current_steps(approval)
-    number = (previous.number if previous else 0) + 1
+    # a withdrawn version keeps its number, so the next one is numbered after every version there is
+    number = (ApprovalVersion.objects.filter(approval=approval).aggregate(top=Max("number"))["top"] or 0) + 1
     try:
         new = engine.start_version([step_dict(step) for step in steps], version_dict(previous), number)
     except engine.WorkflowError as error:

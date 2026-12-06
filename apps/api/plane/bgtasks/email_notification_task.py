@@ -186,6 +186,7 @@ def approval_updates(notification_data, base_api):
                     ),
                     "version": approval.get("version") or "",
                     "step": ", ".join(approval.get("steps") or []),
+                    "count": approval.get("count") or "",
                     "comment": approval.get("comment") or "",
                 }
             )
