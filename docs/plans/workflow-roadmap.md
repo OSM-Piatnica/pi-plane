@@ -405,15 +405,15 @@ Annotations are stored as database rows, not as XFDF blobs (the prototype's cano
 - Full-screen Layout / Artwork page: versions on the left, viewer in the middle, steps and comments on the right.
 
 **C8. SPEC-05 extensions (optional; each item needs explicit approval first). Size varies.**
-None of these is in the Studio prototype. Do not start any of them without a decision recorded in section 10.
+None of these is in the Studio prototype. Decision 12 (section 10, taken 2026-12-05) adopts the ones marked below, in three PRs; the others are not adopted and must not be started without a new decision.
 
-- Several files in one acceptance (a package per version).
-- A reason attached to each individual rejection, and the owner's "fixed / explained" answer shown to the approver on the next version.
-- "Wait for everyone" mode: corrections collected from all approvers before the version is sent back.
-- Approvers suggested from RACI (needs D2).
-- Delegation of a step to someone in the same department (needs D1).
-- Escalation after the due date; withdrawal of a version sent by mistake.
-- Notifications by RACI letter for acceptance events (needs D3).
+- Several files in one acceptance (a package per version). Not adopted.
+- A reason attached to each individual rejection, and the owner's "fixed / explained" answer shown to the approver on the next version. Adopted: C8b.
+- "Wait for everyone" mode: corrections collected from all approvers before the version is sent back. Not adopted.
+- Approvers suggested from RACI (needs D2). Adopted: C8a.
+- Delegation of a step to someone in the same department (needs D1). Adopted: C8a.
+- Escalation after the due date; withdrawal of a version sent by mistake. Adopted: escalation in C8c, withdrawal in C8b.
+- Notifications by RACI letter for acceptance events (needs D3). Adopted, but C5 already delivers them (departments hear acceptance events by role through D3), so C8c only checks for gaps.
 
 ## 5. Workstream D: RACI and scheduling (request 3)
 
@@ -714,7 +714,7 @@ Each has a default the plan assumes.
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | 1   | Does the acceptance module replace the PowerApps flow, or only start it and receive the result? (Asked in SPEC-05.)                                              | Replace; expose webhooks so Power Automate can react                                                                     | C1, C5           |
 | 2   | Who may request corrections, and is a comment required? (Studio has no accounts, so it does not say.)                                                            | The owner and any approver of a currently available step; needs a comment or at least one open annotation on the version | C1, C4           |
-| 12  | Which SPEC-05 extensions to adopt, if any (list in C8)?                                                                                                          | None                                                                                                                     | C8               |
+| 12  | Which SPEC-05 extensions to adopt, if any (list in C8)?                                                                                                          | Taken 2026-12-05: all but "several files" and "wait for everyone" (C8a, C8b, C8c)                                        | C8               |
 | 3   | Do people outside the organisation (agencies, printers) review files?                                                                                            | Not in the first version; members and guests only                                                                        | C, B permissions |
 | 4   | SharePoint access: app-only with `Sites.Selected`, or per-user delegated? Which site and who registers the app?                                                  | App-only; needs a test site and app registration before B1                                                               | B                |
 | 5   | Departments as user groups instead of the new `WorkspaceDepartment` of SPEC-02?                                                                                  | Taken: user groups with kind "department", no per-member field (#476)                                                    | D1, D2           |
