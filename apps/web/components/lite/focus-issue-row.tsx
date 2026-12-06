@@ -12,6 +12,7 @@ import type { TFocusIssue, TFocusLink } from "@plane/types";
 import { cn } from "@plane/utils";
 import { getFocusIssueKey } from "@/helpers/lite";
 import { getLiteWorkItemPath } from "@/helpers/lite-detail";
+import { LITE_TOUCH_CLASS } from "@/helpers/lite-mobile";
 import type { TLiteHomeRow, TLiteHomeSectionKey } from "@/helpers/lite";
 import { useMember } from "@/hooks/store/use-member";
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -37,7 +38,7 @@ const useAssigneeNames = () => {
 function LinkLine(props: { label: string; link: TFocusLink; who: string }) {
   const { label, link, who } = props;
   return (
-    <span className="min-w-0 truncate">
+    <span className="min-w-0 truncate max-md:break-words max-md:whitespace-normal">
       {label} <span className="font-medium text-secondary">{getFocusIssueKey(link.issue)}</span> {link.issue.name}
       {who && <span className="text-placeholder"> ({who})</span>}
     </span>
@@ -117,7 +118,10 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
       <ControlLink
         href={href}
         onClick={() => router.push(href)}
-        className="flex w-full items-start gap-3 px-3 py-2.5 hover:bg-layer-transparent-hover focus-visible:bg-layer-transparent-hover focus-visible:outline-none"
+        className={cn(
+          "flex w-full flex-wrap items-start gap-x-3 gap-y-1 px-3 py-2.5 hover:bg-layer-transparent-hover focus-visible:bg-layer-transparent-hover focus-visible:outline-none",
+          LITE_TOUCH_CLASS
+        )}
       >
         <StateGroupIcon
           stateGroup={issue.state_group}
@@ -125,14 +129,14 @@ export const FocusIssueRow = observer(function FocusIssueRow(props: Props) {
           percentage={state?.order}
           className="mt-0.5 size-4 shrink-0"
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-1 basis-0 flex-col gap-0.5 max-md:basis-[calc(100%-2rem)]">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
             <span className="shrink-0 text-12 font-medium text-tertiary">{getFocusIssueKey(issue)}</span>
             <span className="min-w-0 text-13 break-words text-primary">{issue.name}</span>
           </div>
           <FocusRowDetails sectionKey={sectionKey} row={row} />
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-md:basis-full max-md:pl-7">
           {issue.priority && issue.priority !== "none" && (
             <PriorityIcon priority={issue.priority} className="size-3.5" />
           )}

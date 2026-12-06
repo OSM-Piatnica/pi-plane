@@ -1262,6 +1262,8 @@
         "done": "Selesai"
       },
       "empty_column": "Tidak ada apa pun",
+      "show_more": "Tampilkan {count} lagi",
+      "show_fewer": "Tampilkan lebih sedikit",
       "done_hint": "{count, plural, one {Selesai dalam # hari terakhir} other {Selesai dalam # hari terakhir}}",
       "truncated": "Menampilkan {shown} item kerja pertama.",
       "move_to": "Pindahkan ke {column}",

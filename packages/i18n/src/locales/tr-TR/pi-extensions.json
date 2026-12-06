@@ -1262,6 +1262,8 @@
         "done": "Tamamlandı"
       },
       "empty_column": "Burada bir şey yok",
+      "show_more": "{count} tane daha göster",
+      "show_fewer": "Daha az göster",
       "done_hint": "{count, plural, one {Son # günde tamamlananlar} other {Son # günde tamamlananlar}}",
       "truncated": "İlk {shown} iş öğesi gösteriliyor.",
       "move_to": "{column} sütununa taşı",

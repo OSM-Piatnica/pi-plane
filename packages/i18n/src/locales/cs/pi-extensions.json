@@ -1262,6 +1262,8 @@
         "done": "Hotovo"
       },
       "empty_column": "Nic tu není",
+      "show_more": "Zobrazit dalších {count}",
+      "show_fewer": "Zobrazit méně",
       "done_hint": "{count, plural, one {Dokončeno za poslední # den} few {Dokončeno za poslední # dny} many {Dokončeno za posledních # dne} other {Dokončeno za posledních # dní}}",
       "truncated": "Zobrazeno prvních {shown} pracovních položek.",
       "move_to": "Přesunout do: {column}",

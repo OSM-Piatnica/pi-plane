@@ -1262,6 +1262,8 @@
         "done": "Erledigt"
       },
       "empty_column": "Hier ist nichts",
+      "show_more": "{count} weitere anzeigen",
+      "show_fewer": "Weniger anzeigen",
       "done_hint": "{count, plural, one {Erledigt am letzten # Tag} other {Erledigt in den letzten # Tagen}}",
       "truncated": "Die ersten {shown} Arbeitselemente werden angezeigt.",
       "move_to": "Nach {column} verschieben",

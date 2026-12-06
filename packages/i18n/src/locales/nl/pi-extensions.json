@@ -1262,6 +1262,8 @@
         "done": "Klaar"
       },
       "empty_column": "Niets hier",
+      "show_more": "Toon {count} meer",
+      "show_fewer": "Toon minder",
       "done_hint": "{count, plural, one {Voltooid in de laatste # dag} other {Voltooid in de laatste # dagen}}",
       "truncated": "De eerste {shown} werkitems worden getoond.",
       "move_to": "Verplaatsen naar {column}",

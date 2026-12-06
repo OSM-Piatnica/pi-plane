@@ -1276,6 +1276,8 @@
         "done": "Gotowe"
       },
       "empty_column": "Nic tu nie ma",
+      "show_more": "Pokaż jeszcze {count}",
+      "show_fewer": "Pokaż mniej",
       "done_hint": "{count, plural, one {Ukończone w ostatnim # dniu} few {Ukończone w ostatnich # dniach} many {Ukończone w ostatnich # dniach} other {Ukończone w ostatnich # dnia}}",
       "truncated": "Pokazano tylko część elementów pracy: {shown}.",
       "move_to": "Przenieś do: {column}",
