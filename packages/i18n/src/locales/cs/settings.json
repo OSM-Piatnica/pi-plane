@@ -129,6 +129,24 @@
         "title": "Žádné odebírané pracovní položky",
         "description": "Odebírejte pracovní položky, které vás zajímají, a sledujte je zde."
       }
+    },
+    "microsoft_todo": {
+      "description": "Pracovní položky v Microsoft To Do, jeden seznam na projekt. Odškrtnutí úkolu v To Do označí pracovní položku v Pi-Plane jako hotovou.",
+      "connect": "Připojit Microsoft To Do",
+      "disconnect": "Odpojit",
+      "reconnect": "Připojit znovu",
+      "connected_as": "Připojeno jako {email}",
+      "last_synced": "Poslední synchronizace: {time}",
+      "first_sync": "První synchronizace může trvat několik minut.",
+      "needs_sign_in": "Microsoft už toto připojení nepřijímá. Připojte se znovu, aby se pracovní položky dál synchronizovaly.",
+      "disconnect_note": "Odpojení zastaví synchronizaci. Seznamy, které už v Microsoft To Do jsou, zůstanou.",
+      "disconnected": "Microsoft To Do je odpojeno.",
+      "result": {
+        "connected": "Microsoft To Do je připojeno. Pracovní položky se tam objeví během několika minut.",
+        "denied": "Připojení bylo v Microsoftu zrušeno.",
+        "failed": "Microsoft To Do se nepodařilo připojit. Zkuste to znovu.",
+        "unavailable": "Microsoft To Do není v tomto Pi-Plane k dispozici."
+      }
     }
   },
   "themes": {

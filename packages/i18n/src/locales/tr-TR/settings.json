@@ -129,6 +129,24 @@
         "title": "Henüz iş öğesi yok",
         "description": "İlgilendiğiniz iş öğelerine abone olun, hepsini buradan takip edin."
       }
+    },
+    "microsoft_todo": {
+      "description": "İş öğelerinizi Microsoft To Do'da, her proje için bir liste olarak alın. Orada bir görevi işaretlemek, iş öğesini Pi-Plane'de tamamlandı olarak işaretler.",
+      "connect": "Microsoft To Do'yu bağla",
+      "disconnect": "Bağlantıyı kes",
+      "reconnect": "Yeniden bağla",
+      "connected_as": "{email} olarak bağlandı",
+      "last_synced": "Son eşitleme: {time}",
+      "first_sync": "İlk eşitleme birkaç dakika sürebilir.",
+      "needs_sign_in": "Microsoft bu bağlantıyı artık kabul etmiyor. İş öğelerinizin eşitlenmeye devam etmesi için yeniden bağlanın.",
+      "disconnect_note": "Bağlantıyı kesmek eşitlemeyi durdurur. Microsoft To Do'daki mevcut listeler orada kalır.",
+      "disconnected": "Microsoft To Do bağlantısı kesildi.",
+      "result": {
+        "connected": "Microsoft To Do bağlandı. İş öğeleriniz birkaç dakika içinde orada görünecek.",
+        "denied": "Bağlanma Microsoft'ta iptal edildi.",
+        "failed": "Microsoft To Do bağlanamadı. Lütfen tekrar deneyin.",
+        "unavailable": "Microsoft To Do bu Pi-Plane'de kullanılamıyor."
+      }
     }
   },
   "themes": {
