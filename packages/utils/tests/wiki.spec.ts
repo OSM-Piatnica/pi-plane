@@ -43,7 +43,7 @@ describe("buildWikiTree", () => {
   it("shows a page whose parent is not in the list at the root", () => {
     const tree = buildWikiTree([page("child", "private-parent"), page("other")]);
 
-    expect(tree.map((node) => node.page.id).sort()).toEqual(["child", "other"]);
+    expect(tree.map((node) => node.page.id).toSorted()).toEqual(["child", "other"]);
   });
 
   it("does not lose or repeat pages of a stale loop", () => {
@@ -56,7 +56,7 @@ describe("buildWikiTree", () => {
       });
     visit(tree);
 
-    expect(ids.sort()).toEqual(["self", "x", "y"]);
+    expect(ids.toSorted()).toEqual(["self", "x", "y"]);
   });
 
   it("is empty for no pages", () => {
@@ -100,7 +100,7 @@ describe("ancestors and descendants", () => {
   });
 
   it("lists everything below a page", () => {
-    expect(getWikiDescendantIds(PAGES, "a").sort()).toEqual(["b", "c"]);
+    expect(getWikiDescendantIds(PAGES, "a").toSorted()).toEqual(["b", "c"]);
     expect(getWikiDescendantIds(PAGES, "c")).toEqual([]);
   });
 });

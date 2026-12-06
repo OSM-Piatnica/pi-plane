@@ -24,7 +24,9 @@ const byOrder = (a: TWikiTreePage, b: TWikiTreePage): number => {
  * not loaded) is shown at the root instead of being lost. A loop in stale data cannot hang it: a page is placed
  * once, under the first parent that reaches it.
  */
-export const buildWikiTree = <TPageLike extends TWikiTreePage>(pages: readonly TPageLike[]): TWikiTreeNode<TPageLike>[] => {
+export const buildWikiTree = <TPageLike extends TWikiTreePage>(
+  pages: readonly TPageLike[]
+): TWikiTreeNode<TPageLike>[] => {
   const ids = new Set(pages.map((page) => page.id));
   const childrenOf = new Map<string | null, TPageLike[]>();
   for (const page of pages) {
@@ -33,8 +35,8 @@ export const buildWikiTree = <TPageLike extends TWikiTreePage>(pages: readonly T
   }
   const placed = new Set<string>();
   const build = (parent: string | null, depth: number): TWikiTreeNode<TPageLike>[] =>
-    [...(childrenOf.get(parent) ?? [])]
-      .sort(byOrder)
+    (childrenOf.get(parent) ?? [])
+      .toSorted(byOrder)
       .filter((page) => !placed.has(page.id))
       .map((page) => {
         placed.add(page.id);
@@ -42,7 +44,7 @@ export const buildWikiTree = <TPageLike extends TWikiTreePage>(pages: readonly T
       });
   const roots = build(null, 1);
   // pages of a loop (each the parent of the next) are not reachable from the root: show them at the root
-  const unreached = pages.filter((page) => !placed.has(page.id)).sort(byOrder);
+  const unreached = pages.filter((page) => !placed.has(page.id)).toSorted(byOrder);
   for (const page of unreached) {
     if (placed.has(page.id)) continue;
     placed.add(page.id);
@@ -144,5 +146,8 @@ const getWikiDescendantDepths = (pages: readonly TWikiTreePage[], pageId: string
 };
 
 /** Whether a page may be given a new subpage: the new page would be at depth `depth(page) + 1` */
-export const canAddWikiSubpage = (pages: readonly TWikiTreePage[], pageId: string, maxDepth: number = MAX_WIKI_DEPTH): boolean =>
-  getWikiAncestorIds(pages, pageId).length + 2 <= maxDepth;
+export const canAddWikiSubpage = (
+  pages: readonly TWikiTreePage[],
+  pageId: string,
+  maxDepth: number = MAX_WIKI_DEPTH
+): boolean => getWikiAncestorIds(pages, pageId).length + 2 <= maxDepth;

@@ -73,7 +73,10 @@ export class WorkspacePage extends BasePage implements TWorkspacePage {
   get isWorkspaceAdmin() {
     const { workspaceSlug } = this.rootStore.router;
     if (!workspaceSlug) return false;
-    return this.rootStore.user.permission.getWorkspaceRoleByWorkspaceSlug(workspaceSlug.toString()) === EUserWorkspaceRoles.ADMIN;
+    return (
+      this.rootStore.user.permission.getWorkspaceRoleByWorkspaceSlug(workspaceSlug.toString()) ===
+      EUserWorkspaceRoles.ADMIN
+    );
   }
 
   private get isPublic() {
