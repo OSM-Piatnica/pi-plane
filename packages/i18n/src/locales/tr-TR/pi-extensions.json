@@ -16,11 +16,13 @@
       "projects": "Projeler'e geç",
       "initiatives": "Girişimler'e geç",
       "lite": "Görevlerim'e geç",
+      "wiki": "Wiki'ye geç",
       "approvals": "Kabuller'e geç"
     },
     "apps": {
       "initiatives": "Girişimler",
       "lite": "Görevlerim",
+      "wiki": "Wiki",
       "approvals": "Kabuller"
     },
     "open_projects": "Projeler'i aç",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Görevlerim",
         "description": "Herkesin kendi iş öğelerini gösteren basit bir uygulama: şimdi ne yapılacak, ne bekliyor ve ne gecikti."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Çalışma alanına ait, iç içe geçebilen sayfalar; katıldığınız projelerin sayfalarının yanında."
       },
       "approvals": {
         "title": "Kabuller",
@@ -1529,6 +1535,28 @@
     "uploading": "Yükleniyor… {percent}%",
     "checking": "Dosya denetleniyor… {percent}%",
     "finishing": "Tamamlanıyor…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Yeni sayfa",
+    "new_subpage": "Yeni alt sayfa",
+    "workspace_pages": "Çalışma alanı sayfaları",
+    "project_pages": "Proje sayfaları",
+    "archived": "Arşivlenmiş sayfalar",
+    "expand": "{name} öğesini genişlet",
+    "collapse": "{name} öğesini daralt",
+    "move": "Taşı",
+    "move_description": "Altına yerleştirileceği sayfayı seçin.",
+    "move_to_top": "En üst düzey",
+    "empty_title": "Henüz sayfa yok",
+    "empty_description": "Çalışma alanı sayfaları bir projeye değil, tüm çalışma alanına aittir. İlkini oluşturun.",
+    "home_description": "Kenar çubuğundan bir sayfa seçin veya yeni bir sayfa oluşturun.",
+    "projects_empty": "Açabileceğiniz proje sayfası yok.",
+    "more_pages": "Bu projede başka sayfalar var: hepsini görmek için projeyi açın.",
+    "archived_empty": "Arşivlenmiş sayfa yok.",
+    "create_failed": "Sayfa oluşturulamadı.",
+    "move_failed": "Sayfa taşınamadı. Kendi altına veya kendi alt sayfalarının altına taşınamaz ve iç içe geçme derinliği sınırlıdır.",
+    "moved": "Sayfa taşındı."
   },
   "approvals_app": {
     "sections": {

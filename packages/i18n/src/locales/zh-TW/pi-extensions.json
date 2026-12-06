@@ -16,11 +16,13 @@
       "projects": "切換至專案",
       "initiatives": "切換至舉措",
       "lite": "切換到我的任務",
+      "wiki": "切換到 Wiki",
       "approvals": "切換至驗收"
     },
     "apps": {
       "initiatives": "舉措",
       "lite": "我的任務",
+      "wiki": "Wiki",
       "approvals": "驗收"
     },
     "open_projects": "開啟專案",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "我的任務",
         "description": "一個簡單的應用程式，顯示每個人自己的工作事項：現在要做什麼、在等什麼、什麼已逾期。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "屬於工作區的頁面，支援巢狀結構，與您參與的專案頁面並列顯示。"
       },
       "approvals": {
         "title": "驗收",
@@ -1529,6 +1535,28 @@
     "uploading": "上傳中…{percent}%",
     "checking": "正在檢查檔案…{percent}%",
     "finishing": "即將完成…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新增頁面",
+    "new_subpage": "新增子頁面",
+    "workspace_pages": "工作區頁面",
+    "project_pages": "專案頁面",
+    "archived": "已封存的頁面",
+    "expand": "展開 {name}",
+    "collapse": "收合 {name}",
+    "move": "移動",
+    "move_description": "選擇要放在其下的頁面。",
+    "move_to_top": "最上層",
+    "empty_title": "尚無頁面",
+    "empty_description": "工作區頁面屬於整個工作區，而非某個專案。請建立第一個頁面。",
+    "home_description": "在側邊欄中選擇一個頁面，或建立新頁面。",
+    "projects_empty": "沒有您可以開啟的專案頁面。",
+    "more_pages": "此專案還有更多頁面：開啟專案即可查看全部。",
+    "archived_empty": "沒有已封存的頁面。",
+    "create_failed": "無法建立頁面。",
+    "move_failed": "無法移動頁面。頁面不能放在自身或其子頁面之下，巢狀深度也有限制。",
+    "moved": "頁面已移動。"
   },
   "approvals_app": {
     "sections": {

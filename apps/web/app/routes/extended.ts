@@ -38,6 +38,12 @@ export const extendedRoutes: RouteConfigEntry[] = [
           "./(all)/[workspaceSlug]/(approvals)/approvals/[projectId]/[issueId]/page.tsx"
         ),
       ]),
+      // The Wiki rail app (`docs/wiki.md`, `docs/app-rail.md`); the fixed segment "archived" ranks above `:pageId`
+      layout("./(all)/[workspaceSlug]/(wiki)/layout.tsx", [
+        route(":workspaceSlug/wiki", "./(all)/[workspaceSlug]/(wiki)/wiki/page.tsx"),
+        route(":workspaceSlug/wiki/archived", "./(all)/[workspaceSlug]/(wiki)/wiki/archived/page.tsx"),
+        route(":workspaceSlug/wiki/:pageId", "./(all)/[workspaceSlug]/(wiki)/wiki/[pageId]/page.tsx"),
+      ]),
       // The "My tasks" (Lite) rail app (`docs/lite.md`, `docs/app-rail.md`)
       layout("./(all)/[workspaceSlug]/(lite)/layout.tsx", [
         route(":workspaceSlug/my-tasks", "./(all)/[workspaceSlug]/(lite)/my-tasks/page.tsx"),

@@ -16,11 +16,13 @@
       "projects": "Switch to Projects",
       "initiatives": "Switch to Initiatives",
       "lite": "Switch to My tasks",
+      "wiki": "Switch to Wiki",
       "approvals": "Switch to Approvals"
     },
     "apps": {
       "initiatives": "Initiatives",
       "lite": "My tasks",
+      "wiki": "Wiki",
       "approvals": "Approvals"
     },
     "open_projects": "Open Projects",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "My tasks",
         "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pages that belong to the workspace, with nesting, next to the pages of the projects you are in."
       },
       "approvals": {
         "title": "Approvals",
@@ -1529,6 +1535,28 @@
     "uploading": "Uploading… {percent}%",
     "checking": "Checking the file… {percent}%",
     "finishing": "Finishing…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "New page",
+    "new_subpage": "New subpage",
+    "workspace_pages": "Workspace pages",
+    "project_pages": "Project pages",
+    "archived": "Archived pages",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "move": "Move",
+    "move_description": "Choose the page it goes under.",
+    "move_to_top": "Top level",
+    "empty_title": "No pages yet",
+    "empty_description": "Workspace pages belong to the whole workspace, not to a project. Create the first one.",
+    "home_description": "Pick a page in the sidebar or create a new one.",
+    "projects_empty": "No project pages that you can open.",
+    "more_pages": "More pages in this project: open the project to see them all.",
+    "archived_empty": "No archived pages.",
+    "create_failed": "The page could not be created.",
+    "move_failed": "The page could not be moved. It cannot go under itself or its own subpages, and pages nest only so deep.",
+    "moved": "Page moved."
   },
   "approvals_app": {
     "sections": {

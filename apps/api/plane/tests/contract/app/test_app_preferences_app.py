@@ -5,7 +5,7 @@
 """Contract tests for a user's app preferences in a workspace: the default app, and the order and hidden state of
 the rail apps.
 
-Only the Projects app exists, so the tests that need a second app add ``wiki`` to the known keys for their own
+Only the Projects app exists, so the tests that need a second app add ``demo_app`` to the known keys for their own
 duration.
 """
 
@@ -35,14 +35,14 @@ def _member(workspace, role):
 
 @pytest.fixture
 def two_apps(monkeypatch):
-    monkeypatch.setattr(app_rail, "APP_RAIL_APP_KEYS", ("projects", "wiki"))
+    monkeypatch.setattr(app_rail, "APP_RAIL_APP_KEYS", ("projects", "demo_app"))
 
 
 @pytest.mark.contract
 @pytest.mark.django_db
 class TestDefaultApp:
-    def test_projects_lite_approvals_and_initiatives_are_known(self):
-        assert APP_RAIL_APP_KEYS == ("projects", "lite", "approvals", "initiatives")
+    def test_projects_lite_approvals_initiatives_and_wiki_are_known(self):
+        assert APP_RAIL_APP_KEYS == ("projects", "lite", "approvals", "initiatives", "wiki")
 
     def test_approvals_is_accepted(self, session_client, workspace):
         response = session_client.patch(
@@ -88,7 +88,7 @@ class TestDefaultApp:
         assert response.status_code == status.HTTP_200_OK
         assert WorkspaceUserProperties.objects.get(workspace=workspace, user=user).default_app is None
 
-    @pytest.mark.parametrize("value", ["wiki", "unknown", "", 5, ["projects"]])
+    @pytest.mark.parametrize("value", ["demo_app", "unknown", "", 5, ["projects"]])
     def test_unknown_app_is_rejected(self, session_client, workspace, create_user, value):
         response = session_client.patch(
             PROPERTIES_URL.format(slug=workspace.slug), {"default_app": value}, format="json"
@@ -102,11 +102,11 @@ class TestDefaultApp:
     @pytest.mark.usefixtures("two_apps")
     def test_a_registered_second_app_is_accepted(self, session_client, workspace):
         response = session_client.patch(
-            PROPERTIES_URL.format(slug=workspace.slug), {"default_app": "wiki"}, format="json"
+            PROPERTIES_URL.format(slug=workspace.slug), {"default_app": "demo_app"}, format="json"
         )
 
         assert response.status_code == status.HTTP_200_OK
-        assert response.data["default_app"] == "wiki"
+        assert response.data["default_app"] == "demo_app"
 
     def test_setting_it_keeps_the_other_properties(self, session_client, workspace, create_user):
         url = PROPERTIES_URL.format(slug=workspace.slug)
@@ -171,7 +171,7 @@ class TestAppRailPreferences:
 
         assert session_client.get(url).data["app_rail:projects"] == {"is_pinned": True, "sort_order": 3}
 
-    @pytest.mark.parametrize("key", ["app_rail:wiki", "app_rail:", "app_rail", "projects", "anything_else"])
+    @pytest.mark.parametrize("key", ["app_rail:demo_app", "app_rail:", "app_rail", "projects", "anything_else"])
     def test_unknown_keys_are_ignored(self, session_client, workspace, key):
         url = PREFERENCES_URL.format(slug=workspace.slug)
 
@@ -188,13 +188,13 @@ class TestAppRailPreferences:
             url,
             [
                 {"key": "app_rail:projects", "is_pinned": True, "sort_order": 1},
-                {"key": "app_rail:wiki", "is_pinned": True, "sort_order": 0},
+                {"key": "app_rail:demo_app", "is_pinned": True, "sort_order": 0},
             ],
             format="json",
         )
 
         data = session_client.get(url).data
-        assert [key for key in data if key.startswith("app_rail:")] == ["app_rail:wiki", "app_rail:projects"]
+        assert [key for key in data if key.startswith("app_rail:")] == ["app_rail:demo_app", "app_rail:projects"]
 
     def test_it_is_personal(self, session_client, workspace):
         _, other_client = _member(workspace, 15)

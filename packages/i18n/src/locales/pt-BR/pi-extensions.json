@@ -16,11 +16,13 @@
       "projects": "Alternar para Projetos",
       "initiatives": "Alternar para Iniciativas",
       "lite": "Mudar para Minhas tarefas",
+      "wiki": "Alternar para Wiki",
       "approvals": "Ir para Aceitações"
     },
     "apps": {
       "initiatives": "Iniciativas",
       "lite": "Minhas tarefas",
+      "wiki": "Wiki",
       "approvals": "Aceitações"
     },
     "open_projects": "Abrir Projetos",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Minhas tarefas",
         "description": "Um app simples com os itens de trabalho de cada pessoa: o que fazer agora, o que espera e o que está atrasado."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Páginas que pertencem ao espaço de trabalho, com aninhamento, ao lado das páginas dos projetos de que você participa."
       },
       "approvals": {
         "title": "Aceitações",
@@ -1529,6 +1535,28 @@
     "uploading": "Enviando… {percent}%",
     "checking": "Verificando o arquivo… {percent}%",
     "finishing": "Finalizando…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nova página",
+    "new_subpage": "Nova subpágina",
+    "workspace_pages": "Páginas do espaço de trabalho",
+    "project_pages": "Páginas de projetos",
+    "archived": "Páginas arquivadas",
+    "expand": "Expandir {name}",
+    "collapse": "Recolher {name}",
+    "move": "Mover",
+    "move_description": "Escolha a página sob a qual ela ficará.",
+    "move_to_top": "Nível superior",
+    "empty_title": "Ainda não há páginas",
+    "empty_description": "As páginas do espaço de trabalho pertencem a todo o espaço, não a um projeto. Crie a primeira.",
+    "home_description": "Escolha uma página na barra lateral ou crie uma nova.",
+    "projects_empty": "Nenhuma página de projeto que você possa abrir.",
+    "more_pages": "Há mais páginas neste projeto: abra o projeto para ver todas.",
+    "archived_empty": "Nenhuma página arquivada.",
+    "create_failed": "Não foi possível criar a página.",
+    "move_failed": "Não foi possível mover a página. Ela não pode ficar sob si mesma nem sob suas próprias subpáginas, e o aninhamento tem limite de profundidade.",
+    "moved": "Página movida."
   },
   "approvals_app": {
     "sections": {

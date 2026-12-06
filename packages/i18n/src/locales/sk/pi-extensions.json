@@ -16,11 +16,13 @@
       "projects": "Prepnúť na Projekty",
       "initiatives": "Prepnúť na Iniciatívy",
       "lite": "Prepnúť na Moje úlohy",
+      "wiki": "Prepnúť na Wiki",
       "approvals": "Prepnúť na Akceptácie"
     },
     "apps": {
       "initiatives": "Iniciatívy",
       "lite": "Moje úlohy",
+      "wiki": "Wiki",
       "approvals": "Akceptácie"
     },
     "open_projects": "Otvoriť Projekty",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Moje úlohy",
         "description": "Jednoduchá aplikácia s vlastnými pracovnými položkami každého: čo robiť teraz, čo čaká a čo je po termíne."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Stránky, ktoré patria pracovnému priestoru, s vnáraním, vedľa stránok projektov, v ktorých pracujete."
       },
       "approvals": {
         "title": "Akceptácie",
@@ -1529,6 +1535,28 @@
     "uploading": "Nahrávanie… {percent}%",
     "checking": "Kontrola súboru… {percent}%",
     "finishing": "Dokončovanie…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nová stránka",
+    "new_subpage": "Nová podstránka",
+    "workspace_pages": "Stránky pracovného priestoru",
+    "project_pages": "Stránky projektov",
+    "archived": "Archivované stránky",
+    "expand": "Rozbaliť {name}",
+    "collapse": "Zbaliť {name}",
+    "move": "Presunúť",
+    "move_description": "Vyberte stránku, pod ktorú sa umiestni.",
+    "move_to_top": "Najvyššia úroveň",
+    "empty_title": "Zatiaľ žiadne stránky",
+    "empty_description": "Stránky pracovného priestoru patria celému priestoru, nie projektu. Vytvorte prvú.",
+    "home_description": "Vyberte stránku v bočnom paneli alebo vytvorte novú.",
+    "projects_empty": "Žiadne stránky projektov, ktoré môžete otvoriť.",
+    "more_pages": "V tomto projekte sú ďalšie stránky: otvorte projekt a uvidíte všetky.",
+    "archived_empty": "Žiadne archivované stránky.",
+    "create_failed": "Stránku sa nepodarilo vytvoriť.",
+    "move_failed": "Stránku sa nepodarilo presunúť. Nemôže byť pod sebou samou ani pod svojimi podstránkami a vnáranie má obmedzenú hĺbku.",
+    "moved": "Stránka bola presunutá."
   },
   "approvals_app": {
     "sections": {
