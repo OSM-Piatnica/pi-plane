@@ -342,6 +342,51 @@ person's workspace role.
   later). That is an `isEnabled` concern: the landing already handles a user whose root app is not
   enabled.
 
+## First-run hint and empty states (G5)
+
+### First-run hint
+
+A person who has two or more apps and has not seen the hint gets a small card at the bottom left,
+beside the rail: "Your apps are on the left", the names of their apps and the `G` + number shortcut,
+with a "Got it" button. `<AppRailHint>` is mounted in the workspace layout next to the outlet,
+inside `<AppRailLanding>`, so it follows the landing: a deep link or the landing redirect is decided
+first, the page opens, and only then does the hint appear. The hint never redirects or blocks.
+
+- **When.** `shouldShowAppRailHint`: the user is known, the rail is on screen (more than one
+  enabled app and not undocked) and the hint was not dismissed. With one app it never shows. The apps
+  named are the ones the person has enabled, hidden apps included.
+- **Accessibility.** The card is `role="status"` (`aria-live="polite"`) and is closed with a normal
+  button, so it is reachable by keyboard and announced when it appears. It does not take focus, and
+  the area around the card lets clicks through.
+- **Storage.** `localStorage` key `APP_RAIL_HINT_DISMISSED_<userId>`: per person and device, not
+  per workspace (the rail looks the same in every workspace, and a hint in each would nag).
+  No column was added: the profile and `WorkspaceUserProperties` would need a migration for a flag
+  that is only a convenience. A blocked or full storage is handled (`rail-hint.ts`): the hint shows
+  again on the next load. Existing users see it once after the update.
+
+### Empty states
+
+`<AppEmptyState title description action? withProjectsLink?>` (`components/app-rail/app-empty-state.tsx`)
+is the shared empty state of the apps other than Projects: what the page is for and why it is empty,
+and one next step, with "Open Projects" when the work to start from lives in the full Projects app.
+Initiatives lists keep the existing `EmptyStateDetailed` with its create buttons and gain "Open Projects".
+
+| Page                | Text                                              | Next step                            |
+| ------------------- | ------------------------------------------------- | ------------------------------------ |
+| My tasks home       | nothing assigned yet; everything else in Projects | Open Projects                        |
+| My tasks board      | the board sorts assigned items; none yet          | Open Projects                        |
+| My tasks detail     | work item missing or not visible                  | Back to My tasks, Open Projects      |
+| Initiatives list    | existing text                                     | New initiative / goal, Open Projects |
+| Initiatives roadmap | the roadmap needs initiatives with dates          | All initiatives                      |
+| Initiatives detail  | existing "not found"                              | All initiatives                      |
+
+The sections of My tasks home keep their one-line empty texts (they are parts of a page, not pages),
+and the Initiatives sidebar keeps its short note.
+
+**Approvals.** The Approvals app is built in C6 and not merged yet. When it lands, its empty pages
+should use `AppEmptyState` (with `withProjectsLink`), and its name is picked up by the hint from the
+registry without changes.
+
 ## Keyboard shortcuts
 
 App switching uses the key sequence `G` + digit, by position in the rail, for the first nine

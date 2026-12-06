@@ -10,6 +10,7 @@ import { useParams } from "next/navigation";
 import useSWR from "swr";
 import { Loader } from "@plane/blocks/skeleton";
 import { useTranslation } from "@plane/i18n";
+import { AppEmptyState } from "@/components/app-rail/app-empty-state";
 import { ContentWrapper } from "@/components/core/content-wrapper";
 import { LiteBoard } from "@/components/lite/board";
 import { LiteCalendarStrip } from "@/components/lite/calendar-strip";
@@ -48,6 +49,13 @@ function LiteBoardPage() {
       );
     return (
       <>
+        {boardIssues.length === 0 && (
+          <AppEmptyState
+            title={t("lite.board.empty.title")}
+            description={t("lite.board.empty.description")}
+            withProjectsLink
+          />
+        )}
         <LiteBoard workspaceSlug={slug} />
         {isBoardTruncated && (
           <p className="text-12 text-tertiary">{t("lite.board.truncated", { shown: boardIssues.length })}</p>

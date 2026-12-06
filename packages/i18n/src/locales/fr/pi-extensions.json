@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Initiatives",
       "lite": "Mes tâches"
+    },
+    "open_projects": "Ouvrir Projets",
+    "hint": {
+      "title": "Vos applications sont à gauche",
+      "description": "La barre de gauche permet de passer d’une application à l’autre de cet espace de travail : {apps}. Appuyez sur G, puis sur un chiffre, pour accéder à l’une d’elles.",
+      "dismiss": "Compris"
     }
   },
   "approve": "Approuver",
@@ -1014,6 +1020,10 @@
       "empty": "Aucun indicateur cible. Ajoutez-en un pour suivre un chiffre, comme le chiffre d’affaires, à côté de l’avancement du travail.",
       "list_tooltip": "{name} : {percentage} % du chemin vers la cible",
       "update_value": "Nouvelle valeur de {name}"
+    },
+    "roadmap_empty": {
+      "title": "Rien dans la feuille de route pour l’instant",
+      "description": "La feuille de route affiche les objectifs et les initiatives sur une chronologie. Créez-en une avec des dates pour la voir ici."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Affichage des {shown} premiers.",
       "empty": {
         "title": "Rien pour vous pour l’instant",
-        "description": "Les éléments de travail ouverts qui vous sont attribués apparaissent ici."
+        "description": "Rien ne vous est encore assigné. Les éléments de travail qui vous sont assignés apparaissent ici ; tout le reste se trouve dans Projets."
       },
       "sections": {
         "now": {
@@ -1262,11 +1272,17 @@
         "done": "Terminé"
       },
       "empty_column": "Rien ici",
+      "show_more": "Afficher {count} de plus",
+      "show_fewer": "Afficher moins",
       "done_hint": "{count, plural, one {Terminés le dernier # jour} many {Terminés les # derniers jours} other {Terminés les # derniers jours}}",
       "truncated": "Affichage des {shown} premiers éléments de travail.",
       "move_to": "Déplacer vers {column}",
       "no_state": "Ce projet n’a pas d’état pour « {column} ».",
-      "move_error": "Impossible de déplacer l’élément de travail."
+      "move_error": "Impossible de déplacer l’élément de travail.",
+      "empty": {
+        "title": "Votre tableau est vide",
+        "description": "Le tableau classe les éléments de travail qui vous sont assignés en À faire, En cours et Terminé. Trouvez du travail à prendre en charge dans Projets."
+      }
     },
     "quick_add": {
       "title": "Ajout rapide",
@@ -1310,7 +1326,8 @@
         "corrections_toast": "Corrections demandées.",
         "error": "La décision n'a pas pu être enregistrée.",
         "load_error": "La validation n'a pas pu être chargée."
-      }
+      },
+      "back": "Retour à Mes tâches"
     }
   },
   "workspace_default_apps": {

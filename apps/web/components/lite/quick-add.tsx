@@ -11,9 +11,11 @@ import { Select } from "@plane/blocks/select";
 import { setToast } from "@plane/blocks/toast";
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
+import { cn } from "@plane/utils";
 import type { TLiteBoardIssue, TPartialProject } from "@plane/types";
 import { getLiteErrorMessage } from "@/helpers/lite";
 import { LITE_BOARD_OPEN_GROUPS } from "@/helpers/lite-board";
+import { LITE_TOUCH_BUTTONS_CLASS, LITE_TOUCH_CLASS, LITE_TOUCH_FIELD_CLASS } from "@/helpers/lite-mobile";
 import { useLite } from "@/hooks/store/use-lite";
 import { useProject } from "@/hooks/store/use-project";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
@@ -108,9 +110,9 @@ export const LiteQuickAdd = observer(function LiteQuickAdd(props: Props) {
     <form
       onSubmit={(event) => void submit(event)}
       aria-label={t("lite.quick_add.title")}
-      className="flex flex-wrap items-end gap-2 rounded-lg border border-subtle bg-layer-1 p-2"
+      className="flex flex-col gap-3 rounded-lg border border-subtle bg-layer-1 p-2 md:flex-row md:flex-wrap md:items-end md:gap-2"
     >
-      <label className="flex min-w-48 flex-[2_1_14rem] flex-col gap-1 text-12 text-tertiary">
+      <label className="flex flex-col gap-1 text-12 text-tertiary md:min-w-48 md:flex-[2_1_14rem]">
         {t("lite.quick_add.name")}
         <input
           value={name}
@@ -118,10 +120,13 @@ export const LiteQuickAdd = observer(function LiteQuickAdd(props: Props) {
           placeholder={t("lite.quick_add.name_placeholder")}
           maxLength={255}
           required
-          className="h-8 rounded-md border border-subtle bg-surface-1 px-2 text-13 text-primary placeholder:text-placeholder focus:border-accent-strong focus:outline-none"
+          className={cn(
+            "h-8 min-w-0 rounded-md border border-subtle bg-surface-1 px-2 text-13 text-primary placeholder:text-placeholder focus:border-accent-strong focus:outline-none",
+            LITE_TOUCH_FIELD_CLASS
+          )}
         />
       </label>
-      <div className="flex min-w-36 flex-[1_1_10rem] flex-col gap-1 text-12 text-tertiary">
+      <div className="flex min-w-0 flex-col gap-1 text-12 text-tertiary md:min-w-36 md:flex-[1_1_10rem]">
         <span>{t("lite.quick_add.project")}</span>
         <Select<TPartialProject>
           getValues={() => projects}
@@ -133,21 +138,24 @@ export const LiteQuickAdd = observer(function LiteQuickAdd(props: Props) {
           pinSelected={false}
           contentSizing="anchor"
         >
-          <Select.Trigger<TPartialProject> variant="select-lg" className="w-full">
+          <Select.Trigger<TPartialProject> variant="select-lg" className={cn("w-full", LITE_TOUCH_CLASS)}>
             {(options) => <span className="min-w-0 grow truncate text-left">{options[0]?.name}</span>}
           </Select.Trigger>
         </Select>
       </div>
-      <label className="flex flex-[0_1_9rem] flex-col gap-1 text-12 text-tertiary">
+      <label className="flex flex-col gap-1 text-12 text-tertiary md:flex-[0_1_9rem]">
         {t("lite.quick_add.due_date")}
         <input
           type="date"
           value={dueDate}
           onChange={(event) => onDueDateChange(event.target.value)}
-          className="h-8 rounded-md border border-subtle bg-surface-1 px-2 text-13 text-primary focus:border-accent-strong focus:outline-none"
+          className={cn(
+            "h-8 min-w-0 rounded-md border border-subtle bg-surface-1 px-2 text-13 text-primary focus:border-accent-strong focus:outline-none",
+            LITE_TOUCH_FIELD_CLASS
+          )}
         />
       </label>
-      <div className="flex min-w-40 flex-[2_1_12rem] flex-col gap-1 text-12 text-tertiary">
+      <div className="flex min-w-0 flex-col gap-1 text-12 text-tertiary md:min-w-40 md:flex-[2_1_12rem]">
         <span>{t("lite.quick_add.after")}</span>
         <Select<TLiteBoardIssue | { id: string }>
           getValues={() => afterOptions}
@@ -158,21 +166,26 @@ export const LiteQuickAdd = observer(function LiteQuickAdd(props: Props) {
           pinSelected={false}
           contentSizing="anchor"
         >
-          <Select.Trigger<TLiteBoardIssue | { id: string }> variant="select-lg" className="w-full">
+          <Select.Trigger<TLiteBoardIssue | { id: string }>
+            variant="select-lg"
+            className={cn("w-full", LITE_TOUCH_CLASS)}
+          >
             {(options) => (
               <span className="min-w-0 grow truncate text-left">{options[0] ? afterLabel(options[0]) : null}</span>
             )}
           </Select.Trigger>
         </Select>
       </div>
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        stretch="auto"
-        label={t("lite.quick_add.submit")}
-        disabled={!name.trim() || isSubmitting}
-      />
+      <div className={cn("flex", LITE_TOUCH_BUTTONS_CLASS, "max-md:[&_button]:w-full")}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          stretch="auto"
+          label={t("lite.quick_add.submit")}
+          disabled={!name.trim() || isSubmitting}
+        />
+      </div>
     </form>
   );
 });

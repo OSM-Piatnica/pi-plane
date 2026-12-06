@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Initiativen",
       "lite": "Meine Aufgaben"
+    },
+    "open_projects": "Projekte öffnen",
+    "hint": {
+      "title": "Ihre Apps sind links",
+      "description": "Die Leiste links wechselt zwischen den Apps dieses Arbeitsbereichs: {apps}. Drücken Sie G und dann eine Zahl, um zu einer App zu springen.",
+      "dismiss": "Verstanden"
     }
   },
   "approve": "Genehmigen",
@@ -1014,6 +1020,10 @@
       "empty": "Keine Zielkennzahl. Fügen Sie eine hinzu, um neben dem Arbeitsfortschritt eine Größe wie den Umsatz zu verfolgen.",
       "list_tooltip": "{name}: {percentage} % des Weges zum Ziel",
       "update_value": "Neuer Wert für {name}"
+    },
+    "roadmap_empty": {
+      "title": "Noch nichts in der Roadmap",
+      "description": "Die Roadmap zeigt Ziele und Initiativen auf einer Zeitleiste. Erstellen Sie eine mit Terminen, damit sie hier erscheint."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Die ersten {shown} werden angezeigt.",
       "empty": {
         "title": "Im Moment nichts für Sie",
-        "description": "Hier erscheinen offene Arbeitselemente, die Ihnen zugewiesen sind."
+        "description": "Ihnen ist noch nichts zugewiesen. Ihnen zugewiesene Arbeitselemente erscheinen hier; alles andere finden Sie in Projekten."
       },
       "sections": {
         "now": {
@@ -1262,11 +1272,17 @@
         "done": "Erledigt"
       },
       "empty_column": "Hier ist nichts",
+      "show_more": "{count} weitere anzeigen",
+      "show_fewer": "Weniger anzeigen",
       "done_hint": "{count, plural, one {Erledigt am letzten # Tag} other {Erledigt in den letzten # Tagen}}",
       "truncated": "Die ersten {shown} Arbeitselemente werden angezeigt.",
       "move_to": "Nach {column} verschieben",
       "no_state": "Dieses Projekt hat keinen Status für „{column}“.",
-      "move_error": "Das Arbeitselement konnte nicht verschoben werden."
+      "move_error": "Das Arbeitselement konnte nicht verschoben werden.",
+      "empty": {
+        "title": "Ihr Board ist leer",
+        "description": "Das Board ordnet Ihnen zugewiesene Arbeitselemente in die Spalten Zu erledigen, In Arbeit und Erledigt. Arbeit zum Übernehmen finden Sie in Projekten."
+      }
     },
     "quick_add": {
       "title": "Schnell hinzufügen",
@@ -1310,7 +1326,8 @@
         "corrections_toast": "Korrekturen angefordert.",
         "error": "Die Entscheidung konnte nicht gespeichert werden.",
         "load_error": "Die Abnahme konnte nicht geladen werden."
-      }
+      },
+      "back": "Zurück zu Meine Aufgaben"
     }
   },
   "workspace_default_apps": {

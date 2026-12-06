@@ -4,9 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect, useRef } from "react";
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
+import { cn } from "@plane/utils";
 import { LITE_CORRECTION_COMMENT_MAX, validateLiteCorrectionComment } from "@/helpers/lite-detail";
+import { LITE_TOUCH_BUTTONS_CLASS, LITE_TOUCH_FIELD_CLASS } from "@/helpers/lite-mobile";
 
 type Props = {
   comment: string;
@@ -22,6 +25,14 @@ export function LiteCorrectionsForm(props: Props) {
   const { comment, onChange, isBusy, onSubmit, onCancel } = props;
   const { t } = useTranslation();
   const commentProblem = validateLiteCorrectionComment(comment);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // the form opens where the person tapped "Request corrections", which on a phone may be a screen away from the
+  // sticky bar: bring the field into view, above the on-screen keyboard
+  useEffect(() => {
+    textareaRef.current?.focus();
+    textareaRef.current?.scrollIntoView({ block: "center" });
+  }, []);
 
   return (
     <form
@@ -37,13 +48,22 @@ export function LiteCorrectionsForm(props: Props) {
       </label>
       <textarea
         id="lite-detail-corrections"
+        ref={textareaRef}
         value={comment}
         onChange={(event) => onChange(event.target.value)}
         rows={3}
         maxLength={LITE_CORRECTION_COMMENT_MAX}
-        className="w-full rounded-md border border-subtle bg-surface-1 p-2 text-13 text-primary"
+        className={cn(
+          "w-full scroll-my-24 rounded-md border border-subtle bg-surface-1 p-2 text-13 text-primary",
+          LITE_TOUCH_FIELD_CLASS
+        )}
       />
-      <div className="flex flex-wrap items-center gap-2">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-2 max-md:flex-col-reverse max-md:items-stretch",
+          LITE_TOUCH_BUTTONS_CLASS
+        )}
+      >
         <Button
           type="submit"
           variant="primary"

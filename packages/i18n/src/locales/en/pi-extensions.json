@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Initiatives",
       "lite": "My tasks"
+    },
+    "open_projects": "Open Projects",
+    "hint": {
+      "title": "Your apps are on the left",
+      "description": "The bar on the left switches between the apps of this workspace: {apps}. Press G, then a number, to jump to one.",
+      "dismiss": "Got it"
     }
   },
   "approve": "Approve",
@@ -1014,6 +1020,10 @@
       "empty": "No target metric. Add one to follow a figure such as revenue next to the work progress.",
       "list_tooltip": "{name}: {percentage}% of the way to the target",
       "update_value": "New value of {name}"
+    },
+    "roadmap_empty": {
+      "title": "Nothing on the roadmap yet",
+      "description": "The roadmap draws goals and initiatives on a timeline. Create one with dates to see it here."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Showing the first {shown}.",
       "empty": {
         "title": "Nothing for you right now",
-        "description": "Open work items assigned to you appear here."
+        "description": "Nothing is assigned to you yet. Work items assigned to you appear here; everything else is in Projects."
       },
       "sections": {
         "now": {
@@ -1262,11 +1272,17 @@
         "done": "Done"
       },
       "empty_column": "Nothing here",
+      "show_more": "Show {count} more",
+      "show_fewer": "Show fewer",
       "done_hint": "{count, plural, one {Completed in the last # day} other {Completed in the last # days}}",
       "truncated": "Showing the first {shown} work items.",
       "move_to": "Move to {column}",
       "no_state": "This project has no state for “{column}”.",
-      "move_error": "The work item could not be moved."
+      "move_error": "The work item could not be moved.",
+      "empty": {
+        "title": "Your board is empty",
+        "description": "The board sorts the work items assigned to you into To do, In progress and Done. Find work to take on in Projects."
+      }
     },
     "quick_add": {
       "title": "Quick add",
@@ -1310,7 +1326,8 @@
         "corrections_toast": "Corrections requested.",
         "error": "The decision could not be saved.",
         "load_error": "The acceptance could not be loaded."
-      }
+      },
+      "back": "Back to My tasks"
     }
   },
   "workspace_default_apps": {

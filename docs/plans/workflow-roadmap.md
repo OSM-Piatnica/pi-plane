@@ -43,6 +43,7 @@ Updated by every roadmap PR (see "Keeping this plan current" below). Steps not l
 | E2     | merged          | [#591](https://github.com/OSM-Piatnica/pi-plane/pull/591)                                                                                                                       | no migration, no new endpoint; board of work items assigned directly; quick add with one `blocked_by`; `docs/lite.md`                                                                                                    |
 | E3     | merged          | [#595](https://github.com/OSM-Piatnica/pi-plane/pull/595)                                                                                                                       | no migration, no new endpoint; page `/my-tasks/<KEY>-<n>`; reuses the detail's stores and editors; deviations: [#600](https://github.com/OSM-Piatnica/pi-plane/issues/600); `docs/lite.md`                               |
 | E4     | merged          | [#596](https://github.com/OSM-Piatnica/pi-plane/pull/596)                                                                                                                       | `0174` table of role defaults; between own default and last used; deviations: [#602](https://github.com/OSM-Piatnica/pi-plane/issues/602); `docs/app-rail.md`                                                            |
+| E5     | open            | [#614](https://github.com/OSM-Piatnica/pi-plane/pull/614)                                                                                                                       | no migration, no API change; phone layout below 768 px; deviations: [#618](https://github.com/OSM-Piatnica/pi-plane/issues/618); `docs/lite.md`                                                                          |
 | F1     | merged          | [#472](https://github.com/OSM-Piatnica/pi-plane/pull/472), [#477](https://github.com/OSM-Piatnica/pi-plane/pull/477)                                                            | `0159_initiatives`; `docs/initiatives.md`                                                                                                                                                                                |
 | F2     | merged          | [#545](https://github.com/OSM-Piatnica/pi-plane/pull/545)                                                                                                                       | no migration; Initiatives is the first available feature switch; Epic figure `epic_progress`; see F2                                                                                                                     |
 | F3     | merged          | [#561](https://github.com/OSM-Piatnica/pi-plane/pull/561)                                                                                                                       | no migration; `initiative_ids` on the project list; a goal in the filter means its initiatives' projects; see F3                                                                                                         |
@@ -50,6 +51,7 @@ Updated by every roadmap PR (see "Keeping this plan current" below). Steps not l
 | F5     | open            | [#597](https://github.com/OSM-Piatnica/pi-plane/pull/597)                                                                                                                       | `0175_initiative_target_metric`; metric on goals and initiatives, apart from work progress; deviations: [#601](https://github.com/OSM-Piatnica/pi-plane/issues/601); see F5                                              |
 | G1     | merged          | [#474](https://github.com/OSM-Piatnica/pi-plane/pull/474)                                                                                                                       | `docs/app-rail.md`                                                                                                                                                                                                       |
 | G2, G3 | merged          | [#480](https://github.com/OSM-Piatnica/pi-plane/pull/480)                                                                                                                       | `0161`; nothing visible until a second app or a feature is available; `docs/workspace-features.md`                                                                                                                       |
+| G5     | open            | [#615](https://github.com/OSM-Piatnica/pi-plane/pull/615)                                                                                                                       | no migration; hint kept in `localStorage` per person; `AppEmptyState`; Approvals left as a seam; deviations: [#619](https://github.com/OSM-Piatnica/pi-plane/issues/619); `docs/app-rail.md`                             |
 
 ### Keeping this plan current
 
@@ -405,15 +407,15 @@ Annotations are stored as database rows, not as XFDF blobs (the prototype's cano
 - Full-screen Layout / Artwork page: versions on the left, viewer in the middle, steps and comments on the right.
 
 **C8. SPEC-05 extensions (optional; each item needs explicit approval first). Size varies.**
-None of these is in the Studio prototype. Do not start any of them without a decision recorded in section 10.
+None of these is in the Studio prototype. Decision 12 (section 10, taken 2026-12-05) adopts the ones marked below, in three PRs; the others are not adopted and must not be started without a new decision.
 
-- Several files in one acceptance (a package per version).
-- A reason attached to each individual rejection, and the owner's "fixed / explained" answer shown to the approver on the next version.
-- "Wait for everyone" mode: corrections collected from all approvers before the version is sent back.
-- Approvers suggested from RACI (needs D2).
-- Delegation of a step to someone in the same department (needs D1).
-- Escalation after the due date; withdrawal of a version sent by mistake.
-- Notifications by RACI letter for acceptance events (needs D3).
+- Several files in one acceptance (a package per version). Not adopted.
+- A reason attached to each individual rejection, and the owner's "fixed / explained" answer shown to the approver on the next version. Adopted: C8b.
+- "Wait for everyone" mode: corrections collected from all approvers before the version is sent back. Not adopted.
+- Approvers suggested from RACI (needs D2). Adopted: C8a.
+- Delegation of a step to someone in the same department (needs D1). Adopted: C8a.
+- Escalation after the due date; withdrawal of a version sent by mistake. Adopted: escalation in C8c, withdrawal in C8b.
+- Notifications by RACI letter for acceptance events (needs D3). Adopted, but C5 already delivers them (departments hear acceptance events by role through D3), so C8c only checks for gaps.
 
 ## 5. Workstream D: RACI and scheduling (request 3)
 
@@ -580,6 +582,9 @@ Who gets it:
 
 **E5. Mobile layout pass for Lite. Size S.** Lite users are the likeliest to open a link from an email on a phone.
 
+- As built (no migration, no API change): below 768 px the sidebar stays behind the header button (the Lite work item address now always shows it); main actions are 44 px high; text fields use 16 px text; home rows put the due date under the name; board columns are stacked and render 8 cards before "Show more" (arrows move cards); the review decision is also in a bar fixed to the page bottom, hidden while a field has focus; quick add is one field per line. Decisions are in `helpers/lite-mobile.ts` with tests. Dialogs are propel's (already screen-wide on a phone) and unchanged. Not verified in a browser: widths 360, 390, 768, landscape, the on-screen keyboard, long words in all languages. Left out: `dvh` for the shell, hover-only strip names, the property rows' fixed label column. See `docs/lite.md`.
+- The deviations and the parts left out are tracked in [#618](https://github.com/OSM-Piatnica/pi-plane/issues/618).
+
 ## 7. Workstream F: initiatives and strategic goals (request 5)
 
 ### Design
@@ -678,6 +683,8 @@ Stickies stay under Projects and Home (they are personal notes, not a destinatio
 **G5. Onboarding and empty states. Size S.**
 
 - First-run hint that explains the rail; empty states in each app that say what it is for and link to the full Projects app.
+- As built: no migration. The hint is a card (`<AppRailHint>`) shown once to a person with two or more apps whose rail is on screen; the dismissal is in `localStorage` per person and device, not per workspace, because a per-person flag in the profile or `WorkspaceUserProperties` would need a column. Empty states: a shared `AppEmptyState` for My tasks (home, board, detail) and the Initiatives roadmap; the Initiatives list gains "Open Projects". Left out: the Approvals app (C6, not merged: see the seam in `docs/app-rail.md`), the per-section texts of My tasks home and the Initiatives sidebar note (unchanged). See `docs/app-rail.md`.
+- The deviations and the parts left out are tracked in [#619](https://github.com/OSM-Piatnica/pi-plane/issues/619).
 
 ## 9. Order and parallel work
 
@@ -714,7 +721,7 @@ Each has a default the plan assumes.
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | 1   | Does the acceptance module replace the PowerApps flow, or only start it and receive the result? (Asked in SPEC-05.)                                              | Replace; expose webhooks so Power Automate can react                                                                     | C1, C5           |
 | 2   | Who may request corrections, and is a comment required? (Studio has no accounts, so it does not say.)                                                            | The owner and any approver of a currently available step; needs a comment or at least one open annotation on the version | C1, C4           |
-| 12  | Which SPEC-05 extensions to adopt, if any (list in C8)?                                                                                                          | None                                                                                                                     | C8               |
+| 12  | Which SPEC-05 extensions to adopt, if any (list in C8)?                                                                                                          | Taken 2026-12-05: all but "several files" and "wait for everyone" (C8a, C8b, C8c)                                        | C8               |
 | 3   | Do people outside the organisation (agencies, printers) review files?                                                                                            | Not in the first version; members and guests only                                                                        | C, B permissions |
 | 4   | SharePoint access: app-only with `Sites.Selected`, or per-user delegated? Which site and who registers the app?                                                  | App-only; needs a test site and app registration before B1                                                               | B                |
 | 5   | Departments as user groups instead of the new `WorkspaceDepartment` of SPEC-02?                                                                                  | Taken: user groups with kind "department", no per-member field (#476)                                                    | D1, D2           |
