@@ -4,7 +4,7 @@ Pi-Plane keeps **documents**: files of a project or of a work item that have a h
 versions. They are what acceptance (workstream C of the [roadmap](plans/workflow-roadmap.md)) reviews. A document
 lives either in Pi-Plane's own object storage (the **native** store) or in a **SharePoint** document library.
 
-> **Status (B3): API only, no screens yet.** The native store works on every installation. The SharePoint store is
+> **Status (B3): API only; the only screen is the SharePoint attachments below (B5).** The native store works on every installation. The SharePoint store is
 > built against the SharePoint client of [SharePoint](sharepoint.md) and tested against a fake Microsoft Graph only.
 > **The SharePoint path is unverified until B1**: nobody has yet tried it on a real tenant, and in particular nobody
 > has checked that the browser may upload to and download from Microsoft directly (CORS). See
@@ -108,6 +108,53 @@ SharePoint client.
 - Access goes through Pi-Plane's permissions. SharePoint's own permissions are not applied to access through
   Pi-Plane (the app signs in as itself; see [SharePoint](sharepoint.md)).
 - Nothing deletes a document or a version yet.
+
+## SharePoint files as attachments
+
+Work items can hold SharePoint files next to ordinary attachments (roadmap B5). Two actions appear above the attachment
+list of a work item, and only when they can work: **Upload to SharePoint** and **Link SharePoint file**.
+
+- **When they appear.** SharePoint is set up and switched on, and the project's library (its own choice, or the
+  workspace default) is a SharePoint library. Otherwise nothing is added to the screen, the API answers
+  `sharepoint_unavailable` with the reason (`sharepoint_off`, `no_library`, `chosen`), and native attachments work exactly
+  as before. Admins and members of the project who may change the work item (work item edit rule) may use them.
+  **Guests may add native attachments as before but have neither action**: documents are not uploaded by guests, and
+  browsing the library is more than they were given.
+- **Upload.** The file goes to `{root folder}/{project folder}/{PROJECT}-{n}/{name}` in the library, through the
+  upload session of the document store and the browser uploader of C4 (SHA-256 included); the API then records the
+  document and attaches it. A name already in that folder is refused (`name_taken`): link the existing file instead.
+- **Link existing file.** Pick it in the library (folders from the library's root folder down; the picker never goes
+  above that folder) or paste its address. An address must be https on the library's own host and below the library's
+  address and root folder; the `AllItems.aspx?id=` form works, sharing links (`/:b:/...`) do not. The address is never
+  fetched: it becomes a path of the library's drive, and only that path is asked of Graph. Nothing is copied. The
+  file is recorded as version 1 with source `adopted`, and the checksum check records its SHA-256 later, as for any
+  adopted version. Files of a type attachments do not take, empty files, and files above the SharePoint size limit are
+  refused. A file already attached to the work item answers `already_attached`.
+- **In the list.** A SharePoint attachment shows a SharePoint badge with the version, name, size, author and date.
+  The menu has Preview (PDFs and images, in the viewer of C2), Download (through the store: exactly the recorded
+  version), **Open in SharePoint** (the file's `webUrl`) and **Take over changes from SharePoint** (adopt: records
+  the file as it is now as a new version). PDFs open in the annotated viewer of C3; remarks belong to the version, are
+  taken on the latest version (which the attachment always shows) and an older version's remarks stay with that
+  version in the document store (acceptance screens), not in the attachment view. A version whose checksum does not
+  match is badged red and its download is refused (`checksum_mismatch`, or `?accept_mismatch=true`).
+- **Removing.** Deleting the attachment removes the attachment row only. The document, its versions and the file in
+  SharePoint stay (nothing in the document store deletes yet). Linking the same file again reuses the document.
+- **When the file changes in SharePoint.** Edited: the attachment keeps showing the recorded version until someone
+  takes the change over. Renamed or moved inside the drive: the item ID follows, so download and viewing keep
+  working, but the stored name and `web_url` are as recorded (stale). Deleted (or version trimmed): download answers
+  `file_missing` (404); the row stays so that a person can remove it. If SharePoint is switched off: `not_configured`.
+- **Counts and activity.** The attachment row is counted in `attachment_count` and logged as "created an attachment" /
+  "deleted the attachment" like a native one (the activity names the file).
+- **API.** Under `/api/workspaces/<slug>/projects/<id>/issues/<issue id>/document-attachments/`: `GET target/`,
+  `GET browse/?path=`, `POST link/` (`{"path"}` or `{"url"}`), and `POST ` with `{"upload_token", "sha256"}` to finish an
+  upload begun with `documents/uploads/` and `"provider": "sharepoint"` (which refuses rather than store the file in
+  Pi-Plane). The attachment list (`assets/v2/.../attachments/` and `issue-attachments/`) returns both kinds with
+  `source`, `document_id`, `document_version`, `web_url` and `checksum_status`. The public API leaves them out.
+- **How it is stored.** No new table: a `FileAsset` (`ISSUE_ATTACHMENT`, `is_uploaded`, empty `asset`) with
+  `external_source = "pi_plane_document"` and `external_id` = the document's ID. Code: `utils/document_store/attachments.py`,
+  `app/views/issue/document_attachment.py`; web: `apps/web/components/issues/attachment/sharepoint/`.
+- **Unverified (B1).** All Graph calls (folder listing included) are tested against a fake Graph only, and nobody has
+  checked that the browser may fetch the file from SharePoint's download address for the viewer (CORS).
 
 ## What B1 must confirm
 
