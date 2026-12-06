@@ -150,10 +150,12 @@ type TVersionsSectionProps = {
   getSource: (row: TApprovalVersionRow) => TDocumentSource | undefined;
   onSelect: (number: number | undefined) => void;
   onOpen: (number: number) => void;
+  withdrawableNumber?: number;
+  onWithdraw?: (number: number) => Promise<void>;
 };
 
 export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
-  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen } = props;
+  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
   const { t } = useTranslation();
   if (rows.length === 0) return null;
   return (
@@ -165,6 +167,8 @@ export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
         getSource={getSource}
         onSelect={(number) => onSelect(number === latestNumber ? undefined : number)}
         onOpen={onOpen}
+        withdrawableNumber={withdrawableNumber}
+        onWithdraw={onWithdraw}
       />
     </div>
   );

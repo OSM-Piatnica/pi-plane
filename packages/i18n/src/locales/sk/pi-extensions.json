@@ -1370,7 +1370,8 @@
       "approved": "Schválená",
       "corrections": "Vyžiadané úpravy",
       "in_approval": "V schvaľovaní",
-      "older": "Staršia verzia"
+      "older": "Staršia verzia",
+      "withdrawn": "Stiahnutá"
     },
     "status": {
       "preparation": "Príprava",
@@ -1465,7 +1466,9 @@
       "approved": "Verzia {number} je schválená.",
       "corrections_requested": "{actor} vyžiadal(a) úpravy verzie {number}.",
       "workflow_changed": "{actor} zmenil(a) workflow.",
-      "approvals_reset": "Schválenia verzie {number} boli vynulované."
+      "approvals_reset": "Schválenia verzie {number} boli vynulované.",
+      "version_withdrawn": "{actor} stiahol(-la) verziu {number}.",
+      "corrections_answered": "{actor} odpovedal(a) na opravy predchádzajúcej verzie (odpovedí: {count}), pozri verziu {number}."
     },
     "toasts": {
       "approved": "Schválené.",
@@ -1476,7 +1479,11 @@
       "version_failed": "Súbor bol nahraný, ale nepodarilo sa ho odoslať na schválenie.",
       "workflow_saved": "Workflow uložené.",
       "workflow_saved_reset": "Workflow uložené. Schválenia verzie {number} boli vynulované.",
-      "workflow_failed": "Workflow sa nepodarilo uložiť."
+      "workflow_failed": "Workflow sa nepodarilo uložiť.",
+      "withdrawn": "Verzia bola stiahnutá.",
+      "withdraw_failed": "Verziu sa nepodarilo stiahnuť.",
+      "answers_saved": "Odpovede boli odoslané.",
+      "answers_failed": "Odpovede sa nepodarilo odoslať."
     },
     "bar": {
       "progress": "v{version} · schválené {approved}/{total}",
@@ -1521,7 +1528,30 @@
       "not_configured": "Úložisko dokumentov nie je dostupné.",
       "throttled": "Úložisko je vyťažené. Skúste to o chvíľu znova.",
       "upload_unsupported": "Toto úložisko neprijíma nahrávanie z prehliadača.",
-      "upload_failed": "Súbor sa nepodarilo odoslať do úložiska."
+      "upload_failed": "Súbor sa nepodarilo odoslať do úložiska.",
+      "version_decided": "O tejto verzii už niekto rozhodol, preto ju nemožno stiahnuť.",
+      "request_not_current": "Odpovede sa zadávajú pri verzii, ktorá nasleduje po opravovanej.",
+      "explanation_required": "Vysvetlite, prečo položka zostala bez zmeny.",
+      "answer_too_long": "Odpoveď je príliš dlhá."
+    },
+    "withdraw": {
+      "action": "Stiahnuť",
+      "title": "Stiahnuť verziu {number}?",
+      "description": "Verzia zostane v histórii ako stiahnutá a schválenie sa vráti k predchádzajúcej verzii. Schvaľovatelia, ktorí boli oslovení, budú informovaní.",
+      "confirm": "Stiahnuť verziu"
+    },
+    "reasons": {
+      "title": "Opravy verzie {number}",
+      "reason": "Dôvod",
+      "remark": "Poznámka, strana {page}",
+      "fixed": "Opravené",
+      "explained": "Vysvetlené",
+      "waiting": "Zatiaľ bez odpovede",
+      "answer": "Odpovedať na opravy",
+      "dialog_title": "Odpoveď na opravy",
+      "dialog_description": "Pri každej položke uveďte, že je v tejto verzii opravená, alebo vysvetlite, prečo zostala bez zmeny. Schvaľovatelia uvidia vaše odpovede vedľa verzie.",
+      "text_placeholder": "Krátka poznámka",
+      "save": "Odoslať odpovede"
     }
   },
   "document_upload": {

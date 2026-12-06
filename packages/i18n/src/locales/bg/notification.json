@@ -104,7 +104,9 @@
       "approval_step_unlocked": "направи достъпен вашия етап на одобрение <value/>",
       "approval_step_approved": "одобри етапа <value/>",
       "approval_corrections_requested": "поиска корекции към версия <value/>",
-      "approval_approved": "одобри версия <value/>"
+      "approval_approved": "одобри версия <value/>",
+      "approval_corrections_answered": "отговори на корекциите, вижте версия <value/>",
+      "approval_version_withdrawn": "оттегли версия <value/>"
     },
     "access_request": {
       "approved": "одобри заявката ви за достъп до <value/>",

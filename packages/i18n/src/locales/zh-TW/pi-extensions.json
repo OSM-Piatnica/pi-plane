@@ -1370,7 +1370,8 @@
       "approved": "已核准",
       "corrections": "已要求修改",
       "in_approval": "核准中",
-      "older": "舊版本"
+      "older": "舊版本",
+      "withdrawn": "已撤回"
     },
     "status": {
       "preparation": "準備中",
@@ -1465,7 +1466,9 @@
       "approved": "版本 {number} 已核准。",
       "corrections_requested": "{actor} 要求修改版本 {number}。",
       "workflow_changed": "{actor} 變更了工作流程。",
-      "approvals_reset": "版本 {number} 的核准已重設。"
+      "approvals_reset": "版本 {number} 的核准已重設。",
+      "version_withdrawn": "{actor} 撤回了版本 {number}。",
+      "corrections_answered": "{actor} 回覆了上一版本的修改意見（{count} 則），請查看版本 {number}。"
     },
     "toasts": {
       "approved": "已核准。",
@@ -1476,7 +1479,11 @@
       "version_failed": "檔案已上傳，但無法送交核准。",
       "workflow_saved": "工作流程已儲存。",
       "workflow_saved_reset": "工作流程已儲存。版本 {number} 的核准已重設。",
-      "workflow_failed": "無法儲存工作流程。"
+      "workflow_failed": "無法儲存工作流程。",
+      "withdrawn": "版本已撤回。",
+      "withdraw_failed": "無法撤回此版本。",
+      "answers_saved": "回覆已傳送。",
+      "answers_failed": "無法傳送回覆。"
     },
     "bar": {
       "progress": "v{version} · 已核准 {approved}/{total}",
@@ -1521,7 +1528,30 @@
       "not_configured": "文件儲存庫無法使用。",
       "throttled": "儲存空間忙碌中。請稍後重試。",
       "upload_unsupported": "此儲存空間不支援從瀏覽器上傳。",
-      "upload_failed": "無法將檔案傳送到儲存空間。"
+      "upload_failed": "無法將檔案傳送到儲存空間。",
+      "version_decided": "已有人對此版本作出決定，因此無法撤回。",
+      "request_not_current": "回覆應在被修改版本的下一個版本上提交。",
+      "explanation_required": "請說明此項為何維持原樣。",
+      "answer_too_long": "回覆過長。"
+    },
+    "withdraw": {
+      "action": "撤回",
+      "title": "撤回版本 {number}？",
+      "description": "此版本會以已撤回的狀態保留在歷史記錄中，核准會回到上一個版本。已收到通知的核准者會被告知此次撤回。",
+      "confirm": "撤回版本"
+    },
+    "reasons": {
+      "title": "版本 {number} 的修改意見",
+      "reason": "原因",
+      "remark": "備註，第 {page} 頁",
+      "fixed": "已修改",
+      "explained": "已說明",
+      "waiting": "尚無回覆",
+      "answer": "回覆修改意見",
+      "dialog_title": "回覆修改意見",
+      "dialog_description": "請針對每一項說明已在此版本中修改，或解釋為何維持原樣。核准者會在版本旁看到您的回覆。",
+      "text_placeholder": "簡短備註",
+      "save": "傳送回覆"
     }
   },
   "document_upload": {

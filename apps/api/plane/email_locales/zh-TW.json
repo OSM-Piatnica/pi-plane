@@ -184,6 +184,8 @@
     "step_unlocked": "您的核准步驟 <strong>{step}</strong> 現已可用(版本 {version})。",
     "step_approved": "<strong>{actor}</strong> 核准了版本 {version} 的步驟 <strong>{step}</strong>。",
     "corrections_requested": "<strong>{actor}</strong> 要求修改版本 {version}。",
-    "approved": "<strong>{actor}</strong> 核准了版本 {version}:所有步驟均已核准。"
+    "approved": "<strong>{actor}</strong> 核准了版本 {version}:所有步驟均已核准。",
+    "corrections_answered": "<strong>{actor}</strong> 回覆了上一版本的修改意見（{answered} 則）：請查看版本 {version}。",
+    "version_withdrawn": "<strong>{actor}</strong> 撤回了版本 {version}。"
   }
 }

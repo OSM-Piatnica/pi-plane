@@ -1370,7 +1370,8 @@
       "approved": "승인됨",
       "corrections": "수정 요청됨",
       "in_approval": "승인 중",
-      "older": "이전 버전"
+      "older": "이전 버전",
+      "withdrawn": "철회됨"
     },
     "status": {
       "preparation": "준비 중",
@@ -1465,7 +1466,9 @@
       "approved": "버전 {number}이(가) 승인되었습니다.",
       "corrections_requested": "{actor}님이 버전 {number}에 대한 수정을 요청했습니다.",
       "workflow_changed": "{actor}님이 워크플로를 변경했습니다.",
-      "approvals_reset": "버전 {number}의 승인이 초기화되었습니다."
+      "approvals_reset": "버전 {number}의 승인이 초기화되었습니다.",
+      "version_withdrawn": "{actor}님이 버전 {number}을(를) 철회했습니다.",
+      "corrections_answered": "{actor}님이 이전 버전의 수정 요청에 답변했습니다({count}건). 버전 {number}을(를) 확인하십시오."
     },
     "toasts": {
       "approved": "승인되었습니다.",
@@ -1476,7 +1479,11 @@
       "version_failed": "파일은 업로드되었지만 승인을 위해 전송하지 못했습니다.",
       "workflow_saved": "워크플로를 저장했습니다.",
       "workflow_saved_reset": "워크플로를 저장했습니다. 버전 {number}의 승인이 초기화되었습니다.",
-      "workflow_failed": "워크플로를 저장하지 못했습니다."
+      "workflow_failed": "워크플로를 저장하지 못했습니다.",
+      "withdrawn": "버전을 철회했습니다.",
+      "withdraw_failed": "버전을 철회할 수 없습니다.",
+      "answers_saved": "답변을 보냈습니다.",
+      "answers_failed": "답변을 보낼 수 없습니다."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 승인됨",
@@ -1521,7 +1528,30 @@
       "not_configured": "문서 저장소를 사용할 수 없습니다.",
       "throttled": "스토리지가 사용 중입니다. 잠시 후 다시 시도하세요.",
       "upload_unsupported": "이 스토리지는 브라우저에서 업로드를 받을 수 없습니다.",
-      "upload_failed": "파일을 스토리지로 보내지 못했습니다."
+      "upload_failed": "파일을 스토리지로 보내지 못했습니다.",
+      "version_decided": "이미 이 버전에 대한 결정이 내려져 철회할 수 없습니다.",
+      "request_not_current": "답변은 수정 요청을 받은 버전의 다음 버전에서 합니다.",
+      "explanation_required": "해당 항목을 그대로 둔 이유를 설명해 주십시오.",
+      "answer_too_long": "답변이 너무 깁니다."
+    },
+    "withdraw": {
+      "action": "철회",
+      "title": "버전 {number}을(를) 철회하시겠습니까?",
+      "description": "이 버전은 철회된 상태로 기록에 남고, 승인은 이전 버전으로 돌아갑니다. 이미 알림을 받은 승인자에게 철회 사실이 알려집니다.",
+      "confirm": "버전 철회"
+    },
+    "reasons": {
+      "title": "버전 {number}에 대한 수정 요청",
+      "reason": "사유",
+      "remark": "의견, {page}페이지",
+      "fixed": "수정됨",
+      "explained": "설명됨",
+      "waiting": "아직 답변 없음",
+      "answer": "수정 요청에 답변",
+      "dialog_title": "수정 요청에 답변하기",
+      "dialog_description": "각 항목에 대해 이 버전에서 수정했는지, 또는 그대로 둔 이유를 설명해 주십시오. 승인자는 버전 옆에서 답변을 볼 수 있습니다.",
+      "text_placeholder": "짧은 메모",
+      "save": "답변 보내기"
     }
   },
   "document_upload": {

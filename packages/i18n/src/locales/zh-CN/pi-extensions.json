@@ -1370,7 +1370,8 @@
       "approved": "已批准",
       "corrections": "已请求修改",
       "in_approval": "审批中",
-      "older": "旧版本"
+      "older": "旧版本",
+      "withdrawn": "已撤回"
     },
     "status": {
       "preparation": "准备中",
@@ -1465,7 +1466,9 @@
       "approved": "版本 {number} 已批准。",
       "corrections_requested": "{actor} 请求修改版本 {number}。",
       "workflow_changed": "{actor} 更改了工作流。",
-      "approvals_reset": "版本 {number} 的审批已重置。"
+      "approvals_reset": "版本 {number} 的审批已重置。",
+      "version_withdrawn": "{actor} 撤回了版本 {number}。",
+      "corrections_answered": "{actor} 回复了上一版本的修改意见（{count} 条），请查看版本 {number}。"
     },
     "toasts": {
       "approved": "已批准。",
@@ -1476,7 +1479,11 @@
       "version_failed": "文件已上传，但无法发送审批。",
       "workflow_saved": "工作流已保存。",
       "workflow_saved_reset": "工作流已保存。版本 {number} 的审批已重置。",
-      "workflow_failed": "无法保存工作流。"
+      "workflow_failed": "无法保存工作流。",
+      "withdrawn": "版本已撤回。",
+      "withdraw_failed": "无法撤回该版本。",
+      "answers_saved": "回复已发送。",
+      "answers_failed": "无法发送回复。"
     },
     "bar": {
       "progress": "v{version} · 已批准 {approved}/{total}",
@@ -1521,7 +1528,30 @@
       "not_configured": "文档存储不可用。",
       "throttled": "存储正忙。请稍后重试。",
       "upload_unsupported": "此存储不支持从浏览器上传。",
-      "upload_failed": "无法将文件发送到存储。"
+      "upload_failed": "无法将文件发送到存储。",
+      "version_decided": "已有人对该版本作出决定，因此无法撤回。",
+      "request_not_current": "回复应在被修改版本的下一个版本上提交。",
+      "explanation_required": "请说明该项为何保持原样。",
+      "answer_too_long": "回复过长。"
+    },
+    "withdraw": {
+      "action": "撤回",
+      "title": "撤回版本 {number}？",
+      "description": "该版本将作为已撤回保留在历史记录中，审批会回到上一个版本。已收到通知的审批人会被告知此次撤回。",
+      "confirm": "撤回版本"
+    },
+    "reasons": {
+      "title": "版本 {number} 的修改意见",
+      "reason": "原因",
+      "remark": "批注，第 {page} 页",
+      "fixed": "已修改",
+      "explained": "已说明",
+      "waiting": "尚无回复",
+      "answer": "回复修改意见",
+      "dialog_title": "回复修改意见",
+      "dialog_description": "请对每一项说明已在此版本中修改，或解释为何保持原样。审批人会在版本旁看到您的回复。",
+      "text_placeholder": "简短备注",
+      "save": "发送回复"
     }
   },
   "document_upload": {

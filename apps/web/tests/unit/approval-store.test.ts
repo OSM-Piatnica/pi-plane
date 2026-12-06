@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it, vi } from "vitest";
-import type { TApproval, TApprovalVersionDetail } from "@plane/types";
+import type { TApproval, TApprovalCorrectionRequest, TApprovalVersionDetail } from "@plane/types";
 import { ApprovalStore } from "../../store/approval.store";
 
 const approval = (extra: Partial<TApproval> = {}): TApproval => ({
@@ -20,6 +20,7 @@ const approval = (extra: Partial<TApproval> = {}): TApproval => ({
   my_available_step_ids: [],
   can_configure: true,
   can_request_corrections: true,
+  can_withdraw_version: false,
   ...extra,
 });
 
@@ -33,6 +34,8 @@ const makeStore = () => {
     approveStep: vi.fn(async () => approval({ status: "approved" })),
     requestCorrections: vi.fn(async () => approval({ status: "corrections_requested" })),
     listEvents: vi.fn(async () => []),
+    withdrawVersion: vi.fn(async () => approval({ status: "preparation", current_version: null })),
+    answerCorrections: vi.fn(async () => ({ id: "r1" }) as TApprovalCorrectionRequest),
   };
   return { store: new ApprovalStore(service), service };
 };
@@ -100,5 +103,30 @@ describe("ApprovalStore", () => {
     service.approveStep.mockRejectedValueOnce({ error_code: "step_not_available" });
     await expect(store.approveStep("w", "p", "i1", "s1")).rejects.toMatchObject({ error_code: "step_not_available" });
     expect(store.getApproval("i1")?.status).toBe("in_approval");
+  });
+
+  it("takes the withdrawn version out of the acceptance and drops what was fetched about its versions", async () => {
+    const { store, service } = makeStore();
+    await store.fetchApproval("w", "p", "i1");
+    await store.fetchVersions("w", "p", "i1");
+
+    await store.withdrawVersion("w", "p", "i1", 1);
+
+    expect(service.withdrawVersion).toHaveBeenCalledWith("w", "p", "i1", 1);
+    expect(store.getApproval("i1")?.status).toBe("preparation");
+    expect(store.getApproval("i1")?.current_version).toBeNull();
+    expect(store.getVersions("i1")).toBeUndefined();
+  });
+
+  it("drops the versions and the history after answers, so they are read again", async () => {
+    const { store, service } = makeStore();
+    await store.fetchVersionDetail("w", "p", "i1", 2);
+    await store.fetchEvents("w", "p", "i1");
+
+    await store.answerCorrections("w", "p", "i1", "r1", [{ outcome: "fixed" }]);
+
+    expect(service.answerCorrections).toHaveBeenCalledWith("w", "p", "i1", "r1", [{ outcome: "fixed" }]);
+    expect(store.getVersionDetail("i1", 2)).toBeUndefined();
+    expect(store.getEvents("i1")).toBeUndefined();
   });
 });
