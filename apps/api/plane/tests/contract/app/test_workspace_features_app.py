@@ -38,7 +38,8 @@ def _client(workspace, role):
 
 @pytest.fixture
 def demo_feature_available(monkeypatch):
-    for key in workspace_features.WORKSPACE_FEATURES:
+    # every real feature stops being available, and the made-up one is added as the only available feature
+    for key in [*workspace_features.WORKSPACE_FEATURES, "demo_feature"]:
         monkeypatch.setitem(workspace_features.WORKSPACE_FEATURES, key, key == "demo_feature")
 
 
@@ -183,7 +184,7 @@ class TestWorkspaceFeatureSwitches:
 
     def test_one_wrong_entry_saves_nothing(self, session_client, workspace):
         response = session_client.patch(
-            URL.format(slug=workspace.slug), {"initiatives": True, "unknown_feature": True}, format="json"
+            URL.format(slug=workspace.slug), {"demo_feature": True, "unknown_feature": True}, format="json"
         )
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
