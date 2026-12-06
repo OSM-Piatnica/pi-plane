@@ -4,10 +4,11 @@ The app rail is the narrow vertical bar on the left edge of a workspace. Each it
 "app": a part of Pi-Plane with its own routes and its own contextual sidebar. The rail is
 built from a registry, so adding an app means registering it rather than editing the shell.
 
-The registry holds three apps, in this order: **Projects**, **My tasks** (Lite, E1,
-[`lite.md`](./lite.md)) and **Initiatives** (F2, [`initiatives.md`](./initiatives.md)).
+The registry holds four apps, in this order: **Projects**, **My tasks** (Lite, E1,
+[`lite.md`](./lite.md)), **Initiatives** (F2, [`initiatives.md`](./initiatives.md)) and **Wiki** (G4,
+[`wiki.md`](./wiki.md)).
 My tasks is enabled for every member, guests included, once a workspace admin switches the `lite`
-feature on; Initiatives for workspace admins and members once its feature is on. Until then
+feature on; Initiatives and Wiki for workspace admins and members once their features are on. Until then
 Projects is the only app: there is nothing to switch
 between, so the rail is not shown and the shell looks exactly as it did before the registry.
 
@@ -229,7 +230,7 @@ dialog and the landing appear for that user.
 ## A user's preferences
 
 All of this exists only for a user with more than one enabled app, which today means My tasks is
-switched on, or Initiatives is and the user is a workspace admin or member.
+switched on, or Initiatives or Wiki is and the user is a workspace admin or member.
 
 ### Order and hidden apps
 
