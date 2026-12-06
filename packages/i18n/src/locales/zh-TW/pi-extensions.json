@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "切換至專案",
       "initiatives": "切換至舉措",
-      "lite": "切換到我的任務"
+      "lite": "切換到我的任務",
+      "approvals": "切換至驗收"
     },
     "apps": {
       "initiatives": "舉措",
-      "lite": "我的任務"
+      "lite": "我的任務",
+      "approvals": "驗收"
     },
     "open_projects": "開啟專案",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "我的任務",
         "description": "一個簡單的應用程式，顯示每個人自己的工作事項：現在要做什麼、在等什麼、什麼已逾期。"
+      },
+      "approvals": {
+        "title": "驗收",
+        "description": "集中呈現所有驗收的應用程式：卡片、清單與依階段劃分的看板，以及用於審閱檔案的全螢幕頁面。"
       }
     }
   },
@@ -1523,5 +1529,102 @@
     "uploading": "上傳中…{percent}%",
     "checking": "正在檢查檔案…{percent}%",
     "finishing": "即將完成…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "等待我核准",
+      "owned": "我負責的",
+      "all": "全部"
+    },
+    "views": {
+      "label": "檢視",
+      "cards": "卡片",
+      "board": "看板",
+      "list": "清單"
+    },
+    "stages": {
+      "preparation": "準備中",
+      "in_approval": "核准中",
+      "corrections_requested": "已要求修改",
+      "approved": "已核准"
+    },
+    "table": {
+      "name": "工作項目",
+      "stage": "階段",
+      "version": "版本",
+      "steps": "步驟",
+      "due_date": "截止日期",
+      "owner": "負責人"
+    },
+    "csv": {
+      "key": "鍵",
+      "name": "名稱",
+      "stage": "階段",
+      "version": "版本",
+      "steps": "已核准步驟",
+      "due_date": "截止日期",
+      "owner": "負責人",
+      "approvers_now": "等待核准者"
+    },
+    "search_label": "搜尋驗收",
+    "search_placeholder": "依名稱或鍵搜尋",
+    "refresh": "重新整理",
+    "load_error": "無法載入驗收。",
+    "load_more": "載入更多",
+    "shown": "顯示 {shown} / {total}",
+    "board_partial": "看板顯示目前已載入的驗收。載入更多以查看其餘內容。",
+    "card": {
+      "version": "版本 {number}",
+      "no_version": "尚無版本",
+      "steps": "已核准 {approved} / {total} 個步驟",
+      "waiting_for_you": "等待您處理",
+      "no_owner": "無負責人",
+      "no_due_date": "無截止日期"
+    },
+    "filters": {
+      "button": "篩選",
+      "button_active": "篩選（{count}）",
+      "clear": "清除篩選",
+      "stage": "階段",
+      "all_stages": "所有階段",
+      "project": "專案",
+      "all_projects": "所有專案",
+      "owner": "負責人",
+      "approver": "核准者",
+      "anyone": "任何人",
+      "due_from": "截止日期起",
+      "due_to": "截止日期止",
+      "overdue": "僅顯示已逾期",
+      "sort": "排序方式",
+      "order": {
+        "due": "截止日期",
+        "-updated": "最近更新",
+        "name": "名稱"
+      }
+    },
+    "empty": {
+      "title_waiting": "沒有等待您核准的項目",
+      "description_waiting": "需要您決定的驗收會顯示在這裡。",
+      "title_owned": "您沒有負責的驗收",
+      "description_owned": "您負責的工作項目的驗收會顯示在這裡。",
+      "title_all": "尚無驗收",
+      "description_all": "在工作項目中將檔案送交驗收後，驗收會顯示在這裡。",
+      "filtered_title": "沒有符合的驗收",
+      "filtered_description": "變更或清除篩選條件以查看更多。"
+    },
+    "export": {
+      "button": "匯出 CSV",
+      "title": "匯出不完整",
+      "capped": "檔案僅包含前 {limit} 個驗收。",
+      "failed": "匯出失敗。請再試一次。"
+    },
+    "detail": {
+      "title": "驗收",
+      "back": "返回驗收",
+      "viewer": "檔案檢視器",
+      "no_version": "此驗收尚無版本。",
+      "unavailable_title": "驗收無法使用",
+      "unavailable_description": "無法載入該驗收。"
+    }
   }
 }

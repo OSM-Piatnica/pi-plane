@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Comută la Proiecte",
       "initiatives": "Comută la Inițiative",
-      "lite": "Comutați la Sarcinile mele"
+      "lite": "Comutați la Sarcinile mele",
+      "approvals": "Treci la Acceptări"
     },
     "apps": {
       "initiatives": "Inițiative",
-      "lite": "Sarcinile mele"
+      "lite": "Sarcinile mele",
+      "approvals": "Acceptări"
     },
     "open_projects": "Deschide Proiecte",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Sarcinile mele",
         "description": "O aplicație simplă cu activitățile fiecărei persoane: ce este de făcut acum, ce așteaptă și ce a depășit termenul."
+      },
+      "approvals": {
+        "title": "Acceptări",
+        "description": "O aplicație cu toate acceptările într-un singur loc: carduri, o listă și o tablă pe etape, plus o pagină pe tot ecranul pentru revizuirea unui fișier."
       }
     }
   },
@@ -1523,5 +1529,102 @@
     "uploading": "Se încarcă… {percent}%",
     "checking": "Se verifică fișierul… {percent}%",
     "finishing": "Se finalizează…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Așteaptă aprobarea mea",
+      "owned": "Ale mele",
+      "all": "Toate"
+    },
+    "views": {
+      "label": "Vizualizare",
+      "cards": "Carduri",
+      "board": "Tablă",
+      "list": "Listă"
+    },
+    "stages": {
+      "preparation": "Pregătire",
+      "in_approval": "În aprobare",
+      "corrections_requested": "Corecturi solicitate",
+      "approved": "Aprobată"
+    },
+    "table": {
+      "name": "Element de lucru",
+      "stage": "Etapă",
+      "version": "Versiune",
+      "steps": "Pași",
+      "due_date": "Termen",
+      "owner": "Proprietar"
+    },
+    "csv": {
+      "key": "Cheie",
+      "name": "Nume",
+      "stage": "Etapă",
+      "version": "Versiune",
+      "steps": "Pași aprobați",
+      "due_date": "Termen",
+      "owner": "Proprietar",
+      "approvers_now": "Așteaptă după"
+    },
+    "search_label": "Caută acceptări",
+    "search_placeholder": "Caută după nume sau cheie",
+    "refresh": "Reîmprospătează",
+    "load_error": "Acceptările nu au putut fi încărcate.",
+    "load_more": "Încarcă mai multe",
+    "shown": "Se afișează {shown} din {total}",
+    "board_partial": "Tabla afișează acceptările încărcate până acum. Încarcă mai multe pentru a vedea restul.",
+    "card": {
+      "version": "Versiunea {number}",
+      "no_version": "Nicio versiune încă",
+      "steps": "{approved} / {total} pași aprobați",
+      "waiting_for_you": "Te așteaptă",
+      "no_owner": "Fără proprietar",
+      "no_due_date": "Fără termen"
+    },
+    "filters": {
+      "button": "Filtre",
+      "button_active": "Filtre ({count})",
+      "clear": "Șterge filtrele",
+      "stage": "Etapă",
+      "all_stages": "Toate etapele",
+      "project": "Proiect",
+      "all_projects": "Toate proiectele",
+      "owner": "Proprietar",
+      "approver": "Aprobator",
+      "anyone": "Oricine",
+      "due_from": "Termen de la",
+      "due_to": "Termen până la",
+      "overdue": "Doar întârziate",
+      "sort": "Sortează după",
+      "order": {
+        "due": "Termen",
+        "-updated": "Actualizate recent",
+        "name": "Nume"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nimic nu așteaptă aprobarea ta",
+      "description_waiting": "Acceptările care necesită decizia ta apar aici.",
+      "title_owned": "Nu ești proprietarul niciunei acceptări",
+      "description_owned": "Acceptările elementelor de lucru pe care le deții apar aici.",
+      "title_all": "Nicio acceptare încă",
+      "description_all": "Acceptările apar aici după ce un fișier este trimis spre acceptare într-un element de lucru.",
+      "filtered_title": "Nicio acceptare nu se potrivește",
+      "filtered_description": "Modifică sau șterge filtrele pentru a vedea mai multe."
+    },
+    "export": {
+      "button": "Exportă CSV",
+      "title": "Export incomplet",
+      "capped": "Fișierul conține doar primele {limit} acceptări.",
+      "failed": "Exportul a eșuat. Încearcă din nou."
+    },
+    "detail": {
+      "title": "Acceptare",
+      "back": "Înapoi la acceptări",
+      "viewer": "Vizualizator de fișiere",
+      "no_version": "Această acceptare nu are încă nicio versiune.",
+      "unavailable_title": "Acceptarea nu este disponibilă",
+      "unavailable_description": "Acceptarea nu a putut fi încărcată."
+    }
   }
 }

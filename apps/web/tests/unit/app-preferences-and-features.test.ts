@@ -119,9 +119,14 @@ describe("the lists the API validates against", () => {
   });
 });
 
-describe("what ships: Projects, and My tasks, Initiatives and RACI behind their switches", () => {
-  it("offers the My tasks, Initiatives and RACI switches and nothing else", () => {
-    expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual(["lite", "initiatives", "raci"]);
+describe("what ships: Projects, and My tasks, Approvals, Initiatives and RACI behind their switches", () => {
+  it("offers the My tasks, Approvals, Initiatives and RACI switches and nothing else", () => {
+    expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual([
+      "lite",
+      "approvals",
+      "initiatives",
+      "raci",
+    ]);
   });
 
   it("has a Features entry in the settings sidebar", () => {
@@ -150,6 +155,15 @@ describe("what ships: Projects, and My tasks, Initiatives and RACI behind their 
       getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
     for (const workspaceRole of [EUserWorkspaceRoles.GUEST, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.ADMIN])
       expect(keys({ features: on, workspaceRole })).toEqual(["projects", "lite"]);
+    expect(keys({ features: on })).toEqual(["projects"]);
+  });
+
+  it("enables Approvals for every role once the switch is on (guests can be approvers)", () => {
+    const on = { ...getWorkspaceFeatureFlags(undefined), approvals: true };
+    const keys = (overrides: Partial<TAppRailContext>) =>
+      getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
+    for (const workspaceRole of [EUserWorkspaceRoles.GUEST, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.ADMIN])
+      expect(keys({ features: on, workspaceRole })).toEqual(["projects", "approvals"]);
     expect(keys({ features: on })).toEqual(["projects"]);
   });
 
