@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "プロジェクトに切り替え",
       "initiatives": "イニシアチブに切り替え",
-      "lite": "マイタスクに切り替え"
+      "lite": "マイタスクに切り替え",
+      "wiki": "Wiki に切り替え"
     },
     "apps": {
       "initiatives": "イニシアチブ",
-      "lite": "マイタスク"
+      "lite": "マイタスク",
+      "wiki": "Wiki"
     },
     "open_projects": "プロジェクトを開く",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "マイタスク",
         "description": "各自の作業項目をまとめたシンプルなアプリです。今やること、待っていること、期限切れのものを表示します。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "ワークスペースに属するページを入れ子構造で管理し、参加しているプロジェクトのページと並べて表示します。"
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "アップロード中…{percent}%",
     "checking": "ファイルを確認中…{percent}%",
     "finishing": "完了処理中…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新しいページ",
+    "new_subpage": "新しいサブページ",
+    "workspace_pages": "ワークスペースのページ",
+    "project_pages": "プロジェクトのページ",
+    "archived": "アーカイブ済みのページ",
+    "expand": "{name}を展開",
+    "collapse": "{name}を折りたたむ",
+    "move": "移動",
+    "move_description": "移動先の親ページを選択してください。",
+    "move_to_top": "最上位",
+    "empty_title": "ページはまだありません",
+    "empty_description": "ワークスペースのページは、プロジェクトではなくワークスペース全体に属します。最初のページを作成してください。",
+    "home_description": "サイドバーでページを選択するか、新しいページを作成してください。",
+    "projects_empty": "開けるプロジェクトのページはありません。",
+    "more_pages": "このプロジェクトにはほかにもページがあります。プロジェクトを開くとすべて表示されます。",
+    "archived_empty": "アーカイブ済みのページはありません。",
+    "create_failed": "ページを作成できませんでした。",
+    "move_failed": "ページを移動できませんでした。自分自身やそのサブページの下には移動できず、入れ子の深さにも上限があります。",
+    "moved": "ページを移動しました。"
   }
 }

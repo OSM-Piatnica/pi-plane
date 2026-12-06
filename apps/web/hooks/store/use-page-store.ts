@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -9,13 +10,16 @@ import { useContext } from "react";
 import { StoreContext } from "@/lib/store-context";
 // mobx store
 import type { IProjectPageStore } from "@/store/pages/project-page.store";
+import type { IWorkspacePageStore } from "@/store/pages/workspace-page.store";
 
 export enum EPageStoreType {
   PROJECT = "PROJECT_PAGE",
+  WORKSPACE = "WORKSPACE_PAGE",
 }
 
 export type TReturnType = {
   [EPageStoreType.PROJECT]: IProjectPageStore;
+  [EPageStoreType.WORKSPACE]: IWorkspacePageStore;
 };
 
 export const usePageStore = <T extends EPageStoreType>(storeType: T): TReturnType[T] => {
@@ -24,6 +28,10 @@ export const usePageStore = <T extends EPageStoreType>(storeType: T): TReturnTyp
 
   if (storeType === EPageStoreType.PROJECT) {
     return context.projectPages;
+  }
+
+  if (storeType === EPageStoreType.WORKSPACE) {
+    return context.workspacePages;
   }
 
   throw new Error(`Invalid store type: ${storeType}`);

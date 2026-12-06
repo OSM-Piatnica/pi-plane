@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "切换到项目",
       "initiatives": "切换到举措",
-      "lite": "切换到我的任务"
+      "lite": "切换到我的任务",
+      "wiki": "切换到 Wiki"
     },
     "apps": {
       "initiatives": "举措",
-      "lite": "我的任务"
+      "lite": "我的任务",
+      "wiki": "Wiki"
     },
     "open_projects": "打开项目",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "我的任务",
         "description": "一个简单的应用，显示每个人自己的工作项：现在要做什么、在等什么、什么已逾期。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "属于工作区的页面，支持嵌套，与您参与的项目的页面并列显示。"
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "正在上传…{percent}%",
     "checking": "正在检查文件…{percent}%",
     "finishing": "即将完成…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新建页面",
+    "new_subpage": "新建子页面",
+    "workspace_pages": "工作区页面",
+    "project_pages": "项目页面",
+    "archived": "已归档的页面",
+    "expand": "展开 {name}",
+    "collapse": "折叠 {name}",
+    "move": "移动",
+    "move_description": "选择要放在其下的页面。",
+    "move_to_top": "顶层",
+    "empty_title": "还没有页面",
+    "empty_description": "工作区页面属于整个工作区，而不是某个项目。请创建第一个页面。",
+    "home_description": "在侧边栏中选择一个页面，或新建页面。",
+    "projects_empty": "没有您可以打开的项目页面。",
+    "more_pages": "此项目还有更多页面：打开项目即可查看全部。",
+    "archived_empty": "没有已归档的页面。",
+    "create_failed": "无法创建页面。",
+    "move_failed": "无法移动页面。页面不能放在自身或其子页面之下，嵌套深度也有限制。",
+    "moved": "页面已移动。"
   }
 }

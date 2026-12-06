@@ -4,6 +4,7 @@
 
 """Contract tests for the workspace wiki: pages without a project (G4)."""
 
+from unittest import mock
 from uuid import uuid4
 
 import pytest
@@ -11,6 +12,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from plane.db.models import (
+    FileAsset,
     Page,
     PageVersion,
     Project,
@@ -388,6 +390,14 @@ class TestEditRules:
         assert page.owned_by_id == create_user.id
         assert page.is_global is True
 
+    def test_patch_does_not_touch_the_description(self, session_client, workspace, create_user):
+        page = _wiki_page(workspace, create_user, description_html="<p>Live text</p>")
+
+        session_client.patch(_url(workspace, page), {"description_html": "<p>Stale</p>"}, format="json")
+
+        page.refresh_from_db()
+        assert page.description_html == "<p>Live text</p>"
+
     def test_locked_page_cannot_be_edited(self, session_client, workspace, create_user):
         page = _wiki_page(workspace, create_user, is_locked=True)
 
@@ -682,3 +692,47 @@ class TestLiveAccessForWorkspacePages:
         page.delete()
 
         assert session_client.get(self._url(workspace, page)).status_code == status.HTTP_404_NOT_FOUND
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestImagesInWorkspacePages:
+    def _upload(self, client, workspace, page):
+        with mock.patch("plane.app.views.asset.v2.get_storage") as storage:
+            storage.return_value.generate_presigned_post.return_value = {"url": "u", "fields": {}}
+            return client.post(
+                f"/api/assets/v2/workspaces/{workspace.slug}/",
+                {
+                    "name": "a.png",
+                    "type": "image/png",
+                    "size": 100,
+                    "entity_type": FileAsset.EntityTypeContext.PAGE_DESCRIPTION,
+                    "entity_identifier": str(page.id),
+                },
+                format="json",
+            )
+
+    def test_member_can_upload_an_image_into_a_public_page(self, workspace, create_user, member):
+        page = _wiki_page(workspace, create_user)
+
+        response = self._upload(_client(member), workspace, page)
+
+        assert response.status_code == status.HTTP_200_OK, response.data
+        asset = FileAsset.objects.get(page_id=page.id)
+        assert asset.project_id is None
+
+    def test_guest_cannot(self, workspace, create_user, guest):
+        page = _wiki_page(workspace, create_user)
+
+        response = self._upload(_client(guest), workspace, page)
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert not FileAsset.objects.filter(page_id=page.id).exists()
+
+    def test_nobody_uploads_into_the_private_page_of_someone_else(self, session_client, workspace, member):
+        page = _wiki_page(workspace, member, access=Page.PRIVATE_ACCESS)
+
+        response = self._upload(session_client, workspace, page)
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert not FileAsset.objects.filter(page_id=page.id).exists()

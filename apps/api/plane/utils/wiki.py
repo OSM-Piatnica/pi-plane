@@ -101,3 +101,17 @@ def visible_workspace_pages(workspace_id, user):
     from django.db.models import Q
 
     return workspace_pages(workspace_id).filter(Q(owned_by=user) | Q(access=0))
+
+
+def can_use_wiki_page(user, workspace_id, page_id):
+    """Whether ``user`` is a workspace admin or member who may open the workspace page ``page_id``.
+
+    Used where something is bound to a page without going through the wiki endpoints, such as an image uploaded into
+    the page. A guest, a person outside the workspace and a private page of someone else all answer False.
+    """
+    from plane.db.models import WorkspaceMember
+
+    is_editor = WorkspaceMember.objects.filter(
+        workspace_id=workspace_id, member=user, is_active=True, deleted_at__isnull=True, role__in=[15, 20]
+    ).exists()
+    return is_editor and visible_workspace_pages(workspace_id, user).filter(pk=page_id).exists()

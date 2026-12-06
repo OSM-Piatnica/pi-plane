@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Beralih ke Proyek",
       "initiatives": "Beralih ke Inisiatif",
-      "lite": "Beralih ke Tugas saya"
+      "lite": "Beralih ke Tugas saya",
+      "wiki": "Beralih ke Wiki"
     },
     "apps": {
       "initiatives": "Inisiatif",
-      "lite": "Tugas saya"
+      "lite": "Tugas saya",
+      "wiki": "Wiki"
     },
     "open_projects": "Buka Proyek",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Tugas saya",
         "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Halaman milik ruang kerja, dengan susunan bertingkat, di samping halaman proyek yang Anda ikuti."
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "Mengunggah… {percent}%",
     "checking": "Memeriksa berkas… {percent}%",
     "finishing": "Menyelesaikan…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Halaman baru",
+    "new_subpage": "Subhalaman baru",
+    "workspace_pages": "Halaman ruang kerja",
+    "project_pages": "Halaman proyek",
+    "archived": "Halaman terarsip",
+    "expand": "Perluas {name}",
+    "collapse": "Ciutkan {name}",
+    "move": "Pindahkan",
+    "move_description": "Pilih halaman tempat halaman ini akan diletakkan.",
+    "move_to_top": "Tingkat teratas",
+    "empty_title": "Belum ada halaman",
+    "empty_description": "Halaman ruang kerja milik seluruh ruang kerja, bukan milik proyek. Buat yang pertama.",
+    "home_description": "Pilih halaman di bilah samping atau buat yang baru.",
+    "projects_empty": "Tidak ada halaman proyek yang dapat Anda buka.",
+    "more_pages": "Ada halaman lain di proyek ini: buka proyek untuk melihat semuanya.",
+    "archived_empty": "Tidak ada halaman terarsip.",
+    "create_failed": "Halaman tidak dapat dibuat.",
+    "move_failed": "Halaman tidak dapat dipindahkan. Halaman tidak dapat berada di bawah dirinya sendiri atau subhalamannya, dan kedalaman susunan dibatasi.",
+    "moved": "Halaman dipindahkan."
   }
 }

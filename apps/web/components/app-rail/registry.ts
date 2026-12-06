@@ -46,6 +46,16 @@ const APP_RAIL_APP_DEFINITIONS: { [TKey in TAppRailAppKey]: TAppRailApp & { key:
     isEnabled: ({ features, workspaceRole }) =>
       features.initiatives && workspaceRole !== undefined && workspaceRole >= EUserWorkspaceRoles.MEMBER,
   },
+  wiki: {
+    key: "wiki",
+    i18n_label: "app_rail.apps.wiki",
+    i18n_switch_label: "app_rail.switch_to.wiki",
+    routeSegments: ["wiki"],
+    getHref: (workspaceSlug) => `/${workspaceSlug}/wiki/`,
+    // a workspace admin switches it on; guests have no access to the wiki (the API refuses them, `docs/wiki.md`)
+    isEnabled: ({ features, workspaceRole }) =>
+      features.wiki && workspaceRole !== undefined && workspaceRole >= EUserWorkspaceRoles.MEMBER,
+  },
 };
 
 /** The registered apps, in rail order */

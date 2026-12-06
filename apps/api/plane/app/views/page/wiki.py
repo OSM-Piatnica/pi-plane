@@ -171,6 +171,8 @@ class WikiPageDetailEndpoint(_WikiView):
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         data = dict(serializer.validated_data)
+        # the text changes through the description endpoint (live editing); a stale copy here would overwrite it
+        data.pop("description_html", None)
         if "access" in data and data["access"] != page.access and page.owned_by_id != request.user.id:
             return _error("Access cannot be updated since this page is owned by someone else.")
         if "parent" in data and data["parent"] != page.parent_id:
@@ -179,14 +181,9 @@ class WikiPageDetailEndpoint(_WikiView):
                 return _error(problem)
             if "sort_order" not in data:
                 data["sort_order"] = self._next_sort_order(workspace, data["parent"])
-        old_html = page.description_html
         for field, value in data.items():
             setattr(page, "parent_id" if field == "parent" else field, value)
         page.save()
-        if "description_html" in data:
-            page_transaction.delay(
-                new_description_html=page.description_html, old_description_html=old_html, page_id=page.id
-            )
         return Response(WikiPageDetailSerializer(page).data, status=status.HTTP_200_OK)
 
     def delete(self, request, slug, page_id):

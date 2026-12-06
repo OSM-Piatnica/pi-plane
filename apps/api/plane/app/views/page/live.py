@@ -10,8 +10,8 @@ from rest_framework.response import Response
 # Module imports
 from plane.app.permissions import ROLE
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Page, Project, ProjectPage, Workspace, WorkspaceMember
-from plane.utils.wiki import visible_workspace_pages
+from plane.db.models import Page, Project, ProjectPage, Workspace
+from plane.utils.wiki import can_use_wiki_page
 from plane.utils.workspace_features import is_workspace_feature_enabled
 
 
@@ -83,7 +83,4 @@ class PageLiveAccessEndpoint(BaseAPIView):
         workspace = Workspace.objects.filter(slug=slug).first()
         if workspace is None or not is_workspace_feature_enabled(workspace, "wiki"):
             return False
-        is_member = WorkspaceMember.objects.filter(
-            workspace=workspace, member=user, is_active=True, deleted_at__isnull=True, role__in=[15, 20]
-        ).exists()
-        return is_member and visible_workspace_pages(workspace.id, user).filter(pk=page_id).exists()
+        return can_use_wiki_page(user, workspace.id, page_id)

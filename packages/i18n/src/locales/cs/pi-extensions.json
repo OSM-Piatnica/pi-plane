@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Přepnout na Projekty",
       "initiatives": "Přepnout na Iniciativy",
-      "lite": "Přepnout na Moje úkoly"
+      "lite": "Přepnout na Moje úkoly",
+      "wiki": "Přepnout na Wiki"
     },
     "apps": {
       "initiatives": "Iniciativy",
-      "lite": "Moje úkoly"
+      "lite": "Moje úkoly",
+      "wiki": "Wiki"
     },
     "open_projects": "Otevřít Projekty",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Moje úkoly",
         "description": "Jednoduchá aplikace s vlastními pracovními položkami každého: co dělat teď, co čeká a co je po termínu."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Stránky, které patří pracovnímu prostoru, s vnořováním, vedle stránek projektů, ve kterých pracujete."
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "Nahrávání… {percent}%",
     "checking": "Kontrola souboru… {percent}%",
     "finishing": "Dokončování…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nová stránka",
+    "new_subpage": "Nová podstránka",
+    "workspace_pages": "Stránky pracovního prostoru",
+    "project_pages": "Stránky projektů",
+    "archived": "Archivované stránky",
+    "expand": "Rozbalit {name}",
+    "collapse": "Sbalit {name}",
+    "move": "Přesunout",
+    "move_description": "Vyberte stránku, pod kterou bude umístěna.",
+    "move_to_top": "Nejvyšší úroveň",
+    "empty_title": "Zatím žádné stránky",
+    "empty_description": "Stránky pracovního prostoru patří celému prostoru, ne projektu. Vytvořte první.",
+    "home_description": "Vyberte stránku v postranním panelu nebo vytvořte novou.",
+    "projects_empty": "Žádné stránky projektů, které můžete otevřít.",
+    "more_pages": "V tomto projektu jsou další stránky: otevřete projekt a uvidíte všechny.",
+    "archived_empty": "Žádné archivované stránky.",
+    "create_failed": "Stránku se nepodařilo vytvořit.",
+    "move_failed": "Stránku se nepodařilo přesunout. Nemůže být pod sebou samou ani pod svými podstránkami a vnořování má omezenou hloubku.",
+    "moved": "Stránka byla přesunuta."
   }
 }

@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Chuyển sang Dự án",
       "initiatives": "Chuyển sang Sáng kiến",
-      "lite": "Chuyển sang Việc của tôi"
+      "lite": "Chuyển sang Việc của tôi",
+      "wiki": "Chuyển sang Wiki"
     },
     "apps": {
       "initiatives": "Sáng kiến",
-      "lite": "Việc của tôi"
+      "lite": "Việc của tôi",
+      "wiki": "Wiki"
     },
     "open_projects": "Mở Dự án",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Việc của tôi",
         "description": "Ứng dụng đơn giản với các mục công việc của mỗi người: việc cần làm ngay, việc đang chờ và việc trễ hạn."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Các trang thuộc về không gian làm việc, có thể lồng nhau, bên cạnh các trang của những dự án bạn tham gia."
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "Đang tải lên… {percent}%",
     "checking": "Đang kiểm tra tệp… {percent}%",
     "finishing": "Đang hoàn tất…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Trang mới",
+    "new_subpage": "Trang con mới",
+    "workspace_pages": "Trang của không gian làm việc",
+    "project_pages": "Trang của dự án",
+    "archived": "Trang đã lưu trữ",
+    "expand": "Mở rộng {name}",
+    "collapse": "Thu gọn {name}",
+    "move": "Di chuyển",
+    "move_description": "Chọn trang mà nó sẽ nằm dưới.",
+    "move_to_top": "Cấp cao nhất",
+    "empty_title": "Chưa có trang nào",
+    "empty_description": "Trang của không gian làm việc thuộc về toàn bộ không gian, không thuộc một dự án. Hãy tạo trang đầu tiên.",
+    "home_description": "Chọn một trang ở thanh bên hoặc tạo trang mới.",
+    "projects_empty": "Không có trang dự án nào bạn có thể mở.",
+    "more_pages": "Dự án này còn nhiều trang khác: hãy mở dự án để xem tất cả.",
+    "archived_empty": "Không có trang đã lưu trữ.",
+    "create_failed": "Không thể tạo trang.",
+    "move_failed": "Không thể di chuyển trang. Trang không thể nằm dưới chính nó hoặc các trang con của nó, và độ sâu lồng nhau có giới hạn.",
+    "moved": "Đã di chuyển trang."
   }
 }

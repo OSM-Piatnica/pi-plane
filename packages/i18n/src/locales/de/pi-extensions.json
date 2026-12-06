@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Zu Projekte wechseln",
       "initiatives": "Zu Initiativen wechseln",
-      "lite": "Zu Meine Aufgaben wechseln"
+      "lite": "Zu Meine Aufgaben wechseln",
+      "wiki": "Zu Wiki wechseln"
     },
     "apps": {
       "initiatives": "Initiativen",
-      "lite": "Meine Aufgaben"
+      "lite": "Meine Aufgaben",
+      "wiki": "Wiki"
     },
     "open_projects": "Projekte öffnen",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Meine Aufgaben",
         "description": "Eine einfache App mit den eigenen Arbeitselementen jeder Person: was jetzt zu tun ist, was wartet und was überfällig ist."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Seiten, die zum Arbeitsbereich gehören, mit Verschachtelung, neben den Seiten der Projekte, in denen Sie mitarbeiten."
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "Wird hochgeladen… {percent} %",
     "checking": "Datei wird geprüft… {percent} %",
     "finishing": "Wird abgeschlossen…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Neue Seite",
+    "new_subpage": "Neue Unterseite",
+    "workspace_pages": "Seiten des Arbeitsbereichs",
+    "project_pages": "Projektseiten",
+    "archived": "Archivierte Seiten",
+    "expand": "{name} aufklappen",
+    "collapse": "{name} zuklappen",
+    "move": "Verschieben",
+    "move_description": "Wählen Sie die Seite, unter der sie liegen soll.",
+    "move_to_top": "Oberste Ebene",
+    "empty_title": "Noch keine Seiten",
+    "empty_description": "Seiten des Arbeitsbereichs gehören zum ganzen Arbeitsbereich, nicht zu einem Projekt. Erstellen Sie die erste.",
+    "home_description": "Wählen Sie eine Seite in der Seitenleiste oder erstellen Sie eine neue.",
+    "projects_empty": "Keine Projektseiten, die Sie öffnen können.",
+    "more_pages": "Weitere Seiten in diesem Projekt: Öffnen Sie das Projekt, um alle zu sehen.",
+    "archived_empty": "Keine archivierten Seiten.",
+    "create_failed": "Die Seite konnte nicht erstellt werden.",
+    "move_failed": "Die Seite konnte nicht verschoben werden. Sie kann weder unter sich selbst noch unter ihren Unterseiten liegen, und die Verschachtelung ist begrenzt.",
+    "moved": "Seite verschoben."
   }
 }

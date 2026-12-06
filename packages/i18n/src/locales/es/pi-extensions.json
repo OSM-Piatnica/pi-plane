@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Cambiar a Proyectos",
       "initiatives": "Cambiar a Iniciativas",
-      "lite": "Cambiar a Mis tareas"
+      "lite": "Cambiar a Mis tareas",
+      "wiki": "Cambiar a Wiki"
     },
     "apps": {
       "initiatives": "Iniciativas",
-      "lite": "Mis tareas"
+      "lite": "Mis tareas",
+      "wiki": "Wiki"
     },
     "open_projects": "Abrir Proyectos",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Mis tareas",
         "description": "Una aplicación sencilla con los elementos de trabajo de cada persona: qué hacer ahora, qué espera y qué está atrasado."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Páginas que pertenecen al espacio de trabajo, con anidación, junto a las páginas de los proyectos en los que participa."
       }
     }
   },
@@ -1523,5 +1529,27 @@
     "uploading": "Subiendo… {percent} %",
     "checking": "Comprobando el archivo… {percent} %",
     "finishing": "Finalizando…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nueva página",
+    "new_subpage": "Nueva subpágina",
+    "workspace_pages": "Páginas del espacio de trabajo",
+    "project_pages": "Páginas de proyectos",
+    "archived": "Páginas archivadas",
+    "expand": "Expandir {name}",
+    "collapse": "Contraer {name}",
+    "move": "Mover",
+    "move_description": "Elija la página bajo la que se colocará.",
+    "move_to_top": "Nivel superior",
+    "empty_title": "Aún no hay páginas",
+    "empty_description": "Las páginas del espacio de trabajo pertenecen a todo el espacio, no a un proyecto. Cree la primera.",
+    "home_description": "Elija una página en la barra lateral o cree una nueva.",
+    "projects_empty": "No hay páginas de proyecto que pueda abrir.",
+    "more_pages": "Hay más páginas en este proyecto: abra el proyecto para verlas todas.",
+    "archived_empty": "No hay páginas archivadas.",
+    "create_failed": "No se pudo crear la página.",
+    "move_failed": "No se pudo mover la página. No puede colocarse bajo sí misma ni bajo sus propias subpáginas, y la anidación tiene un límite de profundidad.",
+    "moved": "Página movida."
   }
 }
