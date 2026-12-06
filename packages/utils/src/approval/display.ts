@@ -98,7 +98,7 @@ export const getTodayISO = (now: Date = new Date()): string => {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };
 
-export type TApprovalVersionRowState = "approved" | "corrections" | "in_approval" | "older";
+export type TApprovalVersionRowState = "approved" | "corrections" | "in_approval" | "older" | "withdrawn";
 
 export type TApprovalVersionRow = {
   number: number;
@@ -123,8 +123,8 @@ export const buildVersionRows = (
   versions
     .toSorted((a, b) => b.number - a.number)
     .map((version) => {
-      let state: TApprovalVersionRowState = "older";
-      if (version.is_latest) {
+      let state: TApprovalVersionRowState = version.withdrawn_at ? "withdrawn" : "older";
+      if (version.is_latest && !version.withdrawn_at) {
         if (version.approved_at) state = "approved";
         else if (version.review_blocked) state = "corrections";
         else state = "in_approval";
@@ -179,6 +179,8 @@ export type TApprovalEventParams = {
   comment: string;
   kept: number;
   steps: number;
+  /** The items a `corrections_answered` event answered. */
+  count: number;
 };
 
 const textOf = (value: unknown): string => (typeof value === "string" ? value : "");
@@ -198,5 +200,6 @@ export const getApprovalEventParams = (event: Pick<TApprovalEvent, "version" | "
     comment: textOf(payload.comment),
     kept: countOf(payload.kept),
     steps: countOf(payload.steps),
+    count: countOf(payload.count),
   };
 };

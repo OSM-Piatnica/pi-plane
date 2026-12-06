@@ -1364,7 +1364,8 @@
       "approved": "Aprovada",
       "corrections": "Correções solicitadas",
       "in_approval": "Em aprovação",
-      "older": "Versão anterior"
+      "older": "Versão anterior",
+      "withdrawn": "Retirada"
     },
     "status": {
       "preparation": "Preparação",
@@ -1459,7 +1460,9 @@
       "approved": "A versão {number} está aprovada.",
       "corrections_requested": "{actor} solicitou correções na versão {number}.",
       "workflow_changed": "{actor} alterou o fluxo de trabalho.",
-      "approvals_reset": "As aprovações da versão {number} foram redefinidas."
+      "approvals_reset": "As aprovações da versão {number} foram redefinidas.",
+      "version_withdrawn": "{actor} retirou a versão {number}.",
+      "corrections_answered": "{actor} respondeu às correções da versão anterior ({count} respostas), veja a versão {number}."
     },
     "toasts": {
       "approved": "Aprovado.",
@@ -1470,7 +1473,11 @@
       "version_failed": "O arquivo foi enviado, mas não foi possível encaminhá-lo para aprovação.",
       "workflow_saved": "Fluxo de trabalho salvo.",
       "workflow_saved_reset": "Fluxo de trabalho salvo. As aprovações da versão {number} foram redefinidas.",
-      "workflow_failed": "Não foi possível salvar o fluxo de trabalho."
+      "workflow_failed": "Não foi possível salvar o fluxo de trabalho.",
+      "withdrawn": "Versão retirada.",
+      "withdraw_failed": "Não foi possível retirar a versão.",
+      "answers_saved": "Respostas enviadas.",
+      "answers_failed": "Não foi possível enviar as respostas."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprovadas",
@@ -1515,7 +1522,30 @@
       "not_configured": "O repositório de documentos não está disponível.",
       "throttled": "O armazenamento está ocupado. Tente novamente em instantes.",
       "upload_unsupported": "Este armazenamento não aceita envios pelo navegador.",
-      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento."
+      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento.",
+      "version_decided": "Alguém já decidiu sobre esta versão, por isso ela não pode ser retirada.",
+      "request_not_current": "As respostas são dadas na versão que segue a corrigida.",
+      "explanation_required": "Explique por que o item foi mantido como está.",
+      "answer_too_long": "A resposta é muito longa."
+    },
+    "withdraw": {
+      "action": "Retirar",
+      "title": "Retirar a versão {number}?",
+      "description": "A versão permanece no histórico como retirada e a aprovação volta à versão anterior. Os aprovadores que haviam sido consultados são avisados.",
+      "confirm": "Retirar versão"
+    },
+    "reasons": {
+      "title": "Correções da versão {number}",
+      "reason": "Motivo",
+      "remark": "Observação, página {page}",
+      "fixed": "Corrigido",
+      "explained": "Explicado",
+      "waiting": "Ainda sem resposta",
+      "answer": "Responder às correções",
+      "dialog_title": "Responder às correções",
+      "dialog_description": "Para cada item, informe que foi corrigido nesta versão ou explique por que foi mantido como está. Os aprovadores veem suas respostas ao lado da versão.",
+      "text_placeholder": "Nota curta",
+      "save": "Enviar respostas"
     }
   },
   "document_upload": {

@@ -1364,7 +1364,8 @@
       "approved": "Genehmigt",
       "corrections": "Korrekturen angefordert",
       "in_approval": "In Genehmigung",
-      "older": "Ältere Version"
+      "older": "Ältere Version",
+      "withdrawn": "Zurückgezogen"
     },
     "status": {
       "preparation": "Vorbereitung",
@@ -1459,7 +1460,9 @@
       "approved": "Version {number} ist genehmigt.",
       "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
       "workflow_changed": "{actor} hat den Workflow geändert.",
-      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt."
+      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "version_withdrawn": "{actor} hat Version {number} zurückgezogen.",
+      "corrections_answered": "{actor} hat die Korrekturen an der vorherigen Version beantwortet ({count} beantwortet), siehe Version {number}."
     },
     "toasts": {
       "approved": "Genehmigt.",
@@ -1470,7 +1473,11 @@
       "version_failed": "Die Datei wurde hochgeladen, konnte aber nicht zur Genehmigung gesendet werden.",
       "workflow_saved": "Workflow gespeichert.",
       "workflow_saved_reset": "Workflow gespeichert. Die Genehmigungen der Version {number} wurden zurückgesetzt.",
-      "workflow_failed": "Der Workflow konnte nicht gespeichert werden."
+      "workflow_failed": "Der Workflow konnte nicht gespeichert werden.",
+      "withdrawn": "Version zurückgezogen.",
+      "withdraw_failed": "Die Version konnte nicht zurückgezogen werden.",
+      "answers_saved": "Antworten gesendet.",
+      "answers_failed": "Die Antworten konnten nicht gesendet werden."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} genehmigt",
@@ -1515,7 +1522,30 @@
       "not_configured": "Der Dokumentspeicher ist nicht verfügbar.",
       "throttled": "Der Speicher ist ausgelastet. Versuchen Sie es gleich erneut.",
       "upload_unsupported": "Dieser Speicher kann keine Uploads aus dem Browser entgegennehmen.",
-      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden."
+      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden.",
+      "version_decided": "Über diese Version wurde bereits entschieden, daher kann sie nicht zurückgezogen werden.",
+      "request_not_current": "Antworten werden in der Version gegeben, die auf die korrigierte folgt.",
+      "explanation_required": "Erläutern Sie, warum der Punkt unverändert blieb.",
+      "answer_too_long": "Die Antwort ist zu lang."
+    },
+    "withdraw": {
+      "action": "Zurückziehen",
+      "title": "Version {number} zurückziehen?",
+      "description": "Die Version bleibt als zurückgezogen im Verlauf, und die Freigabe geht auf die vorherige Version zurück. Die Freigebenden, die gefragt wurden, werden benachrichtigt.",
+      "confirm": "Version zurückziehen"
+    },
+    "reasons": {
+      "title": "Korrekturen an Version {number}",
+      "reason": "Begründung",
+      "remark": "Anmerkung, Seite {page}",
+      "fixed": "Behoben",
+      "explained": "Erläutert",
+      "waiting": "Noch keine Antwort",
+      "answer": "Korrekturen beantworten",
+      "dialog_title": "Korrekturen beantworten",
+      "dialog_description": "Geben Sie zu jedem Punkt an, dass er in dieser Version behoben ist, oder erläutern Sie, warum er unverändert blieb. Die Freigebenden sehen Ihre Antworten neben der Version.",
+      "text_placeholder": "Kurze Notiz",
+      "save": "Antworten senden"
     }
   },
   "document_upload": {

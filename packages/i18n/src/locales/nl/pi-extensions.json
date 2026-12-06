@@ -1364,7 +1364,8 @@
       "approved": "Goedgekeurd",
       "corrections": "Correcties aangevraagd",
       "in_approval": "In goedkeuring",
-      "older": "Oudere versie"
+      "older": "Oudere versie",
+      "withdrawn": "Ingetrokken"
     },
     "status": {
       "preparation": "Voorbereiding",
@@ -1459,7 +1460,9 @@
       "approved": "Versie {number} is goedgekeurd.",
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
-      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet."
+      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
+      "version_withdrawn": "{actor} heeft versie {number} ingetrokken.",
+      "corrections_answered": "{actor} heeft de correcties op de vorige versie beantwoord ({count} beantwoord), zie versie {number}."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
@@ -1470,7 +1473,11 @@
       "version_failed": "Het bestand is geüpload, maar kon niet ter goedkeuring worden verstuurd.",
       "workflow_saved": "Workflow opgeslagen.",
       "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
-      "workflow_failed": "De workflow kon niet worden opgeslagen."
+      "workflow_failed": "De workflow kon niet worden opgeslagen.",
+      "withdrawn": "Versie ingetrokken.",
+      "withdraw_failed": "De versie kon niet worden ingetrokken.",
+      "answers_saved": "Antwoorden verstuurd.",
+      "answers_failed": "De antwoorden konden niet worden verstuurd."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} goedgekeurd",
@@ -1515,7 +1522,30 @@
       "not_configured": "De documentopslag is niet beschikbaar.",
       "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
       "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
-      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd."
+      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd.",
+      "version_decided": "Iemand heeft al over deze versie beslist, dus ze kan niet worden ingetrokken.",
+      "request_not_current": "Antwoorden worden gegeven op de versie die volgt op de gecorrigeerde.",
+      "explanation_required": "Leg uit waarom het punt is gelaten zoals het was.",
+      "answer_too_long": "Het antwoord is te lang."
+    },
+    "withdraw": {
+      "action": "Intrekken",
+      "title": "Versie {number} intrekken?",
+      "description": "De versie blijft als ingetrokken in de geschiedenis staan en de goedkeuring gaat terug naar de vorige versie. De goedkeurders die gevraagd waren, worden op de hoogte gebracht.",
+      "confirm": "Versie intrekken"
+    },
+    "reasons": {
+      "title": "Correcties op versie {number}",
+      "reason": "Reden",
+      "remark": "Opmerking, pagina {page}",
+      "fixed": "Opgelost",
+      "explained": "Toegelicht",
+      "waiting": "Nog geen antwoord",
+      "answer": "Correcties beantwoorden",
+      "dialog_title": "Correcties beantwoorden",
+      "dialog_description": "Geef bij elk punt aan dat het in deze versie is opgelost, of leg uit waarom het is gelaten zoals het was. De goedkeurders zien uw antwoorden naast de versie.",
+      "text_placeholder": "Korte notitie",
+      "save": "Antwoorden versturen"
     }
   },
   "document_upload": {

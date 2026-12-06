@@ -237,6 +237,9 @@ describe("steps of a version", () => {
     approved_by: null,
     step_count: 2,
     decision_count: 1,
+    withdrawn_at: null,
+    withdrawn_by: null,
+    previous_corrections: null,
     workflow: [
       { id: "a", name: "A", approver: "anna", due: "2027-01-05", restart: true, mode: "sequential", depends_on: [] },
       { id: "b", name: "B", approver: "bartek", due: null, restart: false, mode: "sequential", depends_on: [] },
@@ -314,10 +317,23 @@ const summary = (number: number, extra: Partial<TApprovalVersionSummary> = {}): 
   approved_by: null,
   step_count: 5,
   decision_count: 2,
+  withdrawn_at: null,
+  withdrawn_by: null,
   ...extra,
 });
 
 describe("buildVersionRows", () => {
+  it("shows a withdrawn version as withdrawn, however it ended", () => {
+    const rows = buildVersionRows([
+      summary(1, { is_latest: true }),
+      summary(2, { withdrawn_at: "2027-01-03T10:00:00Z" }),
+    ]);
+    expect(rows.map((row) => [row.number, row.state, row.isLatest])).toEqual([
+      [2, "withdrawn", false],
+      [1, "in_approval", true],
+    ]);
+  });
+
   it("lists the newest first and marks only the latest as open", () => {
     const rows = buildVersionRows([summary(1), summary(2, { is_latest: true })], 3);
     expect(rows.map((row) => [row.number, row.state, row.approvedCount])).toEqual([
@@ -417,7 +433,7 @@ describe("getApprovalEventParams", () => {
   it("reads the version, step and comment out of the payload", () => {
     expect(
       getApprovalEventParams({ version: 2, payload: { step_name: "Prawne", comment: "Fix the barcode" } })
-    ).toEqual({ number: 2, step: "Prawne", comment: "Fix the barcode", kept: 0, steps: 0 });
+    ).toEqual({ number: 2, step: "Prawne", comment: "Fix the barcode", kept: 0, steps: 0, count: 0 });
   });
 
   it("counts the decisions a new version kept", () => {
@@ -436,6 +452,7 @@ describe("getApprovalEventParams", () => {
       comment: "",
       kept: 0,
       steps: 0,
+      count: 0,
     });
   });
 });

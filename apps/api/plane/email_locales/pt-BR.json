@@ -192,6 +192,8 @@
     "step_unlocked": "A sua etapa de aprovação <strong>{step}</strong> está disponível agora (versão {version}).",
     "step_approved": "<strong>{actor}</strong> aprovou a etapa <strong>{step}</strong> na versão {version}.",
     "corrections_requested": "<strong>{actor}</strong> solicitou correções na versão {version}.",
-    "approved": "<strong>{actor}</strong> aprovou a versão {version}: todas as etapas foram aprovadas."
+    "approved": "<strong>{actor}</strong> aprovou a versão {version}: todas as etapas foram aprovadas.",
+    "corrections_answered": "<strong>{actor}</strong> respondeu às correções da versão anterior ({answered} respostas): veja a versão {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> retirou a versão {version}."
   }
 }

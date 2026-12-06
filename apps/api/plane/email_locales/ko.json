@@ -184,6 +184,8 @@
     "step_unlocked": "회원님의 승인 단계 <strong>{step}</strong>을(를) 이제 진행할 수 있습니다(버전 {version}).",
     "step_approved": "<strong>{actor}</strong>님이 버전 {version}의 단계 <strong>{step}</strong>을(를) 승인했습니다.",
     "corrections_requested": "<strong>{actor}</strong>님이 버전 {version}의 수정을 요청했습니다.",
-    "approved": "<strong>{actor}</strong>님이 버전 {version}을(를) 승인했습니다. 모든 단계가 승인되었습니다."
+    "approved": "<strong>{actor}</strong>님이 버전 {version}을(를) 승인했습니다. 모든 단계가 승인되었습니다.",
+    "corrections_answered": "<strong>{actor}</strong>님이 이전 버전의 수정 요청에 답변했습니다({answered}건). 버전 {version}을(를) 확인하십시오.",
+    "version_withdrawn": "<strong>{actor}</strong>님이 버전 {version}을(를) 철회했습니다."
   }
 }

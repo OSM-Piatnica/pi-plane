@@ -8,6 +8,8 @@
 import { API_BASE_URL } from "@plane/constants";
 import type {
   TApproval,
+  TApprovalAnswerPayload,
+  TApprovalCorrectionRequest,
   TApprovalEvent,
   TApprovalStepPayload,
   TApprovalVersionDetail,
@@ -116,6 +118,30 @@ export class ApprovalService extends APIService {
 
   async listEvents(workspaceSlug: string, projectId: string, issueId: string): Promise<TApprovalEvent[]> {
     return this.get(this.url(workspaceSlug, projectId, issueId, "events/"))
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** C8b: withdraw the latest version while nobody has decided on it. Answers the acceptance. */
+  async withdrawVersion(workspaceSlug: string, projectId: string, issueId: string, number: number): Promise<TApproval> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, `versions/${number}/withdraw/`), {})
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** C8b: the owner's answers to the items of a request for corrections. Answers the request with its items. */
+  async answerCorrections(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    correctionId: string,
+    answers: TApprovalAnswerPayload[]
+  ): Promise<TApprovalCorrectionRequest> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, `corrections/${correctionId}/answers/`), { answers })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

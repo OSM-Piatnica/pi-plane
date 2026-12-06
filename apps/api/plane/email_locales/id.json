@@ -184,6 +184,8 @@
     "step_unlocked": "Langkah persetujuan Anda <strong>{step}</strong> kini tersedia (versi {version}).",
     "step_approved": "<strong>{actor}</strong> menyetujui langkah <strong>{step}</strong> pada versi {version}.",
     "corrections_requested": "<strong>{actor}</strong> meminta perbaikan pada versi {version}.",
-    "approved": "<strong>{actor}</strong> menyetujui versi {version}: semua langkah telah disetujui."
+    "approved": "<strong>{actor}</strong> menyetujui versi {version}: semua langkah telah disetujui.",
+    "corrections_answered": "<strong>{actor}</strong> menjawab perbaikan versi sebelumnya ({answered} jawaban): lihat versi {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> menarik versi {version}."
   }
 }

@@ -104,7 +104,9 @@
       "approval_step_unlocked": "ha reso disponibile il Suo passaggio di approvazione <value/>",
       "approval_step_approved": "ha approvato il passaggio <value/>",
       "approval_corrections_requested": "ha richiesto correzioni alla versione <value/>",
-      "approval_approved": "ha approvato la versione <value/>"
+      "approval_approved": "ha approvato la versione <value/>",
+      "approval_corrections_answered": "ha risposto alle correzioni, vedere la versione <value/>",
+      "approval_version_withdrawn": "ha ritirato la versione <value/>"
     },
     "access_request": {
       "approved": "ha approvato la tua richiesta di unirti a <value/>",

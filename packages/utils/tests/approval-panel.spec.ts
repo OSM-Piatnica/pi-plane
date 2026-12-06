@@ -31,6 +31,7 @@ const approval = (extra: Partial<TApproval> = {}): TApproval => ({
   my_available_step_ids: [],
   can_configure: false,
   can_request_corrections: false,
+  can_withdraw_version: false,
   ...extra,
 });
 

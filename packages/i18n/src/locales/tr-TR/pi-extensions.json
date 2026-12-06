@@ -1364,7 +1364,8 @@
       "approved": "Onaylandı",
       "corrections": "Düzeltme istendi",
       "in_approval": "Onayda",
-      "older": "Eski sürüm"
+      "older": "Eski sürüm",
+      "withdrawn": "Geri çekildi"
     },
     "status": {
       "preparation": "Hazırlık",
@@ -1459,7 +1460,9 @@
       "approved": "{number}. sürüm onaylandı.",
       "corrections_requested": "{actor}, {number}. sürüm için düzeltme istedi.",
       "workflow_changed": "{actor} iş akışını değiştirdi.",
-      "approvals_reset": "{number}. sürümün onayları sıfırlandı."
+      "approvals_reset": "{number}. sürümün onayları sıfırlandı.",
+      "version_withdrawn": "{actor} {number} sürümünü geri çekti.",
+      "corrections_answered": "{actor} önceki sürümün düzeltmelerini yanıtladı ({count} yanıt), {number} sürümüne bakın."
     },
     "toasts": {
       "approved": "Onaylandı.",
@@ -1470,7 +1473,11 @@
       "version_failed": "Dosya yüklendi ancak onaya gönderilemedi.",
       "workflow_saved": "İş akışı kaydedildi.",
       "workflow_saved_reset": "İş akışı kaydedildi. {number}. sürümün onayları sıfırlandı.",
-      "workflow_failed": "İş akışı kaydedilemedi."
+      "workflow_failed": "İş akışı kaydedilemedi.",
+      "withdrawn": "Sürüm geri çekildi.",
+      "withdraw_failed": "Sürüm geri çekilemedi.",
+      "answers_saved": "Yanıtlar gönderildi.",
+      "answers_failed": "Yanıtlar gönderilemedi."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} onaylandı",
@@ -1515,7 +1522,30 @@
       "not_configured": "Belge deposu kullanılamıyor.",
       "throttled": "Depolama alanı meşgul. Birazdan tekrar deneyin.",
       "upload_unsupported": "Bu depolama alanı tarayıcıdan yükleme kabul edemez.",
-      "upload_failed": "Dosya depolama alanına gönderilemedi."
+      "upload_failed": "Dosya depolama alanına gönderilemedi.",
+      "version_decided": "Bu sürüm hakkında biri zaten karar verdi, bu yüzden geri çekilemez.",
+      "request_not_current": "Yanıtlar, düzeltilen sürümü izleyen sürümde verilir.",
+      "explanation_required": "Maddenin neden olduğu gibi bırakıldığını açıklayın.",
+      "answer_too_long": "Yanıt çok uzun."
+    },
+    "withdraw": {
+      "action": "Geri çek",
+      "title": "{number} sürümü geri çekilsin mi?",
+      "description": "Sürüm geçmişte geri çekilmiş olarak kalır ve onay önceki sürüme döner. Daha önce bilgilendirilen onaylayıcılara haber verilir.",
+      "confirm": "Sürümü geri çek"
+    },
+    "reasons": {
+      "title": "{number} sürümüne ilişkin düzeltmeler",
+      "reason": "Gerekçe",
+      "remark": "Not, sayfa {page}",
+      "fixed": "Düzeltildi",
+      "explained": "Açıklandı",
+      "waiting": "Henüz yanıt yok",
+      "answer": "Düzeltmeleri yanıtla",
+      "dialog_title": "Düzeltmeleri yanıtlayın",
+      "dialog_description": "Her madde için bu sürümde düzeltildiğini belirtin veya neden olduğu gibi bırakıldığını açıklayın. Onaylayıcılar yanıtlarınızı sürümün yanında görür.",
+      "text_placeholder": "Kısa not",
+      "save": "Yanıtları gönder"
     }
   },
   "document_upload": {
