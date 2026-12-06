@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Projeler'e geç",
       "initiatives": "Girişimler'e geç",
-      "lite": "Görevlerim'e geç"
+      "lite": "Görevlerim'e geç",
+      "approvals": "Kabuller'e geç"
     },
     "apps": {
       "initiatives": "Girişimler",
-      "lite": "Görevlerim"
+      "lite": "Görevlerim",
+      "approvals": "Kabuller"
     },
     "open_projects": "Projeler'i aç",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Görevlerim",
         "description": "Herkesin kendi iş öğelerini gösteren basit bir uygulama: şimdi ne yapılacak, ne bekliyor ve ne gecikti."
+      },
+      "approvals": {
+        "title": "Kabuller",
+        "description": "Tüm kabulleri tek yerde toplayan uygulama: kartlar, aşamaya göre liste ve pano ile bir dosyayı incelemek için tam ekran sayfa."
       }
     }
   },
@@ -1524,5 +1530,102 @@
     "uploading": "Yükleniyor… {percent}%",
     "checking": "Dosya denetleniyor… {percent}%",
     "finishing": "Tamamlanıyor…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Onayımı bekleyenler",
+      "owned": "Bana ait olanlar",
+      "all": "Tümü"
+    },
+    "views": {
+      "label": "Görünüm",
+      "cards": "Kartlar",
+      "board": "Pano",
+      "list": "Liste"
+    },
+    "stages": {
+      "preparation": "Hazırlık",
+      "in_approval": "Onayda",
+      "corrections_requested": "Düzeltme istendi",
+      "approved": "Onaylandı"
+    },
+    "table": {
+      "name": "İş öğesi",
+      "stage": "Aşama",
+      "version": "Sürüm",
+      "steps": "Adımlar",
+      "due_date": "Son tarih",
+      "owner": "Sahip"
+    },
+    "csv": {
+      "key": "Anahtar",
+      "name": "Ad",
+      "stage": "Aşama",
+      "version": "Sürüm",
+      "steps": "Onaylanan adımlar",
+      "due_date": "Son tarih",
+      "owner": "Sahip",
+      "approvers_now": "Bekleyen kişi"
+    },
+    "search_label": "Kabullerde ara",
+    "search_placeholder": "Ada veya anahtara göre ara",
+    "refresh": "Yenile",
+    "load_error": "Kabuller yüklenemedi.",
+    "load_more": "Daha fazla yükle",
+    "shown": "{total} içinden {shown} gösteriliyor",
+    "board_partial": "Pano, şimdiye kadar yüklenen kabulleri gösterir. Kalanını görmek için daha fazla yükleyin.",
+    "card": {
+      "version": "Sürüm {number}",
+      "no_version": "Henüz sürüm yok",
+      "steps": "{approved} / {total} adım onaylandı",
+      "waiting_for_you": "Sizi bekliyor",
+      "no_owner": "Sahip yok",
+      "no_due_date": "Son tarih yok"
+    },
+    "filters": {
+      "button": "Filtreler",
+      "button_active": "Filtreler ({count})",
+      "clear": "Filtreleri temizle",
+      "stage": "Aşama",
+      "all_stages": "Tüm aşamalar",
+      "project": "Proje",
+      "all_projects": "Tüm projeler",
+      "owner": "Sahip",
+      "approver": "Onaylayan",
+      "anyone": "Herkes",
+      "due_from": "Son tarih başlangıcı",
+      "due_to": "Son tarih bitişi",
+      "overdue": "Yalnızca gecikenler",
+      "sort": "Sırala",
+      "order": {
+        "due": "Son tarih",
+        "-updated": "Son güncellenen",
+        "name": "Ad"
+      }
+    },
+    "empty": {
+      "title_waiting": "Onayınızı bekleyen bir şey yok",
+      "description_waiting": "Kararınızı gerektiren kabuller burada görünür.",
+      "title_owned": "Size ait kabul yok",
+      "description_owned": "Sahibi olduğunuz iş öğelerinin kabulleri burada görünür.",
+      "title_all": "Henüz kabul yok",
+      "description_all": "Bir iş öğesinde dosya kabule gönderildiğinde kabuller burada görünür.",
+      "filtered_title": "Eşleşen kabul yok",
+      "filtered_description": "Daha fazlasını görmek için filtreleri değiştirin veya temizleyin."
+    },
+    "export": {
+      "button": "CSV olarak dışa aktar",
+      "title": "Dışa aktarma eksik",
+      "capped": "Dosya yalnızca ilk {limit} kabulü içerir.",
+      "failed": "Dışa aktarma başarısız oldu. Tekrar deneyin."
+    },
+    "detail": {
+      "title": "Kabul",
+      "back": "Kabullere dön",
+      "viewer": "Dosya görüntüleyici",
+      "no_version": "Bu kabulün henüz sürümü yok.",
+      "unavailable_title": "Kabul kullanılamıyor",
+      "unavailable_description": "Kabul yüklenemedi."
+    }
   }
 }

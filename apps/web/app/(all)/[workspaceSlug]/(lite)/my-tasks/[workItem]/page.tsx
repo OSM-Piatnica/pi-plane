@@ -14,7 +14,7 @@ import { AppEmptyState } from "@/components/app-rail/app-empty-state";
 import { ContentWrapper } from "@/components/core/content-wrapper";
 import { LiteWorkItemDetail } from "@/components/lite/detail/work-item-detail";
 import { LitePageHeader } from "@/components/lite/page-header";
-import { getProjectsWorkItemPath, parseLiteWorkItemKey } from "@/helpers/lite-detail";
+import { parseLiteWorkItemKey } from "@/helpers/lite-detail";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";

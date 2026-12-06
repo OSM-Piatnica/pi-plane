@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Prepnúť na Projekty",
       "initiatives": "Prepnúť na Iniciatívy",
-      "lite": "Prepnúť na Moje úlohy"
+      "lite": "Prepnúť na Moje úlohy",
+      "approvals": "Prepnúť na Akceptácie"
     },
     "apps": {
       "initiatives": "Iniciatívy",
-      "lite": "Moje úlohy"
+      "lite": "Moje úlohy",
+      "approvals": "Akceptácie"
     },
     "open_projects": "Otvoriť Projekty",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Moje úlohy",
         "description": "Jednoduchá aplikácia s vlastnými pracovnými položkami každého: čo robiť teraz, čo čaká a čo je po termíne."
+      },
+      "approvals": {
+        "title": "Akceptácie",
+        "description": "Aplikácia so všetkými akceptáciami na jednom mieste: karty, zoznam a tabuľa podľa fáz a celoobrazovková stránka na kontrolu súboru."
       }
     }
   },
@@ -1524,5 +1530,102 @@
     "uploading": "Nahrávanie… {percent}%",
     "checking": "Kontrola súboru… {percent}%",
     "finishing": "Dokončovanie…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Čakajú na moje schválenie",
+      "owned": "Moje",
+      "all": "Všetky"
+    },
+    "views": {
+      "label": "Zobrazenie",
+      "cards": "Karty",
+      "board": "Tabuľa",
+      "list": "Zoznam"
+    },
+    "stages": {
+      "preparation": "Príprava",
+      "in_approval": "V schvaľovaní",
+      "corrections_requested": "Vyžiadané úpravy",
+      "approved": "Schválené"
+    },
+    "table": {
+      "name": "Pracovná položka",
+      "stage": "Fáza",
+      "version": "Verzia",
+      "steps": "Kroky",
+      "due_date": "Termín",
+      "owner": "Vlastník"
+    },
+    "csv": {
+      "key": "Kľúč",
+      "name": "Názov",
+      "stage": "Fáza",
+      "version": "Verzia",
+      "steps": "Schválené kroky",
+      "due_date": "Termín",
+      "owner": "Vlastník",
+      "approvers_now": "Čaká na"
+    },
+    "search_label": "Hľadať akceptácie",
+    "search_placeholder": "Hľadať podľa názvu alebo kľúča",
+    "refresh": "Obnoviť",
+    "load_error": "Akceptácie sa nepodarilo načítať.",
+    "load_more": "Načítať viac",
+    "shown": "Zobrazené {shown} z {total}",
+    "board_partial": "Tabuľa zobrazuje doteraz načítané akceptácie. Načítajte viac, aby ste videli zvyšok.",
+    "card": {
+      "version": "Verzia {number}",
+      "no_version": "Zatiaľ bez verzie",
+      "steps": "{approved} / {total} schválených krokov",
+      "waiting_for_you": "Čaká na vás",
+      "no_owner": "Bez vlastníka",
+      "no_due_date": "Bez termínu"
+    },
+    "filters": {
+      "button": "Filtre",
+      "button_active": "Filtre ({count})",
+      "clear": "Vymazať filtre",
+      "stage": "Fáza",
+      "all_stages": "Všetky fázy",
+      "project": "Projekt",
+      "all_projects": "Všetky projekty",
+      "owner": "Vlastník",
+      "approver": "Schvaľovateľ",
+      "anyone": "Ktokoľvek",
+      "due_from": "Termín od",
+      "due_to": "Termín do",
+      "overdue": "Iba po termíne",
+      "sort": "Zoradiť podľa",
+      "order": {
+        "due": "Termín",
+        "-updated": "Nedávno aktualizované",
+        "name": "Názov"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nič nečaká na vaše schválenie",
+      "description_waiting": "Akceptácie, ktoré vyžadujú vaše rozhodnutie, sa zobrazia tu.",
+      "title_owned": "Nemáte žiadne vlastné akceptácie",
+      "description_owned": "Akceptácie pracovných položiek, ktorých ste vlastníkom, sa zobrazia tu.",
+      "title_all": "Zatiaľ žiadne akceptácie",
+      "description_all": "Akceptácie sa zobrazia tu, keď sa súbor odošle na akceptáciu v pracovnej položke.",
+      "filtered_title": "Žiadne zodpovedajúce akceptácie",
+      "filtered_description": "Zmeňte alebo vymažte filtre, aby ste videli viac."
+    },
+    "export": {
+      "button": "Exportovať CSV",
+      "title": "Export je neúplný",
+      "capped": "Súbor obsahuje iba prvých {limit} akceptácií.",
+      "failed": "Export zlyhal. Skúste to znova."
+    },
+    "detail": {
+      "title": "Akceptácia",
+      "back": "Späť na akceptácie",
+      "viewer": "Prehliadač súborov",
+      "no_version": "Táto akceptácia zatiaľ nemá verziu.",
+      "unavailable_title": "Akceptácia nie je dostupná",
+      "unavailable_description": "Akceptáciu sa nepodarilo načítať."
+    }
   }
 }
