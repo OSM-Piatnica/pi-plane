@@ -61,6 +61,28 @@ Approvals are given on the latest version only. The conditions are checked again
 
 A request for corrections pauses every approval of the latest version, `always` steps included, until a new version is added. It needs a comment (at most 2,000 characters), or at least one open remark on the version ([annotations](annotations.md)) when the comment is left empty. Decisions given before the request stay with that version, and a step with restart off carries them to the next one as usual.
 
+## Reasons and answers (C8b)
+
+From SPEC-05 ("przy każdym NOK poprawione / wyjaśnione", "w kolejnej rundzie oceniający widzi swoją uwagę i odpowiedź ownera"). Studio allows one request for corrections per version, so each request is one rejection, with its reason. Its **items** are:
+
+- the request's own reason (its comment, when there is one), and
+- every remark ([annotations](annotations.md)) that was open on the version's document when the request was made, even if it was resolved afterwards. Each remark has its own text, author and page.
+
+On the next version the owner (or a project admin) answers each item: **fixed**, or **explained** with a text (at most 1,000 characters; required for an explanation). The endpoint is `POST .../approval/corrections/<request id>/answers/` with `{"answers": [{"annotation_id"?, "outcome": "fixed" | "explained", "text"?}]}` (no `annotation_id` is the request's own reason), and it answers the request with its items. An answer can be sent again and replaces the one before. Answers are possible only on the version that follows the one the request was made on, and only for the request of the version before the latest one (`request_not_current` otherwise); if that next version is withdrawn, the answers stay with the request and show on the next one sent.
+
+The approvers read the items with their answers next to the new version (`previous_corrections` of `GET /versions/<n>/`, and in the panel above the steps), before deciding. This changes nothing in the engine: carry and reset, the pause after corrections and `review_blocked` work as before, and an answer does not unlock a step.
+
+Answering tells the approvers of the steps that need approval on the latest version (`corrections_answered`, the email says how many items were answered). The history has a `corrections_answered` event.
+
+## Withdrawing a version (C8b)
+
+From SPEC-05 ("wycofanie rundy ... zostaje w historii"). The owner or a project admin withdraws the **latest** version while nobody has decided on it (`POST /versions/<n>/withdraw/`, which answers the acceptance): no approval was given on it (a decision carried from an earlier version is not one of its own) and no request for corrections was made on it. A version somebody decided on answers `409` with `version_decided`; an older version `409` with `not_latest_version`. The acceptance says whether the person may (`can_withdraw_version`).
+
+- The version stays in the history, marked withdrawn (`withdrawn_at`, `withdrawn_by`), and keeps its number: the next version sent is numbered after every version there is, so a gap shows where one was withdrawn.
+- The acceptance goes back to the state before it. The engine reads the latest version that was not withdrawn, so the previous version is the latest again with its own decisions and its own copy of the workflow (a change of the workflow made while the withdrawn version was latest is not applied to it), or the acceptance is back in `preparation` when it was the first version. The work item and the steps move with it: steps the version had made available lock again, and a request for corrections on the previous version is in force again.
+- The document and its versions stay in the store (nothing is deleted).
+- The approvers of the steps that were asked for approval on it (a step that kept its approval was not asked) are told (`version_withdrawn`); the person who withdrew it is not. Departments are not told by RACI role. The history has a `version_withdrawn` event.
+
 ## Notifications
 
 Roadmap step C5. The service queues the notifications where it writes its events, after the transaction has committed and the lock on the acceptance is released (`plane.utils.approval.notifications`, task `plane.bgtasks.approval_notification_task`). A change that is refused tells nobody. Each person gets an entry in the inbox, written in their language by the web app, and an email log that the email tasks send at once or in the digest, as for any work item update. The entry names the work item, the version number and the person who acted.
@@ -72,6 +94,8 @@ Roadmap step C5. The service queues the notifications where it writes its events
 | Corrections requested    | the owners and every approver                                                                                   |
 | Version approved         | the owners, every approver and the subscribers of the work item                                                 |
 | A step approved          | nobody directly: the next approver hears "available", and departments by role (below)                           |
+| Corrections answered     | the approvers of the steps that need approval on the latest version (C8b)                                       |
+| Version withdrawn        | the approvers of the steps that were asked for approval on it (C8b)                                             |
 
 - **Owners** are the assignees of the acceptance work item, directly or through a group.
 - **Not the actor.** The person who made the change is never told. A person who qualifies for several events of one action hears one, the most important (approved, corrections, new version, available, step approved).
@@ -96,7 +120,8 @@ All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_
 | `GET /versions/<n>/`             | one version with its own workflow, decisions and requests for corrections                                                                                                                                                                                                     |
 | `POST /steps/<step_id>/approve/` | `{"version"?}`: approves a step on the latest version                                                                                                                                                                                                                         |
 | `POST /request-corrections/`     | `{"comment"}`: requests corrections on the latest version                                                                                                                                                                                                                     |
-| `GET /events/`                   | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested                                                                                                                                          |
+| `POST /versions/<n>/withdraw/`   | withdraws the latest version while nobody has decided on it (C8b, below)                                                                                                                                                                                                      |
+| `GET /events/`                   | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested, corrections answered, version withdrawn                                                                                                 |
 
 Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
 
@@ -110,6 +135,7 @@ A work item of the _approval_ kind shows an **Acceptance** panel in the work ite
 - **Request corrections** asks for a comment; when the latest version has open remarks the comment is optional (decision 2, the server counts them with `open_annotation_count`).
 - **Add version** (owners and project admins who are members, not guests) picks a file and uploads it to the [document store](document-store.md), then sends it for approval. The first file makes a new document of the work item, later ones new versions of it.
 - **Configure workflow**: add, reorder and remove steps; name, approver (members and guests of the project), due date, unlock rule with a prerequisite picker, restart switch per step and for all. Cycles, missing prerequisites, empty names and a removal that other steps depend on are shown at the step before saving, and a change that resets the approvals of the latest version asks first (the same rule as the server: order, names, approvers, unlock conditions, added or removed steps).
+- **Withdraw** (C8b) on the latest version, with a confirmation, for owners and project admins while nobody has decided on it; a withdrawn version shows a "Withdrawn" badge and no steps. **Corrections to version n** (C8b) above the steps of a version that follows a request for corrections: each item with the owner's answer, and **Answer corrections** for owners and project admins on the latest version.
 - **History** tab: the events of the acceptance.
 - **Timeline bar**: "v2 · 3/5 approved", or "corrections requested". It reads the acceptance once per bar in view.
 - **State**: the manual state control of approval and review work items is disabled in the properties; a refused change shows a translated message.
