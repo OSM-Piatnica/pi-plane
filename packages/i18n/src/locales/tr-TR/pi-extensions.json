@@ -1459,7 +1459,8 @@
       "approved": "{number}. sürüm onaylandı.",
       "corrections_requested": "{actor}, {number}. sürüm için düzeltme istedi.",
       "workflow_changed": "{actor} iş akışını değiştirdi.",
-      "approvals_reset": "{number}. sürümün onayları sıfırlandı."
+      "approvals_reset": "{number}. sürümün onayları sıfırlandı.",
+      "escalated": "{step} adımı: son tarih geçti, üst makama iletildi."
     },
     "toasts": {
       "approved": "Onaylandı.",

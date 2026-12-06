@@ -15,7 +15,9 @@ Events and their direct recipients (the person who made the change is never told
 * ``step_unlocked``: the approver of a step the last decision made available;
 * ``corrections_requested``: the owners of the acceptance and every approver;
 * ``approved``: the owners, every approver and the subscribers of the work item;
-* ``step_approved``: nobody directly (the next approver hears ``step_unlocked``).
+* ``step_approved``: nobody directly (the next approver hears ``step_unlocked``);
+* ``escalated`` (C8c): the owners, the approver of the late step and the heads of the approver's department, as
+  ``plane.utils.approval.escalation`` works them out; it is an event of the system, so nobody is the actor.
 
 The owners are the assignees of the acceptance work item, directly or through a group. On top of them the people of
 the departments with a RACI role on the work item hear about the events the workspace's matrix gives their role
@@ -43,9 +45,10 @@ STEP_UNLOCKED = "step_unlocked"
 STEP_APPROVED = "step_approved"
 CORRECTIONS_REQUESTED = "corrections_requested"
 APPROVED = "approved"
+ESCALATED = "escalated"
 
 # A person who qualifies for several events of one action hears about the first of these
-EVENT_PRIORITY = (APPROVED, CORRECTIONS_REQUESTED, VERSION_ADDED, STEP_UNLOCKED, STEP_APPROVED)
+EVENT_PRIORITY = (APPROVED, CORRECTIONS_REQUESTED, VERSION_ADDED, STEP_UNLOCKED, STEP_APPROVED, ESCALATED)
 
 DIRECT = "direct"
 RACI = "raci"
@@ -63,6 +66,7 @@ RACI_EVENTS = {
     STEP_APPROVED: ("approval_decided",),
     CORRECTIONS_REQUESTED: ("approval_decided",),
     APPROVED: ("approval_decided", "completed"),
+    ESCALATED: (),
 }
 
 # The longest part of a request for corrections that goes into an email
@@ -168,12 +172,15 @@ def owner_ids_of(issue):
     return owners
 
 
-def plan_notifications(approval, actor_id, events):
+def plan_notifications(approval, actor_id, events, extra_direct=None):
     """
     ``{user id: {"event", "source", "step_ids"}}``: who is told what about the events of one action on an acceptance.
 
     ``events`` is ``[{"event": ..., "step_ids": [...]}]`` as the service queues them. Only active members of the
     project who can see the work item, and are active people, are in the result.
+
+    ``extra_direct`` is ``{event: {user id: [step ids]}}``: recipients an event brings with it that
+    ``direct_recipients`` does not work out (the escalation, C8c).
     """
     from plane.db.models import (
         ApprovalStep,
@@ -215,6 +222,10 @@ def plan_notifications(approval, actor_id, events):
         for raci_event in RACI_EVENTS.get(event, ()):
             found |= {str(user_id) for user_id in raci_recipient_ids(issue, raci_event, exclude=[actor_id])}
         raci[event] = found
+
+    for event, found in (extra_direct or {}).items():
+        direct[event] = found
+        steps_by_event.setdefault(event, [])
 
     merged = merge_events(direct, raci, steps_by_event, actor_id)
     if not merged:

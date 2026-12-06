@@ -429,6 +429,8 @@ CELERY_IMPORTS = (
     "plane.bgtasks.project_copy_task",
     # checksum check of document versions
     "plane.bgtasks.document_checksum_task",
+    # escalation of approval steps after their due date
+    "plane.bgtasks.approval_escalation_task",
 )
 
 # Work item due date reminders

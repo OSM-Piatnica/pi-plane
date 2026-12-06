@@ -1459,7 +1459,8 @@
       "approved": "Verzia {number} je schválená.",
       "corrections_requested": "{actor} vyžiadal(a) úpravy verzie {number}.",
       "workflow_changed": "{actor} zmenil(a) workflow.",
-      "approvals_reset": "Schválenia verzie {number} boli vynulované."
+      "approvals_reset": "Schválenia verzie {number} boli vynulované.",
+      "escalated": "Krok {step}: termín uplynul, eskalované."
     },
     "toasts": {
       "approved": "Schválené.",

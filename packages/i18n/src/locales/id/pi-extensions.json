@@ -1459,7 +1459,8 @@
       "approved": "Versi {number} telah disetujui.",
       "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
       "workflow_changed": "{actor} mengubah alur kerja.",
-      "approvals_reset": "Persetujuan versi {number} telah direset."
+      "approvals_reset": "Persetujuan versi {number} telah direset.",
+      "escalated": "Langkah {step}: tenggat lewat, dieskalasi."
     },
     "toasts": {
       "approved": "Disetujui.",

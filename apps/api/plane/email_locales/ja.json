@@ -184,6 +184,7 @@
     "step_unlocked": "あなたの承認ステップ <strong>{step}</strong> が利用可能になりました(バージョン {version})。",
     "step_approved": "<strong>{actor}</strong> がバージョン {version} のステップ <strong>{step}</strong> を承認しました。",
     "corrections_requested": "<strong>{actor}</strong> がバージョン {version} の修正を依頼しました。",
-    "approved": "<strong>{actor}</strong> がバージョン {version} を承認しました。すべてのステップが承認済みです。"
+    "approved": "<strong>{actor}</strong> がバージョン {version} を承認しました。すべてのステップが承認済みです。",
+    "escalated": "承認ステップ <strong>{step}</strong> の期限が過ぎました(バージョン {version})。"
   }
 }

@@ -192,6 +192,7 @@
     "step_unlocked": "Your approval step <strong>{step}</strong> is available now (version {version}).",
     "step_approved": "<strong>{actor}</strong> approved the step <strong>{step}</strong> on version {version}.",
     "corrections_requested": "<strong>{actor}</strong> requested corrections to version {version}.",
-    "approved": "<strong>{actor}</strong> approved version {version}: every step is approved."
+    "approved": "<strong>{actor}</strong> approved version {version}: every step is approved.",
+    "escalated": "The due date of the approval step <strong>{step}</strong> has passed (version {version})."
   }
 }

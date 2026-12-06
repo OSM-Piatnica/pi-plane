@@ -104,7 +104,8 @@
       "approval_step_unlocked": "heeft uw goedkeuringsstap <value/> beschikbaar gemaakt",
       "approval_step_approved": "heeft de stap <value/> goedgekeurd",
       "approval_corrections_requested": "heeft correcties gevraagd voor versie <value/>",
-      "approval_approved": "heeft versie <value/> goedgekeurd"
+      "approval_approved": "heeft versie <value/> goedgekeurd",
+      "approval_escalated": "De deadline van goedkeuringsstap <value/> is verstreken"
     },
     "access_request": {
       "approved": "heeft uw verzoek om lid te worden van <value/> goedgekeurd",

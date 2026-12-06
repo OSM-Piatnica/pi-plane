@@ -1459,7 +1459,8 @@
       "approved": "Версію {number} погоджено.",
       "corrections_requested": "{actor} запросив(ла) правки до версії {number}.",
       "workflow_changed": "{actor} змінив(ла) workflow.",
-      "approvals_reset": "Погодження версії {number} скинуто."
+      "approvals_reset": "Погодження версії {number} скинуто.",
+      "escalated": "Крок {step}: термін минув, ескальовано."
     },
     "toasts": {
       "approved": "Погоджено.",

@@ -104,7 +104,8 @@
       "approval_step_unlocked": "hat Ihren Freigabeschritt <value/> freigeschaltet",
       "approval_step_approved": "hat den Schritt <value/> freigegeben",
       "approval_corrections_requested": "hat Korrekturen an Version <value/> angefordert",
-      "approval_approved": "hat Version <value/> freigegeben"
+      "approval_approved": "hat Version <value/> freigegeben",
+      "approval_escalated": "Die Frist des Freigabeschritts <value/> ist abgelaufen"
     },
     "access_request": {
       "approved": "hat Ihre Anfrage zum Beitritt zu <value/> genehmigt",

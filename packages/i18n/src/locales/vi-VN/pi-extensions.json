@@ -1459,7 +1459,8 @@
       "approved": "Phiên bản {number} đã được duyệt.",
       "corrections_requested": "{actor} đã yêu cầu chỉnh sửa phiên bản {number}.",
       "workflow_changed": "{actor} đã thay đổi quy trình.",
-      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại."
+      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "escalated": "Bước {step}: đã quá hạn, đã báo cấp trên."
     },
     "toasts": {
       "approved": "Đã duyệt.",

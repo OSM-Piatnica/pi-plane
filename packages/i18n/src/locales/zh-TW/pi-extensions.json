@@ -1459,7 +1459,8 @@
       "approved": "版本 {number} 已核准。",
       "corrections_requested": "{actor} 要求修改版本 {number}。",
       "workflow_changed": "{actor} 變更了工作流程。",
-      "approvals_reset": "版本 {number} 的核准已重設。"
+      "approvals_reset": "版本 {number} 的核准已重設。",
+      "escalated": "步驟 {step}:已超過截止日期,已升級處理。"
     },
     "toasts": {
       "approved": "已核准。",

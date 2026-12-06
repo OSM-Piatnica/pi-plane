@@ -1473,7 +1473,8 @@
       "approved": "Wersja {number} została zatwierdzona.",
       "corrections_requested": "{actor} zgłosił(a) poprawki do wersji {number}.",
       "workflow_changed": "{actor} zmienił(a) workflow.",
-      "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane."
+      "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane.",
+      "escalated": "Krok {step}: termin minął, eskalowano."
     },
     "toasts": {
       "approved": "Zatwierdzono.",

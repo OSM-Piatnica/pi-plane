@@ -1459,7 +1459,8 @@
       "approved": "Версия {number} согласована.",
       "corrections_requested": "{actor} запросил(а) правки к версии {number}.",
       "workflow_changed": "{actor} изменил(а) workflow.",
-      "approvals_reset": "Согласования версии {number} сброшены."
+      "approvals_reset": "Согласования версии {number} сброшены.",
+      "escalated": "Шаг {step}: срок истёк, эскалировано."
     },
     "toasts": {
       "approved": "Согласовано.",

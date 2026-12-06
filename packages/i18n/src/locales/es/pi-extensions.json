@@ -1459,7 +1459,8 @@
       "approved": "La versión {number} está aprobada.",
       "corrections_requested": "{actor} solicitó correcciones de la versión {number}.",
       "workflow_changed": "{actor} cambió el flujo de trabajo.",
-      "approvals_reset": "Se restablecieron las aprobaciones de la versión {number}."
+      "approvals_reset": "Se restablecieron las aprobaciones de la versión {number}.",
+      "escalated": "Paso {step}: venció el plazo, escalado."
     },
     "toasts": {
       "approved": "Aprobado.",

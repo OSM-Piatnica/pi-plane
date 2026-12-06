@@ -1459,7 +1459,8 @@
       "approved": "Versiunea {number} este aprobată.",
       "corrections_requested": "{actor} a solicitat corecturi pentru versiunea {number}.",
       "workflow_changed": "{actor} a modificat fluxul.",
-      "approvals_reset": "Aprobările versiunii {number} au fost resetate."
+      "approvals_reset": "Aprobările versiunii {number} au fost resetate.",
+      "escalated": "Pasul {step}: termen expirat, escaladat."
     },
     "toasts": {
       "approved": "Aprobat.",

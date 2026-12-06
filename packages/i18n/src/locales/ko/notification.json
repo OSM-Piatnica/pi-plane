@@ -104,7 +104,8 @@
       "approval_step_unlocked": "님이 회원님의 승인 단계 <value/>을(를) 열었습니다",
       "approval_step_approved": "님이 단계 <value/>을(를) 승인했습니다",
       "approval_corrections_requested": "님이 버전 <value/>의 수정을 요청했습니다",
-      "approval_approved": "님이 버전 <value/>을(를) 승인했습니다"
+      "approval_approved": "님이 버전 <value/>을(를) 승인했습니다",
+      "approval_escalated": "승인 단계 <value/>의 기한이 지났습니다"
     },
     "access_request": {
       "approved": "<value/> 참여 요청을 승인했습니다",

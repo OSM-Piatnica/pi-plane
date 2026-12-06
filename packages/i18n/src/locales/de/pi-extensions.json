@@ -1459,7 +1459,8 @@
       "approved": "Version {number} ist genehmigt.",
       "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
       "workflow_changed": "{actor} hat den Workflow geändert.",
-      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt."
+      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "escalated": "Schritt {step}: Frist abgelaufen, eskaliert."
     },
     "toasts": {
       "approved": "Genehmigt.",

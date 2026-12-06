@@ -1459,7 +1459,8 @@
       "approved": "Версия {number} е одобрена.",
       "corrections_requested": "{actor} поиска корекции на версия {number}.",
       "workflow_changed": "{actor} промени работния процес.",
-      "approvals_reset": "Одобренията на версия {number} бяха нулирани."
+      "approvals_reset": "Одобренията на версия {number} бяха нулирани.",
+      "escalated": "Етап {step}: срокът изтече, ескалирано."
     },
     "toasts": {
       "approved": "Одобрено.",

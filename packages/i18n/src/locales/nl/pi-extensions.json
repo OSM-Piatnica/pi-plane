@@ -1459,7 +1459,8 @@
       "approved": "Versie {number} is goedgekeurd.",
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
-      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet."
+      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
+      "escalated": "Stap {step}: deadline verstreken, geëscaleerd."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
