@@ -8,6 +8,7 @@
 import { API_BASE_URL } from "@plane/constants";
 import type {
   TApproval,
+  TApprovalListResponse,
   TApprovalEvent,
   TApproverSuggestions,
   TDelegationCandidate,
@@ -158,6 +159,15 @@ export class ApprovalService extends APIService {
     return this.post(this.url(workspaceSlug, projectId, issueId, `steps/${stepId}/delegate/`), {
       approver_id: approverId,
     })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** The acceptances the person may see in the workspace, one page (C6, `docs/approvals-app.md`) */
+  async listWorkspace(workspaceSlug: string, params: Record<string, string | number>): Promise<TApprovalListResponse> {
+    return this.get(`/api/workspaces/${workspaceSlug}/approvals/`, { params })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

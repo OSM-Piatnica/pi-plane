@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "切换到项目",
       "initiatives": "切换到举措",
-      "lite": "切换到我的任务"
+      "lite": "切换到我的任务",
+      "approvals": "切换到验收"
     },
     "apps": {
       "initiatives": "举措",
-      "lite": "我的任务"
+      "lite": "我的任务",
+      "approvals": "验收"
     },
     "open_projects": "打开项目",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "我的任务",
         "description": "一个简单的应用，显示每个人自己的工作项：现在要做什么、在等什么、什么已逾期。"
+      },
+      "approvals": {
+        "title": "验收",
+        "description": "一个集中展示所有验收的应用：卡片、列表和按阶段划分的看板，以及用于审阅文件的全屏页面。"
       }
     }
   },
@@ -1543,5 +1549,102 @@
     "uploading": "正在上传…{percent}%",
     "checking": "正在检查文件…{percent}%",
     "finishing": "即将完成…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "等待我审批",
+      "owned": "我负责的",
+      "all": "全部"
+    },
+    "views": {
+      "label": "视图",
+      "cards": "卡片",
+      "board": "看板",
+      "list": "列表"
+    },
+    "stages": {
+      "preparation": "准备中",
+      "in_approval": "审批中",
+      "corrections_requested": "已请求修改",
+      "approved": "已批准"
+    },
+    "table": {
+      "name": "工作项",
+      "stage": "阶段",
+      "version": "版本",
+      "steps": "步骤",
+      "due_date": "截止日期",
+      "owner": "负责人"
+    },
+    "csv": {
+      "key": "键",
+      "name": "名称",
+      "stage": "阶段",
+      "version": "版本",
+      "steps": "已批准步骤",
+      "due_date": "截止日期",
+      "owner": "负责人",
+      "approvers_now": "等待审批人"
+    },
+    "search_label": "搜索验收",
+    "search_placeholder": "按名称或键搜索",
+    "refresh": "刷新",
+    "load_error": "无法加载验收。",
+    "load_more": "加载更多",
+    "shown": "显示 {shown} / {total}",
+    "board_partial": "看板显示目前已加载的验收。加载更多以查看其余内容。",
+    "card": {
+      "version": "版本 {number}",
+      "no_version": "暂无版本",
+      "steps": "已批准 {approved} / {total} 个步骤",
+      "waiting_for_you": "等待您处理",
+      "no_owner": "无负责人",
+      "no_due_date": "无截止日期"
+    },
+    "filters": {
+      "button": "筛选",
+      "button_active": "筛选（{count}）",
+      "clear": "清除筛选",
+      "stage": "阶段",
+      "all_stages": "所有阶段",
+      "project": "项目",
+      "all_projects": "所有项目",
+      "owner": "负责人",
+      "approver": "审批人",
+      "anyone": "任何人",
+      "due_from": "截止日期起",
+      "due_to": "截止日期止",
+      "overdue": "仅显示已逾期",
+      "sort": "排序方式",
+      "order": {
+        "due": "截止日期",
+        "-updated": "最近更新",
+        "name": "名称"
+      }
+    },
+    "empty": {
+      "title_waiting": "没有等待您审批的内容",
+      "description_waiting": "需要您决定的验收会显示在这里。",
+      "title_owned": "您没有负责的验收",
+      "description_owned": "您负责的工作项的验收会显示在这里。",
+      "title_all": "暂无验收",
+      "description_all": "在工作项中将文件送交验收后，验收会显示在这里。",
+      "filtered_title": "没有匹配的验收",
+      "filtered_description": "更改或清除筛选条件以查看更多。"
+    },
+    "export": {
+      "button": "导出 CSV",
+      "title": "导出不完整",
+      "capped": "文件仅包含前 {limit} 个验收。",
+      "failed": "导出失败。请重试。"
+    },
+    "detail": {
+      "title": "验收",
+      "back": "返回验收",
+      "viewer": "文件查看器",
+      "no_version": "此验收暂无版本。",
+      "unavailable_title": "验收不可用",
+      "unavailable_description": "无法加载该验收。"
+    }
   }
 }
