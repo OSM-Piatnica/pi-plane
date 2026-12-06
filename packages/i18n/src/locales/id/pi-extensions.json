@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Beralih ke Proyek",
       "initiatives": "Beralih ke Inisiatif",
-      "lite": "Beralih ke Tugas saya"
+      "lite": "Beralih ke Tugas saya",
+      "approvals": "Beralih ke Akseptasi"
     },
     "apps": {
       "initiatives": "Inisiatif",
-      "lite": "Tugas saya"
+      "lite": "Tugas saya",
+      "approvals": "Akseptasi"
     },
     "open_projects": "Buka Proyek",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Tugas saya",
         "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
+      },
+      "approvals": {
+        "title": "Akseptasi",
+        "description": "Aplikasi dengan semua akseptasi di satu tempat: kartu, daftar, dan papan per tahap, serta halaman layar penuh untuk meninjau berkas."
       }
     }
   },
@@ -1553,5 +1559,102 @@
     "uploading": "Mengunggah… {percent}%",
     "checking": "Memeriksa berkas… {percent}%",
     "finishing": "Menyelesaikan…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Menunggu persetujuan saya",
+      "owned": "Milik saya",
+      "all": "Semua"
+    },
+    "views": {
+      "label": "Tampilan",
+      "cards": "Kartu",
+      "board": "Papan",
+      "list": "Daftar"
+    },
+    "stages": {
+      "preparation": "Persiapan",
+      "in_approval": "Dalam persetujuan",
+      "corrections_requested": "Perbaikan diminta",
+      "approved": "Disetujui"
+    },
+    "table": {
+      "name": "Item kerja",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah",
+      "due_date": "Tenggat",
+      "owner": "Pemilik"
+    },
+    "csv": {
+      "key": "Kunci",
+      "name": "Nama",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah disetujui",
+      "due_date": "Tenggat",
+      "owner": "Pemilik",
+      "approvers_now": "Menunggu"
+    },
+    "search_label": "Cari akseptasi",
+    "search_placeholder": "Cari berdasarkan nama atau kunci",
+    "refresh": "Segarkan",
+    "load_error": "Akseptasi tidak dapat dimuat.",
+    "load_more": "Muat lebih banyak",
+    "shown": "Menampilkan {shown} dari {total}",
+    "board_partial": "Papan menampilkan akseptasi yang sudah dimuat. Muat lebih banyak untuk melihat sisanya.",
+    "card": {
+      "version": "Versi {number}",
+      "no_version": "Belum ada versi",
+      "steps": "{approved} / {total} langkah disetujui",
+      "waiting_for_you": "Menunggu Anda",
+      "no_owner": "Tanpa pemilik",
+      "no_due_date": "Tanpa tenggat"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Hapus filter",
+      "stage": "Tahap",
+      "all_stages": "Semua tahap",
+      "project": "Proyek",
+      "all_projects": "Semua proyek",
+      "owner": "Pemilik",
+      "approver": "Penyetuju",
+      "anyone": "Siapa saja",
+      "due_from": "Tenggat dari",
+      "due_to": "Tenggat sampai",
+      "overdue": "Hanya yang terlambat",
+      "sort": "Urutkan berdasarkan",
+      "order": {
+        "due": "Tenggat",
+        "-updated": "Baru diperbarui",
+        "name": "Nama"
+      }
+    },
+    "empty": {
+      "title_waiting": "Tidak ada yang menunggu persetujuan Anda",
+      "description_waiting": "Akseptasi yang memerlukan keputusan Anda muncul di sini.",
+      "title_owned": "Anda tidak memiliki akseptasi",
+      "description_owned": "Akseptasi dari item kerja milik Anda muncul di sini.",
+      "title_all": "Belum ada akseptasi",
+      "description_all": "Akseptasi muncul di sini setelah berkas dikirim untuk akseptasi di item kerja.",
+      "filtered_title": "Tidak ada akseptasi yang cocok",
+      "filtered_description": "Ubah atau hapus filter untuk melihat lebih banyak."
+    },
+    "export": {
+      "button": "Ekspor CSV",
+      "title": "Ekspor tidak lengkap",
+      "capped": "Berkas hanya berisi {limit} akseptasi pertama.",
+      "failed": "Ekspor gagal. Coba lagi."
+    },
+    "detail": {
+      "title": "Akseptasi",
+      "back": "Kembali ke akseptasi",
+      "viewer": "Penampil berkas",
+      "no_version": "Akseptasi ini belum memiliki versi.",
+      "unavailable_title": "Akseptasi tidak tersedia",
+      "unavailable_description": "Akseptasi tidak dapat dimuat."
+    }
   }
 }

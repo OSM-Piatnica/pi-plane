@@ -36,6 +36,16 @@ const APP_RAIL_APP_DEFINITIONS: { [TKey in TAppRailAppKey]: TAppRailApp & { key:
     // a workspace admin switches it on; every role may use it, guests included (`docs/lite.md`)
     isEnabled: ({ features, workspaceRole }) => features.lite && workspaceRole !== undefined,
   },
+  approvals: {
+    key: "approvals",
+    i18n_label: "app_rail.apps.approvals",
+    i18n_switch_label: "app_rail.switch_to.approvals",
+    routeSegments: ["approvals"],
+    getHref: (workspaceSlug) => `/${workspaceSlug}/approvals/`,
+    // a workspace admin switches it on; every role may use it, guests included, since a guest can be an approver. A
+    // guest sees only what they approve, own or created (`docs/approvals-app.md`)
+    isEnabled: ({ features, workspaceRole }) => features.approvals && workspaceRole !== undefined,
+  },
   initiatives: {
     key: "initiatives",
     i18n_label: "app_rail.apps.initiatives",

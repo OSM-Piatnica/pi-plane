@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Chuyển sang Dự án",
       "initiatives": "Chuyển sang Sáng kiến",
-      "lite": "Chuyển sang Việc của tôi"
+      "lite": "Chuyển sang Việc của tôi",
+      "approvals": "Chuyển sang Nghiệm thu"
     },
     "apps": {
       "initiatives": "Sáng kiến",
-      "lite": "Việc của tôi"
+      "lite": "Việc của tôi",
+      "approvals": "Nghiệm thu"
     },
     "open_projects": "Mở Dự án",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Việc của tôi",
         "description": "Ứng dụng đơn giản với các mục công việc của mỗi người: việc cần làm ngay, việc đang chờ và việc trễ hạn."
+      },
+      "approvals": {
+        "title": "Nghiệm thu",
+        "description": "Ứng dụng gom mọi hồ sơ nghiệm thu vào một nơi: thẻ, danh sách và bảng theo giai đoạn, cùng trang toàn màn hình để xem xét tệp."
       }
     }
   },
@@ -1553,5 +1559,102 @@
     "uploading": "Đang tải lên… {percent}%",
     "checking": "Đang kiểm tra tệp… {percent}%",
     "finishing": "Đang hoàn tất…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Đang chờ tôi phê duyệt",
+      "owned": "Của tôi",
+      "all": "Tất cả"
+    },
+    "views": {
+      "label": "Chế độ xem",
+      "cards": "Thẻ",
+      "board": "Bảng",
+      "list": "Danh sách"
+    },
+    "stages": {
+      "preparation": "Chuẩn bị",
+      "in_approval": "Đang phê duyệt",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa",
+      "approved": "Đã duyệt"
+    },
+    "table": {
+      "name": "Mục công việc",
+      "stage": "Giai đoạn",
+      "version": "Phiên bản",
+      "steps": "Các bước",
+      "due_date": "Hạn chót",
+      "owner": "Chủ sở hữu"
+    },
+    "csv": {
+      "key": "Khóa",
+      "name": "Tên",
+      "stage": "Giai đoạn",
+      "version": "Phiên bản",
+      "steps": "Số bước đã duyệt",
+      "due_date": "Hạn chót",
+      "owner": "Chủ sở hữu",
+      "approvers_now": "Đang chờ"
+    },
+    "search_label": "Tìm kiếm nghiệm thu",
+    "search_placeholder": "Tìm theo tên hoặc khóa",
+    "refresh": "Làm mới",
+    "load_error": "Không thể tải các hồ sơ nghiệm thu.",
+    "load_more": "Tải thêm",
+    "shown": "Hiển thị {shown} trên {total}",
+    "board_partial": "Bảng hiển thị các hồ sơ nghiệm thu đã tải đến hiện tại. Tải thêm để xem phần còn lại.",
+    "card": {
+      "version": "Phiên bản {number}",
+      "no_version": "Chưa có phiên bản",
+      "steps": "Đã duyệt {approved} / {total} bước",
+      "waiting_for_you": "Đang chờ bạn",
+      "no_owner": "Không có chủ sở hữu",
+      "no_due_date": "Không có hạn chót"
+    },
+    "filters": {
+      "button": "Bộ lọc",
+      "button_active": "Bộ lọc ({count})",
+      "clear": "Xóa bộ lọc",
+      "stage": "Giai đoạn",
+      "all_stages": "Tất cả giai đoạn",
+      "project": "Dự án",
+      "all_projects": "Tất cả dự án",
+      "owner": "Chủ sở hữu",
+      "approver": "Người phê duyệt",
+      "anyone": "Bất kỳ ai",
+      "due_from": "Hạn chót từ",
+      "due_to": "Hạn chót đến",
+      "overdue": "Chỉ quá hạn",
+      "sort": "Sắp xếp theo",
+      "order": {
+        "due": "Hạn chót",
+        "-updated": "Mới cập nhật",
+        "name": "Tên"
+      }
+    },
+    "empty": {
+      "title_waiting": "Không có gì đang chờ bạn phê duyệt",
+      "description_waiting": "Các hồ sơ nghiệm thu cần bạn quyết định sẽ xuất hiện tại đây.",
+      "title_owned": "Bạn không sở hữu hồ sơ nghiệm thu nào",
+      "description_owned": "Hồ sơ nghiệm thu của các mục công việc bạn sở hữu sẽ xuất hiện tại đây.",
+      "title_all": "Chưa có hồ sơ nghiệm thu",
+      "description_all": "Hồ sơ nghiệm thu sẽ xuất hiện tại đây khi một tệp được gửi nghiệm thu trong một mục công việc.",
+      "filtered_title": "Không có hồ sơ nghiệm thu phù hợp",
+      "filtered_description": "Thay đổi hoặc xóa bộ lọc để xem thêm."
+    },
+    "export": {
+      "button": "Xuất CSV",
+      "title": "Xuất chưa đầy đủ",
+      "capped": "Tệp chỉ chứa {limit} hồ sơ nghiệm thu đầu tiên.",
+      "failed": "Xuất thất bại. Hãy thử lại."
+    },
+    "detail": {
+      "title": "Nghiệm thu",
+      "back": "Quay lại nghiệm thu",
+      "viewer": "Trình xem tệp",
+      "no_version": "Hồ sơ nghiệm thu này chưa có phiên bản.",
+      "unavailable_title": "Hồ sơ nghiệm thu không khả dụng",
+      "unavailable_description": "Không thể tải hồ sơ nghiệm thu."
+    }
   }
 }

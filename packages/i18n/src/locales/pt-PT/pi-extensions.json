@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Mudar para Projetos",
       "initiatives": "Mudar para Iniciativas",
-      "lite": "Mudar para As minhas tarefas"
+      "lite": "Mudar para As minhas tarefas",
+      "approvals": "Ir para Aceitações"
     },
     "apps": {
       "initiatives": "Iniciativas",
-      "lite": "As minhas tarefas"
+      "lite": "As minhas tarefas",
+      "approvals": "Aceitações"
     },
     "open_projects": "Abrir Projetos",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "As minhas tarefas",
         "description": "Uma aplicação simples com os itens de trabalho de cada pessoa: o que fazer agora, o que espera e o que está atrasado."
+      },
+      "approvals": {
+        "title": "Aceitações",
+        "description": "Uma aplicação com todas as aceitações num só lugar: cartões, uma lista e um quadro por fase, além de uma página em ecrã inteiro para rever um ficheiro."
       }
     }
   },
@@ -1553,5 +1559,102 @@
     "uploading": "A carregar… {percent}%",
     "checking": "A verificar o ficheiro… {percent}%",
     "finishing": "A concluir…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "A aguardar a minha aprovação",
+      "owned": "Minhas",
+      "all": "Todas"
+    },
+    "views": {
+      "label": "Vista",
+      "cards": "Cartões",
+      "board": "Quadro",
+      "list": "Lista"
+    },
+    "stages": {
+      "preparation": "Preparação",
+      "in_approval": "Em aprovação",
+      "corrections_requested": "Correções pedidas",
+      "approved": "Aprovada"
+    },
+    "table": {
+      "name": "Item de trabalho",
+      "stage": "Fase",
+      "version": "Versão",
+      "steps": "Passos",
+      "due_date": "Data limite",
+      "owner": "Responsável"
+    },
+    "csv": {
+      "key": "Chave",
+      "name": "Nome",
+      "stage": "Fase",
+      "version": "Versão",
+      "steps": "Passos aprovados",
+      "due_date": "Data limite",
+      "owner": "Responsável",
+      "approvers_now": "A aguardar"
+    },
+    "search_label": "Pesquisar aceitações",
+    "search_placeholder": "Pesquisar por nome ou chave",
+    "refresh": "Atualizar",
+    "load_error": "Não foi possível carregar as aceitações.",
+    "load_more": "Carregar mais",
+    "shown": "A mostrar {shown} de {total}",
+    "board_partial": "O quadro mostra as aceitações carregadas até ao momento. Carregue mais para ver as restantes.",
+    "card": {
+      "version": "Versão {number}",
+      "no_version": "Ainda sem versão",
+      "steps": "{approved} / {total} passos aprovados",
+      "waiting_for_you": "A aguardar por si",
+      "no_owner": "Sem responsável",
+      "no_due_date": "Sem data limite"
+    },
+    "filters": {
+      "button": "Filtros",
+      "button_active": "Filtros ({count})",
+      "clear": "Limpar filtros",
+      "stage": "Fase",
+      "all_stages": "Todas as fases",
+      "project": "Projeto",
+      "all_projects": "Todos os projetos",
+      "owner": "Responsável",
+      "approver": "Aprovador",
+      "anyone": "Qualquer pessoa",
+      "due_from": "Data limite desde",
+      "due_to": "Data limite até",
+      "overdue": "Apenas em atraso",
+      "sort": "Ordenar por",
+      "order": {
+        "due": "Data limite",
+        "-updated": "Atualizadas recentemente",
+        "name": "Nome"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nada aguarda a sua aprovação",
+      "description_waiting": "As aceitações que precisam da sua decisão aparecem aqui.",
+      "title_owned": "Não é responsável por nenhuma aceitação",
+      "description_owned": "As aceitações de itens de trabalho de que é responsável aparecem aqui.",
+      "title_all": "Ainda sem aceitações",
+      "description_all": "As aceitações aparecem aqui quando um ficheiro é enviado para aceitação num item de trabalho.",
+      "filtered_title": "Nenhuma aceitação corresponde",
+      "filtered_description": "Altere ou limpe os filtros para ver mais."
+    },
+    "export": {
+      "button": "Exportar CSV",
+      "title": "Exportação incompleta",
+      "capped": "O ficheiro contém apenas as primeiras {limit} aceitações.",
+      "failed": "A exportação falhou. Tente novamente."
+    },
+    "detail": {
+      "title": "Aceitação",
+      "back": "Voltar às aceitações",
+      "viewer": "Visualizador de ficheiros",
+      "no_version": "Esta aceitação ainda não tem versão.",
+      "unavailable_title": "A aceitação não está disponível",
+      "unavailable_description": "Não foi possível carregar a aceitação."
+    }
   }
 }

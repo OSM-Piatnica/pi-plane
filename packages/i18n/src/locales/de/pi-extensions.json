@@ -15,11 +15,13 @@
     "switch_to": {
       "projects": "Zu Projekte wechseln",
       "initiatives": "Zu Initiativen wechseln",
-      "lite": "Zu Meine Aufgaben wechseln"
+      "lite": "Zu Meine Aufgaben wechseln",
+      "approvals": "Zu Abnahmen wechseln"
     },
     "apps": {
       "initiatives": "Initiativen",
-      "lite": "Meine Aufgaben"
+      "lite": "Meine Aufgaben",
+      "approvals": "Abnahmen"
     },
     "open_projects": "Projekte öffnen",
     "hint": {
@@ -354,6 +356,10 @@
       "lite": {
         "title": "Meine Aufgaben",
         "description": "Eine einfache App mit den eigenen Arbeitselementen jeder Person: was jetzt zu tun ist, was wartet und was überfällig ist."
+      },
+      "approvals": {
+        "title": "Abnahmen",
+        "description": "Eine App mit allen Abnahmen an einem Ort: Karten, eine Liste und ein Board nach Phasen sowie eine Vollbildseite zur Prüfung einer Datei."
       }
     }
   },
@@ -1553,5 +1559,102 @@
     "uploading": "Wird hochgeladen… {percent} %",
     "checking": "Datei wird geprüft… {percent} %",
     "finishing": "Wird abgeschlossen…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Warten auf meine Genehmigung",
+      "owned": "Von mir",
+      "all": "Alle"
+    },
+    "views": {
+      "label": "Ansicht",
+      "cards": "Karten",
+      "board": "Board",
+      "list": "Liste"
+    },
+    "stages": {
+      "preparation": "Vorbereitung",
+      "in_approval": "In Genehmigung",
+      "corrections_requested": "Korrekturen angefordert",
+      "approved": "Genehmigt"
+    },
+    "table": {
+      "name": "Arbeitselement",
+      "stage": "Phase",
+      "version": "Version",
+      "steps": "Schritte",
+      "due_date": "Fälligkeitsdatum",
+      "owner": "Eigentümer"
+    },
+    "csv": {
+      "key": "Schlüssel",
+      "name": "Name",
+      "stage": "Phase",
+      "version": "Version",
+      "steps": "Genehmigte Schritte",
+      "due_date": "Fälligkeitsdatum",
+      "owner": "Eigentümer",
+      "approvers_now": "Wartet auf"
+    },
+    "search_label": "Abnahmen durchsuchen",
+    "search_placeholder": "Nach Name oder Schlüssel suchen",
+    "refresh": "Aktualisieren",
+    "load_error": "Die Abnahmen konnten nicht geladen werden.",
+    "load_more": "Mehr laden",
+    "shown": "{shown} von {total} angezeigt",
+    "board_partial": "Das Board zeigt die bisher geladenen Abnahmen. Laden Sie mehr, um den Rest zu sehen.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "Noch keine Version",
+      "steps": "{approved} / {total} Schritte genehmigt",
+      "waiting_for_you": "Wartet auf Sie",
+      "no_owner": "Kein Eigentümer",
+      "no_due_date": "Kein Fälligkeitsdatum"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Filter zurücksetzen",
+      "stage": "Phase",
+      "all_stages": "Alle Phasen",
+      "project": "Projekt",
+      "all_projects": "Alle Projekte",
+      "owner": "Eigentümer",
+      "approver": "Genehmiger",
+      "anyone": "Jeder",
+      "due_from": "Fällig ab",
+      "due_to": "Fällig bis",
+      "overdue": "Nur überfällige",
+      "sort": "Sortieren nach",
+      "order": {
+        "due": "Fälligkeitsdatum",
+        "-updated": "Zuletzt aktualisiert",
+        "name": "Name"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nichts wartet auf Ihre Genehmigung",
+      "description_waiting": "Abnahmen, die Ihre Entscheidung erfordern, erscheinen hier.",
+      "title_owned": "Sie besitzen keine Abnahmen",
+      "description_owned": "Abnahmen von Arbeitselementen, die Ihnen gehören, erscheinen hier.",
+      "title_all": "Noch keine Abnahmen",
+      "description_all": "Abnahmen erscheinen hier, sobald eine Datei in einem Arbeitselement zur Abnahme gesendet wird.",
+      "filtered_title": "Keine passenden Abnahmen",
+      "filtered_description": "Ändern oder löschen Sie die Filter, um mehr zu sehen."
+    },
+    "export": {
+      "button": "CSV exportieren",
+      "title": "Export unvollständig",
+      "capped": "Die Datei enthält nur die ersten {limit} Abnahmen.",
+      "failed": "Der Export ist fehlgeschlagen. Versuchen Sie es erneut."
+    },
+    "detail": {
+      "title": "Abnahme",
+      "back": "Zurück zu den Abnahmen",
+      "viewer": "Dateibetrachter",
+      "no_version": "Diese Abnahme hat noch keine Version.",
+      "unavailable_title": "Die Abnahme ist nicht verfügbar",
+      "unavailable_description": "Die Abnahme konnte nicht geladen werden."
+    }
   }
 }

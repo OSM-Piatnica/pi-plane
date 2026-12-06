@@ -5,4 +5,5 @@
  */
 
 export * from "./document-version-viewer";
+export * from "./document-version-pane";
 export { openRemarkCount } from "./helpers";

@@ -93,6 +93,7 @@ from .workspace.user_group import (
     UserGroupMemberDetailEndpoint,
     UserGroupMembersEndpoint,
 )
+from .workspace.approval import WorkspaceApprovalListEndpoint
 from .workspace.focus import ProjectFocusEndpoint, WorkspaceFocusEndpoint
 from .workspace.initiative import (
     InitiativeDetailEndpoint,
