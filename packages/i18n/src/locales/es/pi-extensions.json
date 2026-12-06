@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniciativas",
       "lite": "Mis tareas"
+    },
+    "open_projects": "Abrir Proyectos",
+    "hint": {
+      "title": "Sus aplicaciones están a la izquierda",
+      "description": "La barra de la izquierda permite cambiar entre las aplicaciones de este espacio de trabajo: {apps}. Pulse G y después un número para ir a una de ellas.",
+      "dismiss": "Entendido"
     }
   },
   "approve": "Aprobar",
@@ -1014,6 +1020,10 @@
       "empty": "Sin métrica objetivo. Añada una para seguir una cifra, como los ingresos, junto al progreso del trabajo.",
       "list_tooltip": "{name}: {percentage} % del camino hacia el objetivo",
       "update_value": "Nuevo valor de {name}"
+    },
+    "roadmap_empty": {
+      "title": "Aún no hay nada en la hoja de ruta",
+      "description": "La hoja de ruta muestra objetivos e iniciativas en una línea de tiempo. Cree una con fechas para verla aquí."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Se muestran los primeros {shown}.",
       "empty": {
         "title": "Nada para usted por ahora",
-        "description": "Aquí aparecen los elementos de trabajo abiertos asignados a usted."
+        "description": "Todavía no tiene nada asignado. Los elementos de trabajo que se le asignen aparecerán aquí; todo lo demás está en Proyectos."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "Se muestran los primeros {shown} elementos de trabajo.",
       "move_to": "Mover a {column}",
       "no_state": "Este proyecto no tiene un estado para «{column}».",
-      "move_error": "No se pudo mover el elemento de trabajo."
+      "move_error": "No se pudo mover el elemento de trabajo.",
+      "empty": {
+        "title": "Su tablero está vacío",
+        "description": "El tablero ordena los elementos de trabajo que se le asignan en Por hacer, En curso y Hecho. Busque trabajo que asumir en Proyectos."
+      }
     },
     "quick_add": {
       "title": "Añadir rápido",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Correcciones solicitadas.",
         "error": "No se pudo guardar la decisión.",
         "load_error": "No se pudo cargar la aceptación."
-      }
+      },
+      "back": "Volver a Mis tareas"
     }
   },
   "workspace_default_apps": {

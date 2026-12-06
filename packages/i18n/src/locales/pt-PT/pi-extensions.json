@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniciativas",
       "lite": "As minhas tarefas"
+    },
+    "open_projects": "Abrir Projetos",
+    "hint": {
+      "title": "As suas aplicações estão à esquerda",
+      "description": "A barra à esquerda alterna entre as aplicações deste espaço de trabalho: {apps}. Prima G e depois um número para ir para uma delas.",
+      "dismiss": "Percebi"
     }
   },
   "approve": "Aprovar",
@@ -1014,6 +1020,10 @@
       "empty": "Sem métrica alvo. Adicione uma para acompanhar um valor, como a receita, ao lado do progresso do trabalho.",
       "list_tooltip": "{name}: {percentage}% do caminho até ao alvo",
       "update_value": "Novo valor de {name}"
+    },
+    "roadmap_empty": {
+      "title": "Ainda não há nada no roteiro",
+      "description": "O roteiro mostra objetivos e iniciativas numa linha cronológica. Crie uma com datas para a ver aqui."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "A mostrar os primeiros {shown}.",
       "empty": {
         "title": "Nada para si de momento",
-        "description": "Os itens de trabalho abertos atribuídos a si aparecem aqui."
+        "description": "Ainda não tem nada atribuído. Os itens de trabalho que lhe forem atribuídos aparecem aqui; tudo o resto está em Projetos."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "A mostrar os primeiros {shown} itens de trabalho.",
       "move_to": "Mover para {column}",
       "no_state": "Este projeto não tem um estado para \"{column}\".",
-      "move_error": "Não foi possível mover o item de trabalho."
+      "move_error": "Não foi possível mover o item de trabalho.",
+      "empty": {
+        "title": "O seu quadro está vazio",
+        "description": "O quadro organiza os itens de trabalho que lhe estão atribuídos em A fazer, Em curso e Concluído. Encontre trabalho para assumir em Projetos."
+      }
     },
     "quick_add": {
       "title": "Adição rápida",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Correções pedidas.",
         "error": "Não foi possível guardar a decisão.",
         "load_error": "Não foi possível carregar a aceitação."
-      }
+      },
+      "back": "Voltar a As minhas tarefas"
     }
   },
   "workspace_default_apps": {

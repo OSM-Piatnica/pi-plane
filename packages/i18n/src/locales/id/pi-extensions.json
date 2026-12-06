@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Inisiatif",
       "lite": "Tugas saya"
+    },
+    "open_projects": "Buka Proyek",
+    "hint": {
+      "title": "Aplikasi Anda ada di sebelah kiri",
+      "description": "Bilah di sebelah kiri berpindah antar aplikasi ruang kerja ini: {apps}. Tekan G, lalu angka, untuk melompat ke salah satunya.",
+      "dismiss": "Mengerti"
     }
   },
   "approve": "Setujui",
@@ -1014,6 +1020,10 @@
       "empty": "Belum ada metrik target. Tambahkan untuk memantau angka seperti pendapatan di samping kemajuan pekerjaan.",
       "list_tooltip": "{name}: {percentage}% menuju target",
       "update_value": "Nilai baru {name}"
+    },
+    "roadmap_empty": {
+      "title": "Belum ada apa pun di peta jalan",
+      "description": "Peta jalan menampilkan sasaran dan inisiatif pada lini masa. Buat satu dengan tanggal untuk melihatnya di sini."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Menampilkan {shown} pertama.",
       "empty": {
         "title": "Belum ada apa pun untuk Anda",
-        "description": "Item kerja terbuka yang ditugaskan kepada Anda muncul di sini."
+        "description": "Belum ada yang ditugaskan kepada Anda. Item kerja yang ditugaskan kepada Anda muncul di sini; yang lainnya ada di Proyek."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "Menampilkan {shown} item kerja pertama.",
       "move_to": "Pindahkan ke {column}",
       "no_state": "Proyek ini tidak memiliki status untuk \"{column}\".",
-      "move_error": "Item kerja tidak dapat dipindahkan."
+      "move_error": "Item kerja tidak dapat dipindahkan.",
+      "empty": {
+        "title": "Papan Anda kosong",
+        "description": "Papan mengelompokkan item kerja yang ditugaskan kepada Anda ke dalam Akan dikerjakan, Sedang dikerjakan, dan Selesai. Temukan pekerjaan untuk diambil di Proyek."
+      }
     },
     "quick_add": {
       "title": "Tambah cepat",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Perbaikan diminta.",
         "error": "Keputusan tidak dapat disimpan.",
         "load_error": "Penerimaan tidak dapat dimuat."
-      }
+      },
+      "back": "Kembali ke Tugas saya"
     }
   },
   "workspace_default_apps": {

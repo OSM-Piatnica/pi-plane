@@ -7,6 +7,7 @@
 import { observer } from "mobx-react";
 import { Loader } from "@plane/blocks/skeleton";
 import { useTranslation } from "@plane/i18n";
+import { AppEmptyState } from "@/components/app-rail/app-empty-state";
 import { isLiteHomeEmpty } from "@/helpers/lite";
 import type { TLiteHomeSection } from "@/helpers/lite";
 import { useLite } from "@/hooks/store/use-lite";
@@ -60,10 +61,11 @@ export const LiteHome = observer(function LiteHome(props: { workspaceSlug: strin
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 md:p-6">
       {isLiteHomeEmpty(homeSections) && (
-        <div className="rounded-md border border-subtle bg-layer-1 p-4">
-          <p className="text-14 font-medium text-primary">{t("lite.home.empty.title")}</p>
-          <p className="text-13 text-tertiary">{t("lite.home.empty.description")}</p>
-        </div>
+        <AppEmptyState
+          title={t("lite.home.empty.title")}
+          description={t("lite.home.empty.description")}
+          withProjectsLink
+        />
       )}
       {homeSections.map((section) => (
         <LiteHomeSection key={section.key} workspaceSlug={workspaceSlug} section={section} />

@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Initiatieven",
       "lite": "Mijn taken"
+    },
+    "open_projects": "Projecten openen",
+    "hint": {
+      "title": "Uw apps staan links",
+      "description": "De balk links schakelt tussen de apps van deze werkruimte: {apps}. Druk op G en daarna op een cijfer om naar een app te gaan.",
+      "dismiss": "Begrepen"
     }
   },
   "approve": "Goedkeuren",
@@ -1014,6 +1020,10 @@
       "empty": "Geen doelmetriek. Voeg er een toe om naast de werkvoortgang een cijfer zoals de omzet te volgen.",
       "list_tooltip": "{name}: {percentage}% van de weg naar het doel",
       "update_value": "Nieuwe waarde van {name}"
+    },
+    "roadmap_empty": {
+      "title": "Nog niets op de roadmap",
+      "description": "De roadmap toont doelen en initiatieven op een tijdlijn. Maak er een met data aan om die hier te zien."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "De eerste {shown} worden getoond.",
       "empty": {
         "title": "Op dit moment niets voor u",
-        "description": "Open werkitems die aan u zijn toegewezen, verschijnen hier."
+        "description": "Er is u nog niets toegewezen. Aan u toegewezen werkitems verschijnen hier; al het andere staat in Projecten."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "De eerste {shown} werkitems worden getoond.",
       "move_to": "Verplaatsen naar {column}",
       "no_state": "Dit project heeft geen status voor ‘{column}’.",
-      "move_error": "Het werkitem kon niet worden verplaatst."
+      "move_error": "Het werkitem kon niet worden verplaatst.",
+      "empty": {
+        "title": "Uw bord is leeg",
+        "description": "Het bord sorteert de aan u toegewezen werkitems in Te doen, Bezig en Klaar. Zoek werk om op te pakken in Projecten."
+      }
     },
     "quick_add": {
       "title": "Snel toevoegen",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Correcties gevraagd.",
         "error": "Het besluit kon niet worden opgeslagen.",
         "load_error": "De acceptatie kon niet worden geladen."
-      }
+      },
+      "back": "Terug naar Mijn taken"
     }
   },
   "workspace_default_apps": {

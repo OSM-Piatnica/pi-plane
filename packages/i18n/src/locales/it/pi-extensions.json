@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniziative",
       "lite": "Le mie attività"
+    },
+    "open_projects": "Apri Progetti",
+    "hint": {
+      "title": "Le Sue app sono a sinistra",
+      "description": "La barra a sinistra permette di passare da un’app all’altra di questo spazio di lavoro: {apps}. Prema G e poi un numero per passare a una di esse.",
+      "dismiss": "Ho capito"
     }
   },
   "approve": "Approva",
@@ -1014,6 +1020,10 @@
       "empty": "Nessuna metrica obiettivo. Ne aggiunga una per seguire una cifra, come i ricavi, accanto all’avanzamento del lavoro.",
       "list_tooltip": "{name}: {percentage}% del percorso verso l’obiettivo",
       "update_value": "Nuovo valore di {name}"
+    },
+    "roadmap_empty": {
+      "title": "Ancora nulla nella roadmap",
+      "description": "La roadmap mostra obiettivi e iniziative su una linea temporale. Ne crei una con delle date per vederla qui."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Sono mostrati i primi {shown}.",
       "empty": {
         "title": "Niente per Lei al momento",
-        "description": "Qui compaiono gli elementi di lavoro aperti assegnati a Lei."
+        "description": "Non Le è ancora stato assegnato nulla. Gli elementi di lavoro che Le vengono assegnati compaiono qui; tutto il resto è in Progetti."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "Sono mostrati i primi {shown} elementi di lavoro.",
       "move_to": "Sposta in {column}",
       "no_state": "Questo progetto non ha uno stato per «{column}».",
-      "move_error": "Impossibile spostare l’elemento di lavoro."
+      "move_error": "Impossibile spostare l’elemento di lavoro.",
+      "empty": {
+        "title": "La Sua bacheca è vuota",
+        "description": "La bacheca ordina gli elementi di lavoro assegnati a Lei in Da fare, In corso e Fatto. Trovi lavoro da prendere in carico in Progetti."
+      }
     },
     "quick_add": {
       "title": "Aggiunta rapida",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Correzioni richieste.",
         "error": "Non è stato possibile salvare la decisione.",
         "load_error": "Non è stato possibile caricare l'accettazione."
-      }
+      },
+      "back": "Torna a Le mie attività"
     }
   },
   "workspace_default_apps": {

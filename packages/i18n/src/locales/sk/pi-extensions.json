@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Iniciatívy",
       "lite": "Moje úlohy"
+    },
+    "open_projects": "Otvoriť Projekty",
+    "hint": {
+      "title": "Vaše aplikácie sú vľavo",
+      "description": "Lišta vľavo prepína medzi aplikáciami tohto pracovného priestoru: {apps}. Stlačte G a potom číslo, aby ste prešli na niektorú z nich.",
+      "dismiss": "Rozumiem"
     }
   },
   "approve": "Schváliť",
@@ -1014,6 +1020,10 @@
       "empty": "Žiadna cieľová metrika. Pridajte ju, aby ste popri postupe práce sledovali číslo, napríklad tržby.",
       "list_tooltip": "{name}: {percentage} % cesty k cieľu",
       "update_value": "Nová hodnota: {name}"
+    },
+    "roadmap_empty": {
+      "title": "V pláne zatiaľ nič nie je",
+      "description": "Plán zobrazuje ciele a iniciatívy na časovej osi. Vytvorte jednu s dátumami, aby sa tu zobrazila."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Zobrazených prvých {shown}.",
       "empty": {
         "title": "Teraz pre vás nič nie je",
-        "description": "Tu sa zobrazia otvorené pracovné položky priradené vám."
+        "description": "Zatiaľ vám nič nie je pridelené. Pridelené pracovné položky sa zobrazia tu; všetko ostatné je v Projektoch."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "Zobrazených prvých {shown} pracovných položiek.",
       "move_to": "Presunúť do: {column}",
       "no_state": "Tento projekt nemá stav pre „{column}“.",
-      "move_error": "Pracovnú položku sa nepodarilo presunúť."
+      "move_error": "Pracovnú položku sa nepodarilo presunúť.",
+      "empty": {
+        "title": "Vaša tabuľa je prázdna",
+        "description": "Tabuľa radí vám pridelené pracovné položky do stĺpcov Na urobenie, Prebieha a Hotovo. Prácu na prevzatie nájdete v Projektoch."
+      }
     },
     "quick_add": {
       "title": "Rýchle pridanie",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Opravy vyžiadané.",
         "error": "Rozhodnutie sa nepodarilo uložiť.",
         "load_error": "Akceptáciu sa nepodarilo načítať."
-      }
+      },
+      "back": "Späť na Moje úlohy"
     }
   },
   "workspace_default_apps": {

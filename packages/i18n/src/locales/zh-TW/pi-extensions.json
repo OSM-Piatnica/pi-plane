@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "舉措",
       "lite": "我的任務"
+    },
+    "open_projects": "開啟專案",
+    "hint": {
+      "title": "您的應用程式在左側",
+      "description": "左側的列可在此工作區的應用程式之間切換：{apps}。按 G，再按數字，即可跳至對應的應用程式。",
+      "dismiss": "知道了"
     }
   },
   "approve": "核准",
@@ -1014,6 +1020,10 @@
       "empty": "尚無目標指標。新增後，可在工作進度旁追蹤營收等數字。",
       "list_tooltip": "{name}：已完成目標的 {percentage}%",
       "update_value": "{name} 的新值"
+    },
+    "roadmap_empty": {
+      "title": "路線圖上還沒有內容",
+      "description": "路線圖會在時間軸上顯示目標與舉措。建立含日期的項目後，即可在此查看。"
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "顯示前 {shown} 項。",
       "empty": {
         "title": "目前沒有您的事項",
-        "description": "指派給您的未完成工作事項會顯示在這裡。"
+        "description": "尚未指派任何事項給您。指派給您的工作項目會顯示在這裡，其餘內容都在專案中。"
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "顯示前 {shown} 個工作事項。",
       "move_to": "移到「{column}」",
       "no_state": "此專案沒有「{column}」對應的狀態。",
-      "move_error": "無法移動工作事項。"
+      "move_error": "無法移動工作事項。",
+      "empty": {
+        "title": "您的看板是空的",
+        "description": "看板會將指派給您的工作項目分為待辦、進行中和已完成。可在專案中找到要承接的工作。"
+      }
     },
     "quick_add": {
       "title": "快速新增",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "已要求修改。",
         "error": "無法儲存決定。",
         "load_error": "無法載入驗收。"
-      }
+      },
+      "back": "返回我的任務"
     }
   },
   "workspace_default_apps": {

@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "Inițiative",
       "lite": "Sarcinile mele"
+    },
+    "open_projects": "Deschide Proiecte",
+    "hint": {
+      "title": "Aplicațiile dumneavoastră sunt în stânga",
+      "description": "Bara din stânga comută între aplicațiile acestui spațiu de lucru: {apps}. Apăsați G, apoi o cifră, pentru a trece la una dintre ele.",
+      "dismiss": "Am înțeles"
     }
   },
   "approve": "Aprobă",
@@ -1014,6 +1020,10 @@
       "empty": "Niciun indicator țintă. Adăugați unul pentru a urmări o valoare, de exemplu veniturile, lângă progresul lucrărilor.",
       "list_tooltip": "{name}: {percentage}% din drumul spre țintă",
       "update_value": "Valoare nouă pentru {name}"
+    },
+    "roadmap_empty": {
+      "title": "Încă nu este nimic în foaia de parcurs",
+      "description": "Foaia de parcurs afișează obiectivele și inițiativele pe o axă a timpului. Creați una cu date pentru a o vedea aici."
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "Sunt afișate primele {shown}.",
       "empty": {
         "title": "Nimic pentru dumneavoastră acum",
-        "description": "Aici apar activitățile deschise atribuite dumneavoastră."
+        "description": "Nu v-a fost încă atribuit nimic. Elementele de lucru care vă sunt atribuite apar aici; tot restul este în Proiecte."
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "Sunt afișate primele {shown} activități.",
       "move_to": "Mutați în {column}",
       "no_state": "Acest proiect nu are o stare pentru „{column}”.",
-      "move_error": "Activitatea nu a putut fi mutată."
+      "move_error": "Activitatea nu a putut fi mutată.",
+      "empty": {
+        "title": "Tabloul dumneavoastră este gol",
+        "description": "Tabloul așază elementele de lucru care vă sunt atribuite în De făcut, În lucru și Gata. Găsiți de lucru în Proiecte."
+      }
     },
     "quick_add": {
       "title": "Adăugare rapidă",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "Corecturi cerute.",
         "error": "Decizia nu a putut fi salvată.",
         "load_error": "Acceptarea nu a putut fi încărcată."
-      }
+      },
+      "back": "Înapoi la Sarcinile mele"
     }
   },
   "workspace_default_apps": {

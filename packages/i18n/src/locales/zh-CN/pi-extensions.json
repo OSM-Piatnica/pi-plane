@@ -20,6 +20,12 @@
     "apps": {
       "initiatives": "举措",
       "lite": "我的任务"
+    },
+    "open_projects": "打开项目",
+    "hint": {
+      "title": "您的应用在左侧",
+      "description": "左侧的栏可在此工作区的应用之间切换：{apps}。按 G，再按数字，即可跳转到对应的应用。",
+      "dismiss": "知道了"
     }
   },
   "approve": "批准",
@@ -1014,6 +1020,10 @@
       "empty": "暂无目标指标。添加后，可在工作进度旁跟踪收入等数字。",
       "list_tooltip": "{name}：已完成目标的 {percentage}%",
       "update_value": "{name} 的新值"
+    },
+    "roadmap_empty": {
+      "title": "路线图上还没有内容",
+      "description": "路线图在时间线上显示目标和举措。创建带日期的项目后，即可在此查看。"
     }
   },
   "raci": {
@@ -1219,7 +1229,7 @@
       "truncated": "显示前 {shown} 项。",
       "empty": {
         "title": "目前没有您的事项",
-        "description": "分配给您的未完成工作项会显示在这里。"
+        "description": "尚未分配给您任何事项。分配给您的工作项会显示在这里，其余内容都在项目中。"
       },
       "sections": {
         "now": {
@@ -1268,7 +1278,11 @@
       "truncated": "显示前 {shown} 个工作项。",
       "move_to": "移到“{column}”",
       "no_state": "此项目没有“{column}”对应的状态。",
-      "move_error": "无法移动工作项。"
+      "move_error": "无法移动工作项。",
+      "empty": {
+        "title": "您的看板是空的",
+        "description": "看板会把分配给您的工作项分为待办、进行中和已完成。可在项目中找到要承担的工作。"
+      }
     },
     "quick_add": {
       "title": "快速添加",
@@ -1312,7 +1326,8 @@
         "corrections_toast": "已请求修改。",
         "error": "无法保存决定。",
         "load_error": "无法加载验收。"
-      }
+      },
+      "back": "返回我的任务"
     }
   },
   "workspace_default_apps": {
