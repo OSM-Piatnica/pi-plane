@@ -1376,7 +1376,8 @@
       "approved": "Đã duyệt",
       "corrections": "Đã yêu cầu chỉnh sửa",
       "in_approval": "Đang phê duyệt",
-      "older": "Phiên bản cũ hơn"
+      "older": "Phiên bản cũ hơn",
+      "withdrawn": "Đã rút lại"
     },
     "status": {
       "preparation": "Chuẩn bị",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} đã yêu cầu chỉnh sửa phiên bản {number}.",
       "workflow_changed": "{actor} đã thay đổi quy trình.",
       "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "version_withdrawn": "{actor} đã rút lại phiên bản {number}.",
+      "corrections_answered": "{actor} đã phản hồi các chỉnh sửa của phiên bản trước ({count} phản hồi), xem phiên bản {number}.",
       "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Đã lưu quy trình.",
       "workflow_saved_reset": "Đã lưu quy trình. Các phê duyệt của phiên bản {number} đã được đặt lại.",
       "workflow_failed": "Không thể lưu quy trình.",
+      "withdrawn": "Đã rút lại phiên bản.",
+      "withdraw_failed": "Không thể rút lại phiên bản.",
+      "answers_saved": "Đã gửi phản hồi.",
+      "answers_failed": "Không thể gửi phản hồi.",
       "delegated": "Đã ủy quyền bước.",
       "delegate_failed": "Không thể ủy quyền bước này."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Kho lưu trữ đang bận. Hãy thử lại sau giây lát.",
       "upload_unsupported": "Kho lưu trữ này không nhận tải lên từ trình duyệt.",
       "upload_failed": "Không thể gửi tệp đến kho lưu trữ.",
+      "version_decided": "Đã có người quyết định về phiên bản này nên không thể rút lại.",
+      "request_not_current": "Phản hồi được gửi ở phiên bản tiếp theo sau phiên bản đã chỉnh sửa.",
+      "explanation_required": "Hãy giải thích vì sao mục này được giữ nguyên.",
+      "answer_too_long": "Phản hồi quá dài.",
       "delegate_not_allowed": "Chỉ người phê duyệt của bước này, chủ sở hữu việc nghiệm thu hoặc quản trị viên dự án mới có thể ủy quyền bước.",
       "no_department": "Người phê duyệt không thuộc phòng ban nào, nên chỉ quản trị viên dự án mới có thể ủy quyền bước này.",
       "other_department": "Một bước chỉ có thể được ủy quyền cho người cùng phòng ban với người phê duyệt của nó.",
       "step_decided": "Bước này đã có quyết định nên không thể ủy quyền nữa.",
       "same_approver": "Người này đã phê duyệt bước này."
+    },
+    "withdraw": {
+      "action": "Rút lại",
+      "title": "Rút lại phiên bản {number}?",
+      "description": "Phiên bản vẫn nằm trong lịch sử với trạng thái đã rút lại và quy trình phê duyệt quay về phiên bản trước đó. Những người phê duyệt đã được yêu cầu sẽ được thông báo.",
+      "confirm": "Rút lại phiên bản"
+    },
+    "reasons": {
+      "title": "Chỉnh sửa cho phiên bản {number}",
+      "reason": "Lý do",
+      "remark": "Nhận xét, trang {page}",
+      "fixed": "Đã sửa",
+      "explained": "Đã giải thích",
+      "waiting": "Chưa có phản hồi",
+      "answer": "Phản hồi các chỉnh sửa",
+      "dialog_title": "Phản hồi các chỉnh sửa",
+      "dialog_description": "Với mỗi mục, hãy cho biết đã sửa trong phiên bản này hoặc giải thích vì sao giữ nguyên. Người phê duyệt sẽ thấy phản hồi của bạn bên cạnh phiên bản.",
+      "text_placeholder": "Ghi chú ngắn",
+      "save": "Gửi phản hồi"
     },
     "delegate": {
       "action": "Ủy quyền",

@@ -193,6 +193,8 @@
     "step_approved": "<strong>{actor}</strong> aprovou o passo <strong>{step}</strong> na versão {version}.",
     "corrections_requested": "<strong>{actor}</strong> pediu correções à versão {version}.",
     "approved": "<strong>{actor}</strong> aprovou a versão {version}: todos os passos estão aprovados.",
+    "corrections_answered": "<strong>{actor}</strong> respondeu às correções da versão anterior ({answered} respostas): veja a versão {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> retirou a versão {version}.",
     "delegated": "<strong>{actor}</strong> delegou-lhe o passo de aprovação <strong>{step}</strong>."
   }
 }

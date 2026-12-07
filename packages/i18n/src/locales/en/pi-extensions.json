@@ -1376,7 +1376,8 @@
       "approved": "Approved",
       "corrections": "Corrections requested",
       "in_approval": "In approval",
-      "older": "Older version"
+      "older": "Older version",
+      "withdrawn": "Withdrawn"
     },
     "status": {
       "preparation": "Preparation",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} requested corrections to version {number}.",
       "workflow_changed": "{actor} changed the workflow.",
       "approvals_reset": "The approvals of version {number} were reset.",
+      "version_withdrawn": "{actor} withdrew version {number}.",
+      "corrections_answered": "{actor} answered the corrections to the previous version ({count} answered), see version {number}.",
       "delegated": "{actor} delegated {step} from {from} to {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Workflow saved.",
       "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
       "workflow_failed": "The workflow could not be saved.",
+      "withdrawn": "Version withdrawn.",
+      "withdraw_failed": "The version could not be withdrawn.",
+      "answers_saved": "Answers sent.",
+      "answers_failed": "The answers could not be sent.",
       "delegated": "Step delegated.",
       "delegate_failed": "The step could not be delegated."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "The storage is busy. Try again in a moment.",
       "upload_unsupported": "This storage cannot take uploads from the browser.",
       "upload_failed": "The file could not be sent to the storage.",
+      "version_decided": "Somebody has already decided on this version, so it cannot be withdrawn.",
+      "request_not_current": "Answers are given on the version that follows the corrected one.",
+      "explanation_required": "Explain why the item was left as it is.",
+      "answer_too_long": "The answer is too long.",
       "delegate_not_allowed": "Only the approver of this step, an owner of the acceptance or a project admin can delegate it.",
       "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
       "other_department": "A step can only be delegated to someone in the same department as its approver.",
       "step_decided": "This step is already decided, so it can no longer be delegated.",
       "same_approver": "This person already approves the step."
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw version {number}?",
+      "description": "The version stays in the history as withdrawn and the acceptance goes back to the version before it. The approvers who were asked are told.",
+      "confirm": "Withdraw version"
+    },
+    "reasons": {
+      "title": "Corrections to version {number}",
+      "reason": "Reason",
+      "remark": "Remark, page {page}",
+      "fixed": "Fixed",
+      "explained": "Explained",
+      "waiting": "No answer yet",
+      "answer": "Answer corrections",
+      "dialog_title": "Answer the corrections",
+      "dialog_description": "For each item, say it is fixed in this version, or explain why it was left as it is. The approvers see your answers next to the version.",
+      "text_placeholder": "Short note",
+      "save": "Send answers"
     },
     "delegate": {
       "action": "Delegate",

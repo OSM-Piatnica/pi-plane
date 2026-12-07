@@ -1376,7 +1376,8 @@
       "approved": "承認済み",
       "corrections": "修正依頼あり",
       "in_approval": "承認中",
-      "older": "古いバージョン"
+      "older": "古いバージョン",
+      "withdrawn": "取り下げ済み"
     },
     "status": {
       "preparation": "準備中",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor}がバージョン{number}への修正を依頼しました。",
       "workflow_changed": "{actor}がワークフローを変更しました。",
       "approvals_reset": "バージョン{number}の承認がリセットされました。",
+      "version_withdrawn": "{actor} がバージョン {number} を取り下げました。",
+      "corrections_answered": "{actor} が前のバージョンの修正依頼に回答しました（{count} 件）。バージョン {number} をご覧ください。",
       "delegated": "{actor}が{step}を{from}から{to}に委任しました。"
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "ワークフローを保存しました。",
       "workflow_saved_reset": "ワークフローを保存しました。バージョン{number}の承認がリセットされました。",
       "workflow_failed": "ワークフローを保存できませんでした。",
+      "withdrawn": "バージョンを取り下げました。",
+      "withdraw_failed": "バージョンを取り下げられませんでした。",
+      "answers_saved": "回答を送信しました。",
+      "answers_failed": "回答を送信できませんでした。",
       "delegated": "ステップを委任しました。",
       "delegate_failed": "ステップを委任できませんでした。"
     },
@@ -1533,11 +1540,34 @@
       "throttled": "ストレージが混み合っています。しばらくしてからもう一度お試しください。",
       "upload_unsupported": "このストレージはブラウザーからのアップロードに対応していません。",
       "upload_failed": "ファイルをストレージに送信できませんでした。",
+      "version_decided": "このバージョンについては既に判断が下されているため、取り下げることはできません。",
+      "request_not_current": "回答は、修正依頼を受けたバージョンの次のバージョンで行います。",
+      "explanation_required": "その項目をそのままにした理由を説明してください。",
+      "answer_too_long": "回答が長すぎます。",
       "delegate_not_allowed": "ステップを委任できるのは、そのステップの承認者、受入れの所有者、またはプロジェクト管理者のみです。",
       "no_department": "承認者がどの部署にも属していないため、このステップを委任できるのはプロジェクト管理者のみです。",
       "other_department": "ステップは、承認者と同じ部署の人にのみ委任できます。",
       "step_decided": "このステップはすでに判断済みのため、委任できません。",
       "same_approver": "この人はすでにこのステップの承認者です。"
+    },
+    "withdraw": {
+      "action": "取り下げる",
+      "title": "バージョン {number} を取り下げますか？",
+      "description": "このバージョンは取り下げ済みとして履歴に残り、承認は一つ前のバージョンに戻ります。通知を受けた承認者にはその旨が通知されます。",
+      "confirm": "バージョンを取り下げる"
+    },
+    "reasons": {
+      "title": "バージョン {number} への修正依頼",
+      "reason": "理由",
+      "remark": "コメント、{page} ページ",
+      "fixed": "修正済み",
+      "explained": "説明済み",
+      "waiting": "回答はまだありません",
+      "answer": "修正依頼に回答する",
+      "dialog_title": "修正依頼への回答",
+      "dialog_description": "各項目について、このバージョンで修正したか、そのままにした理由を説明してください。承認者にはバージョンの横に回答が表示されます。",
+      "text_placeholder": "短いメモ",
+      "save": "回答を送信"
     },
     "delegate": {
       "action": "委任",

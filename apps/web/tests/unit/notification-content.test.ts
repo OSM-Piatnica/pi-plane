@@ -70,6 +70,8 @@ describe("acceptance notifications", () => {
       "corrections_requested",
       "approved",
       "delegated",
+      "corrections_answered",
+      "version_withdrawn",
     ]) {
       expect(getApprovalNotificationContent({ verb, newValue: "Brand", t: identityT })).toEqual({
         action: `notification.content.approval_${verb}`,
@@ -88,7 +90,7 @@ describe("acceptance notifications", () => {
     for (const locale of readdirSync(localesDir)) {
       const content = readContent(locale);
       const keys = Object.keys(content).filter((name) => name.startsWith("approval_"));
-      expect(keys, locale).toHaveLength(6);
+      expect(keys, locale).toHaveLength(8);
       for (const key of keys) expect(content[key], `${locale}.${key}`).toContain("<value/>");
     }
   });

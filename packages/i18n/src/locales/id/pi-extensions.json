@@ -1376,7 +1376,8 @@
       "approved": "Disetujui",
       "corrections": "Perbaikan diminta",
       "in_approval": "Dalam persetujuan",
-      "older": "Versi lama"
+      "older": "Versi lama",
+      "withdrawn": "Ditarik"
     },
     "status": {
       "preparation": "Persiapan",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
       "workflow_changed": "{actor} mengubah alur kerja.",
       "approvals_reset": "Persetujuan versi {number} telah direset.",
+      "version_withdrawn": "{actor} menarik versi {number}.",
+      "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}.",
       "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Alur kerja disimpan.",
       "workflow_saved_reset": "Alur kerja disimpan. Persetujuan versi {number} telah direset.",
       "workflow_failed": "Alur kerja tidak dapat disimpan.",
+      "withdrawn": "Versi ditarik.",
+      "withdraw_failed": "Versi tidak dapat ditarik.",
+      "answers_saved": "Jawaban terkirim.",
+      "answers_failed": "Jawaban tidak dapat dikirim.",
       "delegated": "Langkah didelegasikan.",
       "delegate_failed": "Langkah tidak dapat didelegasikan."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Penyimpanan sedang sibuk. Coba lagi sebentar lagi.",
       "upload_unsupported": "Penyimpanan ini tidak dapat menerima unggahan dari peramban.",
       "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan.",
+      "version_decided": "Seseorang sudah memutuskan versi ini sehingga tidak dapat ditarik.",
+      "request_not_current": "Jawaban diberikan pada versi yang mengikuti versi yang diperbaiki.",
+      "explanation_required": "Jelaskan mengapa butir ini dibiarkan apa adanya.",
+      "answer_too_long": "Jawaban terlalu panjang.",
       "delegate_not_allowed": "Hanya penyetuju langkah ini, pemilik penerimaan, atau admin proyek yang dapat mendelegasikannya.",
       "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
       "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
       "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
       "same_approver": "Orang ini sudah menyetujui langkah tersebut."
+    },
+    "withdraw": {
+      "action": "Tarik",
+      "title": "Tarik versi {number}?",
+      "description": "Versi tetap ada di riwayat sebagai versi yang ditarik dan persetujuan kembali ke versi sebelumnya. Penyetuju yang sudah diminta akan diberi tahu.",
+      "confirm": "Tarik versi"
+    },
+    "reasons": {
+      "title": "Perbaikan untuk versi {number}",
+      "reason": "Alasan",
+      "remark": "Catatan, halaman {page}",
+      "fixed": "Diperbaiki",
+      "explained": "Dijelaskan",
+      "waiting": "Belum ada jawaban",
+      "answer": "Jawab perbaikan",
+      "dialog_title": "Jawab perbaikan",
+      "dialog_description": "Untuk setiap butir, nyatakan bahwa butir itu sudah diperbaiki di versi ini atau jelaskan mengapa dibiarkan apa adanya. Penyetuju melihat jawaban Anda di samping versi.",
+      "text_placeholder": "Catatan singkat",
+      "save": "Kirim jawaban"
     },
     "delegate": {
       "action": "Delegasikan",

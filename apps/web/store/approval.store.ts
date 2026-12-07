@@ -7,6 +7,8 @@
 import { action, makeObservable, observable, runInAction } from "mobx";
 import type {
   TApproval,
+  TApprovalAnswerPayload,
+  TApprovalCorrectionRequest,
   TApprovalEvent,
   TApproverSuggestions,
   TDelegationCandidate,
@@ -30,6 +32,8 @@ type TApprovalApi = Pick<
   | "approverSuggestions"
   | "delegates"
   | "delegateStep"
+  | "withdrawVersion"
+  | "answerCorrections"
 >;
 
 export interface IApprovalStore {
@@ -93,6 +97,14 @@ export interface IApprovalStore {
     stepId: string,
     approverId: string
   ) => Promise<TApproval>;
+  withdrawVersion: (workspaceSlug: string, projectId: string, issueId: string, number: number) => Promise<TApproval>;
+  answerCorrections: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    correctionId: string,
+    answers: TApprovalAnswerPayload[]
+  ) => Promise<TApprovalCorrectionRequest>;
 }
 
 export const approvalVersionKey = (issueId: string, number: number) => `${issueId}:${number}`;
@@ -126,6 +138,8 @@ export class ApprovalStore implements IApprovalStore {
       requestCorrections: action,
       addVersion: action,
       delegateStep: action,
+      withdrawVersion: action,
+      answerCorrections: action,
     });
   }
 
@@ -236,5 +250,24 @@ export class ApprovalStore implements IApprovalStore {
     const approval = await this.service.delegateStep(workspaceSlug, projectId, issueId, stepId, approverId);
     runInAction(() => this.setApproval(issueId, approval));
     return approval;
+  };
+
+  withdrawVersion = async (workspaceSlug: string, projectId: string, issueId: string, number: number) => {
+    const approval = await this.service.withdrawVersion(workspaceSlug, projectId, issueId, number);
+    runInAction(() => this.setApproval(issueId, approval));
+    return approval;
+  };
+
+  answerCorrections = async (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    correctionId: string,
+    answers: TApprovalAnswerPayload[]
+  ) => {
+    const correction = await this.service.answerCorrections(workspaceSlug, projectId, issueId, correctionId, answers);
+    // the answers show next to the version, and in the history
+    runInAction(() => this.invalidate(issueId));
+    return correction;
   };
 }

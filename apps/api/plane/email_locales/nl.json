@@ -193,6 +193,8 @@
     "step_approved": "<strong>{actor}</strong> heeft de stap <strong>{step}</strong> van versie {version} goedgekeurd.",
     "corrections_requested": "<strong>{actor}</strong> heeft correcties gevraagd voor versie {version}.",
     "approved": "<strong>{actor}</strong> heeft versie {version} goedgekeurd: alle stappen zijn goedgekeurd.",
+    "corrections_answered": "<strong>{actor}</strong> heeft de correcties op de vorige versie beantwoord ({answered} beantwoord): zie versie {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> heeft versie {version} ingetrokken.",
     "delegated": "<strong>{actor}</strong> heeft de goedkeuringsstap <strong>{step}</strong> aan u gedelegeerd."
   }
 }

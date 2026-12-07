@@ -1376,7 +1376,8 @@
       "approved": "Genehmigt",
       "corrections": "Korrekturen angefordert",
       "in_approval": "In Genehmigung",
-      "older": "Ältere Version"
+      "older": "Ältere Version",
+      "withdrawn": "Zurückgezogen"
     },
     "status": {
       "preparation": "Vorbereitung",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
       "workflow_changed": "{actor} hat den Workflow geändert.",
       "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "version_withdrawn": "{actor} hat Version {number} zurückgezogen.",
+      "corrections_answered": "{actor} hat die Korrekturen an der vorherigen Version beantwortet ({count} beantwortet), siehe Version {number}.",
       "delegated": "{actor} hat {step} von {from} an {to} delegiert."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Workflow gespeichert.",
       "workflow_saved_reset": "Workflow gespeichert. Die Genehmigungen der Version {number} wurden zurückgesetzt.",
       "workflow_failed": "Der Workflow konnte nicht gespeichert werden.",
+      "withdrawn": "Version zurückgezogen.",
+      "withdraw_failed": "Die Version konnte nicht zurückgezogen werden.",
+      "answers_saved": "Antworten gesendet.",
+      "answers_failed": "Die Antworten konnten nicht gesendet werden.",
       "delegated": "Schritt delegiert.",
       "delegate_failed": "Der Schritt konnte nicht delegiert werden."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Der Speicher ist ausgelastet. Versuchen Sie es gleich erneut.",
       "upload_unsupported": "Dieser Speicher kann keine Uploads aus dem Browser entgegennehmen.",
       "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden.",
+      "version_decided": "Über diese Version wurde bereits entschieden, daher kann sie nicht zurückgezogen werden.",
+      "request_not_current": "Antworten werden in der Version gegeben, die auf die korrigierte folgt.",
+      "explanation_required": "Erläutern Sie, warum der Punkt unverändert blieb.",
+      "answer_too_long": "Die Antwort ist zu lang.",
       "delegate_not_allowed": "Nur die genehmigende Person dieses Schritts, ein Verantwortlicher der Abnahme oder ein Projektadministrator kann ihn delegieren.",
       "no_department": "Die genehmigende Person gehört keiner Abteilung an, daher kann nur ein Projektadministrator diesen Schritt delegieren.",
       "other_department": "Ein Schritt kann nur an eine Person derselben Abteilung wie die genehmigende Person delegiert werden.",
       "step_decided": "Dieser Schritt ist bereits entschieden und kann nicht mehr delegiert werden.",
       "same_approver": "Diese Person genehmigt den Schritt bereits."
+    },
+    "withdraw": {
+      "action": "Zurückziehen",
+      "title": "Version {number} zurückziehen?",
+      "description": "Die Version bleibt als zurückgezogen im Verlauf, und die Freigabe geht auf die vorherige Version zurück. Die Freigebenden, die gefragt wurden, werden benachrichtigt.",
+      "confirm": "Version zurückziehen"
+    },
+    "reasons": {
+      "title": "Korrekturen an Version {number}",
+      "reason": "Begründung",
+      "remark": "Anmerkung, Seite {page}",
+      "fixed": "Behoben",
+      "explained": "Erläutert",
+      "waiting": "Noch keine Antwort",
+      "answer": "Korrekturen beantworten",
+      "dialog_title": "Korrekturen beantworten",
+      "dialog_description": "Geben Sie zu jedem Punkt an, dass er in dieser Version behoben ist, oder erläutern Sie, warum er unverändert blieb. Die Freigebenden sehen Ihre Antworten neben der Version.",
+      "text_placeholder": "Kurze Notiz",
+      "save": "Antworten senden"
     },
     "delegate": {
       "action": "Delegieren",

@@ -42,6 +42,11 @@ const TRANSLATED_CODES = new Set([
   "other_department",
   "step_decided",
   "same_approver",
+  // withdrawing a version and answering corrections (C8b)
+  "version_decided",
+  "request_not_current",
+  "explanation_required",
+  "answer_too_long",
   // uploading a version
   "invalid_type",
   "invalid_size",

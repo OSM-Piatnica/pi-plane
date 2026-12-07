@@ -105,6 +105,8 @@
       "approval_step_approved": "hat den Schritt <value/> freigegeben",
       "approval_corrections_requested": "hat Korrekturen an Version <value/> angefordert",
       "approval_approved": "hat Version <value/> freigegeben",
+      "approval_corrections_answered": "hat die Korrekturen beantwortet, siehe Version <value/>",
+      "approval_version_withdrawn": "hat Version <value/> zurückgezogen",
       "approval_delegated": "hat Ihnen den Freigabeschritt <value/> übertragen"
     },
     "access_request": {

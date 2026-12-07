@@ -105,6 +105,8 @@
       "approval_step_approved": "がステップ <value/> を承認しました",
       "approval_corrections_requested": "がバージョン <value/> の修正を依頼しました",
       "approval_approved": "がバージョン <value/> を承認しました",
+      "approval_corrections_answered": "が修正依頼に回答しました。バージョン <value/> をご覧ください",
+      "approval_version_withdrawn": "がバージョン <value/> を取り下げました",
       "approval_delegated": "があなたに承認ステップ <value/> を委任しました"
     },
     "access_request": {

@@ -1376,7 +1376,8 @@
       "approved": "Approuvée",
       "corrections": "Corrections demandées",
       "in_approval": "En approbation",
-      "older": "Version antérieure"
+      "older": "Version antérieure",
+      "withdrawn": "Retirée"
     },
     "status": {
       "preparation": "Préparation",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} a demandé des corrections de la version {number}.",
       "workflow_changed": "{actor} a modifié le workflow.",
       "approvals_reset": "Les approbations de la version {number} ont été réinitialisées.",
+      "version_withdrawn": "{actor} a retiré la version {number}.",
+      "corrections_answered": "{actor} a répondu aux corrections de la version précédente ({count} réponses), voir la version {number}.",
       "delegated": "{actor} a délégué {step} de {from} à {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Workflow enregistré.",
       "workflow_saved_reset": "Workflow enregistré. Les approbations de la version {number} ont été réinitialisées.",
       "workflow_failed": "Le workflow n’a pas pu être enregistré.",
+      "withdrawn": "Version retirée.",
+      "withdraw_failed": "La version n’a pas pu être retirée.",
+      "answers_saved": "Réponses envoyées.",
+      "answers_failed": "Les réponses n’ont pas pu être envoyées.",
       "delegated": "Étape déléguée.",
       "delegate_failed": "L’étape n’a pas pu être déléguée."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Le stockage est occupé. Réessayez dans un instant.",
       "upload_unsupported": "Ce stockage ne peut pas recevoir de téléversements depuis le navigateur.",
       "upload_failed": "Le fichier n’a pas pu être envoyé au stockage.",
+      "version_decided": "Quelqu’un a déjà statué sur cette version, elle ne peut donc pas être retirée.",
+      "request_not_current": "Les réponses se donnent sur la version qui suit celle qui a été corrigée.",
+      "explanation_required": "Expliquez pourquoi le point est resté tel quel.",
+      "answer_too_long": "La réponse est trop longue.",
       "delegate_not_allowed": "Seuls l’approbateur de cette étape, un propriétaire de l’acceptation ou un administrateur du projet peuvent la déléguer.",
       "no_department": "L’approbateur n’appartient à aucun service : seul un administrateur du projet peut déléguer cette étape.",
       "other_department": "Une étape ne peut être déléguée qu’à une personne du même service que son approbateur.",
       "step_decided": "Cette étape est déjà décidée ; elle ne peut plus être déléguée.",
       "same_approver": "Cette personne approuve déjà l’étape."
+    },
+    "withdraw": {
+      "action": "Retirer",
+      "title": "Retirer la version {number} ?",
+      "description": "La version reste dans l’historique comme retirée et l’approbation revient à la version précédente. Les approbateurs qui avaient été sollicités sont prévenus.",
+      "confirm": "Retirer la version"
+    },
+    "reasons": {
+      "title": "Corrections de la version {number}",
+      "reason": "Motif",
+      "remark": "Remarque, page {page}",
+      "fixed": "Corrigé",
+      "explained": "Expliqué",
+      "waiting": "Pas encore de réponse",
+      "answer": "Répondre aux corrections",
+      "dialog_title": "Répondre aux corrections",
+      "dialog_description": "Pour chaque point, indiquez qu’il est corrigé dans cette version, ou expliquez pourquoi il est resté tel quel. Les approbateurs voient vos réponses à côté de la version.",
+      "text_placeholder": "Courte note",
+      "save": "Envoyer les réponses"
     },
     "delegate": {
       "action": "Déléguer",

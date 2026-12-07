@@ -1376,7 +1376,8 @@
       "approved": "Goedgekeurd",
       "corrections": "Correcties aangevraagd",
       "in_approval": "In goedkeuring",
-      "older": "Oudere versie"
+      "older": "Oudere versie",
+      "withdrawn": "Ingetrokken"
     },
     "status": {
       "preparation": "Voorbereiding",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
       "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
+      "version_withdrawn": "{actor} heeft versie {number} ingetrokken.",
+      "corrections_answered": "{actor} heeft de correcties op de vorige versie beantwoord ({count} beantwoord), zie versie {number}.",
       "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Workflow opgeslagen.",
       "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
       "workflow_failed": "De workflow kon niet worden opgeslagen.",
+      "withdrawn": "Versie ingetrokken.",
+      "withdraw_failed": "De versie kon niet worden ingetrokken.",
+      "answers_saved": "Antwoorden verstuurd.",
+      "answers_failed": "De antwoorden konden niet worden verstuurd.",
       "delegated": "Stap gedelegeerd.",
       "delegate_failed": "De stap kon niet worden gedelegeerd."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
       "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
       "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd.",
+      "version_decided": "Iemand heeft al over deze versie beslist, dus ze kan niet worden ingetrokken.",
+      "request_not_current": "Antwoorden worden gegeven op de versie die volgt op de gecorrigeerde.",
+      "explanation_required": "Leg uit waarom het punt is gelaten zoals het was.",
+      "answer_too_long": "Het antwoord is te lang.",
       "delegate_not_allowed": "Alleen de goedkeurder van deze stap, een eigenaar van de acceptatie of een projectbeheerder kan hem delegeren.",
       "no_department": "De goedkeurder hoort bij geen enkele afdeling, dus alleen een projectbeheerder kan deze stap delegeren.",
       "other_department": "Een stap kan alleen worden gedelegeerd aan iemand uit dezelfde afdeling als de goedkeurder.",
       "step_decided": "Deze stap is al beslist en kan niet meer worden gedelegeerd.",
       "same_approver": "Deze persoon keurt de stap al goed."
+    },
+    "withdraw": {
+      "action": "Intrekken",
+      "title": "Versie {number} intrekken?",
+      "description": "De versie blijft als ingetrokken in de geschiedenis staan en de goedkeuring gaat terug naar de vorige versie. De goedkeurders die gevraagd waren, worden op de hoogte gebracht.",
+      "confirm": "Versie intrekken"
+    },
+    "reasons": {
+      "title": "Correcties op versie {number}",
+      "reason": "Reden",
+      "remark": "Opmerking, pagina {page}",
+      "fixed": "Opgelost",
+      "explained": "Toegelicht",
+      "waiting": "Nog geen antwoord",
+      "answer": "Correcties beantwoorden",
+      "dialog_title": "Correcties beantwoorden",
+      "dialog_description": "Geef bij elk punt aan dat het in deze versie is opgelost, of leg uit waarom het is gelaten zoals het was. De goedkeurders zien uw antwoorden naast de versie.",
+      "text_placeholder": "Korte notitie",
+      "save": "Antwoorden versturen"
     },
     "delegate": {
       "action": "Delegeren",

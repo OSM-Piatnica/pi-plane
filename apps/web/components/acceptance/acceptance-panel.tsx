@@ -39,6 +39,7 @@ import {
   ApprovalBanner,
 } from "./acceptance-panel-parts";
 import { AcceptanceDialogs } from "./acceptance-dialogs";
+import { CorrectionAnswersSection } from "./correction-answers-section";
 import { useAcceptance, useIsApprovalWorkItem } from "./use-acceptance";
 import { useAcceptanceActions } from "./use-acceptance-actions";
 import { useAcceptanceVersions, useVersionSource } from "./use-acceptance-versions";
@@ -88,7 +89,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
     olderDetail,
     setViewedNumber,
   } = useAcceptanceVersions(workspaceSlug, projectId, issueId, approval);
-  const { busyStepId, approve, requestCorrections, addVersion, saveWorkflow } = useAcceptanceActions({
+  const { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, saveWorkflow } = useAcceptanceActions({
     workspaceSlug,
     projectId,
     issueId,
@@ -96,6 +97,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
     refresh,
     onApproved: () => setIsChoosing(false),
     onVersionAdded: () => setViewedNumber(undefined),
+    onVersionWithdrawn: () => setViewedNumber(undefined),
   });
   const sourceOf = useVersionSource(workspaceSlug, projectId, documentDetail);
 
@@ -186,6 +188,16 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
               getSource={sourceOf}
               onSelect={setViewedNumber}
               onOpen={setOpenNumber}
+              withdrawableNumber={approval.can_withdraw_version && !disabled ? latestNumber : undefined}
+              onWithdraw={withdrawVersion}
+            />
+            <CorrectionAnswersSection
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              shownNumber={shownNumber}
+              revision={revision}
+              canAnswer={approval.can_configure && !disabled && !isViewingOlder}
             />
             <AcceptanceStepsSection
               rows={stepRows}

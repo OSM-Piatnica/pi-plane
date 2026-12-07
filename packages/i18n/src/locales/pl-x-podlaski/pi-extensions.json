@@ -1390,7 +1390,8 @@
       "approved": "Zatwierdzona",
       "corrections": "Zgłoszono poprawki",
       "in_approval": "W akceptacji",
-      "older": "Starsza wersja"
+      "older": "Starsza wersja",
+      "withdrawn": "Wycofana"
     },
     "status": {
       "preparation": "Przygotowanie",
@@ -1488,6 +1489,8 @@
       "corrections_requested": "{actor} zgłosił(a) poprawki do wersji {number}.",
       "workflow_changed": "{actor} zmienił(a) workflow.",
       "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane.",
+      "version_withdrawn": "{actor} wycofał(a) wersję {number}.",
+      "corrections_answered": "{actor} odpowiedział(a) na poprawki do poprzedniej wersji (odpowiedzi: {count}), zobacz wersję {number}.",
       "delegated": "{actor} przekazał(a) krok {step} od {from} do {to}."
     },
     "toasts": {
@@ -1500,6 +1503,10 @@
       "workflow_saved": "Zapisano workflow.",
       "workflow_saved_reset": "Zapisano workflow. Zatwierdzenia wersji {number} zostały zresetowane.",
       "workflow_failed": "Nie udało się zapisać workflow.",
+      "withdrawn": "Wersja została wycofana.",
+      "withdraw_failed": "Nie udało się wycofać wersji.",
+      "answers_saved": "Odpowiedzi zostały wysłane.",
+      "answers_failed": "Nie udało się wysłać odpowiedzi.",
       "delegated": "Krok został przekazany.",
       "delegate_failed": "Nie udało się przekazać kroku."
     },
@@ -1547,11 +1554,34 @@
       "throttled": "Magazyn jest zajęty. Spróbuj jeszcze raz za chwilę.",
       "upload_unsupported": "Ten magazyn nie przyjmuje plików przesyłanych z przeglądarki.",
       "upload_failed": "Nie udało się wysłać pliku do magazynu.",
+      "version_decided": "Ktoś już zdecydował o tej wersji, więc nie można jej wycofać.",
+      "request_not_current": "Odpowiedzi podaje się w wersji następującej po tej, do której zgłoszono poprawki.",
+      "explanation_required": "Wyjaśnij, dlaczego pozycja została bez zmian.",
+      "answer_too_long": "Odpowiedź jest zbyt długa.",
       "delegate_not_allowed": "Krok może przekazać tylko jego zatwierdzający, właściciel akceptacji lub administrator projektu.",
       "no_department": "Zatwierdzający nie należy do żadnego działu, więc krok może przekazać tylko administrator projektu.",
       "other_department": "Krok można przekazać tylko osobie z tego samego działu co jego zatwierdzający.",
       "step_decided": "Ten krok jest już rozstrzygnięty, więc nie można go już przekazać.",
       "same_approver": "Ta osoba już zatwierdza ten krok."
+    },
+    "withdraw": {
+      "action": "Wycofaj",
+      "title": "Wycofać wersję {number}?",
+      "description": "Wersja pozostanie w historii jako wycofana, a akceptacja wróci do poprzedniej wersji. Osoby akceptujące, które o niej wiedziały, zostaną powiadomione.",
+      "confirm": "Wycofaj wersję"
+    },
+    "reasons": {
+      "title": "Poprawki do wersji {number}",
+      "reason": "Uzasadnienie",
+      "remark": "Uwaga, strona {page}",
+      "fixed": "Poprawione",
+      "explained": "Wyjaśnione",
+      "waiting": "Brak odpowiedzi",
+      "answer": "Odpowiedz na poprawki",
+      "dialog_title": "Odpowiedź na poprawki",
+      "dialog_description": "Przy każdej pozycji wskaż, że została poprawiona w tej wersji, albo wyjaśnij, dlaczego została bez zmian. Osoby akceptujące zobaczą odpowiedzi obok wersji.",
+      "text_placeholder": "Krótka notatka",
+      "save": "Wyślij odpowiedzi"
     },
     "delegate": {
       "action": "Deleguj",

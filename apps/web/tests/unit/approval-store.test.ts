@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it, vi } from "vitest";
-import type { TApproval, TApprovalVersionDetail } from "@plane/types";
+import type { TApproval, TApprovalCorrectionRequest, TApprovalVersionDetail } from "@plane/types";
 import { ApprovalStore } from "../../store/approval.store";
 
 const approval = (extra: Partial<TApproval> = {}): TApproval => ({
@@ -21,6 +21,7 @@ const approval = (extra: Partial<TApproval> = {}): TApproval => ({
   delegable_step_ids: [],
   can_configure: true,
   can_request_corrections: true,
+  can_withdraw_version: false,
   ...extra,
 });
 
@@ -42,6 +43,8 @@ const makeStore = () => {
     })),
     delegates: vi.fn(async () => ({ candidates: [{ id: "u2", department_id: "d1" }] })),
     delegateStep: vi.fn(async () => approval({ delegable_step_ids: ["s1"] })),
+    withdrawVersion: vi.fn(async () => approval({ status: "preparation", current_version: null })),
+    answerCorrections: vi.fn(async () => ({ id: "r1" }) as TApprovalCorrectionRequest),
   };
   return { store: new ApprovalStore(service), service };
 };
@@ -132,5 +135,30 @@ describe("ApprovalStore", () => {
     const { store } = makeStore();
     expect(await store.fetchDelegates("w", "p", "i1", "s1")).toEqual([{ id: "u2", department_id: "d1" }]);
     expect((await store.fetchApproverSuggestions("w", "p", "i1")).raci_enabled).toBe(true);
+  });
+
+  it("takes the withdrawn version out of the acceptance and drops what was fetched about its versions", async () => {
+    const { store, service } = makeStore();
+    await store.fetchApproval("w", "p", "i1");
+    await store.fetchVersions("w", "p", "i1");
+
+    await store.withdrawVersion("w", "p", "i1", 1);
+
+    expect(service.withdrawVersion).toHaveBeenCalledWith("w", "p", "i1", 1);
+    expect(store.getApproval("i1")?.status).toBe("preparation");
+    expect(store.getApproval("i1")?.current_version).toBeNull();
+    expect(store.getVersions("i1")).toBeUndefined();
+  });
+
+  it("drops the versions and the history after answers, so they are read again", async () => {
+    const { store, service } = makeStore();
+    await store.fetchVersionDetail("w", "p", "i1", 2);
+    await store.fetchEvents("w", "p", "i1");
+
+    await store.answerCorrections("w", "p", "i1", "r1", [{ outcome: "fixed" }]);
+
+    expect(service.answerCorrections).toHaveBeenCalledWith("w", "p", "i1", "r1", [{ outcome: "fixed" }]);
+    expect(store.getVersionDetail("i1", 2)).toBeUndefined();
+    expect(store.getEvents("i1")).toBeUndefined();
   });
 });

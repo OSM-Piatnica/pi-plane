@@ -55,6 +55,9 @@ export type TApprovalVersionSummary = {
   approved_by: string | null;
   step_count: number;
   decision_count: number;
+  /** A version sent by mistake and withdrawn (C8b); it keeps its number and stays in the history. */
+  withdrawn_at: string | null;
+  withdrawn_by: string | null;
 };
 
 /** A step of a version's own copy of the workflow (the engine's shape: the approver and due date by `approver`, `due`). */
@@ -68,11 +71,49 @@ export type TApprovalSnapshotStep = {
   depends_on: string[];
 };
 
+export type TApprovalAnswerOutcome = "fixed" | "explained";
+
+/** The owner's answer to one item of a request for corrections (C8b). */
+export type TApprovalCorrectionAnswer = {
+  outcome: TApprovalAnswerOutcome;
+  text: string;
+  answered_by: string | null;
+  answered_at: string;
+};
+
+/** One item of a request for corrections: its own reason, or a remark that was open on the version. */
+export type TApprovalCorrectionItem = {
+  /** Null for the reason of the request itself. */
+  annotation_id: string | null;
+  kind: "reason" | "remark";
+  page: number | null;
+  body: string;
+  author: string | null;
+  resolved: boolean;
+  answer: TApprovalCorrectionAnswer | null;
+};
+
 export type TApprovalCorrectionRequest = {
   id: string;
+  version: number;
   requested_by: string | null;
   comment: string;
   created_at: string;
+  items: TApprovalCorrectionItem[];
+  answered_count: number;
+};
+
+/** What the approvers read next to a version: the requests for corrections on the version before it, answered. */
+export type TApprovalPreviousCorrections = {
+  version: number;
+  requests: TApprovalCorrectionRequest[];
+};
+
+/** The body of an answer to one item (`annotation_id` is absent for the request's own reason). */
+export type TApprovalAnswerPayload = {
+  annotation_id?: string;
+  outcome: TApprovalAnswerOutcome;
+  text?: string;
 };
 
 /** One version with the workflow and the decisions it was approved under. */
@@ -80,6 +121,7 @@ export type TApprovalVersionDetail = TApprovalVersionSummary & {
   workflow: TApprovalSnapshotStep[];
   decisions: TApprovalDecision[];
   correction_requests: TApprovalCorrectionRequest[];
+  previous_corrections: TApprovalPreviousCorrections | null;
 };
 
 export type TApproval = {
@@ -96,6 +138,8 @@ export type TApproval = {
   delegable_step_ids: string[];
   can_configure: boolean;
   can_request_corrections: boolean;
+  /** The latest version can be withdrawn by this person now (C8b). */
+  can_withdraw_version: boolean;
 };
 
 /** The answer to a workflow change: the acceptance, and whether decisions were reset. */
@@ -121,7 +165,9 @@ export type TApprovalEventVerb =
   | "corrections_requested"
   | "workflow_changed"
   | "approvals_reset"
-  | "delegated";
+  | "delegated"
+  | "corrections_answered"
+  | "version_withdrawn";
 
 export type TApprovalEvent = {
   id: string;

@@ -1376,7 +1376,8 @@
       "approved": "Schválená",
       "corrections": "Vyžiadané úpravy",
       "in_approval": "V schvaľovaní",
-      "older": "Staršia verzia"
+      "older": "Staršia verzia",
+      "withdrawn": "Stiahnutá"
     },
     "status": {
       "preparation": "Príprava",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} vyžiadal(a) úpravy verzie {number}.",
       "workflow_changed": "{actor} zmenil(a) workflow.",
       "approvals_reset": "Schválenia verzie {number} boli vynulované.",
+      "version_withdrawn": "{actor} stiahol(-la) verziu {number}.",
+      "corrections_answered": "{actor} odpovedal(a) na opravy predchádzajúcej verzie (odpovedí: {count}), pozri verziu {number}.",
       "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Workflow uložené.",
       "workflow_saved_reset": "Workflow uložené. Schválenia verzie {number} boli vynulované.",
       "workflow_failed": "Workflow sa nepodarilo uložiť.",
+      "withdrawn": "Verzia bola stiahnutá.",
+      "withdraw_failed": "Verziu sa nepodarilo stiahnuť.",
+      "answers_saved": "Odpovede boli odoslané.",
+      "answers_failed": "Odpovede sa nepodarilo odoslať.",
       "delegated": "Krok bol delegovaný.",
       "delegate_failed": "Krok sa nepodarilo delegovať."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Úložisko je vyťažené. Skúste to o chvíľu znova.",
       "upload_unsupported": "Toto úložisko neprijíma nahrávanie z prehliadača.",
       "upload_failed": "Súbor sa nepodarilo odoslať do úložiska.",
+      "version_decided": "O tejto verzii už niekto rozhodol, preto ju nemožno stiahnuť.",
+      "request_not_current": "Odpovede sa zadávajú pri verzii, ktorá nasleduje po opravovanej.",
+      "explanation_required": "Vysvetlite, prečo položka zostala bez zmeny.",
+      "answer_too_long": "Odpoveď je príliš dlhá.",
       "delegate_not_allowed": "Krok môže delegovať len jeho schvaľovateľ, vlastník schvaľovania alebo správca projektu.",
       "no_department": "Schvaľovateľ nepatrí do žiadneho oddelenia, takže krok môže delegovať len správca projektu.",
       "other_department": "Krok možno delegovať len niekomu z rovnakého oddelenia ako jeho schvaľovateľ.",
       "step_decided": "O tomto kroku je už rozhodnuté, takže ho nemožno delegovať.",
       "same_approver": "Táto osoba už krok schvaľuje."
+    },
+    "withdraw": {
+      "action": "Stiahnuť",
+      "title": "Stiahnuť verziu {number}?",
+      "description": "Verzia zostane v histórii ako stiahnutá a schválenie sa vráti k predchádzajúcej verzii. Schvaľovatelia, ktorí boli oslovení, budú informovaní.",
+      "confirm": "Stiahnuť verziu"
+    },
+    "reasons": {
+      "title": "Opravy verzie {number}",
+      "reason": "Dôvod",
+      "remark": "Poznámka, strana {page}",
+      "fixed": "Opravené",
+      "explained": "Vysvetlené",
+      "waiting": "Zatiaľ bez odpovede",
+      "answer": "Odpovedať na opravy",
+      "dialog_title": "Odpoveď na opravy",
+      "dialog_description": "Pri každej položke uveďte, že je v tejto verzii opravená, alebo vysvetlite, prečo zostala bez zmeny. Schvaľovatelia uvidia vaše odpovede vedľa verzie.",
+      "text_placeholder": "Krátka poznámka",
+      "save": "Odoslať odpovede"
     },
     "delegate": {
       "action": "Delegovať",

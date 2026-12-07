@@ -1376,7 +1376,8 @@
       "approved": "Aprobată",
       "corrections": "Corecturi solicitate",
       "in_approval": "În aprobare",
-      "older": "Versiune mai veche"
+      "older": "Versiune mai veche",
+      "withdrawn": "Retrasă"
     },
     "status": {
       "preparation": "Pregătire",
@@ -1474,6 +1475,8 @@
       "corrections_requested": "{actor} a solicitat corecturi pentru versiunea {number}.",
       "workflow_changed": "{actor} a modificat fluxul.",
       "approvals_reset": "Aprobările versiunii {number} au fost resetate.",
+      "version_withdrawn": "{actor} a retras versiunea {number}.",
+      "corrections_answered": "{actor} a răspuns la corecturile versiunii anterioare ({count} răspunsuri), vedeți versiunea {number}.",
       "delegated": "{actor} a delegat {step} de la {from} la {to}."
     },
     "toasts": {
@@ -1486,6 +1489,10 @@
       "workflow_saved": "Flux salvat.",
       "workflow_saved_reset": "Flux salvat. Aprobările versiunii {number} au fost resetate.",
       "workflow_failed": "Fluxul nu a putut fi salvat.",
+      "withdrawn": "Versiune retrasă.",
+      "withdraw_failed": "Versiunea nu a putut fi retrasă.",
+      "answers_saved": "Răspunsuri trimise.",
+      "answers_failed": "Răspunsurile nu au putut fi trimise.",
       "delegated": "Pas delegat.",
       "delegate_failed": "Pasul nu a putut fi delegat."
     },
@@ -1533,11 +1540,34 @@
       "throttled": "Spațiul de stocare este ocupat. Încearcă din nou peste puțin timp.",
       "upload_unsupported": "Acest spațiu de stocare nu poate primi încărcări din browser.",
       "upload_failed": "Fișierul nu a putut fi trimis în spațiul de stocare.",
+      "version_decided": "Cineva a decis deja asupra acestei versiuni, deci nu poate fi retrasă.",
+      "request_not_current": "Răspunsurile se dau pe versiunea care urmează celei corectate.",
+      "explanation_required": "Explicați de ce punctul a fost lăsat ca atare.",
+      "answer_too_long": "Răspunsul este prea lung.",
       "delegate_not_allowed": "Doar aprobatorul acestui pas, un proprietar al acceptării sau un administrator al proiectului îl poate delega.",
       "no_department": "Aprobatorul nu aparține niciunui departament, deci doar un administrator al proiectului poate delega acest pas.",
       "other_department": "Un pas poate fi delegat doar unei persoane din același departament cu aprobatorul său.",
       "step_decided": "Acest pas este deja decis, deci nu mai poate fi delegat.",
       "same_approver": "Această persoană aprobă deja pasul."
+    },
+    "withdraw": {
+      "action": "Retrage",
+      "title": "Retrageți versiunea {number}?",
+      "description": "Versiunea rămâne în istoric ca retrasă, iar aprobarea revine la versiunea anterioară. Aprobatorii care fuseseră solicitați sunt înștiințați.",
+      "confirm": "Retrage versiunea"
+    },
+    "reasons": {
+      "title": "Corecturi la versiunea {number}",
+      "reason": "Motiv",
+      "remark": "Observație, pagina {page}",
+      "fixed": "Corectat",
+      "explained": "Explicat",
+      "waiting": "Încă fără răspuns",
+      "answer": "Răspundeți la corecturi",
+      "dialog_title": "Răspundeți la corecturi",
+      "dialog_description": "Pentru fiecare punct, indicați că a fost corectat în această versiune sau explicați de ce a fost lăsat ca atare. Aprobatorii văd răspunsurile dumneavoastră lângă versiune.",
+      "text_placeholder": "Notă scurtă",
+      "save": "Trimite răspunsurile"
     },
     "delegate": {
       "action": "Deleagă",

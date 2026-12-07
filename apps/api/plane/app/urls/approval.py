@@ -6,6 +6,7 @@ from django.urls import path
 
 from plane.app.views import (
     ApprovalApproverSuggestionsEndpoint,
+    ApprovalCorrectionAnswersEndpoint,
     ApprovalCorrectionsEndpoint,
     ApprovalEndpoint,
     ApprovalEventsEndpoint,
@@ -13,6 +14,7 @@ from plane.app.views import (
     ApprovalStepDelegateEndpoint,
     ApprovalStepDelegatesEndpoint,
     ApprovalVersionEndpoint,
+    ApprovalVersionWithdrawEndpoint,
     ApprovalWorkflowEndpoint,
     WorkspaceApprovalListEndpoint,
 )
@@ -56,6 +58,17 @@ urlpatterns = [
         f"{APPROVAL}/steps/<uuid:step_id>/delegate/",
         ApprovalStepDelegateEndpoint.as_view(),
         name="issue-approval-step-delegate",
+    ),
+    # C8b: withdrawal of a version sent by mistake, and the owner's answers to a request for corrections
+    path(
+        f"{APPROVAL}/versions/<int:number>/withdraw/",
+        ApprovalVersionWithdrawEndpoint.as_view(),
+        name="issue-approval-version-withdraw",
+    ),
+    path(
+        f"{APPROVAL}/corrections/<uuid:correction_id>/answers/",
+        ApprovalCorrectionAnswersEndpoint.as_view(),
+        name="issue-approval-correction-answers",
     ),
     path(f"{APPROVAL}/events/", ApprovalEventsEndpoint.as_view(), name="issue-approval-events"),
 ]
