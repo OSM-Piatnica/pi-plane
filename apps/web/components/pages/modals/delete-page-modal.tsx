@@ -15,8 +15,7 @@ import { ConfirmDialog } from "@plane/blocks/dialog";
 import { getPageName } from "@plane/utils";
 // constants
 import { useAppRouter } from "@/hooks/use-app-router";
-import type { EPageStoreType } from "@/hooks/store";
-import { usePageStore } from "@/hooks/store";
+import { EPageStoreType, usePageStore } from "@/hooks/store";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
 
@@ -45,7 +44,7 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
   };
 
   const router = useAppRouter();
-  const { pageId: routePageId } = useParams();
+  const { pageId: routePageId, workspaceSlug } = useParams();
 
   const handleDelete = async () => {
     if (!pageId) return;
@@ -60,7 +59,9 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
       });
 
       if (routePageId) {
-        router.back();
+        // a deleted workspace page is left for the wiki start: "back" may lead to a page of another app or nowhere
+        if (storeType === EPageStoreType.WORKSPACE && workspaceSlug) router.push(`/${workspaceSlug}/wiki`);
+        else router.back();
       }
     } catch {
       setToast({

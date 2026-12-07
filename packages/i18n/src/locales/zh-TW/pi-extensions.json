@@ -1542,6 +1542,7 @@
     "new_subpage": "新增子頁面",
     "workspace_pages": "工作區頁面",
     "project_pages": "專案頁面",
+    "share_with_workspace": "與工作區共用",
     "archived": "已封存的頁面",
     "expand": "展開 {name}",
     "collapse": "收合 {name}",

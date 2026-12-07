@@ -1542,6 +1542,7 @@
     "new_subpage": "New subpage",
     "workspace_pages": "Workspace pages",
     "project_pages": "Project pages",
+    "share_with_workspace": "Share with the workspace",
     "archived": "Archived pages",
     "expand": "Expand {name}",
     "collapse": "Collapse {name}",

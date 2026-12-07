@@ -1542,6 +1542,7 @@
     "new_subpage": "新建子页面",
     "workspace_pages": "工作区页面",
     "project_pages": "项目页面",
+    "share_with_workspace": "与工作区共享",
     "archived": "已归档的页面",
     "expand": "展开 {name}",
     "collapse": "折叠 {name}",
