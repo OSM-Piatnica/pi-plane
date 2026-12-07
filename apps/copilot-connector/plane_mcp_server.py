@@ -61,7 +61,10 @@ Uprawnienia:
 """
 import argparse
 import base64
+import contextvars
+import functools
 import hashlib
+import inspect
 import hmac
 import html
 import json
@@ -173,6 +176,8 @@ class PlaneError(ToolError):
 
     def __init__(self, message="", language=None):
         message = str(message)
+        if language is None:
+            language = _REPLY_LANGUAGE.get()  # 'language' podany narzedziu, ktore wlasnie dziala
         if "[Note for the assistant:" not in message:
             code = _note_language(language) if language else None
             if code == "en" and not str(language).strip().lower().startswith("en"):
@@ -204,6 +209,42 @@ def _note_language(language):
         if candidate in _LANGUAGE_ALIASES:
             return _LANGUAGE_ALIASES[candidate]
     return "en"
+
+
+# Jezyk uzytkownika podany wywolanemu narzedziu ('language'); PlaneError nazywa go w poleceniu dla asystenta
+_REPLY_LANGUAGE = contextvars.ContextVar("reply_language", default=None)
+LANGUAGE_DOC = ("\n        language - the language the user writes in (e.g. 'en', 'de', 'pl'); errors then say which "
+                "language to answer in.")
+
+
+def _with_language(fn):
+    """Daje narzedziu parametr 'language' (o ile go nie ma) i ustawia go na czas wywolania, zeby kazdy PlaneError
+    mowil asystentowi, w jakim jezyku odpowiedziec. Bez tego odmowy z prepare_* mialy tylko ogolna wskazowke,
+    a male modele odpowiadaly wtedy po polsku."""
+    signature = inspect.signature(fn)
+    has_language = "language" in signature.parameters
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        language = kwargs.get("language") if has_language else kwargs.pop("language", None)
+        token = _REPLY_LANGUAGE.set(language)
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _REPLY_LANGUAGE.reset(token)
+
+    if not has_language:
+        parameter = inspect.Parameter("language", inspect.Parameter.KEYWORD_ONLY, default=None,
+                                      annotation=str | None)
+        wrapper.__signature__ = signature.replace(parameters=[*signature.parameters.values(), parameter])
+        wrapper.__annotations__ = {**fn.__annotations__, "language": str | None}
+        wrapper.__doc__ = (fn.__doc__ or "").rstrip() + LANGUAGE_DOC
+    return wrapper
+
+
+def _tool_with_language(mcp, **options):
+    """mcp.tool, a kazde narzedzie przyjmuje 'language' (patrz _with_language)."""
+    return lambda fn: mcp.tool(**options)(_with_language(fn))
 
 
 def _ssl_verify():
@@ -1198,7 +1239,7 @@ INSTRUCTIONS = (
     "UI is there (pl, en, it, de, fr, es, ...); translate yourself only for a language that is not listed. "
     "Filters and status names may be given in any of these languages. Always answer in the language the user "
     "writes in, even though the work items and the server's messages are in Polish, and pass that language as "
-    "'language' to the tools that accept it."
+    "'language' to every tool."
 )
 WRITE_INSTRUCTIONS = (
     " Every change in Plane is a two-step action that needs the user's explicit consent, and it is made as the "
@@ -1228,7 +1269,9 @@ def build_server(token_verifier=None, auth=None):
         auth=auth,
     )
 
-    @mcp.tool(title="List Plane projects", annotations=READ_ONLY)
+    tool = functools.partial(_tool_with_language, mcp)
+
+    @tool(title="List Plane projects", annotations=READ_ONLY)
     def list_projects() -> list[dict]:
         """List the Plane projects the current user can access (identifier, name, description).
         Use the 'identifier' (e.g. 'OSM') or the name as the 'project' argument of other tools."""
@@ -1239,7 +1282,7 @@ def build_server(token_verifier=None, auth=None):
             "id": p.get("id"),
         } for p in _visible_projects()]
 
-    @mcp.tool(title="Search Plane work items", annotations=READ_ONLY)
+    @tool(title="Search Plane work items", annotations=READ_ONLY)
     def search_work_items(query: str, project: str | None = None, limit: int = 20) -> dict:
         """Full-text search over work item titles and descriptions. Every word of 'query' must occur
         (case-insensitive, with or without Polish characters); a key such as 'OSM-123' matches that item directly.
@@ -1278,7 +1321,7 @@ def build_server(token_verifier=None, auth=None):
             result["projects_skipped_no_access"] = skipped
         return result
 
-    @mcp.tool(title="List Plane work items", annotations=READ_ONLY)
+    @tool(title="List Plane work items", annotations=READ_ONLY)
     def list_work_items(
         project: str,
         state: str | None = None,
@@ -1299,7 +1342,8 @@ def build_server(token_verifier=None, auth=None):
         updated_after - ISO date, e.g. '2026-11-01';
         language - the language the user writes in (e.g. 'pl', 'en', 'de', 'pt-BR'), for 'note'.
         If the result has 'note' (asked about another person's work items, but the user sees only their own),
-        tell the user exactly that note instead of saying that the person has no work items.
+        tell the user exactly that note instead of saying that the person has no work items; when you list several
+        projects, give the note of each project (it differs where the user is the project lead).
         An unknown state or priority returns an error with the values the project has.
         'total_matching' is the full count even when 'limit' truncates the list."""
         proj = _resolve_project(project)
@@ -1343,7 +1387,7 @@ def build_server(token_verifier=None, auth=None):
                 result["note"] = note
         return result
 
-    @mcp.tool(title="Get Plane work item", annotations=READ_ONLY)
+    @tool(title="Get Plane work item", annotations=READ_ONLY)
     def get_work_item(key: str) -> dict:
         """Get one work item with its full plain-text description, dates and labels.
         'key' is e.g. 'OSM-123' (or the work item UUID)."""
@@ -1366,7 +1410,7 @@ def build_server(token_verifier=None, auth=None):
         })
         return result
 
-    @mcp.tool(title="List Plane work item comments", annotations=READ_ONLY)
+    @tool(title="List Plane work item comments", annotations=READ_ONLY)
     def list_work_item_comments(key: str, limit: int = 20) -> dict:
         """List the newest comments of a work item ('key' e.g. 'OSM-123') as plain text."""
         proj, item = _find_item(key)
@@ -1384,7 +1428,7 @@ def build_server(token_verifier=None, auth=None):
         comments.sort(key=lambda c: c["created_at"] or "", reverse=True)
         return {"key": _key(proj, item), "total": len(comments), "comments": comments[:_clamp(limit, 1, 100)]}
 
-    @mcp.tool(title="Get Plane project details", annotations=READ_ONLY)
+    @tool(title="Get Plane project details", annotations=READ_ONLY)
     def get_project_details(project: str) -> dict:
         """Project overview: workflow states with the number of work items in each, priorities breakdown and members.
         Use it for questions like 'how many tasks are in progress in project X' or 'who works on X'."""
@@ -1440,7 +1484,9 @@ def _question(text, **extra):
 
 
 def register_write_tools(mcp):
-    @mcp.tool(title="Prepare Plane work item status change", annotations=PREPARE)
+    tool = functools.partial(_tool_with_language, mcp)
+
+    @tool(title="Prepare Plane work item status change", annotations=PREPARE)
     def prepare_work_item_state_change(key: str, new_state: str) -> dict:
         """STEP 1 of 2 for changing a work item's status. Changes NOTHING - it only checks the request and
         returns a confirmation question plus a confirmation_token.
@@ -1472,7 +1518,7 @@ def register_write_tools(mcp):
             + " Name the states as in current_state_labels / new_state_labels for that language.",
         )
 
-    @mcp.tool(title="Confirm Plane work item status change", annotations=CONFIRM)
+    @tool(title="Confirm Plane work item status change", annotations=CONFIRM)
     def confirm_work_item_state_change(confirmation_token: str) -> dict:
         """STEP 2 of 2: performs the status change prepared by prepare_work_item_state_change.
         Call it ONLY after the user has explicitly confirmed the question from step 1 (e.g. 'tak').
@@ -1524,7 +1570,7 @@ def register_write_tools(mcp):
                        + after_pl + "”.",
         }
 
-    @mcp.tool(title="Prepare Plane work item update", annotations=PREPARE)
+    @tool(title="Prepare Plane work item update", annotations=PREPARE)
     def prepare_work_item_update(
         key: str,
         title: str | None = None,
@@ -1620,7 +1666,7 @@ def register_write_tools(mcp):
             confirmation_token=token, next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
         )
 
-    @mcp.tool(title="Prepare Plane work item comment", annotations=PREPARE)
+    @tool(title="Prepare Plane work item comment", annotations=PREPARE)
     def prepare_work_item_comment(key: str, text: str) -> dict:
         """STEP 1 of 2 for adding a comment to a work item ('key' e.g. 'OSM-123'). Adds NOTHING - it returns a
         confirmation question plus a confirmation_token. 'text' is the comment as plain text.
@@ -1643,7 +1689,7 @@ def register_write_tools(mcp):
             next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
         )
 
-    @mcp.tool(title="Prepare Plane work item creation", annotations=PREPARE)
+    @tool(title="Prepare Plane work item creation", annotations=PREPARE)
     def prepare_work_item_create(
         project: str,
         title: str,
@@ -1700,7 +1746,7 @@ def register_write_tools(mcp):
             next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
         )
 
-    @mcp.tool(title="Prepare Plane work item deletion", annotations=PREPARE)
+    @tool(title="Prepare Plane work item deletion", annotations=PREPARE)
     def prepare_work_item_delete(key: str) -> dict:
         """STEP 1 of 2 for deleting a work item ('key' e.g. 'OSM-123'). Deletes NOTHING - it returns a confirmation
         question plus a confirmation_token. Only the project lead may delete work items, and Plane also requires
@@ -1718,7 +1764,7 @@ def register_write_tools(mcp):
             next_step=NEXT_STEP.format(confirm="confirm_work_item_change"),
         )
 
-    @mcp.tool(title="Confirm Plane work item change", annotations=CONFIRM)
+    @tool(title="Confirm Plane work item change", annotations=CONFIRM)
     def confirm_work_item_change(confirmation_token: str) -> dict:
         """STEP 2 of 2: saves what prepare_work_item_update, prepare_work_item_comment, prepare_work_item_create or
         prepare_work_item_delete prepared. Call it ONLY after the user has explicitly confirmed the question from

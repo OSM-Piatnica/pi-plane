@@ -232,3 +232,36 @@ def test_an_unknown_language_does_not_guess_english():
 
 def test_the_server_tells_the_assistant_to_answer_in_the_users_language():
     assert "Always answer in the language the user writes in" in srv.INSTRUCTIONS
+
+
+def test_every_tool_takes_the_users_language():
+    tools = anyio.run(srv.build_server().list_tools)
+    assert tools
+    for tool in tools:
+        assert "language" in tool.input_schema["properties"], tool.name
+        assert "language" not in tool.input_schema.get("required", []), tool.name
+        assert "language - " in tool.description, tool.name
+
+
+def test_a_refusal_names_the_language_given_to_the_tool(plane):
+    plane["as_person"]("a@x.test")
+    with mock.patch.dict(PROJECT, {"project_lead": B}), pytest.raises(srv.PlaneError) as error:
+        call("prepare_work_item_create", project="OSM", title="Nowe", language="en")
+    assert str(error.value).endswith("[Note for the assistant: reply to the user in English.]")
+    assert "Bartek" in str(error.value)
+    # the language holds only for that call
+    assert srv._REPLY_LANGUAGE.get() is None
+    assert str(srv.PlaneError("x")).endswith(srv.PlaneError.LANGUAGE_HINT)
+
+
+def test_an_error_of_list_work_items_names_the_language_given_to_it(plane):
+    plane["as_person"]("a@x.test")
+    with pytest.raises(srv.PlaneError) as error:
+        list_items(state="nie-ma-takiego", language="de")
+    assert str(error.value).endswith("[Note for the assistant: reply to the user in German.]")
+
+
+def test_a_tool_called_without_language_still_works(plane):
+    plane["as_person"]("a@x.test")
+    assert keys(list_items(assignee="me")) == ["OSM-1"]
+    assert [row["key"] for row in call("search_work_items", query="Anny")["results"]] == ["OSM-1"]

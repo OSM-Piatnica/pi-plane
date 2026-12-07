@@ -117,7 +117,7 @@ Names of states and priorities work in every language of the Plane UI (`plane_la
 
 When a person who sees only their own work items asks about someone else's ("What are Anna's tasks?"), `list_work_items` adds a `note` in the language the assistant passes as `language` (every Plane language; English when unknown): a member is told they have no access to work items not assigned to them, and the project lead is also told they see the unassigned ones. The assistant then does not claim that the other person has no work items.
 
-The server's messages are in Polish, so every error ends with a note for the assistant to reply in the language of the user's question (in that language by name when the tool was given `language`), and the server instructions say the same. Without it, smaller models answered in Polish to questions asked in English. A member who asks for something only the project lead may do is told who the lead is.
+The server's messages are in Polish, so every error ends with a note for the assistant to reply in the language of the user's question, and the server instructions say the same. Every tool takes an optional `language` (the language the user writes in); with it the note names that language ("reply to the user in English"), which smaller models follow more reliably. Without it, smaller models answered in Polish to questions asked in English. A member who asks for something only the project lead may do is told who the lead is.
 
 ### Changes, always after the person's yes
 
