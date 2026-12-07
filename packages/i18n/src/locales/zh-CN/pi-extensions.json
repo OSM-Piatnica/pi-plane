@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "我的部门",
+    "departments_load_failed": "无法加载部门。",
     "no_departments": "工作区还没有部门。",
     "none": "无",
     "properties": {

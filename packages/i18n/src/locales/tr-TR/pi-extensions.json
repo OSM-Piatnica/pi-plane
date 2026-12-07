@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Departmanım",
+    "departments_load_failed": "Departmanlar yüklenemedi.",
     "no_departments": "Çalışma alanında henüz departman yok.",
     "none": "Yok",
     "properties": {

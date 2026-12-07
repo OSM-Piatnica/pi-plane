@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "My department",
+    "departments_load_failed": "The departments could not be loaded.",
     "no_departments": "The workspace has no departments yet.",
     "none": "None",
     "properties": {
