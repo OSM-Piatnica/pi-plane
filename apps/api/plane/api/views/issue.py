@@ -43,6 +43,7 @@ from drf_spectacular.utils import (
 )
 
 # Module imports
+from plane.utils.act_as_scope import scope_work_items
 from plane.utils.work_item_edit_rule import restrict_work_item_changes
 from plane.api.serializers import (
     IssueAttachmentSerializer,
@@ -421,7 +422,7 @@ class IssueListCreateAPIEndpoint(BaseAPIView):
         external_source = request.GET.get("external_source")
 
         if external_id and external_source:
-            issue = Issue.objects.get(
+            issue = scope_work_items(request, Issue.objects.all(), project_id).get(
                 external_id=external_id,
                 external_source=external_source,
                 workspace__slug=slug,
@@ -476,6 +477,10 @@ class IssueListCreateAPIEndpoint(BaseAPIView):
         )
 
         total_issue_queryset = Issue.issue_objects.filter(project_id=project_id, workspace__slug=slug)
+
+        # a bot token for MCP lists only the person's own work items (the project lead: also the unassigned ones)
+        issue_queryset = scope_work_items(request, issue_queryset, project_id)
+        total_issue_queryset = scope_work_items(request, total_issue_queryset, project_id)
 
         if restricted_guest:
             issue_queryset = issue_queryset.filter(created_by=request.user)

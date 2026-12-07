@@ -55,6 +55,8 @@ class BotTypeEnum(models.TextChoices):
     WORKSPACE_SEED = "WORKSPACE_SEED", "Workspace Seed"
     # The account behind the bot tokens instance admins create in God Mode (plane.utils.service_account)
     SERVICE_ACCOUNT = "SERVICE_ACCOUNT", "Service Account"
+    # The account behind the bot tokens for MCP, which act on behalf of a person (plane.utils.service_account)
+    SERVICE_DELEGATE = "SERVICE_DELEGATE", "Service Delegate"
 
 
 class User(AbstractBaseUser, PermissionsMixin):

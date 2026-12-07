@@ -5,11 +5,19 @@
  */
 
 /**
- * A bot token created in God Mode: a read-only API token of a workspace's service account, which is a member of
- * every project of the workspace (including projects created later).
+ * What a bot token can do:
+ * - `read`: read-only token of the workspace's service account, which is a member of every project of the workspace
+ *   (including projects created later), for the Copilot connector;
+ * - `act_as`: token for MCP, which runs every request as the person named in the X-Plane-Act-As header, with that
+ *   person's permissions, and reaches only the person's own work items (the project lead: also the unassigned
+ *   ones); see plane.utils.act_as_scope in the API.
  */
+export type TInstanceServiceTokenAccess = "read" | "act_as";
+
+/** A bot token created in God Mode */
 export type TInstanceServiceToken = {
   id: string;
+  access: TInstanceServiceTokenAccess;
   label: string;
   description: string;
   workspace: string | null;
@@ -22,8 +30,8 @@ export type TInstanceServiceToken = {
   last_used: string | null;
   created_at: string;
   created_by_detail: { id: string; display_name: string; email: string | null } | null;
-  /** how many projects the service account belongs to, i.e. how many projects the token can read */
-  project_count: number;
+  /** how many projects the service account belongs to, i.e. how many projects the token can read; null for `act_as` */
+  project_count: number | null;
 };
 
 export type TInstanceServiceTokenCreate = {
@@ -31,6 +39,8 @@ export type TInstanceServiceTokenCreate = {
   workspace: string;
   label: string;
   description?: string;
+  /** `read` when left out */
+  access?: TInstanceServiceTokenAccess;
   /** ISO date or date-time; empty for a token that does not expire */
   expired_at?: string | null;
 };
