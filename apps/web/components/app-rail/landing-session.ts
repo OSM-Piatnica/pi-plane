@@ -101,7 +101,10 @@ export const getAppRailLandingView = ({
 export const startAppRailLandingFallback = (
   onTimeout: () => void,
   // Arrow wrappers: a browser's setTimeout throws "Illegal invocation" when it is called as a method of this object
-  timers: { set: typeof setTimeout; clear: typeof clearTimeout } = {
+  timers: {
+    set: (handler: () => void, ms: number) => ReturnType<typeof setTimeout>;
+    clear: (id: ReturnType<typeof setTimeout>) => void;
+  } = {
     set: (handler, ms) => setTimeout(handler, ms),
     clear: (id) => clearTimeout(id),
   }
