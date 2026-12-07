@@ -96,13 +96,14 @@ export const onAuthenticate = async ({
 
 /**
  * Checks the user's access to the page with their own cookie.
- * @returns the page's project, and whether the connection must be read-only
+ * @returns the page's project (null for a workspace wiki page, which has none), and whether the connection must be
+ * read-only
  */
 const authorizePage = async (
   context: HocusPocusServerContext,
   pageId: string
-): Promise<{ project_id: string; read_only: boolean }> => {
-  let access: { project_id: string; read_only?: boolean };
+): Promise<{ project_id: string | null; read_only: boolean }> => {
+  let access: { project_id: string | null; read_only?: boolean };
   try {
     access = await new UserService().getPageAccess(context.cookie, context.workspaceSlug ?? "", pageId, "view");
   } catch (error) {

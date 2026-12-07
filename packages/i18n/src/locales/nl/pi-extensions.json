@@ -16,11 +16,13 @@
       "projects": "Overschakelen naar Projecten",
       "initiatives": "Overschakelen naar Initiatieven",
       "lite": "Overschakelen naar Mijn taken",
+      "wiki": "Overschakelen naar Wiki",
       "approvals": "Overschakelen naar Acceptaties"
     },
     "apps": {
       "initiatives": "Initiatieven",
       "lite": "Mijn taken",
+      "wiki": "Wiki",
       "approvals": "Acceptaties"
     },
     "open_projects": "Projecten openen",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Mijn taken",
         "description": "Een eenvoudige app met de eigen werkitems van iedereen: wat nu te doen, wat wacht en wat te laat is."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagina’s die bij de werkruimte horen, met nesting, naast de pagina’s van de projecten waaraan u deelneemt."
       },
       "approvals": {
         "title": "Acceptaties",
@@ -1529,6 +1535,29 @@
     "uploading": "Uploaden… {percent}%",
     "checking": "Bestand controleren… {percent}%",
     "finishing": "Afronden…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nieuwe pagina",
+    "new_subpage": "Nieuwe subpagina",
+    "workspace_pages": "Pagina’s van de werkruimte",
+    "project_pages": "Projectpagina’s",
+    "share_with_workspace": "Delen met de werkruimte",
+    "archived": "Gearchiveerde pagina’s",
+    "expand": "{name} uitklappen",
+    "collapse": "{name} inklappen",
+    "move": "Verplaatsen",
+    "move_description": "Kies de pagina waaronder deze komt.",
+    "move_to_top": "Hoogste niveau",
+    "empty_title": "Nog geen pagina’s",
+    "empty_description": "Pagina’s van de werkruimte horen bij de hele werkruimte, niet bij een project. Maak de eerste aan.",
+    "home_description": "Kies een pagina in de zijbalk of maak een nieuwe aan.",
+    "projects_empty": "Geen projectpagina’s die u kunt openen.",
+    "more_pages": "Meer pagina’s in dit project: open het project om ze allemaal te zien.",
+    "archived_empty": "Geen gearchiveerde pagina’s.",
+    "create_failed": "De pagina kon niet worden aangemaakt.",
+    "move_failed": "De pagina kon niet worden verplaatst. Ze kan niet onder zichzelf of onder haar eigen subpagina’s komen, en nesting heeft een maximale diepte.",
+    "moved": "Pagina verplaatst."
   },
   "sharepoint_attachments": {
     "upload": "Uploaden naar SharePoint",

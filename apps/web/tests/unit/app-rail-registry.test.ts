@@ -105,6 +105,7 @@ describe("APP_RAIL_APPS", () => {
       "lite",
       "approvals",
       "initiatives",
+      "wiki",
     ]);
     expect(initiatives.getHref("acme")).toBe("/acme/initiatives/");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/", "acme")).toBe("initiatives");
@@ -114,6 +115,19 @@ describe("APP_RAIL_APPS", () => {
     const enabled = getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext);
     expect(enabled.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "initiatives"]);
     expect(buildAppRailSwitchCommands(enabled).map((command) => command.keySequence)).toEqual(["g1", "g2"]);
+  });
+
+  it("registers the wiki at /:workspaceSlug/wiki, behind its switch, for admins and members", () => {
+    const wiki = getAppRailApp("wiki");
+    expect(wiki.getHref("acme")).toBe("/acme/wiki/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki/", "acme")).toBe("wiki");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki/abc", "acme")).toBe("wiki");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki-old/", "acme")).toBe("projects");
+    const on = { ...CONTEXT, features: { ...CONTEXT.features, wiki: true } };
+    expect(wiki.isEnabled({ ...on, workspaceRole: 5 })).toBe(false);
+    expect(wiki.isEnabled({ ...on, workspaceRole: 15 })).toBe(true);
+    expect(wiki.isEnabled({ ...on, workspaceRole: undefined })).toBe(false);
+    expect(wiki.isEnabled({ ...CONTEXT, workspaceRole: 20 })).toBe(false);
   });
 
   it("registers My tasks (Lite) at /:workspaceSlug/my-tasks, behind its switch, for every role", () => {

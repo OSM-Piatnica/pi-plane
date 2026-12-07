@@ -267,6 +267,16 @@ from .page.base import (
 )
 from .page.version import PageVersionEndpoint
 from .page.live import PageLiveAccessEndpoint
+from .page.wiki import (
+    WikiPageAccessEndpoint,
+    WikiPageArchiveEndpoint,
+    WikiPageDescriptionEndpoint,
+    WikiPageDetailEndpoint,
+    WikiPageListEndpoint,
+    WikiPageLockEndpoint,
+    WikiPageVersionEndpoint,
+    WikiProjectPagesEndpoint,
+)
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint

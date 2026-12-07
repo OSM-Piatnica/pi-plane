@@ -16,11 +16,13 @@
       "projects": "Basculer vers Projets",
       "initiatives": "Basculer vers Initiatives",
       "lite": "Passer à Mes tâches",
+      "wiki": "Passer à Wiki",
       "approvals": "Passer à Acceptations"
     },
     "apps": {
       "initiatives": "Initiatives",
       "lite": "Mes tâches",
+      "wiki": "Wiki",
       "approvals": "Acceptations"
     },
     "open_projects": "Ouvrir Projets",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Mes tâches",
         "description": "Une application simple avec les éléments de travail de chaque personne : quoi faire maintenant, ce qui attend et ce qui est en retard."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Des pages qui appartiennent à l’espace de travail, avec imbrication, à côté des pages des projets auxquels vous participez."
       },
       "approvals": {
         "title": "Acceptations",
@@ -1529,6 +1535,29 @@
     "uploading": "Téléversement… {percent} %",
     "checking": "Vérification du fichier… {percent} %",
     "finishing": "Finalisation…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nouvelle page",
+    "new_subpage": "Nouvelle sous-page",
+    "workspace_pages": "Pages de l’espace de travail",
+    "project_pages": "Pages de projet",
+    "share_with_workspace": "Partager avec l’espace de travail",
+    "archived": "Pages archivées",
+    "expand": "Développer {name}",
+    "collapse": "Réduire {name}",
+    "move": "Déplacer",
+    "move_description": "Choisissez la page sous laquelle la placer.",
+    "move_to_top": "Niveau supérieur",
+    "empty_title": "Aucune page pour l’instant",
+    "empty_description": "Les pages de l’espace de travail appartiennent à tout l’espace de travail, et non à un projet. Créez la première.",
+    "home_description": "Choisissez une page dans la barre latérale ou créez-en une nouvelle.",
+    "projects_empty": "Aucune page de projet que vous pouvez ouvrir.",
+    "more_pages": "D’autres pages existent dans ce projet : ouvrez le projet pour toutes les voir.",
+    "archived_empty": "Aucune page archivée.",
+    "create_failed": "Impossible de créer la page.",
+    "move_failed": "Impossible de déplacer la page. Elle ne peut pas être placée sous elle-même ni sous ses propres sous-pages, et l’imbrication est limitée en profondeur.",
+    "moved": "Page déplacée."
   },
   "sharepoint_attachments": {
     "upload": "Téléverser dans SharePoint",

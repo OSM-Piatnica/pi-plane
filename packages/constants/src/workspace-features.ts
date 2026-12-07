@@ -34,7 +34,12 @@ export const WORKSPACE_FEATURES: { [TKey in TWorkspaceFeatureKey]: TWorkspaceFea
     i18n_title: "workspace_features.items.initiatives.title",
     i18n_description: "workspace_features.items.initiatives.description",
   },
-  wiki: { key: "wiki", isAvailable: false },
+  wiki: {
+    key: "wiki",
+    isAvailable: true,
+    i18n_title: "workspace_features.items.wiki.title",
+    i18n_description: "workspace_features.items.wiki.description",
+  },
   raci: {
     key: "raci",
     isAvailable: true,

@@ -47,7 +47,7 @@ export class UserService extends APIService {
     workspaceSlug: string,
     pageId: string,
     action: "view" | "edit" = "view"
-  ): Promise<{ project_id: string; read_only?: boolean }> {
+  ): Promise<{ project_id: string | null; read_only?: boolean }> {
     if (
       typeof workspaceSlug !== "string" ||
       !WORKSPACE_SLUG_PATTERN.test(workspaceSlug) ||

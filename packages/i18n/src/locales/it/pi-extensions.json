@@ -16,11 +16,13 @@
       "projects": "Passa a Progetti",
       "initiatives": "Passa a Iniziative",
       "lite": "Passa a Le mie attività",
+      "wiki": "Passa a Wiki",
       "approvals": "Passa ad Accettazioni"
     },
     "apps": {
       "initiatives": "Iniziative",
       "lite": "Le mie attività",
+      "wiki": "Wiki",
       "approvals": "Accettazioni"
     },
     "open_projects": "Apri Progetti",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Le mie attività",
         "description": "Un’app semplice con gli elementi di lavoro di ogni persona: cosa fare ora, cosa attende e cosa è in ritardo."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagine che appartengono allo spazio di lavoro, con annidamento, accanto alle pagine dei progetti a cui partecipa."
       },
       "approvals": {
         "title": "Accettazioni",
@@ -1529,6 +1535,29 @@
     "uploading": "Caricamento… {percent}%",
     "checking": "Verifica del file… {percent}%",
     "finishing": "Completamento…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nuova pagina",
+    "new_subpage": "Nuova sottopagina",
+    "workspace_pages": "Pagine dello spazio di lavoro",
+    "project_pages": "Pagine dei progetti",
+    "share_with_workspace": "Condividi con lo spazio di lavoro",
+    "archived": "Pagine archiviate",
+    "expand": "Espandi {name}",
+    "collapse": "Comprimi {name}",
+    "move": "Sposta",
+    "move_description": "Scelga la pagina sotto cui collocarla.",
+    "move_to_top": "Livello superiore",
+    "empty_title": "Ancora nessuna pagina",
+    "empty_description": "Le pagine dello spazio di lavoro appartengono all’intero spazio, non a un progetto. Crei la prima.",
+    "home_description": "Scelga una pagina nella barra laterale o ne crei una nuova.",
+    "projects_empty": "Nessuna pagina di progetto che possa aprire.",
+    "more_pages": "Altre pagine in questo progetto: apra il progetto per vederle tutte.",
+    "archived_empty": "Nessuna pagina archiviata.",
+    "create_failed": "Impossibile creare la pagina.",
+    "move_failed": "Impossibile spostare la pagina. Non può essere collocata sotto se stessa o le proprie sottopagine, e l’annidamento ha un limite di profondità.",
+    "moved": "Pagina spostata."
   },
   "sharepoint_attachments": {
     "upload": "Carica su SharePoint",
