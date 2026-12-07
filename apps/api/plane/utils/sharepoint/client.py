@@ -811,6 +811,17 @@ class SharePointClient:
         )
         return self._item(data)
 
+    def list_folder(self, drive_id, path="") -> list[DriveItem]:
+        """
+        The files and folders directly in a folder of a library, by its path from the root of the library ("" is the
+        root). Only what the path names is listed: callers keep the path inside the folder they allow.
+        """
+        segments = [segment for segment in str(path or "").split("/") if segment != ""]
+        base = f"/drives/{_drive_id_path(drive_id)}/root"
+        target = f"{base}:/{_drive_path(path)}:/children" if segments else f"{base}/children"
+        entries = self.request_pages(target, params={"$select": self._ITEM_SELECT, "$top": "200"})
+        return [DriveItem.from_graph(entry) for entry in entries if entry.get("id")]
+
     def _upload_session(self, path: str, conflict_behavior: str) -> UploadSession:
         data = self.request("POST", path, json={"item": {"@microsoft.graph.conflictBehavior": conflict_behavior}})
         upload_url = data.get("uploadUrl")

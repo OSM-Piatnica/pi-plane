@@ -36,3 +36,7 @@ Importing work items from a spreadsheet has two limits of its own, on the same p
 - **Most work items in one import** (500 by default, up to 5000). An import runs within a single request, so a very large one can run into the time limit of your web server or proxy.
 
 Both apply to new imports at once, and the import page of the web app shows the file limit that is set.
+
+## SharePoint files on work items
+
+Where SharePoint is set up and the project has a SharePoint library, a work item also offers "Upload to SharePoint" and "Link SharePoint file". Those files are **not** in the bucket described above and the limit above does not apply to them: they follow `SHAREPOINT_MAX_FILE_SIZE`. Removing such an attachment never deletes the file in SharePoint. See [Document store](document-store.md#sharepoint-files-as-attachments).

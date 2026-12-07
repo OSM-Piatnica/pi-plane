@@ -9,9 +9,16 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 
 import { useTranslation } from "@plane/i18n";
-import { DeleteOutline, DownloadOutline, MoreHorizontalOutline, ShowOutline } from "@makeplane/propel/icons";
+import {
+  DeleteOutline,
+  DownloadOutline,
+  NewTabOutline,
+  MoreHorizontalOutline,
+  RefreshOutline,
+  ShowOutline,
+} from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
-import type { TIssueAttachment, TIssueServiceType } from "@plane/types";
+import type { TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 // ui
 import { Icon } from "@makeplane/propel/components/icon";
@@ -20,8 +27,6 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/comp
 import { convertBytesToSize, getFileExtension, getFileURL } from "@plane/utils";
 // components
 //
-import { DocumentViewerModal } from "@/components/document-viewer";
-import type { TDocumentSource } from "@/components/document-viewer";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import { getFileIcon } from "@/components/icons";
 // helpers
@@ -30,23 +35,29 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
-import { attachmentToDocumentSource, isAttachmentPreviewable } from "./attachment-document-source";
+import { isAttachmentPreviewable } from "./attachment-document-source";
+import { AttachmentPreview } from "./attachment-preview";
+import { SharePointBadge } from "./sharepoint/sharepoint-badge";
+import { useSharePointAttachmentMenu } from "./sharepoint/use-sharepoint-attachment-menu";
 
 type TIssueAttachmentsListItem = {
   attachmentId: string;
   disabled?: boolean;
   issueServiceType?: TIssueServiceType;
+  /** Where the work item is; SharePoint attachments need it to open their document. */
+  workspaceSlug?: string;
+  projectId?: string;
 };
 
 export const IssueAttachmentsListItem = observer(function IssueAttachmentsListItem(props: TIssueAttachmentsListItem) {
   const { t } = useTranslation();
   const { formatDate } = useLocalizedDates();
   // props
-  const { attachmentId, disabled, issueServiceType = EIssueServiceType.ISSUES } = props;
+  const { attachmentId, disabled, issueServiceType = EIssueServiceType.ISSUES, workspaceSlug, projectId } = props;
   // store hooks
   const { getUserDetails } = useMember();
   const {
-    attachment: { getAttachmentById, getAttachmentsByIssueId },
+    attachment: { getAttachmentById },
     toggleDeleteAttachmentModal,
   } = useIssueDetail(issueServiceType);
   // derived values
@@ -59,38 +70,22 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
   const { isMobile } = usePlatformOS();
   // state
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const sharePoint = useSharePointAttachmentMenu(attachment, { workspaceSlug, projectId }, issueServiceType);
 
   if (!attachment) return <></>;
 
   const canPreview = isAttachmentPreviewable(attachment);
-  const toSource = (item: TIssueAttachment): TDocumentSource | undefined => {
-    const source = attachmentToDocumentSource(item);
-    if (!source) return undefined;
-    const caption = t("date_phrases.uploaded_on", {
-      name: getUserDetails(item.created_by)?.display_name ?? "",
-      date: formatDate(item.updated_at),
-    });
-    return { ...source, caption };
-  };
-  const previewSource = isPreviewOpen ? toSource(attachment) : undefined;
-  // The other previewable files of the same work item can be compared with this one.
-  const compareCandidates = isPreviewOpen
-    ? (getAttachmentsByIssueId(attachment.issue_id) ?? [])
-        .map((id) => getAttachmentById(id))
-        .filter((item): item is TIssueAttachment => !!item && isAttachmentPreviewable(item))
-        .map(toSource)
-        .filter((item): item is TDocumentSource => !!item)
-    : [];
   const download = () => window.open(fileURL, "_blank", "noopener,noreferrer");
 
   return (
     <>
-      {previewSource && (
-        <DocumentViewerModal
-          isOpen={isPreviewOpen}
+      {isPreviewOpen && (
+        <AttachmentPreview
+          attachment={attachment}
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueServiceType={issueServiceType}
           onClose={() => setIsPreviewOpen(false)}
-          source={previewSource}
-          compareCandidates={compareCandidates}
         />
       )}
       <button
@@ -109,6 +104,7 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
             <Tooltip label={fileName} layout="stacked" disabled={isMobile}>
               <p className="truncate font-medium text-secondary">{fileName}</p>
             </Tooltip>
+            {sharePoint.isSharePoint && <SharePointBadge attachment={attachment} />}
             <span className="flex size-1.5 rounded-full bg-layer-1" />
             <span className="shrink-0 text-placeholder">{convertBytesToSize(attachment.attributes.size)}</span>
           </div>
@@ -168,6 +164,21 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
                     label={t("document_viewer.download")}
                     onClick={download}
                   />
+                  {sharePoint.canOpenInSharePoint && (
+                    <MenuItem
+                      icon={<Icon icon={NewTabOutline} />}
+                      label={t("sharepoint_attachments.open_in_sharepoint")}
+                      onClick={sharePoint.openInSharePoint}
+                    />
+                  )}
+                  {!disabled && sharePoint.canTakeOverChanges && (
+                    <MenuItem
+                      icon={<Icon icon={RefreshOutline} />}
+                      label={t("sharepoint_attachments.take_over_changes")}
+                      disabled={sharePoint.isUpdating}
+                      onClick={() => void sharePoint.takeOverChanges()}
+                    />
+                  )}
                   {!disabled && (
                     <MenuItem
                       icon={<Icon icon={DeleteOutline} />}

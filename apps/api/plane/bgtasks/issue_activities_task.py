@@ -1421,7 +1421,8 @@ def create_attachment_activity(
             verb="created",
             actor_id=actor_id,
             field="attachment",
-            new_value=current_instance.get("asset", ""),
+            # A SharePoint attachment (B5) has no object in the bucket: the activity names the file instead
+            new_value=current_instance.get("asset") or (current_instance.get("attributes") or {}).get("name", ""),
             new_identifier=current_instance.get("id", None),
             epoch=epoch,
         )
