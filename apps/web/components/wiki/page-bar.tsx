@@ -13,9 +13,16 @@ import { useTranslation } from "@plane/i18n";
 import { getPageName, getWikiAncestorIds } from "@plane/utils";
 import type { TWorkspacePage } from "@/store/pages/workspace-page";
 import { useCreateWikiPage, useWikiPages, useWikiSlug } from "./hooks";
+import { PageHeaderActions } from "@/components/pages/header/actions";
+import { PageSyncingBadge } from "@/components/pages/header/syncing-badge";
+import { EPageStoreType } from "@/hooks/store";
 import { MovePageModal } from "./move-page-modal";
 
-/** Above an open workspace page: the path to it, "New subpage" and "Move" (nesting) */
+/**
+ * Above an open workspace page: the path to it, "New subpage" and "Move" (nesting), and the same page actions as a
+ * project page has (lock, archive and restore, delete, access, version history, export), which reach the other
+ * editors of the page through the collaboration channel
+ */
 export const WikiPageBar = observer(function WikiPageBar({ page }: { page: TWorkspacePage }) {
   const { t } = useTranslation();
   const slug = useWikiSlug();
@@ -45,6 +52,8 @@ export const WikiPageBar = observer(function WikiPageBar({ page }: { page: TWork
         ))}
       </nav>
       <div className="flex shrink-0 items-center gap-1">
+        <PageSyncingBadge syncStatus={page.isSyncingWithServer} />
+        <PageHeaderActions page={page} storeType={EPageStoreType.WORKSPACE} />
         {canAdd && page.id && (
           <Button
             variant="secondary"

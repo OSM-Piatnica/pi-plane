@@ -5,6 +5,7 @@
  */
 
 import Link from "next/link";
+import { observer } from "mobx-react";
 import { ChevronDownOutline, ChevronRightOutline, PagesOutline, AddOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import type { TWikiTreeRow } from "@plane/types";
@@ -20,8 +21,17 @@ type Props = {
   onAddSubpage?: (id: string) => void;
 };
 
-/** One page of a wiki tree in a sidebar: fold button, link and (workspace pages) the "add subpage" button */
-export function WikiTreeRowItem({ row, href, isActive, onToggle, onAddSubpage }: Props) {
+/**
+ * One page of a wiki tree in a sidebar: fold button, link and (workspace pages) the "add subpage" button. An
+ * observer, so the name follows the title being typed (the tree only reads names while it sorts equal orders).
+ */
+export const WikiTreeRowItem = observer(function WikiTreeRowItem({
+  row,
+  href,
+  isActive,
+  onToggle,
+  onAddSubpage,
+}: Props) {
   const { t } = useTranslation();
   const { page, depth, hasChildren, isExpanded } = row;
   const name = getPageName(page.name);
@@ -60,4 +70,4 @@ export function WikiTreeRowItem({ row, href, isActive, onToggle, onAddSubpage }:
       )}
     </div>
   );
-}
+});

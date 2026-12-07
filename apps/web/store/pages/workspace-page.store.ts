@@ -5,7 +5,7 @@
  */
 
 import { set, unset } from "lodash-es";
-import { action, computed, makeObservable, observable, runInAction } from "mobx";
+import { action, computed, makeObservable, observable, reaction, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
 import type { TPage, TWikiProjectPages, TWikiTreeNode } from "@plane/types";
 import { buildWikiTree } from "@plane/utils";
@@ -78,7 +78,8 @@ export class WorkspacePageStore implements IWorkspacePageStore {
   /** the live (not archived) pages as a tree */
   get tree() {
     const pages = Object.values(this.data).filter((page): page is TWorkspacePage & { id: string } => {
-      return !!page.id && !page.archived_at;
+      // a page made private by someone else leaves the tree at once, before the list is fetched again
+      return !!page.id && !page.archived_at && page.canCurrentUserAccessPage;
     });
     return buildWikiTree(pages);
   }
@@ -87,7 +88,7 @@ export class WorkspacePageStore implements IWorkspacePageStore {
 
   getChildIds = computedFn((pageId: string) =>
     Object.values(this.data)
-      .filter((page) => page.parent === pageId && !page.archived_at && page.id)
+      .filter((page) => page.parent === pageId && !page.archived_at && page.canCurrentUserAccessPage && page.id)
       .map((page) => page.id as string)
   );
 
@@ -101,7 +102,21 @@ export class WorkspacePageStore implements IWorkspacePageStore {
       existing.parent = payload.parent ?? null;
       existing.sort_order = payload.sort_order;
     } else {
-      set(this.data, [payload.id], new WorkspacePage(this.store, payload));
+      const created = new WorkspacePage(this.store, payload);
+      // archiving and restoring act on the subpages too (the API cascades), so the list is fetched again after either
+      created.disposers.push(
+        reaction(
+          () => created.archived_at,
+          () => {
+            const slug = this.store.router.workspaceSlug?.toString();
+            if (!slug) return;
+            void this.fetchPagesList(slug).catch(() => {});
+            void this.fetchArchivedPages(slug).catch(() => {});
+          },
+          { delay: 500 }
+        )
+      );
+      set(this.data, [payload.id], created);
     }
   };
 
