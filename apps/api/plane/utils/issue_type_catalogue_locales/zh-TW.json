@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "任務",
+    "description": "需要完成的一項工作。",
+    "template": "<h3>目標</h3><p></p><h3>完成的定義</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "缺陷",
+    "description": "未如預期運作的問題。",
+    "template": "<h3>預期結果</h3><p></p><h3>實際結果</h3><p></p>",
+    "properties": [
+      {
+        "title": "嚴重程度",
+        "options": ["致命", "嚴重", "一般", "輕微"]
+      },
+      {
+        "title": "環境",
+        "description": "發生位置：系統、版本、瀏覽器"
+      },
+      {
+        "title": "重現步驟"
+      }
+    ]
+  },
+  "story": {
+    "name": "使用者故事",
+    "description": "從使用者角度描述的使用者需求。",
+    "template": "<p>身為…，我希望…，以便…。</p><h3>驗收標準</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "變更請求",
+    "description": "請求變更已議定或已交付的內容。",
+    "template": "<h3>建議的變更</h3><p></p><h3>考慮過的替代方案</h3><p></p>",
+    "properties": [
+      {
+        "title": "原因",
+        "description": "為何需要此變更"
+      },
+      {
+        "title": "影響",
+        "description": "變更影響的層面：範圍、時程、成本"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "里程碑",
+    "description": "時程中的一個時間點。開始與結束為同一天；截止日期即其最後期限。",
+    "template": "<h3>此日期前必須達成的事項</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

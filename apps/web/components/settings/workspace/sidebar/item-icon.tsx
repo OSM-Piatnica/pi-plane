@@ -10,12 +10,24 @@ import { BuildingOutline, ExportOutline, MembersOutline, WebhooksOutline } from 
 // plane imports
 import type { ISvgIcons } from "@plane/blocks/icons";
 import type { TWorkspaceSettingsTabs } from "@plane/types";
-import { ArrowDownToLine, FolderKanban, Layers, LayoutTemplate, Network } from "lucide-react";
+import {
+  ArrowDownToLine,
+  Building2,
+  FolderKanban,
+  Layers,
+  LayoutTemplate,
+  Library,
+  Network,
+  ToggleRight,
+} from "lucide-react";
 
 export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, LucideIcon | React.FC<ISvgIcons>> = {
   general: BuildingOutline,
   members: MembersOutline,
   groups: Network,
+  departments: Building2,
+  "document-libraries": Library,
+  features: ToggleRight,
   export: ExportOutline,
   import: ArrowDownToLine,
   "work-item-templates": LayoutTemplate,

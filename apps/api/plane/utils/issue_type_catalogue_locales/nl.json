@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Taak",
+    "description": "Werk dat gedaan moet worden.",
+    "template": "<h3>Doel</h3><p></p><h3>Criteria voor afronding</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bug",
+    "description": "Iets wat niet werkt zoals het hoort.",
+    "template": "<h3>Verwacht resultaat</h3><p></p><h3>Werkelijk resultaat</h3><p></p>",
+    "properties": [
+      {
+        "title": "Ernst",
+        "options": ["Kritiek", "Groot", "Klein", "Triviaal"]
+      },
+      {
+        "title": "Omgeving",
+        "description": "Waar het optreedt: systeem, versie, browser"
+      },
+      {
+        "title": "Stappen om te reproduceren"
+      }
+    ]
+  },
+  "story": {
+    "name": "User story",
+    "description": "Een behoefte van een gebruiker, verteld vanuit diens perspectief.",
+    "template": "<p>Als … wil ik …, zodat ….</p><h3>Acceptatiecriteria</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Wijzigingsverzoek",
+    "description": "Een verzoek om iets te wijzigen wat is afgesproken of al is opgeleverd.",
+    "template": "<h3>Voorgestelde wijziging</h3><p></p><h3>Overwogen alternatieven</h3><p></p>",
+    "properties": [
+      {
+        "title": "Reden",
+        "description": "Waarom de wijziging nodig is"
+      },
+      {
+        "title": "Impact",
+        "description": "Waarop de wijziging invloed heeft: scope, planning, kosten"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Mijlpaal",
+    "description": "Een punt in de planning. Start en einde vallen op één dag; de vervaldatum is de deadline.",
+    "template": "<h3>Waaraan op deze datum voldaan moet zijn</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

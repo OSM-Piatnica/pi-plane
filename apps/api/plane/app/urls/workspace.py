@@ -7,6 +7,8 @@ from django.urls import path
 
 
 from plane.app.views import (
+    ProjectFocusEndpoint,
+    WorkspaceFocusEndpoint,
     UserWorkspaceInvitationsViewSet,
     WorkSpaceViewSet,
     WorkspaceJoinEndpoint,
@@ -18,6 +20,17 @@ from plane.app.views import (
     UserLastProjectWithWorkspaceEndpoint,
     WorkspaceThemeViewSet,
     WorkspaceAdminMessageEndpoint,
+    DepartmentListEndpoint,
+    DepartmentMembersEndpoint,
+    WorkspaceRaciNotificationsEndpoint,
+    InitiativeDetailEndpoint,
+    InitiativeEpicDetailEndpoint,
+    InitiativeEpicSearchEndpoint,
+    InitiativeEpicsEndpoint,
+    InitiativeListEndpoint,
+    InitiativeProjectDetailEndpoint,
+    InitiativeProjectsEndpoint,
+    InitiativeUpdatesEndpoint,
     UserGroupDetailEndpoint,
     UserGroupFilterableEndpoint,
     UserGroupListEndpoint,
@@ -43,8 +56,11 @@ from plane.app.views import (
     WorkspaceHomePreferenceViewSet,
     WorkspaceStickyViewSet,
     WorkspaceUserPreferenceViewSet,
+    WorkspaceFeatureEndpoint,
+    WorkspaceDefaultAppEndpoint,
     WorkspaceWorkItemTemplateViewSet,
     WorkspaceIssueTypeViewSet,
+    WorkspaceIssueTypeCatalogueEndpoint,
     WorkspaceProjectTemplateViewSet,
 )
 
@@ -150,6 +166,21 @@ urlpatterns = [
         name="workspace-user-groups",
     ),
     path(
+        "workspaces/<str:slug>/departments/",
+        DepartmentListEndpoint.as_view(),
+        name="workspace-departments",
+    ),
+    path(
+        "workspaces/<str:slug>/departments/members/",
+        DepartmentMembersEndpoint.as_view(),
+        name="workspace-department-members",
+    ),
+    path(
+        "workspaces/<str:slug>/raci-notifications/",
+        WorkspaceRaciNotificationsEndpoint.as_view(),
+        name="workspace-raci-notifications",
+    ),
+    path(
         "workspaces/<str:slug>/user-groups/filterable/",
         UserGroupFilterableEndpoint.as_view(),
         name="workspace-user-groups-filterable",
@@ -168,6 +199,56 @@ urlpatterns = [
         "workspaces/<str:slug>/user-groups/<uuid:pk>/members/<uuid:user_id>/",
         UserGroupMemberDetailEndpoint.as_view(),
         name="workspace-user-group-member",
+    ),
+    path(
+        "workspaces/<str:slug>/focus/",
+        WorkspaceFocusEndpoint.as_view(),
+        name="workspace-focus",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/focus/",
+        ProjectFocusEndpoint.as_view(),
+        name="project-focus",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/",
+        InitiativeListEndpoint.as_view(),
+        name="workspace-initiatives",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/",
+        InitiativeDetailEndpoint.as_view(),
+        name="workspace-initiative",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/projects/",
+        InitiativeProjectsEndpoint.as_view(),
+        name="workspace-initiative-projects",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/projects/<uuid:project_id>/",
+        InitiativeProjectDetailEndpoint.as_view(),
+        name="workspace-initiative-project",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/epics/",
+        InitiativeEpicsEndpoint.as_view(),
+        name="workspace-initiative-epics",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/epics/search/",
+        InitiativeEpicSearchEndpoint.as_view(),
+        name="workspace-initiative-epic-search",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/epics/<uuid:epic_id>/",
+        InitiativeEpicDetailEndpoint.as_view(),
+        name="workspace-initiative-epic",
+    ),
+    path(
+        "workspaces/<str:slug>/initiatives/<uuid:pk>/updates/",
+        InitiativeUpdatesEndpoint.as_view(),
+        name="workspace-initiative-updates",
     ),
     path(
         "workspaces/<str:slug>/user-stats/<uuid:user_id>/",
@@ -307,6 +388,11 @@ urlpatterns = [
         name="workspace-issue-types",
     ),
     path(
+        "workspaces/<str:slug>/issue-types/catalogue/",
+        WorkspaceIssueTypeCatalogueEndpoint.as_view(),
+        name="workspace-issue-type-catalogue",
+    ),
+    path(
         "workspaces/<str:slug>/issue-types/<uuid:pk>/",
         WorkspaceIssueTypeViewSet.as_view({"get": "retrieve", "patch": "partial_update", "delete": "destroy"}),
         name="workspace-issue-types-detail",
@@ -326,5 +412,17 @@ urlpatterns = [
         "workspaces/<str:slug>/sidebar-preferences/",
         WorkspaceUserPreferenceViewSet.as_view(),
         name="workspace-user-preference",
+    ),
+    # Feature switches
+    path(
+        "workspaces/<str:slug>/features/",
+        WorkspaceFeatureEndpoint.as_view(),
+        name="workspace-features",
+    ),
+    # Default app per role
+    path(
+        "workspaces/<str:slug>/default-apps/",
+        WorkspaceDefaultAppEndpoint.as_view(),
+        name="workspace-default-apps",
     ),
 ]

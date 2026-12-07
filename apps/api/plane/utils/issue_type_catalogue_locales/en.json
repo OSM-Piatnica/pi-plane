@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Task",
+    "description": "A piece of work to be done.",
+    "template": "<h3>Goal</h3><p></p><h3>Definition of done</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bug",
+    "description": "Something that does not work as it should.",
+    "template": "<h3>Expected result</h3><p></p><h3>Actual result</h3><p></p>",
+    "properties": [
+      {
+        "title": "Severity",
+        "options": ["Critical", "Major", "Minor", "Trivial"]
+      },
+      {
+        "title": "Environment",
+        "description": "Where it happens: system, version, browser"
+      },
+      {
+        "title": "Steps to reproduce"
+      }
+    ]
+  },
+  "story": {
+    "name": "Story",
+    "description": "A need of a user, told from their side.",
+    "template": "<p>As a …, I want …, so that ….</p><h3>Acceptance criteria</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Change request",
+    "description": "A request to change something agreed or already delivered.",
+    "template": "<h3>Proposed change</h3><p></p><h3>Alternatives considered</h3><p></p>",
+    "properties": [
+      {
+        "title": "Reason",
+        "description": "Why the change is needed"
+      },
+      {
+        "title": "Impact",
+        "description": "What the change affects: scope, schedule, cost"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Milestone",
+    "description": "A point in the schedule. Start and finish are one day; the due date is its deadline.",
+    "template": "<h3>What has to be true by this date</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

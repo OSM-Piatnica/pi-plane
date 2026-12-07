@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "Výchozí aplikace",
+      "default_app_description": "Aplikace, která se otevře při vstupu do tohoto pracovního prostoru.",
+      "heading": "Aplikace",
+      "last_used_app": "Naposledy použitá aplikace",
+      "workspace_default": "Výchozí aplikace pracovního prostoru: {app}"
+    },
     "switch_to": {
-      "projects": "Přepnout na Projekty"
+      "projects": "Přepnout na Projekty",
+      "initiatives": "Přepnout na Iniciativy",
+      "lite": "Přepnout na Moje úkoly",
+      "wiki": "Přepnout na Wiki",
+      "approvals": "Přepnout na Akceptace"
+    },
+    "apps": {
+      "initiatives": "Iniciativy",
+      "lite": "Moje úkoly",
+      "wiki": "Wiki",
+      "approvals": "Akceptace"
+    },
+    "open_projects": "Otevřít Projekty",
+    "hint": {
+      "title": "Vaše aplikace jsou vlevo",
+      "description": "Lišta vlevo přepíná mezi aplikacemi tohoto pracovního prostoru: {apps}. Stiskněte G a poté číslo, abyste přešli na některou z nich.",
+      "dismiss": "Rozumím"
     }
   },
   "approve": "Schválit",
+  "baseline": {
+    "active": "aktivní",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Porovnávat s tímto základním plánem",
+    "delete_confirm": "Smazat základní plán „{name}“? Tuto akci nelze vrátit zpět.",
+    "delete_error": "Základní plán se nepodařilo smazat.",
+    "delete_title": "Smazat základní plán",
+    "deleted": "Základní plán byl smazán.",
+    "end_variance_tooltip": "Konec plánu: {variance}.",
+    "label": "Základní plán",
+    "limit_reached": "Projekt může mít nejvýše {count} základních plánů. Nejprve jeden smažte.",
+    "load_error": "Základní plán se nepodařilo načíst.",
+    "none": "Zatím není uložen žádný základní plán",
+    "on_plan": "podle plánu",
+    "rename": "Přejmenovat",
+    "rename_title": "Přejmenovat základní plán",
+    "save": "Uložit základní plán",
+    "save_description": "Uloží aktuální data pracovních položek projektu jako nový základní plán a nastaví jej jako aktivní.",
+    "save_error": "Základní plán se nepodařilo uložit.",
+    "saved": "Základní plán byl uložen.",
+    "saved_baselines": "Uložené základní plány",
+    "saved_deadline": "Termín v plánu {name}: {date}",
+    "set_active": "Nastavit jako aktivní",
+    "show": "Zobrazit základní plán",
+    "tooltip": "Zobrazí uložený plán jako šedou stopu pod každým pruhem s rozdílem v pracovních dnech.",
+    "update_error": "Základní plán se nepodařilo změnit.",
+    "variance_days": "{days} d"
+  },
   "duration": "Doba trvání",
   "duration_days": "{count, plural, one {# den} few {# dny} other {# dní}}",
   "epic": {
@@ -33,7 +84,7 @@
       "title": "GitHub"
     },
     "jira": {
-      "description": "Importujte pracovní položky a epiky z projektů a epik Jira.",
+      "description": "Importujte pracovní položky a epiky z projektů a epiků Jira.",
       "title": "Jira"
     }
   },
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Posunout",
         "content": "Tato změna by porušila závislosti. Tyto pracovní položky lze posunout na později při zachování jejich délky, aby všechny závislosti dál platily:",
+        "deadline_overrun": "{issue} překročí svůj termín o {count, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}}.",
+        "deadline_overrun_more": "{issue} už překračuje svůj termín o {previous, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}} a překročí ho o {count, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}}.",
+        "save": "Uložit",
+        "sub_items_content": "Tato pracovní položka má podřízené pracovní položky. Mohou se posunout spolu s ní o stejný počet pracovních dní a zachovat si svou délku.",
+        "sub_items_dependents": "Posunou se i pracovní položky, které na nich závisejí:",
+        "sub_items_title": "Posunout i podřízené pracovní položky?",
+        "sub_items_toggle": "{count, plural, one {Posunout i podřízenou pracovní položku} few {Posunout i # podřízené pracovní položky} many {Posunout i # podřízené pracovní položky} other {Posunout i # podřízených pracovních položek}}",
         "title": "Posunout i závislé pracovní položky?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Jakmile má pracovní položka přiřazenou osobu, mohou ji měnit jen přiřazení, vedoucí projektu a správci projektu: pole, stav, data, podřízené položky, vztahy, odkazy, přílohy, cykly a moduly, mazání a archivaci. Komentovat může dál každý. Pracovní položky bez přiřazené osoby zůstávají otevřené všem členům.",
           "title": "Pracovní položku mohou měnit jen přiřazení, vedoucí projektu a správci"
+        },
+        "reschedule_offer": {
+          "description": "Když by změna data porušila závislost, nabídne se posunutí závislých pracovních položek na později místo odmítnutí změny. Je-li volba vypnutá, taková změna se odmítne. Nabídne se také posunutí podřízených pracovních položek spolu s posunutou nadřazenou položkou; je-li volba vypnutá, zůstanou na místě.",
+          "title": "Nabízet posunutí závislých pracovních položek"
         }
       },
       "save_error": "Nastavení workflow se nepodařilo uložit.",
@@ -196,6 +258,36 @@
           "title": "Duplikát"
         }
       }
+    },
+    "documents": {
+      "heading": "Dokumenty",
+      "description": "Kde jsou uloženy nové dokumenty tohoto projektu: ve výchozím umístění pracovního prostoru, v jiné knihovně nebo v úložišti Pi-Plane, a v jaké složce.",
+      "not_configured": "SharePoint není v této instanci nastaven, proto jsou dokumenty tohoto projektu uloženy v úložišti Pi-Plane. Správce instance ho nastaví v God Mode v části Integrace → SharePoint.",
+      "native_name": "úložiště Pi-Plane",
+      "store": {
+        "label": "Umístění nových dokumentů",
+        "workspace": "Výchozí umístění pracovního prostoru ({name})",
+        "sharepoint": "Knihovna pracovního prostoru",
+        "native": "Úložiště Pi-Plane"
+      },
+      "no_libraries": "Pracovní prostor zatím nemá žádné knihovny dokumentů. Správci pracovního prostoru je přidávají v nastavení pracovního prostoru v části Knihovny dokumentů.",
+      "library": "Knihovna",
+      "folder": "Složka projektu",
+      "folder_hint": "Uvnitř kořenové složky knihovny; prázdné znamená {identifier}. Nové dokumenty se ukládají do {path} a dokumenty pracovní položky do složky v ní, pojmenované podle pracovní položky.",
+      "existing_stay": "Již uložené dokumenty se nepřesouvají.",
+      "saved": "Uloženo.",
+      "current": {
+        "label": "Umístění nových dokumentů",
+        "sharepoint": "SharePoint, knihovna {library}, složka {folder}",
+        "native": {
+          "chosen": "Úložiště Pi-Plane, jak bylo zvoleno pro tento projekt.",
+          "no_library": "Úložiště Pi-Plane: pracovní prostor nemá výchozí knihovnu dokumentů.",
+          "sharepoint_off": "Úložiště Pi-Plane: SharePoint není v této instanci nastaven."
+        }
+      },
+      "open_folder": "Otevřít složku ve službě SharePoint",
+      "open_root_folder": "Otevřít složku knihovny ve službě SharePoint",
+      "folder_not_yet": "Složka projektu se vytvoří s jeho prvním dokumentem."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Zamítnout",
+  "schedule_analysis": {
+    "critical_bar": "Na kritické cestě: zpoždění posune konec projektu",
+    "critical_path": "Kritická cesta",
+    "critical_path_tooltip": "Zvýrazní pracovní položky, jejichž zpoždění posune konec projektu.",
+    "cycles": "Některé pracovní položky na sobě závisejí v kruhu; tyto vazby byly vynechány.",
+    "filter_ignored": "Filtr Kritická cesta byl vynechán: pracovních položek s daty je příliš mnoho na to, aby šlo určit kritickou cestu.",
+    "float": "Rezerva",
+    "float_critical": "Žádná (kritická cesta)",
+    "float_days": "{count, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}}",
+    "float_help": "O kolik pracovních dnů se tato pracovní položka může zpozdit, aniž by se posunul konec projektu",
+    "inverted": "Některé pracovní položky končí dříve, než začínají; byly vynechány.",
+    "load_error": "Kritickou cestu se nepodařilo načíst.",
+    "needed_by": "Potřeba do",
+    "needed_by_help": "Nejpozdější dokončení, při kterém pracovní položky závislé na této stihnou své termíny",
+    "truncated": "Analyzovány byly jen první pracovní položky s daty (limit: {count}). Nic není zvýrazněno."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "Zatím nemáte žádné záznamy o importu. Jakmile do projektu importujete soubor, všechny záznamy se zobrazí zde.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Načítání typů…",
+    "milestone_after_due": "Po termínu",
     "property_values_save_failed": "Pracovní položka byla vytvořena, ale další vlastnosti se nepodařilo uložit. Vyplňte je v detailu pracovní položky.",
-    "select_placeholder": "Typ"
+    "select_placeholder": "Typ",
+    "system_managed": {
+      "change_refused": "Tento typ pracovní položky spravuje systém. Pracovní položku nelze na tento typ přepnout ani z něj převést na jiný.",
+      "tooltip": "Tento typ nastavuje systém. Nelze jej změnit.",
+      "state_refused": "Akceptace mění stav této pracovní položky. Nelze ho změnit ručně.",
+      "review_refused": "Pracovní položka revize vzniká jako krok akceptace. Nelze ji vytvořit ručně."
+    }
+  },
+  "workspace_features": {
+    "description": "Zapínání a vypínání částí Pi-Plane pro všechny v tomto pracovním prostoru.",
+    "items": {
+      "initiatives": {
+        "title": "Iniciativy",
+        "description": "Cíle a iniciativy napříč projekty s průběhem a aktualizacemi stavu."
+      },
+      "raci": {
+        "description": "Oddělení dostávají role u pracovních položek (odpovědné, schvalující, konzultované, informované). Každý projekt to zapíná ve svých funkcích.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Moje úkoly",
+        "description": "Jednoduchá aplikace s vlastními pracovními položkami každého: co dělat teď, co čeká a co je po termínu."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Stránky, které patří pracovnímu prostoru, s vnořováním, vedle stránek projektů, ve kterých pracujete."
+      },
+      "approvals": {
+        "title": "Akceptace",
+        "description": "Aplikace se všemi akceptacemi na jednom místě: karty, seznam a nástěnka podle fází a stránka na celou obrazovku pro kontrolu souboru."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Zapnout",
+        "add": "Přidat oddělení",
+        "code": "Kód",
+        "code_hint": "Krátké označení, například RM.",
+        "color": "Barva",
+        "created": "Oddělení bylo přidáno.",
+        "deactivate": "Vypnout",
+        "delete_content": "Lidé z tohoto oddělení zůstanou v pracovním prostoru a nebudou mít žádné oddělení. Pracovním položkám přiřazeným oddělení se toto přiřazení zruší. Tuto akci nelze vrátit zpět.",
+        "deleted": "Oddělení bylo smazáno.",
+        "department": "Oddělení",
+        "description": "Oddělení vaší organizace. Každý člověk má v pracovním prostoru jedno oddělení. Oddělení je zároveň skupinou, takže má členy a lze mu přiřazovat pracovní položky.",
+        "edit": "Upravit oddělení",
+        "empty": "Zatím nejsou žádná oddělení.",
+        "import": "Importovat seznam",
+        "import_done": "Přidaná oddělení: {count}.",
+        "import_hint": "Vložte na každý řádek jedno oddělení ve tvaru KÓD;Název. Oddělení, která už existují, se vynechají.",
+        "import_invalid_lines": "Řádky, které nelze použít: {lines}",
+        "import_summary": "K přidání: {create}. Už existují: {existing}.",
+        "import_title": "Importovat oddělení",
+        "inactive": "Vypnuto",
+        "move_down": "Přesunout dolů",
+        "move_up": "Přesunout nahoru",
+        "no_color": "Bez barvy",
+        "title": "Oddělení",
+        "updated": "Oddělení bylo uloženo."
+      },
       "exports": {
         "all_projects": "Všechny projekty",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Štítky",
             "modules": "Moduly",
             "parents": "Nadřazené pracovní položky",
+            "raci": "Role RACI",
             "relations": "Vztahy mezi pracovními položkami",
             "select_all": "Vybrat vše",
             "subscribers": "Odběratelé"
@@ -434,10 +602,11 @@
             "epic": {
               "description": "Rozsáhlý celek práce, který lze rozdělit na úkoly.",
               "disabled": "Epiky jsou pro tuto šablonu vypnuté.",
-              "title": "Epika"
+              "title": "Epik"
             },
             "optional_badge": "Volitelné",
             "properties_empty": "Tento typ nemá žádné vlastní vlastnosti.",
+            "system_type_name": "Toto je název typu spravovaného systémem. Položka se se šablonou neuloží.",
             "task": {
               "description": "Standardní typ pracovní položky pro běžné úkoly.",
               "title": "Úkol"
@@ -569,14 +738,36 @@
       },
       "work_item_types": {
         "add_type": "Přidat typ",
+        "catalogue": {
+          "add_selected": "Přidat vybrané",
+          "button": "Přidat z katalogu",
+          "in_workspace": "Už je v pracovním prostoru",
+          "intro": "Hotové typy s ikonou, šablonou popisu a navrženými vlastnostmi. Typy, které pracovní prostor už má, se znovu nepřidávají; v pracovním prostoru je jeden typ Milník.",
+          "no_properties": "Žádné navržené vlastnosti",
+          "properties": "Vlastnosti: {properties}",
+          "title": "Přidat z katalogu",
+          "toasts": {
+            "add_failed": {
+              "message": "Zkuste to prosím znovu.",
+              "title": "Typy se nepodařilo přidat"
+            },
+            "added": {
+              "message": "Vybrané typy byly přidány do pracovního prostoru.",
+              "title": "Typy přidány"
+            }
+          }
+        },
         "delete_confirm": "Odstranit tento typ pracovní položky? Stávající pracovní položky si zachovají svá data.",
         "description": "Definujte typy pracovních položek s vlastní identitou, vlastními vlastnostmi a rozsahem projektů. Typy můžete zapínat a vypínat, aniž by to ovlivnilo stávající položky.",
         "edit_type": "Upravit typ",
-        "epic_badge": "Epika",
+        "epic_badge": "Epik",
         "form": {
           "description_label": "Popis",
+          "description_template_hint": "Vloží se do popisu nové pracovní položky tohoto typu, dokud je popis prázdný.",
+          "description_template_label": "Šablona popisu",
+          "description_template_placeholder": "Nadpisy a seznamy, kterými začíná každá pracovní položka tohoto typu",
           "is_active": "Aktivní",
-          "is_epic": "Typ epika",
+          "is_epic": "Typ epiku",
           "modal_intro": "Pojmenujte typ, vyberte ikonu a přiřaďte pouze vlastnosti, které tento druh práce potřebuje. Přiřaďte jej k projektům, ve kterých má být dostupný.",
           "name_label": "Název",
           "name_required": "Název typu je povinný",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Schválení",
+          "milestone": "Milník",
+          "review": "Revize"
+        },
+        "system_type_hint": "Tento typ používá systém. Název, ikonu, popis a vlastnosti lze změnit, ale typ zde nelze odstranit, deaktivovat ani přiřadit k projektům.",
         "table": {
           "name": "Typ",
           "no_projects": "Nepřiřazeno",
@@ -629,7 +826,932 @@
             "title": "Typ uložen"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Knihovny dokumentů",
+        "description": "Kde jsou uloženy dokumenty tohoto pracovního prostoru: v knihovnách dokumentů SharePoint nebo v úložišti Pi-Plane. Nové dokumenty se ukládají do výchozího umístění, pokud projekt nezvolí jiné.",
+        "add": "Přidat knihovnu",
+        "added": "Knihovna byla přidána.",
+        "edit": "Upravit knihovnu",
+        "updated": "Knihovna byla aktualizována.",
+        "remove": "Odebrat",
+        "removing": "Odebírání",
+        "removed": "Knihovna byla odebrána.",
+        "remove_title": "Odebrat {name}?",
+        "remove_content": "Dokumenty, které už v této knihovně jsou, v ní zůstanou a lze je dál otevírat. Projekty, které ji zvolily, se vrátí k výchozímu nastavení pracovního prostoru. Ve službě SharePoint se nic neodstraní.",
+        "default": "Výchozí",
+        "make_default": "Nastavit jako výchozí",
+        "default_inactive": "Výchozí knihovna se nepoužívá, dokud není SharePoint nastaven: nové dokumenty se ukládají do úložiště Pi-Plane.",
+        "open_in_sharepoint": "Otevřít ve službě SharePoint",
+        "root_folder_value": "Kořenová složka: {folder}",
+        "usage": "{documents, plural, one {# dokument} few {# dokumenty} many {# dokumentu} other {# dokumentů}}, zvolena {projects, plural, one {# projektem} few {# projekty} many {# projektu} other {# projekty}}",
+        "not_configured_title": "SharePoint není nastaven",
+        "native": {
+          "name": "Úložiště Pi-Plane",
+          "description": "Vlastní úložiště souborů Pi-Plane. Vždy dostupné; používá se, když SharePoint není nastaven nebo žádná knihovna není výchozí."
+        },
+        "site_url": "Adresa webu SharePoint",
+        "site_url_hint": "Adresa domovské stránky webu, například https://contoso.sharepoint.com/sites/Projects. Správce SharePoint musí nejprve udělit Pi-Plane přístup k webu.",
+        "look_up": "Vyhledat",
+        "no_drives": "Web {site} nemá žádné knihovny dokumentů, které Pi-Plane vidí.",
+        "pick_drive": "Knihovny dokumentů webu {site}",
+        "already_added": "Již přidána s kořenovou složkou: {folders}",
+        "name": "Název",
+        "root_folder": "Kořenová složka",
+        "root_folder_hint": "Složka v knihovně, například Pi-Plane/Projekty. Chcete-li použít kořen knihovny, ponechte pole prázdné. Chybějící složky se vytvoří s prvním dokumentem.",
+        "root_folder_change_hint": "Nové dokumenty se uloží do nové složky. Již uložené dokumenty zůstanou, kde jsou.",
+        "make_default_on_add": "Nastavit jako výchozí knihovnu",
+        "errors": {
+          "not_configured": "Správce instance nastaví a zapne SharePoint v God Mode v části Integrace → SharePoint. Do té doby jsou dokumenty uloženy v úložišti Pi-Plane.",
+          "invalid_site_url": "Vložte adresu webu SharePoint Online, například https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane nemá k tomuto webu přístup. Správce SharePoint musí aplikaci udělit přístup k němu.",
+          "site_not_found": "Na této adrese žádný web není. Zkontrolujte adresu webu.",
+          "library_not_found": "Web takovou knihovnu dokumentů nemá.",
+          "library_exists": "Tato složka této knihovny již byla přidána.",
+          "invalid_folder": "Název složky nesmí obsahovat \" * : < > ? \\ | # % ani končit tečkou.",
+          "throttled": "Microsoft omezuje počet požadavků. Zkuste to znovu později.",
+          "timeout": "Služby Microsoft nebyly včas dostupné. Zkuste to znovu později."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Iniciativy",
+    "all": "Všechny iniciativy",
+    "without_goal": "Bez cíle",
+    "no_goal": "Žádný cíl",
+    "no_goals_yet": "Zatím žádné cíle",
+    "no_lead": "Žádný vedoucí",
+    "new_goal": "Nový cíl",
+    "new_initiative": "Nová iniciativa",
+    "create_goal": "Vytvořit cíl",
+    "create_initiative": "Vytvořit iniciativu",
+    "expand_goal": "Rozbalit {name}",
+    "collapse_goal": "Sbalit {name}",
+    "properties": "Vlastnosti",
+    "show_properties": "Zobrazit vlastnosti",
+    "hide_properties": "Skrýt vlastnosti",
+    "description_placeholder": "K čemu slouží a podle čeho poznáte, že je hotovo?",
+    "kind": {
+      "goal": "Cíl",
+      "initiative": "Iniciativa"
+    },
+    "status": {
+      "planned": "Plánováno",
+      "active": "Aktivní",
+      "paused": "Pozastaveno",
+      "completed": "Dokončeno",
+      "cancelled": "Zrušeno"
+    },
+    "health": {
+      "on_track": "Na správné cestě",
+      "at_risk": "V ohrožení",
+      "off_track": "Mimo plán",
+      "none": "Zatím bez aktualizace",
+      "pick": "Kondice"
+    },
+    "fields": {
+      "name": "Název",
+      "status": "Stav",
+      "health": "Kondice",
+      "lead": "Vedoucí",
+      "dates": "Data",
+      "goal": "Cíl",
+      "created_by": "Vytvořil"
+    },
+    "form": {
+      "placeholder": "Název iniciativy",
+      "goal_placeholder": "Název cíle",
+      "name_required": "Název je povinný."
+    },
+    "empty": {
+      "title": "Zatím žádné iniciativy",
+      "description": "Seskupte práci napříč projekty do iniciativ a iniciativy pod cíle a sledujte jejich průběh na jednom místě.",
+      "sidebar": "Zde se zobrazí cíle a iniciativy, které vytvoříte."
+    },
+    "not_found": {
+      "title": "Iniciativa nenalezena",
+      "description": "Mohla být smazána, nebo je adresa chybná."
+    },
+    "progress": {
+      "projects": "Pracovní položky v propojených projektech",
+      "epics": "Pracovní položky propojených epiků",
+      "done_of_total": "Hotovo {done} z {total}",
+      "tooltip": "Hotovo {percentage} % pracovních položek",
+      "partial_tooltip": "Hotovo {percentage} % pracovních položek, které vidíte",
+      "projects_empty": "V propojených projektech zatím nejsou žádné pracovní položky.",
+      "epics_empty": "Propojené epiky zatím nemají žádné podřízené pracovní položky.",
+      "hidden_projects": "{count, plural, one {# propojený projekt pro vás není viditelný a nezapočítává se.} few {# propojené projekty pro vás nejsou viditelné a nezapočítávají se.} many {# propojeného projektu pro vás není viditelné a nezapočítává se.} other {# propojených projektů pro vás není viditelných a nezapočítává se.}}",
+      "hidden_epics": "{count, plural, one {# propojený epik pro vás není viditelný a nezapočítává se.} few {# propojené epiky pro vás nejsou viditelné a nezapočítávají se.} many {# propojeného epiku pro vás není viditelné a nezapočítává se.} other {# propojených epiků pro vás není viditelných a nezapočítává se.}}",
+      "hidden_children": "Některé podřízené pracovní položky jsou v projektech, které nevidíte, a nezapočítávají se.",
+      "explained": "Obě hodnoty se počítají zvlášť: epik v propojeném projektu by se jinak započítal dvakrát."
+    },
+    "children": {
+      "title": "Iniciativy",
+      "empty": "K tomuto cíli zatím nesměřuje žádná iniciativa."
+    },
+    "projects": {
+      "title": "Projekty",
+      "add": "Přidat projekty",
+      "empty": "Zatím nejsou propojeny žádné projekty.",
+      "of_goal": "Projekty iniciativ tohoto cíle. Projekty se propojují v iniciativě.",
+      "remove": "Zrušit propojení s {name}",
+      "unknown": "Projekt",
+      "archived": "Archivováno"
+    },
+    "epics": {
+      "title": "Epiky",
+      "add": "Přidat epik",
+      "search": "Hledat epiky podle názvu nebo ID",
+      "none_to_add": "Žádné epiky k přidání",
+      "empty": "Zatím nejsou propojeny žádné epiky.",
+      "of_goal": "Epiky iniciativ tohoto cíle. Epiky se propojují v iniciativě.",
+      "remove": "Zrušit propojení s {name}",
+      "progress_of": "Průběh: {name}"
+    },
+    "updates": {
+      "title": "Aktualizace stavu",
+      "text": "Aktualizace",
+      "placeholder": "Jak to jde?",
+      "post": "Zveřejnit aktualizaci",
+      "posted": "Aktualizace byla zveřejněna.",
+      "empty": "Zatím žádné aktualizace stavu."
+    },
+    "delete": {
+      "action": "Smazat",
+      "goal_title": "Smazat cíl",
+      "initiative_title": "Smazat iniciativu",
+      "goal_description": "Smazat cíl {name}? Jeho iniciativy zůstanou, bez cíle.",
+      "initiative_description": "Smazat iniciativu {name}? Její propojení s projekty a epiky a její aktualizace stavu budou odstraněny; projekty a epiky zůstanou."
+    },
+    "toast": {
+      "goal_created": "Cíl byl vytvořen.",
+      "initiative_created": "Iniciativa byla vytvořena.",
+      "goal_deleted": "Cíl byl smazán.",
+      "initiative_deleted": "Iniciativa byla smazána.",
+      "error": "Něco se pokazilo. Zkuste to prosím znovu."
+    },
+    "project_list": {
+      "no_initiative": "Bez iniciativy",
+      "of_project": "Iniciativy tohoto projektu"
+    },
+    "roadmap": {
+      "title": "Plán",
+      "chart_title": "Cíle, iniciativy a projekty",
+      "hidden_projects": "{count, plural, one {# projekt, který nevidíte} few {# projekty, které nevidíte} many {# projektu, které nevidíte} other {# projektů, které nevidíte}}",
+      "projects_span": "Projekty: {start} – {end}",
+      "projects_start_early": "Projekty začínají před touto iniciativou",
+      "projects_end_late": "Projekty končí po této iniciativě",
+      "initiatives_span": "Iniciativy: {start} – {end}",
+      "initiatives_start_early": "Iniciativy začínají před tímto cílem",
+      "initiatives_end_late": "Iniciativy končí po tomto cíli",
+      "rolled_up_bar": "Část dat pochází z řádků níže",
+      "expand": "Rozbalit {name}",
+      "collapse": "Sbalit {name}"
+    },
+    "metric": {
+      "title": "Cílová metrika",
+      "add": "Přidat cílovou metriku",
+      "edit": "Upravit",
+      "remove": "Odebrat metriku",
+      "name": "Název metriky",
+      "name_placeholder": "Například: tržby z nových obalů",
+      "unit": "Jednotka",
+      "start": "Počáteční hodnota",
+      "target": "Cílová hodnota",
+      "current": "Aktuální hodnota",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "invalid_number": "Zadejte pouze čísla. Desetinná místa oddělte tečkou nebo čárkou.",
+      "name_required": "Metrika s hodnotami musí mít název.",
+      "no_figure": "Zadejte počáteční, cílovou a aktuální hodnotu, aby se zobrazil postup.",
+      "reached": "Cíl dosažen",
+      "goes_down": "Cíl je pod počáteční hodnotou: hodnota má klesat.",
+      "percent": "{percentage} % cesty k cíli",
+      "range": "Od {start} do {target}",
+      "empty": "Žádná cílová metrika. Přidejte ji, abyste vedle postupu práce sledovali číslo, například tržby.",
+      "list_tooltip": "{name}: {percentage} % cesty k cíli",
+      "update_value": "Nová hodnota: {name}"
+    },
+    "roadmap_empty": {
+      "title": "V plánu zatím nic není",
+      "description": "Plán zobrazuje cíle a iniciativy na časové ose. Vytvořte jednu s daty, aby se zde zobrazila."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "změnil(a) roli oddělení <department/> z <old_role/> na <new_role/>.",
+      "removed": "odebral(a) oddělení <department/> roli <old_role/>.",
+      "set": "přidělil(a) oddělení <department/> roli <new_role/>."
+    },
+    "color_by_department": "Odpovědné oddělení",
+    "feature": {
+      "description": "Role oddělení u pracovních položek: odpovědné, schvalující, konzultované, informované.",
+      "title": "RACI"
+    },
+    "my_department": "Moje oddělení",
+    "departments_load_failed": "Oddělení se nepodařilo načíst.",
+    "no_departments": "Pracovní prostor zatím nemá žádná oddělení.",
+    "none": "Žádná",
+    "properties": {
+      "any": "Oddělení (libovolná role)",
+      "responsible": "Odpovědné",
+      "approver": "Schvalující",
+      "consulted": "Konzultované",
+      "informed": "Informované"
+    },
+    "role_of": "Role oddělení {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Odpovědné"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Schvalující"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Konzultované"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Informované"
+      }
+    },
+    "save_failed": "RACI se nepodařilo uložit.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Událost",
+      "events": {
+        "new_version": "Nová pracovní verze nebo příloha",
+        "comment": "Komentář",
+        "approval_requested": "Žádost o schválení",
+        "approval_decided": "Schváleno nebo zamítnuto",
+        "completed": "Konečná verze (dokončeno)",
+        "state_or_due_date": "Změna stavu nebo termínu"
+      },
+      "nobody_by_role": "Žádné oddělení s těmito rolemi",
+      "people": "{count, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}",
+      "preview_hint": "Odběratelé, přiřazení a zmínění dostávají oznámení jako dosud; ten, kdo změnu provede, ne.",
+      "preview_title": "Kdo dostane oznámení",
+      "restore_defaults": "Obnovit výchozí",
+      "settings_description": "U každé události u pracovní položky role, jejichž oddělení dostanou oznámení, vedle odběratelů a přiřazených.",
+      "settings_hint": "Oznámení dostávají jen členové projektu, v projektech se zapnutým RACI. Vypnuté oddělení neoznamuje nikomu.",
+      "settings_title": "Oznámení podle RACI",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Odesílá se, jakmile bude dostupné přijetí"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# upozornění RACI} few {# upozornění RACI} many {# upozornění RACI} other {# upozornění RACI}}",
+      "description": "Mezery v rolích a závislostech otevřených pracovních položek. Neblokují uložení.",
+      "kinds": {
+        "no_responsible": "Pracovní položky bez odpovědného oddělení",
+        "milestone_without_approver": "Milníky bez schvalujícího",
+        "no_predecessor": "Pracovní položky bez předchůdce",
+        "no_successor": "Pracovní položky, na kterých nic nezávisí",
+        "department_without_members": "Oddělení, jejichž oznámení nikoho nezastihnou"
+      },
+      "more": "Neuvedeno: {count}",
+      "reasons": {
+        "inactive": "Vypnuté, jeho členové proto nedostávají oznámení",
+        "no_members": "Nemá žádné členy",
+        "no_project_members": "Žádný z jeho členů není v tomto projektu"
+      },
+      "title": "Upozornění RACI"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "Role RACI"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100 %",
+    "close_compare": "Zavřít porovnání",
+    "compare": "Porovnat",
+    "compare_pick": "Vyberte soubor, který se zobrazí vedle tohoto.",
+    "download": "Stáhnout",
+    "error": "Soubor nelze zobrazit. Stáhněte originál.",
+    "fit": "Přizpůsobit",
+    "loading": "Načítání náhledu…",
+    "next_page": "Další stránka",
+    "page_label": "Stránka {page} z {count}",
+    "preview": "Náhled",
+    "previous_page": "Předchozí stránka",
+    "unsupported": "Pro tento typ souboru není náhled k dispozici. Stáhněte originál.",
+    "viewport_label": "Posouvatelný náhled souboru {name}",
+    "zoom_in": "Přiblížit",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Přizpůsobit · {scale, number, percent}",
+    "zoom_out": "Oddálit"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Přidá vlastnosti Krok postupu a Formulář k výchozímu typu pracovní položky projektu a zobrazí postup v záhlaví projektu.",
+      "needs_default_type": "Nastavte pro projekt výchozí typ pracovní položky, abyste mohli zapnout odkazy na postup.",
+      "title": "Odkazy na postup"
+    },
+    "form_ref": "Formulář",
+    "header": {
+      "open_document": "Otevřít dokument postupu",
+      "procedure": "Postup",
+      "version": "Postup {version}"
+    },
+    "procedure_ref": "Bod procedury",
+    "settings": {
+      "save_error": "Údaje o postupu se nepodařilo uložit.",
+      "saved": "Údaje o postupu byly uloženy.",
+      "url": "Odkaz na dokument postupu",
+      "url_invalid": "Zadejte adresu http nebo https.",
+      "version": "Verze postupu",
+      "version_placeholder": "např. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Procházet",
+    "tool_pin": "Komentář v bodě",
+    "tool_rect": "Označit oblast",
+    "page_comment": "Komentář ke stránce",
+    "toolbar": "Nástroje připomínek",
+    "export_xfdf": "Exportovat XFDF",
+    "export_pdf": "PDF s připomínkami",
+    "export_error": "Export se nepodařilo vytvořit.",
+    "file_suffix": "připomínky",
+    "hint_pin": "Klikněte na místo na stránce a napište připomínku.",
+    "hint_rect": "Tažením po stránce označte oblast a napište připomínku.",
+    "read_only": "Toto je starší verze: její připomínky jsou jen pro čtení.",
+    "new_remark": "Nová připomínka · stránka {page}",
+    "edit_remark": "Upravit připomínku · stránka {page}",
+    "body_placeholder": "Popište připomínku…",
+    "save": "Uložit připomínku",
+    "cancel": "Zrušit",
+    "resolve": "Označit jako vyřešenou",
+    "reopen": "Znovu otevřít",
+    "resolved": "vyřešená",
+    "reply": "Odpovědět",
+    "reply_placeholder": "Napište odpověď…",
+    "send_reply": "Odeslat odpověď",
+    "edit": "Upravit",
+    "edited": "upraveno",
+    "delete": "Odebrat",
+    "list_heading": "Připomínky ke stránce {page} ({count})",
+    "empty": "K této stránce nejsou žádné připomínky.",
+    "kind_page": "komentář ke stránce",
+    "kind_pin": "bod",
+    "kind_rect": "oblast",
+    "marker_label": "Připomínka ({author}): {body}",
+    "save_error": "Připomínku se nepodařilo uložit.",
+    "activity": {
+      "created": "přidal(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "replied": "odpověděl(a) na připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "edited": "upravil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "resolved": "vyřešil(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "reopened": "znovu otevřel(a) připomínku na stránce {page} dokumentu <document/> (verze {version}).",
+      "deleted": "odebral(a) připomínku na stránce {page} dokumentu <document/> (verze {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Známý začátek i konec",
+    "deadline_known": "Známý termín, odhadovaný začátek",
+    "due_date_missing": "Nastavte termín: v tomto režimu je to jediné pevné datum.",
+    "external_wait": "Externí čekání",
+    "external_wait_bar": "Čeká na externí stranu",
+    "external_wait_filter": "Čeká na externí strany",
+    "external_wait_help": "Čekání na stranu mimo organizaci (dodavatele, laboratoř, úřad); doba trvání je odhad",
+    "finish_unknown_help": "Známý začátek, neznámý konec: doba trvání je odhad",
+    "help": "Která data jsou pevná. Odhadovaná data neblokují závislosti.",
+    "label": "Režim dat",
+    "latest_start": "Nejpozdější začátek",
+    "latest_start_help": "Nejpozdější začátek, který ještě dodrží termín této pracovní položky a položek na ní závislých",
+    "misses_due_date": "Předchozí kroky posouvají tuto pracovní položku za její termín",
+    "relation_warning": "{issue} a {related} nesplňují svou závislost; není vynucována, protože konec je odhad.",
+    "relation_warning_title": "Uloženo s upozorněním na závislost",
+    "start_known": "Známý začátek, odhadovaný konec",
+    "start_unknown": "začátek ?",
+    "start_unknown_help": "Neznámý začátek: práce musí být hotová do termínu",
+    "start_unknown_latest": "začátek ? · nejpozději {date}"
+  },
+  "lite": {
+    "refresh": "Obnovit",
+    "home": {
+      "title": "Dnes a dále",
+      "load_error": "Seznamy se nepodařilo načíst. Zkuste to později.",
+      "truncated": "Zobrazeno prvních {shown}.",
+      "empty": {
+        "title": "Teď pro vás nic není",
+        "description": "Zatím vám nic není přiřazeno. Přiřazené pracovní položky se zobrazí zde; vše ostatní je v Projektech."
+      },
+      "sections": {
+        "now": {
+          "title": "Udělat teď",
+          "empty": "Nic, co byste teď mohli začít."
+        },
+        "waiting_on_others": {
+          "title": "Čekám na někoho",
+          "empty": "Žádná z vašich pracovních položek nečeká na někoho jiného."
+        },
+        "waiting_on_me": {
+          "title": "Někdo čeká na mě",
+          "empty": "Nikdo nečeká na vaši práci."
+        },
+        "to_approve": {
+          "title": "Ke schválení",
+          "empty": "Nic ke schválení."
+        },
+        "overdue": {
+          "title": "Po termínu",
+          "empty": "Nic není po termínu."
+        }
+      }
+    },
+    "row": {
+      "starts": "Začátek {date}",
+      "due": "Termín {date}",
+      "planned_finish": "Plánovaný konec {date} uplynul",
+      "waits_for": "Čeká na",
+      "finish_waits_for": "Konec čeká na",
+      "held_up_by_mine": "Zdržuje vaše položka",
+      "for_person": "Přiřazeno: {name}",
+      "hidden_links": "{count, plural, one {a # pracovní položka, kterou nevidíte} few {a # pracovní položky, které nevidíte} many {a # pracovní položky, které nevidíte} other {a # pracovních položek, které nevidíte}}"
+    },
+    "board": {
+      "title": "Tabule",
+      "columns": {
+        "todo": "K udělání",
+        "in_progress": "Probíhá",
+        "done": "Hotovo"
+      },
+      "empty_column": "Nic tu není",
+      "show_more": "Zobrazit dalších {count}",
+      "show_fewer": "Zobrazit méně",
+      "done_hint": "{count, plural, one {Dokončeno za poslední # den} few {Dokončeno za poslední # dny} many {Dokončeno za posledních # dne} other {Dokončeno za posledních # dní}}",
+      "truncated": "Zobrazeno prvních {shown} pracovních položek.",
+      "move_to": "Přesunout do: {column}",
+      "no_state": "Tento projekt nemá stav pro „{column}“.",
+      "move_error": "Pracovní položku se nepodařilo přesunout.",
+      "empty": {
+        "title": "Vaše tabule je prázdná",
+        "description": "Tabule řadí vám přiřazené pracovní položky do sloupců K udělání, Probíhá a Hotovo. Práci k převzetí najdete v Projektech."
+      }
+    },
+    "quick_add": {
+      "title": "Rychlé přidání",
+      "name": "Název",
+      "name_placeholder": "Nová pracovní položka",
+      "project": "Projekt",
+      "due_date": "Termín",
+      "after": "Po úkolu",
+      "after_none": "Bez předchozího úkolu",
+      "submit": "Přidat",
+      "created": "Pracovní položka přidána.",
+      "relation_failed": "Pracovní položka byla přidána, ale nepodařilo se ji zařadit po vybraném úkolu.",
+      "error": "Pracovní položku se nepodařilo přidat.",
+      "no_projects": "Nemáte žádný projekt, kam můžete přidávat pracovní položky."
+    },
+    "calendar": {
+      "title": "Příští dva týdny",
+      "day_label": "{date}: {count, plural, one {# pracovní položka s termínem} few {# pracovní položky s termínem} many {# pracovní položky s termínem} other {# pracovních položek s termínem}}"
+    },
+    "detail": {
+      "open_in_projects": "Otevřít v Projektech",
+      "unavailable_title": "Tato pracovní položka není dostupná",
+      "unavailable_description": "Neexistuje, nebo ji nemáte oprávnění vidět.",
+      "assign_to_me": "Přiřadit mně",
+      "checklist_progress": "Hotovo {done} z {total}",
+      "approval_note": "Tato pracovní položka je akceptace. Její verze, kroky a historie jsou v aplikaci Projekty.",
+      "review": {
+        "title": "Rozhodnutí o kontrole",
+        "status": {
+          "locked": "Čeká na dřívější kroky",
+          "paused": "Pozastaveno: vyžádány opravy",
+          "available": "Připraveno k rozhodnutí",
+          "approved": "Schváleno"
+        },
+        "approver": "Schvalovatel: {name}",
+        "acceptance": "Součást akceptace",
+        "decided": "Schválil(a) {name} dne {date}",
+        "request_corrections": "Vyžádat opravy",
+        "comment_label": "Co je třeba opravit? (povinné)",
+        "approved_toast": "Schváleno.",
+        "corrections_toast": "Opravy vyžádány.",
+        "error": "Rozhodnutí se nepodařilo uložit.",
+        "load_error": "Akceptaci se nepodařilo načíst."
+      },
+      "back": "Zpět na Moje úkoly"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikace, ve které lidé skončí po vstupu do pracovního prostoru, pokud si nezvolili vlastní výchozí aplikaci.",
+    "none": "Bez výchozí aplikace",
+    "roles": {
+      "admin": "Správci",
+      "guest": "Hosté",
+      "member": "Členové"
+    },
+    "title": "Výchozí aplikace podle role"
+  },
+  "approval": {
+    "title": "Akceptace",
+    "configure_workflow": "Nastavit workflow",
+    "tabs": {
+      "approval": "Schvalování"
+    },
+    "add_version": "Přidat verzi",
+    "choose_approval": "Vybrat akceptaci",
+    "request_corrections": "Požádat o úpravy",
+    "versions": "Verze",
+    "steps": "Kroky schvalování",
+    "steps_of_version": "Kroky schvalování verze {number}",
+    "older_version_note": "Starší verze: její kroky a rozhodnutí zůstávají beze změny a nelze je upravovat. Schválení se týkají nejnovější verze.",
+    "all_steps_required": "Všechny kroky jsou povinné, včetně těch, které jsou vždy dostupné.",
+    "load_error": "Akceptaci se nepodařilo načíst.",
+    "state_managed": "Akceptace mění stav této pracovní položky.",
+    "approved_count": "Schváleno {approved} / {total}",
+    "version_number": "Verze {number}",
+    "show_steps": "Zobrazit kroky",
+    "open_version": "Otevřít",
+    "version_state": {
+      "approved": "Schválena",
+      "corrections": "Vyžádány úpravy",
+      "in_approval": "Ve schvalování",
+      "older": "Starší verze",
+      "withdrawn": "Stažená"
+    },
+    "status": {
+      "preparation": "Příprava",
+      "in_approval": "Ve schvalování",
+      "corrections_requested": "Vyžádány úpravy",
+      "approved": "Schváleno"
+    },
+    "banner": {
+      "preparation": "Přidejte první verzi souboru a zahajte schvalování.",
+      "corrections_requested": "Byly vyžádány úpravy. Přidejte novou verzi a pokračujte ve schvalování.",
+      "approved": "Každý krok tuto verzi schválil."
+    },
+    "unlock": {
+      "always": "Vždy dostupný",
+      "sequential": "Po všech dřívějších krocích",
+      "from_start": "Od začátku, bez podmínek",
+      "after": "Po: {steps}"
+    },
+    "removed_step": "Odebraný krok",
+    "step_state": {
+      "available": "Připraven ke schválení",
+      "incomplete": "Nedokončeno",
+      "paused": "Vyžaduje opravenou verzi",
+      "waiting_for": "Čeká na: {steps}"
+    },
+    "due_on": "do {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "převzato z verze {version}",
+    "restart_on": "↻ Restart po nové verzi",
+    "restart_off": "Schválení zůstává",
+    "approve_step": "Schválit: {name}",
+    "corrections": {
+      "title": "Úpravy verze {number}",
+      "description": "Všechna schvalování jsou pozastavena, dokud nebude přidána nová verze.",
+      "label": "Popište, jaké změny jsou potřeba",
+      "placeholder": "Např. změňte text nebo opravte výsekový nástroj…",
+      "comment_required": "Komentář je povinný.",
+      "open_remarks": "Otevřené připomínky k této verzi se počítají jako důvod: {count}. Komentář je nepovinný.",
+      "submit": "Požádat o úpravy"
+    },
+    "choose": {
+      "title": "Vybrat akceptaci",
+      "none": "Teď není k dispozici žádný krok, který byste mohli schválit."
+    },
+    "editor": {
+      "title": "Workflow schvalování",
+      "description": "Nastavte osoby, termíny a podmínky odemknutí. Kroky se stejnými podmínkami lze schvalovat souběžně. K dokončení akceptace je nutný každý krok.",
+      "restart_all": "Nová verze restartuje všechna schválení",
+      "restart_all_hint": "U kroku to vypněte, aby zůstalo jeho dřívější dokončené schválení.",
+      "step_number": "Krok {number}",
+      "move_up": "Přesunout krok {number} nahoru",
+      "move_down": "Přesunout krok {number} dolů",
+      "remove_step": "Odebrat krok {number}",
+      "remove_blocked": "Nejprve odeberte závislosti na tomto kroku z: {steps}.",
+      "unnamed_step": "Krok bez názvu",
+      "name": "Název kroku",
+      "name_placeholder": "Např. Obsah, Značka, Prepress",
+      "approver": "Schvalovatel",
+      "approver_placeholder": "Vyberte osobu",
+      "no_due_date": "Bez termínu",
+      "unlock": "Odemknutí",
+      "unlock_sequential": "Po všech dřívějších krocích",
+      "unlock_custom": "Po vybraných krocích / souběžně",
+      "unlock_always": "Vždy dostupný",
+      "prerequisites": "Schválení požadovaná pro krok {number}",
+      "prerequisites_hint": "Zaškrtněte všechny podmínky. Pokud nezaškrtnete žádnou, je krok dostupný od začátku.",
+      "no_other_steps": "Přidejte další kroky a nastavte podmínky.",
+      "restart_step": "Restart po nové verzi",
+      "restart_step_aria": "Krok {number} se po nové verzi restartuje",
+      "add_step": "Přidat krok",
+      "notice": "Změna pořadí, názvů, schvalovatelů nebo podmínek odemknutí vynuluje schválení aktuální verze. Změna termínů nebo přepínačů restartu rozhodnutí zachová.",
+      "reset_notice": "Tato změna vynuluje schválení, která již byla udělena u verze {number}.",
+      "reset_title": "Vynulovat schválení verze {number}?",
+      "reset_description": "Rozhodnutí již učiněná u této verze budou smazána a její schvalování začne znovu. Starší verze se nemění.",
+      "back": "Zpět",
+      "save_and_reset": "Uložit a vynulovat schválení",
+      "issues": {
+        "empty_workflow": "Workflow potřebuje alespoň jeden krok.",
+        "name_required": "Pojmenujte krok.",
+        "approver_required": "Vyberte, kdo tento krok schvaluje.",
+        "self_dependency": "Krok nemůže čekat na vlastní schválení.",
+        "missing_dependency": "Krok čeká na krok, který neexistuje.",
+        "cycle": "Podmínky odemknutí tvoří cyklus. Změňte podmínky nebo pořadí kroků."
+      },
+      "suggestions_title": "Návrhy (RACI):",
+      "suggestion_aria": "Zvolit {name} jako schvalovatele"
+    },
+    "history": {
+      "load_error": "Historii se nepodařilo načíst.",
+      "empty": "Zatím se nic nestalo.",
+      "created": "{actor} vytvořil(a) akceptaci.",
+      "version_added": "{actor} přidal(a) verzi {number} ke schválení (zachováno {kept} z {steps} schválení).",
+      "step_approved": "{actor} schválil(a) krok {step} u verze {number}.",
+      "approved": "Verze {number} je schválena.",
+      "corrections_requested": "{actor} vyžádal(a) úpravy verze {number}.",
+      "workflow_changed": "{actor} změnil(a) workflow.",
+      "approvals_reset": "Schválení verze {number} byla vynulována.",
+      "escalated": "Krok {step}: termín uplynul, eskalováno.",
+      "version_withdrawn": "{actor} stáhl(a) verzi {number}.",
+      "corrections_answered": "{actor} odpověděl(a) na opravy předchozí verze (odpovědí: {count}), viz verze {number}.",
+      "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}."
+    },
+    "toasts": {
+      "approved": "Schváleno.",
+      "approve_failed": "Krok se nepodařilo schválit.",
+      "corrections_requested": "Úpravy vyžádány.",
+      "corrections_failed": "Úpravy se nepodařilo vyžádat.",
+      "version_added": "Verze přidána ke schválení.",
+      "version_failed": "Soubor byl nahrán, ale nepodařilo se ho odeslat ke schválení.",
+      "workflow_saved": "Workflow uloženo.",
+      "workflow_saved_reset": "Workflow uloženo. Schválení verze {number} byla vynulována.",
+      "workflow_failed": "Workflow se nepodařilo uložit.",
+      "withdrawn": "Verze byla stažena.",
+      "withdraw_failed": "Verzi se nepodařilo stáhnout.",
+      "answers_saved": "Odpovědi byly odeslány.",
+      "answers_failed": "Odpovědi se nepodařilo odeslat.",
+      "delegated": "Krok byl delegován.",
+      "delegate_failed": "Krok se nepodařilo delegovat."
+    },
+    "bar": {
+      "progress": "v{version} · schváleno {approved}/{total}",
+      "corrections_requested": "vyžádány úpravy"
+    },
+    "errors": {
+      "not_an_approval": "Tato pracovní položka není akceptace.",
+      "forbidden": "Nemáte oprávnění zobrazit tuto pracovní položku.",
+      "not_found": "Nenalezeno.",
+      "not_allowed": "Může to udělat jen vlastník akceptace nebo správce projektu.",
+      "not_approver": "Krok může schválit jen osoba, která je k němu přiřazena.",
+      "step_not_available": "Tento krok zatím nelze schválit.",
+      "review_blocked": "Byly vyžádány úpravy. Nejprve přidejte opravenou verzi.",
+      "not_latest_version": "Schvalovat lze jen nejnovější verzi.",
+      "no_version": "Nejprve přidejte verzi souboru.",
+      "comment_required": "Popište úpravy, nebo nejprve přidejte k verzi připomínku.",
+      "comment_too_long": "Komentář je příliš dlouhý.",
+      "empty_workflow": "Workflow potřebuje alespoň jeden krok.",
+      "duplicate_step": "Kroky musí být různé.",
+      "invalid_unlock_mode": "Neplatné pravidlo odemknutí.",
+      "missing_dependency": "Podmínka odemknutí odkazuje na krok, který byl odebrán.",
+      "self_dependency": "Krok nemůže čekat na vlastní schválení.",
+      "cycle": "Podmínky odemknutí tvoří cyklus. Změňte podmínky nebo pořadí kroků.",
+      "invalid_approver": "Schvalovatelem musí být aktivní člen projektu.",
+      "approver_required": "Každý krok potřebuje schvalovatele.",
+      "name_required": "Každý krok potřebuje název.",
+      "name_too_long": "Název kroku je příliš dlouhý.",
+      "too_many_steps": "Workflow může mít nejvýše 50 kroků.",
+      "invalid_due_date": "Termín není platný.",
+      "other_work_item": "Soubor patří k jiné pracovní položce.",
+      "other_document": "Každá verze akceptace musí být verzí téhož souboru.",
+      "state_group_missing": "Projekt nemá stav ve skupině, kterou akceptace potřebuje. Přidejte ho v nastavení projektu.",
+      "invalid_type": "Soubor tohoto typu nelze nahrát.",
+      "invalid_size": "Soubor je prázdný nebo je jeho velikost neplatná.",
+      "file_too_large": "Soubor je větší, než je povoleno.",
+      "type_changed": "Nová verze musí být souborem stejného typu jako první.",
+      "changed_externally": "Soubor byl po poslední verzi změněn v SharePointu.",
+      "name_taken": "Soubor s tímto názvem už v knihovně existuje.",
+      "upload_incomplete": "Soubor nedorazil do úložiště celý. Zkuste to znovu.",
+      "size_mismatch": "Uložený soubor nemá oznámenou velikost. Zkuste to znovu.",
+      "upload_expired": "Nahrávání trvalo příliš dlouho. Zkuste to znovu.",
+      "not_configured": "Úložiště dokumentů není dostupné.",
+      "throttled": "Úložiště je vytížené. Zkuste to za chvíli znovu.",
+      "upload_unsupported": "Toto úložiště nepřijímá nahrávání z prohlížeče.",
+      "upload_failed": "Soubor se nepodařilo odeslat do úložiště.",
+      "version_decided": "O této verzi již někdo rozhodl, a proto ji nelze stáhnout.",
+      "request_not_current": "Odpovědi se zadávají u verze, která následuje po opravované.",
+      "explanation_required": "Vysvětlete, proč položka zůstala beze změny.",
+      "answer_too_long": "Odpověď je příliš dlouhá.",
+      "delegate_not_allowed": "Krok může delegovat jen jeho schvalovatel, vlastník schvalování nebo správce projektu.",
+      "no_department": "Schvalovatel nepatří do žádného oddělení, takže krok může delegovat jen správce projektu.",
+      "other_department": "Krok lze delegovat jen někomu ze stejného oddělení jako jeho schvalovatel.",
+      "step_decided": "O tomto kroku je již rozhodnuto, takže jej nelze delegovat.",
+      "same_approver": "Tato osoba už krok schvaluje."
+    },
+    "withdraw": {
+      "action": "Stáhnout",
+      "title": "Stáhnout verzi {number}?",
+      "description": "Verze zůstane v historii jako stažená a schválení se vrátí k předchozí verzi. Schvalovatelé, kteří byli osloveni, budou informováni.",
+      "confirm": "Stáhnout verzi"
+    },
+    "reasons": {
+      "title": "Opravy verze {number}",
+      "reason": "Důvod",
+      "remark": "Poznámka, strana {page}",
+      "fixed": "Opraveno",
+      "explained": "Vysvětleno",
+      "waiting": "Zatím bez odpovědi",
+      "answer": "Odpovědět na opravy",
+      "dialog_title": "Odpověď na opravy",
+      "dialog_description": "U každé položky uveďte, že je v této verzi opravena, nebo vysvětlete, proč zůstala beze změny. Schvalovatelé uvidí vaše odpovědi vedle verze.",
+      "text_placeholder": "Krátká poznámka",
+      "save": "Odeslat odpovědi"
+    },
+    "delegate": {
+      "action": "Delegovat",
+      "action_aria": "Delegovat krok {name}",
+      "title": "Delegovat krok",
+      "description": "Předejte {step} někomu ze stejného oddělení jako {approver}. Již učiněné rozhodnutí zůstává u osoby, která je učinila.",
+      "label": "Nový schvalovatel",
+      "placeholder": "Vyberte osobu",
+      "none": "Není komu tento krok předat. Krok lze předat lidem z oddělení schvalovatele; správce projektu může vybrat kohokoli z projektu.",
+      "submit": "Delegovat"
+    }
+  },
+  "document_upload": {
+    "failed": "Soubor se nepodařilo nahrát.",
+    "uploading": "Nahrávání… {percent}%",
+    "checking": "Kontrola souboru… {percent}%",
+    "finishing": "Dokončování…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Čeká na mé schválení",
+      "owned": "Moje",
+      "all": "Vše"
+    },
+    "views": {
+      "label": "Zobrazení",
+      "cards": "Karty",
+      "board": "Nástěnka",
+      "list": "Seznam"
+    },
+    "stages": {
+      "preparation": "Příprava",
+      "in_approval": "Ve schvalování",
+      "corrections_requested": "Vyžádány úpravy",
+      "approved": "Schváleno"
+    },
+    "table": {
+      "name": "Pracovní položka",
+      "stage": "Fáze",
+      "version": "Verze",
+      "steps": "Kroky",
+      "due_date": "Termín",
+      "owner": "Vlastník"
+    },
+    "csv": {
+      "key": "Klíč",
+      "name": "Název",
+      "stage": "Fáze",
+      "version": "Verze",
+      "steps": "Schválené kroky",
+      "due_date": "Termín",
+      "owner": "Vlastník",
+      "approvers_now": "Čeká na"
+    },
+    "search_label": "Hledat akceptace",
+    "search_placeholder": "Hledat podle názvu nebo klíče",
+    "refresh": "Obnovit",
+    "load_error": "Akceptace se nepodařilo načíst.",
+    "load_more": "Načíst další",
+    "shown": "Zobrazeno {shown} z {total}",
+    "board_partial": "Nástěnka zobrazuje dosud načtené akceptace. Načtěte další, abyste viděli zbytek.",
+    "card": {
+      "version": "Verze {number}",
+      "no_version": "Zatím bez verze",
+      "steps": "Schváleno kroků: {approved} / {total}",
+      "waiting_for_you": "Čeká na vás",
+      "no_owner": "Bez vlastníka",
+      "no_due_date": "Bez termínu"
+    },
+    "filters": {
+      "button": "Filtry",
+      "button_active": "Filtry ({count})",
+      "clear": "Zrušit filtry",
+      "stage": "Fáze",
+      "all_stages": "Všechny fáze",
+      "project": "Projekt",
+      "all_projects": "Všechny projekty",
+      "owner": "Vlastník",
+      "approver": "Schvalovatel",
+      "anyone": "Kdokoli",
+      "due_from": "Termín od",
+      "due_to": "Termín do",
+      "overdue": "Pouze po termínu",
+      "sort": "Řadit podle",
+      "order": {
+        "due": "Termín",
+        "-updated": "Naposledy aktualizované",
+        "name": "Název"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nic nečeká na vaše schválení",
+      "description_waiting": "Zde se zobrazí akceptace, které čekají na vaše rozhodnutí.",
+      "title_owned": "Nevlastníte žádné akceptace",
+      "description_owned": "Zde se zobrazí akceptace pracovních položek, které vlastníte.",
+      "title_all": "Zatím žádné akceptace",
+      "description_all": "Akceptace se zde zobrazí, jakmile bude soubor odeslán k akceptaci v pracovní položce.",
+      "filtered_title": "Žádné akceptace neodpovídají",
+      "filtered_description": "Změňte nebo zrušte filtry, abyste viděli více."
+    },
+    "export": {
+      "button": "Exportovat CSV",
+      "title": "Neúplný export",
+      "capped": "Soubor obsahuje pouze prvních {limit} akceptací.",
+      "failed": "Export se nezdařil. Zkuste to znovu."
+    },
+    "detail": {
+      "title": "Akceptace",
+      "back": "Zpět na akceptace",
+      "viewer": "Prohlížeč souborů",
+      "no_version": "Tato akceptace zatím nemá verzi.",
+      "unavailable_title": "Akceptace není dostupná",
+      "unavailable_description": "Akceptaci se nepodařilo načíst."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nová stránka",
+    "new_subpage": "Nová podstránka",
+    "workspace_pages": "Stránky pracovního prostoru",
+    "project_pages": "Stránky projektů",
+    "share_with_workspace": "Sdílet s pracovním prostorem",
+    "archived": "Archivované stránky",
+    "expand": "Rozbalit {name}",
+    "collapse": "Sbalit {name}",
+    "move": "Přesunout",
+    "move_description": "Vyberte stránku, pod kterou bude umístěna.",
+    "move_to_top": "Nejvyšší úroveň",
+    "empty_title": "Zatím žádné stránky",
+    "empty_description": "Stránky pracovního prostoru patří celému prostoru, ne projektu. Vytvořte první.",
+    "home_description": "Vyberte stránku v postranním panelu nebo vytvořte novou.",
+    "projects_empty": "Žádné stránky projektů, které můžete otevřít.",
+    "more_pages": "V tomto projektu jsou další stránky: otevřete projekt a uvidíte všechny.",
+    "archived_empty": "Žádné archivované stránky.",
+    "create_failed": "Stránku se nepodařilo vytvořit.",
+    "move_failed": "Stránku se nepodařilo přesunout. Nemůže být pod sebou samou ani pod svými podstránkami a vnořování má omezenou hloubku.",
+    "moved": "Stránka byla přesunuta."
+  },
+  "sharepoint_attachments": {
+    "upload": "Nahrát do SharePoint",
+    "link": "Propojit soubor ze SharePoint",
+    "link_title": "Propojit soubor ze SharePoint",
+    "link_description": "Vyberte soubor z knihovny „{library}“ nebo vložte jeho adresu. Soubor se nekopíruje, zůstává v SharePoint.",
+    "browse_tab": "Procházet",
+    "url_tab": "Vložit adresu",
+    "folder": "složka",
+    "not_linkable": "nelze připojit",
+    "link_action": "Propojit",
+    "loading": "Načítání…",
+    "empty_folder": "Tato složka je prázdná.",
+    "load_error": "Složku se nepodařilo přečíst.",
+    "link_error": "Soubor se nepodařilo propojit.",
+    "url_label": "Adresa souboru ve SharePoint",
+    "url_hint": "Zkopírujte adresu z prohlížeče, když je soubor otevřený ve SharePoint. Odkazy pro sdílení nefungují.",
+    "url_invalid": "Toto nevypadá jako adresa SharePoint.",
+    "uploaded_title": "Soubor nahrán",
+    "uploaded_message": "Soubor je ve SharePoint a je připojen k této pracovní položce.",
+    "linked_title": "Soubor propojen",
+    "linked_message": "Soubor ze SharePoint je připojen k této pracovní položce. Nebyl zkopírován.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Tento soubor je uložen ve SharePoint.",
+    "checksum_mismatch": "Uložený soubor už neodpovídá nahranému souboru.",
+    "open_in_sharepoint": "Otevřít ve SharePoint",
+    "take_over_changes": "Převzít změny ze SharePoint",
+    "updated_title": "Příloha aktualizována",
+    "updated_message": "Příloha nyní zobrazuje aktuální soubor (verze {number}).",
+    "no_changes_title": "Žádné změny",
+    "no_changes_message": "Soubor se od zobrazené verze nezměnil.",
+    "update_error": "Změny se nepodařilo převzít.",
+    "errors": {
+      "sharepoint_unavailable": "V tomto projektu nelze připojovat soubory ze SharePoint. SharePoint není nastaven, nebo projekt nemá knihovnu SharePoint.",
+      "invalid_path": "Z této cesty nelze propojovat soubory ze SharePoint.",
+      "invalid_url": "Vložte adresu souboru tak, jak ji SharePoint zobrazuje v prohlížeči.",
+      "outside_library": "Tato adresa není v knihovně SharePoint tohoto projektu.",
+      "url_unavailable": "Tato knihovna nemá adresu, soubor proto nelze najít podle adresy. Vyberte jej ze seznamu.",
+      "sharing_link": "Toto je odkaz pro sdílení. Otevřete soubor ve SharePoint a zkopírujte adresu z prohlížeče, nebo soubor vyberte ze seznamu.",
+      "not_a_file": "Toto je složka, nikoli soubor.",
+      "file_missing": "SharePoint tento soubor už nemá.",
+      "already_attached": "Tento soubor je již připojen k této pracovní položce.",
+      "checksum_mismatch": "Uložený soubor této verze neodpovídá nahranému souboru.",
+      "document_missing": "Dokument této přílohy už neexistuje."
     }
   }
 }

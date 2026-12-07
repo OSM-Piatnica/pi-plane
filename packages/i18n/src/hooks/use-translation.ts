@@ -1,12 +1,13 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
 import { useCallback } from "react";
 import { useTranslation as useI18nextTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from "../constants/language";
+import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY, normalizeLanguageCode } from "../constants/language";
 import type { TLanguage, ILanguageOption } from "../types";
 
 export type TTranslationStore = {
@@ -44,12 +45,13 @@ export function useTranslation(): TTranslationStore {
 
   const changeLanguage = useCallback(
     (lng: TLanguage) => {
+      const language = normalizeLanguageCode(lng);
       void (async () => {
         try {
-          await i18n.changeLanguage(lng);
+          await i18n.changeLanguage(language);
           if (typeof window === "undefined") return;
-          localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
-          document.documentElement.lang = lng;
+          localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+          document.documentElement.lang = language;
         } catch (err) {
           console.error("Failed to change language:", err);
         }

@@ -391,6 +391,11 @@ PROJECT_SCALAR_FIELDS = (
     "is_relation_traceability_enabled",
     "is_relation_relates_to_enabled",
     "is_relation_duplicate_enabled",
+    "is_reschedule_offer_enabled",
+    "is_raci_enabled",
+    "is_procedure_reference_enabled",
+    "procedure_version",
+    "procedure_url",
     "guest_view_all_features",
     "archive_in",
     "close_in",
@@ -472,6 +477,10 @@ def _copy_states(context: _Context) -> None:
 def _copy_work_item_types(context: _Context) -> None:
     # IssueType rows are workspace-scoped; they are re-linked to the copy, never
     # duplicated, so a type keeps one definition across the projects that use it.
+    # The links to the system-managed approval and review types are copied too (C1): there is no
+    # acceptance switch per project, the links are what lets a project hold acceptances, and a copy
+    # keeps what its source could do. Acceptance work items themselves are not copied
+    # (``project_copy_work_items.source_work_items``).
     sources = ProjectIssueType.objects.filter(project=context.source)
 
     rows = [

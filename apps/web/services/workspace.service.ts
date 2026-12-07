@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -26,6 +27,8 @@ import type {
   IWorkspaceSidebarNavigationItem,
   IWorkspaceSidebarNavigation,
   IWorkspaceUserPropertiesResponse,
+  TWorkspaceDefaultAppRole,
+  TWorkspaceDefaultApps,
 } from "@plane/types";
 // services
 import { APIService } from "@/services/api.service";
@@ -418,6 +421,39 @@ export class WorkspaceService extends APIService {
     data: Partial<IWorkspaceUserPropertiesResponse>
   ): Promise<IWorkspaceUserPropertiesResponse> {
     return this.patch(`/api/workspaces/${workspaceSlug}/user-properties/`, data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** The workspace's feature switches: `{ key: is_enabled }` for every available feature */
+  async updateWorkspaceFeatures(
+    workspaceSlug: string,
+    data: Record<string, boolean>
+  ): Promise<Record<string, boolean>> {
+    return this.patch(`/api/workspaces/${workspaceSlug}/features/`, data)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** The default app of the caller's role; workspace admins also get every role's (E4) */
+  async getWorkspaceDefaultApps(workspaceSlug: string): Promise<TWorkspaceDefaultApps> {
+    return this.get(`/api/workspaces/${workspaceSlug}/default-apps/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** Sets (app key) or clears (null) the default app of roles; admins only */
+  async updateWorkspaceDefaultApps(
+    workspaceSlug: string,
+    data: Partial<Record<TWorkspaceDefaultAppRole, string | null>>
+  ): Promise<TWorkspaceDefaultApps> {
+    return this.patch(`/api/workspaces/${workspaceSlug}/default-apps/`, data)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

@@ -11,8 +11,9 @@ from rest_framework.response import Response
 from plane.utils.work_item_edit_rule import restrict_work_item_changes
 from plane.app.permissions import ROLE, allow_permission
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Issue, IssuePropertyValue, IssueTypeProperty, ProjectIssueType
+from plane.db.models import Issue, IssuePropertyValue, IssueTypeProperty, Project, ProjectIssueType
 from plane.utils.issue_type_property import validate_property_value
+from plane.utils.procedure_references import project_procedure_references
 
 
 class IssuePropertyValueEndpoint(BaseAPIView):
@@ -142,6 +143,24 @@ class IssuePropertyValueEndpoint(BaseAPIView):
                     )
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ProjectProcedureReferencesEndpoint(BaseAPIView):
+    """The procedure step and form of every work item of the project that names one (procedure references, A4).
+
+    The list and timeline rows show the form as a chip next to the name, and the filters offer the values that occur.
+    Answers `{"enabled": bool, "references": {work item id: {"procedure_ref": text, "form_ref": text}}}`; the
+    references are empty while the project has the feature off.
+    """
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="PROJECT")
+    def get(self, request, slug, project_id):
+        project = Project.objects.filter(pk=project_id, workspace__slug=slug).first()
+        if project is None:
+            return Response({"error": "Project not found"}, status=status.HTTP_404_NOT_FOUND)
+        enabled = bool(project.is_procedure_reference_enabled)
+        references = project_procedure_references(project.id) if enabled else {}
+        return Response({"enabled": enabled, "references": references}, status=status.HTTP_200_OK)
 
 
 class ProjectIssueTypePropertiesEndpoint(BaseAPIView):

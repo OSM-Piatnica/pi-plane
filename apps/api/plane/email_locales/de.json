@@ -185,5 +185,17 @@
     "message": "Nachricht:",
     "reply": "Antworten Sie auf diese E-Mail, um {sender} direkt zu antworten.",
     "note": "Hinweis: Diese E-Mail wurde an <span>{email}</span> gesendet, weil Sie Administrator dieses Arbeitsbereichs sind."
+  },
+  "approval_updates": {
+    "title": "Freigabe",
+    "version_added": "<strong>{actor}</strong> hat Version {version} zur Freigabe hinzugefügt.",
+    "step_unlocked": "Ihr Freigabeschritt <strong>{step}</strong> ist jetzt verfügbar (Version {version}).",
+    "step_approved": "<strong>{actor}</strong> hat den Schritt <strong>{step}</strong> in Version {version} freigegeben.",
+    "corrections_requested": "<strong>{actor}</strong> hat Korrekturen an Version {version} angefordert.",
+    "approved": "<strong>{actor}</strong> hat Version {version} freigegeben: Alle Schritte sind freigegeben.",
+    "escalated": "Die Frist des Freigabeschritts <strong>{step}</strong> ist abgelaufen (Version {version}).",
+    "corrections_answered": "<strong>{actor}</strong> hat die Korrekturen an der vorherigen Version beantwortet ({answered} beantwortet): siehe Version {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> hat Version {version} zurückgezogen.",
+    "delegated": "<strong>{actor}</strong> hat Ihnen den Freigabeschritt <strong>{step}</strong> übertragen."
   }
 }

@@ -16,6 +16,25 @@ type Props = {
   block: IGanttBlock;
 };
 
+/** The texts of the bracket, by what it spans: work items below a work item, or the roadmap's projects and initiatives */
+const BRACKET_TEXT = {
+  work_items: {
+    span: "timeline_rollup.children_span",
+    early: "timeline_rollup.starts_early",
+    late: "timeline_rollup.ends_late",
+  },
+  projects: {
+    span: "initiatives.roadmap.projects_span",
+    early: "initiatives.roadmap.projects_start_early",
+    late: "initiatives.roadmap.projects_end_late",
+  },
+  initiatives: {
+    span: "initiatives.roadmap.initiatives_span",
+    early: "initiatives.roadmap.initiatives_start_early",
+    late: "initiatives.roadmap.initiatives_end_late",
+  },
+} as const;
+
 /**
  * A summary bracket under a parent's own bar that spans the work items below it, in the style of project-plan
  * summary tasks. Where the children start before or end after the parent's own dates, that part of the bracket turns
@@ -26,6 +45,9 @@ export const GanttRollupBracket = observer(function GanttRollupBracket(props: Pr
   const { t } = useTranslation();
 
   const rollup = block.rollup;
+  // a roadmap row says what it rolls up (`helpers/initiative-roadmap.ts`); work items roll up their children
+  const rollupOf = block.data?.rollupOf as keyof typeof BRACKET_TEXT | undefined;
+  const text = BRACKET_TEXT[rollupOf && rollupOf in BRACKET_TEXT ? rollupOf : "work_items"];
   if (!rollup?.position || !block.position) return null;
 
   // offsets relative to the parent's own bar, which positions this element
@@ -35,13 +57,13 @@ export const GanttRollupBracket = observer(function GanttRollupBracket(props: Pr
   const overrunEnd = Math.max(0, left + width - block.position.width);
 
   const lines = [
-    t("timeline_rollup.children_span", {
+    t(text.span, {
       start: renderFormattedDate(rollup.start_date ?? rollup.target_date) ?? "",
       end: renderFormattedDate(rollup.target_date ?? rollup.start_date) ?? "",
     }),
   ];
-  if (overrunStart > 0) lines.push(t("timeline_rollup.starts_early"));
-  if (overrunEnd > 0) lines.push(t("timeline_rollup.ends_late"));
+  if (overrunStart > 0) lines.push(t(text.early));
+  if (overrunEnd > 0) lines.push(t(text.late));
 
   return (
     // the overrun shows in red on the bracket itself; the tooltip says what it means

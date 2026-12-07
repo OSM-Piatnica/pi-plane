@@ -7,9 +7,16 @@ import uuid
 from rest_framework import serializers
 
 from plane.app.serializers.base import BaseSerializer
-from plane.db.models import IssueType, IssueTypeProperty, Project, ProjectIssueType, Workspace
+from plane.db.models import IssueType, IssueTypeKind, IssueTypeProperty, Project, ProjectIssueType, Workspace
+from plane.utils.content_validator import validate_html_content
 from plane.utils.issue_type_property import clean_property_list
-from plane.utils.project_issue_types import issue_type_in_use
+from plane.utils.project_issue_types import (
+    SYSTEM_MANAGED_TYPE_CHANGE_PROJECTS,
+    SYSTEM_MANAGED_TYPE_DEACTIVATE,
+    is_system_managed_type,
+    issue_type_in_use,
+    refuse_system_managed_type,
+)
 
 
 class IssueTypePropertySerializer(BaseSerializer):
@@ -26,13 +33,17 @@ class IssueTypePropertySerializer(BaseSerializer):
             "options",
             "select_mode",
             "default_value",
+            "key",
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "sort_order", "created_at", "updated_at"]
+        # `key` is set by the feature that owns the property (procedure references), never by a client
+        read_only_fields = ["id", "sort_order", "key", "created_at", "updated_at"]
 
 
 LOGO_TEXT_MAX_LENGTH = 64
+# A description template is a short skeleton (headings, a list); a whole document does not belong in a type
+DESCRIPTION_TEMPLATE_MAX_LENGTH = 65536
 
 
 def _logo_text(value, field):
@@ -53,8 +64,10 @@ class IssueTypeSerializer(BaseSerializer):
             "id",
             "name",
             "description",
+            "description_template",
             "logo_props",
             "is_epic",
+            "kind",
             "is_default",
             "is_active",
             "level",
@@ -63,7 +76,8 @@ class IssueTypeSerializer(BaseSerializer):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "created_at", "updated_at", "properties"]
+        # The kind is set by code: only `is_epic` moves a type between the standard and the Epic kind
+        read_only_fields = ["id", "kind", "created_at", "updated_at", "properties"]
 
     def validate_logo_props(self, value):
         """Accept only the emoji or icon shape that the web logo renderer understands.
@@ -92,6 +106,20 @@ class IssueTypeSerializer(BaseSerializer):
         if not clean.get(primary):
             raise serializers.ValidationError(f"{in_use}.{primary} is required")
         return {"in_use": in_use, in_use: clean}
+
+    def validate_description_template(self, value):
+        """Sanitised like a work item description, since the create form copies it into one. Empty clears it."""
+
+        if value is None or not str(value).strip():
+            return None
+        if len(value) > DESCRIPTION_TEMPLATE_MAX_LENGTH:
+            raise serializers.ValidationError(
+                f"The description template must be at most {DESCRIPTION_TEMPLATE_MAX_LENGTH} characters"
+            )
+        is_valid, _error, sanitized = validate_html_content(value)
+        if not is_valid:
+            raise serializers.ValidationError("The description template is not valid HTML")
+        return sanitized if sanitized is not None else value
 
     def get_properties(self, instance):
         props = IssueTypeProperty.objects.filter(issue_type=instance, deleted_at__isnull=True).order_by(
@@ -172,12 +200,11 @@ class IssueTypeSerializer(BaseSerializer):
             if key not in seen_ids:
                 obj.delete()
 
-    def _sync_project_links(self, issue_type: IssueType, project_ids):
-        if project_ids is None:
-            return
-        slug = self.context.get("slug")
-        workspace = Workspace.objects.get(slug=slug)
-        valid_ids = set(
+    def _valid_project_ids(self, project_ids) -> set:
+        """The ids among `project_ids` of the workspace's projects that are neither archived nor deleted."""
+
+        workspace = Workspace.objects.get(slug=self.context.get("slug"))
+        return set(
             str(pid)
             for pid in Project.objects.filter(
                 workspace_id=workspace.id,
@@ -186,6 +213,29 @@ class IssueTypeSerializer(BaseSerializer):
                 deleted_at__isnull=True,
             ).values_list("id", flat=True)
         )
+
+    def _project_links_change(self, issue_type: IssueType, project_ids) -> bool:
+        """Whether `_sync_project_links` would link or unlink a project that is neither archived nor deleted."""
+
+        current = set(
+            str(pid)
+            for pid in ProjectIssueType.objects.filter(
+                issue_type=issue_type,
+                deleted_at__isnull=True,
+                project__archived_at__isnull=True,
+                project__deleted_at__isnull=True,
+            ).values_list("project_id", flat=True)
+        )
+        return self._valid_project_ids(project_ids) != current
+
+    def _sync_project_links(self, issue_type: IssueType, project_ids):
+        if project_ids is None:
+            return
+        if is_system_managed_type(issue_type):
+            # `validate` has refused any change already. The form sends back the list it got, so nothing is synced:
+            # that also keeps the links to archived projects, which the sync below would drop
+            return
+        valid_ids = self._valid_project_ids(project_ids)
         existing = {
             str(row.project_id): row
             for row in ProjectIssueType.objects.filter(issue_type=issue_type, deleted_at__isnull=True)
@@ -220,9 +270,22 @@ class IssueTypeSerializer(BaseSerializer):
 
     def validate(self, attrs):
         attrs = super().validate(attrs)
+        # `kind` is read-only, so a type made here is always `standard` or `epic`: a system-managed type comes only
+        # from `ensure_project_kind_type`. Such a type keeps its name, icon, description and properties editable;
+        # it cannot be switched off, and the projects that use it are left to the feature that owns it
+        if is_system_managed_type(self.instance):
+            if self.instance.is_active and attrs.get("is_active", True) is False:
+                refuse_system_managed_type(self.instance, SYSTEM_MANAGED_TYPE_DEACTIVATE)
+            project_ids = attrs.get("project_ids")
+            if project_ids is not None and self._project_links_change(self.instance, project_ids):
+                refuse_system_managed_type(self.instance, SYSTEM_MANAGED_TYPE_CHANGE_PROJECTS)
         # Work items that have a parent would silently become Epics (or Epics would stop being one), so the
         # flag is fixed as soon as a work item uses the type
         if self.instance is not None and "is_epic" in attrs and attrs["is_epic"] != self.instance.is_epic:
+            if self.instance.kind not in (IssueTypeKind.STANDARD, IssueTypeKind.EPIC):
+                raise serializers.ValidationError(
+                    {"is_epic": f"A work item type of the {self.instance.kind} kind cannot become an Epic type"}
+                )
             if issue_type_in_use(self.instance):
                 raise serializers.ValidationError(
                     {"is_epic": "Cannot be changed while work items use this work item type"}

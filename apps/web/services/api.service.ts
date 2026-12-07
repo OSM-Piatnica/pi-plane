@@ -9,6 +9,7 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios";
 import { create } from "axios";
 import { normalizeAPIRequestURL } from "@plane/services";
+import { announceIgnoredFilters } from "@/helpers/ignored-filters.helper";
 
 export abstract class APIService {
   protected baseURL: string;
@@ -39,7 +40,11 @@ export abstract class APIService {
     });
 
     this.axiosInstance.interceptors.response.use(
-      (response) => response,
+      (response) => {
+        // a list the server did not filter by every condition: let the layout tell the person
+        announceIgnoredFilters(response.headers);
+        return response;
+      },
       (error) => {
         if (error.response && error.response.status === 401) {
           const url = String(error.config?.url ?? "");
@@ -51,7 +56,10 @@ export abstract class APIService {
             // Na stronie wejściowej ("/") żądanie o bieżącego użytkownika też zwraca 401, więc przekierowanie
             // "/" na "/?next_path=/" przeładowywałoby stronę w nieskończoność. Odbijamy tylko z tras prywatnych.
             if (currentPath !== "/") {
-              window.location.replace(`/${currentPath ? `?next_path=${encodeURIComponent(currentPath)}` : ``}`);
+              // the query string goes along too: an invite link keeps its invitation id and token there
+              window.location.replace(
+                `/${currentPath ? `?next_path=${encodeURIComponent(currentPath + window.location.search)}` : ``}`
+              );
             }
           }
         }

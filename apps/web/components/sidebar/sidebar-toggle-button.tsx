@@ -11,6 +11,7 @@ import { useTranslation } from "@plane/i18n";
 // hooks
 import { useAppTheme } from "@/hooks/store/use-app-theme";
 import { isSidebarToggleVisible } from "@/components/desktop";
+import { LITE_TOUCH_SQUARE_BUTTONS_CLASS } from "@/helpers/lite-mobile";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Icon } from "@makeplane/propel/components/icon";
 
@@ -22,19 +23,21 @@ export const AppSidebarToggleButton = observer(function AppSidebarToggleButton()
 
   if (!isSidebarToggleVisible()) return null;
   return (
-    <IconButton
-      size="sm"
-      variant="ghost"
-      icon={<Icon icon={LeftSidePaneOutline} />}
-      aria-label={t(
-        sidebarCollapsed
-          ? "aria_labels.projects_sidebar.expand_sidebar"
-          : "aria_labels.projects_sidebar.collapse_sidebar"
-      )}
-      onClick={() => {
-        if (sidebarPeek) toggleSidebarPeek(false);
-        toggleSidebar();
-      }}
-    />
+    <span className={`contents ${LITE_TOUCH_SQUARE_BUTTONS_CLASS}`}>
+      <IconButton
+        size="sm"
+        variant="ghost"
+        icon={<Icon icon={LeftSidePaneOutline} />}
+        aria-label={t(
+          sidebarCollapsed
+            ? "aria_labels.projects_sidebar.expand_sidebar"
+            : "aria_labels.projects_sidebar.collapse_sidebar"
+        )}
+        onClick={() => {
+          if (sidebarPeek) toggleSidebarPeek(false);
+          toggleSidebar();
+        }}
+      />
+    </span>
   );
 });

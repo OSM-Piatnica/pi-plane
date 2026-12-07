@@ -185,5 +185,17 @@
     "message": "Messaggio:",
     "reply": "Risponda a questa e-mail per rispondere direttamente a {sender}.",
     "note": "Nota: questa e-mail è stata inviata a <span>{email}</span> perché lei è amministratore di questo spazio di lavoro."
+  },
+  "approval_updates": {
+    "title": "Approvazione",
+    "version_added": "<strong>{actor}</strong> ha aggiunto la versione {version} per l’approvazione.",
+    "step_unlocked": "Il Suo passaggio di approvazione <strong>{step}</strong> è ora disponibile (versione {version}).",
+    "step_approved": "<strong>{actor}</strong> ha approvato il passaggio <strong>{step}</strong> nella versione {version}.",
+    "corrections_requested": "<strong>{actor}</strong> ha richiesto correzioni alla versione {version}.",
+    "approved": "<strong>{actor}</strong> ha approvato la versione {version}: tutti i passaggi sono approvati.",
+    "escalated": "La scadenza del passaggio di approvazione <strong>{step}</strong> è trascorsa (versione {version}).",
+    "corrections_answered": "<strong>{actor}</strong> ha risposto alle correzioni della versione precedente ({answered} risposte): vedere la versione {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> ha ritirato la versione {version}.",
+    "delegated": "<strong>{actor}</strong> Le ha delegato il passaggio di approvazione <strong>{step}</strong>."
   }
 }

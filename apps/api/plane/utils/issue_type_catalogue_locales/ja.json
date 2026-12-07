@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "タスク",
+    "description": "実施すべき作業です。",
+    "template": "<h3>目標</h3><p></p><h3>完了の定義</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "バグ",
+    "description": "本来どおりに動作しないものです。",
+    "template": "<h3>期待される結果</h3><p></p><h3>実際の結果</h3><p></p>",
+    "properties": [
+      {
+        "title": "重大度",
+        "options": ["致命的", "重大", "軽微", "些細"]
+      },
+      {
+        "title": "環境",
+        "description": "発生場所：システム、バージョン、ブラウザー"
+      },
+      {
+        "title": "再現手順"
+      }
+    ]
+  },
+  "story": {
+    "name": "ストーリー",
+    "description": "ユーザーの立場から書かれた、ユーザーのニーズです。",
+    "template": "<p>…として、…のために、…したいです。</p><h3>受け入れ基準</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "変更要求",
+    "description": "合意済みまたは納品済みのものを変更する依頼です。",
+    "template": "<h3>変更案</h3><p></p><h3>検討した代替案</h3><p></p>",
+    "properties": [
+      {
+        "title": "理由",
+        "description": "変更が必要な理由"
+      },
+      {
+        "title": "影響",
+        "description": "変更の影響範囲：スコープ、スケジュール、コスト"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "マイルストーン",
+    "description": "スケジュール上の一時点です。開始日と終了日は同じ日で、期限がその締め切りです。",
+    "template": "<h3>この日までに満たすべきこと</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

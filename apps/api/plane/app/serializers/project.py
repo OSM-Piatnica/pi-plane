@@ -28,6 +28,14 @@ from plane.db.models import (
 from plane.utils.content_validator import (
     validate_html_content,
 )
+from plane.utils.procedure_references import (
+    NO_DEFAULT_TYPE_CODE,
+    NO_DEFAULT_TYPE_MESSAGE,
+    can_enable as can_enable_procedure_references,
+    clean_procedure_url,
+    clean_procedure_version,
+    ensure_procedure_reference_properties,
+)
 
 
 class ProjectSerializer(BaseSerializer):
@@ -78,7 +86,30 @@ class ProjectSerializer(BaseSerializer):
 
         return identifier
 
+    def validate_procedure_url(self, value):
+        try:
+            return clean_procedure_url(value)
+        except ValueError as exc:
+            raise serializers.ValidationError(str(exc))
+
+    def validate_procedure_version(self, value):
+        return clean_procedure_version(value)
+
+    def _turns_on_procedure_references(self, data) -> bool:
+        return data.get("is_procedure_reference_enabled") is True and not (
+            self.instance and self.instance.is_procedure_reference_enabled
+        )
+
     def validate(self, data):
+        # Procedure references put their properties on the default type, so a project needs one to turn them on
+        if self._turns_on_procedure_references(data):
+            project = self.instance
+            types_enabled = data.get("is_issue_type_enabled", project.is_issue_type_enabled if project else False)
+            if not (project and types_enabled and can_enable_procedure_references(project)):
+                raise serializers.ValidationError(
+                    {"is_procedure_reference_enabled": NO_DEFAULT_TYPE_MESSAGE, "error_code": NO_DEFAULT_TYPE_CODE}
+                )
+
         # project_lead / default_assignee must be active members of the workspace
         for field in ("project_lead", "default_assignee"):
             user = data.get(field)
@@ -112,6 +143,17 @@ class ProjectSerializer(BaseSerializer):
 
         ProjectIdentifier.objects.create(name=project.identifier, project=project, workspace_id=workspace_id)
 
+        return project
+
+    def update(self, instance, validated_data):
+        turning_on = self._turns_on_procedure_references(validated_data)
+        project = super().update(instance, validated_data)
+        if turning_on:
+            # The titles are stored in the language of the person who turns the feature on
+            # (plane.utils.procedure_references)
+            ensure_procedure_reference_properties(
+                project, language=self.context.get("language"), created_by_id=self.context.get("user_id")
+            )
         return project
 
 

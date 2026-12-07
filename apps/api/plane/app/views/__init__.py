@@ -67,6 +67,8 @@ from .workspace.favorite import (
 )
 from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.user_preference import WorkspaceUserPreferenceViewSet
+from .workspace.feature import WorkspaceFeatureEndpoint
+from .workspace.default_app import WorkspaceDefaultAppEndpoint
 
 from .workspace.member import (
     WorkSpaceMemberViewSet,
@@ -81,12 +83,27 @@ from .workspace.invite import (
 )
 from .workspace.label import WorkspaceLabelsEndpoint
 from .workspace.admin_message import WorkspaceAdminMessageEndpoint
+from .workspace.raci_notifications import WorkspaceRaciNotificationsEndpoint
 from .workspace.user_group import (
+    DepartmentListEndpoint,
+    DepartmentMembersEndpoint,
     UserGroupDetailEndpoint,
     UserGroupFilterableEndpoint,
     UserGroupListEndpoint,
     UserGroupMemberDetailEndpoint,
     UserGroupMembersEndpoint,
+)
+from .workspace.approval import WorkspaceApprovalListEndpoint
+from .workspace.focus import ProjectFocusEndpoint, WorkspaceFocusEndpoint
+from .workspace.initiative import (
+    InitiativeDetailEndpoint,
+    InitiativeEpicDetailEndpoint,
+    InitiativeEpicSearchEndpoint,
+    InitiativeEpicsEndpoint,
+    InitiativeListEndpoint,
+    InitiativeProjectDetailEndpoint,
+    InitiativeProjectsEndpoint,
+    InitiativeUpdatesEndpoint,
 )
 from .workspace.state import WorkspaceStatesEndpoint
 from .workspace.user import (
@@ -106,6 +123,7 @@ from .workspace.quick_link import QuickLinkViewSet
 from .workspace.sticky import WorkspaceStickyViewSet
 from .workspace.work_item_template import WorkspaceWorkItemTemplateViewSet
 from .workspace.issue_type import WorkspaceIssueTypeViewSet
+from .workspace.issue_type_catalogue import WorkspaceIssueTypeCatalogueEndpoint
 from .workspace.project_template import WorkspaceProjectTemplateViewSet
 from .workspace.project_issue_type_seed import WorkspaceProjectIssueTypeSeedEndpoint
 from .workspace.project_template_groups import WorkspaceProjectTemplateGroupsEndpoint
@@ -157,7 +175,45 @@ from .issue.base import (
 
 from .issue.activity import IssueActivityEndpoint
 from .issue.hierarchy import IssueDateRollupEndpoint
+from .issue.schedule import ProjectScheduleAnalysisEndpoint
+from .project.baseline import (
+    ProjectBaselineDetailEndpoint,
+    ProjectBaselinesEndpoint,
+    ProjectBaselineVarianceEndpoint,
+)
 from .issue.worklog import IssueWorkLogDetailEndpoint, IssueWorkLogsEndpoint
+from .issue.raci import IssueRaciEndpoint, IssueRaciNotificationPreviewEndpoint, ProjectRaciWarningsEndpoint
+from .issue.approval import (
+    ApprovalCorrectionsEndpoint,
+    ApprovalEndpoint,
+    ApprovalEventsEndpoint,
+    ApprovalStepApproveEndpoint,
+    ApprovalVersionEndpoint,
+    ApprovalWorkflowEndpoint,
+)
+from .issue.approval_delegation import (
+    ApprovalApproverSuggestionsEndpoint,
+    ApprovalStepDelegateEndpoint,
+    ApprovalStepDelegatesEndpoint,
+)
+from .issue.approval_reasons import ApprovalCorrectionAnswersEndpoint, ApprovalVersionWithdrawEndpoint
+from .document.base import (
+    DocumentAdoptEndpoint,
+    DocumentEndpoint,
+    DocumentThumbnailEndpoint,
+    DocumentUploadEndpoint,
+    DocumentUploadFinishEndpoint,
+    DocumentVersionDownloadEndpoint,
+    DocumentVersionEndpoint,
+)
+from .document.annotation import DocumentAnnotationEndpoint, DocumentAnnotationResolveEndpoint
+from .document.library import (
+    DocumentLibraryDefaultEndpoint,
+    DocumentLibraryEndpoint,
+    DocumentLibrarySiteEndpoint,
+    ProjectDocumentFolderEndpoint,
+    ProjectDocumentSettingsEndpoint,
+)
 
 from .issue.archive import IssueArchiveViewSet, BulkArchiveIssuesEndpoint
 
@@ -165,6 +221,13 @@ from .issue.attachment import (
     IssueAttachmentEndpoint,
     # V2
     IssueAttachmentV2Endpoint,
+)
+
+from .issue.document_attachment import (
+    IssueDocumentAttachmentBrowseEndpoint,
+    IssueDocumentAttachmentEndpoint,
+    IssueDocumentAttachmentLinkEndpoint,
+    IssueDocumentAttachmentTargetEndpoint,
 )
 
 from .issue.comment import IssueCommentViewSet, CommentReactionViewSet
@@ -183,7 +246,11 @@ from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
 
-from .issue.property_value import IssuePropertyValueEndpoint, ProjectIssueTypePropertiesEndpoint
+from .issue.property_value import (
+    IssuePropertyValueEndpoint,
+    ProjectIssueTypePropertiesEndpoint,
+    ProjectProcedureReferencesEndpoint,
+)
 
 from .module.base import (
     ModuleViewSet,
@@ -206,6 +273,16 @@ from .page.base import (
 )
 from .page.version import PageVersionEndpoint
 from .page.live import PageLiveAccessEndpoint
+from .page.wiki import (
+    WikiPageAccessEndpoint,
+    WikiPageArchiveEndpoint,
+    WikiPageDescriptionEndpoint,
+    WikiPageDetailEndpoint,
+    WikiPageListEndpoint,
+    WikiPageLockEndpoint,
+    WikiPageVersionEndpoint,
+    WikiProjectPagesEndpoint,
+)
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint

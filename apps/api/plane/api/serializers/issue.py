@@ -40,7 +40,13 @@ from plane.utils.content_validator import (
 )
 from plane.utils.project_groups import ASSIGNABLE_GROUP_MESSAGE, GroupNotInProjectError, assignable_group_ids
 from plane.utils.project_weekend_days import get_project_weekend_days
-from plane.utils.project_issue_types import issue_type_assignment_error
+from plane.utils.project_issue_types import issue_type_assignment_error, raise_issue_type_assignment_error
+from plane.utils.approval.hooks import (
+    after_work_item_created,
+    refuse_review_creation,
+    refuse_system_managed_state,
+)
+from plane.utils.milestone_dates import apply_milestone_dates
 from plane.utils.work_item_dates import apply_date_rules
 from plane.utils.work_item_hierarchy import WorkItemInvariantError, validate_work_item_parent
 
@@ -138,6 +144,10 @@ class IssueSerializer(BaseSerializer):
         # Markdown becomes description_html here, so the sanitizer below is the only gate either input passes
         data = resolve_markdown_input(data, html_field="description_html", markdown_field="description_markdown")
 
+        # A milestone is one day: its start follows its finish (or the other way round); the due date stays apart
+        apply_milestone_dates(
+            self.instance, data, data["type"] if "type" in data else getattr(self.instance, "type", None)
+        )
         # One shared rule for start/finish/due: duration (in the project's working days), the finish >= start
         # invariant and the one-time "first finish or due fills both" default. Due is never compared with start.
         self.date_notices = apply_date_rules(
@@ -226,6 +236,12 @@ class IssueSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("State is not valid please pass a valid state_id")
 
+        # Acceptance (C1): the engine owns the state of approval and review work items, and only the workflow of
+        # an acceptance makes review items
+        refuse_system_managed_state(self.instance, data.get("state"))
+        if self.instance is None and "type" in data:
+            refuse_review_creation(data.get("type"))
+
         # Check parent issue is from workspace as it can be cross workspace
         if (
             data.get("parent")
@@ -237,12 +253,16 @@ class IssueSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("Parent is not valid issue_id please pass a valid issue_id")
 
-        if data.get("type") is not None and self.context.get("project_id"):
+        # Checked whenever a type was sent, null included: clearing the type is a change of type as well
+        if "type" in data and self.context.get("project_id"):
             type_error = issue_type_assignment_error(
-                self.context.get("project_id"), data["type"], getattr(self.instance, "type", None)
+                self.context.get("project_id"),
+                data["type"],
+                getattr(self.instance, "type", None),
+                existing=self.instance is not None,
             )
             if type_error:
-                raise serializers.ValidationError({"type_id": type_error})
+                raise_issue_type_assignment_error(type_error, field="type_id")
 
         # Same parent rules as the app API; a type change alone is checked against the parent already set
         if self.context.get("project_id") and ("parent" in data or "type" in data):
@@ -293,26 +313,21 @@ class IssueSerializer(BaseSerializer):
         if self.instance is not None:
             from plane.utils.issue_timeline_relation_validation import validate_issue_update_payload
 
+            from crum import get_current_user
+
+            from plane.utils.issue_reschedule import RescheduleOffered, decide_for_issue_update
+
             timeline_error = validate_issue_update_payload(self.instance, data)
-            if timeline_error:
-                from crum import get_current_user
-
-                from plane.utils.issue_reschedule import (
-                    RescheduleOffered,
-                    is_shift_confirmed,
-                    plan_for_issue_update,
-                )
-
-                # Dates that only come too early for what depends on this work item can be fixed by moving
-                # those along, once the caller agrees (shift_dependents)
-                request = self.context.get("request")
-                actor = request.user if request else get_current_user()
-                plan = plan_for_issue_update(self.instance, data, actor, timeline_error)
-                if plan is None:
-                    raise serializers.ValidationError(timeline_error)
-                if not is_shift_confirmed(self.initial_data):
-                    raise RescheduleOffered(plan.payload(timeline_error))
-                self._reschedule_plan = plan
+            # Dates that only come too early for what depends on this work item can be fixed by moving those
+            # along, once the caller agrees (shift_dependents); sub-work items follow only on move_sub_items
+            request = self.context.get("request")
+            actor = request.user if request else get_current_user()
+            decision = decide_for_issue_update(self.instance, data, actor, timeline_error, self.initial_data)
+            if decision.refusal:
+                raise serializers.ValidationError(decision.refusal)
+            if decision.offer:
+                raise RescheduleOffered(decision.offer)
+            self._reschedule_plan = decision.plan
 
         return data
 
@@ -421,6 +436,10 @@ class IssueSerializer(BaseSerializer):
             except IntegrityError:
                 pass
 
+        # A new work item of kind approval gets its acceptance with one step (C1)
+        request = self.context.get("request")
+        after_work_item_created(issue, getattr(request, "user", None) if request else None)
+
         return issue
 
     def update(self, instance, validated_data):
@@ -506,6 +525,7 @@ class IssueSerializer(BaseSerializer):
                         pk__in=IssueAssignee.objects.filter(issue=instance).values_list("assignee_id", flat=True)
                     ),
                     many=True,
+                    context=self.context,
                 ).data
             else:
                 data["assignees"] = [
@@ -1099,7 +1119,9 @@ class IssueExpandSerializer(BaseSerializer):
     def get_assignees(self, obj):
         expand = self.context.get("expand", [])
         if "assignees" in expand:
-            return UserLiteSerializer([ia.assignee for ia in obj.issue_assignee.all()], many=True).data
+            return UserLiteSerializer(
+                [ia.assignee for ia in obj.issue_assignee.all()], many=True, context=self.context
+            ).data
         return [ia.assignee_id for ia in obj.issue_assignee.all()]
 
     class Meta:
