@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Meine Abteilung",
+    "departments_load_failed": "Die Abteilungen konnten nicht geladen werden.",
     "no_departments": "Der Arbeitsbereich hat noch keine Abteilungen.",
     "none": "Keine",
     "properties": {

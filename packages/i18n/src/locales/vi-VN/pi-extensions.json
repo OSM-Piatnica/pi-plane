@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Phòng ban của tôi",
+    "departments_load_failed": "Không thể tải các phòng ban.",
     "no_departments": "Không gian làm việc chưa có phòng ban nào.",
     "none": "Không có",
     "properties": {

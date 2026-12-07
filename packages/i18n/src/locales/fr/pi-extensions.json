@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Mon service",
+    "departments_load_failed": "Les services n’ont pas pu être chargés.",
     "no_departments": "L’espace de travail n’a pas encore de services.",
     "none": "Aucun",
     "properties": {

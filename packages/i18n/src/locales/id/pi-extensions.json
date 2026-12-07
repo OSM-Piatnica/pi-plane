@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Departemen saya",
+    "departments_load_failed": "Departemen tidak dapat dimuat.",
     "no_departments": "Ruang kerja belum memiliki departemen.",
     "none": "Tidak ada",
     "properties": {

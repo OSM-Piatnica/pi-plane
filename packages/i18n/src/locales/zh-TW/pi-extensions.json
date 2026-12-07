@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "我的部門",
+    "departments_load_failed": "無法載入部門。",
     "no_departments": "工作區還沒有部門。",
     "none": "無",
     "properties": {

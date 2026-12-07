@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Моят отдел",
+    "departments_load_failed": "Отделите не можаха да бъдат заредени.",
     "no_departments": "Работното пространство все още няма отдели.",
     "none": "Няма",
     "properties": {

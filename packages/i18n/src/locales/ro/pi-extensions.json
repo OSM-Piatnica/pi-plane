@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Departamentul meu",
+    "departments_load_failed": "Departamentele nu au putut fi încărcate.",
     "no_departments": "Spațiul de lucru nu are încă departamente.",
     "none": "Niciunul",
     "properties": {

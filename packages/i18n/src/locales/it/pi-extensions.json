@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Il mio reparto",
+    "departments_load_failed": "Non è stato possibile caricare i reparti.",
     "no_departments": "L’area di lavoro non ha ancora reparti.",
     "none": "Nessuno",
     "properties": {

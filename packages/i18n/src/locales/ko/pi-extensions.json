@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "내 부서",
+    "departments_load_failed": "부서를 불러오지 못했습니다.",
     "no_departments": "워크스페이스에 아직 부서가 없습니다.",
     "none": "없음",
     "properties": {

@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "自分の部署",
+    "departments_load_failed": "部署を読み込めませんでした。",
     "no_departments": "ワークスペースにはまだ部署がありません。",
     "none": "なし",
     "properties": {
