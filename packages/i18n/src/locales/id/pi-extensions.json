@@ -9,16 +9,27 @@
       "default_app": "Aplikasi default",
       "default_app_description": "Aplikasi yang terbuka saat Anda masuk ke ruang kerja ini.",
       "heading": "Aplikasi",
-      "last_used_app": "Aplikasi yang terakhir digunakan"
+      "last_used_app": "Aplikasi yang terakhir digunakan",
+      "workspace_default": "Default ruang kerja: {app}"
     },
     "switch_to": {
       "projects": "Beralih ke Proyek",
       "initiatives": "Beralih ke Inisiatif",
-      "lite": "Beralih ke Tugas saya"
+      "lite": "Beralih ke Tugas saya",
+      "wiki": "Beralih ke Wiki",
+      "approvals": "Beralih ke Akseptasi"
     },
     "apps": {
       "initiatives": "Inisiatif",
-      "lite": "Tugas saya"
+      "lite": "Tugas saya",
+      "wiki": "Wiki",
+      "approvals": "Akseptasi"
+    },
+    "open_projects": "Buka Proyek",
+    "hint": {
+      "title": "Aplikasi Anda ada di sebelah kiri",
+      "description": "Bilah di sebelah kiri berpindah antar aplikasi ruang kerja ini: {apps}. Tekan G, lalu angka, untuk melompat ke salah satunya.",
+      "dismiss": "Mengerti"
     }
   },
   "approve": "Setujui",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "Tugas saya",
         "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Halaman milik ruang kerja, dengan susunan bertingkat, di samping halaman proyek yang Anda ikuti."
+      },
+      "approvals": {
+        "title": "Akseptasi",
+        "description": "Aplikasi dengan semua akseptasi di satu tempat: kartu, daftar, dan papan per tahap, serta halaman layar penuh untuk meninjau berkas."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Sebagian tanggal diambil dari baris di bawah",
       "expand": "Bentangkan {name}",
       "collapse": "Ciutkan {name}"
+    },
+    "metric": {
+      "title": "Metrik target",
+      "add": "Tambahkan metrik target",
+      "edit": "Ubah",
+      "remove": "Hapus metrik",
+      "name": "Nama metrik",
+      "name_placeholder": "Contoh: pendapatan dari kemasan baru",
+      "unit": "Satuan",
+      "start": "Nilai awal",
+      "target": "Nilai target",
+      "current": "Nilai saat ini",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "invalid_number": "Masukkan angka saja. Titik atau koma menandai desimal.",
+      "name_required": "Metrik yang memiliki nilai harus memiliki nama.",
+      "no_figure": "Masukkan nilai awal, target, dan saat ini untuk melihat kemajuan.",
+      "reached": "Target tercapai",
+      "goes_down": "Target berada di bawah nilai awal: nilai harus turun.",
+      "percent": "{percentage}% menuju target",
+      "range": "Dari {start} ke {target}",
+      "empty": "Belum ada metrik target. Tambahkan untuk memantau angka seperti pendapatan di samping kemajuan pekerjaan.",
+      "list_tooltip": "{name}: {percentage}% menuju target",
+      "update_value": "Nilai baru {name}"
+    },
+    "roadmap_empty": {
+      "title": "Belum ada apa pun di peta jalan",
+      "description": "Peta jalan menampilkan sasaran dan inisiatif pada lini masa. Buat satu dengan tanggal untuk melihatnya di sini."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Departemen saya",
+    "departments_load_failed": "Departemen tidak dapat dimuat.",
     "no_departments": "Ruang kerja belum memiliki departemen.",
     "none": "Tidak ada",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "Menampilkan {shown} pertama.",
       "empty": {
         "title": "Belum ada apa pun untuk Anda",
-        "description": "Item kerja terbuka yang ditugaskan kepada Anda muncul di sini."
+        "description": "Belum ada yang ditugaskan kepada Anda. Item kerja yang ditugaskan kepada Anda muncul di sini; yang lainnya ada di Proyek."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Selesai"
       },
       "empty_column": "Tidak ada apa pun",
+      "show_more": "Tampilkan {count} lagi",
+      "show_fewer": "Tampilkan lebih sedikit",
       "done_hint": "{count, plural, one {Selesai dalam # hari terakhir} other {Selesai dalam # hari terakhir}}",
       "truncated": "Menampilkan {shown} item kerja pertama.",
       "move_to": "Pindahkan ke {column}",
       "no_state": "Proyek ini tidak memiliki status untuk \"{column}\".",
-      "move_error": "Item kerja tidak dapat dipindahkan."
+      "move_error": "Item kerja tidak dapat dipindahkan.",
+      "empty": {
+        "title": "Papan Anda kosong",
+        "description": "Papan mengelompokkan item kerja yang ditugaskan kepada Anda ke dalam Akan dikerjakan, Sedang dikerjakan, dan Selesai. Temukan pekerjaan untuk diambil di Proyek."
+      }
     },
     "quick_add": {
       "title": "Tambah cepat",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Dua minggu ke depan",
       "day_label": "{date}: {count, plural, one {# item kerja jatuh tempo} other {# item kerja jatuh tempo}}"
+    },
+    "detail": {
+      "open_in_projects": "Buka di Proyek",
+      "unavailable_title": "Item kerja ini tidak tersedia",
+      "unavailable_description": "Item ini tidak ada, atau Anda tidak boleh melihatnya.",
+      "assign_to_me": "Tugaskan ke saya",
+      "checklist_progress": "{done} dari {total} selesai",
+      "approval_note": "Item kerja ini adalah penerimaan. Versi, langkah, dan riwayatnya ada di aplikasi Proyek.",
+      "review": {
+        "title": "Keputusan tinjauan",
+        "status": {
+          "locked": "Menunggu langkah sebelumnya",
+          "paused": "Dijeda: perbaikan diminta",
+          "available": "Siap untuk diputuskan",
+          "approved": "Disetujui"
+        },
+        "approver": "Penyetuju: {name}",
+        "acceptance": "Bagian dari penerimaan",
+        "decided": "Disetujui oleh {name} pada {date}",
+        "request_corrections": "Minta perbaikan",
+        "comment_label": "Apa yang perlu diperbaiki? (wajib)",
+        "approved_toast": "Disetujui.",
+        "corrections_toast": "Perbaikan diminta.",
+        "error": "Keputusan tidak dapat disimpan.",
+        "load_error": "Penerimaan tidak dapat dimuat."
+      },
+      "back": "Kembali ke Tugas saya"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikasi yang terbuka saat orang masuk ke ruang kerja dan belum memilih aplikasi default sendiri.",
+    "none": "Tanpa default",
+    "roles": {
+      "admin": "Admin",
+      "guest": "Tamu",
+      "member": "Anggota"
+    },
+    "title": "Aplikasi default per peran"
   },
   "approval": {
     "title": "Akseptasi",
@@ -1286,7 +1377,8 @@
       "approved": "Disetujui",
       "corrections": "Perbaikan diminta",
       "in_approval": "Dalam persetujuan",
-      "older": "Versi lama"
+      "older": "Versi lama",
+      "withdrawn": "Ditarik"
     },
     "status": {
       "preparation": "Persiapan",
@@ -1370,7 +1462,9 @@
         "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
         "missing_dependency": "Langkah menunggu langkah yang tidak ada.",
         "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah."
-      }
+      },
+      "suggestions_title": "Saran (RACI):",
+      "suggestion_aria": "Pilih {name} sebagai penyetuju"
     },
     "history": {
       "load_error": "Riwayat tidak dapat dimuat.",
@@ -1381,7 +1475,11 @@
       "approved": "Versi {number} telah disetujui.",
       "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
       "workflow_changed": "{actor} mengubah alur kerja.",
-      "approvals_reset": "Persetujuan versi {number} telah direset."
+      "approvals_reset": "Persetujuan versi {number} telah direset.",
+      "escalated": "Langkah {step}: tenggat lewat, dieskalasi.",
+      "version_withdrawn": "{actor} menarik versi {number}.",
+      "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}.",
+      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
     },
     "toasts": {
       "approved": "Disetujui.",
@@ -1392,7 +1490,13 @@
       "version_failed": "Berkas berhasil diunggah, tetapi tidak dapat dikirim untuk persetujuan.",
       "workflow_saved": "Alur kerja disimpan.",
       "workflow_saved_reset": "Alur kerja disimpan. Persetujuan versi {number} telah direset.",
-      "workflow_failed": "Alur kerja tidak dapat disimpan."
+      "workflow_failed": "Alur kerja tidak dapat disimpan.",
+      "withdrawn": "Versi ditarik.",
+      "withdraw_failed": "Versi tidak dapat ditarik.",
+      "answers_saved": "Jawaban terkirim.",
+      "answers_failed": "Jawaban tidak dapat dikirim.",
+      "delegated": "Langkah didelegasikan.",
+      "delegate_failed": "Langkah tidak dapat didelegasikan."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} disetujui",
@@ -1437,7 +1541,45 @@
       "not_configured": "Penyimpanan dokumen tidak tersedia.",
       "throttled": "Penyimpanan sedang sibuk. Coba lagi sebentar lagi.",
       "upload_unsupported": "Penyimpanan ini tidak dapat menerima unggahan dari peramban.",
-      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan."
+      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan.",
+      "version_decided": "Seseorang sudah memutuskan versi ini sehingga tidak dapat ditarik.",
+      "request_not_current": "Jawaban diberikan pada versi yang mengikuti versi yang diperbaiki.",
+      "explanation_required": "Jelaskan mengapa butir ini dibiarkan apa adanya.",
+      "answer_too_long": "Jawaban terlalu panjang.",
+      "delegate_not_allowed": "Hanya penyetuju langkah ini, pemilik penerimaan, atau admin proyek yang dapat mendelegasikannya.",
+      "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
+      "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
+      "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
+      "same_approver": "Orang ini sudah menyetujui langkah tersebut."
+    },
+    "withdraw": {
+      "action": "Tarik",
+      "title": "Tarik versi {number}?",
+      "description": "Versi tetap ada di riwayat sebagai versi yang ditarik dan persetujuan kembali ke versi sebelumnya. Penyetuju yang sudah diminta akan diberi tahu.",
+      "confirm": "Tarik versi"
+    },
+    "reasons": {
+      "title": "Perbaikan untuk versi {number}",
+      "reason": "Alasan",
+      "remark": "Catatan, halaman {page}",
+      "fixed": "Diperbaiki",
+      "explained": "Dijelaskan",
+      "waiting": "Belum ada jawaban",
+      "answer": "Jawab perbaikan",
+      "dialog_title": "Jawab perbaikan",
+      "dialog_description": "Untuk setiap butir, nyatakan bahwa butir itu sudah diperbaiki di versi ini atau jelaskan mengapa dibiarkan apa adanya. Penyetuju melihat jawaban Anda di samping versi.",
+      "text_placeholder": "Catatan singkat",
+      "save": "Kirim jawaban"
+    },
+    "delegate": {
+      "action": "Delegasikan",
+      "action_aria": "Delegasikan langkah {name}",
+      "title": "Delegasikan langkah",
+      "description": "Serahkan {step} kepada seseorang dari departemen yang sama dengan {approver}. Keputusan yang sudah diberikan tetap pada orang yang memberikannya.",
+      "label": "Penyetuju baru",
+      "placeholder": "Pilih seseorang",
+      "none": "Tidak ada orang yang dapat menerima langkah ini. Langkah dapat diserahkan kepada orang di departemen penyetuju; admin proyek dapat memilih siapa pun di proyek.",
+      "submit": "Delegasikan"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Mengunggah… {percent}%",
     "checking": "Memeriksa berkas… {percent}%",
     "finishing": "Menyelesaikan…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Menunggu persetujuan saya",
+      "owned": "Milik saya",
+      "all": "Semua"
+    },
+    "views": {
+      "label": "Tampilan",
+      "cards": "Kartu",
+      "board": "Papan",
+      "list": "Daftar"
+    },
+    "stages": {
+      "preparation": "Persiapan",
+      "in_approval": "Dalam persetujuan",
+      "corrections_requested": "Perbaikan diminta",
+      "approved": "Disetujui"
+    },
+    "table": {
+      "name": "Item kerja",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah",
+      "due_date": "Tenggat",
+      "owner": "Pemilik"
+    },
+    "csv": {
+      "key": "Kunci",
+      "name": "Nama",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah disetujui",
+      "due_date": "Tenggat",
+      "owner": "Pemilik",
+      "approvers_now": "Menunggu"
+    },
+    "search_label": "Cari akseptasi",
+    "search_placeholder": "Cari berdasarkan nama atau kunci",
+    "refresh": "Segarkan",
+    "load_error": "Akseptasi tidak dapat dimuat.",
+    "load_more": "Muat lebih banyak",
+    "shown": "Menampilkan {shown} dari {total}",
+    "board_partial": "Papan menampilkan akseptasi yang sudah dimuat. Muat lebih banyak untuk melihat sisanya.",
+    "card": {
+      "version": "Versi {number}",
+      "no_version": "Belum ada versi",
+      "steps": "{approved} / {total} langkah disetujui",
+      "waiting_for_you": "Menunggu Anda",
+      "no_owner": "Tanpa pemilik",
+      "no_due_date": "Tanpa tenggat"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Hapus filter",
+      "stage": "Tahap",
+      "all_stages": "Semua tahap",
+      "project": "Proyek",
+      "all_projects": "Semua proyek",
+      "owner": "Pemilik",
+      "approver": "Penyetuju",
+      "anyone": "Siapa saja",
+      "due_from": "Tenggat dari",
+      "due_to": "Tenggat sampai",
+      "overdue": "Hanya yang terlambat",
+      "sort": "Urutkan berdasarkan",
+      "order": {
+        "due": "Tenggat",
+        "-updated": "Baru diperbarui",
+        "name": "Nama"
+      }
+    },
+    "empty": {
+      "title_waiting": "Tidak ada yang menunggu persetujuan Anda",
+      "description_waiting": "Akseptasi yang memerlukan keputusan Anda muncul di sini.",
+      "title_owned": "Anda tidak memiliki akseptasi",
+      "description_owned": "Akseptasi dari item kerja milik Anda muncul di sini.",
+      "title_all": "Belum ada akseptasi",
+      "description_all": "Akseptasi muncul di sini setelah berkas dikirim untuk akseptasi di item kerja.",
+      "filtered_title": "Tidak ada akseptasi yang cocok",
+      "filtered_description": "Ubah atau hapus filter untuk melihat lebih banyak."
+    },
+    "export": {
+      "button": "Ekspor CSV",
+      "title": "Ekspor tidak lengkap",
+      "capped": "Berkas hanya berisi {limit} akseptasi pertama.",
+      "failed": "Ekspor gagal. Coba lagi."
+    },
+    "detail": {
+      "title": "Akseptasi",
+      "back": "Kembali ke akseptasi",
+      "viewer": "Penampil berkas",
+      "no_version": "Akseptasi ini belum memiliki versi.",
+      "unavailable_title": "Akseptasi tidak tersedia",
+      "unavailable_description": "Akseptasi tidak dapat dimuat."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Halaman baru",
+    "new_subpage": "Subhalaman baru",
+    "workspace_pages": "Halaman ruang kerja",
+    "project_pages": "Halaman proyek",
+    "share_with_workspace": "Bagikan ke ruang kerja",
+    "archived": "Halaman terarsip",
+    "expand": "Perluas {name}",
+    "collapse": "Ciutkan {name}",
+    "move": "Pindahkan",
+    "move_description": "Pilih halaman tempat halaman ini akan diletakkan.",
+    "move_to_top": "Tingkat teratas",
+    "empty_title": "Belum ada halaman",
+    "empty_description": "Halaman ruang kerja milik seluruh ruang kerja, bukan milik proyek. Buat yang pertama.",
+    "home_description": "Pilih halaman di bilah samping atau buat yang baru.",
+    "projects_empty": "Tidak ada halaman proyek yang dapat Anda buka.",
+    "more_pages": "Ada halaman lain di proyek ini: buka proyek untuk melihat semuanya.",
+    "archived_empty": "Tidak ada halaman terarsip.",
+    "create_failed": "Halaman tidak dapat dibuat.",
+    "move_failed": "Halaman tidak dapat dipindahkan. Halaman tidak dapat berada di bawah dirinya sendiri atau subhalamannya, dan kedalaman susunan dibatasi.",
+    "moved": "Halaman dipindahkan."
+  },
+  "sharepoint_attachments": {
+    "upload": "Unggah ke SharePoint",
+    "link": "Tautkan file SharePoint",
+    "link_title": "Tautkan file dari SharePoint",
+    "link_description": "Pilih file dari pustaka \"{library}\" atau tempel alamatnya. File tidak disalin, tetap berada di SharePoint.",
+    "browse_tab": "Telusuri",
+    "url_tab": "Tempel alamat",
+    "folder": "folder",
+    "not_linkable": "tidak dapat dilampirkan",
+    "link_action": "Tautkan",
+    "loading": "Memuat…",
+    "empty_folder": "Folder ini kosong.",
+    "load_error": "Folder tidak dapat dibaca.",
+    "link_error": "File tidak dapat ditautkan.",
+    "url_label": "Alamat file di SharePoint",
+    "url_hint": "Salin alamat dari browser saat file dibuka di SharePoint. Tautan berbagi tidak berfungsi.",
+    "url_invalid": "Ini tidak terlihat seperti alamat SharePoint.",
+    "uploaded_title": "File diunggah",
+    "uploaded_message": "File berada di SharePoint dan dilampirkan ke item kerja ini.",
+    "linked_title": "File ditautkan",
+    "linked_message": "File SharePoint dilampirkan ke item kerja ini. File tidak disalin.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "File ini disimpan di SharePoint.",
+    "checksum_mismatch": "File yang tersimpan tidak lagi sesuai dengan yang diunggah.",
+    "open_in_sharepoint": "Buka di SharePoint",
+    "take_over_changes": "Ambil perubahan dari SharePoint",
+    "updated_title": "Lampiran diperbarui",
+    "updated_message": "Lampiran kini menampilkan file terbaru (versi {number}).",
+    "no_changes_title": "Tidak ada perubahan",
+    "no_changes_message": "File tidak berubah sejak versi yang ditampilkan.",
+    "update_error": "Perubahan tidak dapat diambil.",
+    "errors": {
+      "sharepoint_unavailable": "File SharePoint tidak dapat dilampirkan di proyek ini. SharePoint belum disiapkan, atau proyek tidak memiliki pustaka SharePoint.",
+      "invalid_path": "File SharePoint tidak dapat ditautkan dari jalur ini.",
+      "invalid_url": "Tempel alamat file seperti yang ditampilkan SharePoint di browser.",
+      "outside_library": "Alamat ini tidak berada di pustaka SharePoint proyek ini.",
+      "url_unavailable": "Pustaka ini tidak memiliki alamat, sehingga file tidak dapat ditemukan berdasarkan alamatnya. Pilih dari daftar.",
+      "sharing_link": "Ini adalah tautan berbagi. Buka file di SharePoint dan salin alamat dari browser, atau pilih file dari daftar.",
+      "not_a_file": "Ini adalah folder, bukan file.",
+      "file_missing": "SharePoint tidak lagi memiliki file ini.",
+      "already_attached": "File ini sudah dilampirkan ke item kerja ini.",
+      "checksum_mismatch": "File tersimpan dari versi ini tidak sesuai dengan yang diunggah.",
+      "document_missing": "Dokumen dari lampiran ini sudah tidak ada."
+    }
   }
 }

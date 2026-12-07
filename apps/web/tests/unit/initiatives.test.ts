@@ -13,7 +13,12 @@ import {
   canDeleteInitiative,
   canLinkInProject,
   getInitiativeErrorMessage,
+  formatMetricValue,
   getInitiativeProgressPercentage,
+  getMetricPercentage,
+  hasMetricProgress,
+  metricValueToInput,
+  parseMetricInput,
 } from "@/helpers/initiatives";
 import { InitiativeStore } from "@/store/initiative.store";
 
@@ -51,6 +56,12 @@ const make = (id: string, overrides: Partial<TInitiative> = {}): TInitiative => 
   logo_props: {},
   color: "",
   sort_order: 1,
+  metric_name: "",
+  metric_unit: "",
+  metric_start: null,
+  metric_target: null,
+  metric_current: null,
+  metric_progress: null,
   created_at: "2026-11-01T00:00:00Z",
   updated_at: "2026-11-01T00:00:00Z",
   created_by: "creator",
@@ -278,5 +289,72 @@ describe("InitiativeStore", () => {
 
     expect(store.updatesMap.a.map((update) => update.id)).toEqual(["u2", "u1"]);
     expect(store.getInitiativeById("a")?.health).toBe("at_risk");
+  });
+
+  it("fetches the initiative again after an update that carried a metric value, and not otherwise", async () => {
+    const api = service();
+    api.list.mockResolvedValue([make("a", { metric_name: "Revenue" })]);
+    api.retrieve.mockResolvedValue(
+      make("a", {
+        metric_name: "Revenue",
+        metric_current: 120,
+        metric_progress: { percent: 20, reached: false, direction: "up" },
+      })
+    );
+    api.createUpdate.mockResolvedValueOnce({ id: "u1", health: "on_track", metric_value: null } as TInitiativeUpdate);
+    api.createUpdate.mockResolvedValueOnce({ id: "u2", health: "on_track", metric_value: 120 } as TInitiativeUpdate);
+    const store = new InitiativeStore(api);
+    await store.fetchInitiatives("acme");
+
+    await store.createUpdate("acme", "a", { health: "on_track", text: "" });
+    expect(api.retrieve).not.toHaveBeenCalled();
+    await store.createUpdate("acme", "a", { health: "on_track", text: "", metric_value: 120 });
+
+    expect(api.retrieve).toHaveBeenCalledTimes(1);
+    expect(store.getInitiativeById("a")?.metric_progress?.percent).toBe(20);
+  });
+});
+
+const progressOf = (percent: number) => ({ percent, reached: false, direction: "up" as const });
+
+describe("target metric helpers", () => {
+  it("reads decimals with a point or a comma and ignores spaces", () => {
+    expect(parseMetricInput("12.5")).toEqual({ valid: true, value: 12.5 });
+    expect(parseMetricInput("1 234,5")).toEqual({ valid: true, value: 1234.5 });
+    expect(parseMetricInput("-3")).toEqual({ valid: true, value: -3 });
+    expect(parseMetricInput(".5")).toEqual({ valid: true, value: 0.5 });
+  });
+
+  it("treats empty text as an empty value, and zero as a value", () => {
+    expect(parseMetricInput("")).toEqual({ valid: true, value: null });
+    expect(parseMetricInput("   ")).toEqual({ valid: true, value: null });
+    expect(parseMetricInput("0")).toEqual({ valid: true, value: 0 });
+  });
+
+  it("refuses what is not a number or does not fit", () => {
+    expect(parseMetricInput("abc")).toEqual({ valid: false });
+    expect(parseMetricInput("1.2.3")).toEqual({ valid: false });
+    expect(parseMetricInput("1e5")).toEqual({ valid: false });
+    expect(parseMetricInput("100000000000000")).toEqual({ valid: false });
+  });
+
+  it("puts a value back into an input without grouping", () => {
+    expect(metricValueToInput(1234.5)).toBe("1234.5");
+    expect(metricValueToInput(0)).toBe("0");
+    expect(metricValueToInput(null)).toBe("");
+  });
+
+  it("formats a value with its unit and a dash while it is empty", () => {
+    expect(formatMetricValue(1234.5, "PLN", "en")).toBe("1,234.5 PLN");
+    expect(formatMetricValue(0.25, "", "en")).toBe("0.25");
+    expect(formatMetricValue(null, "PLN", "en")).toBe("-");
+  });
+
+  it("takes the percentage from the API and rounds it down", () => {
+    expect(getMetricPercentage({ metric_progress: progressOf(33.3) })).toBe(33);
+    expect(getMetricPercentage({ metric_progress: null })).toBeUndefined();
+    expect(hasMetricProgress({ metric_name: "Revenue", metric_progress: progressOf(0) })).toBe(true);
+    expect(hasMetricProgress({ metric_name: "Revenue", metric_progress: null })).toBe(false);
+    expect(hasMetricProgress({ metric_name: "", metric_progress: null })).toBe(false);
   });
 });

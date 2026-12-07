@@ -17,6 +17,8 @@ import { DocumentThumbnail, isPreviewable } from "@/components/document-viewer";
 import type { TDocumentSource } from "@/components/document-viewer";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
+// local imports
+import { WithdrawVersionControl } from "./withdraw-version-control";
 
 /** Only the newest versions show a thumbnail: each one reads the whole file to draw its first page. */
 export const THUMBNAIL_VERSION_LIMIT = 6;
@@ -26,6 +28,7 @@ const STATE_BADGE: Record<TApprovalVersionRowState, BadgeVariant> = {
   corrections: "danger",
   in_approval: "info",
   older: "neutral",
+  withdrawn: "warning",
 };
 
 type TProps = {
@@ -36,11 +39,14 @@ type TProps = {
   getSource: (row: TApprovalVersionRow) => TDocumentSource | undefined;
   onSelect: (number: number) => void;
   onOpen: (number: number) => void;
+  /** The version the person may withdraw now (the latest, while nobody has decided on it), if any (C8b). */
+  withdrawableNumber?: number;
+  onWithdraw?: (number: number) => Promise<void>;
 };
 
 /** The versions of an acceptance, newest first: thumbnail, author, date, and how far its approval went. */
 export const AcceptanceVersionList = observer(function AcceptanceVersionList(props: TProps) {
-  const { rows, selectedNumber, getSource, onSelect, onOpen } = props;
+  const { rows, selectedNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
   const { t } = useTranslation();
   const { getUserDetails } = useMember();
 
@@ -89,7 +95,7 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
                 stretch="auto"
                 label={t("approval.show_steps")}
                 aria-pressed={selected}
-                disabled={selected}
+                disabled={selected || row.state === "withdrawn"}
                 onClick={() => onSelect(row.number)}
               />
               <Button
@@ -100,6 +106,9 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
                 disabled={!source}
                 onClick={() => onOpen(row.number)}
               />
+              {onWithdraw && row.number === withdrawableNumber && (
+                <WithdrawVersionControl number={row.number} onWithdraw={onWithdraw} />
+              )}
             </div>
           </li>
         );

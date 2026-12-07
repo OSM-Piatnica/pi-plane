@@ -9,16 +9,27 @@
       "default_app": "Default app",
       "default_app_description": "The app that opens when you enter this workspace.",
       "heading": "Apps",
-      "last_used_app": "Last used app"
+      "last_used_app": "Last used app",
+      "workspace_default": "Workspace default: {app}"
     },
     "switch_to": {
       "projects": "Switch to Projects",
       "initiatives": "Switch to Initiatives",
-      "lite": "Switch to My tasks"
+      "lite": "Switch to My tasks",
+      "wiki": "Switch to Wiki",
+      "approvals": "Switch to Approvals"
     },
     "apps": {
       "initiatives": "Initiatives",
-      "lite": "My tasks"
+      "lite": "My tasks",
+      "wiki": "Wiki",
+      "approvals": "Approvals"
+    },
+    "open_projects": "Open Projects",
+    "hint": {
+      "title": "Your apps are on the left",
+      "description": "The bar on the left switches between the apps of this workspace: {apps}. Press G, then a number, to jump to one.",
+      "dismiss": "Got it"
     }
   },
   "approve": "Approve",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "My tasks",
         "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pages that belong to the workspace, with nesting, next to the pages of the projects you are in."
+      },
+      "approvals": {
+        "title": "Approvals",
+        "description": "An app with every acceptance in one place: cards, a list and a board by stage, and a full-screen page to review a file."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Some dates come from the rows below",
       "expand": "Expand {name}",
       "collapse": "Collapse {name}"
+    },
+    "metric": {
+      "title": "Target metric",
+      "add": "Add target metric",
+      "edit": "Edit",
+      "remove": "Remove metric",
+      "name": "Metric name",
+      "name_placeholder": "For example: revenue from new packaging",
+      "unit": "Unit",
+      "start": "Start value",
+      "target": "Target value",
+      "current": "Current value",
+      "save": "Save",
+      "cancel": "Cancel",
+      "invalid_number": "Enter numbers only. A point or a comma marks the decimals.",
+      "name_required": "A metric with values needs a name.",
+      "no_figure": "Enter the start, target and current values to see progress.",
+      "reached": "Target reached",
+      "goes_down": "The target is below the start: the value should go down.",
+      "percent": "{percentage}% of the way to the target",
+      "range": "From {start} to {target}",
+      "empty": "No target metric. Add one to follow a figure such as revenue next to the work progress.",
+      "list_tooltip": "{name}: {percentage}% of the way to the target",
+      "update_value": "New value of {name}"
+    },
+    "roadmap_empty": {
+      "title": "Nothing on the roadmap yet",
+      "description": "The roadmap draws goals and initiatives on a timeline. Create one with dates to see it here."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "My department",
+    "departments_load_failed": "The departments could not be loaded.",
     "no_departments": "The workspace has no departments yet.",
     "none": "None",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "Showing the first {shown}.",
       "empty": {
         "title": "Nothing for you right now",
-        "description": "Open work items assigned to you appear here."
+        "description": "Nothing is assigned to you yet. Work items assigned to you appear here; everything else is in Projects."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Done"
       },
       "empty_column": "Nothing here",
+      "show_more": "Show {count} more",
+      "show_fewer": "Show fewer",
       "done_hint": "{count, plural, one {Completed in the last # day} other {Completed in the last # days}}",
       "truncated": "Showing the first {shown} work items.",
       "move_to": "Move to {column}",
       "no_state": "This project has no state for “{column}”.",
-      "move_error": "The work item could not be moved."
+      "move_error": "The work item could not be moved.",
+      "empty": {
+        "title": "Your board is empty",
+        "description": "The board sorts the work items assigned to you into To do, In progress and Done. Find work to take on in Projects."
+      }
     },
     "quick_add": {
       "title": "Quick add",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Next two weeks",
       "day_label": "{date}: {count, plural, one {# work item due} other {# work items due}}"
+    },
+    "detail": {
+      "open_in_projects": "Open in Projects",
+      "unavailable_title": "This work item is not available",
+      "unavailable_description": "It does not exist, or you may not see it.",
+      "assign_to_me": "Assign to me",
+      "checklist_progress": "{done} of {total} done",
+      "approval_note": "This work item is an acceptance. Its versions, steps and history are in the Projects app.",
+      "review": {
+        "title": "Review decision",
+        "status": {
+          "locked": "Waiting for earlier steps",
+          "paused": "Paused: corrections requested",
+          "available": "Ready for a decision",
+          "approved": "Approved"
+        },
+        "approver": "Approver: {name}",
+        "acceptance": "Part of acceptance",
+        "decided": "Approved by {name} on {date}",
+        "request_corrections": "Request corrections",
+        "comment_label": "What has to be corrected? (required)",
+        "approved_toast": "Approved.",
+        "corrections_toast": "Corrections requested.",
+        "error": "The decision could not be saved.",
+        "load_error": "The acceptance could not be loaded."
+      },
+      "back": "Back to My tasks"
     }
+  },
+  "workspace_default_apps": {
+    "description": "The app people land in when they enter the workspace and have not chosen a default app of their own.",
+    "none": "No default",
+    "roles": {
+      "admin": "Admins",
+      "guest": "Guests",
+      "member": "Members"
+    },
+    "title": "Default app per role"
   },
   "approval": {
     "title": "Acceptance",
@@ -1286,7 +1377,8 @@
       "approved": "Approved",
       "corrections": "Corrections requested",
       "in_approval": "In approval",
-      "older": "Older version"
+      "older": "Older version",
+      "withdrawn": "Withdrawn"
     },
     "status": {
       "preparation": "Preparation",
@@ -1370,7 +1462,9 @@
         "self_dependency": "A step cannot wait for its own approval.",
         "missing_dependency": "The step waits for a step that does not exist.",
         "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps."
-      }
+      },
+      "suggestions_title": "Suggested (RACI):",
+      "suggestion_aria": "Use {name} as the approver"
     },
     "history": {
       "load_error": "The history could not be loaded.",
@@ -1381,7 +1475,11 @@
       "approved": "Version {number} is approved.",
       "corrections_requested": "{actor} requested corrections to version {number}.",
       "workflow_changed": "{actor} changed the workflow.",
-      "approvals_reset": "The approvals of version {number} were reset."
+      "approvals_reset": "The approvals of version {number} were reset.",
+      "escalated": "Step {step}: due date passed, escalated.",
+      "version_withdrawn": "{actor} withdrew version {number}.",
+      "corrections_answered": "{actor} answered the corrections to the previous version ({count} answered), see version {number}.",
+      "delegated": "{actor} delegated {step} from {from} to {to}."
     },
     "toasts": {
       "approved": "Approved.",
@@ -1392,7 +1490,13 @@
       "version_failed": "The file was uploaded, but it could not be sent for approval.",
       "workflow_saved": "Workflow saved.",
       "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
-      "workflow_failed": "The workflow could not be saved."
+      "workflow_failed": "The workflow could not be saved.",
+      "withdrawn": "Version withdrawn.",
+      "withdraw_failed": "The version could not be withdrawn.",
+      "answers_saved": "Answers sent.",
+      "answers_failed": "The answers could not be sent.",
+      "delegated": "Step delegated.",
+      "delegate_failed": "The step could not be delegated."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approved",
@@ -1437,7 +1541,45 @@
       "not_configured": "The document store is not available.",
       "throttled": "The storage is busy. Try again in a moment.",
       "upload_unsupported": "This storage cannot take uploads from the browser.",
-      "upload_failed": "The file could not be sent to the storage."
+      "upload_failed": "The file could not be sent to the storage.",
+      "version_decided": "Somebody has already decided on this version, so it cannot be withdrawn.",
+      "request_not_current": "Answers are given on the version that follows the corrected one.",
+      "explanation_required": "Explain why the item was left as it is.",
+      "answer_too_long": "The answer is too long.",
+      "delegate_not_allowed": "Only the approver of this step, an owner of the acceptance or a project admin can delegate it.",
+      "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
+      "other_department": "A step can only be delegated to someone in the same department as its approver.",
+      "step_decided": "This step is already decided, so it can no longer be delegated.",
+      "same_approver": "This person already approves the step."
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw version {number}?",
+      "description": "The version stays in the history as withdrawn and the acceptance goes back to the version before it. The approvers who were asked are told.",
+      "confirm": "Withdraw version"
+    },
+    "reasons": {
+      "title": "Corrections to version {number}",
+      "reason": "Reason",
+      "remark": "Remark, page {page}",
+      "fixed": "Fixed",
+      "explained": "Explained",
+      "waiting": "No answer yet",
+      "answer": "Answer corrections",
+      "dialog_title": "Answer the corrections",
+      "dialog_description": "For each item, say it is fixed in this version, or explain why it was left as it is. The approvers see your answers next to the version.",
+      "text_placeholder": "Short note",
+      "save": "Send answers"
+    },
+    "delegate": {
+      "action": "Delegate",
+      "action_aria": "Delegate step {name}",
+      "title": "Delegate step",
+      "description": "Hand {step} over to someone in the same department as {approver}. A decision already given stays with the person who gave it.",
+      "label": "New approver",
+      "placeholder": "Choose a person",
+      "none": "There is nobody to hand this step to. A step can go to people in the approver's department; a project admin can choose anyone in the project.",
+      "submit": "Delegate"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Uploading… {percent}%",
     "checking": "Checking the file… {percent}%",
     "finishing": "Finishing…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Waiting for my approval",
+      "owned": "Owned by me",
+      "all": "All"
+    },
+    "views": {
+      "label": "View",
+      "cards": "Cards",
+      "board": "Board",
+      "list": "List"
+    },
+    "stages": {
+      "preparation": "Preparation",
+      "in_approval": "In approval",
+      "corrections_requested": "Corrections requested",
+      "approved": "Approved"
+    },
+    "table": {
+      "name": "Work item",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps",
+      "due_date": "Due date",
+      "owner": "Owner"
+    },
+    "csv": {
+      "key": "Key",
+      "name": "Name",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps approved",
+      "due_date": "Due date",
+      "owner": "Owner",
+      "approvers_now": "Waiting for"
+    },
+    "search_label": "Search approvals",
+    "search_placeholder": "Search by name or key",
+    "refresh": "Refresh",
+    "load_error": "The approvals could not be loaded.",
+    "load_more": "Load more",
+    "shown": "Showing {shown} of {total}",
+    "board_partial": "The board shows the approvals loaded so far. Load more to see the rest.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "No version yet",
+      "steps": "{approved} / {total} steps approved",
+      "waiting_for_you": "Waiting for you",
+      "no_owner": "No owner",
+      "no_due_date": "No due date"
+    },
+    "filters": {
+      "button": "Filters",
+      "button_active": "Filters ({count})",
+      "clear": "Clear filters",
+      "stage": "Stage",
+      "all_stages": "All stages",
+      "project": "Project",
+      "all_projects": "All projects",
+      "owner": "Owner",
+      "approver": "Approver",
+      "anyone": "Anyone",
+      "due_from": "Due from",
+      "due_to": "Due to",
+      "overdue": "Overdue only",
+      "sort": "Sort by",
+      "order": {
+        "due": "Due date",
+        "-updated": "Recently updated",
+        "name": "Name"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nothing waits for your approval",
+      "description_waiting": "Approvals that need your decision appear here.",
+      "title_owned": "You own no approvals",
+      "description_owned": "Approvals of work items you own appear here.",
+      "title_all": "No approvals yet",
+      "description_all": "Approvals appear here once a file is sent for acceptance in a work item.",
+      "filtered_title": "No approvals match",
+      "filtered_description": "Change or clear the filters to see more."
+    },
+    "export": {
+      "button": "Export CSV",
+      "title": "Export incomplete",
+      "capped": "The file holds the first {limit} approvals only.",
+      "failed": "The export failed. Try again."
+    },
+    "detail": {
+      "title": "Approval",
+      "back": "Back to approvals",
+      "viewer": "File viewer",
+      "no_version": "This approval has no version yet.",
+      "unavailable_title": "The approval is not available",
+      "unavailable_description": "The approval could not be loaded."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "New page",
+    "new_subpage": "New subpage",
+    "workspace_pages": "Workspace pages",
+    "project_pages": "Project pages",
+    "share_with_workspace": "Share with the workspace",
+    "archived": "Archived pages",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "move": "Move",
+    "move_description": "Choose the page it goes under.",
+    "move_to_top": "Top level",
+    "empty_title": "No pages yet",
+    "empty_description": "Workspace pages belong to the whole workspace, not to a project. Create the first one.",
+    "home_description": "Pick a page in the sidebar or create a new one.",
+    "projects_empty": "No project pages that you can open.",
+    "more_pages": "More pages in this project: open the project to see them all.",
+    "archived_empty": "No archived pages.",
+    "create_failed": "The page could not be created.",
+    "move_failed": "The page could not be moved. It cannot go under itself or its own subpages, and pages nest only so deep.",
+    "moved": "Page moved."
+  },
+  "sharepoint_attachments": {
+    "upload": "Upload to SharePoint",
+    "link": "Link SharePoint file",
+    "link_title": "Link a file from SharePoint",
+    "link_description": "Pick a file from the library “{library}” or paste its address. The file is not copied; it stays in SharePoint.",
+    "browse_tab": "Browse",
+    "url_tab": "Paste address",
+    "folder": "folder",
+    "not_linkable": "cannot be attached",
+    "link_action": "Link",
+    "loading": "Loading…",
+    "empty_folder": "This folder is empty.",
+    "load_error": "The folder could not be read.",
+    "link_error": "The file could not be linked.",
+    "url_label": "Address of the file in SharePoint",
+    "url_hint": "Copy the address from the browser while the file is open in SharePoint. Sharing links do not work.",
+    "url_invalid": "This does not look like a SharePoint address.",
+    "uploaded_title": "File uploaded",
+    "uploaded_message": "The file is in SharePoint and attached to this work item.",
+    "linked_title": "File linked",
+    "linked_message": "The SharePoint file is attached to this work item. It was not copied.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "This file is kept in SharePoint.",
+    "checksum_mismatch": "The stored file no longer matches what was uploaded.",
+    "open_in_sharepoint": "Open in SharePoint",
+    "take_over_changes": "Take over changes from SharePoint",
+    "updated_title": "Attachment updated",
+    "updated_message": "The attachment now shows the current file (version {number}).",
+    "no_changes_title": "No changes",
+    "no_changes_message": "The file has not changed since the version shown.",
+    "update_error": "The changes could not be taken over.",
+    "errors": {
+      "sharepoint_unavailable": "SharePoint files cannot be attached in this project. SharePoint is not set up, or the project has no SharePoint library.",
+      "invalid_path": "This is not a path SharePoint files can be linked from.",
+      "invalid_url": "Paste the address of a file as SharePoint shows it in the browser.",
+      "outside_library": "This address is not in the SharePoint library of this project.",
+      "url_unavailable": "This library has no address, so a file cannot be found by its address. Pick it from the list.",
+      "sharing_link": "This is a sharing link. Open the file in SharePoint and copy the address from the browser, or pick the file from the list.",
+      "not_a_file": "This is a folder, not a file.",
+      "file_missing": "SharePoint no longer has this file.",
+      "already_attached": "This file is already attached to this work item.",
+      "checksum_mismatch": "The stored file of this version does not match what was uploaded.",
+      "document_missing": "The document of this attachment no longer exists."
+    }
   }
 }

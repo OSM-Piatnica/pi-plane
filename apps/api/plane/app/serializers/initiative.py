@@ -6,8 +6,21 @@ from rest_framework import serializers
 
 from plane.db.models import Initiative, InitiativeKind, InitiativeUpdate, WorkspaceMember
 from plane.utils.content_validator import validate_html_content
+from plane.utils.initiative_metric import metric_progress
 
 from .user import UserLiteSerializer
+
+
+class MetricValueField(serializers.DecimalField):
+    """A value of the target metric: up to 14 whole digits and 6 decimals, empty (null) allowed. Sent as a number."""
+
+    def __init__(self, **kwargs):
+        super().__init__(
+            max_digits=20, decimal_places=6, required=False, allow_null=True, coerce_to_string=False, **kwargs
+        )
+
+    def to_representation(self, value):
+        return None if value is None else float(value)
 
 
 class InitiativeSerializer(serializers.ModelSerializer):
@@ -15,6 +28,11 @@ class InitiativeSerializer(serializers.ModelSerializer):
 
     Needs ``workspace_id`` in the context to check the parent and the lead.
     """
+
+    metric_start = MetricValueField()
+    metric_target = MetricValueField()
+    metric_current = MetricValueField()
+    metric_progress = serializers.SerializerMethodField()
 
     class Meta:
         model = Initiative
@@ -34,12 +52,27 @@ class InitiativeSerializer(serializers.ModelSerializer):
             "logo_props",
             "color",
             "sort_order",
+            "metric_name",
+            "metric_unit",
+            "metric_start",
+            "metric_target",
+            "metric_current",
+            "metric_progress",
             "created_at",
             "updated_at",
             "created_by",
         ]
         # The health is set only by a status update (``InitiativeUpdate``), which says who judged it, when and why
         read_only_fields = ["id", "workspace", "health", "created_at", "updated_at", "created_by"]
+
+    def get_metric_progress(self, obj):
+        return metric_progress(obj.metric_start, obj.metric_target, obj.metric_current)
+
+    def validate_metric_name(self, value):
+        return (value or "").strip()
+
+    def validate_metric_unit(self, value):
+        return (value or "").strip()
 
     def validate_name(self, value):
         value = (value or "").strip()
@@ -90,13 +123,18 @@ class InitiativeSerializer(serializers.ModelSerializer):
         start_date, target_date = current("start_date"), current("target_date")
         if start_date and target_date and start_date > target_date:
             raise serializers.ValidationError({"target_date": "The target date cannot be before the start date."})
+
+        values = [current(field) for field in ("metric_start", "metric_target", "metric_current")]
+        if any(value is not None for value in values) and not current("metric_name"):
+            raise serializers.ValidationError({"metric_name": "A target metric with values needs a name."})
         return attrs
 
 
 class InitiativeUpdateSerializer(serializers.ModelSerializer):
     author_detail = UserLiteSerializer(source="author", read_only=True)
+    metric_value = MetricValueField()
 
     class Meta:
         model = InitiativeUpdate
-        fields = ["id", "initiative", "author", "author_detail", "health", "text", "created_at"]
+        fields = ["id", "initiative", "author", "author_detail", "health", "text", "metric_value", "created_at"]
         read_only_fields = ["id", "initiative", "author", "created_at"]

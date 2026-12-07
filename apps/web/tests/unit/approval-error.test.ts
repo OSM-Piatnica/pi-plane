@@ -10,6 +10,7 @@ import { getApprovalErrorMessage } from "../../helpers/approval-error";
 const entries: Record<string, string> = {
   "approval.errors.cycle": "The unlock conditions form a cycle.",
   "approval.errors.comment_required": "Describe the corrections.",
+  "approval.errors.other_department": "Only someone in the same department.",
   "issue.edit_restricted": "Only assignees may change this.",
 };
 // a translation store that echoes an unknown key back, like the real one
@@ -19,6 +20,12 @@ describe("getApprovalErrorMessage", () => {
   it("says a known code in the person's language", () => {
     expect(getApprovalErrorMessage({ error: "English", error_code: "cycle" }, "fallback", t)).toBe(
       "The unlock conditions form a cycle."
+    );
+  });
+
+  it("says the refusals of a delegation in the person's language", () => {
+    expect(getApprovalErrorMessage({ error: "English", error_code: "other_department" }, "fallback", t)).toBe(
+      "Only someone in the same department."
     );
   });
 

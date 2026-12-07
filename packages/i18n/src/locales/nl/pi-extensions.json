@@ -9,16 +9,27 @@
       "default_app": "Standaardapp",
       "default_app_description": "De app die wordt geopend wanneer je deze werkruimte opent.",
       "heading": "Apps",
-      "last_used_app": "Laatst gebruikte app"
+      "last_used_app": "Laatst gebruikte app",
+      "workspace_default": "Standaard van de werkruimte: {app}"
     },
     "switch_to": {
       "projects": "Overschakelen naar Projecten",
       "initiatives": "Overschakelen naar Initiatieven",
-      "lite": "Overschakelen naar Mijn taken"
+      "lite": "Overschakelen naar Mijn taken",
+      "wiki": "Overschakelen naar Wiki",
+      "approvals": "Overschakelen naar Acceptaties"
     },
     "apps": {
       "initiatives": "Initiatieven",
-      "lite": "Mijn taken"
+      "lite": "Mijn taken",
+      "wiki": "Wiki",
+      "approvals": "Acceptaties"
+    },
+    "open_projects": "Projecten openen",
+    "hint": {
+      "title": "Uw apps staan links",
+      "description": "De balk links schakelt tussen de apps van deze werkruimte: {apps}. Druk op G en daarna op een cijfer om naar een app te gaan.",
+      "dismiss": "Begrepen"
     }
   },
   "approve": "Goedkeuren",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "Mijn taken",
         "description": "Een eenvoudige app met de eigen werkitems van iedereen: wat nu te doen, wat wacht en wat te laat is."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagina’s die bij de werkruimte horen, met nesting, naast de pagina’s van de projecten waaraan u deelneemt."
+      },
+      "approvals": {
+        "title": "Acceptaties",
+        "description": "Een app met alle acceptaties op één plek: kaarten, een lijst en een bord per fase, en een pagina op volledig scherm om een bestand te beoordelen."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Sommige datums komen uit de rijen hieronder",
       "expand": "{name} uitvouwen",
       "collapse": "{name} samenvouwen"
+    },
+    "metric": {
+      "title": "Doelmetriek",
+      "add": "Doelmetriek toevoegen",
+      "edit": "Bewerken",
+      "remove": "Metriek verwijderen",
+      "name": "Naam van de metriek",
+      "name_placeholder": "Bijvoorbeeld: omzet met nieuwe verpakkingen",
+      "unit": "Eenheid",
+      "start": "Startwaarde",
+      "target": "Doelwaarde",
+      "current": "Huidige waarde",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "invalid_number": "Voer alleen getallen in. Een punt of een komma geeft de decimalen aan.",
+      "name_required": "Een metriek met waarden heeft een naam nodig.",
+      "no_figure": "Voer de start-, doel- en huidige waarde in om de voortgang te zien.",
+      "reached": "Doel bereikt",
+      "goes_down": "Het doel ligt onder de startwaarde: de waarde moet dalen.",
+      "percent": "{percentage}% van de weg naar het doel",
+      "range": "Van {start} tot {target}",
+      "empty": "Geen doelmetriek. Voeg er een toe om naast de werkvoortgang een cijfer zoals de omzet te volgen.",
+      "list_tooltip": "{name}: {percentage}% van de weg naar het doel",
+      "update_value": "Nieuwe waarde van {name}"
+    },
+    "roadmap_empty": {
+      "title": "Nog niets op de roadmap",
+      "description": "De roadmap toont doelen en initiatieven op een tijdlijn. Maak er een met data aan om die hier te zien."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Mijn afdeling",
+    "departments_load_failed": "De afdelingen konden niet worden geladen.",
     "no_departments": "De werkruimte heeft nog geen afdelingen.",
     "none": "Geen",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "De eerste {shown} worden getoond.",
       "empty": {
         "title": "Op dit moment niets voor u",
-        "description": "Open werkitems die aan u zijn toegewezen, verschijnen hier."
+        "description": "Er is u nog niets toegewezen. Aan u toegewezen werkitems verschijnen hier; al het andere staat in Projecten."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Klaar"
       },
       "empty_column": "Niets hier",
+      "show_more": "Toon {count} meer",
+      "show_fewer": "Toon minder",
       "done_hint": "{count, plural, one {Voltooid in de laatste # dag} other {Voltooid in de laatste # dagen}}",
       "truncated": "De eerste {shown} werkitems worden getoond.",
       "move_to": "Verplaatsen naar {column}",
       "no_state": "Dit project heeft geen status voor ‘{column}’.",
-      "move_error": "Het werkitem kon niet worden verplaatst."
+      "move_error": "Het werkitem kon niet worden verplaatst.",
+      "empty": {
+        "title": "Uw bord is leeg",
+        "description": "Het bord sorteert de aan u toegewezen werkitems in Te doen, Bezig en Klaar. Zoek werk om op te pakken in Projecten."
+      }
     },
     "quick_add": {
       "title": "Snel toevoegen",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Komende twee weken",
       "day_label": "{date}: {count, plural, one {# werkitem vervalt} other {# werkitems vervallen}}"
+    },
+    "detail": {
+      "open_in_projects": "Openen in Projecten",
+      "unavailable_title": "Dit werkitem is niet beschikbaar",
+      "unavailable_description": "Het bestaat niet, of je mag het niet zien.",
+      "assign_to_me": "Aan mij toewijzen",
+      "checklist_progress": "{done} van {total} klaar",
+      "approval_note": "Dit werkitem is een acceptatie. De versies, stappen en geschiedenis ervan staan in de Projecten-app.",
+      "review": {
+        "title": "Beoordelingsbesluit",
+        "status": {
+          "locked": "Wacht op eerdere stappen",
+          "paused": "Gepauzeerd: correcties gevraagd",
+          "available": "Klaar voor een besluit",
+          "approved": "Goedgekeurd"
+        },
+        "approver": "Goedkeurder: {name}",
+        "acceptance": "Onderdeel van acceptatie",
+        "decided": "Goedgekeurd door {name} op {date}",
+        "request_corrections": "Correcties vragen",
+        "comment_label": "Wat moet er verbeterd worden? (verplicht)",
+        "approved_toast": "Goedgekeurd.",
+        "corrections_toast": "Correcties gevraagd.",
+        "error": "Het besluit kon niet worden opgeslagen.",
+        "load_error": "De acceptatie kon niet worden geladen."
+      },
+      "back": "Terug naar Mijn taken"
     }
+  },
+  "workspace_default_apps": {
+    "description": "De app waarin mensen terechtkomen wanneer ze de werkruimte openen en geen eigen standaardapp hebben gekozen.",
+    "none": "Geen standaard",
+    "roles": {
+      "admin": "Beheerders",
+      "guest": "Gasten",
+      "member": "Leden"
+    },
+    "title": "Standaardapp per rol"
   },
   "approval": {
     "title": "Acceptatie",
@@ -1286,7 +1377,8 @@
       "approved": "Goedgekeurd",
       "corrections": "Correcties aangevraagd",
       "in_approval": "In goedkeuring",
-      "older": "Oudere versie"
+      "older": "Oudere versie",
+      "withdrawn": "Ingetrokken"
     },
     "status": {
       "preparation": "Voorbereiding",
@@ -1370,7 +1462,9 @@
         "self_dependency": "Een stap kan niet wachten op zijn eigen goedkeuring.",
         "missing_dependency": "De stap wacht op een stap die niet bestaat.",
         "cycle": "De ontgrendelvoorwaarden vormen een cirkel. Wijzig de voorwaarden of de volgorde van de stappen."
-      }
+      },
+      "suggestions_title": "Suggesties (RACI):",
+      "suggestion_aria": "{name} kiezen als goedkeurder"
     },
     "history": {
       "load_error": "De geschiedenis kon niet worden geladen.",
@@ -1381,7 +1475,11 @@
       "approved": "Versie {number} is goedgekeurd.",
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
-      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet."
+      "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
+      "escalated": "Stap {step}: deadline verstreken, geëscaleerd.",
+      "version_withdrawn": "{actor} heeft versie {number} ingetrokken.",
+      "corrections_answered": "{actor} heeft de correcties op de vorige versie beantwoord ({count} beantwoord), zie versie {number}.",
+      "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
@@ -1392,7 +1490,13 @@
       "version_failed": "Het bestand is geüpload, maar kon niet ter goedkeuring worden verstuurd.",
       "workflow_saved": "Workflow opgeslagen.",
       "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
-      "workflow_failed": "De workflow kon niet worden opgeslagen."
+      "workflow_failed": "De workflow kon niet worden opgeslagen.",
+      "withdrawn": "Versie ingetrokken.",
+      "withdraw_failed": "De versie kon niet worden ingetrokken.",
+      "answers_saved": "Antwoorden verstuurd.",
+      "answers_failed": "De antwoorden konden niet worden verstuurd.",
+      "delegated": "Stap gedelegeerd.",
+      "delegate_failed": "De stap kon niet worden gedelegeerd."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} goedgekeurd",
@@ -1437,7 +1541,45 @@
       "not_configured": "De documentopslag is niet beschikbaar.",
       "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
       "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
-      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd."
+      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd.",
+      "version_decided": "Iemand heeft al over deze versie beslist, dus ze kan niet worden ingetrokken.",
+      "request_not_current": "Antwoorden worden gegeven op de versie die volgt op de gecorrigeerde.",
+      "explanation_required": "Leg uit waarom het punt is gelaten zoals het was.",
+      "answer_too_long": "Het antwoord is te lang.",
+      "delegate_not_allowed": "Alleen de goedkeurder van deze stap, een eigenaar van de acceptatie of een projectbeheerder kan hem delegeren.",
+      "no_department": "De goedkeurder hoort bij geen enkele afdeling, dus alleen een projectbeheerder kan deze stap delegeren.",
+      "other_department": "Een stap kan alleen worden gedelegeerd aan iemand uit dezelfde afdeling als de goedkeurder.",
+      "step_decided": "Deze stap is al beslist en kan niet meer worden gedelegeerd.",
+      "same_approver": "Deze persoon keurt de stap al goed."
+    },
+    "withdraw": {
+      "action": "Intrekken",
+      "title": "Versie {number} intrekken?",
+      "description": "De versie blijft als ingetrokken in de geschiedenis staan en de goedkeuring gaat terug naar de vorige versie. De goedkeurders die gevraagd waren, worden op de hoogte gebracht.",
+      "confirm": "Versie intrekken"
+    },
+    "reasons": {
+      "title": "Correcties op versie {number}",
+      "reason": "Reden",
+      "remark": "Opmerking, pagina {page}",
+      "fixed": "Opgelost",
+      "explained": "Toegelicht",
+      "waiting": "Nog geen antwoord",
+      "answer": "Correcties beantwoorden",
+      "dialog_title": "Correcties beantwoorden",
+      "dialog_description": "Geef bij elk punt aan dat het in deze versie is opgelost, of leg uit waarom het is gelaten zoals het was. De goedkeurders zien uw antwoorden naast de versie.",
+      "text_placeholder": "Korte notitie",
+      "save": "Antwoorden versturen"
+    },
+    "delegate": {
+      "action": "Delegeren",
+      "action_aria": "Stap {name} delegeren",
+      "title": "Stap delegeren",
+      "description": "Draag {step} over aan iemand uit dezelfde afdeling als {approver}. Een beslissing die al is genomen blijft bij degene die haar nam.",
+      "label": "Nieuwe goedkeurder",
+      "placeholder": "Kies een persoon",
+      "none": "Er is niemand aan wie deze stap kan worden overgedragen. Een stap kan naar mensen van de afdeling van de goedkeurder; een projectbeheerder kan iedereen in het project kiezen.",
+      "submit": "Delegeren"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Uploaden… {percent}%",
     "checking": "Bestand controleren… {percent}%",
     "finishing": "Afronden…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Wacht op mijn goedkeuring",
+      "owned": "Van mij",
+      "all": "Alle"
+    },
+    "views": {
+      "label": "Weergave",
+      "cards": "Kaarten",
+      "board": "Bord",
+      "list": "Lijst"
+    },
+    "stages": {
+      "preparation": "Voorbereiding",
+      "in_approval": "In goedkeuring",
+      "corrections_requested": "Correcties aangevraagd",
+      "approved": "Goedgekeurd"
+    },
+    "table": {
+      "name": "Werkitem",
+      "stage": "Fase",
+      "version": "Versie",
+      "steps": "Stappen",
+      "due_date": "Vervaldatum",
+      "owner": "Eigenaar"
+    },
+    "csv": {
+      "key": "Sleutel",
+      "name": "Naam",
+      "stage": "Fase",
+      "version": "Versie",
+      "steps": "Goedgekeurde stappen",
+      "due_date": "Vervaldatum",
+      "owner": "Eigenaar",
+      "approvers_now": "Wacht op"
+    },
+    "search_label": "Acceptaties zoeken",
+    "search_placeholder": "Zoeken op naam of sleutel",
+    "refresh": "Vernieuwen",
+    "load_error": "De acceptaties konden niet worden geladen.",
+    "load_more": "Meer laden",
+    "shown": "{shown} van {total} weergegeven",
+    "board_partial": "Het bord toont de tot nu toe geladen acceptaties. Laad meer om de rest te zien.",
+    "card": {
+      "version": "Versie {number}",
+      "no_version": "Nog geen versie",
+      "steps": "{approved} / {total} stappen goedgekeurd",
+      "waiting_for_you": "Wacht op u",
+      "no_owner": "Geen eigenaar",
+      "no_due_date": "Geen vervaldatum"
+    },
+    "filters": {
+      "button": "Filters",
+      "button_active": "Filters ({count})",
+      "clear": "Filters wissen",
+      "stage": "Fase",
+      "all_stages": "Alle fases",
+      "project": "Project",
+      "all_projects": "Alle projecten",
+      "owner": "Eigenaar",
+      "approver": "Goedkeurder",
+      "anyone": "Iedereen",
+      "due_from": "Vervalt vanaf",
+      "due_to": "Vervalt tot",
+      "overdue": "Alleen verlopen",
+      "sort": "Sorteren op",
+      "order": {
+        "due": "Vervaldatum",
+        "-updated": "Recent bijgewerkt",
+        "name": "Naam"
+      }
+    },
+    "empty": {
+      "title_waiting": "Niets wacht op uw goedkeuring",
+      "description_waiting": "Acceptaties die uw beslissing vereisen verschijnen hier.",
+      "title_owned": "U bezit geen acceptaties",
+      "description_owned": "Acceptaties van werkitems die u bezit verschijnen hier.",
+      "title_all": "Nog geen acceptaties",
+      "description_all": "Acceptaties verschijnen hier zodra een bestand ter acceptatie wordt verstuurd in een werkitem.",
+      "filtered_title": "Geen acceptaties gevonden",
+      "filtered_description": "Wijzig of wis de filters om meer te zien."
+    },
+    "export": {
+      "button": "CSV exporteren",
+      "title": "Export onvolledig",
+      "capped": "Het bestand bevat alleen de eerste {limit} acceptaties.",
+      "failed": "De export is mislukt. Probeer het opnieuw."
+    },
+    "detail": {
+      "title": "Acceptatie",
+      "back": "Terug naar acceptaties",
+      "viewer": "Bestandsviewer",
+      "no_version": "Deze acceptatie heeft nog geen versie.",
+      "unavailable_title": "De acceptatie is niet beschikbaar",
+      "unavailable_description": "De acceptatie kon niet worden geladen."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nieuwe pagina",
+    "new_subpage": "Nieuwe subpagina",
+    "workspace_pages": "Pagina’s van de werkruimte",
+    "project_pages": "Projectpagina’s",
+    "share_with_workspace": "Delen met de werkruimte",
+    "archived": "Gearchiveerde pagina’s",
+    "expand": "{name} uitklappen",
+    "collapse": "{name} inklappen",
+    "move": "Verplaatsen",
+    "move_description": "Kies de pagina waaronder deze komt.",
+    "move_to_top": "Hoogste niveau",
+    "empty_title": "Nog geen pagina’s",
+    "empty_description": "Pagina’s van de werkruimte horen bij de hele werkruimte, niet bij een project. Maak de eerste aan.",
+    "home_description": "Kies een pagina in de zijbalk of maak een nieuwe aan.",
+    "projects_empty": "Geen projectpagina’s die u kunt openen.",
+    "more_pages": "Meer pagina’s in dit project: open het project om ze allemaal te zien.",
+    "archived_empty": "Geen gearchiveerde pagina’s.",
+    "create_failed": "De pagina kon niet worden aangemaakt.",
+    "move_failed": "De pagina kon niet worden verplaatst. Ze kan niet onder zichzelf of onder haar eigen subpagina’s komen, en nesting heeft een maximale diepte.",
+    "moved": "Pagina verplaatst."
+  },
+  "sharepoint_attachments": {
+    "upload": "Uploaden naar SharePoint",
+    "link": "SharePoint-bestand koppelen",
+    "link_title": "Een bestand uit SharePoint koppelen",
+    "link_description": "Kies een bestand uit de bibliotheek „{library}” of plak het adres ervan. Het bestand wordt niet gekopieerd en blijft in SharePoint.",
+    "browse_tab": "Bladeren",
+    "url_tab": "Adres plakken",
+    "folder": "map",
+    "not_linkable": "kan niet worden toegevoegd als bijlage",
+    "link_action": "Koppelen",
+    "loading": "Laden…",
+    "empty_folder": "Deze map is leeg.",
+    "load_error": "De map kon niet worden gelezen.",
+    "link_error": "Het bestand kon niet worden gekoppeld.",
+    "url_label": "Adres van het bestand in SharePoint",
+    "url_hint": "Kopieer het adres uit de browser terwijl het bestand in SharePoint is geopend. Deellinks werken niet.",
+    "url_invalid": "Dit lijkt niet op een SharePoint-adres.",
+    "uploaded_title": "Bestand geüpload",
+    "uploaded_message": "Het bestand staat in SharePoint en is als bijlage aan dit werkitem toegevoegd.",
+    "linked_title": "Bestand gekoppeld",
+    "linked_message": "Het SharePoint-bestand is als bijlage aan dit werkitem toegevoegd. Het is niet gekopieerd.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Dit bestand wordt bewaard in SharePoint.",
+    "checksum_mismatch": "Het opgeslagen bestand komt niet meer overeen met het geüploade bestand.",
+    "open_in_sharepoint": "Openen in SharePoint",
+    "take_over_changes": "Wijzigingen overnemen uit SharePoint",
+    "updated_title": "Bijlage bijgewerkt",
+    "updated_message": "De bijlage toont nu het actuele bestand (versie {number}).",
+    "no_changes_title": "Geen wijzigingen",
+    "no_changes_message": "Het bestand is niet gewijzigd sinds de getoonde versie.",
+    "update_error": "De wijzigingen konden niet worden overgenomen.",
+    "errors": {
+      "sharepoint_unavailable": "In dit project kunnen geen SharePoint-bestanden worden toegevoegd. SharePoint is niet ingesteld of het project heeft geen SharePoint-bibliotheek.",
+      "invalid_path": "Vanaf dit pad kunnen geen SharePoint-bestanden worden gekoppeld.",
+      "invalid_url": "Plak het adres van een bestand zoals SharePoint het in de browser toont.",
+      "outside_library": "Dit adres staat niet in de SharePoint-bibliotheek van dit project.",
+      "url_unavailable": "Deze bibliotheek heeft geen adres, dus een bestand kan niet op adres worden gevonden. Kies het uit de lijst.",
+      "sharing_link": "Dit is een deellink. Open het bestand in SharePoint en kopieer het adres uit de browser, of kies het bestand uit de lijst.",
+      "not_a_file": "Dit is een map, geen bestand.",
+      "file_missing": "SharePoint heeft dit bestand niet meer.",
+      "already_attached": "Dit bestand is al als bijlage aan dit werkitem toegevoegd.",
+      "checksum_mismatch": "Het opgeslagen bestand van deze versie komt niet overeen met het geüploade bestand.",
+      "document_missing": "Het document van deze bijlage bestaat niet meer."
+    }
   }
 }

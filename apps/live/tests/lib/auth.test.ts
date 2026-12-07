@@ -78,4 +78,12 @@ describe("onAuthenticate page authorization", () => {
     expect(context.projectId).toBe("real-project");
     expect(connectionConfig.readOnly).toBe(true);
   });
+
+  it("accepts a workspace wiki page: the answer has no project", async () => {
+    getPageAccess.mockResolvedValue({ project_id: null, read_only: false });
+    const { result, context, connectionConfig } = connect();
+    await expect(result).resolves.toEqual({ user: { id: "user-1", name: "U" } });
+    expect(context.projectId).toBeNull();
+    expect(connectionConfig.readOnly).toBe(false);
+  });
 });

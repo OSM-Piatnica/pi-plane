@@ -5,7 +5,7 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TLiteBoardIssue } from "@plane/types";
+import type { TLiteApproval, TLiteBoardIssue } from "@plane/types";
 import { APIService } from "@/services/api.service";
 
 /** Query parameters of the workspace work item list that the Lite board uses */
@@ -69,5 +69,32 @@ export class LiteService extends APIService {
         issues: [blockedById],
       })
     );
+  }
+
+  /** The acceptance of the work item `approvalIssueId` (the parent of a review work item) */
+  async getApproval(workspaceSlug: string, projectId: string, approvalIssueId: string): Promise<TLiteApproval> {
+    return this.unwrap(this.get(`${this.approvalPath(workspaceSlug, projectId, approvalIssueId)}/`));
+  }
+
+  /** Approves a step on the latest version; only its approver may */
+  async approveStep(workspaceSlug: string, projectId: string, approvalIssueId: string, stepId: string): Promise<void> {
+    await this.unwrap(
+      this.post(`${this.approvalPath(workspaceSlug, projectId, approvalIssueId)}/steps/${stepId}/approve/`, {})
+    );
+  }
+
+  async requestCorrections(
+    workspaceSlug: string,
+    projectId: string,
+    approvalIssueId: string,
+    comment: string
+  ): Promise<void> {
+    await this.unwrap(
+      this.post(`${this.approvalPath(workspaceSlug, projectId, approvalIssueId)}/request-corrections/`, { comment })
+    );
+  }
+
+  private approvalPath(workspaceSlug: string, projectId: string, approvalIssueId: string): string {
+    return `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${approvalIssueId}/approval`;
   }
 }

@@ -219,3 +219,16 @@ export const describeUnlock = (steps: TWorkflowRuleStep[], step: TWorkflowRuleSt
   const prerequisites = getPrerequisites(steps, step);
   return prerequisites.length > 0 ? { kind: "after", stepIds: prerequisites } : { kind: "from_start" };
 };
+
+/** The changes to a step when its unlock rule changes: only the custom rule keeps its prerequisites. */
+export const getUnlockModeChange = (
+  step: Pick<TWorkflowDraftStep, "dependsOn">,
+  mode: TApprovalUnlockMode
+): Pick<TWorkflowDraftStep, "mode" | "dependsOn"> => ({
+  mode,
+  dependsOn: mode === "custom" ? step.dependsOn : [],
+});
+
+/** The prerequisites of a step after one of the other steps is checked or unchecked. */
+export const toggleDependency = (dependsOn: string[], key: string, checked: boolean): string[] =>
+  checked ? [...dependsOn, key] : dependsOn.filter((existing) => existing !== key);

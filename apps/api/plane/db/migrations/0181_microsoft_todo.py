@@ -12,7 +12,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0173_project_procedure_reference"),
+        ("db", "0180_approval_step_escalation"),
     ]
 
     operations = [

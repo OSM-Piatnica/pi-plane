@@ -192,6 +192,10 @@
     "step_unlocked": "Вашият етап на одобрение <strong>{step}</strong> вече е достъпен (версия {version}).",
     "step_approved": "<strong>{actor}</strong> одобри етапа <strong>{step}</strong> във версия {version}.",
     "corrections_requested": "<strong>{actor}</strong> поиска корекции към версия {version}.",
-    "approved": "<strong>{actor}</strong> одобри версия {version}: всички етапи са одобрени."
+    "approved": "<strong>{actor}</strong> одобри версия {version}: всички етапи са одобрени.",
+    "escalated": "Срокът на етапа на одобрение <strong>{step}</strong> изтече (версия {version}).",
+    "corrections_answered": "<strong>{actor}</strong> отговори на корекциите към предишната версия (отговори: {answered}): вижте версия {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> оттегли версия {version}.",
+    "delegated": "<strong>{actor}</strong> ви делегира стъпката на одобрение <strong>{step}</strong>."
   }
 }

@@ -31,6 +31,7 @@ import { useInitiative } from "@/hooks/store/use-initiative";
 import { useStartOfTheWeek } from "@/hooks/use-start-of-the-week";
 import { InitiativeGoalSelect } from "../goal-select";
 import { InitiativeHealthBadge, InitiativeIcon, InitiativeProgress, InitiativeStatusSelect } from "../properties";
+import { InitiativeMetricSection } from "../metric";
 import { InitiativeEpics, InitiativeProjects } from "./links";
 import { InitiativeUpdates } from "./updates";
 
@@ -203,6 +204,8 @@ export const InitiativeDetailRoot = observer(function InitiativeDetailRoot(props
           />
           <p className="text-12 text-tertiary">{t("initiatives.progress.explained")}</p>
         </section>
+
+        <InitiativeMetricSection key={initiative.id} workspaceSlug={workspaceSlug} initiative={initiative} />
 
         {isGoal && (
           <section className="flex flex-col gap-2">

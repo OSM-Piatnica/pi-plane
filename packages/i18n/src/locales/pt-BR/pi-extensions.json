@@ -9,16 +9,27 @@
       "default_app": "Aplicativo padrão",
       "default_app_description": "O aplicativo que abre quando você entra neste espaço de trabalho.",
       "heading": "Aplicativos",
-      "last_used_app": "Último aplicativo usado"
+      "last_used_app": "Último aplicativo usado",
+      "workspace_default": "Padrão do espaço de trabalho: {app}"
     },
     "switch_to": {
       "projects": "Alternar para Projetos",
       "initiatives": "Alternar para Iniciativas",
-      "lite": "Mudar para Minhas tarefas"
+      "lite": "Mudar para Minhas tarefas",
+      "wiki": "Alternar para Wiki",
+      "approvals": "Ir para Aceitações"
     },
     "apps": {
       "initiatives": "Iniciativas",
-      "lite": "Minhas tarefas"
+      "lite": "Minhas tarefas",
+      "wiki": "Wiki",
+      "approvals": "Aceitações"
+    },
+    "open_projects": "Abrir Projetos",
+    "hint": {
+      "title": "Seus aplicativos estão à esquerda",
+      "description": "A barra à esquerda alterna entre os aplicativos deste espaço de trabalho: {apps}. Pressione G e depois um número para ir a um deles.",
+      "dismiss": "Entendi"
     }
   },
   "approve": "Aprovar",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "Minhas tarefas",
         "description": "Um app simples com os itens de trabalho de cada pessoa: o que fazer agora, o que espera e o que está atrasado."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Páginas que pertencem ao espaço de trabalho, com aninhamento, ao lado das páginas dos projetos de que você participa."
+      },
+      "approvals": {
+        "title": "Aceitações",
+        "description": "Um app com todas as aceitações em um só lugar: cartões, uma lista e um quadro por etapa, além de uma página em tela cheia para revisar um arquivo."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Algumas datas vêm das linhas abaixo",
       "expand": "Expandir {name}",
       "collapse": "Recolher {name}"
+    },
+    "metric": {
+      "title": "Métrica-alvo",
+      "add": "Adicionar métrica-alvo",
+      "edit": "Editar",
+      "remove": "Remover métrica",
+      "name": "Nome da métrica",
+      "name_placeholder": "Por exemplo: receita das novas embalagens",
+      "unit": "Unidade",
+      "start": "Valor inicial",
+      "target": "Valor-alvo",
+      "current": "Valor atual",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "invalid_number": "Digite apenas números. Um ponto ou uma vírgula marca as casas decimais.",
+      "name_required": "Uma métrica com valores precisa de um nome.",
+      "no_figure": "Digite os valores inicial, alvo e atual para ver o progresso.",
+      "reached": "Meta atingida",
+      "goes_down": "A meta é menor que o valor inicial: o valor deve diminuir.",
+      "percent": "{percentage}% do caminho até a meta",
+      "range": "De {start} a {target}",
+      "empty": "Sem métrica-alvo. Adicione uma para acompanhar um valor, como a receita, ao lado do progresso do trabalho.",
+      "list_tooltip": "{name}: {percentage}% do caminho até a meta",
+      "update_value": "Novo valor de {name}"
+    },
+    "roadmap_empty": {
+      "title": "Ainda não há nada no roteiro",
+      "description": "O roteiro mostra metas e iniciativas em uma linha do tempo. Crie uma com datas para vê-la aqui."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Meu departamento",
+    "departments_load_failed": "Não foi possível carregar os departamentos.",
     "no_departments": "O espaço de trabalho ainda não tem departamentos.",
     "none": "Nenhum",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "Mostrando os primeiros {shown}.",
       "empty": {
         "title": "Nada para você agora",
-        "description": "Os itens de trabalho abertos atribuídos a você aparecem aqui."
+        "description": "Ainda não há nada atribuído a você. Os itens de trabalho atribuídos a você aparecem aqui; todo o resto está em Projetos."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Concluído"
       },
       "empty_column": "Nada aqui",
+      "show_more": "Mostrar mais {count}",
+      "show_fewer": "Mostrar menos",
       "done_hint": "{count, plural, one {Concluídos no último # dia} many {Concluídos nos últimos # dias} other {Concluídos nos últimos # dias}}",
       "truncated": "Mostrando os primeiros {shown} itens de trabalho.",
       "move_to": "Mover para {column}",
       "no_state": "Este projeto não tem um estado para \"{column}\".",
-      "move_error": "Não foi possível mover o item de trabalho."
+      "move_error": "Não foi possível mover o item de trabalho.",
+      "empty": {
+        "title": "Seu quadro está vazio",
+        "description": "O quadro organiza os itens de trabalho atribuídos a você em A fazer, Em andamento e Concluído. Encontre trabalho para assumir em Projetos."
+      }
     },
     "quick_add": {
       "title": "Adição rápida",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Próximas duas semanas",
       "day_label": "{date}: {count, plural, one {# item de trabalho vence} many {# itens de trabalho vencem} other {# itens de trabalho vencem}}"
+    },
+    "detail": {
+      "open_in_projects": "Abrir em Projetos",
+      "unavailable_title": "Este item de trabalho não está disponível",
+      "unavailable_description": "Ele não existe ou você não tem permissão para vê-lo.",
+      "assign_to_me": "Atribuir a mim",
+      "checklist_progress": "{done} de {total} concluídos",
+      "approval_note": "Este item de trabalho é uma aceitação. Suas versões, etapas e histórico estão no app Projetos.",
+      "review": {
+        "title": "Decisão da revisão",
+        "status": {
+          "locked": "Aguardando etapas anteriores",
+          "paused": "Pausado: correções solicitadas",
+          "available": "Pronto para decisão",
+          "approved": "Aprovado"
+        },
+        "approver": "Aprovador: {name}",
+        "acceptance": "Parte da aceitação",
+        "decided": "Aprovado por {name} em {date}",
+        "request_corrections": "Solicitar correções",
+        "comment_label": "O que precisa ser corrigido? (obrigatório)",
+        "approved_toast": "Aprovado.",
+        "corrections_toast": "Correções solicitadas.",
+        "error": "Não foi possível salvar a decisão.",
+        "load_error": "Não foi possível carregar a aceitação."
+      },
+      "back": "Voltar para Minhas tarefas"
     }
+  },
+  "workspace_default_apps": {
+    "description": "O aplicativo em que as pessoas entram ao acessar o espaço de trabalho quando não escolheram um aplicativo padrão próprio.",
+    "none": "Sem aplicativo padrão",
+    "roles": {
+      "admin": "Administradores",
+      "guest": "Convidados",
+      "member": "Membros"
+    },
+    "title": "Aplicativo padrão por função"
   },
   "approval": {
     "title": "Aceitação",
@@ -1286,7 +1377,8 @@
       "approved": "Aprovada",
       "corrections": "Correções solicitadas",
       "in_approval": "Em aprovação",
-      "older": "Versão anterior"
+      "older": "Versão anterior",
+      "withdrawn": "Retirada"
     },
     "status": {
       "preparation": "Preparação",
@@ -1370,7 +1462,9 @@
         "self_dependency": "Uma etapa não pode esperar pela própria aprovação.",
         "missing_dependency": "A etapa espera por uma etapa que não existe.",
         "cycle": "As condições de desbloqueio formam um ciclo. Altere as condições ou a ordem das etapas."
-      }
+      },
+      "suggestions_title": "Sugestões (RACI):",
+      "suggestion_aria": "Usar {name} como aprovador"
     },
     "history": {
       "load_error": "Não foi possível carregar o histórico.",
@@ -1381,7 +1475,11 @@
       "approved": "A versão {number} está aprovada.",
       "corrections_requested": "{actor} solicitou correções na versão {number}.",
       "workflow_changed": "{actor} alterou o fluxo de trabalho.",
-      "approvals_reset": "As aprovações da versão {number} foram redefinidas."
+      "approvals_reset": "As aprovações da versão {number} foram redefinidas.",
+      "escalated": "Etapa {step}: prazo vencido, escalonado.",
+      "version_withdrawn": "{actor} retirou a versão {number}.",
+      "corrections_answered": "{actor} respondeu às correções da versão anterior ({count} respostas), veja a versão {number}.",
+      "delegated": "{actor} delegou {step} de {from} para {to}."
     },
     "toasts": {
       "approved": "Aprovado.",
@@ -1392,7 +1490,13 @@
       "version_failed": "O arquivo foi enviado, mas não foi possível encaminhá-lo para aprovação.",
       "workflow_saved": "Fluxo de trabalho salvo.",
       "workflow_saved_reset": "Fluxo de trabalho salvo. As aprovações da versão {number} foram redefinidas.",
-      "workflow_failed": "Não foi possível salvar o fluxo de trabalho."
+      "workflow_failed": "Não foi possível salvar o fluxo de trabalho.",
+      "withdrawn": "Versão retirada.",
+      "withdraw_failed": "Não foi possível retirar a versão.",
+      "answers_saved": "Respostas enviadas.",
+      "answers_failed": "Não foi possível enviar as respostas.",
+      "delegated": "Etapa delegada.",
+      "delegate_failed": "Não foi possível delegar a etapa."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprovadas",
@@ -1437,7 +1541,45 @@
       "not_configured": "O repositório de documentos não está disponível.",
       "throttled": "O armazenamento está ocupado. Tente novamente em instantes.",
       "upload_unsupported": "Este armazenamento não aceita envios pelo navegador.",
-      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento."
+      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento.",
+      "version_decided": "Alguém já decidiu sobre esta versão, por isso ela não pode ser retirada.",
+      "request_not_current": "As respostas são dadas na versão que segue a corrigida.",
+      "explanation_required": "Explique por que o item foi mantido como está.",
+      "answer_too_long": "A resposta é muito longa.",
+      "delegate_not_allowed": "Somente o aprovador desta etapa, um responsável pela aceitação ou um administrador do projeto pode delegá-la.",
+      "no_department": "O aprovador não pertence a nenhum departamento; somente um administrador do projeto pode delegar esta etapa.",
+      "other_department": "Uma etapa só pode ser delegada a alguém do mesmo departamento do aprovador.",
+      "step_decided": "Esta etapa já foi decidida e não pode mais ser delegada.",
+      "same_approver": "Esta pessoa já aprova a etapa."
+    },
+    "withdraw": {
+      "action": "Retirar",
+      "title": "Retirar a versão {number}?",
+      "description": "A versão permanece no histórico como retirada e a aprovação volta à versão anterior. Os aprovadores que haviam sido consultados são avisados.",
+      "confirm": "Retirar versão"
+    },
+    "reasons": {
+      "title": "Correções da versão {number}",
+      "reason": "Motivo",
+      "remark": "Observação, página {page}",
+      "fixed": "Corrigido",
+      "explained": "Explicado",
+      "waiting": "Ainda sem resposta",
+      "answer": "Responder às correções",
+      "dialog_title": "Responder às correções",
+      "dialog_description": "Para cada item, informe que foi corrigido nesta versão ou explique por que foi mantido como está. Os aprovadores veem suas respostas ao lado da versão.",
+      "text_placeholder": "Nota curta",
+      "save": "Enviar respostas"
+    },
+    "delegate": {
+      "action": "Delegar",
+      "action_aria": "Delegar a etapa {name}",
+      "title": "Delegar etapa",
+      "description": "Passe {step} para alguém do mesmo departamento de {approver}. Uma decisão já dada fica com a pessoa que a deu.",
+      "label": "Novo aprovador",
+      "placeholder": "Escolher uma pessoa",
+      "none": "Não há ninguém para quem passar esta etapa. Uma etapa pode ir para pessoas do departamento do aprovador; um administrador do projeto pode escolher qualquer pessoa do projeto.",
+      "submit": "Delegar"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Enviando… {percent}%",
     "checking": "Verificando o arquivo… {percent}%",
     "finishing": "Finalizando…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Aguardando minha aprovação",
+      "owned": "Minhas",
+      "all": "Todas"
+    },
+    "views": {
+      "label": "Visualização",
+      "cards": "Cartões",
+      "board": "Quadro",
+      "list": "Lista"
+    },
+    "stages": {
+      "preparation": "Preparação",
+      "in_approval": "Em aprovação",
+      "corrections_requested": "Correções solicitadas",
+      "approved": "Aprovada"
+    },
+    "table": {
+      "name": "Item de trabalho",
+      "stage": "Etapa",
+      "version": "Versão",
+      "steps": "Passos",
+      "due_date": "Prazo",
+      "owner": "Responsável"
+    },
+    "csv": {
+      "key": "Chave",
+      "name": "Nome",
+      "stage": "Etapa",
+      "version": "Versão",
+      "steps": "Passos aprovados",
+      "due_date": "Prazo",
+      "owner": "Responsável",
+      "approvers_now": "Aguardando"
+    },
+    "search_label": "Buscar aceitações",
+    "search_placeholder": "Buscar por nome ou chave",
+    "refresh": "Atualizar",
+    "load_error": "Não foi possível carregar as aceitações.",
+    "load_more": "Carregar mais",
+    "shown": "Exibindo {shown} de {total}",
+    "board_partial": "O quadro mostra as aceitações carregadas até agora. Carregue mais para ver o restante.",
+    "card": {
+      "version": "Versão {number}",
+      "no_version": "Nenhuma versão ainda",
+      "steps": "{approved} / {total} passos aprovados",
+      "waiting_for_you": "Aguardando você",
+      "no_owner": "Sem responsável",
+      "no_due_date": "Sem prazo"
+    },
+    "filters": {
+      "button": "Filtros",
+      "button_active": "Filtros ({count})",
+      "clear": "Limpar filtros",
+      "stage": "Etapa",
+      "all_stages": "Todas as etapas",
+      "project": "Projeto",
+      "all_projects": "Todos os projetos",
+      "owner": "Responsável",
+      "approver": "Aprovador",
+      "anyone": "Qualquer pessoa",
+      "due_from": "Prazo a partir de",
+      "due_to": "Prazo até",
+      "overdue": "Somente atrasadas",
+      "sort": "Ordenar por",
+      "order": {
+        "due": "Prazo",
+        "-updated": "Atualizadas recentemente",
+        "name": "Nome"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nada aguarda sua aprovação",
+      "description_waiting": "As aceitações que precisam da sua decisão aparecem aqui.",
+      "title_owned": "Você não é responsável por nenhuma aceitação",
+      "description_owned": "As aceitações de itens de trabalho pelos quais você é responsável aparecem aqui.",
+      "title_all": "Nenhuma aceitação ainda",
+      "description_all": "As aceitações aparecem aqui quando um arquivo é enviado para aceitação em um item de trabalho.",
+      "filtered_title": "Nenhuma aceitação encontrada",
+      "filtered_description": "Altere ou limpe os filtros para ver mais."
+    },
+    "export": {
+      "button": "Exportar CSV",
+      "title": "Exportação incompleta",
+      "capped": "O arquivo contém apenas as primeiras {limit} aceitações.",
+      "failed": "A exportação falhou. Tente novamente."
+    },
+    "detail": {
+      "title": "Aceitação",
+      "back": "Voltar para as aceitações",
+      "viewer": "Visualizador de arquivos",
+      "no_version": "Esta aceitação ainda não tem versão.",
+      "unavailable_title": "A aceitação não está disponível",
+      "unavailable_description": "Não foi possível carregar a aceitação."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nova página",
+    "new_subpage": "Nova subpágina",
+    "workspace_pages": "Páginas do espaço de trabalho",
+    "project_pages": "Páginas de projetos",
+    "share_with_workspace": "Compartilhar com o espaço de trabalho",
+    "archived": "Páginas arquivadas",
+    "expand": "Expandir {name}",
+    "collapse": "Recolher {name}",
+    "move": "Mover",
+    "move_description": "Escolha a página sob a qual ela ficará.",
+    "move_to_top": "Nível superior",
+    "empty_title": "Ainda não há páginas",
+    "empty_description": "As páginas do espaço de trabalho pertencem a todo o espaço, não a um projeto. Crie a primeira.",
+    "home_description": "Escolha uma página na barra lateral ou crie uma nova.",
+    "projects_empty": "Nenhuma página de projeto que você possa abrir.",
+    "more_pages": "Há mais páginas neste projeto: abra o projeto para ver todas.",
+    "archived_empty": "Nenhuma página arquivada.",
+    "create_failed": "Não foi possível criar a página.",
+    "move_failed": "Não foi possível mover a página. Ela não pode ficar sob si mesma nem sob suas próprias subpáginas, e o aninhamento tem limite de profundidade.",
+    "moved": "Página movida."
+  },
+  "sharepoint_attachments": {
+    "upload": "Enviar para o SharePoint",
+    "link": "Vincular arquivo do SharePoint",
+    "link_title": "Vincular um arquivo do SharePoint",
+    "link_description": "Escolha um arquivo da biblioteca \"{library}\" ou cole o endereço dele. O arquivo não é copiado, ele continua no SharePoint.",
+    "browse_tab": "Procurar",
+    "url_tab": "Colar endereço",
+    "folder": "pasta",
+    "not_linkable": "não pode ser anexado",
+    "link_action": "Vincular",
+    "loading": "Carregando…",
+    "empty_folder": "Esta pasta está vazia.",
+    "load_error": "Não foi possível ler a pasta.",
+    "link_error": "Não foi possível vincular o arquivo.",
+    "url_label": "Endereço do arquivo no SharePoint",
+    "url_hint": "Copie o endereço do navegador com o arquivo aberto no SharePoint. Links de compartilhamento não funcionam.",
+    "url_invalid": "Isto não parece um endereço do SharePoint.",
+    "uploaded_title": "Arquivo enviado",
+    "uploaded_message": "O arquivo está no SharePoint e anexado a este item de trabalho.",
+    "linked_title": "Arquivo vinculado",
+    "linked_message": "O arquivo do SharePoint está anexado a este item de trabalho. Ele não foi copiado.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Este arquivo é mantido no SharePoint.",
+    "checksum_mismatch": "O arquivo armazenado não corresponde mais ao que foi enviado.",
+    "open_in_sharepoint": "Abrir no SharePoint",
+    "take_over_changes": "Trazer alterações do SharePoint",
+    "updated_title": "Anexo atualizado",
+    "updated_message": "O anexo agora mostra o arquivo atual (versão {number}).",
+    "no_changes_title": "Sem alterações",
+    "no_changes_message": "O arquivo não mudou desde a versão exibida.",
+    "update_error": "Não foi possível trazer as alterações.",
+    "errors": {
+      "sharepoint_unavailable": "Arquivos do SharePoint não podem ser anexados neste projeto. O SharePoint não está configurado ou o projeto não tem uma biblioteca do SharePoint.",
+      "invalid_path": "Não é possível vincular arquivos do SharePoint a partir deste caminho.",
+      "invalid_url": "Cole o endereço de um arquivo como o SharePoint o mostra no navegador.",
+      "outside_library": "Este endereço não está na biblioteca do SharePoint deste projeto.",
+      "url_unavailable": "Esta biblioteca não tem endereço, por isso não é possível encontrar um arquivo pelo endereço. Escolha-o na lista.",
+      "sharing_link": "Este é um link de compartilhamento. Abra o arquivo no SharePoint e copie o endereço do navegador, ou escolha o arquivo na lista.",
+      "not_a_file": "Isto é uma pasta, não um arquivo.",
+      "file_missing": "O SharePoint não tem mais este arquivo.",
+      "already_attached": "Este arquivo já está anexado a este item de trabalho.",
+      "checksum_mismatch": "O arquivo armazenado desta versão não corresponde ao que foi enviado.",
+      "document_missing": "O documento deste anexo não existe mais."
+    }
   }
 }

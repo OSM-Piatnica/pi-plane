@@ -104,7 +104,11 @@
       "approval_step_unlocked": "відкрито ваш етап погодження <value/>",
       "approval_step_approved": "погоджено етап <value/>",
       "approval_corrections_requested": "запитано виправлення до версії <value/>",
-      "approval_approved": "погоджено версію <value/>"
+      "approval_approved": "погоджено версію <value/>",
+      "approval_escalated": "Термін етапу погодження <value/> минув",
+      "approval_corrections_answered": "відповів(-ла) на виправлення, див. версію <value/>",
+      "approval_version_withdrawn": "відкликав(-ла) версію <value/>",
+      "approval_delegated": "делегував(-ла) вам етап погодження <value/>"
     },
     "access_request": {
       "approved": "схвалено ваш запит на доступ до <value/>",

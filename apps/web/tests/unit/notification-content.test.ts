@@ -63,7 +63,17 @@ describe("notification content translations", () => {
 
 describe("acceptance notifications", () => {
   it("has a phrase for each event, with the value the API puts in the entry", () => {
-    for (const verb of ["version_added", "step_unlocked", "step_approved", "corrections_requested", "approved"]) {
+    for (const verb of [
+      "version_added",
+      "step_unlocked",
+      "step_approved",
+      "corrections_requested",
+      "approved",
+      "delegated",
+      "corrections_answered",
+      "version_withdrawn",
+      "escalated",
+    ]) {
       expect(getApprovalNotificationContent({ verb, newValue: "Brand", t: identityT })).toEqual({
         action: `notification.content.approval_${verb}`,
         value: "Brand",
@@ -81,7 +91,7 @@ describe("acceptance notifications", () => {
     for (const locale of readdirSync(localesDir)) {
       const content = readContent(locale);
       const keys = Object.keys(content).filter((name) => name.startsWith("approval_"));
-      expect(keys, locale).toHaveLength(5);
+      expect(keys, locale).toHaveLength(9);
       for (const key of keys) expect(content[key], `${locale}.${key}`).toContain("<value/>");
     }
   });

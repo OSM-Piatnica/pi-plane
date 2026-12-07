@@ -1,6 +1,6 @@
 {
   "name": "live",
-  "version": "2.3.4",
+  "version": "2.3.5",
   "private": true,
   "description": "A realtime collaborative server that powers Pi-Plane's rich text editor",
   "license": "AGPL-3.0",
@@ -61,7 +61,7 @@
     "react": "catalog:",
     "sharp": "^0.35.5",
     "uuid": "catalog:",
-    "ws": "8.22.0",
+    "ws": "8.23.0",
     "y-protocols": "^1.0.6",
     "yjs": "^13.6.20",
     "zod": "^4.6.6"

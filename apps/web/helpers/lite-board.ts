@@ -31,6 +31,9 @@ export const LITE_BOARD_OPEN_GROUPS: readonly TStateGroups[] = ["backlog", "unst
 /** How many days back the Done column reaches */
 export const LITE_BOARD_DONE_DAYS = 14;
 
+/** The drag data type that carries a work item between the board's columns */
+export const LITE_BOARD_DRAG_TYPE = "application/x-pi-plane-lite-issue";
+
 /** Days in the calendar strip */
 export const LITE_CALENDAR_STRIP_DAYS = 14;
 

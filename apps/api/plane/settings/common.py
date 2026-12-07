@@ -161,8 +161,10 @@ REST_FRAMEWORK = {
 }
 
 # Number of reverse proxies in front of the API. DRF throttles use it to pick the
-# client IP from X-Forwarded-For. Unset keeps DRF's default (None).
+# client IP from X-Forwarded-For. It defaults to 1 (the bundled proxy): DRF's own
+# default (None) keys on the whole header, which the client controls.
 _num_proxies_raw = os.environ.get("NUM_PROXIES", "").strip()
+REST_FRAMEWORK["NUM_PROXIES"] = 1
 if _num_proxies_raw.isdecimal() and len(_num_proxies_raw) <= 3:
     REST_FRAMEWORK["NUM_PROXIES"] = int(_num_proxies_raw)
 elif _num_proxies_raw:
@@ -427,6 +429,10 @@ CELERY_IMPORTS = (
     "plane.bgtasks.project_copy_task",
     # checksum check of document versions
     "plane.bgtasks.document_checksum_task",
+    # escalation of approval steps after their due date
+    "plane.bgtasks.approval_escalation_task",
+    # notifications for acceptance events: the web process imports it lazily, so the worker must load it itself
+    "plane.bgtasks.approval_notification_task",
     # people's Microsoft To Do
     "plane.bgtasks.microsoft_todo_task",
 )
@@ -523,6 +529,8 @@ if LIVE_BASE_URL and not is_valid_url(LIVE_BASE_URL):
 LIVE_BASE_PATH = os.environ.get("LIVE_BASE_PATH", "/live/")
 
 LIVE_URL = urljoin(LIVE_BASE_URL, LIVE_BASE_PATH) if LIVE_BASE_URL else None
+# Shared secret for server-to-server calls to the live server
+LIVE_SERVER_SECRET_KEY = os.environ.get("LIVE_SERVER_SECRET_KEY")
 
 # WEB URL
 WEB_URL = os.environ.get("WEB_URL")

@@ -200,6 +200,10 @@
     "step_unlocked": "Váš krok schválenia <strong>{step}</strong> je teraz dostupný (verzia {version}).",
     "step_approved": "<strong>{actor}</strong> schválil(a) krok <strong>{step}</strong> vo verzii {version}.",
     "corrections_requested": "<strong>{actor}</strong> požiadal(a) o opravy verzie {version}.",
-    "approved": "<strong>{actor}</strong> schválil(a) verziu {version}: všetky kroky sú schválené."
+    "approved": "<strong>{actor}</strong> schválil(a) verziu {version}: všetky kroky sú schválené.",
+    "escalated": "Termín kroku schválenia <strong>{step}</strong> uplynul (verzia {version}).",
+    "corrections_answered": "<strong>{actor}</strong> odpovedal(a) na opravy predchádzajúcej verzie (odpovedí: {answered}): pozri verziu {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> stiahol(-la) verziu {version}.",
+    "delegated": "<strong>{actor}</strong> vám delegoval(a) krok schválenia <strong>{step}</strong>."
   }
 }

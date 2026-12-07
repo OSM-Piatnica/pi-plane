@@ -9,16 +9,27 @@
       "default_app": "Varsayılan uygulama",
       "default_app_description": "Bu çalışma alanına girdiğinizde açılan uygulama.",
       "heading": "Uygulamalar",
-      "last_used_app": "Son kullanılan uygulama"
+      "last_used_app": "Son kullanılan uygulama",
+      "workspace_default": "Çalışma alanı varsayılanı: {app}"
     },
     "switch_to": {
       "projects": "Projeler'e geç",
       "initiatives": "Girişimler'e geç",
-      "lite": "Görevlerim'e geç"
+      "lite": "Görevlerim'e geç",
+      "wiki": "Wiki'ye geç",
+      "approvals": "Kabuller'e geç"
     },
     "apps": {
       "initiatives": "Girişimler",
-      "lite": "Görevlerim"
+      "lite": "Görevlerim",
+      "wiki": "Wiki",
+      "approvals": "Kabuller"
+    },
+    "open_projects": "Projeler'i aç",
+    "hint": {
+      "title": "Uygulamalarınız solda",
+      "description": "Soldaki çubuk, bu çalışma alanının uygulamaları arasında geçiş yapar: {apps}. Birine geçmek için G tuşuna, ardından bir sayıya basın.",
+      "dismiss": "Anladım"
     }
   },
   "approve": "Onayla",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "Görevlerim",
         "description": "Herkesin kendi iş öğelerini gösteren basit bir uygulama: şimdi ne yapılacak, ne bekliyor ve ne gecikti."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Çalışma alanına ait, iç içe geçebilen sayfalar; katıldığınız projelerin sayfalarının yanında."
+      },
+      "approvals": {
+        "title": "Kabuller",
+        "description": "Tüm kabulleri tek yerde toplayan uygulama: kartlar, aşamaya göre liste ve pano ile bir dosyayı incelemek için tam ekran sayfa."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Bazı tarihler aşağıdaki satırlardan alınır",
       "expand": "{name} öğesini genişlet",
       "collapse": "{name} öğesini daralt"
+    },
+    "metric": {
+      "title": "Hedef metrik",
+      "add": "Hedef metrik ekle",
+      "edit": "Düzenle",
+      "remove": "Metriği kaldır",
+      "name": "Metrik adı",
+      "name_placeholder": "Örneğin: yeni ambalajlardan gelen gelir",
+      "unit": "Birim",
+      "start": "Başlangıç değeri",
+      "target": "Hedef değer",
+      "current": "Güncel değer",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "invalid_number": "Yalnızca sayı girin. Ondalık basamakları nokta veya virgül ayırır.",
+      "name_required": "Değerleri olan bir metriğin adı olmalıdır.",
+      "no_figure": "İlerlemeyi görmek için başlangıç, hedef ve güncel değerleri girin.",
+      "reached": "Hedefe ulaşıldı",
+      "goes_down": "Hedef başlangıç değerinin altında: değerin düşmesi gerekir.",
+      "percent": "Hedefe giden yolun %{percentage}’i",
+      "range": "{start} değerinden {target} değerine",
+      "empty": "Hedef metrik yok. İş ilerlemesinin yanında gelir gibi bir değeri izlemek için ekleyin.",
+      "list_tooltip": "{name}: hedefe giden yolun %{percentage}’i",
+      "update_value": "{name} için yeni değer"
+    },
+    "roadmap_empty": {
+      "title": "Yol haritasında henüz bir şey yok",
+      "description": "Yol haritası hedefleri ve girişimleri zaman çizelgesinde gösterir. Burada görmek için tarihli bir tane oluşturun."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Departmanım",
+    "departments_load_failed": "Departmanlar yüklenemedi.",
     "no_departments": "Çalışma alanında henüz departman yok.",
     "none": "Yok",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "İlk {shown} gösteriliyor.",
       "empty": {
         "title": "Şu anda size ait bir şey yok",
-        "description": "Size atanmış açık iş öğeleri burada görünür."
+        "description": "Henüz size atanmış bir şey yok. Size atanan iş öğeleri burada görünür; geri kalan her şey Projeler'dedir."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Tamamlandı"
       },
       "empty_column": "Burada bir şey yok",
+      "show_more": "{count} tane daha göster",
+      "show_fewer": "Daha az göster",
       "done_hint": "{count, plural, one {Son # günde tamamlananlar} other {Son # günde tamamlananlar}}",
       "truncated": "İlk {shown} iş öğesi gösteriliyor.",
       "move_to": "{column} sütununa taşı",
       "no_state": "Bu projede \"{column}\" için bir durum yok.",
-      "move_error": "İş öğesi taşınamadı."
+      "move_error": "İş öğesi taşınamadı.",
+      "empty": {
+        "title": "Panonuz boş",
+        "description": "Pano, size atanan iş öğelerini Yapılacak, Devam ediyor ve Tamamlandı sütunlarına ayırır. Üstlenebileceğiniz işi Projeler'de bulabilirsiniz."
+      }
     },
     "quick_add": {
       "title": "Hızlı ekle",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Önümüzdeki iki hafta",
       "day_label": "{date}: {count, plural, one {son tarihi olan # iş öğesi} other {son tarihi olan # iş öğesi}}"
+    },
+    "detail": {
+      "open_in_projects": "Projeler'de aç",
+      "unavailable_title": "Bu iş öğesi kullanılamıyor",
+      "unavailable_description": "Mevcut değil ya da görme izniniz yok.",
+      "assign_to_me": "Bana ata",
+      "checklist_progress": "{total} işten {done} tanesi tamamlandı",
+      "approval_note": "Bu iş öğesi bir kabuldür. Sürümleri, adımları ve geçmişi Projeler uygulamasındadır.",
+      "review": {
+        "title": "İnceleme kararı",
+        "status": {
+          "locked": "Önceki adımlar bekleniyor",
+          "paused": "Duraklatıldı: düzeltme istendi",
+          "available": "Karar için hazır",
+          "approved": "Onaylandı"
+        },
+        "approver": "Onaylayan: {name}",
+        "acceptance": "Kabulün parçası",
+        "decided": "{name} tarafından {date} tarihinde onaylandı",
+        "request_corrections": "Düzeltme iste",
+        "comment_label": "Neyin düzeltilmesi gerekiyor? (zorunlu)",
+        "approved_toast": "Onaylandı.",
+        "corrections_toast": "Düzeltme istendi.",
+        "error": "Karar kaydedilemedi.",
+        "load_error": "Kabul yüklenemedi."
+      },
+      "back": "Görevlerim'e dön"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Kişiler çalışma alanına girdiğinde, kendi varsayılan uygulamalarını seçmemişlerse açılan uygulama.",
+    "none": "Varsayılan yok",
+    "roles": {
+      "admin": "Yöneticiler",
+      "guest": "Konuklar",
+      "member": "Üyeler"
+    },
+    "title": "Role göre varsayılan uygulama"
   },
   "approval": {
     "title": "Kabul",
@@ -1286,7 +1377,8 @@
       "approved": "Onaylandı",
       "corrections": "Düzeltme istendi",
       "in_approval": "Onayda",
-      "older": "Eski sürüm"
+      "older": "Eski sürüm",
+      "withdrawn": "Geri çekildi"
     },
     "status": {
       "preparation": "Hazırlık",
@@ -1370,7 +1462,9 @@
         "self_dependency": "Bir adım kendi onayını bekleyemez.",
         "missing_dependency": "Adım, var olmayan bir adımı bekliyor.",
         "cycle": "Kilit açma koşulları bir döngü oluşturuyor. Koşulları veya adımların sırasını değiştirin."
-      }
+      },
+      "suggestions_title": "Öneriler (RACI):",
+      "suggestion_aria": "{name} kişisini onaylayan olarak seç"
     },
     "history": {
       "load_error": "Geçmiş yüklenemedi.",
@@ -1381,7 +1475,11 @@
       "approved": "{number}. sürüm onaylandı.",
       "corrections_requested": "{actor}, {number}. sürüm için düzeltme istedi.",
       "workflow_changed": "{actor} iş akışını değiştirdi.",
-      "approvals_reset": "{number}. sürümün onayları sıfırlandı."
+      "approvals_reset": "{number}. sürümün onayları sıfırlandı.",
+      "escalated": "{step} adımı: son tarih geçti, üst makama iletildi.",
+      "version_withdrawn": "{actor} {number} sürümünü geri çekti.",
+      "corrections_answered": "{actor} önceki sürümün düzeltmelerini yanıtladı ({count} yanıt), {number} sürümüne bakın.",
+      "delegated": "{actor}, {step} adımını {from} kişisinden {to} kişisine devretti."
     },
     "toasts": {
       "approved": "Onaylandı.",
@@ -1392,7 +1490,13 @@
       "version_failed": "Dosya yüklendi ancak onaya gönderilemedi.",
       "workflow_saved": "İş akışı kaydedildi.",
       "workflow_saved_reset": "İş akışı kaydedildi. {number}. sürümün onayları sıfırlandı.",
-      "workflow_failed": "İş akışı kaydedilemedi."
+      "workflow_failed": "İş akışı kaydedilemedi.",
+      "withdrawn": "Sürüm geri çekildi.",
+      "withdraw_failed": "Sürüm geri çekilemedi.",
+      "answers_saved": "Yanıtlar gönderildi.",
+      "answers_failed": "Yanıtlar gönderilemedi.",
+      "delegated": "Adım devredildi.",
+      "delegate_failed": "Adım devredilemedi."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} onaylandı",
@@ -1437,7 +1541,45 @@
       "not_configured": "Belge deposu kullanılamıyor.",
       "throttled": "Depolama alanı meşgul. Birazdan tekrar deneyin.",
       "upload_unsupported": "Bu depolama alanı tarayıcıdan yükleme kabul edemez.",
-      "upload_failed": "Dosya depolama alanına gönderilemedi."
+      "upload_failed": "Dosya depolama alanına gönderilemedi.",
+      "version_decided": "Bu sürüm hakkında biri zaten karar verdi, bu yüzden geri çekilemez.",
+      "request_not_current": "Yanıtlar, düzeltilen sürümü izleyen sürümde verilir.",
+      "explanation_required": "Maddenin neden olduğu gibi bırakıldığını açıklayın.",
+      "answer_too_long": "Yanıt çok uzun.",
+      "delegate_not_allowed": "Bir adımı yalnızca onaylayanı, kabulün sahibi veya bir proje yöneticisi devredebilir.",
+      "no_department": "Onaylayan hiçbir departmana ait değil; bu adımı yalnızca bir proje yöneticisi devredebilir.",
+      "other_department": "Bir adım yalnızca onaylayanıyla aynı departmandaki birine devredilebilir.",
+      "step_decided": "Bu adım için karar zaten verilmiş, bu yüzden artık devredilemez.",
+      "same_approver": "Bu kişi adımı zaten onaylıyor."
+    },
+    "withdraw": {
+      "action": "Geri çek",
+      "title": "{number} sürümü geri çekilsin mi?",
+      "description": "Sürüm geçmişte geri çekilmiş olarak kalır ve onay önceki sürüme döner. Daha önce bilgilendirilen onaylayıcılara haber verilir.",
+      "confirm": "Sürümü geri çek"
+    },
+    "reasons": {
+      "title": "{number} sürümüne ilişkin düzeltmeler",
+      "reason": "Gerekçe",
+      "remark": "Not, sayfa {page}",
+      "fixed": "Düzeltildi",
+      "explained": "Açıklandı",
+      "waiting": "Henüz yanıt yok",
+      "answer": "Düzeltmeleri yanıtla",
+      "dialog_title": "Düzeltmeleri yanıtlayın",
+      "dialog_description": "Her madde için bu sürümde düzeltildiğini belirtin veya neden olduğu gibi bırakıldığını açıklayın. Onaylayıcılar yanıtlarınızı sürümün yanında görür.",
+      "text_placeholder": "Kısa not",
+      "save": "Yanıtları gönder"
+    },
+    "delegate": {
+      "action": "Devret",
+      "action_aria": "{name} adımını devret",
+      "title": "Adımı devret",
+      "description": "{step} adımını {approver} ile aynı departmandaki birine devredin. Verilmiş bir karar, onu veren kişide kalır.",
+      "label": "Yeni onaylayan",
+      "placeholder": "Bir kişi seçin",
+      "none": "Bu adımı devredecek kimse yok. Bir adım, onaylayanın departmanındaki kişilere devredilebilir; proje yöneticisi projedeki herkesi seçebilir.",
+      "submit": "Devret"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Yükleniyor… {percent}%",
     "checking": "Dosya denetleniyor… {percent}%",
     "finishing": "Tamamlanıyor…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Onayımı bekleyenler",
+      "owned": "Bana ait olanlar",
+      "all": "Tümü"
+    },
+    "views": {
+      "label": "Görünüm",
+      "cards": "Kartlar",
+      "board": "Pano",
+      "list": "Liste"
+    },
+    "stages": {
+      "preparation": "Hazırlık",
+      "in_approval": "Onayda",
+      "corrections_requested": "Düzeltme istendi",
+      "approved": "Onaylandı"
+    },
+    "table": {
+      "name": "İş öğesi",
+      "stage": "Aşama",
+      "version": "Sürüm",
+      "steps": "Adımlar",
+      "due_date": "Son tarih",
+      "owner": "Sahip"
+    },
+    "csv": {
+      "key": "Anahtar",
+      "name": "Ad",
+      "stage": "Aşama",
+      "version": "Sürüm",
+      "steps": "Onaylanan adımlar",
+      "due_date": "Son tarih",
+      "owner": "Sahip",
+      "approvers_now": "Bekleyen kişi"
+    },
+    "search_label": "Kabullerde ara",
+    "search_placeholder": "Ada veya anahtara göre ara",
+    "refresh": "Yenile",
+    "load_error": "Kabuller yüklenemedi.",
+    "load_more": "Daha fazla yükle",
+    "shown": "{total} içinden {shown} gösteriliyor",
+    "board_partial": "Pano, şimdiye kadar yüklenen kabulleri gösterir. Kalanını görmek için daha fazla yükleyin.",
+    "card": {
+      "version": "Sürüm {number}",
+      "no_version": "Henüz sürüm yok",
+      "steps": "{approved} / {total} adım onaylandı",
+      "waiting_for_you": "Sizi bekliyor",
+      "no_owner": "Sahip yok",
+      "no_due_date": "Son tarih yok"
+    },
+    "filters": {
+      "button": "Filtreler",
+      "button_active": "Filtreler ({count})",
+      "clear": "Filtreleri temizle",
+      "stage": "Aşama",
+      "all_stages": "Tüm aşamalar",
+      "project": "Proje",
+      "all_projects": "Tüm projeler",
+      "owner": "Sahip",
+      "approver": "Onaylayan",
+      "anyone": "Herkes",
+      "due_from": "Son tarih başlangıcı",
+      "due_to": "Son tarih bitişi",
+      "overdue": "Yalnızca gecikenler",
+      "sort": "Sırala",
+      "order": {
+        "due": "Son tarih",
+        "-updated": "Son güncellenen",
+        "name": "Ad"
+      }
+    },
+    "empty": {
+      "title_waiting": "Onayınızı bekleyen bir şey yok",
+      "description_waiting": "Kararınızı gerektiren kabuller burada görünür.",
+      "title_owned": "Size ait kabul yok",
+      "description_owned": "Sahibi olduğunuz iş öğelerinin kabulleri burada görünür.",
+      "title_all": "Henüz kabul yok",
+      "description_all": "Bir iş öğesinde dosya kabule gönderildiğinde kabuller burada görünür.",
+      "filtered_title": "Eşleşen kabul yok",
+      "filtered_description": "Daha fazlasını görmek için filtreleri değiştirin veya temizleyin."
+    },
+    "export": {
+      "button": "CSV olarak dışa aktar",
+      "title": "Dışa aktarma eksik",
+      "capped": "Dosya yalnızca ilk {limit} kabulü içerir.",
+      "failed": "Dışa aktarma başarısız oldu. Tekrar deneyin."
+    },
+    "detail": {
+      "title": "Kabul",
+      "back": "Kabullere dön",
+      "viewer": "Dosya görüntüleyici",
+      "no_version": "Bu kabulün henüz sürümü yok.",
+      "unavailable_title": "Kabul kullanılamıyor",
+      "unavailable_description": "Kabul yüklenemedi."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Yeni sayfa",
+    "new_subpage": "Yeni alt sayfa",
+    "workspace_pages": "Çalışma alanı sayfaları",
+    "project_pages": "Proje sayfaları",
+    "share_with_workspace": "Çalışma alanıyla paylaş",
+    "archived": "Arşivlenmiş sayfalar",
+    "expand": "{name} öğesini genişlet",
+    "collapse": "{name} öğesini daralt",
+    "move": "Taşı",
+    "move_description": "Altına yerleştirileceği sayfayı seçin.",
+    "move_to_top": "En üst düzey",
+    "empty_title": "Henüz sayfa yok",
+    "empty_description": "Çalışma alanı sayfaları bir projeye değil, tüm çalışma alanına aittir. İlkini oluşturun.",
+    "home_description": "Kenar çubuğundan bir sayfa seçin veya yeni bir sayfa oluşturun.",
+    "projects_empty": "Açabileceğiniz proje sayfası yok.",
+    "more_pages": "Bu projede başka sayfalar var: hepsini görmek için projeyi açın.",
+    "archived_empty": "Arşivlenmiş sayfa yok.",
+    "create_failed": "Sayfa oluşturulamadı.",
+    "move_failed": "Sayfa taşınamadı. Kendi altına veya kendi alt sayfalarının altına taşınamaz ve iç içe geçme derinliği sınırlıdır.",
+    "moved": "Sayfa taşındı."
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint'e yükle",
+    "link": "SharePoint dosyasını bağla",
+    "link_title": "SharePoint'ten bir dosya bağla",
+    "link_description": "\"{library}\" kitaplığından bir dosya seçin veya adresini yapıştırın. Dosya kopyalanmaz, SharePoint'te kalır.",
+    "browse_tab": "Gözat",
+    "url_tab": "Adresi yapıştır",
+    "folder": "klasör",
+    "not_linkable": "ek olarak eklenemez",
+    "link_action": "Bağla",
+    "loading": "Yükleniyor…",
+    "empty_folder": "Bu klasör boş.",
+    "load_error": "Klasör okunamadı.",
+    "link_error": "Dosya bağlanamadı.",
+    "url_label": "Dosyanın SharePoint'teki adresi",
+    "url_hint": "Dosya SharePoint'te açıkken adresi tarayıcıdan kopyalayın. Paylaşım bağlantıları çalışmaz.",
+    "url_invalid": "Bu bir SharePoint adresine benzemiyor.",
+    "uploaded_title": "Dosya yüklendi",
+    "uploaded_message": "Dosya SharePoint'te ve bu iş öğesine ek olarak eklendi.",
+    "linked_title": "Dosya bağlandı",
+    "linked_message": "SharePoint dosyası bu iş öğesine ek olarak eklendi. Kopyalanmadı.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Bu dosya SharePoint'te saklanıyor.",
+    "checksum_mismatch": "Saklanan dosya artık yüklenen dosyayla eşleşmiyor.",
+    "open_in_sharepoint": "SharePoint'te aç",
+    "take_over_changes": "SharePoint'teki değişiklikleri al",
+    "updated_title": "Ek güncellendi",
+    "updated_message": "Ek artık güncel dosyayı gösteriyor (sürüm {number}).",
+    "no_changes_title": "Değişiklik yok",
+    "no_changes_message": "Dosya, gösterilen sürümden bu yana değişmedi.",
+    "update_error": "Değişiklikler alınamadı.",
+    "errors": {
+      "sharepoint_unavailable": "Bu projede SharePoint dosyaları eklenemez. SharePoint kurulmamış veya projede SharePoint kitaplığı yok.",
+      "invalid_path": "Bu yoldan SharePoint dosyaları bağlanamaz.",
+      "invalid_url": "Bir dosyanın adresini SharePoint'in tarayıcıda gösterdiği şekilde yapıştırın.",
+      "outside_library": "Bu adres, bu projenin SharePoint kitaplığında değil.",
+      "url_unavailable": "Bu kitaplığın adresi yok, bu yüzden dosya adresiyle bulunamaz. Dosyayı listeden seçin.",
+      "sharing_link": "Bu bir paylaşım bağlantısı. Dosyayı SharePoint'te açıp adresi tarayıcıdan kopyalayın veya dosyayı listeden seçin.",
+      "not_a_file": "Bu bir klasör, dosya değil.",
+      "file_missing": "SharePoint'te artık bu dosya yok.",
+      "already_attached": "Bu dosya zaten bu iş öğesine ekli.",
+      "checksum_mismatch": "Bu sürümün saklanan dosyası yüklenen dosyayla eşleşmiyor.",
+      "document_missing": "Bu ekin belgesi artık mevcut değil."
+    }
   }
 }

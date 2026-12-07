@@ -192,6 +192,10 @@
     "step_unlocked": "Ihr Freigabeschritt <strong>{step}</strong> ist jetzt verfügbar (Version {version}).",
     "step_approved": "<strong>{actor}</strong> hat den Schritt <strong>{step}</strong> in Version {version} freigegeben.",
     "corrections_requested": "<strong>{actor}</strong> hat Korrekturen an Version {version} angefordert.",
-    "approved": "<strong>{actor}</strong> hat Version {version} freigegeben: Alle Schritte sind freigegeben."
+    "approved": "<strong>{actor}</strong> hat Version {version} freigegeben: Alle Schritte sind freigegeben.",
+    "escalated": "Die Frist des Freigabeschritts <strong>{step}</strong> ist abgelaufen (Version {version}).",
+    "corrections_answered": "<strong>{actor}</strong> hat die Korrekturen an der vorherigen Version beantwortet ({answered} beantwortet): siehe Version {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> hat Version {version} zurückgezogen.",
+    "delegated": "<strong>{actor}</strong> hat Ihnen den Freigabeschritt <strong>{step}</strong> übertragen."
   }
 }

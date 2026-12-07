@@ -7,7 +7,11 @@
 import { action, makeObservable, observable, runInAction } from "mobx";
 import type {
   TApproval,
+  TApprovalAnswerPayload,
+  TApprovalCorrectionRequest,
   TApprovalEvent,
+  TApproverSuggestions,
+  TDelegationCandidate,
   TApprovalStepPayload,
   TApprovalVersionDetail,
   TApprovalVersionSummary,
@@ -25,6 +29,11 @@ type TApprovalApi = Pick<
   | "approveStep"
   | "requestCorrections"
   | "listEvents"
+  | "approverSuggestions"
+  | "delegates"
+  | "delegateStep"
+  | "withdrawVersion"
+  | "answerCorrections"
 >;
 
 export interface IApprovalStore {
@@ -68,6 +77,34 @@ export interface IApprovalStore {
     issueId: string,
     documentVersionId: string
   ) => Promise<TApprovalVersionDetail>;
+  /** C8a: suggested approvers from the RACI approver departments (read each time, not kept). */
+  fetchApproverSuggestions: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string
+  ) => Promise<TApproverSuggestions>;
+  /** C8a: who the person may hand a step to (read each time, not kept). */
+  fetchDelegates: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string
+  ) => Promise<TDelegationCandidate[]>;
+  delegateStep: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string,
+    approverId: string
+  ) => Promise<TApproval>;
+  withdrawVersion: (workspaceSlug: string, projectId: string, issueId: string, number: number) => Promise<TApproval>;
+  answerCorrections: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    correctionId: string,
+    answers: TApprovalAnswerPayload[]
+  ) => Promise<TApprovalCorrectionRequest>;
 }
 
 export const approvalVersionKey = (issueId: string, number: number) => `${issueId}:${number}`;
@@ -100,6 +137,9 @@ export class ApprovalStore implements IApprovalStore {
       approveStep: action,
       requestCorrections: action,
       addVersion: action,
+      delegateStep: action,
+      withdrawVersion: action,
+      answerCorrections: action,
     });
   }
 
@@ -190,5 +230,44 @@ export class ApprovalStore implements IApprovalStore {
     await this.fetchApproval(workspaceSlug, projectId, issueId);
     runInAction(() => this.invalidate(issueId));
     return version;
+  };
+
+  fetchApproverSuggestions = (workspaceSlug: string, projectId: string, issueId: string) =>
+    this.service.approverSuggestions(workspaceSlug, projectId, issueId);
+
+  fetchDelegates = async (workspaceSlug: string, projectId: string, issueId: string, stepId: string) => {
+    const { candidates } = await this.service.delegates(workspaceSlug, projectId, issueId, stepId);
+    return candidates;
+  };
+
+  delegateStep = async (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    stepId: string,
+    approverId: string
+  ) => {
+    const approval = await this.service.delegateStep(workspaceSlug, projectId, issueId, stepId, approverId);
+    runInAction(() => this.setApproval(issueId, approval));
+    return approval;
+  };
+
+  withdrawVersion = async (workspaceSlug: string, projectId: string, issueId: string, number: number) => {
+    const approval = await this.service.withdrawVersion(workspaceSlug, projectId, issueId, number);
+    runInAction(() => this.setApproval(issueId, approval));
+    return approval;
+  };
+
+  answerCorrections = async (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    correctionId: string,
+    answers: TApprovalAnswerPayload[]
+  ) => {
+    const correction = await this.service.answerCorrections(workspaceSlug, projectId, issueId, correctionId, answers);
+    // the answers show next to the version, and in the history
+    runInAction(() => this.invalidate(issueId));
+    return correction;
   };
 }

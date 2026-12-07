@@ -9,16 +9,27 @@
       "default_app": "默认应用",
       "default_app_description": "进入此工作区时打开的应用。",
       "heading": "应用",
-      "last_used_app": "上次使用的应用"
+      "last_used_app": "上次使用的应用",
+      "workspace_default": "工作区默认：{app}"
     },
     "switch_to": {
       "projects": "切换到项目",
       "initiatives": "切换到举措",
-      "lite": "切换到我的任务"
+      "lite": "切换到我的任务",
+      "wiki": "切换到 Wiki",
+      "approvals": "切换到验收"
     },
     "apps": {
       "initiatives": "举措",
-      "lite": "我的任务"
+      "lite": "我的任务",
+      "wiki": "Wiki",
+      "approvals": "验收"
+    },
+    "open_projects": "打开项目",
+    "hint": {
+      "title": "您的应用在左侧",
+      "description": "左侧的栏可在此工作区的应用之间切换：{apps}。按 G，再按数字，即可跳转到对应的应用。",
+      "dismiss": "知道了"
     }
   },
   "approve": "批准",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "我的任务",
         "description": "一个简单的应用，显示每个人自己的工作项：现在要做什么、在等什么、什么已逾期。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "属于工作区的页面，支持嵌套，与您参与的项目的页面并列显示。"
+      },
+      "approvals": {
+        "title": "验收",
+        "description": "一个集中展示所有验收的应用：卡片、列表和按阶段划分的看板，以及用于审阅文件的全屏页面。"
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "部分日期取自下方的行",
       "expand": "展开 {name}",
       "collapse": "折叠 {name}"
+    },
+    "metric": {
+      "title": "目标指标",
+      "add": "添加目标指标",
+      "edit": "编辑",
+      "remove": "移除指标",
+      "name": "指标名称",
+      "name_placeholder": "例如：新包装的收入",
+      "unit": "单位",
+      "start": "起始值",
+      "target": "目标值",
+      "current": "当前值",
+      "save": "保存",
+      "cancel": "取消",
+      "invalid_number": "请只输入数字。小数点可用句点或逗号。",
+      "name_required": "带有数值的指标需要名称。",
+      "no_figure": "输入起始值、目标值和当前值即可查看进度。",
+      "reached": "已达成目标",
+      "goes_down": "目标值低于起始值：该值应当下降。",
+      "percent": "已完成目标的 {percentage}%",
+      "range": "从 {start} 到 {target}",
+      "empty": "暂无目标指标。添加后，可在工作进度旁跟踪收入等数字。",
+      "list_tooltip": "{name}：已完成目标的 {percentage}%",
+      "update_value": "{name} 的新值"
+    },
+    "roadmap_empty": {
+      "title": "路线图上还没有内容",
+      "description": "路线图在时间线上显示目标和举措。创建带日期的项目后，即可在此查看。"
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "我的部门",
+    "departments_load_failed": "无法加载部门。",
     "no_departments": "工作区还没有部门。",
     "none": "无",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "显示前 {shown} 项。",
       "empty": {
         "title": "目前没有您的事项",
-        "description": "分配给您的未完成工作项会显示在这里。"
+        "description": "尚未分配给您任何事项。分配给您的工作项会显示在这里，其余内容都在项目中。"
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "已完成"
       },
       "empty_column": "这里没有内容",
+      "show_more": "再显示 {count} 项",
+      "show_fewer": "收起",
       "done_hint": "{count, plural, one {最近 # 天内完成} other {最近 # 天内完成}}",
       "truncated": "显示前 {shown} 个工作项。",
       "move_to": "移到“{column}”",
       "no_state": "此项目没有“{column}”对应的状态。",
-      "move_error": "无法移动工作项。"
+      "move_error": "无法移动工作项。",
+      "empty": {
+        "title": "您的看板是空的",
+        "description": "看板会把分配给您的工作项分为待办、进行中和已完成。可在项目中找到要承担的工作。"
+      }
     },
     "quick_add": {
       "title": "快速添加",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "未来两周",
       "day_label": "{date}：{count, plural, one {# 个工作项到期} other {# 个工作项到期}}"
+    },
+    "detail": {
+      "open_in_projects": "在项目中打开",
+      "unavailable_title": "此工作项不可用",
+      "unavailable_description": "它不存在，或您无权查看。",
+      "assign_to_me": "分配给我",
+      "checklist_progress": "已完成 {done}/{total}",
+      "approval_note": "此工作项是一项验收。其版本、步骤和历史记录在项目应用中。",
+      "review": {
+        "title": "审核决定",
+        "status": {
+          "locked": "正在等待前面的步骤",
+          "paused": "已暂停：已请求修改",
+          "available": "可以做决定",
+          "approved": "已批准"
+        },
+        "approver": "批准人：{name}",
+        "acceptance": "所属验收",
+        "decided": "{name} 于 {date} 批准",
+        "request_corrections": "请求修改",
+        "comment_label": "需要修改什么？（必填）",
+        "approved_toast": "已批准。",
+        "corrections_toast": "已请求修改。",
+        "error": "无法保存决定。",
+        "load_error": "无法加载验收。"
+      },
+      "back": "返回我的任务"
     }
+  },
+  "workspace_default_apps": {
+    "description": "进入工作区时打开的应用。仅在本人未选择默认应用时生效。",
+    "none": "无默认",
+    "roles": {
+      "admin": "管理员",
+      "guest": "访客",
+      "member": "成员"
+    },
+    "title": "按角色设置默认应用"
   },
   "approval": {
     "title": "验收",
@@ -1286,7 +1377,8 @@
       "approved": "已批准",
       "corrections": "已请求修改",
       "in_approval": "审批中",
-      "older": "旧版本"
+      "older": "旧版本",
+      "withdrawn": "已撤回"
     },
     "status": {
       "preparation": "准备中",
@@ -1370,7 +1462,9 @@
         "self_dependency": "步骤不能等待其自身的审批。",
         "missing_dependency": "该步骤正在等待一个不存在的步骤。",
         "cycle": "解锁条件形成了循环。请更改条件或步骤顺序。"
-      }
+      },
+      "suggestions_title": "建议（RACI）：",
+      "suggestion_aria": "选择 {name} 作为审批人"
     },
     "history": {
       "load_error": "无法加载历史。",
@@ -1381,7 +1475,11 @@
       "approved": "版本 {number} 已批准。",
       "corrections_requested": "{actor} 请求修改版本 {number}。",
       "workflow_changed": "{actor} 更改了工作流。",
-      "approvals_reset": "版本 {number} 的审批已重置。"
+      "approvals_reset": "版本 {number} 的审批已重置。",
+      "escalated": "步骤 {step}:已超过截止日期,已升级处理。",
+      "version_withdrawn": "{actor} 撤回了版本 {number}。",
+      "corrections_answered": "{actor} 回复了上一版本的修改意见（{count} 条），请查看版本 {number}。",
+      "delegated": "{actor} 将 {step} 从 {from} 委派给了 {to}。"
     },
     "toasts": {
       "approved": "已批准。",
@@ -1392,7 +1490,13 @@
       "version_failed": "文件已上传，但无法发送审批。",
       "workflow_saved": "工作流已保存。",
       "workflow_saved_reset": "工作流已保存。版本 {number} 的审批已重置。",
-      "workflow_failed": "无法保存工作流。"
+      "workflow_failed": "无法保存工作流。",
+      "withdrawn": "版本已撤回。",
+      "withdraw_failed": "无法撤回该版本。",
+      "answers_saved": "回复已发送。",
+      "answers_failed": "无法发送回复。",
+      "delegated": "步骤已委派。",
+      "delegate_failed": "无法委派该步骤。"
     },
     "bar": {
       "progress": "v{version} · 已批准 {approved}/{total}",
@@ -1437,7 +1541,45 @@
       "not_configured": "文档存储不可用。",
       "throttled": "存储正忙。请稍后重试。",
       "upload_unsupported": "此存储不支持从浏览器上传。",
-      "upload_failed": "无法将文件发送到存储。"
+      "upload_failed": "无法将文件发送到存储。",
+      "version_decided": "已有人对该版本作出决定，因此无法撤回。",
+      "request_not_current": "回复应在被修改版本的下一个版本上提交。",
+      "explanation_required": "请说明该项为何保持原样。",
+      "answer_too_long": "回复过长。",
+      "delegate_not_allowed": "只有该步骤的审批人、验收的所有者或项目管理员可以委派它。",
+      "no_department": "审批人不属于任何部门，因此只有项目管理员可以委派此步骤。",
+      "other_department": "步骤只能委派给与其审批人同部门的人。",
+      "step_decided": "该步骤已有决定，无法再委派。",
+      "same_approver": "此人已是该步骤的审批人。"
+    },
+    "withdraw": {
+      "action": "撤回",
+      "title": "撤回版本 {number}？",
+      "description": "该版本将作为已撤回保留在历史记录中，审批会回到上一个版本。已收到通知的审批人会被告知此次撤回。",
+      "confirm": "撤回版本"
+    },
+    "reasons": {
+      "title": "版本 {number} 的修改意见",
+      "reason": "原因",
+      "remark": "批注，第 {page} 页",
+      "fixed": "已修改",
+      "explained": "已说明",
+      "waiting": "尚无回复",
+      "answer": "回复修改意见",
+      "dialog_title": "回复修改意见",
+      "dialog_description": "请对每一项说明已在此版本中修改，或解释为何保持原样。审批人会在版本旁看到您的回复。",
+      "text_placeholder": "简短备注",
+      "save": "发送回复"
+    },
+    "delegate": {
+      "action": "委派",
+      "action_aria": "委派步骤 {name}",
+      "title": "委派步骤",
+      "description": "将 {step} 转交给与 {approver} 同部门的人。已做出的决定仍归做出决定的人。",
+      "label": "新审批人",
+      "placeholder": "选择一个人",
+      "none": "没有人可以接手此步骤。步骤可以转交给审批人所在部门的人员；项目管理员可以选择项目中的任何人。",
+      "submit": "委派"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "正在上传…{percent}%",
     "checking": "正在检查文件…{percent}%",
     "finishing": "即将完成…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "等待我审批",
+      "owned": "我负责的",
+      "all": "全部"
+    },
+    "views": {
+      "label": "视图",
+      "cards": "卡片",
+      "board": "看板",
+      "list": "列表"
+    },
+    "stages": {
+      "preparation": "准备中",
+      "in_approval": "审批中",
+      "corrections_requested": "已请求修改",
+      "approved": "已批准"
+    },
+    "table": {
+      "name": "工作项",
+      "stage": "阶段",
+      "version": "版本",
+      "steps": "步骤",
+      "due_date": "截止日期",
+      "owner": "负责人"
+    },
+    "csv": {
+      "key": "键",
+      "name": "名称",
+      "stage": "阶段",
+      "version": "版本",
+      "steps": "已批准步骤",
+      "due_date": "截止日期",
+      "owner": "负责人",
+      "approvers_now": "等待审批人"
+    },
+    "search_label": "搜索验收",
+    "search_placeholder": "按名称或键搜索",
+    "refresh": "刷新",
+    "load_error": "无法加载验收。",
+    "load_more": "加载更多",
+    "shown": "显示 {shown} / {total}",
+    "board_partial": "看板显示目前已加载的验收。加载更多以查看其余内容。",
+    "card": {
+      "version": "版本 {number}",
+      "no_version": "暂无版本",
+      "steps": "已批准 {approved} / {total} 个步骤",
+      "waiting_for_you": "等待您处理",
+      "no_owner": "无负责人",
+      "no_due_date": "无截止日期"
+    },
+    "filters": {
+      "button": "筛选",
+      "button_active": "筛选（{count}）",
+      "clear": "清除筛选",
+      "stage": "阶段",
+      "all_stages": "所有阶段",
+      "project": "项目",
+      "all_projects": "所有项目",
+      "owner": "负责人",
+      "approver": "审批人",
+      "anyone": "任何人",
+      "due_from": "截止日期起",
+      "due_to": "截止日期止",
+      "overdue": "仅显示已逾期",
+      "sort": "排序方式",
+      "order": {
+        "due": "截止日期",
+        "-updated": "最近更新",
+        "name": "名称"
+      }
+    },
+    "empty": {
+      "title_waiting": "没有等待您审批的内容",
+      "description_waiting": "需要您决定的验收会显示在这里。",
+      "title_owned": "您没有负责的验收",
+      "description_owned": "您负责的工作项的验收会显示在这里。",
+      "title_all": "暂无验收",
+      "description_all": "在工作项中将文件送交验收后，验收会显示在这里。",
+      "filtered_title": "没有匹配的验收",
+      "filtered_description": "更改或清除筛选条件以查看更多。"
+    },
+    "export": {
+      "button": "导出 CSV",
+      "title": "导出不完整",
+      "capped": "文件仅包含前 {limit} 个验收。",
+      "failed": "导出失败。请重试。"
+    },
+    "detail": {
+      "title": "验收",
+      "back": "返回验收",
+      "viewer": "文件查看器",
+      "no_version": "此验收暂无版本。",
+      "unavailable_title": "验收不可用",
+      "unavailable_description": "无法加载该验收。"
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新建页面",
+    "new_subpage": "新建子页面",
+    "workspace_pages": "工作区页面",
+    "project_pages": "项目页面",
+    "share_with_workspace": "与工作区共享",
+    "archived": "已归档的页面",
+    "expand": "展开 {name}",
+    "collapse": "折叠 {name}",
+    "move": "移动",
+    "move_description": "选择要放在其下的页面。",
+    "move_to_top": "顶层",
+    "empty_title": "还没有页面",
+    "empty_description": "工作区页面属于整个工作区，而不是某个项目。请创建第一个页面。",
+    "home_description": "在侧边栏中选择一个页面，或新建页面。",
+    "projects_empty": "没有您可以打开的项目页面。",
+    "more_pages": "此项目还有更多页面：打开项目即可查看全部。",
+    "archived_empty": "没有已归档的页面。",
+    "create_failed": "无法创建页面。",
+    "move_failed": "无法移动页面。页面不能放在自身或其子页面之下，嵌套深度也有限制。",
+    "moved": "页面已移动。"
+  },
+  "sharepoint_attachments": {
+    "upload": "上传到 SharePoint",
+    "link": "链接 SharePoint 文件",
+    "link_title": "从 SharePoint 链接文件",
+    "link_description": "请从库“{library}”中选择文件，或粘贴其地址。文件不会被复制，仍保留在 SharePoint 中。",
+    "browse_tab": "浏览",
+    "url_tab": "粘贴地址",
+    "folder": "文件夹",
+    "not_linkable": "无法作为附件添加",
+    "link_action": "链接",
+    "loading": "加载中…",
+    "empty_folder": "此文件夹为空。",
+    "load_error": "无法读取该文件夹。",
+    "link_error": "无法链接该文件。",
+    "url_label": "文件在 SharePoint 中的地址",
+    "url_hint": "在 SharePoint 中打开文件后，从浏览器中复制地址。共享链接无效。",
+    "url_invalid": "这看起来不是 SharePoint 地址。",
+    "uploaded_title": "文件已上传",
+    "uploaded_message": "文件已存入 SharePoint，并已附加到此工作项。",
+    "linked_title": "文件已链接",
+    "linked_message": "SharePoint 文件已附加到此工作项，且未被复制。",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "此文件保存在 SharePoint 中。",
+    "checksum_mismatch": "已存储的文件与上传的文件不再一致。",
+    "open_in_sharepoint": "在 SharePoint 中打开",
+    "take_over_changes": "获取 SharePoint 中的更改",
+    "updated_title": "附件已更新",
+    "updated_message": "附件现在显示当前文件（版本 {number}）。",
+    "no_changes_title": "没有更改",
+    "no_changes_message": "自所显示的版本以来，文件没有变化。",
+    "update_error": "无法获取更改。",
+    "errors": {
+      "sharepoint_unavailable": "此项目无法附加 SharePoint 文件。SharePoint 尚未设置，或此项目没有 SharePoint 库。",
+      "invalid_path": "无法从此路径链接 SharePoint 文件。",
+      "invalid_url": "请粘贴 SharePoint 在浏览器中显示的文件地址。",
+      "outside_library": "此地址不在本项目的 SharePoint 库中。",
+      "url_unavailable": "此库没有地址，因此无法通过地址查找文件。请从列表中选择。",
+      "sharing_link": "这是共享链接。请在 SharePoint 中打开文件并从浏览器中复制地址，或从列表中选择文件。",
+      "not_a_file": "这是文件夹，不是文件。",
+      "file_missing": "SharePoint 中已不存在此文件。",
+      "already_attached": "此文件已附加到此工作项。",
+      "checksum_mismatch": "此版本已存储的文件与上传的文件不一致。",
+      "document_missing": "此附件的文档已不存在。"
+    }
   }
 }

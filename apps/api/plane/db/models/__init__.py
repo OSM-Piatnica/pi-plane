@@ -81,6 +81,7 @@ from .workspace import (
 )
 
 from .workspace_feature import WorkspaceFeature
+from .workspace_default_app import WorkspaceRoleDefaultApp
 
 from .favorite import UserFavorite
 
@@ -165,6 +166,8 @@ from .approval import (
     ApprovalStep,
     ApprovalUnlockMode,
     ApprovalVersion,
+    CorrectionAnswer,
+    CorrectionAnswerOutcome,
     CorrectionRequest,
 )
 

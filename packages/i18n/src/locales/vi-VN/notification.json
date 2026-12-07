@@ -104,7 +104,11 @@
       "approval_step_unlocked": "đã mở bước phê duyệt <value/> của bạn",
       "approval_step_approved": "đã phê duyệt bước <value/>",
       "approval_corrections_requested": "đã yêu cầu chỉnh sửa phiên bản <value/>",
-      "approval_approved": "đã phê duyệt phiên bản <value/>"
+      "approval_approved": "đã phê duyệt phiên bản <value/>",
+      "approval_escalated": "Đã quá hạn bước phê duyệt <value/>",
+      "approval_corrections_answered": "đã phản hồi các chỉnh sửa, xem phiên bản <value/>",
+      "approval_version_withdrawn": "đã rút lại phiên bản <value/>",
+      "approval_delegated": "đã ủy quyền bước phê duyệt <value/> cho bạn"
     },
     "access_request": {
       "approved": "đã chấp thuận yêu cầu tham gia <value/> của bạn",

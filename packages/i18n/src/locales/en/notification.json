@@ -104,7 +104,11 @@
       "approval_step_unlocked": "made your approval step <value/> available",
       "approval_step_approved": "approved the step <value/>",
       "approval_corrections_requested": "requested corrections to version <value/>",
-      "approval_approved": "approved version <value/>"
+      "approval_approved": "approved version <value/>",
+      "approval_escalated": "The due date of the approval step <value/> has passed",
+      "approval_corrections_answered": "answered the corrections, see version <value/>",
+      "approval_version_withdrawn": "withdrew version <value/>",
+      "approval_delegated": "delegated the approval step <value/> to you"
     },
     "access_request": {
       "approved": "approved your request to join <value/>",

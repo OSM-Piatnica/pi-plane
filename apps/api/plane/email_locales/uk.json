@@ -200,6 +200,10 @@
     "step_unlocked": "Ваш етап погодження <strong>{step}</strong> тепер доступний (версія {version}).",
     "step_approved": "<strong>{actor}</strong>: погоджено етап <strong>{step}</strong> у версії {version}.",
     "corrections_requested": "<strong>{actor}</strong>: запитано виправлення до версії {version}.",
-    "approved": "<strong>{actor}</strong>: погоджено версію {version}, усі етапи погоджені."
+    "approved": "<strong>{actor}</strong>: погоджено версію {version}, усі етапи погоджені.",
+    "escalated": "Термін етапу погодження <strong>{step}</strong> минув (версія {version}).",
+    "corrections_answered": "<strong>{actor}</strong>: надано відповіді на виправлення до попередньої версії (відповідей: {answered}), див. версію {version}.",
+    "version_withdrawn": "<strong>{actor}</strong>: відкликано версію {version}.",
+    "delegated": "<strong>{actor}</strong> делегував(-ла) вам етап погодження <strong>{step}</strong>."
   }
 }

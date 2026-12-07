@@ -104,7 +104,11 @@
       "approval_step_unlocked": "membuka langkah persetujuan Anda <value/>",
       "approval_step_approved": "menyetujui langkah <value/>",
       "approval_corrections_requested": "meminta perbaikan pada versi <value/>",
-      "approval_approved": "menyetujui versi <value/>"
+      "approval_approved": "menyetujui versi <value/>",
+      "approval_escalated": "Tenggat langkah persetujuan <value/> telah lewat",
+      "approval_corrections_answered": "menjawab perbaikan, lihat versi <value/>",
+      "approval_version_withdrawn": "menarik versi <value/>",
+      "approval_delegated": "mendelegasikan langkah persetujuan <value/> kepada Anda"
     },
     "access_request": {
       "approved": "menyetujui permintaan Anda untuk bergabung dengan <value/>",

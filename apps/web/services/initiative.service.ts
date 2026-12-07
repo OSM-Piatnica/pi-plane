@@ -85,7 +85,7 @@ export class InitiativeService extends APIService {
   async createUpdate(
     workspaceSlug: string,
     initiativeId: string,
-    data: { health: TInitiativeHealth; text: string }
+    data: { health: TInitiativeHealth; text: string; metric_value?: number | null }
   ): Promise<TInitiativeUpdate> {
     return this.unwrap(this.post(this.url(workspaceSlug, `${initiativeId}/updates/`), data));
   }

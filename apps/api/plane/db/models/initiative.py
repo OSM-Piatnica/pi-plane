@@ -54,6 +54,13 @@ class Initiative(BaseModel):
     logo_props = models.JSONField(default=dict, blank=True)
     color = models.CharField(max_length=255, blank=True, default="")
     sort_order = models.FloatField(default=65535)
+    # An optional target metric, apart from the work progress: a name, the value it started at, the value it should
+    # reach and the value now (entered by hand, or with a status update). The target may be below the start
+    metric_name = models.CharField(max_length=255, blank=True, default="")
+    metric_unit = models.CharField(max_length=32, blank=True, default="")
+    metric_start = models.DecimalField(max_digits=20, decimal_places=6, null=True, blank=True)
+    metric_target = models.DecimalField(max_digits=20, decimal_places=6, null=True, blank=True)
+    metric_current = models.DecimalField(max_digits=20, decimal_places=6, null=True, blank=True)
 
     class Meta:
         constraints = [
@@ -206,6 +213,8 @@ class InitiativeUpdate(BaseModel):
     )
     health = models.CharField(max_length=20, choices=InitiativeHealth.choices)
     text = models.TextField(blank=True, default="")
+    # The value of the target metric at the time of the update, when the update carried one
+    metric_value = models.DecimalField(max_digits=20, decimal_places=6, null=True, blank=True)
 
     class Meta:
         verbose_name = "Initiative Update"

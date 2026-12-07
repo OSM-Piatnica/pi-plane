@@ -388,7 +388,7 @@ class InitiativeEpicDetailEndpoint(_InitiativeView):
 
 
 class InitiativeUpdatesEndpoint(_InitiativeView):
-    """Status notes of an initiative or a goal. A new one becomes the health of the initiative."""
+    """Status notes of an initiative or a goal. A new one becomes its health, and its metric value the current one."""
 
     def get(self, request, slug, pk):
         workspace = self._workspace(slug)
@@ -405,8 +405,16 @@ class InitiativeUpdatesEndpoint(_InitiativeView):
             return _error("Initiative not found.", status.HTTP_404_NOT_FOUND)
         serializer = InitiativeUpdateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        value = serializer.validated_data.get("metric_value")
+        if value is not None and not initiative.metric_name:
+            return _error("This has no target metric to give a value for.")
         with transaction.atomic():
             update = serializer.save(initiative=initiative, author=request.user)
             initiative.health = update.health
-            initiative.save(update_fields=["health", "updated_at", "updated_by"])
+            fields = ["health", "updated_at", "updated_by"]
+            if value is not None:
+                # The newest value is the current one; an update without a value leaves it
+                initiative.metric_current = value
+                fields.append("metric_current")
+            initiative.save(update_fields=fields)
         return Response(InitiativeUpdateSerializer(update).data, status=status.HTTP_201_CREATED)

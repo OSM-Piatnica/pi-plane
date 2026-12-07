@@ -4,10 +4,11 @@ The app rail is the narrow vertical bar on the left edge of a workspace. Each it
 "app": a part of Pi-Plane with its own routes and its own contextual sidebar. The rail is
 built from a registry, so adding an app means registering it rather than editing the shell.
 
-The registry holds three apps, in this order: **Projects**, **My tasks** (Lite, E1,
-[`lite.md`](./lite.md)) and **Initiatives** (F2, [`initiatives.md`](./initiatives.md)).
+The registry holds five apps, in this order: **Projects**, **My tasks** (Lite, E1,
+[`lite.md`](./lite.md)), **Approvals** (C6, [`approvals-app.md`](./approvals-app.md)), **Initiatives** (F2, [`initiatives.md`](./initiatives.md)) and **Wiki** (G4,
+[`wiki.md`](./wiki.md)).
 My tasks is enabled for every member, guests included, once a workspace admin switches the `lite`
-feature on; Initiatives for workspace admins and members once its feature is on. Until then
+feature on; Initiatives and Wiki for workspace admins and members once their features are on. Until then
 Projects is the only app: there is nothing to switch
 between, so the rail is not shown and the shell looks exactly as it did before the registry.
 
@@ -229,7 +230,7 @@ dialog and the landing appear for that user.
 ## A user's preferences
 
 All of this exists only for a user with more than one enabled app, which today means My tasks is
-switched on, or Initiatives is and the user is a workspace admin or member.
+switched on, or Initiatives or Wiki is and the user is a workspace admin or member.
 
 ### Order and hidden apps
 
@@ -267,11 +268,13 @@ When a user enters a workspace, `<AppRailLanding>` (in the workspace layout) dec
 go. The order is:
 
 1. **An explicit deep link.** Any path other than the workspace root is opened as it is.
-2. **The default app**, when one is set and it is enabled for the user.
-3. **The last used app** in this workspace, when it is still enabled. It is kept in
+2. **The person's own default app**, when one is set and it is enabled for them.
+3. **The workspace default of their role** (E4, see "Default app per role" below), when the
+   workspace has one for their workspace role and it is enabled for them.
+4. **The last used app** in this workspace, when it is still enabled. It is kept in
    `localStorage` (`APP_RAIL_LAST_APP_<workspaceSlug>`), so it is per device, and a blocked or
    full storage just means nothing is remembered.
-4. **The workspace root as before**: the home of the Projects app.
+5. **The workspace root as before**: the home of the Projects app.
 
 Details:
 
@@ -280,11 +283,11 @@ Details:
   deep link), switching workspaces, and another user signing in in the same tab. Going to the root
   later, for example with the Projects rail item, is not a new entry and is not redirected.
   Nothing is decided until the user is known.
-- The root stays blank for a moment while the user's properties load, so the Projects home does
+- The root stays blank for a moment while the user's properties and the role default load, so the Projects home does
   not flash before the redirect. If they do not load within three seconds the root opens as
   before. With a single app, and on any deep link, nothing waits.
 - A default app that was switched off for the user later is skipped (step 3 applies) and shown
-  as "Last used app" in the dialog; the stored key is left alone.
+  as "Last used app" in the dialog (or "Workspace default: ..."); the stored key is left alone.
 - If the app that owns the root is not enabled for a user, they land in their first enabled app
   instead of on a page they cannot use.
 
@@ -293,17 +296,97 @@ The pure logic is `getAppRailLandingApp`, `getAppRailLandingRedirect` and `resol
 Note the two meanings of "default": `isDefault` in an app definition marks the app that owns
 every path no other app claims (Projects); `default_app` is a user's choice of where to land.
 
-### Not built yet
+### Default app per role
 
-- **Default app per role** (for example guests land in Lite; roadmap E4). It fits between steps 2
-  and 3: pass the workspace's default for the user's role to `getAppRailLandingApp` as a further
-  candidate. The workspace side can be a `WorkspaceFeature`-like row or a field; nothing here
-  assumes where it is stored.
-- **A workspace admin setting another member's default app** (E4). `default_app` is on the row
-  keyed by workspace and user, so an admin endpoint can write it for any member without touching
-  `WorkspaceMember` or the member list payload.
-- **Restricting a role to some apps** (`allowed_apps`, later). That is an `isEnabled` concern: the
-  landing already handles a user whose root app is not enabled.
+A workspace admin chooses, for each workspace role (admin, member, guest), the app people of that
+role land in when they have not chosen one themselves, for example guests land in My tasks. A
+person's own choice always wins; the role's default applies only when they have none; without
+either the landing is as before (last used app, then the workspace root). The role is the
+person's workspace role.
+
+- **Storage.** `WorkspaceRoleDefaultApp` (`workspace`, `role`, `app`; one row per workspace and role,
+  table `workspace_role_default_apps`, migration `0174`). `app` is null for "no default". A table of
+  its own keeps the fork's changes out of `Workspace` and `WorkspaceMember`, which upstream edits,
+  and it needs no change when a role or app is added.
+- **API.** `GET`/`PATCH /api/workspaces/:slug/default-apps/` (`plane/app/views/workspace/default_app.py`,
+  rules in `plane/utils/workspace_default_apps.py`).
+  - `GET`, every member: `{ role, default_app }`, the default that applies to the caller's role
+    (null when none or not usable). Workspace admins also get `role_defaults` (what applies to
+    each role) and `options` (the apps each role may be given now).
+  - `PATCH`, workspace admins only: `{ "guest": "lite", "member": null }`; a key is a role name
+    and the value an app key or null to clear. Nothing is saved when one entry is wrong (400):
+    unknown role, unknown app, an app whose workspace feature is switched off, or an app the role
+    cannot use (Initiatives is not for guests).
+  - The rules (`APP_REQUIRED_FEATURES`, `APP_MIN_ROLES`) mirror the `isEnabled` predicates of the
+    registry; a web unit test checks the app keys, keep the rest in step when an app is added.
+- **A default that stops being usable** (its feature was switched off later) reads as none on
+  `GET`; the row is kept and applies again when the feature is switched on. The web landing also
+  skips an app that is not enabled for the person, so it falls back to the last used app.
+- **Web.** `useWorkspaceDefaultApps` (SWR, one key shared by the landing, the dialog and the
+  settings page). The Features settings page has a section "Default app per role" with one
+  select per role. In the customise navigation dialog the person's "no choice" option reads
+  "Workspace default: My tasks" when their role has a default, else "Last used app". The landing
+  waits for the answer together with the person's properties (and gives up after the same three
+  seconds if the request fails).
+- **Pure logic.** `getAppRailLandingApp(enabledApps, own, lastUsed, roleDefault)` and the
+  `roleDefaultAppKey` input of `getAppRailLandingRedirect` / `resolveAppRailLanding`.
+
+### Not built
+
+- **A workspace admin setting another member's own default app.** `default_app` is on the row
+  keyed by workspace and user, so an admin endpoint could write it without touching
+  `WorkspaceMember`; not done, the role default covers the use case.
+- **Opting out of the role default.** "Last used app" in the dialog means "no choice", so a person
+  whose role has a default cannot ask for the last used app; that would need an explicit stored
+  value.
+- **Restricting a role to some apps** (`WorkspaceMember.allowed_apps`, "restrict a role to Lite";
+  later). That is an `isEnabled` concern: the landing already handles a user whose root app is not
+  enabled.
+
+## First-run hint and empty states (G5)
+
+### First-run hint
+
+A person who has two or more apps and has not seen the hint gets a small card at the bottom left,
+beside the rail: "Your apps are on the left", the names of their apps and the `G` + number shortcut,
+with a "Got it" button. `<AppRailHint>` is mounted in the workspace layout next to the outlet,
+inside `<AppRailLanding>`, so it follows the landing: a deep link or the landing redirect is decided
+first, the page opens, and only then does the hint appear. The hint never redirects or blocks.
+
+- **When.** `shouldShowAppRailHint`: the user is known, the rail is on screen (more than one
+  enabled app and not undocked) and the hint was not dismissed. With one app it never shows. The apps
+  named are the ones the person has enabled, hidden apps included.
+- **Accessibility.** The card is `role="status"` (`aria-live="polite"`) and is closed with a normal
+  button, so it is reachable by keyboard and announced when it appears. It does not take focus, and
+  the area around the card lets clicks through.
+- **Storage.** `localStorage` key `APP_RAIL_HINT_DISMISSED_<userId>`: per person and device, not
+  per workspace (the rail looks the same in every workspace, and a hint in each would nag).
+  No column was added: the profile and `WorkspaceUserProperties` would need a migration for a flag
+  that is only a convenience. A blocked or full storage is handled (`rail-hint.ts`): the hint shows
+  again on the next load. Existing users see it once after the update.
+
+### Empty states
+
+`<AppEmptyState title description action? withProjectsLink?>` (`components/app-rail/app-empty-state.tsx`)
+is the shared empty state of the apps other than Projects: what the page is for and why it is empty,
+and one next step, with "Open Projects" when the work to start from lives in the full Projects app.
+Initiatives lists keep the existing `EmptyStateDetailed` with its create buttons and gain "Open Projects".
+
+| Page                | Text                                              | Next step                            |
+| ------------------- | ------------------------------------------------- | ------------------------------------ |
+| My tasks home       | nothing assigned yet; everything else in Projects | Open Projects                        |
+| My tasks board      | the board sorts assigned items; none yet          | Open Projects                        |
+| My tasks detail     | work item missing or not visible                  | Back to My tasks, Open Projects      |
+| Initiatives list    | existing text                                     | New initiative / goal, Open Projects |
+| Initiatives roadmap | the roadmap needs initiatives with dates          | All initiatives                      |
+| Initiatives detail  | existing "not found"                              | All initiatives                      |
+
+The sections of My tasks home keep their one-line empty texts (they are parts of a page, not pages),
+and the Initiatives sidebar keeps its short note.
+
+**Approvals.** The Approvals app is built in C6 and not merged yet. When it lands, its empty pages
+should use `AppEmptyState` (with `withProjectsLink`), and its name is picked up by the hint from the
+registry without changes.
 
 ## Keyboard shortcuts
 

@@ -57,6 +57,7 @@ from plane.app.views import (
     WorkspaceStickyViewSet,
     WorkspaceUserPreferenceViewSet,
     WorkspaceFeatureEndpoint,
+    WorkspaceDefaultAppEndpoint,
     WorkspaceWorkItemTemplateViewSet,
     WorkspaceIssueTypeViewSet,
     WorkspaceIssueTypeCatalogueEndpoint,
@@ -417,5 +418,11 @@ urlpatterns = [
         "workspaces/<str:slug>/features/",
         WorkspaceFeatureEndpoint.as_view(),
         name="workspace-features",
+    ),
+    # Default app per role
+    path(
+        "workspaces/<str:slug>/default-apps/",
+        WorkspaceDefaultAppEndpoint.as_view(),
+        name="workspace-default-apps",
     ),
 ]

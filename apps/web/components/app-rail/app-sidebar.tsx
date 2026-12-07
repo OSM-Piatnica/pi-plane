@@ -6,9 +6,11 @@
 
 import type { ComponentType } from "react";
 import type { TAppRailAppKey } from "@plane/types";
+import { ApprovalsAppSidebar } from "@/app/(all)/[workspaceSlug]/(approvals)/_sidebar";
 import { InitiativesAppSidebar } from "@/app/(all)/[workspaceSlug]/(initiatives)/_sidebar";
 import { LiteAppSidebar } from "@/app/(all)/[workspaceSlug]/(lite)/_sidebar";
 import { ProjectAppSidebar } from "@/app/(all)/[workspaceSlug]/(projects)/_sidebar";
+import { WikiAppSidebar } from "@/app/(all)/[workspaceSlug]/(wiki)/_sidebar";
 
 /**
  * Contextual sidebar of each rail app. An app without an entry has no sidebar.
@@ -20,7 +22,9 @@ import { ProjectAppSidebar } from "@/app/(all)/[workspaceSlug]/(projects)/_sideb
 const APP_RAIL_APP_SIDEBARS: Partial<Record<TAppRailAppKey, ComponentType>> = {
   projects: ProjectAppSidebar,
   lite: LiteAppSidebar,
+  approvals: ApprovalsAppSidebar,
   initiatives: InitiativesAppSidebar,
+  wiki: WikiAppSidebar,
 };
 
 /** The sidebar registered for a rail app, for use in that app's layout */

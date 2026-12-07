@@ -228,8 +228,9 @@ export const isWorkspaceRootPath = (pathname: string, workspaceSlug: string | un
  * The app a user should land in when entering a workspace without a deep link:
  *
  * 1. their default app (`default_app` of their workspace properties), when it is enabled for them;
- * 2. else the app they last used in this workspace, when it is still enabled;
- * 3. else nothing: the workspace root renders as it always did (the home of the default app).
+ * 2. else the workspace default of their role (E4), when it is enabled for them;
+ * 3. else the app they last used in this workspace, when it is still enabled;
+ * 4. else nothing: the workspace root renders as it always did (the home of the default app).
  *
  * One exception keeps a restricted user from landing in an app they cannot use: when the app
  * that owns the workspace root is not enabled, the first enabled app is the landing app.
@@ -237,10 +238,12 @@ export const isWorkspaceRootPath = (pathname: string, workspaceSlug: string | un
 export const getAppRailLandingApp = <TKey extends string>(
   enabledApps: readonly TAppRailApp<TKey>[],
   defaultAppKey: string | null | undefined,
-  lastUsedAppKey: string | null | undefined
+  lastUsedAppKey: string | null | undefined,
+  roleDefaultAppKey?: string | null
 ): TAppRailApp<TKey> | undefined => {
   const preferred =
     (defaultAppKey ? enabledApps.find((app) => app.key === defaultAppKey) : undefined) ??
+    (roleDefaultAppKey ? enabledApps.find((app) => app.key === roleDefaultAppKey) : undefined) ??
     (lastUsedAppKey ? enabledApps.find((app) => app.key === lastUsedAppKey) : undefined);
   if (preferred) return preferred;
   return enabledApps.some((app) => app.isDefault) ? undefined : enabledApps[0];
@@ -255,11 +258,14 @@ export type TAppRailLandingInput<TKey extends string> = {
   defaultAppKey: string | null | undefined;
   /** The app remembered on this device for this workspace */
   lastUsedAppKey: string | null | undefined;
+  /** The workspace's default app for the user's role (E4); applies when the user has none of their own */
+  roleDefaultAppKey?: string | null;
 };
 
 /**
  * Where to send a user who has just entered a workspace, or undefined to leave them where they
- * are. The order is: explicit deep link, default app, last used app, the workspace root as before.
+ * are. The order is: explicit deep link, the user's default app, the default of their role in the
+ * workspace, last used app, the workspace root as before.
  *
  * - Any path other than the workspace root is a deep link and is never redirected.
  * - A landing app whose own address is the workspace root needs no redirect.
@@ -270,9 +276,10 @@ export const getAppRailLandingRedirect = <TKey extends string>({
   workspaceSlug,
   defaultAppKey,
   lastUsedAppKey,
+  roleDefaultAppKey,
 }: TAppRailLandingInput<TKey>): string | undefined => {
   if (!workspaceSlug || !isWorkspaceRootPath(pathname, workspaceSlug)) return undefined;
-  const landingApp = getAppRailLandingApp(enabledApps, defaultAppKey, lastUsedAppKey);
+  const landingApp = getAppRailLandingApp(enabledApps, defaultAppKey, lastUsedAppKey, roleDefaultAppKey);
   if (!landingApp) return undefined;
   const href = landingApp.getHref(workspaceSlug);
   return isWorkspaceRootPath(href, workspaceSlug) ? undefined : href;
@@ -301,7 +308,10 @@ export type TAppRailLandingStep =
  */
 export const resolveAppRailLanding = <TKey extends string>(
   input: TAppRailLandingInput<TKey> & {
-    /** False while the user's workspace properties (and so `defaultAppKey`) have not loaded */
+    /**
+     * False while the user's workspace properties (`defaultAppKey`) or the workspace default of
+     * their role (`roleDefaultAppKey`) have not loaded
+     */
     isDefaultAppKnown: boolean;
   }
 ): TAppRailLandingStep => {

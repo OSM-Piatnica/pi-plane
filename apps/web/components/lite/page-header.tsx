@@ -13,6 +13,7 @@ import { useTranslation } from "@plane/i18n";
 import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { AppHeader } from "@/components/core/app-header";
 import { PageHead } from "@/components/core/page-title";
+import { LITE_TOUCH_SQUARE_BUTTONS_CLASS } from "@/helpers/lite-mobile";
 
 type Props = {
   /** The page's name, already translated */
@@ -44,13 +45,15 @@ export function LitePageHeader(props: Props) {
               </Breadcrumbs>
             </Header.LeftItem>
             <Header.RightItem>
-              <IconButton
-                variant="ghost"
-                size="md"
-                icon={<Icon icon={<RefreshOutline className={isRefreshing ? "animate-spin" : undefined} />} />}
-                aria-label={t("lite.refresh")}
-                onClick={onRefresh}
-              />
+              <div className={LITE_TOUCH_SQUARE_BUTTONS_CLASS}>
+                <IconButton
+                  variant="ghost"
+                  size="md"
+                  icon={<Icon icon={<RefreshOutline className={isRefreshing ? "animate-spin" : undefined} />} />}
+                  aria-label={t("lite.refresh")}
+                  onClick={onRefresh}
+                />
+              </div>
             </Header.RightItem>
           </Header>
         }

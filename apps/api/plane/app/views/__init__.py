@@ -69,6 +69,7 @@ from .workspace.favorite import (
 from .workspace.recent_visit import UserRecentVisitViewSet
 from .workspace.user_preference import WorkspaceUserPreferenceViewSet
 from .workspace.feature import WorkspaceFeatureEndpoint
+from .workspace.default_app import WorkspaceDefaultAppEndpoint
 
 from .workspace.member import (
     WorkSpaceMemberViewSet,
@@ -93,6 +94,7 @@ from .workspace.user_group import (
     UserGroupMemberDetailEndpoint,
     UserGroupMembersEndpoint,
 )
+from .workspace.approval import WorkspaceApprovalListEndpoint
 from .workspace.focus import ProjectFocusEndpoint, WorkspaceFocusEndpoint
 from .workspace.initiative import (
     InitiativeDetailEndpoint,
@@ -190,6 +192,12 @@ from .issue.approval import (
     ApprovalVersionEndpoint,
     ApprovalWorkflowEndpoint,
 )
+from .issue.approval_delegation import (
+    ApprovalApproverSuggestionsEndpoint,
+    ApprovalStepDelegateEndpoint,
+    ApprovalStepDelegatesEndpoint,
+)
+from .issue.approval_reasons import ApprovalCorrectionAnswersEndpoint, ApprovalVersionWithdrawEndpoint
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,
@@ -214,6 +222,13 @@ from .issue.attachment import (
     IssueAttachmentEndpoint,
     # V2
     IssueAttachmentV2Endpoint,
+)
+
+from .issue.document_attachment import (
+    IssueDocumentAttachmentBrowseEndpoint,
+    IssueDocumentAttachmentEndpoint,
+    IssueDocumentAttachmentLinkEndpoint,
+    IssueDocumentAttachmentTargetEndpoint,
 )
 
 from .issue.comment import IssueCommentViewSet, CommentReactionViewSet
@@ -259,6 +274,16 @@ from .page.base import (
 )
 from .page.version import PageVersionEndpoint
 from .page.live import PageLiveAccessEndpoint
+from .page.wiki import (
+    WikiPageAccessEndpoint,
+    WikiPageArchiveEndpoint,
+    WikiPageDescriptionEndpoint,
+    WikiPageDetailEndpoint,
+    WikiPageListEndpoint,
+    WikiPageLockEndpoint,
+    WikiPageVersionEndpoint,
+    WikiProjectPagesEndpoint,
+)
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint

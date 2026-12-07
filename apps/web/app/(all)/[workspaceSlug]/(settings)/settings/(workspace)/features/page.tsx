@@ -6,6 +6,7 @@
 
 import { useEffect } from "react";
 import { observer } from "mobx-react";
+import { useSWRConfig } from "swr";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { TWorkspaceFeatureKey } from "@plane/types";
@@ -14,11 +15,13 @@ import { LogoSpinner } from "@/components/common/logo-spinner";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
+import { WorkspaceDefaultApps } from "@/components/settings/workspace/default-apps";
 import { getWorkspaceFeaturesPageAccess } from "@/components/settings/workspace/features-access";
 import { WorkspaceFeaturesList } from "@/components/settings/workspace/features-list";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+import { getWorkspaceDefaultAppsKey } from "@/hooks/use-workspace-default-apps";
 import { useWorkspaceFeatures } from "@/hooks/use-workspace-features";
 import type { Route } from "./+types/page";
 import { FeaturesWorkspaceSettingsHeader } from "./header";
@@ -35,6 +38,7 @@ function WorkspaceFeaturesSettingsPage({ params }: Route.ComponentProps) {
   const { getWorkspaceRoleByWorkspaceSlug } = useUserPermissions();
   const { currentWorkspace } = useWorkspace();
   const { features, availableFeatures, updateFeature } = useWorkspaceFeatures();
+  const { mutate } = useSWRConfig();
 
   const hasFeatures = availableFeatures.length > 0;
   // wait for the membership to load, so an admin never sees "not authorised" for a moment
@@ -54,9 +58,12 @@ function WorkspaceFeaturesSettingsPage({ params }: Route.ComponentProps) {
   if (access === "denied") return <NotAuthorizedView section="settings" className="h-auto" />;
 
   const handleToggle = (key: TWorkspaceFeatureKey, isEnabled: boolean) => {
-    updateFeature(workspaceSlug, key, isEnabled).catch(() =>
-      setToast({ type: "error", title: t("toast.error"), message: t("something_went_wrong_please_try_again") })
-    );
+    updateFeature(workspaceSlug, key, isEnabled)
+      // the apps a role may be given depend on the switches
+      .then(() => mutate(getWorkspaceDefaultAppsKey(workspaceSlug)))
+      .catch(() =>
+        setToast({ type: "error", title: t("toast.error"), message: t("something_went_wrong_please_try_again") })
+      );
   };
 
   const pageTitle = currentWorkspace?.name ? `${currentWorkspace.name} - ${t("common.features")}` : undefined;
@@ -67,6 +74,7 @@ function WorkspaceFeaturesSettingsPage({ params }: Route.ComponentProps) {
       <div className="w-full">
         <SettingsHeading title={t("common.features")} description={t("workspace_features.description")} />
         <WorkspaceFeaturesList features={availableFeatures} flags={features} onToggle={handleToggle} />
+        <WorkspaceDefaultApps workspaceSlug={workspaceSlug} />
       </div>
     </SettingsContentWrapper>
   );

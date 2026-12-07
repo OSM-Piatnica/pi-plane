@@ -33,12 +33,15 @@ from plane.db.models import (
 from plane.settings.redis import redis_instance
 from plane.utils.approval.notifications import (
     APPROVED,
+    CORRECTIONS_ANSWERED,
     CORRECTIONS_REQUESTED,
+    DELEGATED,
     RACI,
     SENDER,
     STEP_APPROVED,
     STEP_UNLOCKED,
     VERSION_ADDED,
+    VERSION_WITHDRAWN,
     correction_excerpt,
     email_preference_allows,
     plan_notifications,
@@ -53,6 +56,9 @@ TITLES = {
     STEP_APPROVED: "approved the step {steps}",
     CORRECTIONS_REQUESTED: "requested corrections to version {version}",
     APPROVED: "approved version {version}",
+    DELEGATED: "delegated the step {steps} to you",
+    CORRECTIONS_ANSWERED: "answered {count} items of the corrections to the previous version, see version {version}",
+    VERSION_WITHDRAWN: "withdrew version {version}",
 }
 
 
@@ -109,6 +115,8 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
             str(step_id): name
             for step_id, name in ApprovalStep.objects.filter(approval=approval).values_list("id", "name")
         }
+        # the number of items answered, for the event that carries one (C8b)
+        counts = {entry["event"]: entry.get("count") for entry in events if entry.get("count") is not None}
         corrections = {}
         for entry in events:
             if entry.get("correction_id"):
@@ -127,9 +135,10 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
         for user_id, entry in plan.items():
             event = entry["event"]
             names = [step_names[step_id] for step_id in entry["step_ids"] if step_id in step_names]
+            title = TITLES[event].format(version=number, steps=", ".join(names), count=counts.get(event, 0))
             steps = ", ".join(names)
             # the value the inbox entry shows: the step for step events, the version number for the others
-            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED) else str(number or "")
+            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED, DELEGATED) else str(number or "")
             activity = {
                 "id": str(uuid.uuid4()),
                 "verb": event,
@@ -142,6 +151,8 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
                 "new_identifier": None,
             }
             approval_data = {"event": event, "version": number, "steps": names}
+            if event in counts:
+                approval_data["count"] = counts[event]
             notifications.append(
                 Notification(
                     workspace_id=issue.workspace_id,
@@ -151,7 +162,7 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
                     receiver_id=user_id,
                     entity_identifier=issue.id,
                     entity_name="issue",
-                    title=f"{actor_name} {TITLES[event].format(version=number, steps=steps)}",
+                    title=f"{actor_name} {title}",
                     data={"issue": _issue_data(issue, project), "issue_activity": activity, "approval": approval_data},
                 )
             )

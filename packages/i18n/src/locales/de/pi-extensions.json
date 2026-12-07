@@ -9,16 +9,27 @@
       "default_app": "Standard-App",
       "default_app_description": "Die App, die beim Öffnen dieses Arbeitsbereichs angezeigt wird.",
       "heading": "Apps",
-      "last_used_app": "Zuletzt verwendete App"
+      "last_used_app": "Zuletzt verwendete App",
+      "workspace_default": "Standard des Arbeitsbereichs: {app}"
     },
     "switch_to": {
       "projects": "Zu Projekte wechseln",
       "initiatives": "Zu Initiativen wechseln",
-      "lite": "Zu Meine Aufgaben wechseln"
+      "lite": "Zu Meine Aufgaben wechseln",
+      "wiki": "Zu Wiki wechseln",
+      "approvals": "Zu Abnahmen wechseln"
     },
     "apps": {
       "initiatives": "Initiativen",
-      "lite": "Meine Aufgaben"
+      "lite": "Meine Aufgaben",
+      "wiki": "Wiki",
+      "approvals": "Abnahmen"
+    },
+    "open_projects": "Projekte öffnen",
+    "hint": {
+      "title": "Ihre Apps sind links",
+      "description": "Die Leiste links wechselt zwischen den Apps dieses Arbeitsbereichs: {apps}. Drücken Sie G und dann eine Zahl, um zu einer App zu springen.",
+      "dismiss": "Verstanden"
     }
   },
   "approve": "Genehmigen",
@@ -347,6 +358,14 @@
       "lite": {
         "title": "Meine Aufgaben",
         "description": "Eine einfache App mit den eigenen Arbeitselementen jeder Person: was jetzt zu tun ist, was wartet und was überfällig ist."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Seiten, die zum Arbeitsbereich gehören, mit Verschachtelung, neben den Seiten der Projekte, in denen Sie mitarbeiten."
+      },
+      "approvals": {
+        "title": "Abnahmen",
+        "description": "Eine App mit allen Abnahmen an einem Ort: Karten, eine Liste und ein Board nach Phasen sowie eine Vollbildseite zur Prüfung einer Datei."
       }
     }
   },
@@ -989,6 +1008,34 @@
       "rolled_up_bar": "Einige Daten stammen aus den Zeilen darunter",
       "expand": "{name} aufklappen",
       "collapse": "{name} zuklappen"
+    },
+    "metric": {
+      "title": "Zielkennzahl",
+      "add": "Zielkennzahl hinzufügen",
+      "edit": "Bearbeiten",
+      "remove": "Kennzahl entfernen",
+      "name": "Name der Kennzahl",
+      "name_placeholder": "Zum Beispiel: Umsatz mit neuen Verpackungen",
+      "unit": "Einheit",
+      "start": "Startwert",
+      "target": "Zielwert",
+      "current": "Aktueller Wert",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "invalid_number": "Nur Zahlen eingeben. Ein Punkt oder ein Komma trennt die Dezimalstellen.",
+      "name_required": "Eine Kennzahl mit Werten benötigt einen Namen.",
+      "no_figure": "Start-, Ziel- und aktuellen Wert eingeben, um den Fortschritt zu sehen.",
+      "reached": "Ziel erreicht",
+      "goes_down": "Der Zielwert liegt unter dem Startwert: Der Wert soll sinken.",
+      "percent": "{percentage} % des Weges zum Ziel",
+      "range": "Von {start} bis {target}",
+      "empty": "Keine Zielkennzahl. Fügen Sie eine hinzu, um neben dem Arbeitsfortschritt eine Größe wie den Umsatz zu verfolgen.",
+      "list_tooltip": "{name}: {percentage} % des Weges zum Ziel",
+      "update_value": "Neuer Wert für {name}"
+    },
+    "roadmap_empty": {
+      "title": "Noch nichts in der Roadmap",
+      "description": "Die Roadmap zeigt Ziele und Initiativen auf einer Zeitleiste. Erstellen Sie eine mit Terminen, damit sie hier erscheint."
     }
   },
   "raci": {
@@ -1003,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Meine Abteilung",
+    "departments_load_failed": "Die Abteilungen konnten nicht geladen werden.",
     "no_departments": "Der Arbeitsbereich hat noch keine Abteilungen.",
     "none": "Keine",
     "properties": {
@@ -1194,7 +1242,7 @@
       "truncated": "Die ersten {shown} werden angezeigt.",
       "empty": {
         "title": "Im Moment nichts für Sie",
-        "description": "Hier erscheinen offene Arbeitselemente, die Ihnen zugewiesen sind."
+        "description": "Ihnen ist noch nichts zugewiesen. Ihnen zugewiesene Arbeitselemente erscheinen hier; alles andere finden Sie in Projekten."
       },
       "sections": {
         "now": {
@@ -1237,11 +1285,17 @@
         "done": "Erledigt"
       },
       "empty_column": "Hier ist nichts",
+      "show_more": "{count} weitere anzeigen",
+      "show_fewer": "Weniger anzeigen",
       "done_hint": "{count, plural, one {Erledigt am letzten # Tag} other {Erledigt in den letzten # Tagen}}",
       "truncated": "Die ersten {shown} Arbeitselemente werden angezeigt.",
       "move_to": "Nach {column} verschieben",
       "no_state": "Dieses Projekt hat keinen Status für „{column}“.",
-      "move_error": "Das Arbeitselement konnte nicht verschoben werden."
+      "move_error": "Das Arbeitselement konnte nicht verschoben werden.",
+      "empty": {
+        "title": "Ihr Board ist leer",
+        "description": "Das Board ordnet Ihnen zugewiesene Arbeitselemente in die Spalten Zu erledigen, In Arbeit und Erledigt. Arbeit zum Übernehmen finden Sie in Projekten."
+      }
     },
     "quick_add": {
       "title": "Schnell hinzufügen",
@@ -1260,7 +1314,44 @@
     "calendar": {
       "title": "Nächste zwei Wochen",
       "day_label": "{date}: {count, plural, one {# Arbeitselement fällig} other {# Arbeitselemente fällig}}"
+    },
+    "detail": {
+      "open_in_projects": "In Projekten öffnen",
+      "unavailable_title": "Dieses Arbeitselement ist nicht verfügbar",
+      "unavailable_description": "Es existiert nicht oder Sie dürfen es nicht sehen.",
+      "assign_to_me": "Mir zuweisen",
+      "checklist_progress": "{done} von {total} erledigt",
+      "approval_note": "Dieses Arbeitselement ist eine Abnahme. Ihre Versionen, Schritte und der Verlauf sind in der Projekte-App.",
+      "review": {
+        "title": "Prüfentscheidung",
+        "status": {
+          "locked": "Wartet auf frühere Schritte",
+          "paused": "Pausiert: Korrekturen angefordert",
+          "available": "Bereit für eine Entscheidung",
+          "approved": "Genehmigt"
+        },
+        "approver": "Genehmiger: {name}",
+        "acceptance": "Teil der Abnahme",
+        "decided": "Genehmigt von {name} am {date}",
+        "request_corrections": "Korrekturen anfordern",
+        "comment_label": "Was muss korrigiert werden? (erforderlich)",
+        "approved_toast": "Genehmigt.",
+        "corrections_toast": "Korrekturen angefordert.",
+        "error": "Die Entscheidung konnte nicht gespeichert werden.",
+        "load_error": "Die Abnahme konnte nicht geladen werden."
+      },
+      "back": "Zurück zu Meine Aufgaben"
     }
+  },
+  "workspace_default_apps": {
+    "description": "Die App, in der Personen beim Betreten des Arbeitsbereichs landen, wenn sie keine eigene Standard-App gewählt haben.",
+    "none": "Kein Standard",
+    "roles": {
+      "admin": "Administratoren",
+      "guest": "Gäste",
+      "member": "Mitglieder"
+    },
+    "title": "Standard-App je Rolle"
   },
   "approval": {
     "title": "Abnahme",
@@ -1286,7 +1377,8 @@
       "approved": "Genehmigt",
       "corrections": "Korrekturen angefordert",
       "in_approval": "In Genehmigung",
-      "older": "Ältere Version"
+      "older": "Ältere Version",
+      "withdrawn": "Zurückgezogen"
     },
     "status": {
       "preparation": "Vorbereitung",
@@ -1370,7 +1462,9 @@
         "self_dependency": "Ein Schritt kann nicht auf seine eigene Genehmigung warten.",
         "missing_dependency": "Der Schritt wartet auf einen Schritt, der nicht existiert.",
         "cycle": "Die Freischaltbedingungen bilden einen Zyklus. Ändern Sie die Bedingungen oder die Reihenfolge der Schritte."
-      }
+      },
+      "suggestions_title": "Vorschläge (RACI):",
+      "suggestion_aria": "{name} als genehmigende Person wählen"
     },
     "history": {
       "load_error": "Der Verlauf konnte nicht geladen werden.",
@@ -1381,7 +1475,11 @@
       "approved": "Version {number} ist genehmigt.",
       "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
       "workflow_changed": "{actor} hat den Workflow geändert.",
-      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt."
+      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "escalated": "Schritt {step}: Frist abgelaufen, eskaliert.",
+      "version_withdrawn": "{actor} hat Version {number} zurückgezogen.",
+      "corrections_answered": "{actor} hat die Korrekturen an der vorherigen Version beantwortet ({count} beantwortet), siehe Version {number}.",
+      "delegated": "{actor} hat {step} von {from} an {to} delegiert."
     },
     "toasts": {
       "approved": "Genehmigt.",
@@ -1392,7 +1490,13 @@
       "version_failed": "Die Datei wurde hochgeladen, konnte aber nicht zur Genehmigung gesendet werden.",
       "workflow_saved": "Workflow gespeichert.",
       "workflow_saved_reset": "Workflow gespeichert. Die Genehmigungen der Version {number} wurden zurückgesetzt.",
-      "workflow_failed": "Der Workflow konnte nicht gespeichert werden."
+      "workflow_failed": "Der Workflow konnte nicht gespeichert werden.",
+      "withdrawn": "Version zurückgezogen.",
+      "withdraw_failed": "Die Version konnte nicht zurückgezogen werden.",
+      "answers_saved": "Antworten gesendet.",
+      "answers_failed": "Die Antworten konnten nicht gesendet werden.",
+      "delegated": "Schritt delegiert.",
+      "delegate_failed": "Der Schritt konnte nicht delegiert werden."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} genehmigt",
@@ -1437,7 +1541,45 @@
       "not_configured": "Der Dokumentspeicher ist nicht verfügbar.",
       "throttled": "Der Speicher ist ausgelastet. Versuchen Sie es gleich erneut.",
       "upload_unsupported": "Dieser Speicher kann keine Uploads aus dem Browser entgegennehmen.",
-      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden."
+      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden.",
+      "version_decided": "Über diese Version wurde bereits entschieden, daher kann sie nicht zurückgezogen werden.",
+      "request_not_current": "Antworten werden in der Version gegeben, die auf die korrigierte folgt.",
+      "explanation_required": "Erläutern Sie, warum der Punkt unverändert blieb.",
+      "answer_too_long": "Die Antwort ist zu lang.",
+      "delegate_not_allowed": "Nur die genehmigende Person dieses Schritts, ein Verantwortlicher der Abnahme oder ein Projektadministrator kann ihn delegieren.",
+      "no_department": "Die genehmigende Person gehört keiner Abteilung an, daher kann nur ein Projektadministrator diesen Schritt delegieren.",
+      "other_department": "Ein Schritt kann nur an eine Person derselben Abteilung wie die genehmigende Person delegiert werden.",
+      "step_decided": "Dieser Schritt ist bereits entschieden und kann nicht mehr delegiert werden.",
+      "same_approver": "Diese Person genehmigt den Schritt bereits."
+    },
+    "withdraw": {
+      "action": "Zurückziehen",
+      "title": "Version {number} zurückziehen?",
+      "description": "Die Version bleibt als zurückgezogen im Verlauf, und die Freigabe geht auf die vorherige Version zurück. Die Freigebenden, die gefragt wurden, werden benachrichtigt.",
+      "confirm": "Version zurückziehen"
+    },
+    "reasons": {
+      "title": "Korrekturen an Version {number}",
+      "reason": "Begründung",
+      "remark": "Anmerkung, Seite {page}",
+      "fixed": "Behoben",
+      "explained": "Erläutert",
+      "waiting": "Noch keine Antwort",
+      "answer": "Korrekturen beantworten",
+      "dialog_title": "Korrekturen beantworten",
+      "dialog_description": "Geben Sie zu jedem Punkt an, dass er in dieser Version behoben ist, oder erläutern Sie, warum er unverändert blieb. Die Freigebenden sehen Ihre Antworten neben der Version.",
+      "text_placeholder": "Kurze Notiz",
+      "save": "Antworten senden"
+    },
+    "delegate": {
+      "action": "Delegieren",
+      "action_aria": "Schritt {name} delegieren",
+      "title": "Schritt delegieren",
+      "description": "Übergeben Sie {step} an eine Person aus derselben Abteilung wie {approver}. Eine bereits getroffene Entscheidung bleibt bei der Person, die sie getroffen hat.",
+      "label": "Neue genehmigende Person",
+      "placeholder": "Person auswählen",
+      "none": "Es gibt niemanden, an den dieser Schritt übergeben werden kann. Ein Schritt kann an Personen der Abteilung der genehmigenden Person gehen; ein Projektadministrator kann jede Person des Projekts wählen.",
+      "submit": "Delegieren"
     }
   },
   "document_upload": {
@@ -1445,5 +1587,171 @@
     "uploading": "Wird hochgeladen… {percent} %",
     "checking": "Datei wird geprüft… {percent} %",
     "finishing": "Wird abgeschlossen…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Warten auf meine Genehmigung",
+      "owned": "Von mir",
+      "all": "Alle"
+    },
+    "views": {
+      "label": "Ansicht",
+      "cards": "Karten",
+      "board": "Board",
+      "list": "Liste"
+    },
+    "stages": {
+      "preparation": "Vorbereitung",
+      "in_approval": "In Genehmigung",
+      "corrections_requested": "Korrekturen angefordert",
+      "approved": "Genehmigt"
+    },
+    "table": {
+      "name": "Arbeitselement",
+      "stage": "Phase",
+      "version": "Version",
+      "steps": "Schritte",
+      "due_date": "Fälligkeitsdatum",
+      "owner": "Eigentümer"
+    },
+    "csv": {
+      "key": "Schlüssel",
+      "name": "Name",
+      "stage": "Phase",
+      "version": "Version",
+      "steps": "Genehmigte Schritte",
+      "due_date": "Fälligkeitsdatum",
+      "owner": "Eigentümer",
+      "approvers_now": "Wartet auf"
+    },
+    "search_label": "Abnahmen durchsuchen",
+    "search_placeholder": "Nach Name oder Schlüssel suchen",
+    "refresh": "Aktualisieren",
+    "load_error": "Die Abnahmen konnten nicht geladen werden.",
+    "load_more": "Mehr laden",
+    "shown": "{shown} von {total} angezeigt",
+    "board_partial": "Das Board zeigt die bisher geladenen Abnahmen. Laden Sie mehr, um den Rest zu sehen.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "Noch keine Version",
+      "steps": "{approved} / {total} Schritte genehmigt",
+      "waiting_for_you": "Wartet auf Sie",
+      "no_owner": "Kein Eigentümer",
+      "no_due_date": "Kein Fälligkeitsdatum"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Filter zurücksetzen",
+      "stage": "Phase",
+      "all_stages": "Alle Phasen",
+      "project": "Projekt",
+      "all_projects": "Alle Projekte",
+      "owner": "Eigentümer",
+      "approver": "Genehmiger",
+      "anyone": "Jeder",
+      "due_from": "Fällig ab",
+      "due_to": "Fällig bis",
+      "overdue": "Nur überfällige",
+      "sort": "Sortieren nach",
+      "order": {
+        "due": "Fälligkeitsdatum",
+        "-updated": "Zuletzt aktualisiert",
+        "name": "Name"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nichts wartet auf Ihre Genehmigung",
+      "description_waiting": "Abnahmen, die Ihre Entscheidung erfordern, erscheinen hier.",
+      "title_owned": "Sie besitzen keine Abnahmen",
+      "description_owned": "Abnahmen von Arbeitselementen, die Ihnen gehören, erscheinen hier.",
+      "title_all": "Noch keine Abnahmen",
+      "description_all": "Abnahmen erscheinen hier, sobald eine Datei in einem Arbeitselement zur Abnahme gesendet wird.",
+      "filtered_title": "Keine passenden Abnahmen",
+      "filtered_description": "Ändern oder löschen Sie die Filter, um mehr zu sehen."
+    },
+    "export": {
+      "button": "CSV exportieren",
+      "title": "Export unvollständig",
+      "capped": "Die Datei enthält nur die ersten {limit} Abnahmen.",
+      "failed": "Der Export ist fehlgeschlagen. Versuchen Sie es erneut."
+    },
+    "detail": {
+      "title": "Abnahme",
+      "back": "Zurück zu den Abnahmen",
+      "viewer": "Dateibetrachter",
+      "no_version": "Diese Abnahme hat noch keine Version.",
+      "unavailable_title": "Die Abnahme ist nicht verfügbar",
+      "unavailable_description": "Die Abnahme konnte nicht geladen werden."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Neue Seite",
+    "new_subpage": "Neue Unterseite",
+    "workspace_pages": "Seiten des Arbeitsbereichs",
+    "project_pages": "Projektseiten",
+    "share_with_workspace": "Mit dem Arbeitsbereich teilen",
+    "archived": "Archivierte Seiten",
+    "expand": "{name} aufklappen",
+    "collapse": "{name} zuklappen",
+    "move": "Verschieben",
+    "move_description": "Wählen Sie die Seite, unter der sie liegen soll.",
+    "move_to_top": "Oberste Ebene",
+    "empty_title": "Noch keine Seiten",
+    "empty_description": "Seiten des Arbeitsbereichs gehören zum ganzen Arbeitsbereich, nicht zu einem Projekt. Erstellen Sie die erste.",
+    "home_description": "Wählen Sie eine Seite in der Seitenleiste oder erstellen Sie eine neue.",
+    "projects_empty": "Keine Projektseiten, die Sie öffnen können.",
+    "more_pages": "Weitere Seiten in diesem Projekt: Öffnen Sie das Projekt, um alle zu sehen.",
+    "archived_empty": "Keine archivierten Seiten.",
+    "create_failed": "Die Seite konnte nicht erstellt werden.",
+    "move_failed": "Die Seite konnte nicht verschoben werden. Sie kann weder unter sich selbst noch unter ihren Unterseiten liegen, und die Verschachtelung ist begrenzt.",
+    "moved": "Seite verschoben."
+  },
+  "sharepoint_attachments": {
+    "upload": "In SharePoint hochladen",
+    "link": "SharePoint-Datei verknüpfen",
+    "link_title": "Datei aus SharePoint verknüpfen",
+    "link_description": "Wählen Sie eine Datei aus der Bibliothek „{library}“ oder fügen Sie ihre Adresse ein. Die Datei wird nicht kopiert, sie bleibt in SharePoint.",
+    "browse_tab": "Durchsuchen",
+    "url_tab": "Adresse einfügen",
+    "folder": "Ordner",
+    "not_linkable": "kann nicht angehängt werden",
+    "link_action": "Verknüpfen",
+    "loading": "Wird geladen …",
+    "empty_folder": "Dieser Ordner ist leer.",
+    "load_error": "Der Ordner konnte nicht gelesen werden.",
+    "link_error": "Die Datei konnte nicht verknüpft werden.",
+    "url_label": "Adresse der Datei in SharePoint",
+    "url_hint": "Kopieren Sie die Adresse aus dem Browser, während die Datei in SharePoint geöffnet ist. Freigabelinks funktionieren nicht.",
+    "url_invalid": "Das sieht nicht wie eine SharePoint-Adresse aus.",
+    "uploaded_title": "Datei hochgeladen",
+    "uploaded_message": "Die Datei liegt in SharePoint und ist an dieses Arbeitselement angehängt.",
+    "linked_title": "Datei verknüpft",
+    "linked_message": "Die SharePoint-Datei ist an dieses Arbeitselement angehängt. Sie wurde nicht kopiert.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Diese Datei wird in SharePoint aufbewahrt.",
+    "checksum_mismatch": "Die gespeicherte Datei stimmt nicht mehr mit der hochgeladenen überein.",
+    "open_in_sharepoint": "In SharePoint öffnen",
+    "take_over_changes": "Änderungen aus SharePoint übernehmen",
+    "updated_title": "Anhang aktualisiert",
+    "updated_message": "Der Anhang zeigt jetzt die aktuelle Datei (Version {number}).",
+    "no_changes_title": "Keine Änderungen",
+    "no_changes_message": "Die Datei hat sich seit der angezeigten Version nicht geändert.",
+    "update_error": "Die Änderungen konnten nicht übernommen werden.",
+    "errors": {
+      "sharepoint_unavailable": "In diesem Projekt können keine SharePoint-Dateien angehängt werden. SharePoint ist nicht eingerichtet, oder das Projekt hat keine SharePoint-Bibliothek.",
+      "invalid_path": "Aus diesem Pfad können keine SharePoint-Dateien verknüpft werden.",
+      "invalid_url": "Fügen Sie die Adresse einer Datei so ein, wie SharePoint sie im Browser anzeigt.",
+      "outside_library": "Diese Adresse gehört nicht zur SharePoint-Bibliothek dieses Projekts.",
+      "url_unavailable": "Diese Bibliothek hat keine Adresse, daher kann eine Datei nicht anhand ihrer Adresse gefunden werden. Wählen Sie sie aus der Liste.",
+      "sharing_link": "Das ist ein Freigabelink. Öffnen Sie die Datei in SharePoint und kopieren Sie die Adresse aus dem Browser, oder wählen Sie die Datei aus der Liste.",
+      "not_a_file": "Das ist ein Ordner, keine Datei.",
+      "file_missing": "SharePoint enthält diese Datei nicht mehr.",
+      "already_attached": "Diese Datei ist bereits an dieses Arbeitselement angehängt.",
+      "checksum_mismatch": "Die gespeicherte Datei dieser Version stimmt nicht mit der hochgeladenen überein.",
+      "document_missing": "Das Dokument dieses Anhangs existiert nicht mehr."
+    }
   }
 }

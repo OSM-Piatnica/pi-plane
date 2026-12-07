@@ -18,7 +18,7 @@ def fill_sent_due(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0174_microsoft_todo"),
+        ("db", "0181_microsoft_todo"),
     ]
 
     operations = [

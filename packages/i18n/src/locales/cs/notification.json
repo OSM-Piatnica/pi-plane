@@ -104,7 +104,11 @@
       "approval_step_unlocked": "zpřístupnil(a) váš krok schválení <value/>",
       "approval_step_approved": "schválil(a) krok <value/>",
       "approval_corrections_requested": "požádal(a) o opravy verze <value/>",
-      "approval_approved": "schválil(a) verzi <value/>"
+      "approval_approved": "schválil(a) verzi <value/>",
+      "approval_escalated": "Termín kroku schválení <value/> uplynul",
+      "approval_corrections_answered": "odpověděl(a) na opravy, viz verze <value/>",
+      "approval_version_withdrawn": "stáhl(a) verzi <value/>",
+      "approval_delegated": "vám delegoval(a) krok schválení <value/>"
     },
     "access_request": {
       "approved": "schválil(a) vaši žádost o připojení k <value/>",

@@ -11,6 +11,7 @@ import {
   APP_RAIL_LAST_USED_APP_STORAGE_KEY_PREFIX,
   APP_RAIL_PREFERENCE_KEY_PREFIX,
   GROUPED_WORKSPACE_SETTINGS,
+  WORKSPACE_DEFAULT_APP_ROLES,
   WORKSPACE_FEATURE_LIST,
   WORKSPACE_SETTINGS,
   WORKSPACE_SETTINGS_ACCESS,
@@ -118,9 +119,15 @@ describe("the lists the API validates against", () => {
   });
 });
 
-describe("what ships: Projects, and My tasks, Initiatives and RACI behind their switches", () => {
-  it("offers the My tasks, Initiatives and RACI switches and nothing else", () => {
-    expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual(["lite", "initiatives", "raci"]);
+describe("what ships: Projects, and My tasks, Approvals, Initiatives, the wiki and RACI behind their switches", () => {
+  it("offers the My tasks, Approvals, Initiatives, wiki and RACI switches and nothing else", () => {
+    expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual([
+      "lite",
+      "approvals",
+      "initiatives",
+      "wiki",
+      "raci",
+    ]);
   });
 
   it("has a Features entry in the settings sidebar", () => {
@@ -143,12 +150,31 @@ describe("what ships: Projects, and My tasks, Initiatives and RACI behind their 
     expect(keys({ workspaceRole: EUserWorkspaceRoles.ADMIN })).toEqual(["projects"]);
   });
 
+  it("enables the wiki for members once the switch is on, never for guests", () => {
+    const on = { ...getWorkspaceFeatureFlags(undefined), wiki: true };
+    const keys = (overrides: Partial<TAppRailContext>) =>
+      getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.MEMBER })).toEqual(["projects", "wiki"]);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.ADMIN })).toEqual(["projects", "wiki"]);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.GUEST })).toEqual(["projects"]);
+    expect(keys({ features: on })).toEqual(["projects"]);
+  });
+
   it("enables My tasks for every role once the switch is on", () => {
     const on = { ...getWorkspaceFeatureFlags(undefined), lite: true };
     const keys = (overrides: Partial<TAppRailContext>) =>
       getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
     for (const workspaceRole of [EUserWorkspaceRoles.GUEST, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.ADMIN])
       expect(keys({ features: on, workspaceRole })).toEqual(["projects", "lite"]);
+    expect(keys({ features: on })).toEqual(["projects"]);
+  });
+
+  it("enables Approvals for every role once the switch is on (guests can be approvers)", () => {
+    const on = { ...getWorkspaceFeatureFlags(undefined), approvals: true };
+    const keys = (overrides: Partial<TAppRailContext>) =>
+      getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
+    for (const workspaceRole of [EUserWorkspaceRoles.GUEST, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.ADMIN])
+      expect(keys({ features: on, workspaceRole })).toEqual(["projects", "approvals"]);
     expect(keys({ features: on })).toEqual(["projects"]);
   });
 
@@ -382,5 +408,28 @@ describe("WorkspaceFeatureStore.updateFeature", () => {
 
     await expect(store.updateFeature("elsewhere", "approvals", true)).rejects.toThrow("Workspace not found");
     expect(request).not.toHaveBeenCalled();
+  });
+});
+
+describe("the default app per role (E4) and the API", () => {
+  const source = readApiSource("workspace_default_apps.py");
+
+  it("lists the same roles", () => {
+    const block = source.match(/^DEFAULT_APP_ROLES = \{([^}]*)\}/m)?.[1] ?? "";
+    expect([...block.matchAll(/"(\w+)":/g)].map((match) => match[1])).toEqual([...WORKSPACE_DEFAULT_APP_ROLES]);
+  });
+
+  it("has a feature rule for every app of the rail", () => {
+    const block = source.match(/^APP_REQUIRED_FEATURES = \{([^}]*)\}/m)?.[1] ?? "";
+    expect([...block.matchAll(/"(\w+)":/g)].map((match) => match[1]).toSorted()).toEqual(
+      APP_RAIL_APPS.map((rail) => rail.key).toSorted()
+    );
+  });
+
+  it("has the strings of the settings section in the English locale", () => {
+    for (const key of ["title", "description", "none", "roles.admin", "roles.member", "roles.guest"]) {
+      expect(hasEnglishString(`workspace_default_apps.${key}`)).toBe(true);
+    }
+    expect(hasEnglishString("app_rail.preferences.workspace_default")).toBe(true);
   });
 });

@@ -40,11 +40,10 @@ The home page shows the [focus lists](focus.md) of the person as plain sections,
 - Each section shows its count and up to 100 work items (`?limit=100`); when more match, a line says so. The
   rest are in the Projects app.
 - A predecessor the person may not see is only counted ("and 2 work items you cannot see").
-- A click on a work item opens the peek view of the Projects app, where it can be edited; Ctrl or Cmd and click
-  opens its page in a new tab. The simple detail view of Lite is step E3 of the roadmap; until then the peek view
-  is used. The lists reload when the peek view closes, when the window gets the focus again, and with the
+- A click on a work item opens its [simple detail](#work-item-detail) in Lite; Ctrl or Cmd and click opens it in a
+  new tab. The lists reload when the window gets the focus again, when the page is opened again, and with the
   refresh button.
-- On a narrow screen the sidebar folds away and each row wraps; the full mobile pass is step E5.
+- On a narrow screen the sidebar folds away and each row wraps; see [On a phone](#on-a-phone).
 
 ### Board
 
@@ -75,7 +74,69 @@ group, with quick add and a two-week strip above them.
   first day of the week), each with the number of open work items due that day; their names show on hover. A
   click on a day makes it the due date of the next quick add, and a second click clears it.
 - There is no timeline in Lite; planning with dates and dependencies stays in the Projects app.
-- A click on a card opens the peek view, as on the home.
+- A click on a card opens the work item's simple detail, as on the home.
+
+### Work item detail
+
+`/:workspaceSlug/my-tasks/<KEY>-<n>/` (for example `/my-tasks/ABC-12/`), opened from the home, the board, the
+checklist and the relations. The address is the work item's key, the same as `/browse/ABC-12/` of the Projects app,
+so it can be shared and opened from an email. A page was chosen over a panel because a link must open it directly
+and the browser's back button must leave it; `board` is not a key (no number), so the two routes never clash.
+
+What it shows, with the stores, editors and services of the Projects detail (nothing is duplicated in the API):
+
+- **Title and description**, edited with the same editors.
+- **State**: the state select of the Projects app, offering the project's states grouped by state group (as the
+  board's columns are) and only those the project's workflow allows. Not for acceptances and reviews: their state
+  belongs to the acceptance engine.
+- **Assignees**, with "Assign to me".
+- **Dates**: start, finish, due date and duration, the planning dates of the Projects detail. Date modes, the
+  server's relation checks, their notices and the shift offers are the same (the Lite layout mounts the
+  confirmation dialogs the store opens).
+- **Sub-items as a checklist**: a box moves the sub-item to the project's default state of the Done column, or back
+  to To do's. Sub-items of an acceptance (reviews) cannot be ticked by hand.
+- **Blocked by / blocking**, as links to those work items' Lite detail.
+- **Attachments** with the document viewer (PDF, images), upload and delete as in the Projects detail.
+- **Comments** and the comment editor. No activity feed or filters.
+- **Review decision**, when the work item is a review (a step of an [acceptance](acceptance.md)): the step, its
+  status, the acceptance it belongs to, and for the step's approver "Approve" and "Request corrections" (with a
+  required comment). It calls the acceptance's approval endpoints; the acceptance panel with versions, workflow and
+  history is the Projects app's. An acceptance itself shows a note pointing there.
+
+Not shown: cycles, modules, estimates, labels, properties, activity, priority, parent. "Open in Projects" at the top
+opens the same work item in the Projects app. A work item the person may not see gives "This work item is not
+available", as in the Projects app (the same API call decides, guests included).
+
+## On a phone
+
+A link from an email opens on a phone, so the three pages (home, board, detail) are laid out for 360 px and up. The
+phone layout applies below 768 px (Tailwind's `md`, where the shell also collapses its sidebar); above it nothing
+changed. The rules are Tailwind `max-md:` classes; the decisions are in `apps/web/helpers/lite-mobile.ts` with tests.
+
+- **Sidebar**: collapsed behind the sidebar button of the page header, the shell's own mechanism (the Projects app
+  uses the same). The Projects header hides that button on an address with a `workItem` parameter, which Lite's
+  `/my-tasks/<KEY>-<n>/` also has, so on a phone a work item opened from an email had no way back; Lite's addresses
+  now always show it. Choosing a page in the sidebar closes it.
+- **Tap targets**: the main actions are at least 44 px high: sidebar button, refresh, the board's arrow buttons and
+  "Show more", quick add's fields and button, the state, assignee and date controls, "Assign to me", "Approve",
+  "Request corrections", the comment button, the attachment button, checklist rows and relation links.
+  Text fields use 16 px text on a phone, because iOS zooms in on smaller text.
+- **Home**: a row's due date moves under its name; the lines about what holds a work item up wrap instead of being cut.
+- **Board**: the columns are stacked (they are three columns from 768 px). A column renders its first 8 cards and a
+  "Show N more" button; the arrow buttons are the move control (drag is for a mouse). Quick add is one field per line,
+  and the two-week strip stays under it as two rows of seven days.
+- **Detail**: for a review, "Approve" and "Request corrections" are also in a bar fixed to the bottom of the page,
+  so they stay reachable on a long page; the bar hides while a text field has the focus (the on-screen keyboard)
+  and the corrections form scrolls its field into view and focuses it. On a larger screen the buttons stay in the
+  review's card as before.
+- **Dialogs**: the reschedule, duplicate-cancel and parent-reopen dialogs and the document viewer come from
+  `@makeplane/propel`: they are as wide as the screen less 1 rem (the viewer is full screen), and their buttons stack
+  on a phone. Nothing was changed there.
+- **Long words**: names break anywhere (`break-words`); labels wrap. Not verified in a browser for every language.
+
+Known limits: the date and the names on a strip day show on hover only (a tap picks the day); the shared property
+rows keep their 120 px label column; the shell's height is `100%`, not `dvh`, so a browser's address bar can cover
+the bottom of the page on some phones.
 
 ## Where things live
 
@@ -85,7 +146,10 @@ group, with quick add and a two-week strip above them.
 | `apps/web/services/focus.service.ts`         | `GET /api/workspaces/:slug/focus/`                          |
 | `apps/web/store/lite.store.ts`               | `LiteStore` (`useLite()`): the focus lists and the sections |
 | `apps/web/helpers/lite.ts`                   | pure logic: focus lists to home sections                    |
-| `apps/web/components/lite/`                  | the home, its rows, the sidebar navigation, the peek view   |
+| `apps/web/components/lite/`                  | the home, its rows, the sidebar navigation, the board       |
+| `apps/web/components/lite/detail/`           | the work item detail and its parts                          |
+| `apps/web/helpers/lite-detail.ts`            | pure logic: addresses, checklist, review decision           |
+| `apps/web/tests/unit/lite-detail.test.ts`    | tests of the detail logic and the store's approvals         |
 | `apps/web/app/(all)/[workspaceSlug]/(lite)/` | the app's layout, sidebar and pages                         |
 | `apps/web/components/app-rail/registry.ts`   | the app's rail entry (`lite`, route segment `my-tasks`)     |
 | `apps/api/plane/utils/workspace_features.py` | `lite` marked available                                     |
@@ -94,7 +158,9 @@ group, with quick add and a two-week strip above them.
 | `apps/web/services/lite.service.ts`          | the board's calls (existing endpoints, see below)           |
 | `apps/web/helpers/lite-board.ts`             | pure logic: columns, target state, calendar strip           |
 | `apps/web/tests/unit/lite-board.test.ts`     | tests of the board logic and the store                      |
+| `apps/web/helpers/lite-mobile.ts`            | pure logic: phone width, touch classes, column limit        |
+| `apps/web/tests/unit/lite-mobile.test.ts`    | tests of the phone layout decisions                         |
 
-No API endpoint was added. The home uses the focus endpoint of step D9; the board uses endpoints of the Projects
+No API endpoint was added; the review decision calls the approval endpoints of step C1 through `lite.service.ts`. The home uses the focus endpoint of step D9; the board uses endpoints of the Projects
 app: the workspace work item list (`GET /api/workspaces/:slug/issues/` with `assignees`, `state_group` and
 `completed_at`), work item create and update, and the work item relation endpoint (`relation_type: blocked_by`).
