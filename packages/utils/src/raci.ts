@@ -90,6 +90,20 @@ export const getRaciEditorDepartments = <T extends Pick<TRaciDepartment, "id" | 
     .toSorted((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name));
 };
 
+/**
+ * What the RACI editor says in place of its list while it has nothing to list: the departments are still being
+ * fetched, they could not be fetched, or the workspace really has none. An empty list alone cannot tell these apart.
+ */
+export const getRaciDepartmentsEmptyState = (args: {
+  isLoading: boolean;
+  hasError: boolean;
+  hasData: boolean;
+}): "loading" | "error" | "none" => {
+  if (args.hasData) return "none";
+  if (args.hasError) return "error";
+  return args.isLoading ? "loading" : "none";
+};
+
 /** "RM", or the name of a department without a code. */
 export const getRaciChipLabel = (department: Pick<TRaciDepartment, "name" | "code">): string =>
   department.code || department.name;

@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Meu departamento",
+    "departments_load_failed": "Não foi possível carregar os departamentos.",
     "no_departments": "O espaço de trabalho ainda não tem departamentos.",
     "none": "Nenhum",
     "properties": {

@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "ჩემი განყოფილება",
+    "departments_load_failed": "დეპარტამენტების ჩატვირთვა ვერ მოხერხდა.",
     "no_departments": "სამუშაო სივრცეს ჯერ არ აქვს განყოფილებები.",
     "none": "არცერთი",
     "properties": {

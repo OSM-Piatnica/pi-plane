@@ -12,7 +12,7 @@ import { MembersOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { RACI_ROLES } from "@plane/types";
 import type { TIssueRaci, TRaciRole } from "@plane/types";
-import { getRaciEditorDepartments, getRaciRole, setRaciRole } from "@plane/utils";
+import { getRaciDepartmentsEmptyState, getRaciEditorDepartments, getRaciRole, setRaciRole } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 // hooks
@@ -35,6 +35,13 @@ type Props = {
 
 const NONE = "";
 
+// what stands in place of the list while it is empty (a list that is still loading is not "no departments")
+const EMPTY_STATE_KEYS = {
+  loading: "loading",
+  error: "raci.departments_load_failed",
+  none: "raci.no_departments",
+} as const;
+
 /**
  * The RACI of a work item: every active department with a picker of none and the four roles. Read-only for
  * people who may not change it (the API says so), and not there at all while the project has RACI off.
@@ -54,13 +61,14 @@ export const IssueRaciSection = observer(function IssueRaciSection(props: Props)
     () => issueRaciService.getRaci(workspaceSlug, projectId, issueId),
     { revalidateOnFocus: false }
   );
-  const { departments, departmentsById } = useDepartments(workspaceSlug, isEnabled);
+  const { departments, departmentsById, isLoading, hasError } = useDepartments(workspaceSlug, isEnabled);
 
   if (!isEnabled) return null;
 
   const entries = data?.raci;
   const canEdit = data?.can_edit ?? false;
   const listed = getRaciEditorDepartments(departments, entries);
+  const emptyState = getRaciDepartmentsEmptyState({ isLoading, hasError, hasData: departments.length > 0 });
 
   const handleChange = async (departmentId: string, role: TRaciRole | null) => {
     if (!data) return;
@@ -85,7 +93,7 @@ export const IssueRaciSection = observer(function IssueRaciSection(props: Props)
 
   return (
     <SidebarPropertyListItem icon={MembersOutline} label={t("raci.title")} childrenClassName="flex-col items-stretch">
-      {listed.length === 0 && <span className="px-2 text-13 text-tertiary">{t("raci.no_departments")}</span>}
+      {listed.length === 0 && <span className="px-2 text-13 text-tertiary">{t(EMPTY_STATE_KEYS[emptyState])}</span>}
       {listed.map((department) => {
         const role = getRaciRole(entries, department.id);
         return (

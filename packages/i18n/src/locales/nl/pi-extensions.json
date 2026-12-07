@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Mijn afdeling",
+    "departments_load_failed": "De afdelingen konden niet worden geladen.",
     "no_departments": "De werkruimte heeft nog geen afdelingen.",
     "none": "Geen",
     "properties": {

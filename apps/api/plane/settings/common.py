@@ -429,6 +429,8 @@ CELERY_IMPORTS = (
     "plane.bgtasks.project_copy_task",
     # checksum check of document versions
     "plane.bgtasks.document_checksum_task",
+    # notifications for acceptance events: the web process imports it lazily, so the worker must load it itself
+    "plane.bgtasks.approval_notification_task",
 )
 
 # Work item due date reminders

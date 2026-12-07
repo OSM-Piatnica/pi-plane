@@ -1050,6 +1050,7 @@
       "title": "RACI"
     },
     "my_department": "Moje oddelenie",
+    "departments_load_failed": "Oddelenia sa nepodarilo načítať.",
     "no_departments": "Pracovný priestor zatiaľ nemá žiadne oddelenia.",
     "none": "Žiadna",
     "properties": {

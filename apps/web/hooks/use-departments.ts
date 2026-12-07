@@ -20,7 +20,7 @@ const EMPTY: TDepartment[] = [];
  * a work item may still name such a department in its RACI. Nothing is fetched while `enabled` is false.
  */
 export const useDepartments = (workspaceSlug: string | undefined, enabled: boolean = true) => {
-  const { data, isLoading } = useSWR<TDepartment[]>(
+  const { data, error, isLoading } = useSWR<TDepartment[]>(
     enabled && workspaceSlug ? getAllDepartmentsKey(workspaceSlug) : null,
     workspaceSlug ? () => userGroupService.listDepartments(workspaceSlug, true) : null,
     { revalidateIfStale: false, revalidateOnFocus: false, shouldRetryOnError: false }
@@ -30,5 +30,5 @@ export const useDepartments = (workspaceSlug: string | undefined, enabled: boole
     () => new Map(departments.map((department) => [department.id, department])),
     [departments]
   );
-  return { departments, departmentsById, isLoading };
+  return { departments, departmentsById, isLoading, hasError: Boolean(error) && !data };
 };

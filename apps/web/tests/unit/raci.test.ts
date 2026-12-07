@@ -15,6 +15,7 @@ import {
   getRaciBarBackground,
   getRaciChipLabel,
   getRaciChipTextColor,
+  getRaciDepartmentsEmptyState,
   getRaciDepartments,
   getRaciEditorDepartments,
   getRaciFilterOptions,
@@ -176,5 +177,24 @@ describe("RACI filters", () => {
     expect(options.map((option) => option.value)).toEqual([RACI_FILTER_MY_DEPARTMENT, "qa", "rm"]);
     expect(options.map((option) => option.label)).toEqual(["My department", "Quality", "RM · Marketing"]);
     expect(getRaciFilterOptions([], (key) => `t:${key}`)[0].label).toBe("t:raci.my_department");
+  });
+});
+
+describe("getRaciDepartmentsEmptyState", () => {
+  it("says loading while the departments are being fetched, not that there are none", () => {
+    expect(getRaciDepartmentsEmptyState({ isLoading: true, hasError: false, hasData: false })).toBe("loading");
+  });
+
+  it("says the fetch failed instead of that there are no departments", () => {
+    expect(getRaciDepartmentsEmptyState({ isLoading: false, hasError: true, hasData: false })).toBe("error");
+  });
+
+  it("says none only once the fetch has finished with nothing", () => {
+    expect(getRaciDepartmentsEmptyState({ isLoading: false, hasError: false, hasData: false })).toBe("none");
+  });
+
+  it("does not hide departments that are there behind a refresh or an error of one", () => {
+    expect(getRaciDepartmentsEmptyState({ isLoading: true, hasError: false, hasData: true })).toBe("none");
+    expect(getRaciDepartmentsEmptyState({ isLoading: false, hasError: true, hasData: true })).toBe("none");
   });
 });
