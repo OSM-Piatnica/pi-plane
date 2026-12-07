@@ -160,6 +160,39 @@ def create_payload(notification_data):
     return data
 
 
+def approval_updates(notification_data, base_api):
+    """
+    The acceptance events among the changes of an email (roadmap step C5), one entry each:
+    ``{"key": "approval_updates.<event>", "actor_detail", "version", "step", "comment"}``. The text is written by the
+    template, in the receiver's language.
+    """
+    updates = []
+    for actor_id, changes in notification_data.items():
+        for change in changes:
+            approval = change.get("approval")
+            if not approval:
+                continue
+            actor = User.objects.filter(pk=actor_id).first()
+            updates.append(
+                {
+                    "key": f"approval_updates.{approval.get('event')}",
+                    "actor_detail": {
+                        "avatar_url": f"{base_api}{actor.avatar_url}" if actor else "",
+                        "first_name": actor.first_name if actor else "",
+                        "last_name": actor.last_name if actor else "",
+                    },
+                    "actor_name": (
+                        (actor.display_name or f"{actor.first_name} {actor.last_name}".strip()) if actor else ""
+                    ),
+                    "version": approval.get("version") or "",
+                    "step": ", ".join(approval.get("steps") or []),
+                    "count": approval.get("count") or "",
+                    "comment": approval.get("comment") or "",
+                }
+            )
+    return updates
+
+
 def process_mention(mention_component):
     soup = BeautifulSoup(mention_component, "html.parser")
     mentions = soup.find_all("mention-component")
@@ -200,6 +233,7 @@ def send_email_notification(issue_id, notification_data, receiver_id, email_noti
             if not base_api:
                 return
 
+            approvals = approval_updates(notification_data, base_api)
             data = create_payload(notification_data=notification_data)
 
             # Get email configurations
@@ -224,6 +258,8 @@ def send_email_notification(issue_id, notification_data, receiver_id, email_noti
                 total_changes = total_changes + len(changes)
                 comment = changes.pop("comment", False)
                 mention = changes.pop("mention", False)
+                # acceptance events are written from `approvals`, not as a property change
+                changes.pop("approval", None)
                 actors_involved.append(actor_id)
                 if comment:
                     comments.append(
@@ -271,10 +307,15 @@ def send_email_notification(issue_id, notification_data, receiver_id, email_noti
                     )
 
             # the name the summary line names: the first actor with property changes, else the first commenter
+            # (an escalation is an event of the system: with nothing else in the email there is no one to name)
             lead = (
                 (template_data[0] if template_data else comments[0])["actor_detail"]
                 if (template_data or comments)
-                else {}
+                else (
+                    approvals[0]["actor_detail"]
+                    if approvals and any(a["key"] != "approval_updates.escalated" for a in approvals)
+                    else {}
+                )
             )
             lead_actor = f"{lead.get('first_name', '')} {lead.get('last_name', '')}".strip()
 
@@ -297,6 +338,7 @@ def send_email_notification(issue_id, notification_data, receiver_id, email_noti
                 "project": str(issue.project.name),
                 "user_preference": f"{base_api}/{str(issue.project.workspace.slug)}/settings/account/notifications/",
                 "comments": comments,
+                "approvals": approvals,
                 "entity_type": "issue",
             }
             html_content = render_to_string("emails/notifications/issue-updates.html", context)

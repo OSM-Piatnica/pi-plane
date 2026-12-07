@@ -313,6 +313,8 @@ export class IssueDetail implements IIssueDetail {
   // attachments
   addAttachments = (issueId: string, attachments: TIssueAttachment[]) =>
     this.attachment.addAttachments(issueId, attachments);
+  addCreatedAttachment = (issueId: string, attachment: TIssueAttachment) =>
+    this.attachment.addCreatedAttachment(issueId, attachment);
   fetchAttachments = async (workspaceSlug: string, projectId: string, issueId: string) =>
     this.attachment.fetchAttachments(workspaceSlug, projectId, issueId);
   createAttachment = async (workspaceSlug: string, projectId: string, issueId: string, file: File) =>

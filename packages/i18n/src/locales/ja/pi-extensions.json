@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "既定のアプリ",
+      "default_app_description": "このワークスペースを開いたときに表示されるアプリです。",
+      "heading": "アプリ",
+      "last_used_app": "最後に使用したアプリ",
+      "workspace_default": "ワークスペースの既定: {app}"
+    },
     "switch_to": {
-      "projects": "プロジェクトに切り替え"
+      "projects": "プロジェクトに切り替え",
+      "initiatives": "イニシアチブに切り替え",
+      "lite": "マイタスクに切り替え",
+      "wiki": "Wiki に切り替え",
+      "approvals": "承認に切り替え"
+    },
+    "apps": {
+      "initiatives": "イニシアチブ",
+      "lite": "マイタスク",
+      "wiki": "Wiki",
+      "approvals": "承認"
+    },
+    "open_projects": "プロジェクトを開く",
+    "hint": {
+      "title": "アプリは左側にあります",
+      "description": "左側のバーで、このワークスペースのアプリ（{apps}）を切り替えられます。G を押してから数字を押すと、そのアプリに移動します。",
+      "dismiss": "了解"
     }
   },
   "approve": "承認",
+  "baseline": {
+    "active": "有効",
+    "bar_tooltip": "{name}：{start}～{end}",
+    "compare": "このベースラインと比較",
+    "delete_confirm": "ベースライン「{name}」を削除しますか？この操作は元に戻せません。",
+    "delete_error": "ベースラインを削除できませんでした。",
+    "delete_title": "ベースラインを削除",
+    "deleted": "ベースラインを削除しました。",
+    "end_variance_tooltip": "計画の終了：{variance}。",
+    "label": "ベースライン",
+    "limit_reached": "1つのプロジェクトに保存できるベースラインは最大{count}件です。先に1件削除してください。",
+    "load_error": "ベースラインを読み込めませんでした。",
+    "none": "保存されたベースラインはまだありません",
+    "on_plan": "計画どおり",
+    "rename": "名前を変更",
+    "rename_title": "ベースライン名の変更",
+    "save": "ベースラインを保存",
+    "save_description": "プロジェクトの作業項目の現在の日付を新しいベースラインとして保存し、有効にします。",
+    "save_error": "ベースラインを保存できませんでした。",
+    "saved": "ベースラインを保存しました。",
+    "saved_baselines": "保存済みのベースライン",
+    "saved_deadline": "{name}の期日：{date}",
+    "set_active": "有効にする",
+    "show": "ベースラインを表示",
+    "tooltip": "保存した計画を各バーの下に灰色の線で表示し、稼働日での差を示します。",
+    "update_error": "ベースラインを変更できませんでした。",
+    "variance_days": "{days}日"
+  },
   "duration": "期間",
   "duration_days": "{count, plural, other {#日}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "移動する",
         "content": "この変更は依存関係を壊します。すべての依存関係を保つため、次の作業項目を期間を保ったまま後ろにずらせます:",
+        "deadline_overrun": "{issue}は期限を{count, plural, one {#稼働日} other {#稼働日}}超過します。",
+        "deadline_overrun_more": "{issue}はすでに期限を{previous, plural, one {#稼働日} other {#稼働日}}超過しており、{count, plural, one {#稼働日} other {#稼働日}}超過することになります。",
+        "save": "保存",
+        "sub_items_content": "この作業項目にはサブ作業項目があります。期間を保ったまま、同じ稼働日数だけ一緒に移動できます。",
+        "sub_items_dependents": "それらに依存する作業項目も移動します：",
+        "sub_items_title": "サブ作業項目も移動しますか？",
+        "sub_items_toggle": "{count, plural, one {#件のサブ作業項目も移動する} other {#件のサブ作業項目も移動する}}",
         "title": "依存する作業項目も移動しますか？"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "作業項目に担当者がいる場合、フィールド、状態、日付、サブ作業項目、関係、リンク、添付ファイル、サイクルとモジュール、削除とアーカイブを変更できるのは、その担当者、プロジェクトリーダー、プロジェクト管理者だけです。コメントは引き続き誰でもできます。担当者のいない作業項目は、すべてのメンバーが変更できます。",
           "title": "作業項目を変更できるのは担当者、プロジェクトリーダー、管理者のみ"
+        },
+        "reschedule_offer": {
+          "description": "日付の変更が依存関係を壊す場合、変更を拒否する代わりに、依存する作業項目を後ろにずらすことを提案します。オフの場合、そのような変更は拒否されます。移動した親項目のサブ作業項目を一緒に移動することも提案します。オフの場合、サブ作業項目はそのままです。",
+          "title": "依存する作業項目の移動を提案する"
         }
       },
       "save_error": "ワークフロー設定を保存できませんでした。",
@@ -196,6 +258,36 @@
           "title": "重複する"
         }
       }
+    },
+    "documents": {
+      "heading": "ドキュメント",
+      "description": "このプロジェクトの新しいドキュメントの保存先（ワークスペースの既定、別のライブラリ、または Pi-Plane ストレージ）と保存するフォルダーです。",
+      "not_configured": "このインスタンスでは SharePoint が設定されていないため、このプロジェクトのドキュメントは Pi-Plane ストレージに保存されます。SharePoint は、インスタンス管理者が God Mode の「インテグレーション → SharePoint」で設定します。",
+      "native_name": "Pi-Plane ストレージ",
+      "store": {
+        "label": "新しいドキュメントの保存先",
+        "workspace": "ワークスペースの既定（{name}）",
+        "sharepoint": "ワークスペースのライブラリ",
+        "native": "Pi-Plane ストレージ"
+      },
+      "no_libraries": "ワークスペースにはまだドキュメントライブラリがありません。ワークスペース管理者が、ワークスペース設定の「ドキュメントライブラリ」で追加します。",
+      "library": "ライブラリ",
+      "folder": "プロジェクトフォルダー",
+      "folder_hint": "ライブラリのルートフォルダー内です。空欄の場合は {identifier} になります。新しいドキュメントは {path} に保存され、作業項目のドキュメントはその中の作業項目名のフォルダーに保存されます。",
+      "existing_stay": "既に保存されているドキュメントは移動されません。",
+      "saved": "保存しました。",
+      "current": {
+        "label": "新しいドキュメントの保存先",
+        "sharepoint": "SharePoint、ライブラリ {library}、フォルダー {folder}",
+        "native": {
+          "chosen": "Pi-Plane ストレージ（このプロジェクトで選択）。",
+          "no_library": "Pi-Plane ストレージ：ワークスペースに既定のドキュメントライブラリがありません。",
+          "sharepoint_off": "Pi-Plane ストレージ：このインスタンスでは SharePoint が設定されていません。"
+        }
+      },
+      "open_folder": "SharePoint でフォルダーを開く",
+      "open_root_folder": "SharePoint でライブラリのフォルダーを開く",
+      "folder_not_yet": "プロジェクトのフォルダーは、最初のドキュメントの保存時に作成されます。"
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "却下",
+  "schedule_analysis": {
+    "critical_bar": "クリティカルパス上にあります：遅れるとプロジェクトの終了日がずれます",
+    "critical_path": "クリティカルパス",
+    "critical_path_tooltip": "遅れるとプロジェクトの終了日がずれる作業項目を強調表示します。",
+    "cycles": "一部の作業項目が循環して互いに依存しています。これらの関係は分析から除外されました。",
+    "filter_ignored": "クリティカルパスのフィルターは適用されませんでした。日付のある作業項目が多すぎて、クリティカルパスを求められません。",
+    "float": "余裕日数",
+    "float_critical": "なし（クリティカルパス）",
+    "float_days": "{count, plural, one {#稼働日} other {#稼働日}}",
+    "float_help": "プロジェクトの終了日をずらさずにこの作業項目を遅らせられる稼働日数です",
+    "inverted": "一部の作業項目は開始日より前に終了日があります。これらは分析から除外されました。",
+    "load_error": "クリティカルパスを読み込めませんでした。",
+    "needed_by": "必要な期日",
+    "needed_by_help": "この作業項目に依存する作業項目が期限を守れる、最も遅い終了日です",
+    "truncated": "日付のある作業項目のうち、最初の項目のみを分析しました（上限：{count}）。何も強調表示されません。"
+  },
   "settings_empty_state": {
     "imports": {
       "description": "インポート履歴はまだありません。ファイルをプロジェクトにインポートすると、ここにすべての記録が表示されます。",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "タイプを読み込み中…",
+    "milestone_after_due": "期日を過ぎています",
     "property_values_save_failed": "作業項目は作成されましたが、追加のプロパティを保存できませんでした。作業項目の詳細画面から入力してください。",
-    "select_placeholder": "タイプ"
+    "select_placeholder": "タイプ",
+    "system_managed": {
+      "change_refused": "この作業項目タイプはシステムが管理しています。作業項目をこのタイプに切り替えることも、このタイプから別のタイプに切り替えることもできません。",
+      "tooltip": "このタイプはシステムが設定します。変更できません。",
+      "state_refused": "承認により、この作業項目のステートが変更されます。手動では変更できません。",
+      "review_refused": "レビュー用の作業項目は、承認のステップとして作成されます。手動では作成できません。"
+    }
+  },
+  "workspace_features": {
+    "description": "このワークスペースの全員を対象に、Pi-Plane の機能のオン・オフを切り替えます。",
+    "items": {
+      "initiatives": {
+        "title": "イニシアチブ",
+        "description": "プロジェクトをまたぐ目標とイニシアチブを、進捗とステータス更新とともに管理します。"
+      },
+      "raci": {
+        "description": "部署に作業項目での役割（実行責任、承認、相談、報告）を割り当てます。各プロジェクトが機能設定で有効にします。",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "マイタスク",
+        "description": "各自の作業項目をまとめたシンプルなアプリです。今やること、待っていること、期限切れのものを表示します。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "ワークスペースに属するページを入れ子構造で管理し、参加しているプロジェクトのページと並べて表示します。"
+      },
+      "approvals": {
+        "title": "承認",
+        "description": "すべての承認を一か所に集約したアプリです。カード、リスト、ステージ別ボード、ファイルを確認するための全画面ページを備えています。"
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "有効にする",
+        "add": "部署を追加",
+        "code": "コード",
+        "code_hint": "短い略称です（例：RM）。",
+        "color": "色",
+        "created": "部署を追加しました。",
+        "deactivate": "無効にする",
+        "delete_content": "この部署のメンバーはワークスペースに残り、部署なしになります。部署に割り当てられた作業項目は、その割り当てが解除されます。この操作は元に戻せません。",
+        "deleted": "部署を削除しました。",
+        "department": "部署",
+        "description": "組織の部署です。各メンバーはワークスペース内で 1 つの部署に所属します。部署はグループでもあるため、メンバーを持ち、作業項目を割り当てることができます。",
+        "edit": "部署を編集",
+        "empty": "部署はまだありません。",
+        "import": "リストをインポート",
+        "import_done": "追加した部署：{count}。",
+        "import_hint": "1 行に 1 部署ずつ、「コード;名前」の形式で貼り付けてください。既に存在する部署は除外されます。",
+        "import_invalid_lines": "使用できない行：{lines}",
+        "import_summary": "追加：{create}。既存：{existing}。",
+        "import_title": "部署をインポート",
+        "inactive": "無効",
+        "move_down": "下へ移動",
+        "move_up": "上へ移動",
+        "no_color": "色なし",
+        "title": "部署",
+        "updated": "部署を保存しました。"
+      },
       "exports": {
         "all_projects": "すべてのプロジェクト",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "ラベル",
             "modules": "モジュール",
             "parents": "親作業項目",
+            "raci": "RACI の役割",
             "relations": "作業項目間の関連",
             "select_all": "すべて選択",
             "subscribers": "購読者"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "任意",
             "properties_empty": "このタイプにはカスタムプロパティがありません。",
+            "system_type_name": "これはシステムが管理するタイプの名前です。この項目はテンプレートに保存されません。",
             "task": {
               "description": "日常的なタスクのための標準的な作業項目タイプ。",
               "title": "タスク"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "タイプを追加",
+        "catalogue": {
+          "add_selected": "選択したものを追加",
+          "button": "カタログから追加",
+          "in_workspace": "ワークスペースに追加済み",
+          "intro": "アイコン、説明テンプレート、推奨プロパティ付きの既製タイプです。ワークスペースに既にあるタイプは再度追加されません。マイルストーンタイプはワークスペースごとに1つです。",
+          "no_properties": "推奨プロパティなし",
+          "properties": "プロパティ: {properties}",
+          "title": "カタログから追加",
+          "toasts": {
+            "add_failed": {
+              "message": "もう一度お試しください。",
+              "title": "タイプを追加できませんでした"
+            },
+            "added": {
+              "message": "選択したタイプをワークスペースに追加しました。",
+              "title": "タイプを追加しました"
+            }
+          }
+        },
         "delete_confirm": "この作業項目タイプを削除しますか？既存の作業項目のデータは保持されます。",
         "description": "独自の識別情報、カスタムプロパティ、プロジェクトの適用範囲を持つ作業項目タイプを定義します。既存の項目に影響を与えずにタイプのオン/オフを切り替えられます。",
         "edit_type": "タイプを編集",
         "epic_badge": "エピック",
         "form": {
           "description_label": "説明",
+          "description_template_hint": "説明が空の間、このタイプの新しい作業項目の説明に挿入されます。",
+          "description_template_label": "説明テンプレート",
+          "description_template_placeholder": "このタイプのすべての作業項目の最初に入る見出しとリスト",
           "is_active": "アクティブ",
           "is_epic": "エピックタイプ",
           "modal_intro": "タイプの名前を付け、アイコンを選び、この種類の作業に必要なプロパティのみを追加してください。利用可能にするプロジェクトに割り当てます。",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "承認",
+          "milestone": "マイルストーン",
+          "review": "レビュー"
+        },
+        "system_type_hint": "このタイプはシステムが使用します。名前、アイコン、説明、プロパティは変更できますが、ここでは削除、無効化、プロジェクトへの割り当てはできません。",
         "table": {
           "name": "タイプ",
           "no_projects": "未割り当て",
@@ -629,7 +826,932 @@
             "title": "タイプを保存しました"
           }
         }
+      },
+      "document_libraries": {
+        "title": "ドキュメントライブラリ",
+        "description": "このワークスペースのドキュメントの保存先です。SharePoint のドキュメントライブラリ、または Pi-Plane ストレージを使用できます。プロジェクトで別の保存先を選択しない限り、新しいドキュメントは既定の保存先に保存されます。",
+        "add": "ライブラリを追加",
+        "added": "ライブラリを追加しました。",
+        "edit": "ライブラリを編集",
+        "updated": "ライブラリを更新しました。",
+        "remove": "削除",
+        "removing": "削除中",
+        "removed": "ライブラリを削除しました。",
+        "remove_title": "{name} を削除しますか？",
+        "remove_content": "このライブラリに既にあるドキュメントはそのまま残り、引き続き開くことができます。このライブラリを選択していたプロジェクトは、ワークスペースの既定に戻ります。SharePoint 上では何も削除されません。",
+        "default": "既定",
+        "make_default": "既定に設定",
+        "default_inactive": "SharePoint が設定されていない間は、既定のライブラリは使用されません。新しいドキュメントは Pi-Plane ストレージに保存されます。",
+        "open_in_sharepoint": "SharePoint で開く",
+        "root_folder_value": "ルートフォルダー：{folder}",
+        "usage": "{documents, plural, one {ドキュメント # 件} other {ドキュメント # 件}}、{projects, plural, one {# 件のプロジェクトが選択} other {# 件のプロジェクトが選択}}",
+        "not_configured_title": "SharePoint が設定されていません",
+        "native": {
+          "name": "Pi-Plane ストレージ",
+          "description": "Pi-Plane 独自のファイルストレージです。常に利用でき、SharePoint が設定されていない場合や既定のライブラリがない場合に使用されます。"
+        },
+        "site_url": "SharePoint サイトのアドレス",
+        "site_url_hint": "サイトのホームページのアドレスです（例：https://contoso.sharepoint.com/sites/Projects）。事前に SharePoint 管理者が Pi-Plane にサイトへのアクセス権を付与する必要があります。",
+        "look_up": "検索",
+        "no_drives": "サイト {site} には、Pi-Plane から参照できるドキュメントライブラリがありません。",
+        "pick_drive": "{site} のドキュメントライブラリ",
+        "already_added": "次のルートフォルダーで追加済み：{folders}",
+        "name": "名前",
+        "root_folder": "ルートフォルダー",
+        "root_folder_hint": "ライブラリ内のフォルダーです（例：Pi-Plane/プロジェクト）。ライブラリのルートを使用する場合は空欄のままにしてください。存在しないフォルダーは最初のドキュメントの保存時に作成されます。",
+        "root_folder_change_hint": "新しいドキュメントは新しいフォルダーに保存されます。既に保存されているドキュメントは移動されません。",
+        "make_default_on_add": "既定のライブラリに設定",
+        "errors": {
+          "not_configured": "SharePoint は、インスタンス管理者が God Mode の「インテグレーション → SharePoint」で設定して有効にします。それまでは、ドキュメントは Pi-Plane ストレージに保存されます。",
+          "invalid_site_url": "SharePoint Online サイトのアドレスを貼り付けてください（例：https://contoso.sharepoint.com/sites/Projects）。",
+          "site_access_denied": "Pi-Plane にはこのサイトへのアクセス権がありません。SharePoint 管理者がアプリケーションにアクセス権を付与する必要があります。",
+          "site_not_found": "このアドレスにはサイトがありません。サイトのアドレスを確認してください。",
+          "library_not_found": "サイトにそのドキュメントライブラリはありません。",
+          "library_exists": "このライブラリのこのフォルダーは既に追加されています。",
+          "invalid_folder": "フォルダー名には \" * : < > ? \\ | # % を含めることも、末尾をピリオドにすることもできません。",
+          "throttled": "Microsoft がリクエストを制限しています。しばらくしてからもう一度お試しください。",
+          "timeout": "時間内に Microsoft に接続できませんでした。しばらくしてからもう一度お試しください。"
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "イニシアチブ",
+    "all": "すべてのイニシアチブ",
+    "without_goal": "目標なし",
+    "no_goal": "目標なし",
+    "no_goals_yet": "目標はまだありません",
+    "no_lead": "リードなし",
+    "new_goal": "新しい目標",
+    "new_initiative": "新しいイニシアチブ",
+    "create_goal": "目標を作成",
+    "create_initiative": "イニシアチブを作成",
+    "expand_goal": "{name}を展開",
+    "collapse_goal": "{name}を折りたたむ",
+    "properties": "プロパティ",
+    "show_properties": "プロパティを表示",
+    "hide_properties": "プロパティを非表示",
+    "description_placeholder": "何のためのものですか。完了したとどのように判断しますか。",
+    "kind": {
+      "goal": "目標",
+      "initiative": "イニシアチブ"
+    },
+    "status": {
+      "planned": "計画済み",
+      "active": "進行中",
+      "paused": "一時停止",
+      "completed": "完了",
+      "cancelled": "キャンセル"
+    },
+    "health": {
+      "on_track": "順調",
+      "at_risk": "リスクあり",
+      "off_track": "遅れ",
+      "none": "まだ更新がありません",
+      "pick": "健全性"
+    },
+    "fields": {
+      "name": "名前",
+      "status": "ステータス",
+      "health": "健全性",
+      "lead": "リード",
+      "dates": "日付",
+      "goal": "目標",
+      "created_by": "作成者"
+    },
+    "form": {
+      "placeholder": "イニシアチブ名",
+      "goal_placeholder": "目標名",
+      "name_required": "名前は必須です。"
+    },
+    "empty": {
+      "title": "イニシアチブはまだありません",
+      "description": "プロジェクトをまたぐ作業をイニシアチブにまとめ、イニシアチブを目標の下にまとめると、進捗を 1 か所で確認できます。",
+      "sidebar": "作成した目標とイニシアチブがここに表示されます。"
+    },
+    "not_found": {
+      "title": "イニシアチブが見つかりません",
+      "description": "削除されたか、アドレスが間違っている可能性があります。"
+    },
+    "progress": {
+      "projects": "リンクされたプロジェクトの作業項目",
+      "epics": "リンクされたエピックの作業項目",
+      "done_of_total": "{total}件中{done}件完了",
+      "tooltip": "作業項目の{percentage}%が完了",
+      "partial_tooltip": "表示できる作業項目の{percentage}%が完了",
+      "projects_empty": "リンクされたプロジェクトにはまだ作業項目がありません。",
+      "epics_empty": "リンクされたエピックにはまだ子作業項目がありません。",
+      "hidden_projects": "{count, plural, one {リンクされたプロジェクトのうち#件は表示できないため、集計に含まれていません。} other {リンクされたプロジェクトのうち#件は表示できないため、集計に含まれていません。}}",
+      "hidden_epics": "{count, plural, one {リンクされたエピックのうち#件は表示できないため、集計に含まれていません。} other {リンクされたエピックのうち#件は表示できないため、集計に含まれていません。}}",
+      "hidden_children": "一部の子作業項目は表示できないプロジェクトにあるため、集計に含まれていません。",
+      "explained": "2 つの数値は別々に集計されます。そうしないと、リンクされたプロジェクト内のエピックが二重に集計されるためです。"
+    },
+    "children": {
+      "title": "イニシアチブ",
+      "empty": "この目標に取り組むイニシアチブはまだありません。"
+    },
+    "projects": {
+      "title": "プロジェクト",
+      "add": "プロジェクトを追加",
+      "empty": "リンクされたプロジェクトはまだありません。",
+      "of_goal": "この目標のイニシアチブのプロジェクトです。プロジェクトはイニシアチブでリンクしてください。",
+      "remove": "{name}のリンクを解除",
+      "unknown": "プロジェクト",
+      "archived": "アーカイブ済み"
+    },
+    "epics": {
+      "title": "エピック",
+      "add": "エピックを追加",
+      "search": "名前または ID でエピックを検索",
+      "none_to_add": "追加できるエピックはありません",
+      "empty": "リンクされたエピックはまだありません。",
+      "of_goal": "この目標のイニシアチブのエピックです。エピックはイニシアチブでリンクしてください。",
+      "remove": "{name}のリンクを解除",
+      "progress_of": "{name}の進捗"
+    },
+    "updates": {
+      "title": "ステータス更新",
+      "text": "更新",
+      "placeholder": "進み具合はいかがですか。",
+      "post": "更新を投稿",
+      "posted": "更新を投稿しました。",
+      "empty": "ステータス更新はまだありません。"
+    },
+    "delete": {
+      "action": "削除",
+      "goal_title": "目標を削除",
+      "initiative_title": "イニシアチブを削除",
+      "goal_description": "目標「{name}」を削除しますか。その目標のイニシアチブは目標なしで残ります。",
+      "initiative_description": "イニシアチブ「{name}」を削除しますか。プロジェクトとエピックへのリンクおよびステータス更新は削除されますが、プロジェクトとエピック自体は残ります。"
+    },
+    "toast": {
+      "goal_created": "目標を作成しました。",
+      "initiative_created": "イニシアチブを作成しました。",
+      "goal_deleted": "目標を削除しました。",
+      "initiative_deleted": "イニシアチブを削除しました。",
+      "error": "問題が発生しました。もう一度お試しください。"
+    },
+    "project_list": {
+      "no_initiative": "イニシアチブなし",
+      "of_project": "このプロジェクトのイニシアチブ"
+    },
+    "roadmap": {
+      "title": "ロードマップ",
+      "chart_title": "目標、イニシアチブ、プロジェクト",
+      "hidden_projects": "{count, plural, one {表示できないプロジェクト #件} other {表示できないプロジェクト #件}}",
+      "projects_span": "プロジェクト：{start} – {end}",
+      "projects_start_early": "プロジェクトがこのイニシアチブより前に始まります",
+      "projects_end_late": "プロジェクトがこのイニシアチブより後に終わります",
+      "initiatives_span": "イニシアチブ：{start} – {end}",
+      "initiatives_start_early": "イニシアチブがこの目標より前に始まります",
+      "initiatives_end_late": "イニシアチブがこの目標より後に終わります",
+      "rolled_up_bar": "一部の日付は下の行から取得されています",
+      "expand": "{name}を展開",
+      "collapse": "{name}を折りたたむ"
+    },
+    "metric": {
+      "title": "目標指標",
+      "add": "目標指標を追加",
+      "edit": "編集",
+      "remove": "指標を削除",
+      "name": "指標名",
+      "name_placeholder": "例：新パッケージの売上",
+      "unit": "単位",
+      "start": "開始値",
+      "target": "目標値",
+      "current": "現在値",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "invalid_number": "数値のみ入力してください。小数点にはピリオドまたはカンマを使います。",
+      "name_required": "値のある指標には名前が必要です。",
+      "no_figure": "開始値、目標値、現在値を入力すると進捗が表示されます。",
+      "reached": "目標を達成しました",
+      "goes_down": "目標値が開始値より低いため、値を下げる指標です。",
+      "percent": "目標まで {percentage}%",
+      "range": "{start} から {target} まで",
+      "empty": "目標指標がありません。追加すると、作業の進捗と並べて売上などの数値を追跡できます。",
+      "list_tooltip": "{name}：目標まで {percentage}%",
+      "update_value": "{name} の新しい値"
+    },
+    "roadmap_empty": {
+      "title": "ロードマップにはまだ何もありません",
+      "description": "ロードマップには、目標とイニシアチブが時間軸上に表示されます。日付を付けて作成すると、ここに表示されます。"
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "<department/>の役割を<old_role/>から<new_role/>に変更しました。",
+      "removed": "<department/>から役割<old_role/>を外しました。",
+      "set": "<department/>に役割<new_role/>を割り当てました。"
+    },
+    "color_by_department": "実行責任のある部署",
+    "feature": {
+      "description": "作業項目での部署の役割: 実行責任、承認、相談、報告。",
+      "title": "RACI"
+    },
+    "my_department": "自分の部署",
+    "departments_load_failed": "部署を読み込めませんでした。",
+    "no_departments": "ワークスペースにはまだ部署がありません。",
+    "none": "なし",
+    "properties": {
+      "any": "部署（任意の役割）",
+      "responsible": "実行責任",
+      "approver": "承認",
+      "consulted": "相談",
+      "informed": "報告"
+    },
+    "role_of": "{department}の役割",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "実行責任"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "承認"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "相談"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "報告"
+      }
+    },
+    "save_failed": "RACIを保存できませんでした。",
+    "title": "RACI",
+    "notifications": {
+      "event": "イベント",
+      "events": {
+        "new_version": "新しい下書き版または添付ファイル",
+        "comment": "コメント",
+        "approval_requested": "承認依頼",
+        "approval_decided": "承認または却下",
+        "completed": "最終版（完了）",
+        "state_or_due_date": "状態または期日の変更"
+      },
+      "nobody_by_role": "これらの役割を持つ部署はありません",
+      "people": "{count, plural, one {#人} other {#人}}",
+      "preview_hint": "購読者、担当者、メンションされた人には従来どおり通知されます。変更した本人には通知されません。",
+      "preview_title": "通知を受け取る人",
+      "restore_defaults": "既定値に戻す",
+      "settings_description": "作業項目の各イベントについて、部署に通知される役割を設定します。購読者と担当者には別途通知されます。",
+      "settings_hint": "通知されるのは RACI が有効なプロジェクトのメンバーのみです。無効にした部署からは誰にも通知されません。",
+      "settings_title": "RACI 通知",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "承認機能が利用可能になると送信されます"
+    },
+    "warnings": {
+      "button": "{count, plural, one {RACI の警告 #件} other {RACI の警告 #件}}",
+      "description": "未完了の作業項目の役割と依存関係の不足です。保存は妨げません。",
+      "kinds": {
+        "no_responsible": "実行責任の部署がない作業項目",
+        "milestone_without_approver": "承認者のいないマイルストーン",
+        "no_predecessor": "先行項目のない作業項目",
+        "no_successor": "何も依存していない作業項目",
+        "department_without_members": "通知が誰にも届かない部署"
+      },
+      "more": "表示されていない件数: {count}",
+      "reasons": {
+        "inactive": "無効のため、メンバーに通知されません",
+        "no_members": "メンバーがいません",
+        "no_project_members": "このプロジェクトにメンバーが一人もいません"
+      },
+      "title": "RACI の警告"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "RACI の役割"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "比較を閉じる",
+    "compare": "比較",
+    "compare_pick": "このファイルの横に表示するファイルを選択してください。",
+    "download": "ダウンロード",
+    "error": "ファイルを表示できません。元のファイルをダウンロードしてください。",
+    "fit": "全体表示",
+    "loading": "プレビューを読み込んでいます…",
+    "next_page": "次のページ",
+    "page_label": "{page} / {count} ページ",
+    "preview": "プレビュー",
+    "previous_page": "前のページ",
+    "unsupported": "この種類のファイルはプレビューできません。元のファイルをダウンロードしてください。",
+    "viewport_label": "{name} のスクロール可能なプレビュー",
+    "zoom_in": "拡大",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "全体表示 · {scale, number, percent}",
+    "zoom_out": "縮小"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "プロジェクトの既定の作業項目タイプに「手順のステップ」と「帳票」のプロパティーを追加し、プロジェクトのヘッダーに手順を表示します。",
+      "needs_default_type": "手順の参照をオンにするには、プロジェクトの既定の作業項目タイプを設定してください。",
+      "title": "手順の参照"
+    },
+    "form_ref": "様式",
+    "header": {
+      "open_document": "手順書を開く",
+      "procedure": "手順",
+      "version": "手順 {version}"
+    },
+    "procedure_ref": "手順の項目",
+    "settings": {
+      "save_error": "手順の詳細を保存できませんでした。",
+      "saved": "手順の詳細を保存しました。",
+      "url": "手順書へのリンク",
+      "url_invalid": "http または https のアドレスを入力してください。",
+      "version": "手順のバージョン",
+      "version_placeholder": "例：8"
+    }
+  },
+  "document_annotations": {
+    "browse": "閲覧",
+    "tool_pin": "ポイントにコメント",
+    "tool_rect": "範囲を指定",
+    "page_comment": "ページへのコメント",
+    "toolbar": "注釈ツール",
+    "export_xfdf": "XFDF をエクスポート",
+    "export_pdf": "注釈付き PDF",
+    "export_error": "エクスポートできませんでした。",
+    "file_suffix": "注釈",
+    "hint_pin": "ページ上の位置をクリックして、注釈を入力してください。",
+    "hint_rect": "ページ上をドラッグして範囲を指定し、注釈を入力してください。",
+    "read_only": "これは古いバージョンです。注釈は閲覧のみ可能です。",
+    "new_remark": "新しい注釈 · {page} ページ",
+    "edit_remark": "注釈を編集 · {page} ページ",
+    "body_placeholder": "注釈の内容を入力…",
+    "save": "注釈を保存",
+    "cancel": "キャンセル",
+    "resolve": "解決済みにする",
+    "reopen": "再オープン",
+    "resolved": "解決済み",
+    "reply": "返信",
+    "reply_placeholder": "返信を入力…",
+    "send_reply": "返信を送信",
+    "edit": "編集",
+    "edited": "編集済み",
+    "delete": "削除",
+    "list_heading": "{page} ページの注釈（{count}）",
+    "empty": "このページに注釈はありません。",
+    "kind_page": "ページへのコメント",
+    "kind_pin": "ポイント",
+    "kind_rect": "範囲",
+    "marker_label": "{author} の注釈：{body}",
+    "save_error": "注釈を保存できませんでした。",
+    "activity": {
+      "created": "<document/>（バージョン {version}）の {page} ページに注釈を追加しました。",
+      "replied": "<document/>（バージョン {version}）の {page} ページの注釈に返信しました。",
+      "edited": "<document/>（バージョン {version}）の {page} ページの注釈を編集しました。",
+      "resolved": "<document/>（バージョン {version}）の {page} ページの注釈を解決済みにしました。",
+      "reopened": "<document/>（バージョン {version}）の {page} ページの注釈を再オープンしました。",
+      "deleted": "<document/>（バージョン {version}）の {page} ページの注釈を削除しました。"
+    }
+  },
+  "date_modes": {
+    "both": "開始と終了が確定",
+    "deadline_known": "期日が確定、開始は見積もり",
+    "due_date_missing": "期日を設定してください。このモードで唯一の確定日です。",
+    "external_wait": "外部待ち",
+    "external_wait_bar": "外部の相手を待っています",
+    "external_wait_filter": "外部の相手を待っている",
+    "external_wait_help": "組織外の相手（サプライヤー、検査機関、官公庁）を待っています。期間は見積もりです",
+    "finish_unknown_help": "開始は確定、終了は未定：期間は見積もりです",
+    "help": "どの日付が確定かを示します。見積もりの日付は依存関係をブロックしません。",
+    "label": "日付モード",
+    "latest_start": "最遅開始",
+    "latest_start_help": "この作業項目と、それに依存する作業項目の期日をまだ守れる最も遅い開始日",
+    "misses_due_date": "先行する作業により、この作業項目が期日を過ぎます",
+    "relation_warning": "{issue} と {related} は依存関係を満たしていません。終了が見積もりのため、強制されません。",
+    "relation_warning_title": "依存関係の警告付きで保存しました",
+    "start_known": "開始が確定、終了は見積もり",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始は未定：期日までに作業を終える必要があります",
+    "start_unknown_latest": "開始 ? · 遅くとも {date}"
+  },
+  "lite": {
+    "refresh": "更新",
+    "home": {
+      "title": "今日とこれから",
+      "load_error": "リストを読み込めませんでした。後でもう一度お試しください。",
+      "truncated": "最初の {shown} 件を表示しています。",
+      "empty": {
+        "title": "今は何もありません",
+        "description": "まだ割り当てられた項目はありません。割り当てられた作業項目はここに表示されます。それ以外はプロジェクトにあります。"
+      },
+      "sections": {
+        "now": {
+          "title": "今やること",
+          "empty": "今すぐ開始できるものはありません。"
+        },
+        "waiting_on_others": {
+          "title": "他の人を待っている",
+          "empty": "他の人を待っている作業項目はありません。"
+        },
+        "waiting_on_me": {
+          "title": "他の人が私を待っている",
+          "empty": "あなたの作業を待っている人はいません。"
+        },
+        "to_approve": {
+          "title": "承認待ち",
+          "empty": "承認するものはありません。"
+        },
+        "overdue": {
+          "title": "期限切れ",
+          "empty": "期限切れのものはありません。"
+        }
+      }
+    },
+    "row": {
+      "starts": "開始 {date}",
+      "due": "期日 {date}",
+      "planned_finish": "予定終了日 {date} を過ぎています",
+      "waits_for": "待機中：",
+      "finish_waits_for": "終了の待機中：",
+      "held_up_by_mine": "あなたの作業項目が止めています：",
+      "for_person": "担当：{name}",
+      "hidden_links": "{count, plural, one {他に表示できない作業項目が # 件} other {他に表示できない作業項目が # 件}}"
+    },
+    "board": {
+      "title": "ボード",
+      "columns": {
+        "todo": "未着手",
+        "in_progress": "進行中",
+        "done": "完了"
+      },
+      "empty_column": "ここには何もありません",
+      "show_more": "さらに{count}件を表示",
+      "show_fewer": "表示を減らす",
+      "done_hint": "{count, plural, one {過去 # 日間に完了} other {過去 # 日間に完了}}",
+      "truncated": "最初の {shown} 件の作業項目を表示しています。",
+      "move_to": "{column}に移動",
+      "no_state": "このプロジェクトには「{column}」の状態がありません。",
+      "move_error": "作業項目を移動できませんでした。",
+      "empty": {
+        "title": "ボードは空です",
+        "description": "ボードには、割り当てられた作業項目が「未着手」「進行中」「完了」に分けて表示されます。取り組む作業はプロジェクトで探せます。"
+      }
+    },
+    "quick_add": {
+      "title": "クイック追加",
+      "name": "名前",
+      "name_placeholder": "新しい作業項目",
+      "project": "プロジェクト",
+      "due_date": "期日",
+      "after": "このタスクの後",
+      "after_none": "前のタスクなし",
+      "submit": "追加",
+      "created": "作業項目を追加しました。",
+      "relation_failed": "作業項目は追加されましたが、選択したタスクの後に設定できませんでした。",
+      "error": "作業項目を追加できませんでした。",
+      "no_projects": "作業項目を追加できるプロジェクトがありません。"
+    },
+    "calendar": {
+      "title": "今後 2 週間",
+      "day_label": "{date}：{count, plural, one {期日の作業項目 # 件} other {期日の作業項目 # 件}}"
+    },
+    "detail": {
+      "open_in_projects": "プロジェクトで開く",
+      "unavailable_title": "この作業項目は利用できません",
+      "unavailable_description": "存在しないか、表示する権限がありません。",
+      "assign_to_me": "自分に割り当てる",
+      "checklist_progress": "{total} 件中 {done} 件完了",
+      "approval_note": "この作業項目は承諾です。バージョン、ステップ、履歴はプロジェクトアプリにあります。",
+      "review": {
+        "title": "レビューの判断",
+        "status": {
+          "locked": "前のステップを待っています",
+          "paused": "一時停止: 修正が依頼されました",
+          "available": "判断可能",
+          "approved": "承認済み"
+        },
+        "approver": "承認者: {name}",
+        "acceptance": "所属する承諾",
+        "decided": "{name} が {date} に承認",
+        "request_corrections": "修正を依頼",
+        "comment_label": "何を修正する必要がありますか？（必須）",
+        "approved_toast": "承認しました。",
+        "corrections_toast": "修正を依頼しました。",
+        "error": "判断を保存できませんでした。",
+        "load_error": "承諾を読み込めませんでした。"
+      },
+      "back": "マイタスクに戻る"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "ワークスペースに入ったときに開くアプリです。本人が既定のアプリを選んでいない場合に使われます。",
+    "none": "既定なし",
+    "roles": {
+      "admin": "管理者",
+      "guest": "ゲスト",
+      "member": "メンバー"
+    },
+    "title": "ロールごとの既定のアプリ"
+  },
+  "approval": {
+    "title": "承認",
+    "configure_workflow": "ワークフローを設定",
+    "tabs": {
+      "approval": "承認"
+    },
+    "add_version": "バージョンを追加",
+    "choose_approval": "承認を選択",
+    "request_corrections": "修正を依頼",
+    "versions": "バージョン",
+    "steps": "承認ステップ",
+    "steps_of_version": "バージョン{number}の承認ステップ",
+    "older_version_note": "古いバージョンです。ステップと判断はそのまま保持され、変更できません。承認は最新バージョンに対して行われます。",
+    "all_steps_required": "常に利用可能なステップを含め、すべてのステップが必須です。",
+    "load_error": "承認を読み込めませんでした。",
+    "state_managed": "承認により、この作業項目のステートが変更されます。",
+    "approved_count": "{approved} / {total} 承認済み",
+    "version_number": "バージョン{number}",
+    "show_steps": "ステップを表示",
+    "open_version": "開く",
+    "version_state": {
+      "approved": "承認済み",
+      "corrections": "修正依頼あり",
+      "in_approval": "承認中",
+      "older": "古いバージョン",
+      "withdrawn": "取り下げ済み"
+    },
+    "status": {
+      "preparation": "準備中",
+      "in_approval": "承認中",
+      "corrections_requested": "修正依頼あり",
+      "approved": "承認済み"
+    },
+    "banner": {
+      "preparation": "承認を開始するには、ファイルの最初のバージョンを追加してください。",
+      "corrections_requested": "修正が依頼されました。承認を続けるには新しいバージョンを追加してください。",
+      "approved": "すべてのステップでこのバージョンが承認されました。"
+    },
+    "unlock": {
+      "always": "常に利用可能",
+      "sequential": "以前のすべてのステップの後",
+      "from_start": "最初から、条件なし",
+      "after": "次の後: {steps}"
+    },
+    "removed_step": "削除されたステップ",
+    "step_state": {
+      "available": "承認可能",
+      "incomplete": "未完了",
+      "paused": "修正版が必要です",
+      "waiting_for": "待機中: {steps}"
+    },
+    "due_on": "{date}まで",
+    "decided_by": "{name} · {date}",
+    "carried_from": "バージョン{version}から引き継ぎ",
+    "restart_on": "↻ 新しいバージョンの後に再開",
+    "restart_off": "承認を維持",
+    "approve_step": "承認: {name}",
+    "corrections": {
+      "title": "バージョン{number}への修正",
+      "description": "新しいバージョンが追加されるまで、すべての承認は一時停止されます。",
+      "label": "必要な変更内容を記述してください",
+      "placeholder": "例: 文面の変更、抜き型の修正……",
+      "comment_required": "コメントは必須です。",
+      "open_remarks": "このバージョンの未解決の指摘が理由として扱われます: {count}件。コメントは任意です。",
+      "submit": "修正を依頼"
+    },
+    "choose": {
+      "title": "承認を選択",
+      "none": "現在、承認できるステップはありません。"
+    },
+    "editor": {
+      "title": "承認ワークフロー",
+      "description": "担当者、期限、解除条件を設定します。条件が同じステップは並行して承認できます。承認を完了するには、すべてのステップが必須です。",
+      "restart_all": "新しいバージョンですべての承認を再開",
+      "restart_all_hint": "ステップをオフにすると、以前に完了した承認が維持されます。",
+      "step_number": "ステップ{number}",
+      "move_up": "ステップ{number}を上へ移動",
+      "move_down": "ステップ{number}を下へ移動",
+      "remove_step": "ステップ{number}を削除",
+      "remove_blocked": "先に、次のステップからこのステップへの依存関係を削除してください: {steps}。",
+      "unnamed_step": "名前のないステップ",
+      "name": "ステップ名",
+      "name_placeholder": "例: コンテンツ、ブランド、プリプレス",
+      "approver": "承認者",
+      "approver_placeholder": "担当者を選択",
+      "no_due_date": "期限なし",
+      "unlock": "解除条件",
+      "unlock_sequential": "以前のすべてのステップの後",
+      "unlock_custom": "選択したステップの後 / 並行",
+      "unlock_always": "常に利用可能",
+      "prerequisites": "ステップ{number}に必要な承認",
+      "prerequisites_hint": "該当する条件をすべて選択してください。何も選択しない場合、ステップは最初から利用可能です。",
+      "no_other_steps": "条件を設定するには、他のステップを追加してください。",
+      "restart_step": "新しいバージョンの後に再開",
+      "restart_step_aria": "ステップ{number}は新しいバージョンの後に再開されます",
+      "add_step": "ステップを追加",
+      "notice": "順序、名前、承認者、解除条件を変更すると、現在のバージョンの承認がリセットされます。期限や再開スイッチを変更しても、判断は維持されます。",
+      "reset_notice": "この変更により、バージョン{number}で行われた承認がリセットされます。",
+      "reset_title": "バージョン{number}の承認をリセットしますか?",
+      "reset_description": "このバージョンで行われた判断は消去され、承認が最初からやり直しになります。古いバージョンは変更されません。",
+      "back": "戻る",
+      "save_and_reset": "保存して承認をリセット",
+      "issues": {
+        "empty_workflow": "ワークフローには少なくとも1つのステップが必要です。",
+        "name_required": "ステップに名前を付けてください。",
+        "approver_required": "このステップの承認者を選択してください。",
+        "self_dependency": "ステップは自身の承認を待つことはできません。",
+        "missing_dependency": "ステップが存在しないステップを待っています。",
+        "cycle": "解除条件が循環しています。条件またはステップの順序を変更してください。"
+      },
+      "suggestions_title": "候補（RACI）：",
+      "suggestion_aria": "{name}を承認者にする"
+    },
+    "history": {
+      "load_error": "履歴を読み込めませんでした。",
+      "empty": "まだ何も行われていません。",
+      "created": "{actor}が承認を作成しました。",
+      "version_added": "{actor}がバージョン{number}を承認用に追加しました（{steps}件中{kept}件の承認を維持）。",
+      "step_approved": "{actor}がバージョン{number}の{step}を承認しました。",
+      "approved": "バージョン{number}が承認されました。",
+      "corrections_requested": "{actor}がバージョン{number}への修正を依頼しました。",
+      "workflow_changed": "{actor}がワークフローを変更しました。",
+      "approvals_reset": "バージョン{number}の承認がリセットされました。",
+      "escalated": "ステップ {step}:期限切れ、エスカレーションしました。",
+      "version_withdrawn": "{actor} がバージョン {number} を取り下げました。",
+      "corrections_answered": "{actor} が前のバージョンの修正依頼に回答しました（{count} 件）。バージョン {number} をご覧ください。",
+      "delegated": "{actor}が{step}を{from}から{to}に委任しました。"
+    },
+    "toasts": {
+      "approved": "承認しました。",
+      "approve_failed": "ステップを承認できませんでした。",
+      "corrections_requested": "修正を依頼しました。",
+      "corrections_failed": "修正を依頼できませんでした。",
+      "version_added": "承認用にバージョンを追加しました。",
+      "version_failed": "ファイルはアップロードされましたが、承認に送信できませんでした。",
+      "workflow_saved": "ワークフローを保存しました。",
+      "workflow_saved_reset": "ワークフローを保存しました。バージョン{number}の承認がリセットされました。",
+      "workflow_failed": "ワークフローを保存できませんでした。",
+      "withdrawn": "バージョンを取り下げました。",
+      "withdraw_failed": "バージョンを取り下げられませんでした。",
+      "answers_saved": "回答を送信しました。",
+      "answers_failed": "回答を送信できませんでした。",
+      "delegated": "ステップを委任しました。",
+      "delegate_failed": "ステップを委任できませんでした。"
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} 承認済み",
+      "corrections_requested": "修正依頼あり"
+    },
+    "errors": {
+      "not_an_approval": "この作業項目は承認ではありません。",
+      "forbidden": "この作業項目を表示する権限がありません。",
+      "not_found": "見つかりません。",
+      "not_allowed": "この操作は、承認のオーナーまたはプロジェクト管理者のみが行えます。",
+      "not_approver": "ステップの承認は、そのステップに割り当てられた担当者のみが行えます。",
+      "step_not_available": "このステップはまだ承認できません。",
+      "review_blocked": "修正が依頼されています。先に修正版を追加してください。",
+      "not_latest_version": "承認は最新バージョンでのみ行えます。",
+      "no_version": "先にファイルのバージョンを追加してください。",
+      "comment_required": "修正内容を記述するか、先にバージョンに指摘を追加してください。",
+      "comment_too_long": "コメントが長すぎます。",
+      "empty_workflow": "ワークフローには少なくとも1つのステップが必要です。",
+      "duplicate_step": "ステップはそれぞれ異なる必要があります。",
+      "invalid_unlock_mode": "解除ルールが無効です。",
+      "missing_dependency": "解除条件が、削除されたステップを指しています。",
+      "self_dependency": "ステップは自身の承認を待つことはできません。",
+      "cycle": "解除条件が循環しています。条件またはステップの順序を変更してください。",
+      "invalid_approver": "承認者はプロジェクトのアクティブなメンバーである必要があります。",
+      "approver_required": "すべてのステップに承認者が必要です。",
+      "name_required": "すべてのステップに名前が必要です。",
+      "name_too_long": "ステップ名が長すぎます。",
+      "too_many_steps": "ワークフローのステップは最大50件です。",
+      "invalid_due_date": "期限が無効です。",
+      "other_work_item": "このファイルは別の作業項目に属しています。",
+      "other_document": "承認のすべてのバージョンは、同じファイルのバージョンである必要があります。",
+      "state_group_missing": "承認に必要なグループのステートがプロジェクトにありません。プロジェクト設定で追加してください。",
+      "invalid_type": "この種類のファイルはアップロードできません。",
+      "invalid_size": "ファイルが空か、サイズが無効です。",
+      "file_too_large": "ファイルが許可されたサイズを超えています。",
+      "type_changed": "新しいバージョンは、最初のバージョンと同じ種類のファイルである必要があります。",
+      "changed_externally": "最後のバージョンの後に、SharePointでファイルが変更されました。",
+      "name_taken": "この名前のファイルは、ライブラリに既に存在します。",
+      "upload_incomplete": "ファイルがストレージに完全に届いていません。もう一度お試しください。",
+      "size_mismatch": "保存されたファイルのサイズが通知されたサイズと一致しません。もう一度お試しください。",
+      "upload_expired": "アップロードに時間がかかりすぎました。もう一度お試しください。",
+      "not_configured": "ドキュメントストアを利用できません。",
+      "throttled": "ストレージが混み合っています。しばらくしてからもう一度お試しください。",
+      "upload_unsupported": "このストレージはブラウザーからのアップロードに対応していません。",
+      "upload_failed": "ファイルをストレージに送信できませんでした。",
+      "version_decided": "このバージョンについては既に判断が下されているため、取り下げることはできません。",
+      "request_not_current": "回答は、修正依頼を受けたバージョンの次のバージョンで行います。",
+      "explanation_required": "その項目をそのままにした理由を説明してください。",
+      "answer_too_long": "回答が長すぎます。",
+      "delegate_not_allowed": "ステップを委任できるのは、そのステップの承認者、受入れの所有者、またはプロジェクト管理者のみです。",
+      "no_department": "承認者がどの部署にも属していないため、このステップを委任できるのはプロジェクト管理者のみです。",
+      "other_department": "ステップは、承認者と同じ部署の人にのみ委任できます。",
+      "step_decided": "このステップはすでに判断済みのため、委任できません。",
+      "same_approver": "この人はすでにこのステップの承認者です。"
+    },
+    "withdraw": {
+      "action": "取り下げる",
+      "title": "バージョン {number} を取り下げますか？",
+      "description": "このバージョンは取り下げ済みとして履歴に残り、承認は一つ前のバージョンに戻ります。通知を受けた承認者にはその旨が通知されます。",
+      "confirm": "バージョンを取り下げる"
+    },
+    "reasons": {
+      "title": "バージョン {number} への修正依頼",
+      "reason": "理由",
+      "remark": "コメント、{page} ページ",
+      "fixed": "修正済み",
+      "explained": "説明済み",
+      "waiting": "回答はまだありません",
+      "answer": "修正依頼に回答する",
+      "dialog_title": "修正依頼への回答",
+      "dialog_description": "各項目について、このバージョンで修正したか、そのままにした理由を説明してください。承認者にはバージョンの横に回答が表示されます。",
+      "text_placeholder": "短いメモ",
+      "save": "回答を送信"
+    },
+    "delegate": {
+      "action": "委任",
+      "action_aria": "ステップ「{name}」を委任",
+      "title": "ステップを委任",
+      "description": "{step}を{approver}と同じ部署の人に引き継ぎます。すでに出た判断は、判断した人に残ります。",
+      "label": "新しい承認者",
+      "placeholder": "担当者を選択",
+      "none": "このステップを引き継げる人がいません。ステップは承認者の部署の人に委任できます。プロジェクト管理者はプロジェクト内の誰でも選べます。",
+      "submit": "委任"
+    }
+  },
+  "document_upload": {
+    "failed": "ファイルをアップロードできませんでした。",
+    "uploading": "アップロード中…{percent}%",
+    "checking": "ファイルを確認中…{percent}%",
+    "finishing": "完了処理中…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "承認待ち",
+      "owned": "自分が担当",
+      "all": "すべて"
+    },
+    "views": {
+      "label": "表示",
+      "cards": "カード",
+      "board": "ボード",
+      "list": "リスト"
+    },
+    "stages": {
+      "preparation": "準備中",
+      "in_approval": "承認中",
+      "corrections_requested": "修正依頼あり",
+      "approved": "承認済み"
+    },
+    "table": {
+      "name": "作業項目",
+      "stage": "ステージ",
+      "version": "バージョン",
+      "steps": "ステップ",
+      "due_date": "期限",
+      "owner": "オーナー"
+    },
+    "csv": {
+      "key": "キー",
+      "name": "名前",
+      "stage": "ステージ",
+      "version": "バージョン",
+      "steps": "承認済みステップ",
+      "due_date": "期限",
+      "owner": "オーナー",
+      "approvers_now": "承認待ちの相手"
+    },
+    "search_label": "承認を検索",
+    "search_placeholder": "名前またはキーで検索",
+    "refresh": "更新",
+    "load_error": "承認を読み込めませんでした。",
+    "load_more": "さらに読み込む",
+    "shown": "{total}件中{shown}件を表示",
+    "board_partial": "ボードには、これまでに読み込まれた承認が表示されます。残りを表示するにはさらに読み込んでください。",
+    "card": {
+      "version": "バージョン{number}",
+      "no_version": "バージョンはまだありません",
+      "steps": "{approved} / {total}ステップ承認済み",
+      "waiting_for_you": "あなたの承認待ち",
+      "no_owner": "オーナーなし",
+      "no_due_date": "期限なし"
+    },
+    "filters": {
+      "button": "フィルター",
+      "button_active": "フィルター({count})",
+      "clear": "フィルターをクリア",
+      "stage": "ステージ",
+      "all_stages": "すべてのステージ",
+      "project": "プロジェクト",
+      "all_projects": "すべてのプロジェクト",
+      "owner": "オーナー",
+      "approver": "承認者",
+      "anyone": "指定なし",
+      "due_from": "期限(開始)",
+      "due_to": "期限(終了)",
+      "overdue": "期限超過のみ",
+      "sort": "並べ替え",
+      "order": {
+        "due": "期限",
+        "-updated": "最近更新",
+        "name": "名前"
+      }
+    },
+    "empty": {
+      "title_waiting": "承認待ちの項目はありません",
+      "description_waiting": "あなたの判断が必要な承認がここに表示されます。",
+      "title_owned": "担当している承認はありません",
+      "description_owned": "あなたがオーナーの作業項目の承認がここに表示されます。",
+      "title_all": "承認はまだありません",
+      "description_all": "作業項目でファイルが承認に送られると、承認がここに表示されます。",
+      "filtered_title": "一致する承認はありません",
+      "filtered_description": "フィルターを変更またはクリアして、さらに表示します。"
+    },
+    "export": {
+      "button": "CSVをエクスポート",
+      "title": "エクスポートが不完全です",
+      "capped": "ファイルには最初の{limit}件の承認のみが含まれています。",
+      "failed": "エクスポートに失敗しました。もう一度お試しください。"
+    },
+    "detail": {
+      "title": "承認",
+      "back": "承認一覧に戻る",
+      "viewer": "ファイルビューアー",
+      "no_version": "この承認にはまだバージョンがありません。",
+      "unavailable_title": "承認は利用できません",
+      "unavailable_description": "承認を読み込めませんでした。"
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新しいページ",
+    "new_subpage": "新しいサブページ",
+    "workspace_pages": "ワークスペースのページ",
+    "project_pages": "プロジェクトのページ",
+    "share_with_workspace": "ワークスペースと共有",
+    "archived": "アーカイブ済みのページ",
+    "expand": "{name}を展開",
+    "collapse": "{name}を折りたたむ",
+    "move": "移動",
+    "move_description": "移動先の親ページを選択してください。",
+    "move_to_top": "最上位",
+    "empty_title": "ページはまだありません",
+    "empty_description": "ワークスペースのページは、プロジェクトではなくワークスペース全体に属します。最初のページを作成してください。",
+    "home_description": "サイドバーでページを選択するか、新しいページを作成してください。",
+    "projects_empty": "開けるプロジェクトのページはありません。",
+    "more_pages": "このプロジェクトにはほかにもページがあります。プロジェクトを開くとすべて表示されます。",
+    "archived_empty": "アーカイブ済みのページはありません。",
+    "create_failed": "ページを作成できませんでした。",
+    "move_failed": "ページを移動できませんでした。自分自身やそのサブページの下には移動できず、入れ子の深さにも上限があります。",
+    "moved": "ページを移動しました。"
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint にアップロード",
+    "link": "SharePoint のファイルをリンク",
+    "link_title": "SharePoint からファイルをリンク",
+    "link_description": "ライブラリ「{library}」からファイルを選択するか、ファイルのアドレスを貼り付けてください。ファイルはコピーされず、SharePoint に残ります。",
+    "browse_tab": "参照",
+    "url_tab": "アドレスを貼り付け",
+    "folder": "フォルダー",
+    "not_linkable": "添付できません",
+    "link_action": "リンク",
+    "loading": "読み込み中……",
+    "empty_folder": "このフォルダーは空です。",
+    "load_error": "フォルダーを読み取れませんでした。",
+    "link_error": "ファイルをリンクできませんでした。",
+    "url_label": "SharePoint 上のファイルのアドレス",
+    "url_hint": "SharePoint でファイルを開いた状態で、ブラウザーからアドレスをコピーしてください。共有リンクは使用できません。",
+    "url_invalid": "SharePoint のアドレスではないようです。",
+    "uploaded_title": "ファイルをアップロードしました",
+    "uploaded_message": "ファイルは SharePoint にあり、この作業項目に添付されました。",
+    "linked_title": "ファイルをリンクしました",
+    "linked_message": "SharePoint のファイルがこの作業項目に添付されました。ファイルはコピーされていません。",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "このファイルは SharePoint に保存されています。",
+    "checksum_mismatch": "保存されているファイルが、アップロードされたファイルと一致しなくなりました。",
+    "open_in_sharepoint": "SharePoint で開く",
+    "take_over_changes": "SharePoint の変更を取り込む",
+    "updated_title": "添付ファイルを更新しました",
+    "updated_message": "添付ファイルに最新のファイル（バージョン {number}）が表示されています。",
+    "no_changes_title": "変更はありません",
+    "no_changes_message": "表示中のバージョンから、ファイルは変更されていません。",
+    "update_error": "変更を取り込めませんでした。",
+    "errors": {
+      "sharepoint_unavailable": "このプロジェクトでは SharePoint のファイルを添付できません。SharePoint が設定されていないか、プロジェクトに SharePoint ライブラリがありません。",
+      "invalid_path": "このパスからは SharePoint のファイルをリンクできません。",
+      "invalid_url": "SharePoint がブラウザーに表示するとおりに、ファイルのアドレスを貼り付けてください。",
+      "outside_library": "このアドレスは、このプロジェクトの SharePoint ライブラリにありません。",
+      "url_unavailable": "このライブラリにはアドレスがないため、アドレスからファイルを探せません。一覧から選択してください。",
+      "sharing_link": "これは共有リンクです。SharePoint でファイルを開いてブラウザーからアドレスをコピーするか、一覧からファイルを選択してください。",
+      "not_a_file": "これはフォルダーであり、ファイルではありません。",
+      "file_missing": "このファイルは SharePoint に存在しなくなりました。",
+      "already_attached": "このファイルはすでにこの作業項目に添付されています。",
+      "checksum_mismatch": "このバージョンの保存済みファイルが、アップロードされたファイルと一致しません。",
+      "document_missing": "この添付ファイルのドキュメントは存在しなくなりました。"
     }
   }
 }

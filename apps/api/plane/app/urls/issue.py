@@ -27,16 +27,29 @@ from plane.app.views import (
     IssuePaginatedViewSet,
     IssueDetailEndpoint,
     IssueAttachmentV2Endpoint,
+    IssueDocumentAttachmentBrowseEndpoint,
+    IssueDocumentAttachmentEndpoint,
+    IssueDocumentAttachmentLinkEndpoint,
+    IssueDocumentAttachmentTargetEndpoint,
     IssueBulkUpdateDateEndpoint,
     IssueDateRollupEndpoint,
+    ProjectScheduleAnalysisEndpoint,
+    ProjectBaselineDetailEndpoint,
+    ProjectBaselinesEndpoint,
+    ProjectBaselineVarianceEndpoint,
     IssueWorkLogDetailEndpoint,
     IssueWorkLogsEndpoint,
+    IssueRaciEndpoint,
+    IssueRaciNotificationPreviewEndpoint,
+    ProjectRaciWarningsEndpoint,
     IssueVersionEndpoint,
     WorkItemDescriptionVersionEndpoint,
     IssueMetaEndpoint,
     IssueDetailIdentifierEndpoint,
     IssuePropertyValueEndpoint,
 )
+
+DOCUMENT_ATTACHMENTS = "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/document-attachments"
 
 urlpatterns = [
     path(
@@ -148,6 +161,27 @@ urlpatterns = [
         "assets/v2/workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/attachments/<uuid:pk>/",
         IssueAttachmentV2Endpoint.as_view(),
         name="project-issue-attachments",
+    ),
+    # SharePoint files as attachments (B5, docs/document-store.md)
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/target/",
+        IssueDocumentAttachmentTargetEndpoint.as_view(),
+        name="project-issue-document-attachment-target",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/",
+        IssueDocumentAttachmentEndpoint.as_view(),
+        name="project-issue-document-attachments",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/browse/",
+        IssueDocumentAttachmentBrowseEndpoint.as_view(),
+        name="project-issue-document-attachment-browse",
+    ),
+    path(
+        f"{DOCUMENT_ATTACHMENTS}/link/",
+        IssueDocumentAttachmentLinkEndpoint.as_view(),
+        name="project-issue-document-attachment-link",
     ),
     ## End Issues
     ## Issue Activity
@@ -299,9 +333,44 @@ urlpatterns = [
         name="issue-worklog-detail",
     ),
     path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/raci/",
+        IssueRaciEndpoint.as_view(),
+        name="issue-raci",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/raci/notifications/",
+        IssueRaciNotificationPreviewEndpoint.as_view(),
+        name="issue-raci-notifications",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/raci-warnings/",
+        ProjectRaciWarningsEndpoint.as_view(),
+        name="project-raci-warnings",
+    ),
+    path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-date-rollups/",
         IssueDateRollupEndpoint.as_view(),
         name="issue-date-rollups",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/schedule-analysis/",
+        ProjectScheduleAnalysisEndpoint.as_view(),
+        name="project-schedule-analysis",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/baselines/",
+        ProjectBaselinesEndpoint.as_view(),
+        name="project-baselines",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/baselines/variance/",
+        ProjectBaselineVarianceEndpoint.as_view(),
+        name="project-baseline-variance",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/baselines/<uuid:pk>/",
+        ProjectBaselineDetailEndpoint.as_view(),
+        name="project-baseline-detail",
     ),
     path(
         "workspaces/<str:slug>/work-items/<str:project_identifier>-<str:issue_identifier>/",

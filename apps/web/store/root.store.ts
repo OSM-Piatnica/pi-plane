@@ -27,6 +27,12 @@ import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
 import { CycleFilterStore } from "./cycle_filter.store";
 import type { IDashboardStore } from "./dashboard.store";
+import type { IApprovalStore } from "./approval.store";
+import { ApprovalStore } from "./approval.store";
+import type { IApprovalListStore } from "./approval-list.store";
+import { ApprovalListStore } from "./approval-list.store";
+import type { IDocumentAnnotationStore } from "./document-annotation.store";
+import { DocumentAnnotationStore } from "./document-annotation.store";
 import { DashboardStore } from "./dashboard.store";
 import type { IEditorAssetStore } from "./editor/asset.store";
 import { EditorAssetStore } from "./editor/asset.store";
@@ -38,6 +44,10 @@ import type { IGlobalViewStore } from "./global-view.store";
 import { GlobalViewStore } from "./global-view.store";
 import type { IProjectInboxStore } from "./inbox/project-inbox.store";
 import { ProjectInboxStore } from "./inbox/project-inbox.store";
+import type { IInitiativeStore } from "./initiative.store";
+import { InitiativeStore } from "./initiative.store";
+import type { ILiteStore } from "./lite.store";
+import { LiteStore } from "./lite.store";
 import type { IInstanceStore } from "./instance.store";
 import { InstanceStore } from "./instance.store";
 import type { IIssueRootStore } from "./issue/root.store";
@@ -56,12 +66,16 @@ import type { IWorkspaceNotificationStore } from "./notifications/workspace-noti
 import { WorkspaceNotificationStore } from "./notifications/workspace-notifications.store";
 import type { IProjectPageStore } from "./pages/project-page.store";
 import { ProjectPageStore } from "./pages/project-page.store";
+import type { IWorkspacePageStore } from "./pages/workspace-page.store";
+import { WorkspacePageStore } from "./pages/workspace-page.store";
 import type { IProjectRootStore } from "./project";
 import { ProjectRootStore } from "./project";
 import type { IProjectViewStore } from "./project-view.store";
 import { ProjectViewStore } from "./project-view.store";
 import type { IRouterStore } from "./router.store";
 import { RouterStore } from "./router.store";
+import type { IScheduleAnalysisStore } from "./schedule-analysis.store";
+import { ScheduleAnalysisStore } from "./schedule-analysis.store";
 import type { IStickyStore } from "./sticky/sticky.store";
 import { StickyStore } from "./sticky/sticky.store";
 import type { IThemeStore } from "./theme.store";
@@ -76,6 +90,7 @@ enableStaticRendering(typeof window === "undefined");
 
 export class RootStore {
   timelineStore: ITimelineStore;
+  scheduleAnalysis: IScheduleAnalysisStore;
   workspaceRoot: IWorkspaceRootStore;
   projectRoot: IProjectRootStore;
   memberRoot: IMemberRootStore;
@@ -92,6 +107,7 @@ export class RootStore {
   dashboard: IDashboardStore;
   analytics: IAnalyticsStore;
   projectPages: IProjectPageStore;
+  workspacePages: IWorkspacePageStore;
   router: IRouterStore;
   commandPalette: ICommandPaletteStore;
   theme: IThemeStore;
@@ -106,6 +122,11 @@ export class RootStore {
   editorAssetStore: IEditorAssetStore;
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
+  initiative: IInitiativeStore;
+  documentAnnotation: IDocumentAnnotationStore;
+  approval: IApprovalStore;
+  approvalList: IApprovalListStore;
+  lite: ILiteStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -130,6 +151,7 @@ export class RootStore {
     this.multipleSelect = new MultipleSelectStore();
     this.projectInbox = new ProjectInboxStore(this);
     this.projectPages = new ProjectPageStore(this);
+    this.workspacePages = new WorkspacePageStore(this);
     this.projectEstimate = new ProjectEstimateStore(this);
     this.workspaceNotification = new WorkspaceNotificationStore(this);
     this.favorite = new FavoriteStore(this);
@@ -139,6 +161,12 @@ export class RootStore {
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
     this.timelineStore = new TimeLineStore(this);
+    this.scheduleAnalysis = new ScheduleAnalysisStore();
+    this.initiative = new InitiativeStore();
+    this.documentAnnotation = new DocumentAnnotationStore();
+    this.approval = new ApprovalStore();
+    this.approvalList = new ApprovalListStore();
+    this.lite = new LiteStore();
   }
 
   resetOnSignOut() {
@@ -165,6 +193,7 @@ export class RootStore {
     this.dashboard = new DashboardStore(this);
     this.projectInbox = new ProjectInboxStore(this);
     this.projectPages = new ProjectPageStore(this);
+    this.workspacePages = new WorkspacePageStore(this);
     this.multipleSelect = new MultipleSelectStore();
     this.projectEstimate = new ProjectEstimateStore(this);
     this.workspaceNotification = new WorkspaceNotificationStore(this);
@@ -173,5 +202,11 @@ export class RootStore {
     this.editorAssetStore = new EditorAssetStore();
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
+    this.scheduleAnalysis = new ScheduleAnalysisStore();
+    this.initiative = new InitiativeStore();
+    this.documentAnnotation = new DocumentAnnotationStore();
+    this.approval = new ApprovalStore();
+    this.approvalList = new ApprovalListStore();
+    this.lite = new LiteStore();
   }
 }

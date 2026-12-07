@@ -18,6 +18,7 @@ from django import apps
 
 # Module imports
 from plane.utils.html_processor import strip_tags
+from plane.utils.work_item_date_modes import DATE_MODE_BOTH, DATE_MODE_CHOICES
 from plane.utils.path_validator import sanitize_filename
 from plane.utils.file_size_limit import get_file_size_limit
 from plane.db.mixins import SoftDeletionManager, ChangeTrackerMixin
@@ -27,6 +28,7 @@ from plane.utils.issue_relation_types import DIRECTED_RELATIONS, SYMMETRIC_RELAT
 from plane.utils.uuid import convert_uuid_to_integer
 from .description import Description
 from .state import StateGroup
+from .issue_type import PROGRESS_EXCLUDED_ISSUE_TYPE_KINDS
 
 
 def get_default_properties():
@@ -110,14 +112,14 @@ class IssueManager(SoftDeletionManager):
 
 
 class IssueProgressManager(IssueManager):
-    """The work items that count in progress numbers of modules and cycles: ``issue_objects`` without Epics.
+    """The work items that count in progress numbers of modules and cycles: ``issue_objects`` without Epics and reviews.
 
-    An Epic is a work item with children, so counting it next to them counts the same work twice. It still shows
-    in lists. A work item without a type counts.
+    An Epic is a work item with children, so counting it next to them counts the same work twice; a review is one
+    step of an approval, so an acceptance counts once. Both still show in lists. A work item without a type counts.
     """
 
     def get_queryset(self):
-        return super().get_queryset().exclude(type__is_epic=True)
+        return super().get_queryset().exclude(type__kind__in=PROGRESS_EXCLUDED_ISSUE_TYPE_KINDS)
 
 
 class Issue(ChangeTrackerMixin, ProjectBaseModel):
@@ -173,6 +175,11 @@ class Issue(ChangeTrackerMixin, ProjectBaseModel):
     finish_date_origin = models.CharField(max_length=16, null=True, blank=True)
     target_date_origin = models.CharField(max_length=16, null=True, blank=True)
     duration = models.PositiveIntegerField(null=True, blank=True)
+    # Which of the dates are firm (SPEC-03, ``plane.utils.work_item_date_modes``): both start and finish (the
+    # default), only the start (the finish is an estimate) or only the due date (start and finish are estimates).
+    date_mode = models.CharField(max_length=16, choices=DATE_MODE_CHOICES, default=DATE_MODE_BOTH)
+    # The work item is a wait on someone outside the organisation (a supplier, a lab, an office): drawn hatched
+    is_external_wait = models.BooleanField(default=False)
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         blank=True,

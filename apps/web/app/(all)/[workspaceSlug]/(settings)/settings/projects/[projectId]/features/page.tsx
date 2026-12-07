@@ -19,9 +19,11 @@ import { SettingsHeading } from "@/components/settings/heading";
 import { ProjectSettingsEpicsControlItem } from "@/components/settings/project/content/epics-control-item";
 import { ProjectSettingsFeatureControlItem } from "@/components/settings/project/content/feature-control-item";
 import { ProjectSettingsIssueTypesControl } from "@/components/settings/project/content/issue-types-control";
+import { ProjectSettingsProcedureReferencesControl } from "@/components/settings/project/content/procedure-references-control";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
+import { useWorkspaceFeatures } from "@/hooks/use-workspace-features";
 // local imports
 import type { Route } from "./+types/page";
 import { FeaturesProjectSettingsHeader } from "./header";
@@ -48,6 +50,7 @@ function FeaturesSettingsPage({ params }: Route.ComponentProps) {
   // store hooks
   const { workspaceUserInfo, allowPermissions } = useUserPermissions();
   const { currentProjectDetails } = useProject();
+  const { isFeatureEnabled } = useWorkspaceFeatures();
   // translation
   const { t } = useTranslation();
   // derived values
@@ -85,11 +88,24 @@ function FeaturesSettingsPage({ params }: Route.ComponentProps) {
             value={!!currentProjectDetails?.is_issue_type_enabled}
             workspaceSlug={workspaceSlug}
           />
-          {/* Types and Epics (a work item type) only exist in projects that use work item types */}
+          {/* RACI is offered per project once the workspace has it switched on */}
+          {isFeatureEnabled("raci") && (
+            <ProjectSettingsFeatureControlItem
+              title={t("raci.feature.title")}
+              description={t("raci.feature.description")}
+              featureProperty="is_raci_enabled"
+              projectId={projectId}
+              value={!!currentProjectDetails?.is_raci_enabled}
+              workspaceSlug={workspaceSlug}
+            />
+          )}
+          {/* Types, Epics (a work item type) and procedure references (properties of the default type) only exist in
+              projects that use work item types */}
           {currentProjectDetails?.is_issue_type_enabled && (
             <>
               <ProjectSettingsIssueTypesControl projectId={projectId} workspaceSlug={workspaceSlug} />
               <ProjectSettingsEpicsControlItem projectId={projectId} workspaceSlug={workspaceSlug} />
+              <ProjectSettingsProcedureReferencesControl projectId={projectId} workspaceSlug={workspaceSlug} />
             </>
           )}
         </div>

@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "Default app",
+      "default_app_description": "The app that opens when you enter this workspace.",
+      "heading": "Apps",
+      "last_used_app": "Last used app",
+      "workspace_default": "Workspace default: {app}"
+    },
     "switch_to": {
-      "projects": "Switch to Projects"
+      "projects": "Switch to Projects",
+      "initiatives": "Switch to Initiatives",
+      "lite": "Switch to My tasks",
+      "wiki": "Switch to Wiki",
+      "approvals": "Switch to Approvals"
+    },
+    "apps": {
+      "initiatives": "Initiatives",
+      "lite": "My tasks",
+      "wiki": "Wiki",
+      "approvals": "Approvals"
+    },
+    "open_projects": "Open Projects",
+    "hint": {
+      "title": "Your apps are on the left",
+      "description": "The bar on the left switches between the apps of this workspace: {apps}. Press G, then a number, to jump to one.",
+      "dismiss": "Got it"
     }
   },
   "approve": "Approve",
+  "baseline": {
+    "active": "active",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Compare with this baseline",
+    "delete_confirm": "Delete the baseline \"{name}\"? This cannot be undone.",
+    "delete_error": "Could not delete the baseline.",
+    "delete_title": "Delete baseline",
+    "deleted": "Baseline deleted.",
+    "end_variance_tooltip": "End of the plan: {variance}.",
+    "label": "Baseline",
+    "limit_reached": "A project keeps at most {count} baselines. Delete one first.",
+    "load_error": "Could not load the baseline.",
+    "none": "No baselines saved yet",
+    "on_plan": "as planned",
+    "rename": "Rename",
+    "rename_title": "Rename baseline",
+    "save": "Save baseline",
+    "save_description": "Saves the current dates of the project's work items as a new baseline and makes it the active one.",
+    "save_error": "Could not save the baseline.",
+    "saved": "Baseline saved.",
+    "saved_baselines": "Saved baselines",
+    "saved_deadline": "Due date in {name}: {date}",
+    "set_active": "Make active",
+    "show": "Show baseline",
+    "tooltip": "Shows the saved plan as a grey trace under each bar, with the difference in working days.",
+    "update_error": "Could not change the baseline.",
+    "variance_days": "{days} d"
+  },
   "duration": "Duration",
   "duration_days": "{count, plural, one {# day} other {# days}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Move them",
         "content": "This change would break dependencies. These work items can be moved later, keeping their duration, so that every dependency still holds:",
+        "deadline_overrun": "{issue} will exceed its due date by {count, plural, one {# working day} other {# working days}}.",
+        "deadline_overrun_more": "{issue} is already {previous, plural, one {# working day} other {# working days}} past its due date and will exceed it by {count, plural, one {# working day} other {# working days}}.",
+        "save": "Save",
+        "sub_items_content": "This work item has sub-work items. They can move with it by the same number of working days, keeping their duration.",
+        "sub_items_dependents": "Work items that depend on them move as well:",
+        "sub_items_title": "Move the sub-work items too?",
+        "sub_items_toggle": "{count, plural, one {Move the sub-work item too} other {Move the # sub-work items too}}",
         "title": "Move the dependent work items too?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Once a work item has an assignee, only its assignees, the project lead and project admins can change it: fields, state, dates, sub-items, relations, links, attachments, cycles and modules, deleting and archiving. Everyone can still comment. Work items without an assignee stay open to all members.",
           "title": "Only assignees, the project lead and admins can change a work item"
+        },
+        "reschedule_offer": {
+          "description": "When a date change would break a dependency, offer to move the dependent work items later instead of refusing the change, and offer to move the sub-work items of a moved parent along with it. When off, such a change is refused and sub-work items stay where they are.",
+          "title": "Offer to shift dependent work items"
         }
       },
       "save_error": "Could not save workflow configuration.",
@@ -196,6 +258,36 @@
           "title": "Duplicate"
         }
       }
+    },
+    "documents": {
+      "heading": "Documents",
+      "description": "Where new documents of this project are kept: the workspace default, another library or Pi-Plane storage, and in which folder.",
+      "not_configured": "SharePoint is not set up on this instance, so documents of this project are kept in Pi-Plane storage. An instance administrator sets it up in God Mode, under Integrations → SharePoint.",
+      "native_name": "Pi-Plane storage",
+      "store": {
+        "label": "New documents go to",
+        "workspace": "The workspace default ({name})",
+        "sharepoint": "A library of the workspace",
+        "native": "Pi-Plane storage"
+      },
+      "no_libraries": "The workspace has no document libraries yet. Workspace admins add them in the workspace settings, under Document libraries.",
+      "library": "Library",
+      "folder": "Project folder",
+      "folder_hint": "Inside the library's root folder; empty means {identifier}. New documents go to {path}, and the documents of a work item to a folder named after the work item inside it.",
+      "existing_stay": "Documents already stored do not move.",
+      "saved": "Saved.",
+      "current": {
+        "label": "New documents go to",
+        "sharepoint": "SharePoint, library {library}, folder {folder}",
+        "native": {
+          "chosen": "Pi-Plane storage, as chosen for this project.",
+          "no_library": "Pi-Plane storage: the workspace has no default document library.",
+          "sharepoint_off": "Pi-Plane storage: SharePoint is not set up on this instance."
+        }
+      },
+      "open_folder": "Open folder in SharePoint",
+      "open_root_folder": "Open the library folder in SharePoint",
+      "folder_not_yet": "The project's folder is created with its first document."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Reject",
+  "schedule_analysis": {
+    "critical_bar": "On the critical path: a delay moves the end of the project",
+    "critical_path": "Critical path",
+    "critical_path_tooltip": "Highlights the work items whose delay moves the end of the project.",
+    "cycles": "Some work items depend on each other in a circle; those relations were left out.",
+    "filter_ignored": "The Critical path filter was left out: too many work items have dates to find the critical path.",
+    "float": "Float",
+    "float_critical": "None (critical path)",
+    "float_days": "{count, plural, one {# working day} other {# working days}}",
+    "float_help": "Working days this work item can slip without moving the end of the project",
+    "inverted": "Some work items finish before they start; they were left out.",
+    "load_error": "Could not load the critical path.",
+    "needed_by": "Needed by",
+    "needed_by_help": "Latest finish that lets the work items depending on this one meet their due dates",
+    "truncated": "Only the first dated work items were analysed (limit: {count}). Nothing is highlighted."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "You don't have any import records right now. Once you import a file into a project, all records will appear here.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Loading types…",
+    "milestone_after_due": "After its due date",
     "property_values_save_failed": "The work item was created, but additional properties could not be saved. Fill them in from the work item details.",
-    "select_placeholder": "Type"
+    "select_placeholder": "Type",
+    "system_managed": {
+      "change_refused": "The system manages this work item type. A work item cannot be switched to it or away from it.",
+      "tooltip": "The system sets this type. It cannot be changed.",
+      "state_refused": "The acceptance moves the state of this work item. It cannot be changed by hand.",
+      "review_refused": "A review work item is made as a step of an acceptance. It cannot be created by hand."
+    }
+  },
+  "workspace_features": {
+    "description": "Switch parts of Pi-Plane on or off for everyone in this workspace.",
+    "items": {
+      "initiatives": {
+        "title": "Initiatives",
+        "description": "Goals and initiatives across projects, with progress and status updates."
+      },
+      "raci": {
+        "description": "Departments get roles on work items (responsible, approver, consulted, informed). Each project switches it on in its features.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "My tasks",
+        "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pages that belong to the workspace, with nesting, next to the pages of the projects you are in."
+      },
+      "approvals": {
+        "title": "Approvals",
+        "description": "An app with every acceptance in one place: cards, a list and a board by stage, and a full-screen page to review a file."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Switch on",
+        "add": "Add department",
+        "code": "Code",
+        "code_hint": "A short label, for example RM.",
+        "color": "Colour",
+        "created": "Department added.",
+        "deactivate": "Switch off",
+        "delete_content": "People in this department stay in the workspace and have no department. Work items assigned to the department lose that assignment. This action cannot be undone.",
+        "deleted": "Department deleted.",
+        "department": "Department",
+        "description": "The departments of your organisation. Each person has one department in the workspace. A department is also a group, so it has members and work items can be assigned to it.",
+        "edit": "Edit department",
+        "empty": "There are no departments yet.",
+        "import": "Import list",
+        "import_done": "Departments added: {count}.",
+        "import_hint": "Paste one department per line in the form CODE;Name. Departments that already exist are left out.",
+        "import_invalid_lines": "Lines that cannot be used: {lines}",
+        "import_summary": "To add: {create}. Already there: {existing}.",
+        "import_title": "Import departments",
+        "inactive": "Switched off",
+        "move_down": "Move down",
+        "move_up": "Move up",
+        "no_color": "No colour",
+        "title": "Departments",
+        "updated": "Department saved."
+      },
       "exports": {
         "all_projects": "All projects",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Labels",
             "modules": "Modules",
             "parents": "Parent work items",
+            "raci": "RACI roles",
             "relations": "Relations between work items",
             "select_all": "Select all",
             "subscribers": "Subscribers"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "Optional",
             "properties_empty": "No custom properties for this type.",
+            "system_type_name": "This is the name of a system-managed type. The entry will not be saved with the template.",
             "task": {
               "description": "Standard work item type for everyday tasks.",
               "title": "Task"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "Add type",
+        "catalogue": {
+          "add_selected": "Add selected",
+          "button": "Add from catalogue",
+          "in_workspace": "Already in the workspace",
+          "intro": "Ready-made types with an icon, a description template and suggested properties. Types the workspace already has are not added again; there is one Milestone type per workspace.",
+          "no_properties": "No suggested properties",
+          "properties": "Properties: {properties}",
+          "title": "Add from catalogue",
+          "toasts": {
+            "add_failed": {
+              "message": "Please try again.",
+              "title": "Could not add types"
+            },
+            "added": {
+              "message": "The selected types were added to the workspace.",
+              "title": "Types added"
+            }
+          }
+        },
         "delete_confirm": "Remove this work item type? Existing work items keep their data.",
         "description": "Define work item types with their own identity, custom properties, and project scope. Toggle types on or off without affecting existing items.",
         "edit_type": "Edit type",
         "epic_badge": "Epic",
         "form": {
           "description_label": "Description",
+          "description_template_hint": "Put into the description of a new work item of this type while the description is empty.",
+          "description_template_label": "Description template",
+          "description_template_placeholder": "Headings and lists that every work item of this type starts with",
           "is_active": "Active",
           "is_epic": "Epic type",
           "modal_intro": "Name the type, pick an icon, and attach only the properties this kind of work needs. Assign it to projects where it should be available.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Approval",
+          "milestone": "Milestone",
+          "review": "Review"
+        },
+        "system_type_hint": "The system uses this type. You can change its name, icon, description and properties, but it cannot be removed, deactivated or assigned to projects here.",
         "table": {
           "name": "Type",
           "no_projects": "Not assigned",
@@ -629,7 +826,932 @@
             "title": "Type saved"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Document libraries",
+        "description": "Where the documents of this workspace are kept: SharePoint document libraries or Pi-Plane storage. New documents go to the default, unless a project chooses otherwise.",
+        "add": "Add library",
+        "added": "Library added.",
+        "edit": "Edit library",
+        "updated": "Library updated.",
+        "remove": "Remove",
+        "removing": "Removing",
+        "removed": "Library removed.",
+        "remove_title": "Remove {name}?",
+        "remove_content": "Documents already in this library stay there and can still be opened. Projects that chose it go back to the workspace default. Nothing is deleted in SharePoint.",
+        "default": "Default",
+        "make_default": "Make default",
+        "default_inactive": "The default library is not used while SharePoint is not set up: new documents go to Pi-Plane storage.",
+        "open_in_sharepoint": "Open in SharePoint",
+        "root_folder_value": "Root folder: {folder}",
+        "usage": "{documents, plural, one {# document} other {# documents}}, chosen by {projects, plural, one {# project} other {# projects}}",
+        "not_configured_title": "SharePoint is not set up",
+        "native": {
+          "name": "Pi-Plane storage",
+          "description": "Pi-Plane's own file storage. Always available; used when SharePoint is not set up or no library is the default."
+        },
+        "site_url": "SharePoint site address",
+        "site_url_hint": "The address of the site's home page, for example https://contoso.sharepoint.com/sites/Projects. A SharePoint administrator must first grant Pi-Plane access to the site.",
+        "look_up": "Look up",
+        "no_drives": "The site {site} has no document libraries that Pi-Plane can see.",
+        "pick_drive": "Document libraries of {site}",
+        "already_added": "Already added with the root folder: {folders}",
+        "name": "Name",
+        "root_folder": "Root folder",
+        "root_folder_hint": "A folder inside the library, for example Pi-Plane/Projects. Leave it empty to use the root of the library. Missing folders are created with the first document.",
+        "root_folder_change_hint": "New documents go to the new folder. Documents already stored stay where they are.",
+        "make_default_on_add": "Make it the default library",
+        "errors": {
+          "not_configured": "An instance administrator sets SharePoint up and switches it on in God Mode, under Integrations → SharePoint. Until then documents are kept in Pi-Plane storage.",
+          "invalid_site_url": "Paste the address of a SharePoint Online site, for example https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane has no access to this site. A SharePoint administrator has to grant the application access to it.",
+          "site_not_found": "There is no site at this address. Check the address of the site.",
+          "library_not_found": "The site has no such document library.",
+          "library_exists": "This folder of this library has already been added.",
+          "invalid_folder": "A folder name cannot contain \" * : < > ? \\ | # % or end with a dot.",
+          "throttled": "Microsoft is limiting requests. Try again later.",
+          "timeout": "Microsoft could not be reached in time. Try again later."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Initiatives",
+    "all": "All initiatives",
+    "without_goal": "Without a goal",
+    "no_goal": "No goal",
+    "no_goals_yet": "No goals yet",
+    "no_lead": "No lead",
+    "new_goal": "New goal",
+    "new_initiative": "New initiative",
+    "create_goal": "Create goal",
+    "create_initiative": "Create initiative",
+    "expand_goal": "Expand {name}",
+    "collapse_goal": "Collapse {name}",
+    "properties": "Properties",
+    "show_properties": "Show properties",
+    "hide_properties": "Hide properties",
+    "description_placeholder": "What is it for, and how will you know it is done?",
+    "kind": {
+      "goal": "Goal",
+      "initiative": "Initiative"
+    },
+    "status": {
+      "planned": "Planned",
+      "active": "Active",
+      "paused": "Paused",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "health": {
+      "on_track": "On track",
+      "at_risk": "At risk",
+      "off_track": "Off track",
+      "none": "No update yet",
+      "pick": "Health"
+    },
+    "fields": {
+      "name": "Name",
+      "status": "Status",
+      "health": "Health",
+      "lead": "Lead",
+      "dates": "Dates",
+      "goal": "Goal",
+      "created_by": "Created by"
+    },
+    "form": {
+      "placeholder": "Initiative name",
+      "goal_placeholder": "Goal name",
+      "name_required": "A name is required."
+    },
+    "empty": {
+      "title": "No initiatives yet",
+      "description": "Group work across projects into initiatives, and initiatives under goals, to follow their progress in one place.",
+      "sidebar": "Goals and initiatives you create appear here."
+    },
+    "not_found": {
+      "title": "Initiative not found",
+      "description": "It may have been deleted, or the address is wrong."
+    },
+    "progress": {
+      "projects": "Work items in linked projects",
+      "epics": "Work items of linked Epics",
+      "done_of_total": "{done} of {total} done",
+      "tooltip": "{percentage}% of the work items done",
+      "partial_tooltip": "{percentage}% of the work items you can see done",
+      "projects_empty": "No work items in the linked projects yet.",
+      "epics_empty": "No child work items in the linked Epics yet.",
+      "hidden_projects": "{count, plural, one {# linked project is not visible to you and is not counted.} other {# linked projects are not visible to you and are not counted.}}",
+      "hidden_epics": "{count, plural, one {# linked Epic is not visible to you and is not counted.} other {# linked Epics are not visible to you and are not counted.}}",
+      "hidden_children": "Some child work items are in projects you cannot see and are not counted.",
+      "explained": "The two figures are counted apart: an Epic inside a linked project would otherwise count twice."
+    },
+    "children": {
+      "title": "Initiatives",
+      "empty": "No initiative works toward this goal yet."
+    },
+    "projects": {
+      "title": "Projects",
+      "add": "Add projects",
+      "empty": "No projects linked yet.",
+      "of_goal": "The projects of the goal's initiatives. Link projects on an initiative.",
+      "remove": "Unlink {name}",
+      "unknown": "Project",
+      "archived": "Archived"
+    },
+    "epics": {
+      "title": "Epics",
+      "add": "Add Epic",
+      "search": "Search Epics by name or ID",
+      "none_to_add": "No Epics to add",
+      "empty": "No Epics linked yet.",
+      "of_goal": "The Epics of the goal's initiatives. Link Epics on an initiative.",
+      "remove": "Unlink {name}",
+      "progress_of": "Progress of {name}"
+    },
+    "updates": {
+      "title": "Status updates",
+      "text": "Update",
+      "placeholder": "How is it going?",
+      "post": "Post update",
+      "posted": "The update was posted.",
+      "empty": "No status updates yet."
+    },
+    "delete": {
+      "action": "Delete",
+      "goal_title": "Delete goal",
+      "initiative_title": "Delete initiative",
+      "goal_description": "Delete the goal {name}? Its initiatives stay, without a goal.",
+      "initiative_description": "Delete the initiative {name}? Its links to projects and Epics and its status updates are removed; the projects and Epics stay."
+    },
+    "toast": {
+      "goal_created": "The goal was created.",
+      "initiative_created": "The initiative was created.",
+      "goal_deleted": "The goal was deleted.",
+      "initiative_deleted": "The initiative was deleted.",
+      "error": "Something went wrong. Please try again."
+    },
+    "project_list": {
+      "no_initiative": "No initiative",
+      "of_project": "Initiatives of this project"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Goals, initiatives and projects",
+      "hidden_projects": "{count, plural, one {# project you cannot see} other {# projects you cannot see}}",
+      "projects_span": "Projects: {start} – {end}",
+      "projects_start_early": "Projects start before this initiative",
+      "projects_end_late": "Projects end after this initiative",
+      "initiatives_span": "Initiatives: {start} – {end}",
+      "initiatives_start_early": "Initiatives start before this goal",
+      "initiatives_end_late": "Initiatives end after this goal",
+      "rolled_up_bar": "Some dates come from the rows below",
+      "expand": "Expand {name}",
+      "collapse": "Collapse {name}"
+    },
+    "metric": {
+      "title": "Target metric",
+      "add": "Add target metric",
+      "edit": "Edit",
+      "remove": "Remove metric",
+      "name": "Metric name",
+      "name_placeholder": "For example: revenue from new packaging",
+      "unit": "Unit",
+      "start": "Start value",
+      "target": "Target value",
+      "current": "Current value",
+      "save": "Save",
+      "cancel": "Cancel",
+      "invalid_number": "Enter numbers only. A point or a comma marks the decimals.",
+      "name_required": "A metric with values needs a name.",
+      "no_figure": "Enter the start, target and current values to see progress.",
+      "reached": "Target reached",
+      "goes_down": "The target is below the start: the value should go down.",
+      "percent": "{percentage}% of the way to the target",
+      "range": "From {start} to {target}",
+      "empty": "No target metric. Add one to follow a figure such as revenue next to the work progress.",
+      "list_tooltip": "{name}: {percentage}% of the way to the target",
+      "update_value": "New value of {name}"
+    },
+    "roadmap_empty": {
+      "title": "Nothing on the roadmap yet",
+      "description": "The roadmap draws goals and initiatives on a timeline. Create one with dates to see it here."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "changed the role of <department/> from <old_role/> to <new_role/>.",
+      "removed": "took the role <old_role/> away from <department/>.",
+      "set": "gave <department/> the role <new_role/>."
+    },
+    "color_by_department": "Responsible department",
+    "feature": {
+      "description": "Roles of departments on work items: responsible, approver, consulted, informed.",
+      "title": "RACI"
+    },
+    "my_department": "My department",
+    "departments_load_failed": "The departments could not be loaded.",
+    "no_departments": "The workspace has no departments yet.",
+    "none": "None",
+    "properties": {
+      "any": "Department (any role)",
+      "responsible": "Responsible",
+      "approver": "Approver",
+      "consulted": "Consulted",
+      "informed": "Informed"
+    },
+    "role_of": "Role of {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Responsible"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Approver"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Consulted"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Informed"
+      }
+    },
+    "save_failed": "The RACI could not be saved.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Event",
+      "events": {
+        "new_version": "New draft version or attachment",
+        "comment": "Comment",
+        "approval_requested": "Approval requested",
+        "approval_decided": "Approved or rejected",
+        "completed": "Final version (completed)",
+        "state_or_due_date": "State or due date changed"
+      },
+      "nobody_by_role": "No department with these roles",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "preview_hint": "Subscribers, assignees and mentioned people are notified as before; whoever makes the change is not.",
+      "preview_title": "Who will be notified",
+      "restore_defaults": "Restore defaults",
+      "settings_description": "For each event on a work item, the roles whose departments are notified, next to subscribers and assignees.",
+      "settings_hint": "Only members of the project are notified, in projects with RACI on. A switched-off department notifies nobody.",
+      "settings_title": "RACI notifications",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Sent once acceptance is available"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# RACI warning} other {# RACI warnings}}",
+      "description": "Gaps in the roles and dependencies of open work items. They do not block saving.",
+      "kinds": {
+        "no_responsible": "Work items without a responsible department",
+        "milestone_without_approver": "Milestones without an approver",
+        "no_predecessor": "Work items without a predecessor",
+        "no_successor": "Work items nothing depends on",
+        "department_without_members": "Departments whose notifications reach nobody"
+      },
+      "more": "Not listed: {count}",
+      "reasons": {
+        "inactive": "Switched off, so its members are not notified",
+        "no_members": "Has no members",
+        "no_project_members": "None of its members is in this project"
+      },
+      "title": "RACI warnings"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "RACI roles"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Close comparison",
+    "compare": "Compare",
+    "compare_pick": "Choose a file to show next to this one.",
+    "download": "Download",
+    "error": "The file cannot be displayed. Download the original.",
+    "fit": "Fit",
+    "loading": "Loading preview…",
+    "next_page": "Next page",
+    "page_label": "Page {page} of {count}",
+    "preview": "Preview",
+    "previous_page": "Previous page",
+    "unsupported": "This file type cannot be previewed. Download the original.",
+    "viewport_label": "Scrollable preview of {name}",
+    "zoom_in": "Zoom in",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Fit · {scale, number, percent}",
+    "zoom_out": "Zoom out"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adds the Procedure step and Form properties to the project's default work item type and shows the procedure in the project header.",
+      "needs_default_type": "Set a default work item type for the project to turn on procedure references.",
+      "title": "Procedure references"
+    },
+    "form_ref": "Form",
+    "header": {
+      "open_document": "Open the procedure document",
+      "procedure": "Procedure",
+      "version": "Procedure {version}"
+    },
+    "procedure_ref": "Procedure step",
+    "settings": {
+      "save_error": "Could not save the procedure details.",
+      "saved": "Procedure details saved.",
+      "url": "Link to the procedure document",
+      "url_invalid": "Enter an http or https address.",
+      "version": "Procedure version",
+      "version_placeholder": "e.g. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Browse",
+    "tool_pin": "Comment at a point",
+    "tool_rect": "Mark an area",
+    "page_comment": "Page comment",
+    "toolbar": "Remark tools",
+    "export_xfdf": "Export XFDF",
+    "export_pdf": "PDF with comments",
+    "export_error": "The export could not be made.",
+    "file_suffix": "comments",
+    "hint_pin": "Click a place on the page, then write the remark.",
+    "hint_rect": "Drag across the page to mark an area, then write the remark.",
+    "read_only": "This is an older version: its remarks are read-only.",
+    "new_remark": "New remark · page {page}",
+    "edit_remark": "Edit remark · page {page}",
+    "body_placeholder": "Describe the remark…",
+    "save": "Save remark",
+    "cancel": "Cancel",
+    "resolve": "Mark as resolved",
+    "reopen": "Reopen",
+    "resolved": "resolved",
+    "reply": "Reply",
+    "reply_placeholder": "Write a reply…",
+    "send_reply": "Send reply",
+    "edit": "Edit",
+    "edited": "edited",
+    "delete": "Remove",
+    "list_heading": "Remarks on page {page} ({count})",
+    "empty": "No remarks on this page.",
+    "kind_page": "page comment",
+    "kind_pin": "point",
+    "kind_rect": "area",
+    "marker_label": "Remark by {author}: {body}",
+    "save_error": "The remark could not be saved.",
+    "activity": {
+      "created": "added a remark on page {page} of <document/> (version {version}).",
+      "replied": "replied to a remark on page {page} of <document/> (version {version}).",
+      "edited": "edited a remark on page {page} of <document/> (version {version}).",
+      "resolved": "resolved a remark on page {page} of <document/> (version {version}).",
+      "reopened": "reopened a remark on page {page} of <document/> (version {version}).",
+      "deleted": "removed a remark on page {page} of <document/> (version {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Start and finish known",
+    "deadline_known": "Due date known, start estimated",
+    "due_date_missing": "Set a due date: it is the only firm date in this mode.",
+    "external_wait": "External wait",
+    "external_wait_bar": "Waiting on an external party",
+    "external_wait_filter": "Waiting on external parties",
+    "external_wait_help": "Waiting on a party outside the organisation (a supplier, a lab, an office); the duration is an estimate",
+    "finish_unknown_help": "Start known, finish unknown: the duration is an estimate",
+    "help": "Which dates are firm. Estimated dates do not block dependencies.",
+    "label": "Date mode",
+    "latest_start": "Latest start",
+    "latest_start_help": "Latest start that still meets the due date of this work item and of those depending on it",
+    "misses_due_date": "What comes before pushes this work item past its due date",
+    "relation_warning": "{issue} and {related} do not meet their dependency; it is not enforced because the finish is an estimate.",
+    "relation_warning_title": "Saved with a dependency warning",
+    "start_known": "Start known, finish estimated",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start unknown: the work must be done by the due date",
+    "start_unknown_latest": "start ? · latest {date}"
+  },
+  "lite": {
+    "refresh": "Refresh",
+    "home": {
+      "title": "Today and next",
+      "load_error": "The lists could not be loaded. Try again later.",
+      "truncated": "Showing the first {shown}.",
+      "empty": {
+        "title": "Nothing for you right now",
+        "description": "Nothing is assigned to you yet. Work items assigned to you appear here; everything else is in Projects."
+      },
+      "sections": {
+        "now": {
+          "title": "To do now",
+          "empty": "Nothing you can start right now."
+        },
+        "waiting_on_others": {
+          "title": "Waiting on someone",
+          "empty": "None of your work items is waiting on someone else."
+        },
+        "waiting_on_me": {
+          "title": "Someone is waiting on me",
+          "empty": "Nobody is waiting on your work."
+        },
+        "to_approve": {
+          "title": "To approve",
+          "empty": "Nothing to approve."
+        },
+        "overdue": {
+          "title": "Overdue",
+          "empty": "Nothing is overdue."
+        }
+      }
+    },
+    "row": {
+      "starts": "Starts {date}",
+      "due": "Due {date}",
+      "planned_finish": "Planned finish {date} has passed",
+      "waits_for": "Waits for",
+      "finish_waits_for": "Finish waits for",
+      "held_up_by_mine": "Held up by your",
+      "for_person": "Assigned to {name}",
+      "hidden_links": "{count, plural, one {and # work item you cannot see} other {and # work items you cannot see}}"
+    },
+    "board": {
+      "title": "Board",
+      "columns": {
+        "todo": "To do",
+        "in_progress": "In progress",
+        "done": "Done"
+      },
+      "empty_column": "Nothing here",
+      "show_more": "Show {count} more",
+      "show_fewer": "Show fewer",
+      "done_hint": "{count, plural, one {Completed in the last # day} other {Completed in the last # days}}",
+      "truncated": "Showing the first {shown} work items.",
+      "move_to": "Move to {column}",
+      "no_state": "This project has no state for “{column}”.",
+      "move_error": "The work item could not be moved.",
+      "empty": {
+        "title": "Your board is empty",
+        "description": "The board sorts the work items assigned to you into To do, In progress and Done. Find work to take on in Projects."
+      }
+    },
+    "quick_add": {
+      "title": "Quick add",
+      "name": "Name",
+      "name_placeholder": "New work item",
+      "project": "Project",
+      "due_date": "Due date",
+      "after": "After task",
+      "after_none": "No previous task",
+      "submit": "Add",
+      "created": "Work item added.",
+      "relation_failed": "The work item was added, but it could not be set to come after the chosen task.",
+      "error": "The work item could not be added.",
+      "no_projects": "You have no project where you can add work items."
+    },
+    "calendar": {
+      "title": "Next two weeks",
+      "day_label": "{date}: {count, plural, one {# work item due} other {# work items due}}"
+    },
+    "detail": {
+      "open_in_projects": "Open in Projects",
+      "unavailable_title": "This work item is not available",
+      "unavailable_description": "It does not exist, or you may not see it.",
+      "assign_to_me": "Assign to me",
+      "checklist_progress": "{done} of {total} done",
+      "approval_note": "This work item is an acceptance. Its versions, steps and history are in the Projects app.",
+      "review": {
+        "title": "Review decision",
+        "status": {
+          "locked": "Waiting for earlier steps",
+          "paused": "Paused: corrections requested",
+          "available": "Ready for a decision",
+          "approved": "Approved"
+        },
+        "approver": "Approver: {name}",
+        "acceptance": "Part of acceptance",
+        "decided": "Approved by {name} on {date}",
+        "request_corrections": "Request corrections",
+        "comment_label": "What has to be corrected? (required)",
+        "approved_toast": "Approved.",
+        "corrections_toast": "Corrections requested.",
+        "error": "The decision could not be saved.",
+        "load_error": "The acceptance could not be loaded."
+      },
+      "back": "Back to My tasks"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "The app people land in when they enter the workspace and have not chosen a default app of their own.",
+    "none": "No default",
+    "roles": {
+      "admin": "Admins",
+      "guest": "Guests",
+      "member": "Members"
+    },
+    "title": "Default app per role"
+  },
+  "approval": {
+    "title": "Acceptance",
+    "configure_workflow": "Configure workflow",
+    "tabs": {
+      "approval": "Approval"
+    },
+    "add_version": "Add version",
+    "choose_approval": "Choose approval",
+    "request_corrections": "Request corrections",
+    "versions": "Versions",
+    "steps": "Approval steps",
+    "steps_of_version": "Approval steps of version {number}",
+    "older_version_note": "Older version: its steps and decisions are kept as they were and cannot be changed. Approvals apply to the latest version.",
+    "all_steps_required": "All steps are required, including the ones that are always available.",
+    "load_error": "The acceptance could not be loaded.",
+    "state_managed": "The acceptance moves the state of this work item.",
+    "approved_count": "{approved} / {total} approved",
+    "version_number": "Version {number}",
+    "show_steps": "Show steps",
+    "open_version": "Open",
+    "version_state": {
+      "approved": "Approved",
+      "corrections": "Corrections requested",
+      "in_approval": "In approval",
+      "older": "Older version",
+      "withdrawn": "Withdrawn"
+    },
+    "status": {
+      "preparation": "Preparation",
+      "in_approval": "In approval",
+      "corrections_requested": "Corrections requested",
+      "approved": "Approved"
+    },
+    "banner": {
+      "preparation": "Add the first version of the file to start the approval.",
+      "corrections_requested": "Corrections were requested. Add a new version to continue the approval.",
+      "approved": "Every step approved this version."
+    },
+    "unlock": {
+      "always": "Always available",
+      "sequential": "After all earlier steps",
+      "from_start": "From the start, no conditions",
+      "after": "After: {steps}"
+    },
+    "removed_step": "Removed step",
+    "step_state": {
+      "available": "Available for approval",
+      "incomplete": "Not completed",
+      "paused": "Needs a corrected version",
+      "waiting_for": "Waiting for: {steps}"
+    },
+    "due_on": "by {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "kept from version {version}",
+    "restart_on": "↻ Restarts after a new version",
+    "restart_off": "Keeps its approval",
+    "approve_step": "Approve: {name}",
+    "corrections": {
+      "title": "Corrections to version {number}",
+      "description": "All approvals pause until a new version is added.",
+      "label": "Describe the changes that are needed",
+      "placeholder": "E.g. change the text or correct the die line…",
+      "comment_required": "A comment is required.",
+      "open_remarks": "Open remarks on this version count as the reason: {count}. The comment is optional.",
+      "submit": "Request corrections"
+    },
+    "choose": {
+      "title": "Choose approval",
+      "none": "No step is available for you to approve now."
+    },
+    "editor": {
+      "title": "Approval workflow",
+      "description": "Set the people, due dates and unlock conditions. Steps with the same conditions can be approved in parallel. Every step is required to complete the approval.",
+      "restart_all": "A new version restarts all approvals",
+      "restart_all_hint": "Turn it off for a step to keep its earlier, completed approval.",
+      "step_number": "Step {number}",
+      "move_up": "Move step {number} up",
+      "move_down": "Move step {number} down",
+      "remove_step": "Remove step {number}",
+      "remove_blocked": "First remove the dependencies on this step from: {steps}.",
+      "unnamed_step": "Step without a name",
+      "name": "Step name",
+      "name_placeholder": "E.g. Content, Brand, Prepress",
+      "approver": "Approver",
+      "approver_placeholder": "Choose a person",
+      "no_due_date": "No due date",
+      "unlock": "Unlock",
+      "unlock_sequential": "After all earlier steps",
+      "unlock_custom": "After selected steps / in parallel",
+      "unlock_always": "Always available",
+      "prerequisites": "Approvals required for step {number}",
+      "prerequisites_hint": "Pick every condition. With none picked, the step is available from the start.",
+      "no_other_steps": "Add other steps to set conditions.",
+      "restart_step": "Restart after a new version",
+      "restart_step_aria": "Step {number} restarts after a new version",
+      "add_step": "Add step",
+      "notice": "Changing the order, names, approvers or unlock conditions resets the approvals of the current version. Changing due dates or restart switches keeps the decisions.",
+      "reset_notice": "This change resets the approvals already given on version {number}.",
+      "reset_title": "Reset the approvals of version {number}?",
+      "reset_description": "The decisions already given on this version are cleared and its approval starts again. Older versions are not changed.",
+      "back": "Back",
+      "save_and_reset": "Save and reset approvals",
+      "issues": {
+        "empty_workflow": "The workflow needs at least one step.",
+        "name_required": "Give the step a name.",
+        "approver_required": "Choose who approves this step.",
+        "self_dependency": "A step cannot wait for its own approval.",
+        "missing_dependency": "The step waits for a step that does not exist.",
+        "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps."
+      },
+      "suggestions_title": "Suggested (RACI):",
+      "suggestion_aria": "Use {name} as the approver"
+    },
+    "history": {
+      "load_error": "The history could not be loaded.",
+      "empty": "Nothing has happened yet.",
+      "created": "{actor} created the acceptance.",
+      "version_added": "{actor} added version {number} for approval ({kept} of {steps} approvals kept).",
+      "step_approved": "{actor} approved {step} on version {number}.",
+      "approved": "Version {number} is approved.",
+      "corrections_requested": "{actor} requested corrections to version {number}.",
+      "workflow_changed": "{actor} changed the workflow.",
+      "approvals_reset": "The approvals of version {number} were reset.",
+      "escalated": "Step {step}: due date passed, escalated.",
+      "version_withdrawn": "{actor} withdrew version {number}.",
+      "corrections_answered": "{actor} answered the corrections to the previous version ({count} answered), see version {number}.",
+      "delegated": "{actor} delegated {step} from {from} to {to}."
+    },
+    "toasts": {
+      "approved": "Approved.",
+      "approve_failed": "The step could not be approved.",
+      "corrections_requested": "Corrections requested.",
+      "corrections_failed": "Corrections could not be requested.",
+      "version_added": "Version added for approval.",
+      "version_failed": "The file was uploaded, but it could not be sent for approval.",
+      "workflow_saved": "Workflow saved.",
+      "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
+      "workflow_failed": "The workflow could not be saved.",
+      "withdrawn": "Version withdrawn.",
+      "withdraw_failed": "The version could not be withdrawn.",
+      "answers_saved": "Answers sent.",
+      "answers_failed": "The answers could not be sent.",
+      "delegated": "Step delegated.",
+      "delegate_failed": "The step could not be delegated."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} approved",
+      "corrections_requested": "corrections requested"
+    },
+    "errors": {
+      "not_an_approval": "This work item is not an acceptance.",
+      "forbidden": "You are not allowed to view this work item.",
+      "not_found": "Not found.",
+      "not_allowed": "Only an owner of the acceptance or a project admin can do this.",
+      "not_approver": "Only the person assigned to a step can approve it.",
+      "step_not_available": "This step cannot be approved yet.",
+      "review_blocked": "Corrections were requested. Add a corrected version first.",
+      "not_latest_version": "Approvals are possible only on the latest version.",
+      "no_version": "Add a version of the file first.",
+      "comment_required": "Describe the corrections, or add a remark to the version first.",
+      "comment_too_long": "The comment is too long.",
+      "empty_workflow": "The workflow needs at least one step.",
+      "duplicate_step": "Steps must be different.",
+      "invalid_unlock_mode": "Invalid unlock rule.",
+      "missing_dependency": "An unlock condition points at a step that was removed.",
+      "self_dependency": "A step cannot wait for its own approval.",
+      "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps.",
+      "invalid_approver": "An approver must be an active member of the project.",
+      "approver_required": "Every step needs an approver.",
+      "name_required": "Every step needs a name.",
+      "name_too_long": "A step name is too long.",
+      "too_many_steps": "A workflow has at most 50 steps.",
+      "invalid_due_date": "A due date is not valid.",
+      "other_work_item": "The file belongs to another work item.",
+      "other_document": "Every version of an acceptance must be a version of the same file.",
+      "state_group_missing": "The project has no state in the group the acceptance needs. Add one in the project settings.",
+      "invalid_type": "This type of file cannot be uploaded.",
+      "invalid_size": "The file is empty or its size is not valid.",
+      "file_too_large": "The file is larger than allowed.",
+      "type_changed": "A new version must be the same type of file as the first one.",
+      "changed_externally": "The file was changed in SharePoint after the last version.",
+      "name_taken": "A file with this name already exists in the library.",
+      "upload_incomplete": "The file has not arrived in the storage completely. Try again.",
+      "size_mismatch": "The stored file is not the size that was announced. Try again.",
+      "upload_expired": "The upload took too long. Try again.",
+      "not_configured": "The document store is not available.",
+      "throttled": "The storage is busy. Try again in a moment.",
+      "upload_unsupported": "This storage cannot take uploads from the browser.",
+      "upload_failed": "The file could not be sent to the storage.",
+      "version_decided": "Somebody has already decided on this version, so it cannot be withdrawn.",
+      "request_not_current": "Answers are given on the version that follows the corrected one.",
+      "explanation_required": "Explain why the item was left as it is.",
+      "answer_too_long": "The answer is too long.",
+      "delegate_not_allowed": "Only the approver of this step, an owner of the acceptance or a project admin can delegate it.",
+      "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
+      "other_department": "A step can only be delegated to someone in the same department as its approver.",
+      "step_decided": "This step is already decided, so it can no longer be delegated.",
+      "same_approver": "This person already approves the step."
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw version {number}?",
+      "description": "The version stays in the history as withdrawn and the acceptance goes back to the version before it. The approvers who were asked are told.",
+      "confirm": "Withdraw version"
+    },
+    "reasons": {
+      "title": "Corrections to version {number}",
+      "reason": "Reason",
+      "remark": "Remark, page {page}",
+      "fixed": "Fixed",
+      "explained": "Explained",
+      "waiting": "No answer yet",
+      "answer": "Answer corrections",
+      "dialog_title": "Answer the corrections",
+      "dialog_description": "For each item, say it is fixed in this version, or explain why it was left as it is. The approvers see your answers next to the version.",
+      "text_placeholder": "Short note",
+      "save": "Send answers"
+    },
+    "delegate": {
+      "action": "Delegate",
+      "action_aria": "Delegate step {name}",
+      "title": "Delegate step",
+      "description": "Hand {step} over to someone in the same department as {approver}. A decision already given stays with the person who gave it.",
+      "label": "New approver",
+      "placeholder": "Choose a person",
+      "none": "There is nobody to hand this step to. A step can go to people in the approver's department; a project admin can choose anyone in the project.",
+      "submit": "Delegate"
+    }
+  },
+  "document_upload": {
+    "failed": "The file could not be uploaded.",
+    "uploading": "Uploading… {percent}%",
+    "checking": "Checking the file… {percent}%",
+    "finishing": "Finishing…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Waiting for my approval",
+      "owned": "Owned by me",
+      "all": "All"
+    },
+    "views": {
+      "label": "View",
+      "cards": "Cards",
+      "board": "Board",
+      "list": "List"
+    },
+    "stages": {
+      "preparation": "Preparation",
+      "in_approval": "In approval",
+      "corrections_requested": "Corrections requested",
+      "approved": "Approved"
+    },
+    "table": {
+      "name": "Work item",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps",
+      "due_date": "Due date",
+      "owner": "Owner"
+    },
+    "csv": {
+      "key": "Key",
+      "name": "Name",
+      "stage": "Stage",
+      "version": "Version",
+      "steps": "Steps approved",
+      "due_date": "Due date",
+      "owner": "Owner",
+      "approvers_now": "Waiting for"
+    },
+    "search_label": "Search approvals",
+    "search_placeholder": "Search by name or key",
+    "refresh": "Refresh",
+    "load_error": "The approvals could not be loaded.",
+    "load_more": "Load more",
+    "shown": "Showing {shown} of {total}",
+    "board_partial": "The board shows the approvals loaded so far. Load more to see the rest.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "No version yet",
+      "steps": "{approved} / {total} steps approved",
+      "waiting_for_you": "Waiting for you",
+      "no_owner": "No owner",
+      "no_due_date": "No due date"
+    },
+    "filters": {
+      "button": "Filters",
+      "button_active": "Filters ({count})",
+      "clear": "Clear filters",
+      "stage": "Stage",
+      "all_stages": "All stages",
+      "project": "Project",
+      "all_projects": "All projects",
+      "owner": "Owner",
+      "approver": "Approver",
+      "anyone": "Anyone",
+      "due_from": "Due from",
+      "due_to": "Due to",
+      "overdue": "Overdue only",
+      "sort": "Sort by",
+      "order": {
+        "due": "Due date",
+        "-updated": "Recently updated",
+        "name": "Name"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nothing waits for your approval",
+      "description_waiting": "Approvals that need your decision appear here.",
+      "title_owned": "You own no approvals",
+      "description_owned": "Approvals of work items you own appear here.",
+      "title_all": "No approvals yet",
+      "description_all": "Approvals appear here once a file is sent for acceptance in a work item.",
+      "filtered_title": "No approvals match",
+      "filtered_description": "Change or clear the filters to see more."
+    },
+    "export": {
+      "button": "Export CSV",
+      "title": "Export incomplete",
+      "capped": "The file holds the first {limit} approvals only.",
+      "failed": "The export failed. Try again."
+    },
+    "detail": {
+      "title": "Approval",
+      "back": "Back to approvals",
+      "viewer": "File viewer",
+      "no_version": "This approval has no version yet.",
+      "unavailable_title": "The approval is not available",
+      "unavailable_description": "The approval could not be loaded."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "New page",
+    "new_subpage": "New subpage",
+    "workspace_pages": "Workspace pages",
+    "project_pages": "Project pages",
+    "share_with_workspace": "Share with the workspace",
+    "archived": "Archived pages",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "move": "Move",
+    "move_description": "Choose the page it goes under.",
+    "move_to_top": "Top level",
+    "empty_title": "No pages yet",
+    "empty_description": "Workspace pages belong to the whole workspace, not to a project. Create the first one.",
+    "home_description": "Pick a page in the sidebar or create a new one.",
+    "projects_empty": "No project pages that you can open.",
+    "more_pages": "More pages in this project: open the project to see them all.",
+    "archived_empty": "No archived pages.",
+    "create_failed": "The page could not be created.",
+    "move_failed": "The page could not be moved. It cannot go under itself or its own subpages, and pages nest only so deep.",
+    "moved": "Page moved."
+  },
+  "sharepoint_attachments": {
+    "upload": "Upload to SharePoint",
+    "link": "Link SharePoint file",
+    "link_title": "Link a file from SharePoint",
+    "link_description": "Pick a file from the library “{library}” or paste its address. The file is not copied; it stays in SharePoint.",
+    "browse_tab": "Browse",
+    "url_tab": "Paste address",
+    "folder": "folder",
+    "not_linkable": "cannot be attached",
+    "link_action": "Link",
+    "loading": "Loading…",
+    "empty_folder": "This folder is empty.",
+    "load_error": "The folder could not be read.",
+    "link_error": "The file could not be linked.",
+    "url_label": "Address of the file in SharePoint",
+    "url_hint": "Copy the address from the browser while the file is open in SharePoint. Sharing links do not work.",
+    "url_invalid": "This does not look like a SharePoint address.",
+    "uploaded_title": "File uploaded",
+    "uploaded_message": "The file is in SharePoint and attached to this work item.",
+    "linked_title": "File linked",
+    "linked_message": "The SharePoint file is attached to this work item. It was not copied.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "This file is kept in SharePoint.",
+    "checksum_mismatch": "The stored file no longer matches what was uploaded.",
+    "open_in_sharepoint": "Open in SharePoint",
+    "take_over_changes": "Take over changes from SharePoint",
+    "updated_title": "Attachment updated",
+    "updated_message": "The attachment now shows the current file (version {number}).",
+    "no_changes_title": "No changes",
+    "no_changes_message": "The file has not changed since the version shown.",
+    "update_error": "The changes could not be taken over.",
+    "errors": {
+      "sharepoint_unavailable": "SharePoint files cannot be attached in this project. SharePoint is not set up, or the project has no SharePoint library.",
+      "invalid_path": "This is not a path SharePoint files can be linked from.",
+      "invalid_url": "Paste the address of a file as SharePoint shows it in the browser.",
+      "outside_library": "This address is not in the SharePoint library of this project.",
+      "url_unavailable": "This library has no address, so a file cannot be found by its address. Pick it from the list.",
+      "sharing_link": "This is a sharing link. Open the file in SharePoint and copy the address from the browser, or pick the file from the list.",
+      "not_a_file": "This is a folder, not a file.",
+      "file_missing": "SharePoint no longer has this file.",
+      "already_attached": "This file is already attached to this work item.",
+      "checksum_mismatch": "The stored file of this version does not match what was uploaded.",
+      "document_missing": "The document of this attachment no longer exists."
     }
   }
 }

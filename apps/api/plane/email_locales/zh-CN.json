@@ -177,5 +177,17 @@
     "message": "消息：",
     "reply": "回复此邮件即可直接回复 {sender}。",
     "note": "注意：此邮件发送至 <span>{email}</span>，因为您是该工作空间的管理员。"
+  },
+  "approval_updates": {
+    "title": "审批",
+    "version_added": "<strong>{actor}</strong> 提交了版本 {version} 以供审批。",
+    "step_unlocked": "您的审批步骤 <strong>{step}</strong> 现已可用(版本 {version})。",
+    "step_approved": "<strong>{actor}</strong> 批准了版本 {version} 的步骤 <strong>{step}</strong>。",
+    "corrections_requested": "<strong>{actor}</strong> 要求修改版本 {version}。",
+    "approved": "<strong>{actor}</strong> 批准了版本 {version}:所有步骤均已批准。",
+    "escalated": "审批步骤 <strong>{step}</strong> 已超过截止日期(版本 {version})。",
+    "corrections_answered": "<strong>{actor}</strong> 回复了上一版本的修改意见（{answered} 条）：请查看版本 {version}。",
+    "version_withdrawn": "<strong>{actor}</strong> 撤回了版本 {version}。",
+    "delegated": "<strong>{actor}</strong> 将审批步骤 <strong>{step}</strong> 委派给了您。"
   }
 }

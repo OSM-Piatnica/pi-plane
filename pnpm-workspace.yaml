@@ -21,7 +21,7 @@ catalog:
   "@types/react": 19.2.17
   axios: 1.20.0
   express: 4.22.0
-  i18next: 25.10.9
+  i18next: 26.3.4
   i18next-icu: 2.4.3
   i18next-resources-to-backend: 1.2.1
   lodash-es: 4.18.0
@@ -29,9 +29,13 @@ catalog:
   mobx-react: 9.2.2
   mobx-utils: 6.0.8
   mobx: 6.12.0
+  # Document viewer (C2); loaded lazily, Apache-2.0, see THIRD-PARTY-NOTICES.md.
+  pdfjs-dist: 6.5.438
+  # "PDF with comments" export (C3); loaded lazily, MIT, see THIRD-PARTY-NOTICES.md.
+  pdf-lib: 1.17.1
   react-dom: 19.2.8
   react-is: ^19.2.8
-  react-router: 8.3.0
+  react-router: 8.5.1
   react: 19.2.8
   react-i18next: 16.6.6
   swr: 2.4.2
@@ -87,7 +91,7 @@ overrides:
   "markdown-it": 14.3.3
   rollup: 4.59.0
   "minimatch@3": 3.1.4
-  "minimatch@10": 11.0.3
+  "minimatch@10": 11.0.10
   "serialize-javascript": 7.0.5
   "ajv@6": 6.14.0
   "ajv@8": 8.18.0
@@ -105,9 +109,13 @@ overrides:
   tmp: 0.2.7
   "form-data": 4.0.6
   morgan: 1.12.1
-  "ws@8": 8.22.0
-  "ws@7": 7.5.13
+  "ws@8": 8.23.0
+  "ws@7": 7.5.14
   "linkify-it": 5.0.2
+  # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 and a Windows command injection fixed in 7.1.1.
+  cross-spawn: 7.1.1
+  # terser < 5.51.3 leaks sourcesContent of input sourcemaps (build time, via vite).
+  terser: 5.51.3
   "body-parser": 1.20.9
   "js-yaml@4": 4.3.2
   "sanitize-html": 2.18.1

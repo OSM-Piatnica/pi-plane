@@ -14,6 +14,7 @@ import { IssueTypeService } from "@/services/issue-type.service";
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { IssueTypePropertyField } from "@/components/issues/issue-type-properties/fields";
 import { normalizeIssuePropertyValueForApi } from "@/helpers/issue-type-property-values";
+import { revalidateProcedureReferences } from "@/hooks/use-procedure-references";
 
 const service = new IssueTypeService();
 
@@ -66,6 +67,8 @@ export const WorkItemAdditionalSidebarProperties = observer(function WorkItemAdd
         { property_id: propertyId, value: normalizeIssuePropertyValueForApi(value) },
       ]);
       await mutate();
+      // the form chip of procedure references in list and timeline rows
+      revalidateProcedureReferences(workspaceSlug, projectId);
     },
     [workspaceSlug, projectId, workItemId, mutate]
   );

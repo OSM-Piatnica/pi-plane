@@ -80,9 +80,19 @@ from .workspace import (
     WorkspaceUserPreference,
 )
 
+from .workspace_feature import WorkspaceFeature
+from .workspace_default_app import WorkspaceRoleDefaultApp
+
 from .favorite import UserFavorite
 
-from .issue_type import IssueType, ProjectIssueType
+from .issue_type import (
+    ISSUE_TYPE_KIND_LEVELS,
+    PROGRESS_EXCLUDED_ISSUE_TYPE_KINDS,
+    SYSTEM_MANAGED_ISSUE_TYPE_KINDS,
+    IssueType,
+    IssueTypeKind,
+    ProjectIssueType,
+)
 from .issue_type_property import IssueTypeProperty, IssuePropertyValue
 
 from .recent_visit import UserRecentVisit
@@ -107,11 +117,16 @@ from .sticky import Sticky
 
 from .worklog import IssueWorkLog
 
+from .baseline import BaselineItem, ProjectBaseline
+
 from .project_copy_job import ProjectCopyJob
+
+from .raci import IssueRaci, RaciNotificationSetting, RaciRole
 
 from .description import Description, DescriptionVersion
 
 from .user_group import (
+    GroupKind,
     GroupRole,
     GroupSource,
     IssueGroupAssignee,
@@ -119,4 +134,39 @@ from .user_group import (
     ProjectGroupRole,
     UserGroup,
     UserGroupMember,
+)
+
+from .initiative import (
+    Initiative,
+    InitiativeEpic,
+    InitiativeHealth,
+    InitiativeKind,
+    InitiativeProject,
+    InitiativeStatus,
+    InitiativeUpdate,
+)
+
+from .document import (
+    ChecksumStatus,
+    Document,
+    DocumentLibrary,
+    DocumentProvider,
+    DocumentVersion,
+    DocumentVersionSource,
+    ProjectDocumentSettings,
+    ProjectDocumentStore,
+)
+from .document_annotation import DocumentAnnotation, DocumentAnnotationKind
+from .approval import (
+    Approval,
+    ApprovalDecision,
+    ApprovalEvent,
+    ApprovalEventVerb,
+    ApprovalStatus,
+    ApprovalStep,
+    ApprovalUnlockMode,
+    ApprovalVersion,
+    CorrectionAnswer,
+    CorrectionAnswerOutcome,
+    CorrectionRequest,
 )

@@ -5,8 +5,10 @@
  */
 
 import type { HocuspocusProvider } from "@hocuspocus/provider";
+import { Extension } from "@tiptap/core";
 import type { AnyExtension } from "@tiptap/core";
 import { SlashCommands } from "@/extensions";
+import { CollaborationCursorExtension } from "@/extensions/collaboration-cursor";
 // types
 import type { IEditorProps, TExtensions, TUserDetails } from "@/types";
 
@@ -29,6 +31,14 @@ const extensionRegistry: TDocumentEditorAdditionalExtensionsRegistry[] = [
     isEnabled: (disabledExtensions) => !disabledExtensions.includes("slash-commands"),
     getExtension: ({ disabledExtensions, flaggedExtensions }) =>
       SlashCommands({ disabledExtensions, flaggedExtensions }),
+  },
+  {
+    // the carets of the other people editing the page; not in the read-only views, which have no provider
+    isEnabled: (disabledExtensions) => !disabledExtensions.includes("collaboration-cursor"),
+    getExtension: ({ provider, userDetails }) => {
+      if (!provider?.awareness) return Extension.create({ name: "collaborationCursorOff" });
+      return CollaborationCursorExtension(provider, userDetails);
+    },
   },
 ];
 

@@ -1,5 +1,6 @@
 # Copyright (c) 2023-present Plane Software, Inc. and contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
 # Third party imports
@@ -9,7 +10,9 @@ from rest_framework.response import Response
 # Module imports
 from plane.app.permissions import ROLE
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Page, Project, ProjectPage
+from plane.db.models import Page, Project, ProjectPage, Workspace
+from plane.utils.wiki import can_use_wiki_page
+from plane.utils.workspace_features import is_workspace_feature_enabled
 
 
 class PageLiveAccessEndpoint(BaseAPIView):
@@ -25,6 +28,10 @@ class PageLiveAccessEndpoint(BaseAPIView):
     user who may change the page. Lock and archive are left to the editor: a read-only flag
     would outlast an unlock. It reads the primary (BaseAPIView.use_read_replica is False), so a
     revoked membership is never granted from a lagging replica.
+
+    A workspace wiki page (no project, ``docs/wiki.md``) answers ``project_id: null``: the live server then talks to
+    the wiki endpoints instead of the project ones. Only a workspace admin or member of a workspace with the wiki
+    switched on gets it, and only for a public page or their own; everything else is a 404 as above.
     """
 
     def get(self, request, slug, page_id):
@@ -68,4 +75,12 @@ class PageLiveAccessEndpoint(BaseAPIView):
 
         if read_only_link:
             return Response({"project_id": str(read_only_link), "read_only": True})
+        if self._may_open_wiki_page(request.user, slug, page_id):
+            return Response({"project_id": None, "read_only": False} if action == "view" else {"project_id": None})
         return Response({"error": "Page not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    def _may_open_wiki_page(self, user, slug, page_id):
+        workspace = Workspace.objects.filter(slug=slug).first()
+        if workspace is None or not is_workspace_feature_enabled(workspace, "wiki"):
+            return False
+        return can_use_wiki_page(user, workspace.id, page_id)

@@ -14,7 +14,11 @@ import type {
 } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 import type { TIssueFilterPriorityObject } from "./common";
-import { ISSUE_DISPLAY_PROPERTIES_KEYS, SUB_ISSUES_DISPLAY_PROPERTIES_KEYS } from "./common";
+import {
+  ISSUE_DISPLAY_PROPERTIES_KEYS,
+  PROJECT_ISSUE_DISPLAY_PROPERTIES_KEYS,
+  SUB_ISSUES_DISPLAY_PROPERTIES_KEYS,
+} from "./common";
 
 import type { TIssueLayout } from "./layout";
 
@@ -120,7 +124,21 @@ export type TIssueFiltersToDisplayByPageType = {
 
 export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   profile_issues: {
-    filters: ["priority", "state_group", "label_id", "group_assignee_id", "start_date", "finish_date", "target_date"],
+    filters: [
+      "priority",
+      "is_external_wait",
+      "state_group",
+      "label_id",
+      "group_assignee_id",
+      "raci_department_id",
+      "raci_responsible_id",
+      "raci_approver_id",
+      "raci_consulted_id",
+      "raci_informed_id",
+      "start_date",
+      "finish_date",
+      "target_date",
+    ],
     layoutOptions: {
       list: {
         display_properties: ISSUE_DISPLAY_PROPERTIES_KEYS,
@@ -186,12 +204,18 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   archived_issues: {
     filters: [
       "priority",
+      "is_external_wait",
       "state_group",
       "state_id",
       "cycle_id",
       "module_id",
       "assignee_id",
       "group_assignee_id",
+      "raci_department_id",
+      "raci_responsible_id",
+      "raci_approver_id",
+      "raci_consulted_id",
+      "raci_informed_id",
       "created_by_id",
       "label_id",
       "start_date",
@@ -237,10 +261,16 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   my_issues: {
     filters: [
       "priority",
+      "is_external_wait",
       "state_group",
       "label_id",
       "assignee_id",
       "group_assignee_id",
+      "raci_department_id",
+      "raci_responsible_id",
+      "raci_approver_id",
+      "raci_consulted_id",
+      "raci_informed_id",
       "created_by_id",
       "subscriber_id",
       "project_id",
@@ -296,22 +326,31 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
   issues: {
     filters: [
       "priority",
+      "is_critical",
+      "is_external_wait",
       "state_group",
       "state_id",
       "cycle_id",
       "module_id",
       "assignee_id",
       "group_assignee_id",
+      "raci_department_id",
+      "raci_responsible_id",
+      "raci_approver_id",
+      "raci_consulted_id",
+      "raci_informed_id",
       "mention_id",
       "created_by_id",
       "label_id",
+      "procedure_ref",
+      "form_ref",
       "start_date",
       "finish_date",
       "target_date",
     ],
     layoutOptions: {
       list: {
-        display_properties: ISSUE_DISPLAY_PROPERTIES_KEYS,
+        display_properties: PROJECT_ISSUE_DISPLAY_PROPERTIES_KEYS,
         display_filters: {
           group_by: [
             "state",
@@ -348,7 +387,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
         },
       },
       kanban: {
-        display_properties: ISSUE_DISPLAY_PROPERTIES_KEYS,
+        display_properties: PROJECT_ISSUE_DISPLAY_PROPERTIES_KEYS,
         display_filters: {
           group_by: [
             "state",
@@ -409,7 +448,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
         },
       },
       spreadsheet: {
-        display_properties: ISSUE_DISPLAY_PROPERTIES_KEYS,
+        display_properties: PROJECT_ISSUE_DISPLAY_PROPERTIES_KEYS,
         display_filters: {
           order_by: [
             "sort_order",
@@ -433,7 +472,7 @@ export const ISSUE_DISPLAY_FILTERS_BY_PAGE: TIssueFiltersToDisplayByPageType = {
         display_filters: {
           order_by: ["sort_order", "sequence_id", "name", "-created_at", "-updated_at", "start_date", "-priority"],
           type: ["active", "backlog"],
-          color_by: ["state", "key"],
+          color_by: ["state", "key", "department"],
         },
         extra_options: {
           access: true,
