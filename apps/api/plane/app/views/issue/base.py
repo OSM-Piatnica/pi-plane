@@ -36,7 +36,7 @@ from rest_framework.response import Response
 
 # Module imports
 from plane.utils.work_item_edit_rule import body_update_ids, restrict_work_item_changes
-from plane.app.permissions import ROLE, allow_permission
+from plane.app.permissions import ROLE, allow_permission, visible_relation_prefetches
 from plane.app.serializers import (
     IssueCreateSerializer,
     IssueDetailSerializer,
@@ -57,7 +57,6 @@ from plane.db.models import (
     IssueLabel,
     IssueLink,
     IssueReaction,
-    IssueRelation,
     IssueSubscriber,
     ProjectUserProperty,
     ModuleIssue,
@@ -132,7 +131,7 @@ class IssueListEndpoint(BaseAPIView):
         # Add select_related, prefetch_related if fields or expand is not None
         if self.fields or self.expand:
             issue_queryset = issue_queryset.select_related("workspace", "project", "state", "parent").prefetch_related(
-                "assignees", "labels", "issue_module__module"
+                "assignees", "labels", "issue_module__module", *visible_relation_prefetches(request.user, self.expand)
             )
 
         # Add annotations
@@ -614,6 +613,7 @@ class IssueViewSet(BaseViewSet):
                     queryset=IssueLink.objects.select_related("created_by"),
                 )
             )
+            .prefetch_related(*visible_relation_prefetches(request.user, self.expand))
             .annotate(
                 is_subscribed=Exists(
                     IssueSubscriber.objects.filter(
@@ -1124,21 +1124,7 @@ class IssueDetailEndpoint(BaseAPIView):
         )
 
         # Add additional prefetch based on expand parameter
-        if self.expand:
-            if "issue_relation" in self.expand:
-                issue = issue.prefetch_related(
-                    Prefetch(
-                        "issue_relation",
-                        queryset=IssueRelation.objects.select_related("related_issue"),
-                    )
-                )
-            if "issue_related" in self.expand:
-                issue = issue.prefetch_related(
-                    Prefetch(
-                        "issue_related",
-                        queryset=IssueRelation.objects.select_related("issue"),
-                    )
-                )
+        issue = issue.prefetch_related(*visible_relation_prefetches(request.user, self.expand))
 
         # Apply filtering from filterset
         issue = self.filter_queryset(issue)
@@ -1458,6 +1444,7 @@ class IssueDetailIdentifierEndpoint(BaseAPIView):
                     queryset=IssueLink.objects.select_related("created_by"),
                 )
             )
+            .prefetch_related(*visible_relation_prefetches(request.user, self.expand))
             .annotate(
                 is_subscribed=Exists(
                     IssueSubscriber.objects.filter(
