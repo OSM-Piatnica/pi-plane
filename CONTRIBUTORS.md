@@ -1,6 +1,6 @@
 # Contributors
 
-The people who build and maintain **pi-plane**, OSM Piatnica's fork of [Plane](https://github.com/makeplane/plane).
+The people who build and maintain **Pi-Plane**, OSM Piatnica's fork of [Plane](https://github.com/makeplane/plane).
 
 | Name                      | GitHub                                                                   |
 | ------------------------- | ------------------------------------------------------------------------ |
