@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Zadanie",
+    "description": "Praca do wykonania.",
+    "template": "<h3>Cel</h3><p></p><h3>Kryteria ukończenia</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Błąd",
+    "description": "Coś, co nie działa tak, jak powinno.",
+    "template": "<h3>Oczekiwany wynik</h3><p></p><h3>Faktyczny wynik</h3><p></p>",
+    "properties": [
+      {
+        "title": "Waga",
+        "options": ["Krytyczna", "Poważna", "Drobna", "Kosmetyczna"]
+      },
+      {
+        "title": "Środowisko",
+        "description": "Gdzie występuje: system, wersja, przeglądarka"
+      },
+      {
+        "title": "Kroki do odtworzenia"
+      }
+    ]
+  },
+  "story": {
+    "name": "Historyjka",
+    "description": "Potrzeba użytkownika opisana z jego perspektywy.",
+    "template": "<p>Jako … chcę …, aby ….</p><h3>Kryteria akceptacji</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Wniosek o zmianę",
+    "description": "Prośba o zmianę czegoś uzgodnionego lub już dostarczonego.",
+    "template": "<h3>Proponowana zmiana</h3><p></p><h3>Rozważane alternatywy</h3><p></p>",
+    "properties": [
+      {
+        "title": "Powód",
+        "description": "Dlaczego zmiana jest potrzebna"
+      },
+      {
+        "title": "Wpływ",
+        "description": "Na co wpływa zmiana: zakres, harmonogram, koszt"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Kamień milowy",
+    "description": "Punkt w harmonogramie. Początek i koniec przypadają tego samego dnia, a termin to data, do której musi zostać osiągnięty.",
+    "template": "<h3>Co musi być spełnione do tego dnia</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

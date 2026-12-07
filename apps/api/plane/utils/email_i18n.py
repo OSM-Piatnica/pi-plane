@@ -13,6 +13,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from plane.utils.language_codes import normalize_language_code
+
 LOCALES_DIR = Path(__file__).resolve().parent.parent / "email_locales"
 DEFAULT_LANGUAGE = "en"
 
@@ -21,7 +23,7 @@ LANGUAGE_ALIASES = {"pl-x-podlaski": "pl"}
 
 # Plural rule family per language (CLDR); languages without an entry have the plain one/other rule
 _SINGLE_FORM = {"ja", "ko", "zh-CN", "zh-TW", "vi-VN", "id"}
-_EAST_SLAVIC = {"ru", "ua", "be"}
+_EAST_SLAVIC = {"ru", "uk", "be"}
 _WEST_SLAVIC_FEW_MANY = {"pl", "pl-x-podlaski"}
 _CZECH_SLOVAK = {"cs", "sk"}
 _ONE_FEW_OTHER = {"ro"}
@@ -67,6 +69,7 @@ def supported_language(language):
     """The email language for a UI language code (``pl``, ``pl-x-podlaski``, ``zh-TW``); None if it has no emails."""
     if not isinstance(language, str):
         return None
+    language = normalize_language_code(language)  # an old profile or client may still send `ua`
     language = LANGUAGE_ALIASES.get(language, language)
     return language if language in _available_languages() else None
 
@@ -113,7 +116,6 @@ def user_language(user):
 
 # Browser language tags whose email file has another name
 _BROWSER_LANGUAGES = {
-    "uk": "ua",
     "ka": "ka-ge",
     "tr": "tr-TR",
     "vi": "vi-VN",

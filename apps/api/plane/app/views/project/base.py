@@ -46,6 +46,8 @@ from plane.db.models import (
 from plane.db.models.intake import IntakeIssueStatus
 from plane.utils.group_filters import add_group_info, filter_by_groups_param
 from plane.utils.host import base_host
+from plane.utils.initiatives import add_initiative_ids
+from plane.utils.procedure_references import profile_language
 from plane.utils.space import is_space_enabled
 from plane.utils.order_queryset import PROJECT_ORDER_BY_ALLOWLIST, sanitize_order_by
 
@@ -153,13 +155,19 @@ class ProjectViewSet(BaseViewSet):
                 ),
                 request=request,
                 queryset=(projects),
-                on_results=lambda projects: add_group_info(
-                    request, slug, "project", ProjectListSerializer(projects, many=True).data
+                on_results=lambda projects: self._with_initiatives(
+                    slug, add_group_info(request, slug, "project", ProjectListSerializer(projects, many=True).data)
                 ),
             )
 
         projects = ProjectListSerializer(projects, many=True, fields=fields if fields else None).data
-        return Response(add_group_info(request, slug, "project", projects), status=status.HTTP_200_OK)
+        projects = self._with_initiatives(slug, add_group_info(request, slug, "project", projects))
+        return Response(projects, status=status.HTTP_200_OK)
+
+    def _with_initiatives(self, slug, rows):
+        """``initiative_ids`` on every project row (``utils/initiatives.py``; empty while the feature is off)."""
+        workspace_id = Workspace.objects.filter(slug=slug).values_list("id", flat=True).first()
+        return add_initiative_ids(self.request.user, workspace_id, rows)
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def list(self, request, slug):
@@ -277,7 +285,7 @@ class ProjectViewSet(BaseViewSet):
         )
 
         serializer = ProjectListSerializer(project)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(self._with_initiatives(slug, [serializer.data])[0], status=status.HTTP_200_OK)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def create(self, request, slug):
@@ -374,7 +382,12 @@ class ProjectViewSet(BaseViewSet):
         serializer = ProjectSerializer(
             project,
             data={**request.data, "intake_view": intake_view},
-            context={"workspace_id": workspace.id},
+            # language and user_id: for the properties that turning on procedure references adds
+            context={
+                "workspace_id": workspace.id,
+                "language": profile_language(request.user),
+                "user_id": request.user.id,
+            },
             partial=True,
         )
 

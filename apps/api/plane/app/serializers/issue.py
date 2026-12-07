@@ -57,7 +57,13 @@ from plane.utils.content_validator import (
 )
 from plane.utils.project_groups import ASSIGNABLE_GROUP_MESSAGE, GroupNotInProjectError, assignable_group_ids
 from plane.utils.project_weekend_days import get_project_weekend_days
-from plane.utils.project_issue_types import issue_type_assignment_error
+from plane.utils.project_issue_types import issue_type_assignment_error, raise_issue_type_assignment_error
+from plane.utils.approval.hooks import (
+    after_work_item_created,
+    refuse_review_creation,
+    refuse_system_managed_state,
+)
+from plane.utils.milestone_dates import apply_milestone_dates
 from plane.utils.work_item_dates import apply_date_rules
 from plane.utils.work_item_hierarchy import WorkItemInvariantError, validate_work_item_parent
 
@@ -78,6 +84,8 @@ class IssueFlatSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "sort_order",
@@ -166,6 +174,10 @@ class IssueCreateSerializer(BaseSerializer):
         allow_triage = self.context.get("allow_triage_state", False)
         state_manager = State.triage_objects if allow_triage else State.objects
 
+        # A milestone is one day: its start follows its finish (or the other way round); the due date stays apart
+        apply_milestone_dates(
+            self.instance, attrs, attrs["type"] if "type" in attrs else getattr(self.instance, "type", None)
+        )
         # One shared rule for start/finish/due: duration (in the project's working days), the finish >= start
         # invariant and the one-time "first finish or due fills both" default. Due is never compared with start.
         self.date_notices = apply_date_rules(
@@ -239,6 +251,12 @@ class IssueCreateSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("State is not valid please pass a valid state_id")
 
+        # Acceptance (C1): the engine owns the state of approval and review work items, and only the workflow of
+        # an acceptance makes review items
+        refuse_system_managed_state(getattr(self, "instance", None), attrs.get("state"))
+        if getattr(self, "instance", None) is None and "type" in attrs:
+            refuse_review_creation(attrs.get("type"))
+
         from crum import get_current_user
         from plane.utils.workflow import (
             is_work_item_creation_allowed,
@@ -304,10 +322,13 @@ class IssueCreateSerializer(BaseSerializer):
 
         issue_type = attrs.get("type")
         project_id = self.context.get("project_id")
-        if issue_type is not None and project_id:
-            type_error = issue_type_assignment_error(project_id, issue_type, getattr(self.instance, "type", None))
+        # Checked whenever a type was sent, null included: clearing the type is a change of type as well
+        if "type" in attrs and project_id:
+            type_error = issue_type_assignment_error(
+                project_id, issue_type, getattr(self.instance, "type", None), existing=self.instance is not None
+            )
             if type_error:
-                raise serializers.ValidationError(type_error)
+                raise_issue_type_assignment_error(type_error)
 
         # Parent rules (same project, no cycle, an Epic has no parent) hold for the type and parent the work
         # item ends up with, so a type change alone is checked against the parent it already has.
@@ -326,27 +347,28 @@ class IssueCreateSerializer(BaseSerializer):
                 raise serializers.ValidationError({error.field: error.message})
 
         self._reschedule_plan = None
+        self.relation_warnings = []
         # Checked last on purpose: the dates are the ones `apply_date_rules` derived
         # above, and a state the workflow just pulled out of attrs no longer counts as a change.
         if self.instance is not None:
-            from plane.utils.issue_timeline_relation_validation import validate_issue_update_payload
+            from plane.utils.issue_timeline_relation_validation import RelationWarnings, validate_issue_update_payload
 
-            timeline_error = validate_issue_update_payload(self.instance, attrs)
-            if timeline_error:
-                from plane.utils.issue_reschedule import (
-                    RescheduleOffered,
-                    is_shift_confirmed,
-                    plan_for_issue_update,
-                )
+            from plane.utils.issue_reschedule import RescheduleOffered, decide_for_issue_update
 
-                # Dates that only come too early for what depends on this work item can be fixed by moving
-                # those along, once the person agrees
-                plan = plan_for_issue_update(self.instance, attrs, request.user if request else None, timeline_error)
-                if plan is None:
-                    raise serializers.ValidationError(timeline_error)
-                if not is_shift_confirmed(self.initial_data):
-                    raise RescheduleOffered(plan.payload(timeline_error))
-                self._reschedule_plan = plan
+            # rules broken only through an estimated finish (date mode `start_known`) are saved with a warning
+            warnings = RelationWarnings()
+            timeline_error = validate_issue_update_payload(self.instance, attrs, warnings)
+            self.relation_warnings = warnings.payload()
+            # Dates that only come too early for what depends on this work item can be fixed by moving those
+            # along, and sub-work items can follow their parent, once the person agrees
+            decision = decide_for_issue_update(
+                self.instance, attrs, request.user if request else None, timeline_error, self.initial_data
+            )
+            if decision.refusal:
+                raise serializers.ValidationError(decision.refusal)
+            if decision.offer:
+                raise RescheduleOffered(decision.offer)
+            self._reschedule_plan = decision.plan
 
         return attrs
 
@@ -443,6 +465,10 @@ class IssueCreateSerializer(BaseSerializer):
                 )
             except IntegrityError:
                 pass
+
+        # A new work item of kind approval gets its acceptance with one step (C1)
+        request = self.context.get("request")
+        after_work_item_created(issue, getattr(request, "user", None) if request else None)
 
         return issue
 
@@ -544,6 +570,31 @@ class IssueActivitySerializer(BaseSerializer):
     project_detail = ProjectLiteSerializer(read_only=True, source="project")
     workspace_detail = WorkspaceLiteSerializer(read_only=True, source="workspace")
     source_data = serializers.SerializerMethodField()
+    shift_cause = serializers.SerializerMethodField()
+
+    def get_shift_cause(self, obj):
+        """The work item whose change moved this one along, for a date entry written by a shift of dependents.
+
+        Its reference is read now, not when the entry was written, so the link survives a changed identifier. One
+        query per distinct cause in a list of entries.
+        """
+        if obj.field not in ("start_date", "finish_date") or not obj.old_identifier:
+            return None
+        causes = self.root.__dict__.setdefault("_shift_causes", {})
+        cause_id = str(obj.old_identifier)
+        if cause_id not in causes:
+            cause = (
+                Issue.objects.filter(pk=cause_id, workspace_id=obj.workspace_id)
+                .values("id", "project_id", "sequence_id", "project__identifier")
+                .first()
+            )
+            causes[cause_id] = cause and {
+                "id": str(cause["id"]),
+                "project_id": str(cause["project_id"]),
+                "sequence_id": cause["sequence_id"],
+                "project_identifier": cause["project__identifier"],
+            }
+        return causes[cause_id]
 
     def get_source_data(self, obj):
         if hasattr(obj, "issue") and hasattr(obj.issue, "source_data") and obj.issue.source_data:
@@ -822,7 +873,19 @@ class IssueLinkLiteSerializer(BaseSerializer):
 
 
 class IssueAttachmentSerializer(BaseSerializer):
+    """
+    A work item attachment. ``source`` says where the file is kept: ``native`` (Pi-Plane's own storage) or
+    ``sharepoint`` (a document of the store attached to the work item, B5). A SharePoint attachment also names its
+    document and version, the address of the file in SharePoint and the checksum status of that version. The view
+    passes ``attached_documents`` (``plane.utils.document_store.attachments``) for a list, so a list takes two queries.
+    """
+
     asset_url = serializers.CharField(read_only=True)
+    source = serializers.SerializerMethodField()
+    document_id = serializers.SerializerMethodField()
+    document_version = serializers.SerializerMethodField()
+    web_url = serializers.SerializerMethodField()
+    checksum_status = serializers.SerializerMethodField()
 
     class Meta:
         model = FileAsset
@@ -839,6 +902,48 @@ class IssueAttachmentSerializer(BaseSerializer):
 
     def validate_asset(self, value):
         return validate_uploaded_file(value)
+
+    def _document(self, asset):
+        from plane.utils.document_store.attachments import attachment_document
+
+        return attachment_document(asset, self.context.get("attached_documents"))
+
+    def get_source(self, asset):
+        from plane.utils.document_store.attachments import is_document_attachment
+
+        if not is_document_attachment(asset):
+            return "native"
+        document, _ = self._document(asset)
+        return document.provider if document is not None else "sharepoint"
+
+    def get_document_id(self, asset):
+        document, _ = self._document(asset)
+        return str(document.id) if document is not None else None
+
+    def get_document_version(self, asset):
+        _, version = self._document(asset)
+        return version.number if version is not None else None
+
+    def get_web_url(self, asset):
+        document, _ = self._document(asset)
+        return document.web_url if document is not None else ""
+
+    def get_checksum_status(self, asset):
+        _, version = self._document(asset)
+        return version.checksum_status if version is not None else None
+
+    def to_representation(self, asset):
+        data = super().to_representation(asset)
+        document, version = self._document(asset)
+        if document is not None:
+            # The file as it is now: its latest version and the name it was given in the store
+            data["attributes"] = {
+                **(data.get("attributes") or {}),
+                "name": document.name,
+                "type": document.mime_type,
+                "size": version.size if version is not None else 0,
+            }
+        return data
 
 
 class IssueAttachmentLiteSerializer(DynamicBaseSerializer):
@@ -989,6 +1094,8 @@ class IssueSerializer(DynamicBaseSerializer):
     assignee_ids = serializers.ListField(child=serializers.UUIDField(), required=False)
     # The groups the work item is assigned to; left out of answers of views that do not annotate it
     group_assignee_ids = serializers.ListField(child=serializers.UUIDField(), required=False)
+    # The roles of departments on the work item ({"group_id", "role"}); empty where the project has RACI off
+    raci = serializers.ListField(child=serializers.DictField(), required=False)
 
     # Count items
     sub_issues_count = serializers.IntegerField(read_only=True)
@@ -1010,6 +1117,8 @@ class IssueSerializer(DynamicBaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "project_id",
@@ -1019,6 +1128,7 @@ class IssueSerializer(DynamicBaseSerializer):
             "label_ids",
             "assignee_ids",
             "group_assignee_ids",
+            "raci",
             "sub_issues_count",
             "created_at",
             "updated_at",
@@ -1091,6 +1201,8 @@ class IssueListDetailSerializer(serializers.Serializer):
             "finish_date": instance.finish_date,
             "dates_initialized": instance.dates_initialized,
             "due_date_at_completion": instance.due_date_at_completion,
+            "date_mode": instance.date_mode,
+            "is_external_wait": instance.is_external_wait,
             "duration": instance.duration,
             "sequence_id": instance.sequence_id,
             "project_id": instance.project_id,
@@ -1108,6 +1220,7 @@ class IssueListDetailSerializer(serializers.Serializer):
             "label_ids": self.get_label_ids(instance),
             "assignee_ids": self.get_assignee_ids(instance),
             "group_assignee_ids": getattr(instance, "group_assignee_ids", []),
+            "raci": getattr(instance, "raci", []),
             "sub_issues_count": instance.sub_issues_count,
             "attachment_count": instance.attachment_count,
             "link_count": instance.link_count,
@@ -1214,6 +1327,8 @@ class IssuePublicSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "reactions",
             "votes",
         ]
@@ -1245,6 +1360,8 @@ class IssueVersionDetailSerializer(BaseSerializer):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "assignees",
             "sequence_id",

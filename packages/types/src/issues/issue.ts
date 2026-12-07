@@ -6,6 +6,7 @@
  */
 
 import type { TIssuePriorities } from "../issues";
+import type { TIssueRaciEntry } from "../raci";
 import type { TStateGroups } from "../state";
 import type { TIssuePublicComment } from "./activity/issue_comment";
 import type { TIssueAttachment } from "./issue_attachment";
@@ -43,6 +44,9 @@ export enum EIssuesStoreType {
   TEAM_PROJECT_WORK_ITEMS = "TEAM_PROJECT_WORK_ITEMS",
 }
 
+/** Date modes of a work item (SPEC-03), as the API stores them. */
+export type TWorkItemDateMode = "both" | "start_known" | "deadline_known";
+
 export type TBaseIssue = {
   id: string;
   sequence_id: number;
@@ -55,6 +59,8 @@ export type TBaseIssue = {
   assignee_ids: string[];
   /** The user groups the work item is assigned to; absent from answers that do not carry them. */
   group_assignee_ids?: string[];
+  /** The roles of departments on the work item; empty where the project has RACI off. */
+  raci?: TIssueRaciEntry[];
   /** What the group filter works on, see TGroupFilterable; only the sub-work-item list answers carry it. */
   group_ids?: string[];
   has_group?: boolean;
@@ -88,6 +94,13 @@ export type TBaseIssue = {
   target_date_origin?: "manual" | "defaulted" | null;
   /** The due date that applied when the item was completed. Server managed. */
   due_date_at_completion?: string | null;
+  /**
+   * Which dates are firm (SPEC-03): `both` (start and finish, the default), `start_known` (the finish is an estimate)
+   * or `deadline_known` (the due date is firm, start and finish are estimates).
+   */
+  date_mode?: TWorkItemDateMode;
+  /** The work item is a wait on someone outside the organisation (a supplier, a lab, an office). */
+  is_external_wait?: boolean;
   /** Request only: names the date a form copied from the other one, so the server records the provenance. */
   paired_date_defaulted?: "finish_date" | "target_date";
   completed_at: string | null;

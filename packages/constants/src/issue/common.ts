@@ -274,6 +274,7 @@ export const TIMELINE_COLOR_BY_OPTIONS: {
 }[] = [
   { key: "state", titleTranslationKey: "issue.display.color_by.state" },
   { key: "key", titleTranslationKey: "issue.display.color_by.key" },
+  { key: "department", titleTranslationKey: "raci.color_by_department" },
 ];
 
 export const ISSUE_DISPLAY_PROPERTIES_KEYS: (keyof IIssueDisplayProperties)[] = [
@@ -296,6 +297,9 @@ export const ISSUE_DISPLAY_PROPERTIES_KEYS: (keyof IIssueDisplayProperties)[] = 
   "cycle",
   "issue_type",
   "parent",
+  "raci_responsible",
+  "raci_approver",
+  "raci_consulted",
 ];
 
 export const SUB_ISSUES_DISPLAY_PROPERTIES_KEYS: (keyof IIssueDisplayProperties)[] = [
@@ -306,6 +310,15 @@ export const SUB_ISSUES_DISPLAY_PROPERTIES_KEYS: (keyof IIssueDisplayProperties)
   "due_date",
   "priority",
   "state",
+];
+
+/**
+ * The display properties of the pages of one project. Float comes from the schedule analysis of a project, so the
+ * pages that mix projects (workspace views, profile) do not offer it.
+ */
+export const PROJECT_ISSUE_DISPLAY_PROPERTIES_KEYS: (keyof IIssueDisplayProperties)[] = [
+  ...ISSUE_DISPLAY_PROPERTIES_KEYS,
+  "float",
 ];
 
 export const ISSUE_DISPLAY_PROPERTIES: {
@@ -336,6 +349,10 @@ export const ISSUE_DISPLAY_PROPERTIES: {
     key: "duration",
     titleTranslationKey: "duration",
   },
+  {
+    key: "float",
+    titleTranslationKey: "schedule_analysis.float",
+  },
   { key: "labels", titleTranslationKey: "common.labels" },
   {
     key: "priority",
@@ -359,6 +376,9 @@ export const ISSUE_DISPLAY_PROPERTIES: {
   { key: "cycle", titleTranslationKey: "common.cycle" },
   { key: "parent", titleTranslationKey: "common.parent" },
   { key: "issue_type", titleTranslationKey: "issue.display.properties.issue_type" },
+  { key: "raci_responsible", titleTranslationKey: "raci.properties.responsible" },
+  { key: "raci_approver", titleTranslationKey: "raci.properties.approver" },
+  { key: "raci_consulted", titleTranslationKey: "raci.properties.consulted" },
 ];
 
 export const SPREADSHEET_PROPERTY_LIST: (keyof IIssueDisplayProperties)[] = [
@@ -366,6 +386,9 @@ export const SPREADSHEET_PROPERTY_LIST: (keyof IIssueDisplayProperties)[] = [
   "state",
   "priority",
   "assignee",
+  "raci_responsible",
+  "raci_approver",
+  "raci_consulted",
   "labels",
   "modules",
   "cycle",
@@ -373,6 +396,7 @@ export const SPREADSHEET_PROPERTY_LIST: (keyof IIssueDisplayProperties)[] = [
   "due_date",
   "finish_date",
   "duration",
+  "float",
   "estimate",
   "created_on",
   "updated_on",
@@ -403,6 +427,18 @@ export const SPREADSHEET_PROPERTY_DETAILS: {
   parent: {
     i18n_title: "common.parent",
     icon: "ParentPropertyIcon",
+  },
+  raci_responsible: {
+    i18n_title: "raci.properties.responsible",
+    icon: "MembersOutline",
+  },
+  raci_approver: {
+    i18n_title: "raci.properties.approver",
+    icon: "MembersOutline",
+  },
+  raci_consulted: {
+    i18n_title: "raci.properties.consulted",
+    icon: "MembersOutline",
   },
   assignee: {
     i18n_title: "common.assignees",
@@ -443,6 +479,10 @@ export const SPREADSHEET_PROPERTY_DETAILS: {
     descendingOrderKey: "-duration",
     descendingOrderTitle: "Long",
     icon: "Timer",
+  },
+  float: {
+    i18n_title: "schedule_analysis.float",
+    icon: "Hourglass",
   },
   estimate: {
     i18n_title: "common.estimate",

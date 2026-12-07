@@ -99,7 +99,16 @@
       "blocked_by_added": "marcou este item de trabalho como bloqueado por",
       "blocked_by_removed": "removeu a relação “bloqueado por”",
       "generic_updated": "atualizou o item de trabalho",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "adicionou a versão <value/> para aprovação",
+      "approval_step_unlocked": "liberou a sua etapa de aprovação <value/>",
+      "approval_step_approved": "aprovou a etapa <value/>",
+      "approval_corrections_requested": "solicitou correções na versão <value/>",
+      "approval_approved": "aprovou a versão <value/>",
+      "approval_escalated": "O prazo da etapa de aprovação <value/> venceu",
+      "approval_corrections_answered": "respondeu às correções, veja a versão <value/>",
+      "approval_version_withdrawn": "retirou a versão <value/>",
+      "approval_delegated": "delegou a você a etapa de aprovação <value/>"
     },
     "access_request": {
       "approved": "aprovou sua solicitação para entrar em <value/>",

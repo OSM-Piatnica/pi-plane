@@ -32,4 +32,5 @@ from .workspace import (
 from .theme import InstanceThemeEndpoint, InstanceThemeDetailEndpoint
 
 
+from .sharepoint import SharePointConnectionTestEndpoint
 from .service_token import InstanceServiceTokenEndpoint, InstanceServiceTokenDetailEndpoint

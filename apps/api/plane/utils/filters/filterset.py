@@ -11,6 +11,9 @@ from django_filters import FilterSet, filters
 
 from plane.db.models import Issue
 from plane.utils.group_filters import issue_group_q, resolve_for_request
+from plane.utils.procedure_references import procedure_reference_q
+from plane.utils.schedule_scope import critical_issue_ids
+from plane.utils.raci import issue_raci_q_for_request
 
 
 class UUIDInFilter(filters.BaseInFilter, filters.UUIDFilter):
@@ -144,6 +147,19 @@ class IssueFilterSet(BaseFilterSet):
     group_assignee_id = filters.CharFilter(method="filter_group_assignee_id")
     group_assignee_id__in = CharInFilter(method="filter_group_assignee_id_in", lookup_expr="in")
 
+    # RACI: a department id or "my_department" (the department of the person who asks). raci_department_id
+    # matches any role, the others one role each.
+    raci_department_id = filters.CharFilter(method="filter_raci")
+    raci_department_id__in = CharInFilter(method="filter_raci", lookup_expr="in")
+    raci_responsible_id = filters.CharFilter(method="filter_raci")
+    raci_responsible_id__in = CharInFilter(method="filter_raci", lookup_expr="in")
+    raci_approver_id = filters.CharFilter(method="filter_raci")
+    raci_approver_id__in = CharInFilter(method="filter_raci", lookup_expr="in")
+    raci_consulted_id = filters.CharFilter(method="filter_raci")
+    raci_consulted_id__in = CharInFilter(method="filter_raci", lookup_expr="in")
+    raci_informed_id = filters.CharFilter(method="filter_raci")
+    raci_informed_id__in = CharInFilter(method="filter_raci", lookup_expr="in")
+
     cycle_id = filters.UUIDFilter(method="filter_cycle_id")
     cycle_id__in = UUIDInFilter(method="filter_cycle_id_in", lookup_expr="in")
 
@@ -161,6 +177,20 @@ class IssueFilterSet(BaseFilterSet):
     created_by_id__in = UUIDInFilter(field_name="created_by_id", lookup_expr="in")
 
     is_archived = filters.BooleanFilter(method="filter_is_archived")
+
+    # Procedure references: the text of the "Procedure step" or "Form" property of the work item's type
+    # (plane.utils.procedure_references)
+    procedure_ref = filters.CharFilter(method="filter_procedure_reference")
+    procedure_ref__in = CharInFilter(method="filter_procedure_reference", lookup_expr="in")
+    form_ref = filters.CharFilter(method="filter_procedure_reference")
+    form_ref__in = CharInFilter(method="filter_procedure_reference", lookup_expr="in")
+
+    # On the critical path of the schedule analysis of the project (or module or cycle) the list is of; only
+    # available in a list of one project
+    is_critical = filters.BooleanFilter(method="filter_is_critical")
+
+    # A wait on someone outside the organisation (``Issue.is_external_wait``, SPEC-03)
+    is_external_wait = filters.BooleanFilter(field_name="is_external_wait")
 
     state_group = filters.CharFilter(field_name="state__group")
     state_group__in = CharInFilter(field_name="state__group", lookup_expr="in")
@@ -217,6 +247,20 @@ class IssueFilterSet(BaseFilterSet):
             return Q(archived_at__isnull=True)
         return Q()  # No filter
 
+    def filter_is_critical(self, queryset, name, value):
+        """
+        is_critical=true -> the critical work items, is_critical=false -> every other work item (also those the
+        analysis does not cover: undated, completed, cancelled). Where the analysis is cut off at its limit the
+        condition is left out (and reported in the X-Ignored-Filters header) instead of dropping work items.
+        """
+        if value in (True, "true", "True", 1, "1"):
+            ids = critical_issue_ids(self.request)
+            return Q() if ids is None else Q(id__in=ids)
+        if value in (False, "false", "False", 0, "0"):
+            ids = critical_issue_ids(self.request)
+            return Q() if ids is None else ~Q(id__in=ids)
+        return Q()  # No filter
+
     # Filter methods with soft delete exclusion for relations
 
     def filter_assignee_id(self, queryset, name, value):
@@ -240,6 +284,18 @@ class IssueFilterSet(BaseFilterSet):
     def filter_group_assignee_id_in(self, queryset, name, value):
         """Filter by several groups, "my_groups" and "none" (any of them)"""
         return issue_group_q(resolve_for_request(self.request, value))
+
+    def filter_raci(self, queryset, name, value):
+        """Filter by the departments that have a role on a work item: any role, or the one the filter names"""
+        key = name.split("__")[0]
+        role = None if key == "raci_department_id" else key[len("raci_") : -len("_id")]
+        values = value if isinstance(value, (list, tuple)) else [value]
+        return issue_raci_q_for_request(self.request, values, role)
+
+    def filter_procedure_reference(self, queryset, name, value):
+        """Filter by the procedure step or form a work item names (any of the values)"""
+        values = value if isinstance(value, (list, tuple)) else [value]
+        return procedure_reference_q(name.split("__")[0], values)
 
     def filter_cycle_id(self, queryset, name, value):
         """Filter by cycle ID, excluding soft deleted cycles"""

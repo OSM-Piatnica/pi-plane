@@ -17,7 +17,7 @@ export type TLanguage =
   | "cs"
   | "sk"
   | "de"
-  | "ua"
+  | "uk"
   | "pl"
   | "pl-x-podlaski"
   | "ko"

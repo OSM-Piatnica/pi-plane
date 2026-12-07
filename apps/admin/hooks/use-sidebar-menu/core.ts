@@ -5,7 +5,7 @@
  * See the LICENSE file for details.
  */
 
-import { Bot, BrainCog, Palette } from "lucide-react";
+import { Blocks, Bot, BrainCog, Palette } from "lucide-react";
 // plane imports
 import { ImageOutline, LockOutline, MailOutline, SettingsOutline, WorkspaceOutline } from "@makeplane/propel/icons";
 // types
@@ -19,6 +19,7 @@ export type TCoreSidebarMenuKey =
   | "ai"
   | "image"
   | "themes"
+  | "integrations"
   | "botTokens";
 
 export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
@@ -63,6 +64,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Themes",
     description: "Add colour themes for everyone on this instance.",
     href: `/themes/`,
+  },
+  integrations: {
+    Icon: Blocks,
+    name: "Integrations",
+    description: "Connect SharePoint and other systems.",
+    href: `/integrations/`,
   },
   botTokens: {
     Icon: Bot,

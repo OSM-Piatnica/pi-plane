@@ -1,10 +1,13 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
 import type { RootStore } from "@/store/root.store";
+import { InitiativesTimeLineStore } from "@/store/timeline/initiatives-timeline.store";
+import type { IInitiativesTimeLineStore } from "@/store/timeline/initiatives-timeline.store";
 import { IssuesTimeLineStore } from "@/store/timeline/issues-timeline.store";
 import type { IIssuesTimeLineStore } from "@/store/timeline/issues-timeline.store";
 import { ModulesTimeLineStore } from "@/store/timeline/modules-timeline.store";
@@ -17,6 +20,7 @@ export interface ITimelineStore {
   modulesTimeLineStore: IModulesTimeLineStore;
   projectTimeLineStore: IBaseTimelineStore;
   groupedTimeLineStore: IBaseTimelineStore;
+  initiativesTimeLineStore: IInitiativesTimeLineStore;
 }
 
 export class TimeLineStore implements ITimelineStore {
@@ -24,6 +28,7 @@ export class TimeLineStore implements ITimelineStore {
   modulesTimeLineStore: IModulesTimeLineStore;
   projectTimeLineStore: IBaseTimelineStore;
   groupedTimeLineStore: IBaseTimelineStore;
+  initiativesTimeLineStore: IInitiativesTimeLineStore;
 
   constructor(rootStore: RootStore) {
     this.issuesTimeLineStore = new IssuesTimeLineStore(rootStore);
@@ -31,5 +36,6 @@ export class TimeLineStore implements ITimelineStore {
     // Dummy store
     this.projectTimeLineStore = new BaseTimeLineStore(rootStore);
     this.groupedTimeLineStore = new BaseTimeLineStore(rootStore);
+    this.initiativesTimeLineStore = new InitiativesTimeLineStore(rootStore);
   }
 }

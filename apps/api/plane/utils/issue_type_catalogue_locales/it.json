@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Attività",
+    "description": "Un lavoro da svolgere.",
+    "template": "<h3>Obiettivo</h3><p></p><h3>Criteri di completamento</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bug",
+    "description": "Qualcosa che non funziona come dovrebbe.",
+    "template": "<h3>Risultato atteso</h3><p></p><h3>Risultato effettivo</h3><p></p>",
+    "properties": [
+      {
+        "title": "Gravità",
+        "options": ["Critica", "Grave", "Minore", "Irrilevante"]
+      },
+      {
+        "title": "Ambiente",
+        "description": "Dove si verifica: sistema, versione, browser"
+      },
+      {
+        "title": "Passi per riprodurre"
+      }
+    ]
+  },
+  "story": {
+    "name": "Storia utente",
+    "description": "Un’esigenza di un utente, raccontata dal suo punto di vista.",
+    "template": "<p>Come …, voglio …, in modo da ….</p><h3>Criteri di accettazione</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Richiesta di modifica",
+    "description": "Una richiesta di modificare qualcosa di concordato o già consegnato.",
+    "template": "<h3>Modifica proposta</h3><p></p><h3>Alternative valutate</h3><p></p>",
+    "properties": [
+      {
+        "title": "Motivo",
+        "description": "Perché la modifica è necessaria"
+      },
+      {
+        "title": "Impatto",
+        "description": "Su cosa incide la modifica: ambito, pianificazione, costi"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Traguardo",
+    "description": "Un punto della pianificazione. Inizio e fine coincidono in un solo giorno; la scadenza è il suo termine.",
+    "template": "<h3>Cosa deve essere vero entro questa data</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

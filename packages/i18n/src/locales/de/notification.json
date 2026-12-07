@@ -99,7 +99,16 @@
       "blocked_by_added": "hat dieses Arbeitselement als blockiert durch <value/> markiert",
       "blocked_by_removed": "hat die Beziehung „blockiert durch“ entfernt",
       "generic_updated": "hat das Arbeitselement aktualisiert",
-      "end_punctuation": "."
+      "end_punctuation": ".",
+      "approval_version_added": "hat Version <value/> zur Freigabe hinzugefügt",
+      "approval_step_unlocked": "hat Ihren Freigabeschritt <value/> freigeschaltet",
+      "approval_step_approved": "hat den Schritt <value/> freigegeben",
+      "approval_corrections_requested": "hat Korrekturen an Version <value/> angefordert",
+      "approval_approved": "hat Version <value/> freigegeben",
+      "approval_escalated": "Die Frist des Freigabeschritts <value/> ist abgelaufen",
+      "approval_corrections_answered": "hat die Korrekturen beantwortet, siehe Version <value/>",
+      "approval_version_withdrawn": "hat Version <value/> zurückgezogen",
+      "approval_delegated": "hat Ihnen den Freigabeschritt <value/> übertragen"
     },
     "access_request": {
       "approved": "hat Ihre Anfrage zum Beitritt zu <value/> genehmigt",

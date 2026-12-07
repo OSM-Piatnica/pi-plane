@@ -18,7 +18,9 @@ import {
   EUserPermissionsLevel,
 } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
-import { LockOutline, ViewsOutline } from "@makeplane/propel/icons";
+import { Icon } from "@makeplane/propel/components/icon";
+import { IconButton } from "@makeplane/propel/components/icon-button";
+import { AddOutline, LockOutline, ViewsOutline } from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { IIssueDisplayFilterOptions, IIssueDisplayProperties } from "@plane/types";
 import { EIssuesStoreType, EViewAccess, EIssueLayoutTypes } from "@plane/types";
@@ -28,7 +30,12 @@ import { Header } from "@plane/blocks/layout";
 // components
 import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { SwitcherIcon, SwitcherLabel } from "@/components/common/switcher-label";
-import { DisplayFiltersSelection, FiltersDropdown, LayoutSelection } from "@/components/issues/issue-layouts/filters";
+import {
+  DisplayFiltersSelection,
+  FiltersDropdown,
+  LayoutSelection,
+  MobileLayoutSelection,
+} from "@/components/issues/issue-layouts/filters";
 import { ViewQuickActions } from "@/components/views/quick-actions";
 import { WorkItemFiltersToggle } from "@/components/work-item-filters/filters-toggle";
 // hooks
@@ -177,17 +184,35 @@ export const ProjectViewIssuesHeader = observer(function ProjectViewIssuesHeader
       <Header.RightItem className="items-center">
         <>
           {!viewDetails.is_locked && (
-            <LayoutSelection
-              layouts={[
-                EIssueLayoutTypes.LIST,
-                EIssueLayoutTypes.KANBAN,
-                EIssueLayoutTypes.CALENDAR,
-                EIssueLayoutTypes.SPREADSHEET,
-                EIssueLayoutTypes.GANTT,
-              ]}
-              onChange={(layout) => handleLayoutChange(layout)}
-              selectedLayout={activeLayout}
-            />
+            <>
+              {/* five layout buttons do not fit a phone header next to the view name, so a layout menu is used there */}
+              <div className="hidden @4xl:flex">
+                <LayoutSelection
+                  layouts={[
+                    EIssueLayoutTypes.LIST,
+                    EIssueLayoutTypes.KANBAN,
+                    EIssueLayoutTypes.CALENDAR,
+                    EIssueLayoutTypes.SPREADSHEET,
+                    EIssueLayoutTypes.GANTT,
+                  ]}
+                  onChange={(layout) => handleLayoutChange(layout)}
+                  selectedLayout={activeLayout}
+                />
+              </div>
+              <div className="flex @4xl:hidden">
+                <MobileLayoutSelection
+                  layouts={[
+                    EIssueLayoutTypes.LIST,
+                    EIssueLayoutTypes.KANBAN,
+                    EIssueLayoutTypes.CALENDAR,
+                    EIssueLayoutTypes.SPREADSHEET,
+                    EIssueLayoutTypes.GANTT,
+                  ]}
+                  onChange={(layout) => handleLayoutChange(layout)}
+                  activeLayout={activeLayout}
+                />
+              </div>
+            </>
           )}
           {viewId && <WorkItemFiltersToggle entityType={EIssuesStoreType.PROJECT_VIEW} entityId={viewId} />}
           {!viewDetails.is_locked && (
@@ -207,15 +232,31 @@ export const ProjectViewIssuesHeader = observer(function ProjectViewIssuesHeader
           )}
         </>
         {canUserCreateIssue && (
-          <Button
-            variant="primary"
-            size="md"
-            stretch="auto"
-            label={t("add_work_item")}
-            onClick={() => {
-              toggleCreateIssueModal(true, EIssuesStoreType.PROJECT_VIEW);
-            }}
-          />
+          <>
+            {/* the labelled button needs more room than a phone header has, so it is an icon button below md */}
+            <div className="hidden md:block">
+              <Button
+                variant="primary"
+                size="md"
+                stretch="auto"
+                label={t("add_work_item")}
+                onClick={() => {
+                  toggleCreateIssueModal(true, EIssuesStoreType.PROJECT_VIEW);
+                }}
+              />
+            </div>
+            <div className="md:hidden">
+              <IconButton
+                variant="primary"
+                size="md"
+                icon={<Icon icon={AddOutline} />}
+                aria-label={t("add_work_item")}
+                onClick={() => {
+                  toggleCreateIssueModal(true, EIssuesStoreType.PROJECT_VIEW);
+                }}
+              />
+            </div>
+          </>
         )}
         <div className="hidden md:block">
           <ViewQuickActions

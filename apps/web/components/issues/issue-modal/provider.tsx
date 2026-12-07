@@ -19,6 +19,7 @@ import type { TIssueFields } from "@/components/issues/issue-modal/issue-type-se
 import { useUser } from "@/hooks/store/user/user-user";
 import { WorkItemTemplateService } from "@/services/work-item-template.service";
 import { IssueTypeService } from "@/services/issue-type.service";
+import { revalidateProcedureReferences } from "@/hooks/use-procedure-references";
 
 const workItemTemplateService = new WorkItemTemplateService();
 const issueTypeService = new IssueTypeService();
@@ -167,6 +168,7 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
       );
       if (!values.length) return;
       await issueTypeService.saveIssuePropertyValues(workspaceSlug, projectId, issueId, values);
+      revalidateProcedureReferences(workspaceSlug, projectId);
     },
     []
   );
