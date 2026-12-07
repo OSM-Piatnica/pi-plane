@@ -104,7 +104,8 @@
       "approval_step_unlocked": "liberou a sua etapa de aprovação <value/>",
       "approval_step_approved": "aprovou a etapa <value/>",
       "approval_corrections_requested": "solicitou correções na versão <value/>",
-      "approval_approved": "aprovou a versão <value/>"
+      "approval_approved": "aprovou a versão <value/>",
+      "approval_delegated": "delegou a você a etapa de aprovação <value/>"
     },
     "access_request": {
       "approved": "aprovou sua solicitação para entrar em <value/>",

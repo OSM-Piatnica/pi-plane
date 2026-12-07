@@ -104,7 +104,8 @@
       "approval_step_unlocked": "udostępnił(a) Twój etap akceptacji <value/>",
       "approval_step_approved": "zaakceptował(a) etap <value/>",
       "approval_corrections_requested": "zgłosił(a) poprawki do wersji <value/>",
-      "approval_approved": "zaakceptował(a) wersję <value/>"
+      "approval_approved": "zaakceptował(a) wersję <value/>",
+      "approval_delegated": "przekazał(a) Ci etap akceptacji <value/>"
     },
     "access_request": {
       "approved": "zatwierdził(a) Twoją prośbę o dołączenie do <value/>",

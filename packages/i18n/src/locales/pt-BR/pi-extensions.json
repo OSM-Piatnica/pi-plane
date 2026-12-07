@@ -1460,7 +1460,9 @@
         "self_dependency": "Uma etapa não pode esperar pela própria aprovação.",
         "missing_dependency": "A etapa espera por uma etapa que não existe.",
         "cycle": "As condições de desbloqueio formam um ciclo. Altere as condições ou a ordem das etapas."
-      }
+      },
+      "suggestions_title": "Sugestões (RACI):",
+      "suggestion_aria": "Usar {name} como aprovador"
     },
     "history": {
       "load_error": "Não foi possível carregar o histórico.",
@@ -1471,7 +1473,8 @@
       "approved": "A versão {number} está aprovada.",
       "corrections_requested": "{actor} solicitou correções na versão {number}.",
       "workflow_changed": "{actor} alterou o fluxo de trabalho.",
-      "approvals_reset": "As aprovações da versão {number} foram redefinidas."
+      "approvals_reset": "As aprovações da versão {number} foram redefinidas.",
+      "delegated": "{actor} delegou {step} de {from} para {to}."
     },
     "toasts": {
       "approved": "Aprovado.",
@@ -1482,7 +1485,9 @@
       "version_failed": "O arquivo foi enviado, mas não foi possível encaminhá-lo para aprovação.",
       "workflow_saved": "Fluxo de trabalho salvo.",
       "workflow_saved_reset": "Fluxo de trabalho salvo. As aprovações da versão {number} foram redefinidas.",
-      "workflow_failed": "Não foi possível salvar o fluxo de trabalho."
+      "workflow_failed": "Não foi possível salvar o fluxo de trabalho.",
+      "delegated": "Etapa delegada.",
+      "delegate_failed": "Não foi possível delegar a etapa."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprovadas",
@@ -1527,7 +1532,22 @@
       "not_configured": "O repositório de documentos não está disponível.",
       "throttled": "O armazenamento está ocupado. Tente novamente em instantes.",
       "upload_unsupported": "Este armazenamento não aceita envios pelo navegador.",
-      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento."
+      "upload_failed": "Não foi possível enviar o arquivo ao armazenamento.",
+      "delegate_not_allowed": "Somente o aprovador desta etapa, um responsável pela aceitação ou um administrador do projeto pode delegá-la.",
+      "no_department": "O aprovador não pertence a nenhum departamento; somente um administrador do projeto pode delegar esta etapa.",
+      "other_department": "Uma etapa só pode ser delegada a alguém do mesmo departamento do aprovador.",
+      "step_decided": "Esta etapa já foi decidida e não pode mais ser delegada.",
+      "same_approver": "Esta pessoa já aprova a etapa."
+    },
+    "delegate": {
+      "action": "Delegar",
+      "action_aria": "Delegar a etapa {name}",
+      "title": "Delegar etapa",
+      "description": "Passe {step} para alguém do mesmo departamento de {approver}. Uma decisão já dada fica com a pessoa que a deu.",
+      "label": "Novo aprovador",
+      "placeholder": "Escolher uma pessoa",
+      "none": "Não há ninguém para quem passar esta etapa. Uma etapa pode ir para pessoas do departamento do aprovador; um administrador do projeto pode escolher qualquer pessoa do projeto.",
+      "submit": "Delegar"
     }
   },
   "document_upload": {

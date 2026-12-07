@@ -1460,7 +1460,9 @@
         "self_dependency": "Un passaggio non può attendere la propria approvazione.",
         "missing_dependency": "Il passaggio attende un passaggio che non esiste.",
         "cycle": "Le condizioni di sblocco formano un ciclo. Modifica le condizioni o l’ordine dei passaggi."
-      }
+      },
+      "suggestions_title": "Suggerimenti (RACI):",
+      "suggestion_aria": "Scegli {name} come approvatore"
     },
     "history": {
       "load_error": "Impossibile caricare la cronologia.",
@@ -1471,7 +1473,8 @@
       "approved": "La versione {number} è approvata.",
       "corrections_requested": "{actor} ha richiesto correzioni alla versione {number}.",
       "workflow_changed": "{actor} ha modificato il workflow.",
-      "approvals_reset": "Le approvazioni della versione {number} sono state reimpostate."
+      "approvals_reset": "Le approvazioni della versione {number} sono state reimpostate.",
+      "delegated": "{actor} ha delegato {step} da {from} a {to}."
     },
     "toasts": {
       "approved": "Approvato.",
@@ -1482,7 +1485,9 @@
       "version_failed": "Il file è stato caricato, ma non è stato possibile inviarlo per l’approvazione.",
       "workflow_saved": "Workflow salvato.",
       "workflow_saved_reset": "Workflow salvato. Le approvazioni della versione {number} sono state reimpostate.",
-      "workflow_failed": "Impossibile salvare il workflow."
+      "workflow_failed": "Impossibile salvare il workflow.",
+      "delegated": "Passaggio delegato.",
+      "delegate_failed": "Non è stato possibile delegare il passaggio."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approvati",
@@ -1527,7 +1532,22 @@
       "not_configured": "L’archivio dei documenti non è disponibile.",
       "throttled": "L’archivio è occupato. Riprova tra un momento.",
       "upload_unsupported": "Questo archivio non può ricevere caricamenti dal browser.",
-      "upload_failed": "Impossibile inviare il file all’archivio."
+      "upload_failed": "Impossibile inviare il file all’archivio.",
+      "delegate_not_allowed": "Solo l’approvatore di questo passaggio, un responsabile dell’accettazione o un amministratore del progetto può delegarlo.",
+      "no_department": "L’approvatore non appartiene ad alcun reparto, quindi solo un amministratore del progetto può delegare questo passaggio.",
+      "other_department": "Un passaggio può essere delegato solo a una persona dello stesso reparto del suo approvatore.",
+      "step_decided": "Questo passaggio è già deciso e non può più essere delegato.",
+      "same_approver": "Questa persona approva già il passaggio."
+    },
+    "delegate": {
+      "action": "Delega",
+      "action_aria": "Delega il passaggio {name}",
+      "title": "Delega passaggio",
+      "description": "Passi {step} a una persona dello stesso reparto di {approver}. Una decisione già presa resta alla persona che l’ha presa.",
+      "label": "Nuovo approvatore",
+      "placeholder": "Scegli una persona",
+      "none": "Non c’è nessuno a cui passare questo passaggio. Un passaggio può andare alle persone del reparto dell’approvatore; un amministratore del progetto può scegliere chiunque nel progetto.",
+      "submit": "Delega"
     }
   },
   "document_upload": {

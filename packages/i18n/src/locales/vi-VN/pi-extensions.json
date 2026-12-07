@@ -1460,7 +1460,9 @@
         "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
         "missing_dependency": "Bước đang chờ một bước không tồn tại.",
         "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước."
-      }
+      },
+      "suggestions_title": "Gợi ý (RACI):",
+      "suggestion_aria": "Chọn {name} làm người phê duyệt"
     },
     "history": {
       "load_error": "Không thể tải lịch sử.",
@@ -1471,7 +1473,8 @@
       "approved": "Phiên bản {number} đã được duyệt.",
       "corrections_requested": "{actor} đã yêu cầu chỉnh sửa phiên bản {number}.",
       "workflow_changed": "{actor} đã thay đổi quy trình.",
-      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại."
+      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}."
     },
     "toasts": {
       "approved": "Đã duyệt.",
@@ -1482,7 +1485,9 @@
       "version_failed": "Tệp đã được tải lên nhưng không thể gửi để phê duyệt.",
       "workflow_saved": "Đã lưu quy trình.",
       "workflow_saved_reset": "Đã lưu quy trình. Các phê duyệt của phiên bản {number} đã được đặt lại.",
-      "workflow_failed": "Không thể lưu quy trình."
+      "workflow_failed": "Không thể lưu quy trình.",
+      "delegated": "Đã ủy quyền bước.",
+      "delegate_failed": "Không thể ủy quyền bước này."
     },
     "bar": {
       "progress": "v{version} · đã duyệt {approved}/{total}",
@@ -1527,7 +1532,22 @@
       "not_configured": "Kho tài liệu không khả dụng.",
       "throttled": "Kho lưu trữ đang bận. Hãy thử lại sau giây lát.",
       "upload_unsupported": "Kho lưu trữ này không nhận tải lên từ trình duyệt.",
-      "upload_failed": "Không thể gửi tệp đến kho lưu trữ."
+      "upload_failed": "Không thể gửi tệp đến kho lưu trữ.",
+      "delegate_not_allowed": "Chỉ người phê duyệt của bước này, chủ sở hữu việc nghiệm thu hoặc quản trị viên dự án mới có thể ủy quyền bước.",
+      "no_department": "Người phê duyệt không thuộc phòng ban nào, nên chỉ quản trị viên dự án mới có thể ủy quyền bước này.",
+      "other_department": "Một bước chỉ có thể được ủy quyền cho người cùng phòng ban với người phê duyệt của nó.",
+      "step_decided": "Bước này đã có quyết định nên không thể ủy quyền nữa.",
+      "same_approver": "Người này đã phê duyệt bước này."
+    },
+    "delegate": {
+      "action": "Ủy quyền",
+      "action_aria": "Ủy quyền bước {name}",
+      "title": "Ủy quyền bước",
+      "description": "Chuyển {step} cho một người cùng phòng ban với {approver}. Quyết định đã đưa ra vẫn thuộc về người đã đưa ra.",
+      "label": "Người phê duyệt mới",
+      "placeholder": "Chọn một người",
+      "none": "Không có ai để chuyển bước này. Một bước có thể chuyển cho người trong phòng ban của người phê duyệt; quản trị viên dự án có thể chọn bất kỳ ai trong dự án.",
+      "submit": "Ủy quyền"
     }
   },
   "document_upload": {

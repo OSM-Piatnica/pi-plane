@@ -1460,7 +1460,9 @@
         "self_dependency": "Ein Schritt kann nicht auf seine eigene Genehmigung warten.",
         "missing_dependency": "Der Schritt wartet auf einen Schritt, der nicht existiert.",
         "cycle": "Die Freischaltbedingungen bilden einen Zyklus. Ändern Sie die Bedingungen oder die Reihenfolge der Schritte."
-      }
+      },
+      "suggestions_title": "Vorschläge (RACI):",
+      "suggestion_aria": "{name} als genehmigende Person wählen"
     },
     "history": {
       "load_error": "Der Verlauf konnte nicht geladen werden.",
@@ -1471,7 +1473,8 @@
       "approved": "Version {number} ist genehmigt.",
       "corrections_requested": "{actor} hat Korrekturen an Version {number} angefordert.",
       "workflow_changed": "{actor} hat den Workflow geändert.",
-      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt."
+      "approvals_reset": "Die Genehmigungen der Version {number} wurden zurückgesetzt.",
+      "delegated": "{actor} hat {step} von {from} an {to} delegiert."
     },
     "toasts": {
       "approved": "Genehmigt.",
@@ -1482,7 +1485,9 @@
       "version_failed": "Die Datei wurde hochgeladen, konnte aber nicht zur Genehmigung gesendet werden.",
       "workflow_saved": "Workflow gespeichert.",
       "workflow_saved_reset": "Workflow gespeichert. Die Genehmigungen der Version {number} wurden zurückgesetzt.",
-      "workflow_failed": "Der Workflow konnte nicht gespeichert werden."
+      "workflow_failed": "Der Workflow konnte nicht gespeichert werden.",
+      "delegated": "Schritt delegiert.",
+      "delegate_failed": "Der Schritt konnte nicht delegiert werden."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} genehmigt",
@@ -1527,7 +1532,22 @@
       "not_configured": "Der Dokumentspeicher ist nicht verfügbar.",
       "throttled": "Der Speicher ist ausgelastet. Versuchen Sie es gleich erneut.",
       "upload_unsupported": "Dieser Speicher kann keine Uploads aus dem Browser entgegennehmen.",
-      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden."
+      "upload_failed": "Die Datei konnte nicht an den Speicher gesendet werden.",
+      "delegate_not_allowed": "Nur die genehmigende Person dieses Schritts, ein Verantwortlicher der Abnahme oder ein Projektadministrator kann ihn delegieren.",
+      "no_department": "Die genehmigende Person gehört keiner Abteilung an, daher kann nur ein Projektadministrator diesen Schritt delegieren.",
+      "other_department": "Ein Schritt kann nur an eine Person derselben Abteilung wie die genehmigende Person delegiert werden.",
+      "step_decided": "Dieser Schritt ist bereits entschieden und kann nicht mehr delegiert werden.",
+      "same_approver": "Diese Person genehmigt den Schritt bereits."
+    },
+    "delegate": {
+      "action": "Delegieren",
+      "action_aria": "Schritt {name} delegieren",
+      "title": "Schritt delegieren",
+      "description": "Übergeben Sie {step} an eine Person aus derselben Abteilung wie {approver}. Eine bereits getroffene Entscheidung bleibt bei der Person, die sie getroffen hat.",
+      "label": "Neue genehmigende Person",
+      "placeholder": "Person auswählen",
+      "none": "Es gibt niemanden, an den dieser Schritt übergeben werden kann. Ein Schritt kann an Personen der Abteilung der genehmigenden Person gehen; ein Projektadministrator kann jede Person des Projekts wählen.",
+      "submit": "Delegieren"
     }
   },
   "document_upload": {

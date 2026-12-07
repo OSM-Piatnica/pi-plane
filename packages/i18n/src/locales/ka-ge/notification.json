@@ -104,7 +104,8 @@
       "approval_step_unlocked": "გახსნა თქვენი დამტკიცების ეტაპი <value/>",
       "approval_step_approved": "დაამტკიცა ეტაპი <value/>",
       "approval_corrections_requested": "მოითხოვა ვერსიის <value/> შესწორება",
-      "approval_approved": "დაამტკიცა ვერსია <value/>"
+      "approval_approved": "დაამტკიცა ვერსია <value/>",
+      "approval_delegated": "თქვენ დაგიდელეგირათ დამტკიცების ეტაპი <value/>"
     },
     "access_request": {
       "approved": "დაამტკიცა თქვენი მოთხოვნა <value/>-ში გაწევრიანებაზე",

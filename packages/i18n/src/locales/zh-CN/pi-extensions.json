@@ -1460,7 +1460,9 @@
         "self_dependency": "步骤不能等待其自身的审批。",
         "missing_dependency": "该步骤正在等待一个不存在的步骤。",
         "cycle": "解锁条件形成了循环。请更改条件或步骤顺序。"
-      }
+      },
+      "suggestions_title": "建议（RACI）：",
+      "suggestion_aria": "选择 {name} 作为审批人"
     },
     "history": {
       "load_error": "无法加载历史。",
@@ -1471,7 +1473,8 @@
       "approved": "版本 {number} 已批准。",
       "corrections_requested": "{actor} 请求修改版本 {number}。",
       "workflow_changed": "{actor} 更改了工作流。",
-      "approvals_reset": "版本 {number} 的审批已重置。"
+      "approvals_reset": "版本 {number} 的审批已重置。",
+      "delegated": "{actor} 将 {step} 从 {from} 委派给了 {to}。"
     },
     "toasts": {
       "approved": "已批准。",
@@ -1482,7 +1485,9 @@
       "version_failed": "文件已上传，但无法发送审批。",
       "workflow_saved": "工作流已保存。",
       "workflow_saved_reset": "工作流已保存。版本 {number} 的审批已重置。",
-      "workflow_failed": "无法保存工作流。"
+      "workflow_failed": "无法保存工作流。",
+      "delegated": "步骤已委派。",
+      "delegate_failed": "无法委派该步骤。"
     },
     "bar": {
       "progress": "v{version} · 已批准 {approved}/{total}",
@@ -1527,7 +1532,22 @@
       "not_configured": "文档存储不可用。",
       "throttled": "存储正忙。请稍后重试。",
       "upload_unsupported": "此存储不支持从浏览器上传。",
-      "upload_failed": "无法将文件发送到存储。"
+      "upload_failed": "无法将文件发送到存储。",
+      "delegate_not_allowed": "只有该步骤的审批人、验收的所有者或项目管理员可以委派它。",
+      "no_department": "审批人不属于任何部门，因此只有项目管理员可以委派此步骤。",
+      "other_department": "步骤只能委派给与其审批人同部门的人。",
+      "step_decided": "该步骤已有决定，无法再委派。",
+      "same_approver": "此人已是该步骤的审批人。"
+    },
+    "delegate": {
+      "action": "委派",
+      "action_aria": "委派步骤 {name}",
+      "title": "委派步骤",
+      "description": "将 {step} 转交给与 {approver} 同部门的人。已做出的决定仍归做出决定的人。",
+      "label": "新审批人",
+      "placeholder": "选择一个人",
+      "none": "没有人可以接手此步骤。步骤可以转交给审批人所在部门的人员；项目管理员可以选择项目中的任何人。",
+      "submit": "委派"
     }
   },
   "document_upload": {

@@ -104,7 +104,8 @@
       "approval_step_unlocked": "disponibilizou o seu passo de aprovação <value/>",
       "approval_step_approved": "aprovou o passo <value/>",
       "approval_corrections_requested": "pediu correções à versão <value/>",
-      "approval_approved": "aprovou a versão <value/>"
+      "approval_approved": "aprovou a versão <value/>",
+      "approval_delegated": "delegou-lhe o passo de aprovação <value/>"
     },
     "access_request": {
       "approved": "aprovou o seu pedido para entrar em <value/>",
