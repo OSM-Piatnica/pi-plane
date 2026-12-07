@@ -265,3 +265,41 @@ def test_a_tool_called_without_language_still_works(plane):
     plane["as_person"]("a@x.test")
     assert keys(list_items(assignee="me")) == ["OSM-1"]
     assert [row["key"] for row in call("search_work_items", query="Anny")["results"]] == ["OSM-1"]
+
+
+def test_the_note_comes_first_with_an_instruction_for_the_assistant(plane):
+    plane["as_person"]("a@x.test")
+    result = list_items(assignee="Bartek", language="en")
+    assert list(result)[:2] == ["note", "note_for_assistant"]
+    assert result["note_for_assistant"] == srv.OTHERS_NOTE_INSTRUCTION
+
+
+def test_without_a_project_every_visible_project_is_listed(plane):
+    plane["as_person"]("a@x.test")
+    result = call("list_work_items", assignee="me")
+    assert keys(result) == ["OSM-1"]
+    assert result["project"] == "OSM (Mleczarnia)"
+    assert "note" in call("list_work_items", assignee="Bartek", language="en")
+
+
+def test_without_a_project_each_project_gets_its_own_note(plane):
+    plane["as_person"]("a@x.test")
+    other = {"id": "p2", "identifier": "MKT", "name": "Marketing"}
+    projects = [PROJECT, other]
+    with mock.patch.object(srv, "_visible_projects", lambda: projects), \
+            mock.patch.object(srv, "_visible_items", lambda proj: ITEMS if proj is PROJECT else []):
+        result = call("list_work_items", assignee="Bartek", language="en")
+    assert result["project"] == "all projects"
+    # the same note everywhere is given once
+    assert result["note"] == srv.OTHERS_NOTE["en"][0]
+    # a lead of one project gets the note of each project
+    with mock.patch.object(srv, "_visible_projects", lambda: projects),             mock.patch.object(srv, "_visible_items", lambda proj: ITEMS if proj is PROJECT else []),             mock.patch.dict(other, {"project_lead": A}):
+        result = call("list_work_items", assignee="Bartek", language="en")
+    assert result["note"].startswith("OSM (Mleczarnia): I don't have access")
+    assert "MKT (Marketing): " in result["note"] and srv.OTHERS_NOTE["en"][1] in result["note"]
+
+
+def test_an_unknown_state_in_every_project_is_still_an_error(plane):
+    plane["as_person"]("a@x.test")
+    with pytest.raises(srv.PlaneError):
+        call("list_work_items", state="nie-ma-takiego")

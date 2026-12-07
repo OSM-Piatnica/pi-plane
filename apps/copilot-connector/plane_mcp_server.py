@@ -1257,6 +1257,49 @@ WRITE_INSTRUCTIONS = (
 )
 
 
+OTHERS_NOTE_INSTRUCTION = ("Start your answer with 'note', in the user's language. The user sees only their own work "
+                           "items (the project lead also unassigned ones), so 'items' are not all of that person's "
+                           "work items: never present them as the person's full list, and never say the person "
+                           "has no other work items.")
+
+
+def _list_in_project(proj, state, assignee, priority, updated_after, language):
+    """Zadania jednego projektu dla list_work_items: (wiersze, uwaga o cudzych zadaniach albo None)."""
+    wanted_states = _matching_states(proj, state) if state and state.strip() else None
+    wanted_priority = _priority_key(priority) if priority and priority.strip() else None
+    assignee = (assignee or "").strip()
+    unassigned = _fold(assignee) in _UNASSIGNED_WORDS
+    my_id = None
+    if assignee and _is_self(assignee, proj["id"]):
+        me = _me_in(proj["id"])
+        if me is None:
+            raise PlaneError("Nie wiem, kim jestes: filtr '" + assignee + "' dziala tylko dla zalogowanej osoby"
+                             " (logowanie Entra). Podaj imie, nazwisko albo e-mail.", language)
+        my_id = str(me["id"])
+    rows = []
+    for item in _visible_items(proj):
+        row = _summary(proj, item, labels=False)
+        if wanted_states is not None and row["state"] not in wanted_states:
+            continue
+        if wanted_priority and (row["priority"] or "none") != wanted_priority:
+            continue
+        if my_id is not None:
+            if not _is_assigned(item, my_id, proj["id"]):
+                continue
+        elif assignee:
+            if unassigned:
+                # nieprzypisane: ani osoby, ani grupy
+                if row["assignees"] or item.get("group_assignee_ids"):
+                    continue
+            elif not _words_in(assignee, *_assignee_texts(proj["id"], item)):
+                continue
+        if updated_after and (row["updated_at"] or "") < updated_after:
+            continue
+        rows.append(row)
+    note = _others_note(proj, assignee, language) if assignee and my_id is None and not unassigned else None
+    return rows, note
+
+
 def build_server(token_verifier=None, auth=None):
     mcp = MCPServer(
         name="plane",
@@ -1323,7 +1366,7 @@ def build_server(token_verifier=None, auth=None):
 
     @tool(title="List Plane work items", annotations=READ_ONLY)
     def list_work_items(
-        project: str,
+        project: str | None = None,
         state: str | None = None,
         assignee: str | None = None,
         priority: str | None = None,
@@ -1331,8 +1374,8 @@ def build_server(token_verifier=None, auth=None):
         limit: int = 50,
         language: str | None = None,
     ) -> dict:
-        """List work items of one project, newest changes first, with optional filters (any language, with or
-        without Polish characters, case-insensitive):
+        """List work items of one project (or of every project the user can see when 'project' is empty), newest
+        changes first, with optional filters (any language, with or without Polish characters, case-insensitive):
         state - the state name as Plane shows it ('In Progress', 'W trakcie', 'Do zrobienia', 'Backlog') or a
         common word ('done', 'zrobione', 'w toku');
         assignee - a name, surname or e-mail of an assigned person ('Jan Kowalski', 'kowalski');
@@ -1342,49 +1385,38 @@ def build_server(token_verifier=None, auth=None):
         updated_after - ISO date, e.g. '2026-11-01';
         language - the language the user writes in (e.g. 'pl', 'en', 'de', 'pt-BR'), for 'note'.
         If the result has 'note' (asked about another person's work items, but the user sees only their own),
-        tell the user exactly that note instead of saying that the person has no work items; when you list several
-        projects, give the note of each project (it differs where the user is the project lead).
+        start the answer with exactly that note and do not present 'items' as all of that person's work items
+        (see 'note_for_assistant'); with every project, 'note' gives the note of each project.
         An unknown state or priority returns an error with the values the project has.
         'total_matching' is the full count even when 'limit' truncates the list."""
-        proj = _resolve_project(project)
-        wanted_states = _matching_states(proj, state) if state and state.strip() else None
-        wanted_priority = _priority_key(priority) if priority and priority.strip() else None
-        assignee = (assignee or "").strip()
-        unassigned = _fold(assignee) in _UNASSIGNED_WORDS
-        my_id = None
-        if assignee and _is_self(assignee, proj["id"]):
-            me = _me_in(proj["id"])
-            if me is None:
-                raise PlaneError("Nie wiem, kim jestes: filtr '" + assignee + "' dziala tylko dla zalogowanej osoby"
-                                 " (logowanie Entra). Podaj imie, nazwisko albo e-mail.", language)
-            my_id = str(me["id"])
-        rows = []
-        for item in _visible_items(proj):
-            row = _summary(proj, item, labels=False)
-            if wanted_states is not None and row["state"] not in wanted_states:
+        if project and project.strip():
+            projects = [_resolve_project(project)]
+        else:
+            projects = _visible_projects()
+        rows, notes, refused, searched = [], [], None, 0
+        for proj in projects:
+            try:
+                found, note = _list_in_project(proj, state, assignee, priority, updated_after, language)
+            except PlaneError as error:
+                refused = error  # np. status, ktorego ten projekt nie ma: szukamy w pozostalych
                 continue
-            if wanted_priority and (row["priority"] or "none") != wanted_priority:
-                continue
-            if my_id is not None:
-                if not _is_assigned(item, my_id, proj["id"]):
-                    continue
-            elif assignee:
-                if unassigned:
-                    # nieprzypisane: ani osoby, ani grupy
-                    if row["assignees"] or item.get("group_assignee_ids"):
-                        continue
-                elif not _words_in(assignee, *_assignee_texts(proj["id"], item)):
-                    continue
-            if updated_after and (row["updated_at"] or "") < updated_after:
-                continue
-            rows.append(row)
+            searched += 1
+            rows += found
+            if note:
+                notes.append((_label(proj), note))
+        if refused is not None and not searched:
+            raise refused
         rows.sort(key=lambda r: r["updated_at"] or "", reverse=True)
         shown = rows[:_clamp(limit, 1, 200)]
-        result = {"project": _label(proj), "total_matching": len(rows), "items": shown, "labels": _legend(shown)}
-        if assignee and my_id is None and not unassigned:
-            note = _others_note(proj, assignee, language)
-            if note:
-                result["note"] = note
+        result = {}
+        if notes:
+            # na poczatku i z poleceniem: slabsze modele pomijaly 'note' na koncu i podawaly liste jako
+            # wszystkie zadania tej osoby
+            same = len({note for _, note in notes}) == 1
+            result["note"] = notes[0][1] if same else " ".join(label + ": " + note for label, note in notes)
+            result["note_for_assistant"] = OTHERS_NOTE_INSTRUCTION
+        result.update({"project": _label(projects[0]) if len(projects) == 1 else "all projects",
+                       "total_matching": len(rows), "items": shown, "labels": _legend(shown)})
         return result
 
     @tool(title="Get Plane work item", annotations=READ_ONLY)
