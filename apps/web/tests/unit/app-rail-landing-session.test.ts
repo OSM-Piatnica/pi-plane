@@ -143,6 +143,13 @@ describe("the landing of one entry, render by render", () => {
   });
 });
 
+// A browser's setTimeout/clearTimeout throw "Illegal invocation" unless `this` is the window
+const guard = <T extends (...args: never[]) => unknown>(fn: T) =>
+  function (this: unknown, ...args: Parameters<T>) {
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    return fn(...args);
+  };
+
 describe("startAppRailLandingFallback", () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -159,6 +166,21 @@ describe("startAppRailLandingFallback", () => {
     vi.advanceTimersByTime(1);
     expect(session.state.settledKey).toBe("u1:acme");
     expect(viewOf({ session: session.state, resolve: () => PENDING }).isHidden).toBe(false);
+  });
+
+  it("calls the global timers without taking them as methods of another object", () => {
+    const set = vi.fn(() => 7 as unknown as ReturnType<typeof setTimeout>);
+    const clear = vi.fn();
+    vi.stubGlobal("setTimeout", guard(set));
+    vi.stubGlobal("clearTimeout", guard(clear));
+    try {
+      const stop = startAppRailLandingFallback(() => {});
+      expect(set).toHaveBeenCalledWith(expect.any(Function), APP_RAIL_LANDING_TIMEOUT_MS);
+      stop();
+      expect(clear).toHaveBeenCalledWith(7);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("is cancelled by its cleanup", () => {

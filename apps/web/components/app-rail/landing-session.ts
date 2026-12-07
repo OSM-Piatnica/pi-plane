@@ -100,7 +100,11 @@ export const getAppRailLandingView = ({
 /** Starts the fallback that opens the root after the timeout; returns the cleanup */
 export const startAppRailLandingFallback = (
   onTimeout: () => void,
-  timers: { set: typeof setTimeout; clear: typeof clearTimeout } = { set: setTimeout, clear: clearTimeout }
+  // Arrow wrappers: a browser's setTimeout throws "Illegal invocation" when it is called as a method of this object
+  timers: { set: typeof setTimeout; clear: typeof clearTimeout } = {
+    set: (handler, ms) => setTimeout(handler, ms),
+    clear: (id) => clearTimeout(id),
+  }
 ): (() => void) => {
   const timeout = timers.set(onTimeout, APP_RAIL_LANDING_TIMEOUT_MS);
   return () => timers.clear(timeout);
