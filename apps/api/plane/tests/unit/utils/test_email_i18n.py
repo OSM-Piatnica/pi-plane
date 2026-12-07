@@ -42,7 +42,7 @@ class TestPluralCategory:
             ("fr", {0: "one", 1: "one", 2: "other"}),
             ("pl", {1: "one", 2: "few", 4: "few", 5: "many", 12: "many", 22: "few", 25: "many", 112: "many"}),
             ("ru", {1: "one", 21: "one", 2: "few", 24: "few", 5: "many", 11: "many", 12: "many", 111: "many"}),
-            ("ua", {1: "one", 3: "few", 11: "many", 101: "one"}),
+            ("uk", {1: "one", 3: "few", 11: "many", 101: "one"}),
             ("be", {1: "one", 21: "one", 2: "few", 24: "few", 5: "many", 11: "many", 12: "many", 111: "many"}),
             ("cs", {1: "one", 2: "few", 4: "few", 5: "other", 0: "other"}),
             ("sk", {1: "one", 3: "few", 6: "other"}),
@@ -76,6 +76,10 @@ class TestTranslate:
         assert normalize_language("pl-x-podlaski") == "pl"
         assert translate("pl-x-podlaski", "due_reminder.cta") == translate("pl", "due_reminder.cta")
 
+    def test_the_old_ukrainian_code_gets_the_ukrainian_emails(self):
+        assert normalize_language("ua") == "uk"
+        assert translate("ua", "due_reminder.cta") == translate("uk", "due_reminder.cta")
+
     def test_a_key_missing_in_a_language_falls_back_to_english(self, monkeypatch):
         monkeypatch.setattr(email_i18n, "_strings", lambda language: {} if language == "pl" else _load("en"))
         assert translate("pl", "due_reminder.cta") == "View my work items"
@@ -101,7 +105,7 @@ class TestLocaleFiles:
             "pl",
             "pl-x-podlaski",
         }
-        web_locales |= {"pt-BR", "pt-PT", "ro", "ru", "sk", "tr-TR", "ua", "vi-VN", "zh-CN", "zh-TW"}
+        web_locales |= {"pt-BR", "pt-PT", "ro", "ru", "sk", "tr-TR", "uk", "vi-VN", "zh-CN", "zh-TW"}
         covered = set(LOCALE_FILES) | set(email_i18n.LANGUAGE_ALIASES)
         assert web_locales <= covered
 

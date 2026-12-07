@@ -13,6 +13,7 @@ import {
   getActiveAppRailAppKey,
   getAppRailSwitchKeySequence,
   getEnabledAppRailApps,
+  getWorkspaceFeatureFlags,
   hasMultipleAppRailApps,
   validateAppRailApps,
 } from "@plane/utils";
@@ -30,9 +31,10 @@ const CONTEXT: TAppRailContext = {
   workspace: undefined,
   user: undefined,
   workspaceRole: undefined,
+  features: getWorkspaceFeatureFlags(undefined),
 };
 
-// a second app that exists only in this test: production registers Projects alone
+// an app that exists only in this test
 const fakeApp = (key: string): TAppRailApp =>
   ({
     key,
@@ -79,7 +81,7 @@ describe("APP_RAIL_APPS", () => {
     expect(getAppRailApp("projects")).toBe(APP_RAIL_APPS[0]);
   });
 
-  it("offers Projects alone, so the rail and the switch commands stay off", () => {
+  it("offers Projects alone while Initiatives is switched off, so the rail and the switch commands stay off", () => {
     const enabled = getEnabledAppRailApps(APP_RAIL_APPS, CONTEXT);
     expect(enabled.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects"]);
     expect(hasMultipleAppRailApps(enabled)).toBe(false);
@@ -94,6 +96,74 @@ describe("APP_RAIL_APPS", () => {
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/projects/p1/issues/", "acme")).toBe("projects");
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/notifications/", "acme")).toBeUndefined();
     expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/settings/", "acme")).toBeUndefined();
+  });
+
+  it("registers Initiatives at /:workspaceSlug/initiatives, behind its switch", () => {
+    const initiatives = getAppRailApp("initiatives");
+    expect(APP_RAIL_APPS.map((app) => app.key)).toEqual<TAppRailAppKey[]>([
+      "projects",
+      "lite",
+      "approvals",
+      "initiatives",
+      "wiki",
+    ]);
+    expect(initiatives.getHref("acme")).toBe("/acme/initiatives/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/", "acme")).toBe("initiatives");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives/abc", "acme")).toBe("initiatives");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/initiatives-old/", "acme")).toBe("projects");
+    const on = { ...CONTEXT, features: { ...CONTEXT.features, initiatives: true }, workspaceRole: 15 };
+    const enabled = getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext);
+    expect(enabled.map((app) => app.key)).toEqual<TAppRailAppKey[]>(["projects", "initiatives"]);
+    expect(buildAppRailSwitchCommands(enabled).map((command) => command.keySequence)).toEqual(["g1", "g2"]);
+  });
+
+  it("registers the wiki at /:workspaceSlug/wiki, behind its switch, for admins and members", () => {
+    const wiki = getAppRailApp("wiki");
+    expect(wiki.getHref("acme")).toBe("/acme/wiki/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki/", "acme")).toBe("wiki");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki/abc", "acme")).toBe("wiki");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/wiki-old/", "acme")).toBe("projects");
+    const on = { ...CONTEXT, features: { ...CONTEXT.features, wiki: true } };
+    expect(wiki.isEnabled({ ...on, workspaceRole: 5 })).toBe(false);
+    expect(wiki.isEnabled({ ...on, workspaceRole: 15 })).toBe(true);
+    expect(wiki.isEnabled({ ...on, workspaceRole: undefined })).toBe(false);
+    expect(wiki.isEnabled({ ...CONTEXT, workspaceRole: 20 })).toBe(false);
+  });
+
+  it("registers My tasks (Lite) at /:workspaceSlug/my-tasks, behind its switch, for every role", () => {
+    const lite = getAppRailApp("lite");
+    expect(lite.getHref("acme")).toBe("/acme/my-tasks/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks/", "acme")).toBe("lite");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks/board", "acme")).toBe("lite");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/my-tasks-old/", "acme")).toBe("projects");
+    for (const workspaceRole of [5, 15, 20]) {
+      const on = { ...CONTEXT, features: { ...CONTEXT.features, lite: true }, workspaceRole };
+      expect(getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext).map((app) => app.key)).toEqual<
+        TAppRailAppKey[]
+      >(["projects", "lite"]);
+    }
+    const off = { ...CONTEXT, workspaceRole: 20 };
+    expect(getEnabledAppRailApps(APP_RAIL_APPS, off as TAppRailContext).map((app) => app.key)).toEqual<
+      TAppRailAppKey[]
+    >(["projects"]);
+  });
+
+  it("registers Approvals at /:workspaceSlug/approvals, behind its switch, for every role", () => {
+    const approvals = getAppRailApp("approvals");
+    expect(approvals.getHref("acme")).toBe("/acme/approvals/");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals/", "acme")).toBe("approvals");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals/p1/i1", "acme")).toBe("approvals");
+    expect(getActiveAppRailAppKey(APP_RAIL_APPS, "/acme/approvals-old/", "acme")).toBe("projects");
+    for (const workspaceRole of [5, 15, 20]) {
+      const on = { ...CONTEXT, features: { ...CONTEXT.features, approvals: true }, workspaceRole };
+      expect(getEnabledAppRailApps(APP_RAIL_APPS, on as TAppRailContext).map((app) => app.key)).toEqual<
+        TAppRailAppKey[]
+      >(["projects", "approvals"]);
+    }
+    const off = { ...CONTEXT, workspaceRole: 20 };
+    expect(getEnabledAppRailApps(APP_RAIL_APPS, off as TAppRailContext).map((app) => app.key)).toEqual<
+      TAppRailAppKey[]
+    >(["projects"]);
   });
 
   it("uses labels that exist in the English locale", () => {

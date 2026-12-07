@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "Aplikasi default",
+      "default_app_description": "Aplikasi yang terbuka saat Anda masuk ke ruang kerja ini.",
+      "heading": "Aplikasi",
+      "last_used_app": "Aplikasi yang terakhir digunakan",
+      "workspace_default": "Default ruang kerja: {app}"
+    },
     "switch_to": {
-      "projects": "Beralih ke Proyek"
+      "projects": "Beralih ke Proyek",
+      "initiatives": "Beralih ke Inisiatif",
+      "lite": "Beralih ke Tugas saya",
+      "wiki": "Beralih ke Wiki",
+      "approvals": "Beralih ke Akseptasi"
+    },
+    "apps": {
+      "initiatives": "Inisiatif",
+      "lite": "Tugas saya",
+      "wiki": "Wiki",
+      "approvals": "Akseptasi"
+    },
+    "open_projects": "Buka Proyek",
+    "hint": {
+      "title": "Aplikasi Anda ada di sebelah kiri",
+      "description": "Bilah di sebelah kiri berpindah antar aplikasi ruang kerja ini: {apps}. Tekan G, lalu angka, untuk melompat ke salah satunya.",
+      "dismiss": "Mengerti"
     }
   },
   "approve": "Setujui",
+  "baseline": {
+    "active": "aktif",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Bandingkan dengan baseline ini",
+    "delete_confirm": "Hapus baseline \"{name}\"? Tindakan ini tidak dapat dibatalkan.",
+    "delete_error": "Tidak dapat menghapus baseline.",
+    "delete_title": "Hapus baseline",
+    "deleted": "Baseline dihapus.",
+    "end_variance_tooltip": "Akhir rencana: {variance}.",
+    "label": "Baseline",
+    "limit_reached": "Satu proyek menyimpan paling banyak {count} baseline. Hapus satu terlebih dahulu.",
+    "load_error": "Tidak dapat memuat baseline.",
+    "none": "Belum ada baseline yang disimpan",
+    "on_plan": "sesuai rencana",
+    "rename": "Ganti nama",
+    "rename_title": "Ganti nama baseline",
+    "save": "Simpan baseline",
+    "save_description": "Menyimpan tanggal saat ini dari item kerja proyek sebagai baseline baru dan menjadikannya aktif.",
+    "save_error": "Tidak dapat menyimpan baseline.",
+    "saved": "Baseline disimpan.",
+    "saved_baselines": "Baseline tersimpan",
+    "saved_deadline": "Tenggat dalam {name}: {date}",
+    "set_active": "Jadikan aktif",
+    "show": "Tampilkan baseline",
+    "tooltip": "Menampilkan rencana tersimpan sebagai jejak abu-abu di bawah setiap batang, dengan selisih dalam hari kerja.",
+    "update_error": "Tidak dapat mengubah baseline.",
+    "variance_days": "{days} h"
+  },
   "duration": "Durasi",
   "duration_days": "{count, plural, other {# hari}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Pindahkan",
         "content": "Perubahan ini akan melanggar dependensi. Item kerja berikut dapat dipindahkan ke waktu yang lebih lambat dengan durasi tetap, agar semua dependensi tetap terpenuhi:",
+        "deadline_overrun": "{issue} akan melewati tanggal jatuh temponya {count, plural, one {# hari kerja} other {# hari kerja}}.",
+        "deadline_overrun_more": "{issue} sudah melewati tanggal jatuh temponya {previous, plural, one {# hari kerja} other {# hari kerja}} dan akan melewatinya {count, plural, one {# hari kerja} other {# hari kerja}}.",
+        "save": "Simpan",
+        "sub_items_content": "Item kerja ini memiliki sub-item kerja. Sub-item tersebut dapat ikut dipindahkan sebanyak hari kerja yang sama, dengan durasi tetap.",
+        "sub_items_dependents": "Item kerja yang bergantung padanya juga ikut dipindahkan:",
+        "sub_items_title": "Pindahkan juga sub-item kerja?",
+        "sub_items_toggle": "{count, plural, one {Pindahkan juga sub-item kerja} other {Pindahkan juga # sub-item kerja}}",
         "title": "Pindahkan juga item kerja yang bergantung?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Setelah item kerja memiliki penerima tugas, hanya penerima tugasnya, pemimpin proyek, dan admin proyek yang dapat mengubahnya: kolom, status, tanggal, sub-item, relasi, tautan, lampiran, siklus dan modul, penghapusan dan pengarsipan. Semua orang tetap dapat berkomentar. Item kerja tanpa penerima tugas tetap terbuka bagi semua anggota.",
           "title": "Hanya penerima tugas, pemimpin proyek, dan admin yang dapat mengubah item kerja"
+        },
+        "reschedule_offer": {
+          "description": "Jika perubahan tanggal akan melanggar dependensi, item kerja yang bergantung ditawarkan untuk dipindahkan ke waktu yang lebih lambat alih-alih menolak perubahan. Jika dinonaktifkan, perubahan seperti itu ditolak. Juga ditawarkan untuk memindahkan sub-item kerja dari item induk yang dipindahkan; jika dinonaktifkan, sub-item tetap di tempatnya.",
+          "title": "Tawarkan pemindahan item kerja yang bergantung"
         }
       },
       "save_error": "Tidak dapat menyimpan konfigurasi workflow.",
@@ -196,6 +258,36 @@
           "title": "Duplikat"
         }
       }
+    },
+    "documents": {
+      "heading": "Dokumen",
+      "description": "Tempat dokumen baru proyek ini disimpan: default ruang kerja, pustaka lain, atau penyimpanan Pi-Plane, serta di folder mana.",
+      "not_configured": "SharePoint belum disiapkan di instansi ini, sehingga dokumen proyek ini disimpan di penyimpanan Pi-Plane. Admin instansi menyiapkannya di God Mode, pada Integrasi → SharePoint.",
+      "native_name": "penyimpanan Pi-Plane",
+      "store": {
+        "label": "Dokumen baru masuk ke",
+        "workspace": "Default ruang kerja ({name})",
+        "sharepoint": "Pustaka ruang kerja",
+        "native": "Penyimpanan Pi-Plane"
+      },
+      "no_libraries": "Ruang kerja belum memiliki pustaka dokumen. Admin ruang kerja menambahkannya di pengaturan ruang kerja, pada Pustaka dokumen.",
+      "library": "Pustaka",
+      "folder": "Folder proyek",
+      "folder_hint": "Di dalam folder akar pustaka; kosong berarti {identifier}. Dokumen baru masuk ke {path}, dan dokumen item kerja ke folder di dalamnya yang dinamai sesuai item kerja tersebut.",
+      "existing_stay": "Dokumen yang sudah disimpan tidak dipindahkan.",
+      "saved": "Tersimpan.",
+      "current": {
+        "label": "Dokumen baru masuk ke",
+        "sharepoint": "SharePoint, pustaka {library}, folder {folder}",
+        "native": {
+          "chosen": "Penyimpanan Pi-Plane, sesuai pilihan untuk proyek ini.",
+          "no_library": "Penyimpanan Pi-Plane: ruang kerja tidak memiliki pustaka dokumen default.",
+          "sharepoint_off": "Penyimpanan Pi-Plane: SharePoint belum disiapkan di instansi ini."
+        }
+      },
+      "open_folder": "Buka folder di SharePoint",
+      "open_root_folder": "Buka folder pustaka di SharePoint",
+      "folder_not_yet": "Folder proyek dibuat bersama dokumen pertamanya."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Tolak",
+  "schedule_analysis": {
+    "critical_bar": "Di jalur kritis: keterlambatan menggeser akhir proyek",
+    "critical_path": "Jalur kritis",
+    "critical_path_tooltip": "Menyoroti item kerja yang keterlambatannya menggeser akhir proyek.",
+    "cycles": "Beberapa item kerja saling bergantung secara melingkar; relasi tersebut diabaikan.",
+    "filter_ignored": "Filter Jalur kritis diabaikan: terlalu banyak item kerja bertanggal untuk menentukan jalur kritis.",
+    "float": "Kelonggaran",
+    "float_critical": "Tidak ada (jalur kritis)",
+    "float_days": "{count, plural, one {# hari kerja} other {# hari kerja}}",
+    "float_help": "Jumlah hari kerja item kerja ini dapat mundur tanpa menggeser akhir proyek",
+    "inverted": "Beberapa item kerja selesai sebelum dimulai; item tersebut diabaikan.",
+    "load_error": "Tidak dapat memuat jalur kritis.",
+    "needed_by": "Dibutuhkan paling lambat",
+    "needed_by_help": "Tanggal selesai paling lambat agar item kerja yang bergantung pada item ini tetap memenuhi tanggal jatuh temponya",
+    "truncated": "Hanya item kerja bertanggal yang pertama yang dianalisis (batas: {count}). Tidak ada yang disorot."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "Anda belum memiliki catatan impor saat ini. Setelah Anda mengimpor file ke dalam proyek, semua catatan akan muncul di sini.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Memuat tipe…",
+    "milestone_after_due": "Setelah tanggal jatuh tempo",
     "property_values_save_failed": "Item kerja berhasil dibuat, tetapi properti tambahan tidak dapat disimpan. Isi properti tersebut dari detail item kerja.",
-    "select_placeholder": "Tipe"
+    "select_placeholder": "Tipe",
+    "system_managed": {
+      "change_refused": "Tipe item kerja ini dikelola oleh sistem. Item kerja tidak dapat dialihkan ke tipe ini atau dari tipe ini ke tipe lain.",
+      "tooltip": "Tipe ini ditetapkan oleh sistem. Tidak dapat diubah.",
+      "state_refused": "Akseptasi memindahkan status item kerja ini. Status tidak dapat diubah secara manual.",
+      "review_refused": "Item kerja tinjauan dibuat sebagai langkah akseptasi. Item ini tidak dapat dibuat secara manual."
+    }
+  },
+  "workspace_features": {
+    "description": "Aktifkan atau nonaktifkan bagian Pi-Plane untuk semua orang di ruang kerja ini.",
+    "items": {
+      "initiatives": {
+        "title": "Inisiatif",
+        "description": "Tujuan dan inisiatif lintas proyek, dengan kemajuan dan pembaruan status."
+      },
+      "raci": {
+        "description": "Departemen mendapat peran pada item kerja (penanggung jawab, penyetuju, dikonsultasikan, diinformasikan). Setiap proyek mengaktifkannya di fiturnya.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Tugas saya",
+        "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Halaman milik ruang kerja, dengan susunan bertingkat, di samping halaman proyek yang Anda ikuti."
+      },
+      "approvals": {
+        "title": "Akseptasi",
+        "description": "Aplikasi dengan semua akseptasi di satu tempat: kartu, daftar, dan papan per tahap, serta halaman layar penuh untuk meninjau berkas."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Aktifkan",
+        "add": "Tambah departemen",
+        "code": "Kode",
+        "code_hint": "Label singkat, misalnya RM.",
+        "color": "Warna",
+        "created": "Departemen ditambahkan.",
+        "deactivate": "Nonaktifkan",
+        "delete_content": "Orang-orang dalam departemen ini tetap berada di ruang kerja dan tidak memiliki departemen. Item kerja yang ditugaskan ke departemen kehilangan penugasan tersebut. Tindakan ini tidak dapat dibatalkan.",
+        "deleted": "Departemen dihapus.",
+        "department": "Departemen",
+        "description": "Departemen di organisasi Anda. Setiap orang memiliki satu departemen di ruang kerja. Departemen juga merupakan grup, sehingga memiliki anggota dan item kerja dapat ditugaskan kepadanya.",
+        "edit": "Ubah departemen",
+        "empty": "Belum ada departemen.",
+        "import": "Impor daftar",
+        "import_done": "Departemen yang ditambahkan: {count}.",
+        "import_hint": "Tempelkan satu departemen per baris dalam format KODE;Nama. Departemen yang sudah ada dilewati.",
+        "import_invalid_lines": "Baris yang tidak dapat digunakan: {lines}",
+        "import_summary": "Akan ditambahkan: {create}. Sudah ada: {existing}.",
+        "import_title": "Impor departemen",
+        "inactive": "Nonaktif",
+        "move_down": "Pindahkan ke bawah",
+        "move_up": "Pindahkan ke atas",
+        "no_color": "Tanpa warna",
+        "title": "Departemen",
+        "updated": "Departemen disimpan."
+      },
       "exports": {
         "all_projects": "Semua proyek",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Label",
             "modules": "Modul",
             "parents": "Item kerja induk",
+            "raci": "Peran RACI",
             "relations": "Relasi antar item kerja",
             "select_all": "Pilih semua",
             "subscribers": "Pelanggan"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "Opsional",
             "properties_empty": "Tidak ada properti kustom untuk tipe ini.",
+            "system_type_name": "Ini adalah nama tipe yang dikelola oleh sistem. Entri ini tidak akan disimpan bersama template.",
             "task": {
               "description": "Tipe item kerja standar untuk tugas sehari-hari.",
               "title": "Tugas"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "Tambah tipe",
+        "catalogue": {
+          "add_selected": "Tambah yang dipilih",
+          "button": "Tambah dari katalog",
+          "in_workspace": "Sudah ada di ruang kerja",
+          "intro": "Tipe siap pakai dengan ikon, templat deskripsi, dan properti yang disarankan. Tipe yang sudah dimiliki ruang kerja tidak ditambahkan lagi; ada satu tipe Tonggak per ruang kerja.",
+          "no_properties": "Tidak ada properti yang disarankan",
+          "properties": "Properti: {properties}",
+          "title": "Tambah dari katalog",
+          "toasts": {
+            "add_failed": {
+              "message": "Silakan coba lagi.",
+              "title": "Tidak dapat menambahkan tipe"
+            },
+            "added": {
+              "message": "Tipe yang dipilih telah ditambahkan ke ruang kerja.",
+              "title": "Tipe ditambahkan"
+            }
+          }
+        },
         "delete_confirm": "Hapus tipe item kerja ini? Item kerja yang sudah ada akan tetap mempertahankan datanya.",
         "description": "Tentukan tipe item kerja dengan identitas, properti kustom, dan cakupan proyek masing-masing. Aktifkan atau nonaktifkan tipe tanpa memengaruhi item yang sudah ada.",
         "edit_type": "Edit tipe",
         "epic_badge": "Epik",
         "form": {
           "description_label": "Deskripsi",
+          "description_template_hint": "Dimasukkan ke deskripsi item kerja baru dengan tipe ini selama deskripsinya kosong.",
+          "description_template_label": "Templat deskripsi",
+          "description_template_placeholder": "Judul dan daftar yang mengawali setiap item kerja dengan tipe ini",
           "is_active": "Aktif",
           "is_epic": "Tipe epik",
           "modal_intro": "Beri nama tipe, pilih ikon, dan lampirkan hanya properti yang dibutuhkan oleh jenis pekerjaan ini. Tetapkan ke proyek tempat tipe ini harus tersedia.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Persetujuan",
+          "milestone": "Tonggak",
+          "review": "Tinjauan"
+        },
+        "system_type_hint": "Sistem menggunakan tipe ini. Nama, ikon, deskripsi, dan propertinya dapat diubah, tetapi tipe ini tidak dapat dihapus, dinonaktifkan, atau ditetapkan ke proyek di sini.",
         "table": {
           "name": "Tipe",
           "no_projects": "Belum ditetapkan",
@@ -629,7 +826,932 @@
             "title": "Tipe disimpan"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Pustaka dokumen",
+        "description": "Tempat dokumen ruang kerja ini disimpan: pustaka dokumen SharePoint atau penyimpanan Pi-Plane. Dokumen baru masuk ke lokasi default, kecuali proyek memilih yang lain.",
+        "add": "Tambahkan pustaka",
+        "added": "Pustaka ditambahkan.",
+        "edit": "Edit pustaka",
+        "updated": "Pustaka diperbarui.",
+        "remove": "Hapus",
+        "removing": "Menghapus",
+        "removed": "Pustaka dihapus.",
+        "remove_title": "Hapus {name}?",
+        "remove_content": "Dokumen yang sudah ada di pustaka ini tetap di sana dan masih dapat dibuka. Proyek yang memilihnya kembali ke default ruang kerja. Tidak ada yang dihapus di SharePoint.",
+        "default": "Default",
+        "make_default": "Jadikan default",
+        "default_inactive": "Pustaka default tidak digunakan selama SharePoint belum disiapkan: dokumen baru masuk ke penyimpanan Pi-Plane.",
+        "open_in_sharepoint": "Buka di SharePoint",
+        "root_folder_value": "Folder akar: {folder}",
+        "usage": "{documents, plural, one {# dokumen} other {# dokumen}}, dipilih oleh {projects, plural, one {# proyek} other {# proyek}}",
+        "not_configured_title": "SharePoint belum disiapkan",
+        "native": {
+          "name": "Penyimpanan Pi-Plane",
+          "description": "Penyimpanan file milik Pi-Plane sendiri. Selalu tersedia; digunakan saat SharePoint belum disiapkan atau tidak ada pustaka yang menjadi default."
+        },
+        "site_url": "Alamat situs SharePoint",
+        "site_url_hint": "Alamat halaman beranda situs, misalnya https://contoso.sharepoint.com/sites/Projects. Administrator SharePoint harus terlebih dahulu memberi Pi-Plane akses ke situs tersebut.",
+        "look_up": "Cari",
+        "no_drives": "Situs {site} tidak memiliki pustaka dokumen yang dapat dilihat Pi-Plane.",
+        "pick_drive": "Pustaka dokumen {site}",
+        "already_added": "Sudah ditambahkan dengan folder akar: {folders}",
+        "name": "Nama",
+        "root_folder": "Folder akar",
+        "root_folder_hint": "Folder di dalam pustaka, misalnya Pi-Plane/Proyek. Biarkan kosong untuk menggunakan akar pustaka. Folder yang belum ada dibuat bersama dokumen pertama.",
+        "root_folder_change_hint": "Dokumen baru masuk ke folder baru. Dokumen yang sudah disimpan tetap di tempatnya.",
+        "make_default_on_add": "Jadikan pustaka default",
+        "errors": {
+          "not_configured": "Admin instansi menyiapkan dan mengaktifkan SharePoint di God Mode, pada Integrasi → SharePoint. Sampai saat itu, dokumen disimpan di penyimpanan Pi-Plane.",
+          "invalid_site_url": "Tempelkan alamat situs SharePoint Online, misalnya https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane tidak memiliki akses ke situs ini. Administrator SharePoint harus memberi aplikasi akses ke situs ini.",
+          "site_not_found": "Tidak ada situs di alamat ini. Periksa alamat situs.",
+          "library_not_found": "Situs tidak memiliki pustaka dokumen tersebut.",
+          "library_exists": "Folder ini dari pustaka ini sudah ditambahkan.",
+          "invalid_folder": "Nama folder tidak boleh berisi \" * : < > ? \\ | # % atau diakhiri dengan titik.",
+          "throttled": "Microsoft sedang membatasi permintaan. Coba lagi nanti.",
+          "timeout": "Microsoft tidak dapat dihubungi tepat waktu. Coba lagi nanti."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Inisiatif",
+    "all": "Semua inisiatif",
+    "without_goal": "Tanpa tujuan",
+    "no_goal": "Tidak ada tujuan",
+    "no_goals_yet": "Belum ada tujuan",
+    "no_lead": "Tidak ada pemimpin",
+    "new_goal": "Tujuan baru",
+    "new_initiative": "Inisiatif baru",
+    "create_goal": "Buat tujuan",
+    "create_initiative": "Buat inisiatif",
+    "expand_goal": "Bentangkan {name}",
+    "collapse_goal": "Ciutkan {name}",
+    "properties": "Properti",
+    "show_properties": "Tampilkan properti",
+    "hide_properties": "Sembunyikan properti",
+    "description_placeholder": "Untuk apa ini, dan bagaimana Anda tahu bahwa ini sudah selesai?",
+    "kind": {
+      "goal": "Tujuan",
+      "initiative": "Inisiatif"
+    },
+    "status": {
+      "planned": "Direncanakan",
+      "active": "Aktif",
+      "paused": "Dijeda",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "health": {
+      "on_track": "Sesuai jalur",
+      "at_risk": "Dalam risiko",
+      "off_track": "Menyimpang",
+      "none": "Belum ada pembaruan",
+      "pick": "Kondisi"
+    },
+    "fields": {
+      "name": "Nama",
+      "status": "Status",
+      "health": "Kondisi",
+      "lead": "Pemimpin",
+      "dates": "Tanggal",
+      "goal": "Tujuan",
+      "created_by": "Dibuat oleh"
+    },
+    "form": {
+      "placeholder": "Nama inisiatif",
+      "goal_placeholder": "Nama tujuan",
+      "name_required": "Nama wajib diisi."
+    },
+    "empty": {
+      "title": "Belum ada inisiatif",
+      "description": "Kelompokkan pekerjaan lintas proyek ke dalam inisiatif, dan inisiatif ke dalam tujuan, untuk memantau kemajuannya di satu tempat.",
+      "sidebar": "Tujuan dan inisiatif yang Anda buat akan muncul di sini."
+    },
+    "not_found": {
+      "title": "Inisiatif tidak ditemukan",
+      "description": "Inisiatif ini mungkin telah dihapus, atau alamatnya salah."
+    },
+    "progress": {
+      "projects": "Item kerja di proyek yang ditautkan",
+      "epics": "Item kerja dari Epik yang ditautkan",
+      "done_of_total": "{done} dari {total} selesai",
+      "tooltip": "{percentage}% item kerja selesai",
+      "partial_tooltip": "{percentage}% item kerja yang dapat Anda lihat selesai",
+      "projects_empty": "Belum ada item kerja di proyek yang ditautkan.",
+      "epics_empty": "Belum ada item kerja turunan di Epik yang ditautkan.",
+      "hidden_projects": "{count, plural, one {# proyek yang ditautkan tidak dapat Anda lihat dan tidak dihitung.} other {# proyek yang ditautkan tidak dapat Anda lihat dan tidak dihitung.}}",
+      "hidden_epics": "{count, plural, one {# Epik yang ditautkan tidak dapat Anda lihat dan tidak dihitung.} other {# Epik yang ditautkan tidak dapat Anda lihat dan tidak dihitung.}}",
+      "hidden_children": "Beberapa item kerja turunan berada di proyek yang tidak dapat Anda lihat dan tidak dihitung.",
+      "explained": "Kedua angka dihitung terpisah: jika tidak, Epik di dalam proyek yang ditautkan akan terhitung dua kali."
+    },
+    "children": {
+      "title": "Inisiatif",
+      "empty": "Belum ada inisiatif yang mendukung tujuan ini."
+    },
+    "projects": {
+      "title": "Proyek",
+      "add": "Tambahkan proyek",
+      "empty": "Belum ada proyek yang ditautkan.",
+      "of_goal": "Proyek dari inisiatif-inisiatif tujuan ini. Tautkan proyek pada sebuah inisiatif.",
+      "remove": "Lepaskan tautan {name}",
+      "unknown": "Proyek",
+      "archived": "Diarsipkan"
+    },
+    "epics": {
+      "title": "Epik",
+      "add": "Tambahkan Epik",
+      "search": "Cari Epik berdasarkan nama atau ID",
+      "none_to_add": "Tidak ada Epik untuk ditambahkan",
+      "empty": "Belum ada Epik yang ditautkan.",
+      "of_goal": "Epik dari inisiatif-inisiatif tujuan ini. Tautkan Epik pada sebuah inisiatif.",
+      "remove": "Lepaskan tautan {name}",
+      "progress_of": "Kemajuan {name}"
+    },
+    "updates": {
+      "title": "Pembaruan status",
+      "text": "Pembaruan",
+      "placeholder": "Bagaimana perkembangannya?",
+      "post": "Kirim pembaruan",
+      "posted": "Pembaruan telah dikirim.",
+      "empty": "Belum ada pembaruan status."
+    },
+    "delete": {
+      "action": "Hapus",
+      "goal_title": "Hapus tujuan",
+      "initiative_title": "Hapus inisiatif",
+      "goal_description": "Hapus tujuan {name}? Inisiatifnya tetap ada, tanpa tujuan.",
+      "initiative_description": "Hapus inisiatif {name}? Tautannya ke proyek dan Epik serta pembaruan statusnya akan dihapus; proyek dan Epik itu sendiri tetap ada."
+    },
+    "toast": {
+      "goal_created": "Tujuan telah dibuat.",
+      "initiative_created": "Inisiatif telah dibuat.",
+      "goal_deleted": "Tujuan telah dihapus.",
+      "initiative_deleted": "Inisiatif telah dihapus.",
+      "error": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "project_list": {
+      "no_initiative": "Tanpa inisiatif",
+      "of_project": "Inisiatif proyek ini"
+    },
+    "roadmap": {
+      "title": "Peta jalan",
+      "chart_title": "Tujuan, inisiatif, dan proyek",
+      "hidden_projects": "{count, plural, one {# proyek yang tidak dapat Anda lihat} other {# proyek yang tidak dapat Anda lihat}}",
+      "projects_span": "Proyek: {start} – {end}",
+      "projects_start_early": "Proyek dimulai sebelum inisiatif ini",
+      "projects_end_late": "Proyek berakhir setelah inisiatif ini",
+      "initiatives_span": "Inisiatif: {start} – {end}",
+      "initiatives_start_early": "Inisiatif dimulai sebelum tujuan ini",
+      "initiatives_end_late": "Inisiatif berakhir setelah tujuan ini",
+      "rolled_up_bar": "Sebagian tanggal diambil dari baris di bawah",
+      "expand": "Bentangkan {name}",
+      "collapse": "Ciutkan {name}"
+    },
+    "metric": {
+      "title": "Metrik target",
+      "add": "Tambahkan metrik target",
+      "edit": "Ubah",
+      "remove": "Hapus metrik",
+      "name": "Nama metrik",
+      "name_placeholder": "Contoh: pendapatan dari kemasan baru",
+      "unit": "Satuan",
+      "start": "Nilai awal",
+      "target": "Nilai target",
+      "current": "Nilai saat ini",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "invalid_number": "Masukkan angka saja. Titik atau koma menandai desimal.",
+      "name_required": "Metrik yang memiliki nilai harus memiliki nama.",
+      "no_figure": "Masukkan nilai awal, target, dan saat ini untuk melihat kemajuan.",
+      "reached": "Target tercapai",
+      "goes_down": "Target berada di bawah nilai awal: nilai harus turun.",
+      "percent": "{percentage}% menuju target",
+      "range": "Dari {start} ke {target}",
+      "empty": "Belum ada metrik target. Tambahkan untuk memantau angka seperti pendapatan di samping kemajuan pekerjaan.",
+      "list_tooltip": "{name}: {percentage}% menuju target",
+      "update_value": "Nilai baru {name}"
+    },
+    "roadmap_empty": {
+      "title": "Belum ada apa pun di peta jalan",
+      "description": "Peta jalan menampilkan sasaran dan inisiatif pada lini masa. Buat satu dengan tanggal untuk melihatnya di sini."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "mengubah peran <department/> dari <old_role/> menjadi <new_role/>.",
+      "removed": "mencabut peran <old_role/> dari <department/>.",
+      "set": "memberi <department/> peran <new_role/>."
+    },
+    "color_by_department": "Departemen penanggung jawab",
+    "feature": {
+      "description": "Peran departemen pada item kerja: penanggung jawab, penyetuju, dikonsultasikan, diinformasikan.",
+      "title": "RACI"
+    },
+    "my_department": "Departemen saya",
+    "departments_load_failed": "Departemen tidak dapat dimuat.",
+    "no_departments": "Ruang kerja belum memiliki departemen.",
+    "none": "Tidak ada",
+    "properties": {
+      "any": "Departemen (peran apa pun)",
+      "responsible": "Penanggung jawab",
+      "approver": "Penyetuju",
+      "consulted": "Dikonsultasikan",
+      "informed": "Diinformasikan"
+    },
+    "role_of": "Peran {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Penanggung jawab"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Penyetuju"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Dikonsultasikan"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Diinformasikan"
+      }
+    },
+    "save_failed": "RACI tidak dapat disimpan.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Peristiwa",
+      "events": {
+        "new_version": "Versi draf baru atau lampiran",
+        "comment": "Komentar",
+        "approval_requested": "Persetujuan diminta",
+        "approval_decided": "Disetujui atau ditolak",
+        "completed": "Versi akhir (selesai)",
+        "state_or_due_date": "Perubahan status atau tanggal jatuh tempo"
+      },
+      "nobody_by_role": "Tidak ada departemen dengan peran ini",
+      "people": "{count, plural, one {# orang} other {# orang}}",
+      "preview_hint": "Pelanggan, penerima tugas, dan orang yang disebut tetap diberi tahu seperti sebelumnya; pembuat perubahan tidak.",
+      "preview_title": "Siapa yang akan diberi tahu",
+      "restore_defaults": "Pulihkan bawaan",
+      "settings_description": "Untuk setiap peristiwa pada item kerja, peran yang departemennya diberi tahu, selain pelanggan dan penerima tugas.",
+      "settings_hint": "Hanya anggota proyek yang diberi tahu, di proyek dengan RACI aktif. Departemen yang dinonaktifkan tidak memberi tahu siapa pun.",
+      "settings_title": "Notifikasi RACI",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Dikirim setelah penerimaan tersedia"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# peringatan RACI} other {# peringatan RACI}}",
+      "description": "Kekurangan pada peran dan dependensi item kerja yang terbuka. Tidak menghalangi penyimpanan.",
+      "kinds": {
+        "no_responsible": "Item kerja tanpa departemen penanggung jawab",
+        "milestone_without_approver": "Milestone tanpa penyetuju",
+        "no_predecessor": "Item kerja tanpa pendahulu",
+        "no_successor": "Item kerja yang tidak menjadi tumpuan apa pun",
+        "department_without_members": "Departemen yang notifikasinya tidak sampai ke siapa pun"
+      },
+      "more": "Tidak tercantum: {count}",
+      "reasons": {
+        "inactive": "Dinonaktifkan, sehingga anggotanya tidak diberi tahu",
+        "no_members": "Tidak memiliki anggota",
+        "no_project_members": "Tidak ada anggotanya yang berada di proyek ini"
+      },
+      "title": "Peringatan RACI"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "Peran RACI"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Tutup perbandingan",
+    "compare": "Bandingkan",
+    "compare_pick": "Pilih file untuk ditampilkan di samping file ini.",
+    "download": "Unduh",
+    "error": "File tidak dapat ditampilkan. Unduh file asli.",
+    "fit": "Sesuaikan",
+    "loading": "Memuat pratinjau…",
+    "next_page": "Halaman berikutnya",
+    "page_label": "Halaman {page} dari {count}",
+    "preview": "Pratinjau",
+    "previous_page": "Halaman sebelumnya",
+    "unsupported": "Jenis file ini tidak dapat dipratinjau. Unduh file asli.",
+    "viewport_label": "Pratinjau {name} yang dapat digulir",
+    "zoom_in": "Perbesar",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Sesuaikan · {scale, number, percent}",
+    "zoom_out": "Perkecil"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Menambahkan properti Langkah prosedur dan Formulir ke jenis item kerja default proyek dan menampilkan prosedur di header proyek.",
+      "needs_default_type": "Tetapkan jenis item kerja default untuk proyek agar Anda dapat mengaktifkan referensi prosedur.",
+      "title": "Referensi prosedur"
+    },
+    "form_ref": "Formulir",
+    "header": {
+      "open_document": "Buka dokumen prosedur",
+      "procedure": "Prosedur",
+      "version": "Prosedur {version}"
+    },
+    "procedure_ref": "Butir prosedur",
+    "settings": {
+      "save_error": "Tidak dapat menyimpan detail prosedur.",
+      "saved": "Detail prosedur disimpan.",
+      "url": "Tautan ke dokumen prosedur",
+      "url_invalid": "Masukkan alamat http atau https.",
+      "version": "Versi prosedur",
+      "version_placeholder": "mis. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Jelajahi",
+    "tool_pin": "Komentar di satu titik",
+    "tool_rect": "Tandai area",
+    "page_comment": "Komentar halaman",
+    "toolbar": "Alat catatan",
+    "export_xfdf": "Ekspor XFDF",
+    "export_pdf": "PDF dengan catatan",
+    "export_error": "Ekspor tidak dapat dibuat.",
+    "file_suffix": "catatan",
+    "hint_pin": "Klik suatu tempat di halaman, lalu tulis catatan.",
+    "hint_rect": "Seret di atas halaman untuk menandai area, lalu tulis catatan.",
+    "read_only": "Ini versi lama: catatannya hanya dapat dibaca.",
+    "new_remark": "Catatan baru · halaman {page}",
+    "edit_remark": "Edit catatan · halaman {page}",
+    "body_placeholder": "Jelaskan catatan…",
+    "save": "Simpan catatan",
+    "cancel": "Batal",
+    "resolve": "Tandai sebagai selesai",
+    "reopen": "Buka kembali",
+    "resolved": "selesai",
+    "reply": "Balas",
+    "reply_placeholder": "Tulis balasan…",
+    "send_reply": "Kirim balasan",
+    "edit": "Edit",
+    "edited": "diedit",
+    "delete": "Hapus",
+    "list_heading": "Catatan di halaman {page} ({count})",
+    "empty": "Tidak ada catatan di halaman ini.",
+    "kind_page": "komentar halaman",
+    "kind_pin": "titik",
+    "kind_rect": "area",
+    "marker_label": "Catatan dari {author}: {body}",
+    "save_error": "Catatan tidak dapat disimpan.",
+    "activity": {
+      "created": "menambahkan catatan di halaman {page} pada <document/> (versi {version}).",
+      "replied": "membalas catatan di halaman {page} pada <document/> (versi {version}).",
+      "edited": "mengedit catatan di halaman {page} pada <document/> (versi {version}).",
+      "resolved": "menandai catatan di halaman {page} pada <document/> (versi {version}) sebagai selesai.",
+      "reopened": "membuka kembali catatan di halaman {page} pada <document/> (versi {version}).",
+      "deleted": "menghapus catatan di halaman {page} pada <document/> (versi {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Mulai dan selesai diketahui",
+    "deadline_known": "Tenggat diketahui, mulai diperkirakan",
+    "due_date_missing": "Tetapkan tenggat: itu satu-satunya tanggal pasti dalam mode ini.",
+    "external_wait": "Menunggu pihak luar",
+    "external_wait_bar": "Menunggu satu pihak luar",
+    "external_wait_filter": "Menunggu pihak luar",
+    "external_wait_help": "Menunggu pihak di luar organisasi (pemasok, laboratorium, instansi); durasinya perkiraan",
+    "finish_unknown_help": "Mulai diketahui, selesai belum diketahui: durasinya perkiraan",
+    "help": "Tanggal mana yang pasti. Tanggal perkiraan tidak memblokir dependensi.",
+    "label": "Mode tanggal",
+    "latest_start": "Mulai paling lambat",
+    "latest_start_help": "Mulai paling lambat yang masih memenuhi tenggat item kerja ini dan item yang bergantung padanya",
+    "misses_due_date": "Langkah sebelumnya mendorong item kerja ini melewati tenggatnya",
+    "relation_warning": "{issue} dan {related} tidak memenuhi dependensinya; tidak diterapkan karena tanggal selesai adalah perkiraan.",
+    "relation_warning_title": "Disimpan dengan peringatan dependensi",
+    "start_known": "Mulai diketahui, selesai diperkirakan",
+    "start_unknown": "mulai ?",
+    "start_unknown_help": "Mulai belum diketahui: pekerjaan harus selesai sebelum tenggat",
+    "start_unknown_latest": "mulai ? · paling lambat {date}"
+  },
+  "lite": {
+    "refresh": "Muat ulang",
+    "home": {
+      "title": "Hari ini dan berikutnya",
+      "load_error": "Daftar tidak dapat dimuat. Coba lagi nanti.",
+      "truncated": "Menampilkan {shown} pertama.",
+      "empty": {
+        "title": "Belum ada apa pun untuk Anda",
+        "description": "Belum ada yang ditugaskan kepada Anda. Item kerja yang ditugaskan kepada Anda muncul di sini; yang lainnya ada di Proyek."
+      },
+      "sections": {
+        "now": {
+          "title": "Kerjakan sekarang",
+          "empty": "Tidak ada yang dapat Anda mulai sekarang."
+        },
+        "waiting_on_others": {
+          "title": "Menunggu seseorang",
+          "empty": "Tidak ada item kerja Anda yang menunggu orang lain."
+        },
+        "waiting_on_me": {
+          "title": "Seseorang menunggu saya",
+          "empty": "Tidak ada yang menunggu pekerjaan Anda."
+        },
+        "to_approve": {
+          "title": "Perlu disetujui",
+          "empty": "Tidak ada yang perlu disetujui."
+        },
+        "overdue": {
+          "title": "Terlambat",
+          "empty": "Tidak ada yang terlambat."
+        }
+      }
+    },
+    "row": {
+      "starts": "Mulai {date}",
+      "due": "Tenggat {date}",
+      "planned_finish": "Selesai terencana {date} sudah lewat",
+      "waits_for": "Menunggu",
+      "finish_waits_for": "Penyelesaian menunggu",
+      "held_up_by_mine": "Tertahan oleh item Anda",
+      "for_person": "Ditugaskan kepada {name}",
+      "hidden_links": "{count, plural, one {dan # item kerja yang tidak dapat Anda lihat} other {dan # item kerja yang tidak dapat Anda lihat}}"
+    },
+    "board": {
+      "title": "Papan",
+      "columns": {
+        "todo": "Akan dikerjakan",
+        "in_progress": "Sedang dikerjakan",
+        "done": "Selesai"
+      },
+      "empty_column": "Tidak ada apa pun",
+      "show_more": "Tampilkan {count} lagi",
+      "show_fewer": "Tampilkan lebih sedikit",
+      "done_hint": "{count, plural, one {Selesai dalam # hari terakhir} other {Selesai dalam # hari terakhir}}",
+      "truncated": "Menampilkan {shown} item kerja pertama.",
+      "move_to": "Pindahkan ke {column}",
+      "no_state": "Proyek ini tidak memiliki status untuk \"{column}\".",
+      "move_error": "Item kerja tidak dapat dipindahkan.",
+      "empty": {
+        "title": "Papan Anda kosong",
+        "description": "Papan mengelompokkan item kerja yang ditugaskan kepada Anda ke dalam Akan dikerjakan, Sedang dikerjakan, dan Selesai. Temukan pekerjaan untuk diambil di Proyek."
+      }
+    },
+    "quick_add": {
+      "title": "Tambah cepat",
+      "name": "Nama",
+      "name_placeholder": "Item kerja baru",
+      "project": "Proyek",
+      "due_date": "Tenggat",
+      "after": "Setelah tugas",
+      "after_none": "Tanpa tugas sebelumnya",
+      "submit": "Tambah",
+      "created": "Item kerja ditambahkan.",
+      "relation_failed": "Item kerja ditambahkan, tetapi tidak dapat diatur setelah tugas yang dipilih.",
+      "error": "Item kerja tidak dapat ditambahkan.",
+      "no_projects": "Anda tidak memiliki proyek tempat Anda dapat menambahkan item kerja."
+    },
+    "calendar": {
+      "title": "Dua minggu ke depan",
+      "day_label": "{date}: {count, plural, one {# item kerja jatuh tempo} other {# item kerja jatuh tempo}}"
+    },
+    "detail": {
+      "open_in_projects": "Buka di Proyek",
+      "unavailable_title": "Item kerja ini tidak tersedia",
+      "unavailable_description": "Item ini tidak ada, atau Anda tidak boleh melihatnya.",
+      "assign_to_me": "Tugaskan ke saya",
+      "checklist_progress": "{done} dari {total} selesai",
+      "approval_note": "Item kerja ini adalah penerimaan. Versi, langkah, dan riwayatnya ada di aplikasi Proyek.",
+      "review": {
+        "title": "Keputusan tinjauan",
+        "status": {
+          "locked": "Menunggu langkah sebelumnya",
+          "paused": "Dijeda: perbaikan diminta",
+          "available": "Siap untuk diputuskan",
+          "approved": "Disetujui"
+        },
+        "approver": "Penyetuju: {name}",
+        "acceptance": "Bagian dari penerimaan",
+        "decided": "Disetujui oleh {name} pada {date}",
+        "request_corrections": "Minta perbaikan",
+        "comment_label": "Apa yang perlu diperbaiki? (wajib)",
+        "approved_toast": "Disetujui.",
+        "corrections_toast": "Perbaikan diminta.",
+        "error": "Keputusan tidak dapat disimpan.",
+        "load_error": "Penerimaan tidak dapat dimuat."
+      },
+      "back": "Kembali ke Tugas saya"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "Aplikasi yang terbuka saat orang masuk ke ruang kerja dan belum memilih aplikasi default sendiri.",
+    "none": "Tanpa default",
+    "roles": {
+      "admin": "Admin",
+      "guest": "Tamu",
+      "member": "Anggota"
+    },
+    "title": "Aplikasi default per peran"
+  },
+  "approval": {
+    "title": "Akseptasi",
+    "configure_workflow": "Atur alur kerja",
+    "tabs": {
+      "approval": "Persetujuan"
+    },
+    "add_version": "Tambah versi",
+    "choose_approval": "Pilih persetujuan",
+    "request_corrections": "Minta perbaikan",
+    "versions": "Versi",
+    "steps": "Langkah persetujuan",
+    "steps_of_version": "Langkah persetujuan versi {number}",
+    "older_version_note": "Versi lama: langkah dan keputusannya dipertahankan apa adanya dan tidak dapat diubah. Persetujuan berlaku untuk versi terbaru.",
+    "all_steps_required": "Semua langkah wajib, termasuk yang selalu tersedia.",
+    "load_error": "Akseptasi tidak dapat dimuat.",
+    "state_managed": "Akseptasi memindahkan status item kerja ini.",
+    "approved_count": "{approved} / {total} disetujui",
+    "version_number": "Versi {number}",
+    "show_steps": "Tampilkan langkah",
+    "open_version": "Buka",
+    "version_state": {
+      "approved": "Disetujui",
+      "corrections": "Perbaikan diminta",
+      "in_approval": "Dalam persetujuan",
+      "older": "Versi lama",
+      "withdrawn": "Ditarik"
+    },
+    "status": {
+      "preparation": "Persiapan",
+      "in_approval": "Dalam persetujuan",
+      "corrections_requested": "Perbaikan diminta",
+      "approved": "Disetujui"
+    },
+    "banner": {
+      "preparation": "Tambahkan versi pertama berkas untuk memulai persetujuan.",
+      "corrections_requested": "Perbaikan diminta. Tambahkan versi baru untuk melanjutkan persetujuan.",
+      "approved": "Semua langkah telah menyetujui versi ini."
+    },
+    "unlock": {
+      "always": "Selalu tersedia",
+      "sequential": "Setelah semua langkah sebelumnya",
+      "from_start": "Sejak awal, tanpa syarat",
+      "after": "Setelah: {steps}"
+    },
+    "removed_step": "Langkah yang dihapus",
+    "step_state": {
+      "available": "Tersedia untuk disetujui",
+      "incomplete": "Belum selesai",
+      "paused": "Memerlukan versi yang sudah diperbaiki",
+      "waiting_for": "Menunggu: {steps}"
+    },
+    "due_on": "sebelum {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "dipertahankan dari versi {version}",
+    "restart_on": "↻ Dimulai ulang setelah versi baru",
+    "restart_off": "Mempertahankan persetujuannya",
+    "approve_step": "Setujui: {name}",
+    "corrections": {
+      "title": "Perbaikan untuk versi {number}",
+      "description": "Semua persetujuan dihentikan sementara sampai versi baru ditambahkan.",
+      "label": "Jelaskan perubahan yang diperlukan",
+      "placeholder": "Mis. ubah teks atau perbaiki pisau potong…",
+      "comment_required": "Komentar wajib diisi.",
+      "open_remarks": "Catatan terbuka pada versi ini dihitung sebagai alasan: {count}. Komentar bersifat opsional.",
+      "submit": "Minta perbaikan"
+    },
+    "choose": {
+      "title": "Pilih persetujuan",
+      "none": "Saat ini tidak ada langkah yang dapat Anda setujui."
+    },
+    "editor": {
+      "title": "Alur kerja persetujuan",
+      "description": "Tentukan orang, tanggal jatuh tempo, dan syarat pembukaan. Langkah dengan syarat yang sama dapat disetujui secara paralel. Setiap langkah diperlukan untuk menyelesaikan persetujuan.",
+      "restart_all": "Versi baru memulai ulang semua persetujuan",
+      "restart_all_hint": "Matikan untuk suatu langkah agar persetujuan sebelumnya yang sudah selesai tetap dipertahankan.",
+      "step_number": "Langkah {number}",
+      "move_up": "Pindahkan langkah {number} ke atas",
+      "move_down": "Pindahkan langkah {number} ke bawah",
+      "remove_step": "Hapus langkah {number}",
+      "remove_blocked": "Hapus dulu ketergantungan pada langkah ini dari: {steps}.",
+      "unnamed_step": "Langkah tanpa nama",
+      "name": "Nama langkah",
+      "name_placeholder": "Mis. Konten, Merek, Prapencetakan",
+      "approver": "Penyetuju",
+      "approver_placeholder": "Pilih seseorang",
+      "no_due_date": "Tanpa tanggal jatuh tempo",
+      "unlock": "Pembukaan",
+      "unlock_sequential": "Setelah semua langkah sebelumnya",
+      "unlock_custom": "Setelah langkah terpilih / paralel",
+      "unlock_always": "Selalu tersedia",
+      "prerequisites": "Persetujuan yang diperlukan untuk langkah {number}",
+      "prerequisites_hint": "Pilih setiap syarat. Jika tidak ada yang dipilih, langkah tersedia sejak awal.",
+      "no_other_steps": "Tambahkan langkah lain untuk menentukan syarat.",
+      "restart_step": "Mulai ulang setelah versi baru",
+      "restart_step_aria": "Langkah {number} dimulai ulang setelah versi baru",
+      "add_step": "Tambah langkah",
+      "notice": "Mengubah urutan, nama, penyetuju, atau syarat pembukaan akan mereset persetujuan versi saat ini. Mengubah tanggal jatuh tempo atau sakelar mulai ulang akan mempertahankan keputusan.",
+      "reset_notice": "Perubahan ini mereset persetujuan yang sudah diberikan pada versi {number}.",
+      "reset_title": "Reset persetujuan versi {number}?",
+      "reset_description": "Keputusan yang sudah diberikan pada versi ini dihapus dan persetujuannya dimulai lagi. Versi lama tidak berubah.",
+      "back": "Kembali",
+      "save_and_reset": "Simpan dan reset persetujuan",
+      "issues": {
+        "empty_workflow": "Alur kerja memerlukan setidaknya satu langkah.",
+        "name_required": "Beri nama pada langkah.",
+        "approver_required": "Pilih siapa yang menyetujui langkah ini.",
+        "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
+        "missing_dependency": "Langkah menunggu langkah yang tidak ada.",
+        "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah."
+      },
+      "suggestions_title": "Saran (RACI):",
+      "suggestion_aria": "Pilih {name} sebagai penyetuju"
+    },
+    "history": {
+      "load_error": "Riwayat tidak dapat dimuat.",
+      "empty": "Belum ada kejadian.",
+      "created": "{actor} membuat akseptasi.",
+      "version_added": "{actor} menambahkan versi {number} untuk persetujuan ({kept} dari {steps} persetujuan dipertahankan).",
+      "step_approved": "{actor} menyetujui {step} pada versi {number}.",
+      "approved": "Versi {number} telah disetujui.",
+      "corrections_requested": "{actor} meminta perbaikan untuk versi {number}.",
+      "workflow_changed": "{actor} mengubah alur kerja.",
+      "approvals_reset": "Persetujuan versi {number} telah direset.",
+      "escalated": "Langkah {step}: tenggat lewat, dieskalasi.",
+      "version_withdrawn": "{actor} menarik versi {number}.",
+      "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}.",
+      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
+    },
+    "toasts": {
+      "approved": "Disetujui.",
+      "approve_failed": "Langkah tidak dapat disetujui.",
+      "corrections_requested": "Perbaikan diminta.",
+      "corrections_failed": "Perbaikan tidak dapat diminta.",
+      "version_added": "Versi ditambahkan untuk persetujuan.",
+      "version_failed": "Berkas berhasil diunggah, tetapi tidak dapat dikirim untuk persetujuan.",
+      "workflow_saved": "Alur kerja disimpan.",
+      "workflow_saved_reset": "Alur kerja disimpan. Persetujuan versi {number} telah direset.",
+      "workflow_failed": "Alur kerja tidak dapat disimpan.",
+      "withdrawn": "Versi ditarik.",
+      "withdraw_failed": "Versi tidak dapat ditarik.",
+      "answers_saved": "Jawaban terkirim.",
+      "answers_failed": "Jawaban tidak dapat dikirim.",
+      "delegated": "Langkah didelegasikan.",
+      "delegate_failed": "Langkah tidak dapat didelegasikan."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} disetujui",
+      "corrections_requested": "perbaikan diminta"
+    },
+    "errors": {
+      "not_an_approval": "Item kerja ini bukan akseptasi.",
+      "forbidden": "Anda tidak diizinkan melihat item kerja ini.",
+      "not_found": "Tidak ditemukan.",
+      "not_allowed": "Hanya pemilik akseptasi atau admin proyek yang dapat melakukan ini.",
+      "not_approver": "Hanya orang yang ditugaskan pada suatu langkah yang dapat menyetujuinya.",
+      "step_not_available": "Langkah ini belum dapat disetujui.",
+      "review_blocked": "Perbaikan diminta. Tambahkan versi yang sudah diperbaiki terlebih dahulu.",
+      "not_latest_version": "Persetujuan hanya dapat diberikan pada versi terbaru.",
+      "no_version": "Tambahkan versi berkas terlebih dahulu.",
+      "comment_required": "Jelaskan perbaikannya, atau tambahkan catatan pada versi terlebih dahulu.",
+      "comment_too_long": "Komentar terlalu panjang.",
+      "empty_workflow": "Alur kerja memerlukan setidaknya satu langkah.",
+      "duplicate_step": "Langkah harus berbeda.",
+      "invalid_unlock_mode": "Aturan pembukaan tidak valid.",
+      "missing_dependency": "Syarat pembukaan merujuk ke langkah yang telah dihapus.",
+      "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
+      "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah.",
+      "invalid_approver": "Penyetuju harus anggota aktif proyek.",
+      "approver_required": "Setiap langkah memerlukan penyetuju.",
+      "name_required": "Setiap langkah memerlukan nama.",
+      "name_too_long": "Nama langkah terlalu panjang.",
+      "too_many_steps": "Alur kerja memiliki paling banyak 50 langkah.",
+      "invalid_due_date": "Tanggal jatuh tempo tidak valid.",
+      "other_work_item": "Berkas milik item kerja lain.",
+      "other_document": "Setiap versi akseptasi harus merupakan versi dari berkas yang sama.",
+      "state_group_missing": "Proyek tidak memiliki status dalam grup yang dibutuhkan akseptasi. Tambahkan satu di pengaturan proyek.",
+      "invalid_type": "Jenis berkas ini tidak dapat diunggah.",
+      "invalid_size": "Berkas kosong atau ukurannya tidak valid.",
+      "file_too_large": "Berkas lebih besar dari yang diizinkan.",
+      "type_changed": "Versi baru harus berjenis sama dengan berkas pertama.",
+      "changed_externally": "Berkas diubah di SharePoint setelah versi terakhir.",
+      "name_taken": "Berkas dengan nama ini sudah ada di pustaka.",
+      "upload_incomplete": "Berkas belum tiba di penyimpanan secara lengkap. Coba lagi.",
+      "size_mismatch": "Berkas yang tersimpan tidak berukuran sesuai yang diumumkan. Coba lagi.",
+      "upload_expired": "Pengunggahan memakan waktu terlalu lama. Coba lagi.",
+      "not_configured": "Penyimpanan dokumen tidak tersedia.",
+      "throttled": "Penyimpanan sedang sibuk. Coba lagi sebentar lagi.",
+      "upload_unsupported": "Penyimpanan ini tidak dapat menerima unggahan dari peramban.",
+      "upload_failed": "Berkas tidak dapat dikirim ke penyimpanan.",
+      "version_decided": "Seseorang sudah memutuskan versi ini sehingga tidak dapat ditarik.",
+      "request_not_current": "Jawaban diberikan pada versi yang mengikuti versi yang diperbaiki.",
+      "explanation_required": "Jelaskan mengapa butir ini dibiarkan apa adanya.",
+      "answer_too_long": "Jawaban terlalu panjang.",
+      "delegate_not_allowed": "Hanya penyetuju langkah ini, pemilik penerimaan, atau admin proyek yang dapat mendelegasikannya.",
+      "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
+      "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
+      "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
+      "same_approver": "Orang ini sudah menyetujui langkah tersebut."
+    },
+    "withdraw": {
+      "action": "Tarik",
+      "title": "Tarik versi {number}?",
+      "description": "Versi tetap ada di riwayat sebagai versi yang ditarik dan persetujuan kembali ke versi sebelumnya. Penyetuju yang sudah diminta akan diberi tahu.",
+      "confirm": "Tarik versi"
+    },
+    "reasons": {
+      "title": "Perbaikan untuk versi {number}",
+      "reason": "Alasan",
+      "remark": "Catatan, halaman {page}",
+      "fixed": "Diperbaiki",
+      "explained": "Dijelaskan",
+      "waiting": "Belum ada jawaban",
+      "answer": "Jawab perbaikan",
+      "dialog_title": "Jawab perbaikan",
+      "dialog_description": "Untuk setiap butir, nyatakan bahwa butir itu sudah diperbaiki di versi ini atau jelaskan mengapa dibiarkan apa adanya. Penyetuju melihat jawaban Anda di samping versi.",
+      "text_placeholder": "Catatan singkat",
+      "save": "Kirim jawaban"
+    },
+    "delegate": {
+      "action": "Delegasikan",
+      "action_aria": "Delegasikan langkah {name}",
+      "title": "Delegasikan langkah",
+      "description": "Serahkan {step} kepada seseorang dari departemen yang sama dengan {approver}. Keputusan yang sudah diberikan tetap pada orang yang memberikannya.",
+      "label": "Penyetuju baru",
+      "placeholder": "Pilih seseorang",
+      "none": "Tidak ada orang yang dapat menerima langkah ini. Langkah dapat diserahkan kepada orang di departemen penyetuju; admin proyek dapat memilih siapa pun di proyek.",
+      "submit": "Delegasikan"
+    }
+  },
+  "document_upload": {
+    "failed": "Berkas tidak dapat diunggah.",
+    "uploading": "Mengunggah… {percent}%",
+    "checking": "Memeriksa berkas… {percent}%",
+    "finishing": "Menyelesaikan…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Menunggu persetujuan saya",
+      "owned": "Milik saya",
+      "all": "Semua"
+    },
+    "views": {
+      "label": "Tampilan",
+      "cards": "Kartu",
+      "board": "Papan",
+      "list": "Daftar"
+    },
+    "stages": {
+      "preparation": "Persiapan",
+      "in_approval": "Dalam persetujuan",
+      "corrections_requested": "Perbaikan diminta",
+      "approved": "Disetujui"
+    },
+    "table": {
+      "name": "Item kerja",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah",
+      "due_date": "Tenggat",
+      "owner": "Pemilik"
+    },
+    "csv": {
+      "key": "Kunci",
+      "name": "Nama",
+      "stage": "Tahap",
+      "version": "Versi",
+      "steps": "Langkah disetujui",
+      "due_date": "Tenggat",
+      "owner": "Pemilik",
+      "approvers_now": "Menunggu"
+    },
+    "search_label": "Cari akseptasi",
+    "search_placeholder": "Cari berdasarkan nama atau kunci",
+    "refresh": "Segarkan",
+    "load_error": "Akseptasi tidak dapat dimuat.",
+    "load_more": "Muat lebih banyak",
+    "shown": "Menampilkan {shown} dari {total}",
+    "board_partial": "Papan menampilkan akseptasi yang sudah dimuat. Muat lebih banyak untuk melihat sisanya.",
+    "card": {
+      "version": "Versi {number}",
+      "no_version": "Belum ada versi",
+      "steps": "{approved} / {total} langkah disetujui",
+      "waiting_for_you": "Menunggu Anda",
+      "no_owner": "Tanpa pemilik",
+      "no_due_date": "Tanpa tenggat"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Hapus filter",
+      "stage": "Tahap",
+      "all_stages": "Semua tahap",
+      "project": "Proyek",
+      "all_projects": "Semua proyek",
+      "owner": "Pemilik",
+      "approver": "Penyetuju",
+      "anyone": "Siapa saja",
+      "due_from": "Tenggat dari",
+      "due_to": "Tenggat sampai",
+      "overdue": "Hanya yang terlambat",
+      "sort": "Urutkan berdasarkan",
+      "order": {
+        "due": "Tenggat",
+        "-updated": "Baru diperbarui",
+        "name": "Nama"
+      }
+    },
+    "empty": {
+      "title_waiting": "Tidak ada yang menunggu persetujuan Anda",
+      "description_waiting": "Akseptasi yang memerlukan keputusan Anda muncul di sini.",
+      "title_owned": "Anda tidak memiliki akseptasi",
+      "description_owned": "Akseptasi dari item kerja milik Anda muncul di sini.",
+      "title_all": "Belum ada akseptasi",
+      "description_all": "Akseptasi muncul di sini setelah berkas dikirim untuk akseptasi di item kerja.",
+      "filtered_title": "Tidak ada akseptasi yang cocok",
+      "filtered_description": "Ubah atau hapus filter untuk melihat lebih banyak."
+    },
+    "export": {
+      "button": "Ekspor CSV",
+      "title": "Ekspor tidak lengkap",
+      "capped": "Berkas hanya berisi {limit} akseptasi pertama.",
+      "failed": "Ekspor gagal. Coba lagi."
+    },
+    "detail": {
+      "title": "Akseptasi",
+      "back": "Kembali ke akseptasi",
+      "viewer": "Penampil berkas",
+      "no_version": "Akseptasi ini belum memiliki versi.",
+      "unavailable_title": "Akseptasi tidak tersedia",
+      "unavailable_description": "Akseptasi tidak dapat dimuat."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Halaman baru",
+    "new_subpage": "Subhalaman baru",
+    "workspace_pages": "Halaman ruang kerja",
+    "project_pages": "Halaman proyek",
+    "share_with_workspace": "Bagikan ke ruang kerja",
+    "archived": "Halaman terarsip",
+    "expand": "Perluas {name}",
+    "collapse": "Ciutkan {name}",
+    "move": "Pindahkan",
+    "move_description": "Pilih halaman tempat halaman ini akan diletakkan.",
+    "move_to_top": "Tingkat teratas",
+    "empty_title": "Belum ada halaman",
+    "empty_description": "Halaman ruang kerja milik seluruh ruang kerja, bukan milik proyek. Buat yang pertama.",
+    "home_description": "Pilih halaman di bilah samping atau buat yang baru.",
+    "projects_empty": "Tidak ada halaman proyek yang dapat Anda buka.",
+    "more_pages": "Ada halaman lain di proyek ini: buka proyek untuk melihat semuanya.",
+    "archived_empty": "Tidak ada halaman terarsip.",
+    "create_failed": "Halaman tidak dapat dibuat.",
+    "move_failed": "Halaman tidak dapat dipindahkan. Halaman tidak dapat berada di bawah dirinya sendiri atau subhalamannya, dan kedalaman susunan dibatasi.",
+    "moved": "Halaman dipindahkan."
+  },
+  "sharepoint_attachments": {
+    "upload": "Unggah ke SharePoint",
+    "link": "Tautkan file SharePoint",
+    "link_title": "Tautkan file dari SharePoint",
+    "link_description": "Pilih file dari pustaka \"{library}\" atau tempel alamatnya. File tidak disalin, tetap berada di SharePoint.",
+    "browse_tab": "Telusuri",
+    "url_tab": "Tempel alamat",
+    "folder": "folder",
+    "not_linkable": "tidak dapat dilampirkan",
+    "link_action": "Tautkan",
+    "loading": "Memuat…",
+    "empty_folder": "Folder ini kosong.",
+    "load_error": "Folder tidak dapat dibaca.",
+    "link_error": "File tidak dapat ditautkan.",
+    "url_label": "Alamat file di SharePoint",
+    "url_hint": "Salin alamat dari browser saat file dibuka di SharePoint. Tautan berbagi tidak berfungsi.",
+    "url_invalid": "Ini tidak terlihat seperti alamat SharePoint.",
+    "uploaded_title": "File diunggah",
+    "uploaded_message": "File berada di SharePoint dan dilampirkan ke item kerja ini.",
+    "linked_title": "File ditautkan",
+    "linked_message": "File SharePoint dilampirkan ke item kerja ini. File tidak disalin.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "File ini disimpan di SharePoint.",
+    "checksum_mismatch": "File yang tersimpan tidak lagi sesuai dengan yang diunggah.",
+    "open_in_sharepoint": "Buka di SharePoint",
+    "take_over_changes": "Ambil perubahan dari SharePoint",
+    "updated_title": "Lampiran diperbarui",
+    "updated_message": "Lampiran kini menampilkan file terbaru (versi {number}).",
+    "no_changes_title": "Tidak ada perubahan",
+    "no_changes_message": "File tidak berubah sejak versi yang ditampilkan.",
+    "update_error": "Perubahan tidak dapat diambil.",
+    "errors": {
+      "sharepoint_unavailable": "File SharePoint tidak dapat dilampirkan di proyek ini. SharePoint belum disiapkan, atau proyek tidak memiliki pustaka SharePoint.",
+      "invalid_path": "File SharePoint tidak dapat ditautkan dari jalur ini.",
+      "invalid_url": "Tempel alamat file seperti yang ditampilkan SharePoint di browser.",
+      "outside_library": "Alamat ini tidak berada di pustaka SharePoint proyek ini.",
+      "url_unavailable": "Pustaka ini tidak memiliki alamat, sehingga file tidak dapat ditemukan berdasarkan alamatnya. Pilih dari daftar.",
+      "sharing_link": "Ini adalah tautan berbagi. Buka file di SharePoint dan salin alamat dari browser, atau pilih file dari daftar.",
+      "not_a_file": "Ini adalah folder, bukan file.",
+      "file_missing": "SharePoint tidak lagi memiliki file ini.",
+      "already_attached": "File ini sudah dilampirkan ke item kerja ini.",
+      "checksum_mismatch": "File tersimpan dari versi ini tidak sesuai dengan yang diunggah.",
+      "document_missing": "Dokumen dari lampiran ini sudah tidak ada."
     }
   }
 }

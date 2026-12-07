@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@plane/editor/server", () => ({
   convertHTMLDocumentToAllFormats: vi.fn(() => ({ description_json: { type: "doc" }, description_binary: "AAEC" })),
@@ -19,6 +19,16 @@ const makeRes = () => {
 };
 
 describe("document conversion request validation", () => {
+  // The controller imports the auth middleware, which reads the validated environment when it loads.
+  beforeEach(() => {
+    vi.stubEnv("API_BASE_URL", "http://api:8000");
+    vi.stubEnv("LIVE_SERVER_SECRET_KEY", "secret");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
   it("answers 400 with the path and message of each invalid field", async () => {
     const { DocumentController } = await import("@/controllers/document.controller");
     const res = makeRes();

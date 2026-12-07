@@ -1,5 +1,6 @@
 # Copyright (c) 2023-present Plane Software, Inc. and contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
 import pytest
@@ -11,6 +12,18 @@ from plane.tests.conftest_external import mock_celery, mock_redis  # noqa: F401
 
 from plane.db.models import User, Workspace, WorkspaceMember
 from plane.db.models.api import APIToken
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(config, items):
+    """
+    A test that reaches the database through the ``db`` fixture (directly or through a fixture of its own) counts as
+    ``django_db``, so ``-m "not django_db"`` leaves it out instead of failing it on the missing database. Runs before
+    the ``-m`` selection.
+    """
+    for item in items:
+        if "db" in getattr(item, "fixturenames", ()) and item.get_closest_marker("django_db") is None:
+            item.add_marker(pytest.mark.django_db)
 
 
 @pytest.fixture(scope="session")

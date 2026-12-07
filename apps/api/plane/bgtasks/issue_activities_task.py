@@ -34,10 +34,12 @@ from plane.db.models import (
     User,
     EstimatePoint,
     IssueType,
+    UserGroup,
 )
 from plane.settings.redis import redis_instance
 from plane.utils.exception_logger import log_exception
 from plane.utils.issue_relation_mapper import get_inverse_relation
+from plane.utils.raci import raci_changes
 from plane.utils.uuid import is_valid_uuid
 
 
@@ -313,6 +315,46 @@ def track_target_date(
         )
 
 
+# Key in the requested data of a date change: the id of the work item whose change moved this one along
+# (plane.utils.issue_reschedule). Such an entry names its cause in the comment and keeps its id in old_identifier.
+# Requested data mostly comes from a client's payload, so ``issue_activity`` drops this key from it and sets it only
+# from its own ``shifted_after`` argument, which only the shift of dependents passes.
+SHIFT_CAUSE_KEY = "shifted_after"
+
+
+def with_trusted_shift_cause(requested_data, shifted_after=None):
+    """``requested_data`` (JSON text or a dict) without a client-supplied cause, carrying ``shifted_after`` if given."""
+    if requested_data is None:
+        return None
+    if isinstance(requested_data, dict):
+        data = dict(requested_data)
+    else:
+        try:
+            data = json.loads(requested_data)
+        except (TypeError, ValueError):
+            return requested_data
+        if not isinstance(data, dict):
+            return requested_data
+    if SHIFT_CAUSE_KEY not in data and not shifted_after:
+        return requested_data
+    data.pop(SHIFT_CAUSE_KEY, None)
+    if shifted_after:
+        data[SHIFT_CAUSE_KEY] = str(shifted_after)
+    return data if isinstance(requested_data, dict) else json.dumps(data)
+
+
+def shift_cause(requested_data, workspace_id):
+    """``(id, display reference)`` of the work item whose change shifted this one, or ``(None, None)``."""
+    cause_id = requested_data.get(SHIFT_CAUSE_KEY)
+    if not cause_id or not is_valid_uuid(str(cause_id)):
+        return None, None
+    # A dependent can be in another project than its cause, so only the workspace is enforced
+    cause = Issue.objects.filter(pk=cause_id, workspace_id=workspace_id).select_related("project").first()
+    if cause is None:
+        return None, None
+    return cause.id, f"{cause.project.identifier}-{cause.sequence_id}"
+
+
 # Track changes in issue finish date (the planned end of the work, distinct from the due date)
 def track_finish_date(
     requested_data,
@@ -325,6 +367,7 @@ def track_finish_date(
     epoch,
 ):
     if current_instance.get("finish_date") != requested_data.get("finish_date"):
+        cause_id, cause_ref = shift_cause(requested_data, workspace_id)
         issue_activities.append(
             IssueActivity(
                 issue_id=issue_id,
@@ -338,10 +381,13 @@ def track_finish_date(
                 project_id=project_id,
                 workspace_id=workspace_id,
                 comment=(
-                    "set the finish date by default (copied from the due date) to"
+                    f"moved the finish date automatically after {cause_ref} changed to"
+                    if cause_ref
+                    else "set the finish date by default (copied from the due date) to"
                     if requested_data.get("finish_date_origin") == "defaulted"
                     else "updated the finish date to"
                 ),
+                old_identifier=cause_id,
                 epoch=epoch,
             )
         )
@@ -359,6 +405,7 @@ def track_start_date(
     epoch,
 ):
     if current_instance.get("start_date") != requested_data.get("start_date"):
+        cause_id, cause_ref = shift_cause(requested_data, workspace_id)
         issue_activities.append(
             IssueActivity(
                 issue_id=issue_id,
@@ -371,7 +418,12 @@ def track_start_date(
                 field="start_date",
                 project_id=project_id,
                 workspace_id=workspace_id,
-                comment="updated the start date to ",
+                comment=(
+                    f"moved the start date automatically after {cause_ref} changed to"
+                    if cause_ref
+                    else "updated the start date to "
+                ),
+                old_identifier=cause_id,
                 epoch=epoch,
             )
         )
@@ -1256,6 +1308,97 @@ def delete_worklog_activity(
     )
 
 
+def update_raci_activity(
+    requested_data,
+    current_instance,
+    issue_id,
+    project_id,
+    workspace_id,
+    actor_id,
+    issue_activities,
+    epoch,
+):
+    """
+    One entry per department whose role on the work item was set, changed or taken away.
+
+    The roles go to ``old_value`` and ``new_value`` by their neutral names (the interface shows them in its own
+    language), the department to the identifiers, and its name as it was at the time to ``comment``.
+    """
+    requested_data = json.loads(requested_data) if requested_data is not None else {}
+    current_instance = json.loads(current_instance) if current_instance is not None else {}
+    changes = raci_changes(current_instance.get("raci"), requested_data.get("raci"))
+    if not changes:
+        return
+    # all_objects: a department that was deleted since is still named in the history
+    departments = {
+        str(group.id): group
+        for group in UserGroup.all_objects.filter(
+            workspace_id=workspace_id, id__in=[group_id for group_id, _, _ in changes]
+        )
+    }
+    for group_id, old_role, new_role in changes:
+        department = departments.get(group_id)
+        if department is None:
+            continue
+        label = f"{department.code} · {department.name}" if department.code else department.name
+        issue_activities.append(
+            IssueActivity(
+                issue_id=issue_id,
+                project_id=project_id,
+                workspace_id=workspace_id,
+                actor_id=actor_id,
+                verb="created" if old_role is None else "deleted" if new_role is None else "updated",
+                field="raci",
+                old_value=old_role or "",
+                new_value=new_role or "",
+                old_identifier=department.id if old_role is not None else None,
+                new_identifier=department.id if new_role is not None else None,
+                comment=label,
+                epoch=epoch,
+            )
+        )
+
+
+ANNOTATION_ACTIONS = ("created", "replied", "edited", "resolved", "reopened", "deleted")
+
+
+def annotation_activity(
+    requested_data,
+    current_instance,
+    issue_id,
+    project_id,
+    workspace_id,
+    actor_id,
+    issue_activities,
+    epoch,
+):
+    """
+    A remark on a document of the work item was added, answered, changed, resolved, reopened or removed
+    (``docs/annotations.md``). The action is the verb; the document's name as it was goes to ``new_value``, the
+    version number to ``old_value`` and the page to ``comment``; ``new_identifier`` is the remark.
+    """
+    requested_data = json.loads(requested_data) if requested_data is not None else {}
+    action = requested_data.get("action")
+    if action not in ANNOTATION_ACTIONS:
+        return
+    annotation_id = requested_data.get("annotation_id")
+    issue_activities.append(
+        IssueActivity(
+            issue_id=issue_id,
+            project_id=project_id,
+            workspace_id=workspace_id,
+            actor_id=actor_id,
+            verb=action,
+            field="annotation",
+            old_value=str(requested_data.get("version") or ""),
+            new_value=str(requested_data.get("document") or ""),
+            new_identifier=annotation_id if is_valid_uuid(str(annotation_id)) else None,
+            comment=str(requested_data.get("page") or ""),
+            epoch=epoch,
+        )
+    )
+
+
 def create_attachment_activity(
     requested_data,
     current_instance,
@@ -1278,7 +1421,8 @@ def create_attachment_activity(
             verb="created",
             actor_id=actor_id,
             field="attachment",
-            new_value=current_instance.get("asset", ""),
+            # A SharePoint attachment (B5) has no object in the bucket: the activity names the file instead
+            new_value=current_instance.get("asset") or (current_instance.get("attributes") or {}).get("name", ""),
             new_identifier=current_instance.get("id", None),
             epoch=epoch,
         )
@@ -1754,9 +1898,13 @@ def issue_activity(
     notification=False,
     origin=None,
     intake=None,
+    shifted_after=None,
 ):
+    """``shifted_after``: the work item whose change moved this one, set only by the shift of dependents."""
     try:
         issue_activities = []
+        # the cause of an automatic shift comes from the shift itself, never from a client's payload
+        requested_data = with_trusted_shift_cause(requested_data, shifted_after)
 
         # check if project_id is valid
         if not is_valid_uuid(str(project_id)):
@@ -1809,6 +1957,8 @@ def issue_activity(
             "worklog.activity.created": create_worklog_activity,
             "worklog.activity.updated": update_worklog_activity,
             "worklog.activity.deleted": delete_worklog_activity,
+            "raci.activity.updated": update_raci_activity,
+            "annotation.activity.changed": annotation_activity,
         }
 
         func = ACTIVITY_MAPPER.get(type)

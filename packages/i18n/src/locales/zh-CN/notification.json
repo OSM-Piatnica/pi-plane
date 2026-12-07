@@ -99,7 +99,16 @@
       "blocked_by_added": "将此工作项标记为被 <value/> 阻止",
       "blocked_by_removed": "移除了“被阻止”关系",
       "generic_updated": "更新了工作项",
-      "end_punctuation": "。"
+      "end_punctuation": "。",
+      "approval_version_added": "提交了版本 <value/> 以供审批",
+      "approval_step_unlocked": "开放了您的审批步骤 <value/>",
+      "approval_step_approved": "批准了步骤 <value/>",
+      "approval_corrections_requested": "要求修改版本 <value/>",
+      "approval_approved": "批准了版本 <value/>",
+      "approval_escalated": "审批步骤 <value/> 已超过截止日期",
+      "approval_corrections_answered": "回复了修改意见，请查看版本 <value/>",
+      "approval_version_withdrawn": "撤回了版本 <value/>",
+      "approval_delegated": "将审批步骤 <value/> 委派给了您"
     },
     "access_request": {
       "approved": "批准了您加入 <value/> 的请求",

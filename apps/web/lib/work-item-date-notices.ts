@@ -5,6 +5,7 @@
  */
 
 import type { TPairedDateNotice } from "@plane/utils";
+import type { TRelationEstimateWarning } from "@/helpers/work-item-date-mode.helper";
 
 /**
  * When the server fills a work item's other planning date for the first finish/due entry (or
@@ -32,4 +33,25 @@ export const onWorkItemDateNotice = (listener: TWorkItemDateNoticeListener) => {
 
 export const emitWorkItemDateNotice = (event: TWorkItemDateNoticeEvent) => {
   listeners.forEach((listener) => listener(event));
+};
+
+/**
+ * Relations broken only through an estimated finish (date mode "start known") are saved, not refused: the store
+ * reports them here and the toaster warns.
+ */
+export type TRelationWarningListener = (warnings: TRelationEstimateWarning[]) => void;
+
+const relationWarningListeners = new Set<TRelationWarningListener>();
+
+/** Subscribes to the relation warnings; returns the unsubscribe. */
+export const onRelationWarnings = (listener: TRelationWarningListener) => {
+  relationWarningListeners.add(listener);
+  return () => {
+    relationWarningListeners.delete(listener);
+  };
+};
+
+export const emitRelationWarnings = (warnings: TRelationEstimateWarning[]) => {
+  if (warnings.length === 0) return;
+  relationWarningListeners.forEach((listener) => listener(warnings));
 };

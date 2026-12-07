@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "App predefinita",
+      "default_app_description": "L’app che si apre all’ingresso in questo spazio di lavoro.",
+      "heading": "App",
+      "last_used_app": "Ultima app utilizzata",
+      "workspace_default": "Predefinita dello spazio di lavoro: {app}"
+    },
     "switch_to": {
-      "projects": "Passa a Progetti"
+      "projects": "Passa a Progetti",
+      "initiatives": "Passa a Iniziative",
+      "lite": "Passa a Le mie attività",
+      "wiki": "Passa a Wiki",
+      "approvals": "Passa ad Accettazioni"
+    },
+    "apps": {
+      "initiatives": "Iniziative",
+      "lite": "Le mie attività",
+      "wiki": "Wiki",
+      "approvals": "Accettazioni"
+    },
+    "open_projects": "Apri Progetti",
+    "hint": {
+      "title": "Le Sue app sono a sinistra",
+      "description": "La barra a sinistra permette di passare da un’app all’altra di questo spazio di lavoro: {apps}. Prema G e poi un numero per passare a una di esse.",
+      "dismiss": "Ho capito"
     }
   },
   "approve": "Approva",
+  "baseline": {
+    "active": "attiva",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Confronta con questa baseline",
+    "delete_confirm": "Eliminare la baseline «{name}»? L’operazione non può essere annullata.",
+    "delete_error": "Impossibile eliminare la baseline.",
+    "delete_title": "Elimina baseline",
+    "deleted": "Baseline eliminata.",
+    "end_variance_tooltip": "Fine del piano: {variance}.",
+    "label": "Baseline",
+    "limit_reached": "Un progetto conserva al massimo {count} baseline. Elimini prima una baseline.",
+    "load_error": "Impossibile caricare la baseline.",
+    "none": "Nessuna baseline salvata finora",
+    "on_plan": "come pianificato",
+    "rename": "Rinomina",
+    "rename_title": "Rinomina baseline",
+    "save": "Salva baseline",
+    "save_description": "Salva le date attuali degli elementi di lavoro del progetto come nuova baseline e la rende attiva.",
+    "save_error": "Impossibile salvare la baseline.",
+    "saved": "Baseline salvata.",
+    "saved_baselines": "Baseline salvate",
+    "saved_deadline": "Scadenza in {name}: {date}",
+    "set_active": "Rendi attiva",
+    "show": "Mostra baseline",
+    "tooltip": "Mostra il piano salvato come traccia grigia sotto ogni barra, con la differenza in giorni lavorativi.",
+    "update_error": "Impossibile modificare la baseline.",
+    "variance_days": "{days} g"
+  },
   "duration": "Durata",
   "duration_days": "{count, plural, one {# giorno} other {# giorni}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Sposta",
         "content": "Questa modifica violerebbe delle dipendenze. Questi elementi di lavoro possono essere spostati più avanti, mantenendo la durata, così che tutte le dipendenze restino rispettate:",
+        "deadline_overrun": "{issue} supererà la scadenza di {count, plural, one {# giorno lavorativo} many {# giorni lavorativi} other {# giorni lavorativi}}.",
+        "deadline_overrun_more": "{issue} supera già la scadenza di {previous, plural, one {# giorno lavorativo} many {# giorni lavorativi} other {# giorni lavorativi}} e la supererà di {count, plural, one {# giorno lavorativo} many {# giorni lavorativi} other {# giorni lavorativi}}.",
+        "save": "Salva",
+        "sub_items_content": "Questo elemento di lavoro ha dei sotto-elementi di lavoro. Possono spostarsi con esso dello stesso numero di giorni lavorativi, mantenendo la loro durata.",
+        "sub_items_dependents": "Si spostano anche gli elementi di lavoro che dipendono da essi:",
+        "sub_items_title": "Spostare anche i sotto-elementi di lavoro?",
+        "sub_items_toggle": "{count, plural, one {Sposta anche il sotto-elemento di lavoro} many {Sposta anche i # sotto-elementi di lavoro} other {Sposta anche i # sotto-elementi di lavoro}}",
         "title": "Spostare anche gli elementi di lavoro dipendenti?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Quando un elemento di lavoro ha un assegnatario, solo i suoi assegnatari, il responsabile del progetto e gli admin del progetto possono modificarlo: campi, stato, date, sotto-elementi, relazioni, link, allegati, cicli e moduli, eliminazione e archiviazione. Tutti possono ancora commentare. Gli elementi senza assegnatario restano aperti a tutti i membri.",
           "title": "Solo gli assegnatari, il responsabile del progetto e gli admin possono modificare un elemento di lavoro"
+        },
+        "reschedule_offer": {
+          "description": "Quando una modifica delle date violerebbe una dipendenza, viene proposto di spostare più avanti gli elementi di lavoro dipendenti invece di rifiutare la modifica. Quando è disattivata, una modifica di questo tipo viene rifiutata. Viene anche proposto di spostare i sotto-elementi di lavoro di un elemento padre spostato; quando è disattivata, restano dove sono.",
+          "title": "Proponi di spostare gli elementi di lavoro dipendenti"
         }
       },
       "save_error": "Impossibile salvare la configurazione del flusso di lavoro.",
@@ -196,6 +258,36 @@
           "title": "Duplicato"
         }
       }
+    },
+    "documents": {
+      "heading": "Documenti",
+      "description": "Dove sono conservati i nuovi documenti di questo progetto: nella posizione predefinita dello spazio di lavoro, in un'altra raccolta o nell'archivio di Pi-Plane, e in quale cartella.",
+      "not_configured": "SharePoint non è configurato in questa istanza, quindi i documenti di questo progetto sono conservati nell'archivio di Pi-Plane. Un amministratore dell'istanza lo configura in God Mode, in Integrazioni → SharePoint.",
+      "native_name": "archivio di Pi-Plane",
+      "store": {
+        "label": "I nuovi documenti vanno in",
+        "workspace": "La posizione predefinita dello spazio di lavoro ({name})",
+        "sharepoint": "Una raccolta dello spazio di lavoro",
+        "native": "Archivio di Pi-Plane"
+      },
+      "no_libraries": "Lo spazio di lavoro non ha ancora raccolte documenti. Gli amministratori dello spazio di lavoro le aggiungono nelle impostazioni dello spazio di lavoro, in Raccolte documenti.",
+      "library": "Raccolta",
+      "folder": "Cartella del progetto",
+      "folder_hint": "All'interno della cartella radice della raccolta; se vuoto, si usa {identifier}. I nuovi documenti vanno in {path} e i documenti di un elemento di lavoro in una cartella al suo interno con il nome dell'elemento di lavoro.",
+      "existing_stay": "I documenti già salvati non vengono spostati.",
+      "saved": "Salvato.",
+      "current": {
+        "label": "I nuovi documenti vanno in",
+        "sharepoint": "SharePoint, raccolta {library}, cartella {folder}",
+        "native": {
+          "chosen": "Archivio di Pi-Plane, come scelto per questo progetto.",
+          "no_library": "Archivio di Pi-Plane: lo spazio di lavoro non ha una raccolta documenti predefinita.",
+          "sharepoint_off": "Archivio di Pi-Plane: SharePoint non è configurato in questa istanza."
+        }
+      },
+      "open_folder": "Apri cartella in SharePoint",
+      "open_root_folder": "Apri la cartella della raccolta in SharePoint",
+      "folder_not_yet": "La cartella del progetto viene creata con il suo primo documento."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Rifiuta",
+  "schedule_analysis": {
+    "critical_bar": "Sul percorso critico: un ritardo sposta la fine del progetto",
+    "critical_path": "Percorso critico",
+    "critical_path_tooltip": "Evidenzia gli elementi di lavoro il cui ritardo sposta la fine del progetto.",
+    "cycles": "Alcuni elementi di lavoro dipendono l’uno dall’altro in modo circolare; queste relazioni sono state escluse.",
+    "filter_ignored": "Il filtro Percorso critico è stato escluso: ci sono troppi elementi di lavoro con date per determinare il percorso critico.",
+    "float": "Margine",
+    "float_critical": "Nessuno (percorso critico)",
+    "float_days": "{count, plural, one {# giorno lavorativo} many {# giorni lavorativi} other {# giorni lavorativi}}",
+    "float_help": "Giorni lavorativi di cui questo elemento di lavoro può slittare senza spostare la fine del progetto",
+    "inverted": "Alcuni elementi di lavoro terminano prima di iniziare; sono stati esclusi.",
+    "load_error": "Impossibile caricare il percorso critico.",
+    "needed_by": "Necessario entro",
+    "needed_by_help": "Ultima data di fine che consente agli elementi di lavoro che dipendono da questo di rispettare le scadenze",
+    "truncated": "Sono stati analizzati solo i primi elementi di lavoro con date (limite: {count}). Non viene evidenziato nulla."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "Al momento non hai record di importazione. Una volta importato un file in un progetto, tutti i record appariranno qui.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Caricamento tipi…",
+    "milestone_after_due": "Dopo la scadenza",
     "property_values_save_failed": "L'elemento di lavoro è stato creato, ma non è stato possibile salvare le proprietà aggiuntive. Compilale dai dettagli dell'elemento di lavoro.",
-    "select_placeholder": "Tipo"
+    "select_placeholder": "Tipo",
+    "system_managed": {
+      "change_refused": "Questo tipo di elemento di lavoro è gestito dal sistema. Un elemento di lavoro non può passare a questo tipo né da questo tipo a un altro.",
+      "tooltip": "Questo tipo è impostato dal sistema. Non può essere modificato.",
+      "state_refused": "L’accettazione modifica lo stato di questo elemento di lavoro. Non può essere modificato a mano.",
+      "review_refused": "Un elemento di lavoro di revisione viene creato come passaggio di un’accettazione. Non può essere creato a mano."
+    }
+  },
+  "workspace_features": {
+    "description": "Attivare o disattivare parti di Pi-Plane per tutti in questo spazio di lavoro.",
+    "items": {
+      "initiatives": {
+        "title": "Iniziative",
+        "description": "Obiettivi e iniziative trasversali ai progetti, con avanzamento e aggiornamenti di stato."
+      },
+      "raci": {
+        "description": "I reparti ricevono ruoli sugli elementi di lavoro (responsabile, approvatore, consultato, informato). Ogni progetto lo attiva nelle sue funzionalità.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Le mie attività",
+        "description": "Un’app semplice con gli elementi di lavoro di ogni persona: cosa fare ora, cosa attende e cosa è in ritardo."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagine che appartengono allo spazio di lavoro, con annidamento, accanto alle pagine dei progetti a cui partecipa."
+      },
+      "approvals": {
+        "title": "Accettazioni",
+        "description": "Un’app con tutte le accettazioni in un unico posto: schede, elenco e bacheca per fase, e una pagina a schermo intero per esaminare un file."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Attiva",
+        "add": "Aggiungi reparto",
+        "code": "Codice",
+        "code_hint": "Una sigla breve, ad esempio RM.",
+        "color": "Colore",
+        "created": "Reparto aggiunto.",
+        "deactivate": "Disattiva",
+        "delete_content": "Le persone di questo reparto restano nello spazio di lavoro e non hanno più un reparto. Gli elementi di lavoro assegnati al reparto perdono tale assegnazione. Questa azione non può essere annullata.",
+        "deleted": "Reparto eliminato.",
+        "department": "Reparto",
+        "description": "I reparti della Sua organizzazione. Ogni persona ha un reparto nello spazio di lavoro. Un reparto è anche un gruppo, quindi ha dei membri e gli si possono assegnare elementi di lavoro.",
+        "edit": "Modifica reparto",
+        "empty": "Non ci sono ancora reparti.",
+        "import": "Importa elenco",
+        "import_done": "Reparti aggiunti: {count}.",
+        "import_hint": "Incolli un reparto per riga nel formato CODICE;Nome. I reparti già esistenti vengono ignorati.",
+        "import_invalid_lines": "Righe non utilizzabili: {lines}",
+        "import_summary": "Da aggiungere: {create}. Già presenti: {existing}.",
+        "import_title": "Importa reparti",
+        "inactive": "Disattivato",
+        "move_down": "Sposta giù",
+        "move_up": "Sposta su",
+        "no_color": "Nessun colore",
+        "title": "Reparti",
+        "updated": "Reparto salvato."
+      },
       "exports": {
         "all_projects": "Tutti i progetti",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Etichette",
             "modules": "Moduli",
             "parents": "Elementi di lavoro principali",
+            "raci": "Ruoli RACI",
             "relations": "Relazioni tra elementi di lavoro",
             "select_all": "Seleziona tutto",
             "subscribers": "Iscritti"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "Opzionale",
             "properties_empty": "Nessuna proprietà personalizzata per questo tipo.",
+            "system_type_name": "Questo è il nome di un tipo gestito dal sistema. La voce non verrà salvata con il modello.",
             "task": {
               "description": "Tipo di elemento di lavoro standard per le attività quotidiane.",
               "title": "Attività"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "Aggiungi tipo",
+        "catalogue": {
+          "add_selected": "Aggiungi selezionati",
+          "button": "Aggiungi dal catalogo",
+          "in_workspace": "Già nello spazio di lavoro",
+          "intro": "Tipi pronti con icona, modello di descrizione e proprietà suggerite. I tipi già presenti nello spazio di lavoro non vengono aggiunti di nuovo; c'è un solo tipo Traguardo per spazio di lavoro.",
+          "no_properties": "Nessuna proprietà suggerita",
+          "properties": "Proprietà: {properties}",
+          "title": "Aggiungi dal catalogo",
+          "toasts": {
+            "add_failed": {
+              "message": "Riprova.",
+              "title": "Impossibile aggiungere i tipi"
+            },
+            "added": {
+              "message": "I tipi selezionati sono stati aggiunti allo spazio di lavoro.",
+              "title": "Tipi aggiunti"
+            }
+          }
+        },
         "delete_confirm": "Rimuovere questo tipo di elemento di lavoro? Gli elementi di lavoro esistenti manterranno i loro dati.",
         "description": "Definisci tipi di elemento di lavoro con identità propria, proprietà personalizzate e ambito di progetto. Attiva o disattiva i tipi senza influire sugli elementi esistenti.",
         "edit_type": "Modifica tipo",
         "epic_badge": "Epic",
         "form": {
           "description_label": "Descrizione",
+          "description_template_hint": "Inserito nella descrizione di un nuovo elemento di lavoro di questo tipo finché la descrizione è vuota.",
+          "description_template_label": "Modello di descrizione",
+          "description_template_placeholder": "Titoli ed elenchi con cui inizia ogni elemento di lavoro di questo tipo",
           "is_active": "Attivo",
           "is_epic": "Tipo Epic",
           "modal_intro": "Assegna un nome al tipo, scegli un'icona e collega solo le proprietà di cui questo tipo di lavoro ha bisogno. Assegnalo ai progetti in cui deve essere disponibile.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Approvazione",
+          "milestone": "Traguardo",
+          "review": "Revisione"
+        },
+        "system_type_hint": "Il sistema usa questo tipo. È possibile modificarne nome, icona, descrizione e proprietà, ma qui non può essere rimosso, disattivato né assegnato ai progetti.",
         "table": {
           "name": "Tipo",
           "no_projects": "Non assegnato",
@@ -629,7 +826,932 @@
             "title": "Tipo salvato"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Raccolte documenti",
+        "description": "Dove sono conservati i documenti di questo spazio di lavoro: nelle raccolte documenti di SharePoint o nell'archivio di Pi-Plane. I nuovi documenti vanno nella posizione predefinita, a meno che un progetto non ne scelga un'altra.",
+        "add": "Aggiungi raccolta",
+        "added": "Raccolta aggiunta.",
+        "edit": "Modifica raccolta",
+        "updated": "Raccolta aggiornata.",
+        "remove": "Rimuovi",
+        "removing": "Rimozione in corso",
+        "removed": "Raccolta rimossa.",
+        "remove_title": "Rimuovere {name}?",
+        "remove_content": "I documenti già presenti in questa raccolta vi restano e possono ancora essere aperti. I progetti che l'avevano scelta tornano alla posizione predefinita dello spazio di lavoro. In SharePoint non viene eliminato nulla.",
+        "default": "Predefinita",
+        "make_default": "Imposta come predefinita",
+        "default_inactive": "La raccolta predefinita non viene usata finché SharePoint non è configurato: i nuovi documenti vanno nell'archivio di Pi-Plane.",
+        "open_in_sharepoint": "Apri in SharePoint",
+        "root_folder_value": "Cartella radice: {folder}",
+        "usage": "{documents, plural, one {# documento} many {# di documenti} other {# documenti}}, scelta da {projects, plural, one {# progetto} many {# di progetti} other {# progetti}}",
+        "not_configured_title": "SharePoint non è configurato",
+        "native": {
+          "name": "Archivio di Pi-Plane",
+          "description": "L'archivio file proprio di Pi-Plane. Sempre disponibile; usato quando SharePoint non è configurato o nessuna raccolta è predefinita."
+        },
+        "site_url": "Indirizzo del sito SharePoint",
+        "site_url_hint": "L'indirizzo della home page del sito, ad esempio https://contoso.sharepoint.com/sites/Projects. Un amministratore di SharePoint deve prima concedere a Pi-Plane l'accesso al sito.",
+        "look_up": "Cerca",
+        "no_drives": "Il sito {site} non ha raccolte documenti visibili a Pi-Plane.",
+        "pick_drive": "Raccolte documenti di {site}",
+        "already_added": "Già aggiunta con la cartella radice: {folders}",
+        "name": "Nome",
+        "root_folder": "Cartella radice",
+        "root_folder_hint": "Una cartella all'interno della raccolta, ad esempio Pi-Plane/Progetti. Lasci il campo vuoto per usare la radice della raccolta. Le cartelle mancanti vengono create con il primo documento.",
+        "root_folder_change_hint": "I nuovi documenti vanno nella nuova cartella. I documenti già salvati restano dove sono.",
+        "make_default_on_add": "Imposta come raccolta predefinita",
+        "errors": {
+          "not_configured": "Un amministratore dell'istanza configura e attiva SharePoint in God Mode, in Integrazioni → SharePoint. Fino ad allora i documenti sono conservati nell'archivio di Pi-Plane.",
+          "invalid_site_url": "Incolli l'indirizzo di un sito SharePoint Online, ad esempio https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane non ha accesso a questo sito. Un amministratore di SharePoint deve concedere all'applicazione l'accesso al sito.",
+          "site_not_found": "Non esiste alcun sito a questo indirizzo. Verifichi l'indirizzo del sito.",
+          "library_not_found": "Il sito non ha questa raccolta documenti.",
+          "library_exists": "Questa cartella di questa raccolta è già stata aggiunta.",
+          "invalid_folder": "Il nome di una cartella non può contenere \" * : < > ? \\ | # % né terminare con un punto.",
+          "throttled": "Microsoft sta limitando le richieste. Riprovi più tardi.",
+          "timeout": "Non è stato possibile raggiungere Microsoft in tempo. Riprovi più tardi."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Iniziative",
+    "all": "Tutte le iniziative",
+    "without_goal": "Senza obiettivo",
+    "no_goal": "Nessun obiettivo",
+    "no_goals_yet": "Ancora nessun obiettivo",
+    "no_lead": "Nessun responsabile",
+    "new_goal": "Nuovo obiettivo",
+    "new_initiative": "Nuova iniziativa",
+    "create_goal": "Crea obiettivo",
+    "create_initiative": "Crea iniziativa",
+    "expand_goal": "Espandi {name}",
+    "collapse_goal": "Comprimi {name}",
+    "properties": "Proprietà",
+    "show_properties": "Mostra proprietà",
+    "hide_properties": "Nascondi proprietà",
+    "description_placeholder": "A cosa serve e come saprà che è stato raggiunto?",
+    "kind": {
+      "goal": "Obiettivo",
+      "initiative": "Iniziativa"
+    },
+    "status": {
+      "planned": "Pianificato",
+      "active": "Attivo",
+      "paused": "In pausa",
+      "completed": "Completato",
+      "cancelled": "Annullato"
+    },
+    "health": {
+      "on_track": "In linea",
+      "at_risk": "A rischio",
+      "off_track": "Fuori rotta",
+      "none": "Ancora nessun aggiornamento",
+      "pick": "Salute"
+    },
+    "fields": {
+      "name": "Nome",
+      "status": "Stato",
+      "health": "Salute",
+      "lead": "Responsabile",
+      "dates": "Date",
+      "goal": "Obiettivo",
+      "created_by": "Creato da"
+    },
+    "form": {
+      "placeholder": "Nome dell’iniziativa",
+      "goal_placeholder": "Nome dell’obiettivo",
+      "name_required": "Il nome è obbligatorio."
+    },
+    "empty": {
+      "title": "Ancora nessuna iniziativa",
+      "description": "Raggruppi il lavoro di più progetti in iniziative, e le iniziative sotto obiettivi, per seguirne l’avanzamento in un unico posto.",
+      "sidebar": "Gli obiettivi e le iniziative che crea compaiono qui."
+    },
+    "not_found": {
+      "title": "Iniziativa non trovata",
+      "description": "Potrebbe essere stata eliminata, oppure l’indirizzo è errato."
+    },
+    "progress": {
+      "projects": "Elementi di lavoro nei progetti collegati",
+      "epics": "Elementi di lavoro degli Epics collegati",
+      "done_of_total": "{done} di {total} completati",
+      "tooltip": "{percentage}% degli elementi di lavoro completato",
+      "partial_tooltip": "{percentage}% degli elementi di lavoro a Lei visibili completato",
+      "projects_empty": "Ancora nessun elemento di lavoro nei progetti collegati.",
+      "epics_empty": "Ancora nessun elemento di lavoro figlio negli Epic collegati.",
+      "hidden_projects": "{count, plural, one {# progetto collegato non Le è visibile e non viene conteggiato.} many {# di progetti collegati non Le sono visibili e non vengono conteggiati.} other {# progetti collegati non Le sono visibili e non vengono conteggiati.}}",
+      "hidden_epics": "{count, plural, one {# Epic collegato non Le è visibile e non viene conteggiato.} many {# di Epic collegati non Le sono visibili e non vengono conteggiati.} other {# Epic collegati non Le sono visibili e non vengono conteggiati.}}",
+      "hidden_children": "Alcuni elementi di lavoro figli si trovano in progetti che non può vedere e non vengono conteggiati.",
+      "explained": "Le due cifre sono conteggiate separatamente: altrimenti un Epic all’interno di un progetto collegato verrebbe conteggiato due volte."
+    },
+    "children": {
+      "title": "Iniziative",
+      "empty": "Ancora nessuna iniziativa contribuisce a questo obiettivo."
+    },
+    "projects": {
+      "title": "Progetti",
+      "add": "Aggiungi progetti",
+      "empty": "Ancora nessun progetto collegato.",
+      "of_goal": "I progetti delle iniziative dell’obiettivo. Colleghi i progetti da un’iniziativa.",
+      "remove": "Scollega {name}",
+      "unknown": "Progetto",
+      "archived": "Archiviato"
+    },
+    "epics": {
+      "title": "Epic",
+      "add": "Aggiungi Epic",
+      "search": "Cerca Epic per nome o ID",
+      "none_to_add": "Nessun Epic da aggiungere",
+      "empty": "Ancora nessun Epic collegato.",
+      "of_goal": "Gli Epic delle iniziative dell’obiettivo. Colleghi gli Epic da un’iniziativa.",
+      "remove": "Scollega {name}",
+      "progress_of": "Avanzamento di {name}"
+    },
+    "updates": {
+      "title": "Aggiornamenti di stato",
+      "text": "Aggiornamento",
+      "placeholder": "Come sta andando?",
+      "post": "Pubblica aggiornamento",
+      "posted": "L’aggiornamento è stato pubblicato.",
+      "empty": "Ancora nessun aggiornamento di stato."
+    },
+    "delete": {
+      "action": "Elimina",
+      "goal_title": "Elimina obiettivo",
+      "initiative_title": "Elimina iniziativa",
+      "goal_description": "Eliminare l’obiettivo {name}? Le sue iniziative restano, senza obiettivo.",
+      "initiative_description": "Eliminare l’iniziativa {name}? I suoi collegamenti a progetti ed Epic e i suoi aggiornamenti di stato vengono rimossi; i progetti e gli Epic restano."
+    },
+    "toast": {
+      "goal_created": "L’obiettivo è stato creato.",
+      "initiative_created": "L’iniziativa è stata creata.",
+      "goal_deleted": "L’obiettivo è stato eliminato.",
+      "initiative_deleted": "L’iniziativa è stata eliminata.",
+      "error": "Qualcosa è andato storto. Riprovi."
+    },
+    "project_list": {
+      "no_initiative": "Nessuna iniziativa",
+      "of_project": "Iniziative di questo progetto"
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "chart_title": "Obiettivi, iniziative e progetti",
+      "hidden_projects": "{count, plural, one {# progetto che non può vedere} many {# progetti che non può vedere} other {# progetti che non può vedere}}",
+      "projects_span": "Progetti: {start} – {end}",
+      "projects_start_early": "I progetti iniziano prima di questa iniziativa",
+      "projects_end_late": "I progetti terminano dopo questa iniziativa",
+      "initiatives_span": "Iniziative: {start} – {end}",
+      "initiatives_start_early": "Le iniziative iniziano prima di questo obiettivo",
+      "initiatives_end_late": "Le iniziative terminano dopo questo obiettivo",
+      "rolled_up_bar": "Alcune date provengono dalle righe sottostanti",
+      "expand": "Espandi {name}",
+      "collapse": "Comprimi {name}"
+    },
+    "metric": {
+      "title": "Metrica obiettivo",
+      "add": "Aggiungi metrica obiettivo",
+      "edit": "Modifica",
+      "remove": "Rimuovi la metrica",
+      "name": "Nome della metrica",
+      "name_placeholder": "Ad esempio: ricavi dai nuovi imballaggi",
+      "unit": "Unità",
+      "start": "Valore iniziale",
+      "target": "Valore obiettivo",
+      "current": "Valore attuale",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "invalid_number": "Inserisca solo numeri. Un punto o una virgola indica i decimali.",
+      "name_required": "Una metrica con valori deve avere un nome.",
+      "no_figure": "Inserisca i valori iniziale, obiettivo e attuale per vedere l’avanzamento.",
+      "reached": "Obiettivo raggiunto",
+      "goes_down": "L’obiettivo è inferiore al valore iniziale: il valore deve diminuire.",
+      "percent": "{percentage}% del percorso verso l’obiettivo",
+      "range": "Da {start} a {target}",
+      "empty": "Nessuna metrica obiettivo. Ne aggiunga una per seguire una cifra, come i ricavi, accanto all’avanzamento del lavoro.",
+      "list_tooltip": "{name}: {percentage}% del percorso verso l’obiettivo",
+      "update_value": "Nuovo valore di {name}"
+    },
+    "roadmap_empty": {
+      "title": "Ancora nulla nella roadmap",
+      "description": "La roadmap mostra obiettivi e iniziative su una linea temporale. Ne crei una con delle date per vederla qui."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "ha cambiato il ruolo di <department/> da <old_role/> a <new_role/>.",
+      "removed": "ha tolto a <department/> il ruolo <old_role/>.",
+      "set": "ha assegnato a <department/> il ruolo <new_role/>."
+    },
+    "color_by_department": "Reparto responsabile",
+    "feature": {
+      "description": "Ruoli dei reparti sugli elementi di lavoro: responsabile, approvatore, consultato, informato.",
+      "title": "RACI"
+    },
+    "my_department": "Il mio reparto",
+    "departments_load_failed": "Non è stato possibile caricare i reparti.",
+    "no_departments": "L’area di lavoro non ha ancora reparti.",
+    "none": "Nessuno",
+    "properties": {
+      "any": "Reparto (qualsiasi ruolo)",
+      "responsible": "Responsabile",
+      "approver": "Approvatore",
+      "consulted": "Consultato",
+      "informed": "Informato"
+    },
+    "role_of": "Ruolo di {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Responsabile"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Approvatore"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Consultato"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Informato"
+      }
+    },
+    "save_failed": "Impossibile salvare il RACI.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Evento",
+      "events": {
+        "new_version": "Nuova versione bozza o allegato",
+        "comment": "Commento",
+        "approval_requested": "Approvazione richiesta",
+        "approval_decided": "Approvato o rifiutato",
+        "completed": "Versione finale (completato)",
+        "state_or_due_date": "Modifica di stato o di scadenza"
+      },
+      "nobody_by_role": "Nessun reparto con questi ruoli",
+      "people": "{count, plural, one {# persona} many {# persone} other {# persone}}",
+      "preview_hint": "Iscritti, assegnatari e persone menzionate ricevono notifiche come prima; chi apporta la modifica no.",
+      "preview_title": "Chi riceverà la notifica",
+      "restore_defaults": "Ripristina predefiniti",
+      "settings_description": "Per ogni evento su un elemento di lavoro, i ruoli i cui reparti ricevono la notifica, oltre a iscritti e assegnatari.",
+      "settings_hint": "Ricevono notifiche solo i membri del progetto, nei progetti con RACI attivo. Un reparto disattivato non notifica nessuno.",
+      "settings_title": "Notifiche RACI",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Inviato quando sarà disponibile l’accettazione"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# avviso RACI} many {# avvisi RACI} other {# avvisi RACI}}",
+      "description": "Lacune nei ruoli e nelle dipendenze degli elementi di lavoro aperti. Non impediscono il salvataggio.",
+      "kinds": {
+        "no_responsible": "Elementi di lavoro senza reparto responsabile",
+        "milestone_without_approver": "Milestone senza approvatore",
+        "no_predecessor": "Elementi di lavoro senza predecessore",
+        "no_successor": "Elementi di lavoro da cui non dipende nulla",
+        "department_without_members": "Reparti le cui notifiche non raggiungono nessuno"
+      },
+      "more": "Non elencati: {count}",
+      "reasons": {
+        "inactive": "Disattivato: i suoi membri non ricevono notifiche",
+        "no_members": "Non ha membri",
+        "no_project_members": "Nessuno dei suoi membri fa parte di questo progetto"
+      },
+      "title": "Avvisi RACI"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "Ruoli RACI"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Chiudi confronto",
+    "compare": "Confronta",
+    "compare_pick": "Scelga un file da mostrare accanto a questo.",
+    "download": "Scarica",
+    "error": "Impossibile visualizzare il file. Scarichi l’originale.",
+    "fit": "Adatta",
+    "loading": "Caricamento anteprima…",
+    "next_page": "Pagina successiva",
+    "page_label": "Pagina {page} di {count}",
+    "preview": "Anteprima",
+    "previous_page": "Pagina precedente",
+    "unsupported": "Non è possibile visualizzare l’anteprima di questo tipo di file. Scarichi l’originale.",
+    "viewport_label": "Anteprima scorrevole di {name}",
+    "zoom_in": "Ingrandisci",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Adatta · {scale, number, percent}",
+    "zoom_out": "Riduci"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Aggiunge le proprietà Passo della procedura e Modulo al tipo di elemento di lavoro predefinito del progetto e mostra la procedura nell'intestazione del progetto.",
+      "needs_default_type": "Imposti un tipo di elemento di lavoro predefinito per il progetto per attivare i riferimenti alla procedura.",
+      "title": "Riferimenti alla procedura"
+    },
+    "form_ref": "Modulo",
+    "header": {
+      "open_document": "Apri il documento della procedura",
+      "procedure": "Procedura",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Punto della procedura",
+    "settings": {
+      "save_error": "Impossibile salvare i dati della procedura.",
+      "saved": "Dati della procedura salvati.",
+      "url": "Link al documento della procedura",
+      "url_invalid": "Inserisca un indirizzo http o https.",
+      "version": "Versione della procedura",
+      "version_placeholder": "ad es. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Sfoglia",
+    "tool_pin": "Commento in un punto",
+    "tool_rect": "Contrassegna un’area",
+    "page_comment": "Commento alla pagina",
+    "toolbar": "Strumenti per le osservazioni",
+    "export_xfdf": "Esporta XFDF",
+    "export_pdf": "PDF con osservazioni",
+    "export_error": "Impossibile eseguire l’esportazione.",
+    "file_suffix": "osservazioni",
+    "hint_pin": "Faccia clic su un punto della pagina, quindi scriva l’osservazione.",
+    "hint_rect": "Trascini sulla pagina per contrassegnare un’area, quindi scriva l’osservazione.",
+    "read_only": "Questa è una versione precedente: le osservazioni sono di sola lettura.",
+    "new_remark": "Nuova osservazione · pagina {page}",
+    "edit_remark": "Modifica osservazione · pagina {page}",
+    "body_placeholder": "Descriva l’osservazione…",
+    "save": "Salva osservazione",
+    "cancel": "Annulla",
+    "resolve": "Segna come risolta",
+    "reopen": "Riapri",
+    "resolved": "risolta",
+    "reply": "Rispondi",
+    "reply_placeholder": "Scriva una risposta…",
+    "send_reply": "Invia risposta",
+    "edit": "Modifica",
+    "edited": "modificata",
+    "delete": "Rimuovi",
+    "list_heading": "Osservazioni a pagina {page} ({count})",
+    "empty": "Nessuna osservazione su questa pagina.",
+    "kind_page": "commento alla pagina",
+    "kind_pin": "punto",
+    "kind_rect": "area",
+    "marker_label": "Osservazione di {author}: {body}",
+    "save_error": "Impossibile salvare l’osservazione.",
+    "activity": {
+      "created": "ha aggiunto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "replied": "ha risposto a un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "edited": "ha modificato un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "resolved": "ha risolto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "reopened": "ha riaperto un’osservazione a pagina {page} di <document/> (versione {version}).",
+      "deleted": "ha rimosso un’osservazione a pagina {page} di <document/> (versione {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Inizio e fine noti",
+    "deadline_known": "Scadenza nota, inizio stimato",
+    "due_date_missing": "Imposti una scadenza: è l’unica data certa in questa modalità.",
+    "external_wait": "Attesa esterna",
+    "external_wait_bar": "In attesa di una parte esterna",
+    "external_wait_filter": "In attesa di parti esterne",
+    "external_wait_help": "Attesa di una parte esterna all’organizzazione (fornitore, laboratorio, ente); la durata è una stima",
+    "finish_unknown_help": "Inizio noto, fine sconosciuta: la durata è una stima",
+    "help": "Quali date sono certe. Le date stimate non bloccano le dipendenze.",
+    "label": "Modalità date",
+    "latest_start": "Inizio più tardivo",
+    "latest_start_help": "Inizio più tardivo che rispetta ancora la scadenza di questo elemento di lavoro e di quelli che ne dipendono",
+    "misses_due_date": "Ciò che precede spinge questo elemento di lavoro oltre la sua scadenza",
+    "relation_warning": "{issue} e {related} non rispettano la loro dipendenza; non viene imposta perché la fine è una stima.",
+    "relation_warning_title": "Salvato con un avviso di dipendenza",
+    "start_known": "Inizio noto, fine stimata",
+    "start_unknown": "inizio ?",
+    "start_unknown_help": "Inizio sconosciuto: il lavoro deve finire entro la scadenza",
+    "start_unknown_latest": "inizio ? · al più tardi {date}"
+  },
+  "lite": {
+    "refresh": "Aggiorna",
+    "home": {
+      "title": "Oggi e poi",
+      "load_error": "Impossibile caricare gli elenchi. Riprovi più tardi.",
+      "truncated": "Sono mostrati i primi {shown}.",
+      "empty": {
+        "title": "Niente per Lei al momento",
+        "description": "Non Le è ancora stato assegnato nulla. Gli elementi di lavoro che Le vengono assegnati compaiono qui; tutto il resto è in Progetti."
+      },
+      "sections": {
+        "now": {
+          "title": "Da fare ora",
+          "empty": "Niente che possa iniziare ora."
+        },
+        "waiting_on_others": {
+          "title": "In attesa di qualcuno",
+          "empty": "Nessuno dei Suoi elementi di lavoro attende qualcun altro."
+        },
+        "waiting_on_me": {
+          "title": "Qualcuno mi attende",
+          "empty": "Nessuno attende il Suo lavoro."
+        },
+        "to_approve": {
+          "title": "Da approvare",
+          "empty": "Niente da approvare."
+        },
+        "overdue": {
+          "title": "In ritardo",
+          "empty": "Niente è in ritardo."
+        }
+      }
+    },
+    "row": {
+      "starts": "Inizia il {date}",
+      "due": "Scade il {date}",
+      "planned_finish": "Fine prevista del {date} superata",
+      "waits_for": "Attende",
+      "finish_waits_for": "La fine attende",
+      "held_up_by_mine": "Bloccato dal Suo elemento",
+      "for_person": "Assegnato a {name}",
+      "hidden_links": "{count, plural, one {e # elemento di lavoro che non può vedere} many {e # elementi di lavoro che non può vedere} other {e # elementi di lavoro che non può vedere}}"
+    },
+    "board": {
+      "title": "Bacheca",
+      "columns": {
+        "todo": "Da fare",
+        "in_progress": "In corso",
+        "done": "Fatto"
+      },
+      "empty_column": "Niente qui",
+      "show_more": "Mostra altri {count}",
+      "show_fewer": "Mostra meno",
+      "done_hint": "{count, plural, one {Completati nell’ultimo # giorno} many {Completati negli ultimi # giorni} other {Completati negli ultimi # giorni}}",
+      "truncated": "Sono mostrati i primi {shown} elementi di lavoro.",
+      "move_to": "Sposta in {column}",
+      "no_state": "Questo progetto non ha uno stato per «{column}».",
+      "move_error": "Impossibile spostare l’elemento di lavoro.",
+      "empty": {
+        "title": "La Sua bacheca è vuota",
+        "description": "La bacheca ordina gli elementi di lavoro assegnati a Lei in Da fare, In corso e Fatto. Trovi lavoro da prendere in carico in Progetti."
+      }
+    },
+    "quick_add": {
+      "title": "Aggiunta rapida",
+      "name": "Nome",
+      "name_placeholder": "Nuovo elemento di lavoro",
+      "project": "Progetto",
+      "due_date": "Scadenza",
+      "after": "Dopo l’attività",
+      "after_none": "Nessuna attività precedente",
+      "submit": "Aggiungi",
+      "created": "Elemento di lavoro aggiunto.",
+      "relation_failed": "L’elemento di lavoro è stato aggiunto, ma non è stato possibile collocarlo dopo l’attività scelta.",
+      "error": "Impossibile aggiungere l’elemento di lavoro.",
+      "no_projects": "Non ha alcun progetto in cui aggiungere elementi di lavoro."
+    },
+    "calendar": {
+      "title": "Prossime due settimane",
+      "day_label": "{date}: {count, plural, one {# elemento di lavoro in scadenza} many {# elementi di lavoro in scadenza} other {# elementi di lavoro in scadenza}}"
+    },
+    "detail": {
+      "open_in_projects": "Apri in Progetti",
+      "unavailable_title": "Questo elemento di lavoro non è disponibile",
+      "unavailable_description": "Non esiste oppure non hai i permessi per vederlo.",
+      "assign_to_me": "Assegna a me",
+      "checklist_progress": "{done} di {total} completati",
+      "approval_note": "Questo elemento di lavoro è un'accettazione. Le sue versioni, i passaggi e la cronologia sono nell'app Progetti.",
+      "review": {
+        "title": "Decisione di revisione",
+        "status": {
+          "locked": "In attesa dei passaggi precedenti",
+          "paused": "In pausa: correzioni richieste",
+          "available": "Pronto per una decisione",
+          "approved": "Approvato"
+        },
+        "approver": "Approvatore: {name}",
+        "acceptance": "Parte dell'accettazione",
+        "decided": "Approvato da {name} il {date}",
+        "request_corrections": "Richiedi correzioni",
+        "comment_label": "Cosa va corretto? (obbligatorio)",
+        "approved_toast": "Approvato.",
+        "corrections_toast": "Correzioni richieste.",
+        "error": "Non è stato possibile salvare la decisione.",
+        "load_error": "Non è stato possibile caricare l'accettazione."
+      },
+      "back": "Torna a Le mie attività"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "L’app in cui le persone entrano quando accedono allo spazio di lavoro e non hanno scelto una propria app predefinita.",
+    "none": "Nessuna app predefinita",
+    "roles": {
+      "admin": "Amministratori",
+      "guest": "Ospiti",
+      "member": "Membri"
+    },
+    "title": "App predefinita per ruolo"
+  },
+  "approval": {
+    "title": "Accettazione",
+    "configure_workflow": "Configura il workflow",
+    "tabs": {
+      "approval": "Approvazione"
+    },
+    "add_version": "Aggiungi versione",
+    "choose_approval": "Scegli approvazione",
+    "request_corrections": "Richiedi correzioni",
+    "versions": "Versioni",
+    "steps": "Passaggi di approvazione",
+    "steps_of_version": "Passaggi di approvazione della versione {number}",
+    "older_version_note": "Versione precedente: i suoi passaggi e le sue decisioni restano com’erano e non possono essere modificati. Le approvazioni valgono per l’ultima versione.",
+    "all_steps_required": "Tutti i passaggi sono obbligatori, compresi quelli sempre disponibili.",
+    "load_error": "Impossibile caricare l’accettazione.",
+    "state_managed": "L’accettazione modifica lo stato di questo elemento di lavoro.",
+    "approved_count": "{approved} / {total} approvati",
+    "version_number": "Versione {number}",
+    "show_steps": "Mostra passaggi",
+    "open_version": "Apri",
+    "version_state": {
+      "approved": "Approvata",
+      "corrections": "Correzioni richieste",
+      "in_approval": "In approvazione",
+      "older": "Versione precedente",
+      "withdrawn": "Ritirata"
+    },
+    "status": {
+      "preparation": "Preparazione",
+      "in_approval": "In approvazione",
+      "corrections_requested": "Correzioni richieste",
+      "approved": "Approvata"
+    },
+    "banner": {
+      "preparation": "Aggiungi la prima versione del file per avviare l’approvazione.",
+      "corrections_requested": "Sono state richieste correzioni. Aggiungi una nuova versione per proseguire l’approvazione.",
+      "approved": "Ogni passaggio ha approvato questa versione."
+    },
+    "unlock": {
+      "always": "Sempre disponibile",
+      "sequential": "Dopo tutti i passaggi precedenti",
+      "from_start": "Fin dall’inizio, senza condizioni",
+      "after": "Dopo: {steps}"
+    },
+    "removed_step": "Passaggio rimosso",
+    "step_state": {
+      "available": "Disponibile per l’approvazione",
+      "incomplete": "Non completato",
+      "paused": "Richiede una versione corretta",
+      "waiting_for": "In attesa di: {steps}"
+    },
+    "due_on": "entro il {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "mantenuta dalla versione {version}",
+    "restart_on": "↻ Riparte dopo una nuova versione",
+    "restart_off": "Mantiene la sua approvazione",
+    "approve_step": "Approva: {name}",
+    "corrections": {
+      "title": "Correzioni alla versione {number}",
+      "description": "Tutte le approvazioni restano in pausa finché non viene aggiunta una nuova versione.",
+      "label": "Descrivi le modifiche necessarie",
+      "placeholder": "Es. modificare il testo o correggere la linea di fustella…",
+      "comment_required": "Il commento è obbligatorio.",
+      "open_remarks": "Le osservazioni aperte su questa versione valgono come motivo: {count}. Il commento è facoltativo.",
+      "submit": "Richiedi correzioni"
+    },
+    "choose": {
+      "title": "Scegli approvazione",
+      "none": "Al momento nessun passaggio è disponibile per la tua approvazione."
+    },
+    "editor": {
+      "title": "Workflow di approvazione",
+      "description": "Imposta le persone, le scadenze e le condizioni di sblocco. I passaggi con le stesse condizioni possono essere approvati in parallelo. Ogni passaggio è necessario per completare l’approvazione.",
+      "restart_all": "Una nuova versione riavvia tutte le approvazioni",
+      "restart_all_hint": "Disattivalo per un passaggio per mantenere la sua approvazione precedente, già completata.",
+      "step_number": "Passaggio {number}",
+      "move_up": "Sposta in alto il passaggio {number}",
+      "move_down": "Sposta in basso il passaggio {number}",
+      "remove_step": "Rimuovi il passaggio {number}",
+      "remove_blocked": "Rimuovi prima le dipendenze da questo passaggio in: {steps}.",
+      "unnamed_step": "Passaggio senza nome",
+      "name": "Nome del passaggio",
+      "name_placeholder": "Es. Contenuto, Marchio, Prestampa",
+      "approver": "Approvatore",
+      "approver_placeholder": "Scegli una persona",
+      "no_due_date": "Nessuna scadenza",
+      "unlock": "Sblocco",
+      "unlock_sequential": "Dopo tutti i passaggi precedenti",
+      "unlock_custom": "Dopo passaggi selezionati / in parallelo",
+      "unlock_always": "Sempre disponibile",
+      "prerequisites": "Approvazioni richieste per il passaggio {number}",
+      "prerequisites_hint": "Seleziona ogni condizione. Se non ne selezioni nessuna, il passaggio è disponibile fin dall’inizio.",
+      "no_other_steps": "Aggiungi altri passaggi per impostare le condizioni.",
+      "restart_step": "Riparti dopo una nuova versione",
+      "restart_step_aria": "Il passaggio {number} riparte dopo una nuova versione",
+      "add_step": "Aggiungi passaggio",
+      "notice": "Modificare l’ordine, i nomi, gli approvatori o le condizioni di sblocco reimposta le approvazioni della versione corrente. Modificare le scadenze o gli interruttori di riavvio mantiene le decisioni.",
+      "reset_notice": "Questa modifica reimposta le approvazioni già date sulla versione {number}.",
+      "reset_title": "Reimpostare le approvazioni della versione {number}?",
+      "reset_description": "Le decisioni già prese su questa versione vengono cancellate e la sua approvazione ricomincia. Le versioni precedenti non vengono modificate.",
+      "back": "Indietro",
+      "save_and_reset": "Salva e reimposta le approvazioni",
+      "issues": {
+        "empty_workflow": "Il workflow richiede almeno un passaggio.",
+        "name_required": "Assegna un nome al passaggio.",
+        "approver_required": "Scegli chi approva questo passaggio.",
+        "self_dependency": "Un passaggio non può attendere la propria approvazione.",
+        "missing_dependency": "Il passaggio attende un passaggio che non esiste.",
+        "cycle": "Le condizioni di sblocco formano un ciclo. Modifica le condizioni o l’ordine dei passaggi."
+      },
+      "suggestions_title": "Suggerimenti (RACI):",
+      "suggestion_aria": "Scegli {name} come approvatore"
+    },
+    "history": {
+      "load_error": "Impossibile caricare la cronologia.",
+      "empty": "Non è ancora successo nulla.",
+      "created": "{actor} ha creato l’accettazione.",
+      "version_added": "{actor} ha aggiunto la versione {number} per l’approvazione ({kept} approvazioni mantenute su {steps}).",
+      "step_approved": "{actor} ha approvato {step} sulla versione {number}.",
+      "approved": "La versione {number} è approvata.",
+      "corrections_requested": "{actor} ha richiesto correzioni alla versione {number}.",
+      "workflow_changed": "{actor} ha modificato il workflow.",
+      "approvals_reset": "Le approvazioni della versione {number} sono state reimpostate.",
+      "escalated": "Passaggio {step}: scadenza trascorsa, escalation effettuata.",
+      "version_withdrawn": "{actor} ha ritirato la versione {number}.",
+      "corrections_answered": "{actor} ha risposto alle correzioni della versione precedente ({count} risposte), vedere la versione {number}.",
+      "delegated": "{actor} ha delegato {step} da {from} a {to}."
+    },
+    "toasts": {
+      "approved": "Approvato.",
+      "approve_failed": "Impossibile approvare il passaggio.",
+      "corrections_requested": "Correzioni richieste.",
+      "corrections_failed": "Impossibile richiedere le correzioni.",
+      "version_added": "Versione aggiunta per l’approvazione.",
+      "version_failed": "Il file è stato caricato, ma non è stato possibile inviarlo per l’approvazione.",
+      "workflow_saved": "Workflow salvato.",
+      "workflow_saved_reset": "Workflow salvato. Le approvazioni della versione {number} sono state reimpostate.",
+      "workflow_failed": "Impossibile salvare il workflow.",
+      "withdrawn": "Versione ritirata.",
+      "withdraw_failed": "Non è stato possibile ritirare la versione.",
+      "answers_saved": "Risposte inviate.",
+      "answers_failed": "Non è stato possibile inviare le risposte.",
+      "delegated": "Passaggio delegato.",
+      "delegate_failed": "Non è stato possibile delegare il passaggio."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} approvati",
+      "corrections_requested": "correzioni richieste"
+    },
+    "errors": {
+      "not_an_approval": "Questo elemento di lavoro non è un’accettazione.",
+      "forbidden": "Non hai il permesso di visualizzare questo elemento di lavoro.",
+      "not_found": "Non trovato.",
+      "not_allowed": "Solo un responsabile dell’accettazione o un amministratore del progetto può farlo.",
+      "not_approver": "Solo la persona assegnata a un passaggio può approvarlo.",
+      "step_not_available": "Questo passaggio non può ancora essere approvato.",
+      "review_blocked": "Sono state richieste correzioni. Aggiungi prima una versione corretta.",
+      "not_latest_version": "Le approvazioni sono possibili solo sull’ultima versione.",
+      "no_version": "Aggiungi prima una versione del file.",
+      "comment_required": "Descrivi le correzioni, oppure aggiungi prima un’osservazione alla versione.",
+      "comment_too_long": "Il commento è troppo lungo.",
+      "empty_workflow": "Il workflow richiede almeno un passaggio.",
+      "duplicate_step": "I passaggi devono essere diversi.",
+      "invalid_unlock_mode": "Regola di sblocco non valida.",
+      "missing_dependency": "Una condizione di sblocco punta a un passaggio che è stato rimosso.",
+      "self_dependency": "Un passaggio non può attendere la propria approvazione.",
+      "cycle": "Le condizioni di sblocco formano un ciclo. Modifica le condizioni o l’ordine dei passaggi.",
+      "invalid_approver": "Un approvatore deve essere un membro attivo del progetto.",
+      "approver_required": "Ogni passaggio richiede un approvatore.",
+      "name_required": "Ogni passaggio richiede un nome.",
+      "name_too_long": "Il nome di un passaggio è troppo lungo.",
+      "too_many_steps": "Un workflow ha al massimo 50 passaggi.",
+      "invalid_due_date": "Una scadenza non è valida.",
+      "other_work_item": "Il file appartiene a un altro elemento di lavoro.",
+      "other_document": "Ogni versione di un’accettazione deve essere una versione dello stesso file.",
+      "state_group_missing": "Il progetto non ha alcuno stato nel gruppo richiesto dall’accettazione. Aggiungine uno nelle impostazioni del progetto.",
+      "invalid_type": "Questo tipo di file non può essere caricato.",
+      "invalid_size": "Il file è vuoto o la sua dimensione non è valida.",
+      "file_too_large": "Il file è più grande del consentito.",
+      "type_changed": "Una nuova versione deve essere dello stesso tipo di file della prima.",
+      "changed_externally": "Il file è stato modificato in SharePoint dopo l’ultima versione.",
+      "name_taken": "Nella raccolta esiste già un file con questo nome.",
+      "upload_incomplete": "Il file non è arrivato completamente nell’archivio. Riprova.",
+      "size_mismatch": "Il file archiviato non ha la dimensione annunciata. Riprova.",
+      "upload_expired": "Il caricamento ha richiesto troppo tempo. Riprova.",
+      "not_configured": "L’archivio dei documenti non è disponibile.",
+      "throttled": "L’archivio è occupato. Riprova tra un momento.",
+      "upload_unsupported": "Questo archivio non può ricevere caricamenti dal browser.",
+      "upload_failed": "Impossibile inviare il file all’archivio.",
+      "version_decided": "Qualcuno ha già deciso su questa versione, quindi non può essere ritirata.",
+      "request_not_current": "Le risposte si danno sulla versione che segue quella corretta.",
+      "explanation_required": "Spieghi perché il punto è stato lasciato com’è.",
+      "answer_too_long": "La risposta è troppo lunga.",
+      "delegate_not_allowed": "Solo l’approvatore di questo passaggio, un responsabile dell’accettazione o un amministratore del progetto può delegarlo.",
+      "no_department": "L’approvatore non appartiene ad alcun reparto, quindi solo un amministratore del progetto può delegare questo passaggio.",
+      "other_department": "Un passaggio può essere delegato solo a una persona dello stesso reparto del suo approvatore.",
+      "step_decided": "Questo passaggio è già deciso e non può più essere delegato.",
+      "same_approver": "Questa persona approva già il passaggio."
+    },
+    "withdraw": {
+      "action": "Ritira",
+      "title": "Ritirare la versione {number}?",
+      "description": "La versione resta nella cronologia come ritirata e l’approvazione torna alla versione precedente. Gli approvatori che erano stati interpellati vengono avvisati.",
+      "confirm": "Ritira versione"
+    },
+    "reasons": {
+      "title": "Correzioni alla versione {number}",
+      "reason": "Motivo",
+      "remark": "Osservazione, pagina {page}",
+      "fixed": "Corretto",
+      "explained": "Spiegato",
+      "waiting": "Ancora nessuna risposta",
+      "answer": "Rispondi alle correzioni",
+      "dialog_title": "Rispondi alle correzioni",
+      "dialog_description": "Per ogni punto indichi che è corretto in questa versione oppure spieghi perché è stato lasciato com’è. Gli approvatori vedono le sue risposte accanto alla versione.",
+      "text_placeholder": "Nota breve",
+      "save": "Invia risposte"
+    },
+    "delegate": {
+      "action": "Delega",
+      "action_aria": "Delega il passaggio {name}",
+      "title": "Delega passaggio",
+      "description": "Passi {step} a una persona dello stesso reparto di {approver}. Una decisione già presa resta alla persona che l’ha presa.",
+      "label": "Nuovo approvatore",
+      "placeholder": "Scegli una persona",
+      "none": "Non c’è nessuno a cui passare questo passaggio. Un passaggio può andare alle persone del reparto dell’approvatore; un amministratore del progetto può scegliere chiunque nel progetto.",
+      "submit": "Delega"
+    }
+  },
+  "document_upload": {
+    "failed": "Impossibile caricare il file.",
+    "uploading": "Caricamento… {percent}%",
+    "checking": "Verifica del file… {percent}%",
+    "finishing": "Completamento…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "In attesa della mia approvazione",
+      "owned": "Mie",
+      "all": "Tutte"
+    },
+    "views": {
+      "label": "Vista",
+      "cards": "Schede",
+      "board": "Bacheca",
+      "list": "Elenco"
+    },
+    "stages": {
+      "preparation": "Preparazione",
+      "in_approval": "In approvazione",
+      "corrections_requested": "Correzioni richieste",
+      "approved": "Approvata"
+    },
+    "table": {
+      "name": "Elemento di lavoro",
+      "stage": "Fase",
+      "version": "Versione",
+      "steps": "Passaggi",
+      "due_date": "Scadenza",
+      "owner": "Proprietario"
+    },
+    "csv": {
+      "key": "Chiave",
+      "name": "Nome",
+      "stage": "Fase",
+      "version": "Versione",
+      "steps": "Passaggi approvati",
+      "due_date": "Scadenza",
+      "owner": "Proprietario",
+      "approvers_now": "In attesa di"
+    },
+    "search_label": "Cerca accettazioni",
+    "search_placeholder": "Cerca per nome o chiave",
+    "refresh": "Aggiorna",
+    "load_error": "Impossibile caricare le accettazioni.",
+    "load_more": "Carica altro",
+    "shown": "Visualizzati {shown} di {total}",
+    "board_partial": "La bacheca mostra le accettazioni caricate finora. Carica altro per vedere il resto.",
+    "card": {
+      "version": "Versione {number}",
+      "no_version": "Nessuna versione ancora",
+      "steps": "{approved} / {total} passaggi approvati",
+      "waiting_for_you": "In attesa di te",
+      "no_owner": "Nessun proprietario",
+      "no_due_date": "Nessuna scadenza"
+    },
+    "filters": {
+      "button": "Filtri",
+      "button_active": "Filtri ({count})",
+      "clear": "Cancella filtri",
+      "stage": "Fase",
+      "all_stages": "Tutte le fasi",
+      "project": "Progetto",
+      "all_projects": "Tutti i progetti",
+      "owner": "Proprietario",
+      "approver": "Approvatore",
+      "anyone": "Chiunque",
+      "due_from": "Scadenza dal",
+      "due_to": "Scadenza fino al",
+      "overdue": "Solo scadute",
+      "sort": "Ordina per",
+      "order": {
+        "due": "Scadenza",
+        "-updated": "Aggiornate di recente",
+        "name": "Nome"
+      }
+    },
+    "empty": {
+      "title_waiting": "Niente attende la tua approvazione",
+      "description_waiting": "Le accettazioni che richiedono la tua decisione compaiono qui.",
+      "title_owned": "Non possiedi accettazioni",
+      "description_owned": "Le accettazioni degli elementi di lavoro di cui sei proprietario compaiono qui.",
+      "title_all": "Ancora nessuna accettazione",
+      "description_all": "Le accettazioni compaiono qui quando un file viene inviato in accettazione in un elemento di lavoro.",
+      "filtered_title": "Nessuna accettazione corrispondente",
+      "filtered_description": "Modifica o cancella i filtri per vedere di più."
+    },
+    "export": {
+      "button": "Esporta CSV",
+      "title": "Esportazione incompleta",
+      "capped": "Il file contiene solo le prime {limit} accettazioni.",
+      "failed": "Esportazione non riuscita. Riprova."
+    },
+    "detail": {
+      "title": "Accettazione",
+      "back": "Torna alle accettazioni",
+      "viewer": "Visualizzatore di file",
+      "no_version": "Questa accettazione non ha ancora una versione.",
+      "unavailable_title": "L’accettazione non è disponibile",
+      "unavailable_description": "Impossibile caricare l’accettazione."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nuova pagina",
+    "new_subpage": "Nuova sottopagina",
+    "workspace_pages": "Pagine dello spazio di lavoro",
+    "project_pages": "Pagine dei progetti",
+    "share_with_workspace": "Condividi con lo spazio di lavoro",
+    "archived": "Pagine archiviate",
+    "expand": "Espandi {name}",
+    "collapse": "Comprimi {name}",
+    "move": "Sposta",
+    "move_description": "Scelga la pagina sotto cui collocarla.",
+    "move_to_top": "Livello superiore",
+    "empty_title": "Ancora nessuna pagina",
+    "empty_description": "Le pagine dello spazio di lavoro appartengono all’intero spazio, non a un progetto. Crei la prima.",
+    "home_description": "Scelga una pagina nella barra laterale o ne crei una nuova.",
+    "projects_empty": "Nessuna pagina di progetto che possa aprire.",
+    "more_pages": "Altre pagine in questo progetto: apra il progetto per vederle tutte.",
+    "archived_empty": "Nessuna pagina archiviata.",
+    "create_failed": "Impossibile creare la pagina.",
+    "move_failed": "Impossibile spostare la pagina. Non può essere collocata sotto se stessa o le proprie sottopagine, e l’annidamento ha un limite di profondità.",
+    "moved": "Pagina spostata."
+  },
+  "sharepoint_attachments": {
+    "upload": "Carica su SharePoint",
+    "link": "Collega file SharePoint",
+    "link_title": "Collega un file da SharePoint",
+    "link_description": "Selezioni un file dalla libreria «{library}» oppure incolli il suo indirizzo. Il file non viene copiato, resta in SharePoint.",
+    "browse_tab": "Sfoglia",
+    "url_tab": "Incolla indirizzo",
+    "folder": "cartella",
+    "not_linkable": "non può essere allegato",
+    "link_action": "Collega",
+    "loading": "Caricamento…",
+    "empty_folder": "Questa cartella è vuota.",
+    "load_error": "Impossibile leggere la cartella.",
+    "link_error": "Impossibile collegare il file.",
+    "url_label": "Indirizzo del file in SharePoint",
+    "url_hint": "Copi l'indirizzo dal browser mentre il file è aperto in SharePoint. I link di condivisione non funzionano.",
+    "url_invalid": "Questo non sembra un indirizzo SharePoint.",
+    "uploaded_title": "File caricato",
+    "uploaded_message": "Il file è in SharePoint ed è allegato a questo elemento di lavoro.",
+    "linked_title": "File collegato",
+    "linked_message": "Il file SharePoint è allegato a questo elemento di lavoro. Non è stato copiato.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Questo file è conservato in SharePoint.",
+    "checksum_mismatch": "Il file archiviato non corrisponde più a quello caricato.",
+    "open_in_sharepoint": "Apri in SharePoint",
+    "take_over_changes": "Recupera le modifiche da SharePoint",
+    "updated_title": "Allegato aggiornato",
+    "updated_message": "L'allegato mostra ora il file attuale (versione {number}).",
+    "no_changes_title": "Nessuna modifica",
+    "no_changes_message": "Il file non è cambiato dalla versione mostrata.",
+    "update_error": "Impossibile recuperare le modifiche.",
+    "errors": {
+      "sharepoint_unavailable": "In questo progetto non è possibile allegare file di SharePoint. SharePoint non è configurato oppure il progetto non ha una libreria SharePoint.",
+      "invalid_path": "Da questo percorso non è possibile collegare file di SharePoint.",
+      "invalid_url": "Incolli l'indirizzo di un file così come SharePoint lo mostra nel browser.",
+      "outside_library": "Questo indirizzo non appartiene alla libreria SharePoint di questo progetto.",
+      "url_unavailable": "Questa libreria non ha un indirizzo, quindi un file non può essere trovato tramite il suo indirizzo. Lo selezioni dall'elenco.",
+      "sharing_link": "Questo è un link di condivisione. Apra il file in SharePoint e copi l'indirizzo dal browser, oppure selezioni il file dall'elenco.",
+      "not_a_file": "Questa è una cartella, non un file.",
+      "file_missing": "SharePoint non contiene più questo file.",
+      "already_attached": "Questo file è già allegato a questo elemento di lavoro.",
+      "checksum_mismatch": "Il file archiviato di questa versione non corrisponde a quello caricato.",
+      "document_missing": "Il documento di questo allegato non esiste più."
     }
   }
 }

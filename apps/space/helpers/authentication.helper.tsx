@@ -94,6 +94,8 @@ export enum EAuthenticationErrorCodes {
   ADMIN_AUTHENTICATION_FAILED = "5175",
   ADMIN_USER_ALREADY_EXIST = "5180",
   ADMIN_USER_DOES_NOT_EXIST = "5185",
+  // Rate limit
+  RATE_LIMIT_EXCEEDED = "5900",
 }
 
 export type TAuthErrorInfo = {
@@ -384,6 +386,10 @@ const errorCodeMessages: { [key in EAuthenticationErrorCodes]: TErrorCopy } = {
     title: "auth.error_alerts.titles.admin_user_does_not_exist",
     message: (t) => linkMessage(t("auth.error_alerts.admin_user_does_not_exist_message"), `/admin`),
   },
+  [EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED]: {
+    title: `Too many attempts`,
+    message: () => `Rate limit exceeded. Please try again later.`,
+  },
 };
 
 export const authErrorHandler = (
@@ -446,6 +452,7 @@ export const authErrorHandler = (
     EAuthenticationErrorCodes.ADMIN_USER_DOES_NOT_EXIST,
     EAuthenticationErrorCodes.BOT_USER_LOGIN_FORBIDDEN,
     EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED,
+    EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED,
   ];
 
   if (bannerAlertErrorCodes.includes(errorCode))

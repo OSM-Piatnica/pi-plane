@@ -177,5 +177,17 @@
     "message": "Tin nhắn:",
     "reply": "Hãy trả lời email này để trả lời trực tiếp {sender}.",
     "note": "Lưu ý: Email này được gửi đến <span>{email}</span> vì bạn là quản trị viên của không gian làm việc này."
+  },
+  "approval_updates": {
+    "title": "Phê duyệt",
+    "version_added": "<strong>{actor}</strong> đã thêm phiên bản {version} để phê duyệt.",
+    "step_unlocked": "Bước phê duyệt <strong>{step}</strong> của bạn hiện đã khả dụng (phiên bản {version}).",
+    "step_approved": "<strong>{actor}</strong> đã phê duyệt bước <strong>{step}</strong> ở phiên bản {version}.",
+    "corrections_requested": "<strong>{actor}</strong> đã yêu cầu chỉnh sửa phiên bản {version}.",
+    "approved": "<strong>{actor}</strong> đã phê duyệt phiên bản {version}: mọi bước đều đã được phê duyệt.",
+    "escalated": "Đã quá hạn bước phê duyệt <strong>{step}</strong> (phiên bản {version}).",
+    "corrections_answered": "<strong>{actor}</strong> đã phản hồi các chỉnh sửa của phiên bản trước ({answered} phản hồi): xem phiên bản {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> đã rút lại phiên bản {version}.",
+    "delegated": "<strong>{actor}</strong> đã ủy quyền bước phê duyệt <strong>{step}</strong> cho bạn."
   }
 }

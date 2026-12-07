@@ -34,7 +34,8 @@ export type TEditorFlaggingHookProps = {
  */
 export const useEditorFlagging = (_props: TEditorFlaggingHookProps): TEditorFlaggingHookReturnType => ({
   document: {
-    disabled: ["ai", "collaboration-cursor"],
+    // the page editor shows the carets of the other people editing the page
+    disabled: ["ai"],
     flagged: [],
   },
   liteText: {

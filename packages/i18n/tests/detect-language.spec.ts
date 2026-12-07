@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { SUPPORTED_LANGUAGES } from "../src/constants/language";
+import { SUPPORTED_LANGUAGES, normalizeLanguageCode } from "../src/constants/language";
 import { detectLanguage } from "../src/core/detect-language";
 
 describe("detectLanguage", () => {
@@ -13,6 +13,7 @@ describe("detectLanguage", () => {
     expect(detectLanguage(["pl-PL"])).toBe("pl");
     expect(detectLanguage(["de-AT"])).toBe("de");
     expect(detectLanguage(["en-GB"])).toBe("en");
+    expect(detectLanguage(["uk-UA"])).toBe("uk");
   });
 
   it("prefers an exact regional locale over its base", () => {
@@ -22,7 +23,6 @@ describe("detectLanguage", () => {
   });
 
   it("maps tags whose app code differs from the BCP 47 tag", () => {
-    expect(detectLanguage(["uk-UA"])).toBe("ua");
     expect(detectLanguage(["be-BY"])).toBe("be");
     expect(detectLanguage(["ka"])).toBe("ka-ge");
     expect(detectLanguage(["vi"])).toBe("vi-VN");
@@ -51,5 +51,23 @@ describe("detectLanguage", () => {
     for (const tag of ["en-US", "pl-PL", "uk", "zh-HK", "nb-NO", "pt", "ja-JP"]) {
       expect(supported).toContain(detectLanguage([tag]));
     }
+  });
+});
+
+describe("normalizeLanguageCode", () => {
+  it("reads the old Ukrainian code as uk", () => {
+    expect(normalizeLanguageCode("ua")).toBe("uk");
+  });
+
+  it("leaves current codes as they are", () => {
+    for (const { value } of SUPPORTED_LANGUAGES) {
+      expect(normalizeLanguageCode(value)).toBe(value);
+    }
+  });
+
+  it("offers Ukrainian once, as uk", () => {
+    const values = SUPPORTED_LANGUAGES.map((language) => language.value);
+    expect(values.filter((value) => value === "uk")).toHaveLength(1);
+    expect(values).not.toContain("ua");
   });
 });

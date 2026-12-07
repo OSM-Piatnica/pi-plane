@@ -1,5 +1,6 @@
 # Copyright (c) 2023-present Plane Software, Inc. and contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
 # Third party imports
@@ -7,6 +8,7 @@ from rest_framework import serializers
 
 # Module import
 from plane.db.models import Account, FileAsset, Profile, User, Workspace, WorkspaceMemberInvite
+from plane.utils.language_codes import normalize_language_code
 from plane.utils.url import contains_url
 
 from .base import BaseSerializer
@@ -217,6 +219,10 @@ class ProfileSerializer(BaseSerializer):
         model = Profile
         fields = "__all__"
         read_only_fields = ["user"]
+
+    def validate_language(self, value):
+        # an old client may still send the legacy Ukrainian code `ua`; it is stored as `uk`
+        return normalize_language_code(value)
 
 
 class AccountSerializer(BaseSerializer):

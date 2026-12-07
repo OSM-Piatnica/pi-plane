@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "預設應用程式",
+      "default_app_description": "進入此工作區時開啟的應用程式。",
+      "heading": "應用程式",
+      "last_used_app": "上次使用的應用程式",
+      "workspace_default": "工作區預設：{app}"
+    },
     "switch_to": {
-      "projects": "切換至專案"
+      "projects": "切換至專案",
+      "initiatives": "切換至舉措",
+      "lite": "切換到我的任務",
+      "wiki": "切換到 Wiki",
+      "approvals": "切換至驗收"
+    },
+    "apps": {
+      "initiatives": "舉措",
+      "lite": "我的任務",
+      "wiki": "Wiki",
+      "approvals": "驗收"
+    },
+    "open_projects": "開啟專案",
+    "hint": {
+      "title": "您的應用程式在左側",
+      "description": "左側的列可在此工作區的應用程式之間切換：{apps}。按 G，再按數字，即可跳至對應的應用程式。",
+      "dismiss": "知道了"
     }
   },
   "approve": "核准",
+  "baseline": {
+    "active": "使用中",
+    "bar_tooltip": "{name}：{start} – {end}",
+    "compare": "與此基準線比較",
+    "delete_confirm": "要刪除基準線「{name}」嗎？此操作無法復原。",
+    "delete_error": "無法刪除基準線。",
+    "delete_title": "刪除基準線",
+    "deleted": "基準線已刪除。",
+    "end_variance_tooltip": "計畫結束：{variance}。",
+    "label": "基準線",
+    "limit_reached": "一個專案最多保留 {count} 條基準線。請先刪除一條。",
+    "load_error": "無法載入基準線。",
+    "none": "尚未儲存任何基準線",
+    "on_plan": "依計畫",
+    "rename": "重新命名",
+    "rename_title": "重新命名基準線",
+    "save": "儲存基準線",
+    "save_description": "將專案工作項目的目前日期儲存為新的基準線，並設為使用中。",
+    "save_error": "無法儲存基準線。",
+    "saved": "基準線已儲存。",
+    "saved_baselines": "已儲存的基準線",
+    "saved_deadline": "{name} 中的截止日期：{date}",
+    "set_active": "設為使用中",
+    "show": "顯示基準線",
+    "tooltip": "在每個長條下方以灰色痕跡顯示已儲存的計畫，並以工作日顯示差異。",
+    "update_error": "無法修改基準線。",
+    "variance_days": "{days} 天"
+  },
   "duration": "持續時間",
   "duration_days": "{count, plural, other {# 天}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "移動",
         "content": "此變更會破壞相依關係。可以將以下工作事項順延（維持其工期），使所有相依關係仍然成立：",
+        "deadline_overrun": "{issue} 將超過截止日期 {count, plural, one {# 個工作日} other {# 個工作日}}。",
+        "deadline_overrun_more": "{issue} 已超過截止日期 {previous, plural, one {# 個工作日} other {# 個工作日}}，移動後將超過 {count, plural, one {# 個工作日} other {# 個工作日}}。",
+        "save": "儲存",
+        "sub_items_content": "此工作事項包含子工作事項。它們可以隨之移動相同的工作日數，並保持各自的工期。",
+        "sub_items_dependents": "相依於它們的工作事項也會隨之移動：",
+        "sub_items_title": "是否同時移動子工作事項？",
+        "sub_items_toggle": "{count, plural, one {同時移動 # 個子工作事項} other {同時移動 # 個子工作事項}}",
         "title": "是否同時移動依賴它的工作事項？"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "工作事項有負責人後，只有其負責人、專案負責人和專案管理員可以變更它：欄位、狀態、日期、子工作事項、關係、連結、附件、週期和模組，以及刪除和封存。任何人仍可留言。沒有負責人的工作事項對所有成員開放。",
           "title": "只有負責人、專案負責人和管理員可以變更工作事項"
+        },
+        "reschedule_offer": {
+          "description": "當日期變更會破壞相依關係時，提議將相依的工作事項順延，而不是拒絕該變更。關閉後，此類變更將被拒絕。也會提議將被移動的上層項目的子工作事項隨之移動；關閉後，子工作事項保持不變。",
+          "title": "提議順延相依的工作事項"
         }
       },
       "save_error": "無法儲存工作流程設定。",
@@ -196,6 +258,36 @@
           "title": "此項重複"
         }
       }
+    },
+    "documents": {
+      "heading": "文件",
+      "description": "此專案新文件的存放位置：工作區預設位置、其他文件庫或 Pi-Plane 儲存空間，以及存放的資料夾。",
+      "not_configured": "此執行個體尚未設定 SharePoint，因此此專案的文件存放在 Pi-Plane 儲存空間中。執行個體管理員可在 God Mode 的「整合 → SharePoint」中設定。",
+      "native_name": "Pi-Plane 儲存空間",
+      "store": {
+        "label": "新文件存放到",
+        "workspace": "工作區預設位置（{name}）",
+        "sharepoint": "工作區的文件庫",
+        "native": "Pi-Plane 儲存空間"
+      },
+      "no_libraries": "工作區尚無文件庫。工作區管理員可在工作區設定的「文件庫」中新增。",
+      "library": "文件庫",
+      "folder": "專案資料夾",
+      "folder_hint": "位於文件庫的根資料夾內；留空表示 {identifier}。新文件會存放到 {path}，工作事項的文件則存放到其中以該工作事項命名的資料夾。",
+      "existing_stay": "已存放的文件不會移動。",
+      "saved": "已儲存。",
+      "current": {
+        "label": "新文件存放到",
+        "sharepoint": "SharePoint，文件庫 {library}，資料夾 {folder}",
+        "native": {
+          "chosen": "Pi-Plane 儲存空間（為此專案所選）。",
+          "no_library": "Pi-Plane 儲存空間：工作區沒有預設文件庫。",
+          "sharepoint_off": "Pi-Plane 儲存空間：此執行個體尚未設定 SharePoint。"
+        }
+      },
+      "open_folder": "在 SharePoint 中開啟資料夾",
+      "open_root_folder": "在 SharePoint 中開啟文件庫資料夾",
+      "folder_not_yet": "專案資料夾會在存放第一份文件時建立。"
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "拒絕",
+  "schedule_analysis": {
+    "critical_bar": "位於關鍵路徑上：延誤會延後專案結束時間",
+    "critical_path": "關鍵路徑",
+    "critical_path_tooltip": "醒目顯示一旦延誤就會延後專案結束時間的工作事項。",
+    "cycles": "部分工作事項彼此循環相依；這些關係已被排除。",
+    "filter_ignored": "已忽略「關鍵路徑」篩選器：含日期的工作事項過多，無法判定關鍵路徑。",
+    "float": "浮時",
+    "float_critical": "無（關鍵路徑）",
+    "float_days": "{count, plural, one {# 個工作日} other {# 個工作日}}",
+    "float_help": "在不延後專案結束時間的前提下，此工作事項可以延後的工作日數",
+    "inverted": "部分工作事項的結束日期早於開始日期；這些工作事項已被排除。",
+    "load_error": "無法載入關鍵路徑。",
+    "needed_by": "最遲需完成於",
+    "needed_by_help": "能讓相依於此工作事項的工作事項趕上截止日期的最晚結束時間",
+    "truncated": "僅分析了最前面的含日期工作事項（上限：{count}）。不會醒目標示任何內容。"
+  },
   "settings_empty_state": {
     "imports": {
       "description": "您目前沒有任何匯入紀錄。將檔案匯入專案後，所有紀錄都會顯示在這裡。",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "正在載入類型…",
+    "milestone_after_due": "晚於到期日",
     "property_values_save_failed": "工作項目已建立，但無法儲存額外的屬性。請至工作項目詳細資料中填寫。",
-    "select_placeholder": "類型"
+    "select_placeholder": "類型",
+    "system_managed": {
+      "change_refused": "此工作項目類型由系統管理。工作項目無法切換為此類型，也無法從此類型切換為其他類型。",
+      "tooltip": "此類型由系統設定，無法變更。",
+      "state_refused": "驗收會變更此工作事項的狀態。無法手動變更。",
+      "review_refused": "審查工作事項是作為驗收的一個步驟建立的。無法手動建立。"
+    }
+  },
+  "workspace_features": {
+    "description": "為此工作區中的所有人開啟或關閉 Pi-Plane 的各項功能。",
+    "items": {
+      "initiatives": {
+        "title": "舉措",
+        "description": "跨專案的目標與舉措，並提供進度與狀態更新。"
+      },
+      "raci": {
+        "description": "部門可在工作項目上承擔角色（負責、核准、諮詢、知會）。每個專案在其功能設定中啟用。",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "我的任務",
+        "description": "一個簡單的應用程式，顯示每個人自己的工作事項：現在要做什麼、在等什麼、什麼已逾期。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "屬於工作區的頁面，支援巢狀結構，與您參與的專案頁面並列顯示。"
+      },
+      "approvals": {
+        "title": "驗收",
+        "description": "集中呈現所有驗收的應用程式：卡片、清單與依階段劃分的看板，以及用於審閱檔案的全螢幕頁面。"
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "啟用",
+        "add": "新增部門",
+        "code": "代碼",
+        "code_hint": "簡短的標示，例如 RM。",
+        "color": "顏色",
+        "created": "已新增部門。",
+        "deactivate": "停用",
+        "delete_content": "此部門中的人員仍會保留在工作區中，但不再屬於任何部門。指派給該部門的工作事項將失去此指派。此動作無法復原。",
+        "deleted": "已刪除部門。",
+        "department": "部門",
+        "description": "貴組織的部門。每個人在工作區中屬於一個部門。部門同時也是群組，因此擁有成員，也可以將工作事項指派給部門。",
+        "edit": "編輯部門",
+        "empty": "尚無部門。",
+        "import": "匯入清單",
+        "import_done": "已新增部門：{count}。",
+        "import_hint": "每行貼上一個部門，格式為「代碼;名稱」。已存在的部門會被略過。",
+        "import_invalid_lines": "無法使用的行：{lines}",
+        "import_summary": "待新增：{create}。已存在：{existing}。",
+        "import_title": "匯入部門",
+        "inactive": "已停用",
+        "move_down": "下移",
+        "move_up": "上移",
+        "no_color": "無顏色",
+        "title": "部門",
+        "updated": "已儲存部門。"
+      },
       "exports": {
         "all_projects": "所有專案",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "標籤",
             "modules": "模組",
             "parents": "上層工作項目",
+            "raci": "RACI 角色",
             "relations": "工作項目之間的關聯",
             "select_all": "全選",
             "subscribers": "訂閱者"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "選用",
             "properties_empty": "此類型尚無自訂屬性。",
+            "system_type_name": "這是由系統管理的類型名稱。此項目不會隨模板一起儲存。",
             "task": {
               "description": "用於日常任務的標準工作項目類型。",
               "title": "任務"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "新增類型",
+        "catalogue": {
+          "add_selected": "新增所選",
+          "button": "從目錄新增",
+          "in_workspace": "已在工作區中",
+          "intro": "附有圖示、描述範本和建議屬性的現成類型。工作區已有的類型不會再次新增；每個工作區只有一個里程碑類型。",
+          "no_properties": "沒有建議的屬性",
+          "properties": "屬性：{properties}",
+          "title": "從目錄新增",
+          "toasts": {
+            "add_failed": {
+              "message": "請再試一次。",
+              "title": "無法新增類型"
+            },
+            "added": {
+              "message": "所選類型已新增到工作區。",
+              "title": "已新增類型"
+            }
+          }
+        },
         "delete_confirm": "要移除此工作項目類型嗎？現有工作項目的資料將會保留。",
         "description": "定義具有獨立識別、自訂屬性與專案範圍的工作項目類型。可切換類型的啟用狀態，而不影響現有項目。",
         "edit_type": "編輯類型",
         "epic_badge": "史詩",
         "form": {
           "description_label": "描述",
+          "description_template_hint": "當描述為空時，插入到此類型新工作項目的描述中。",
+          "description_template_label": "描述範本",
+          "description_template_placeholder": "此類型每個工作項目開頭的標題和清單",
           "is_active": "啟用",
           "is_epic": "Epic 類型",
           "modal_intro": "為類型命名、選擇圖示，並僅附加此類工作所需的屬性，接著將其指派給應該可使用它的專案。",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "核准",
+          "milestone": "里程碑",
+          "review": "審查"
+        },
+        "system_type_hint": "系統正在使用此類型。可以變更其名稱、圖示、描述和屬性，但無法在此將其刪除、停用或指派給專案。",
         "table": {
           "name": "類型",
           "no_projects": "未指派",
@@ -629,7 +826,932 @@
             "title": "類型已儲存"
           }
         }
+      },
+      "document_libraries": {
+        "title": "文件庫",
+        "description": "此工作區文件的存放位置：SharePoint 文件庫或 Pi-Plane 儲存空間。除非專案另行選擇，新文件會存放到預設位置。",
+        "add": "新增文件庫",
+        "added": "已新增文件庫。",
+        "edit": "編輯文件庫",
+        "updated": "已更新文件庫。",
+        "remove": "移除",
+        "removing": "正在移除",
+        "removed": "已移除文件庫。",
+        "remove_title": "要移除 {name} 嗎？",
+        "remove_content": "此文件庫中已有的文件會保留在其中，仍可開啟。選擇此文件庫的專案會改回使用工作區預設值。SharePoint 中的內容不會被刪除。",
+        "default": "預設",
+        "make_default": "設為預設",
+        "default_inactive": "在 SharePoint 尚未設定期間，不會使用預設文件庫：新文件會存放到 Pi-Plane 儲存空間。",
+        "open_in_sharepoint": "在 SharePoint 中開啟",
+        "root_folder_value": "根資料夾：{folder}",
+        "usage": "{documents, plural, one {# 份文件} other {# 份文件}}，{projects, plural, one {# 個專案選用} other {# 個專案選用}}",
+        "not_configured_title": "SharePoint 尚未設定",
+        "native": {
+          "name": "Pi-Plane 儲存空間",
+          "description": "Pi-Plane 本身的檔案儲存空間。一律可用；在 SharePoint 尚未設定或沒有預設文件庫時使用。"
+        },
+        "site_url": "SharePoint 網站位址",
+        "site_url_hint": "網站首頁的位址，例如 https://contoso.sharepoint.com/sites/Projects。SharePoint 管理員必須先授予 Pi-Plane 存取該網站的權限。",
+        "look_up": "查詢",
+        "no_drives": "網站 {site} 沒有 Pi-Plane 可見的文件庫。",
+        "pick_drive": "{site} 的文件庫",
+        "already_added": "已使用下列根資料夾新增：{folders}",
+        "name": "名稱",
+        "root_folder": "根資料夾",
+        "root_folder_hint": "文件庫中的資料夾，例如 Pi-Plane/專案。留空則使用文件庫的根目錄。缺少的資料夾會在存放第一份文件時建立。",
+        "root_folder_change_hint": "新文件會存放到新資料夾。已存放的文件保持原位。",
+        "make_default_on_add": "設為預設文件庫",
+        "errors": {
+          "not_configured": "執行個體管理員會在 God Mode 的「整合 → SharePoint」中設定並啟用 SharePoint。在此之前，文件會存放在 Pi-Plane 儲存空間中。",
+          "invalid_site_url": "請貼上 SharePoint Online 網站的位址，例如 https://contoso.sharepoint.com/sites/Projects。",
+          "site_access_denied": "Pi-Plane 無權存取此網站。SharePoint 管理員必須授予此應用程式存取該網站的權限。",
+          "site_not_found": "此位址沒有網站。請檢查網站位址。",
+          "library_not_found": "此網站沒有這個文件庫。",
+          "library_exists": "此文件庫的這個資料夾已新增過。",
+          "invalid_folder": "資料夾名稱不能包含 \" * : < > ? \\ | # %，也不能以句點結尾。",
+          "throttled": "Microsoft 正在限制要求。請稍後再試。",
+          "timeout": "未能及時連線到 Microsoft。請稍後再試。"
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "舉措",
+    "all": "所有舉措",
+    "without_goal": "無目標",
+    "no_goal": "無目標",
+    "no_goals_yet": "尚無目標",
+    "no_lead": "無負責人",
+    "new_goal": "新目標",
+    "new_initiative": "新舉措",
+    "create_goal": "建立目標",
+    "create_initiative": "建立舉措",
+    "expand_goal": "展開「{name}」",
+    "collapse_goal": "收合「{name}」",
+    "properties": "屬性",
+    "show_properties": "顯示屬性",
+    "hide_properties": "隱藏屬性",
+    "description_placeholder": "它的用途為何？您如何判斷它已完成？",
+    "kind": {
+      "goal": "目標",
+      "initiative": "舉措"
+    },
+    "status": {
+      "planned": "已計劃",
+      "active": "進行中",
+      "paused": "已暫停",
+      "completed": "已完成",
+      "cancelled": "已取消"
+    },
+    "health": {
+      "on_track": "進展順利",
+      "at_risk": "有風險",
+      "off_track": "偏離軌道",
+      "none": "尚無更新",
+      "pick": "健康狀態"
+    },
+    "fields": {
+      "name": "名稱",
+      "status": "狀態",
+      "health": "健康狀態",
+      "lead": "負責人",
+      "dates": "日期",
+      "goal": "目標",
+      "created_by": "建立者"
+    },
+    "form": {
+      "placeholder": "舉措名稱",
+      "goal_placeholder": "目標名稱",
+      "name_required": "名稱為必填欄位。"
+    },
+    "empty": {
+      "title": "尚無舉措",
+      "description": "將跨專案的工作歸入舉措，再將舉措歸入目標，即可在同一處追蹤進度。",
+      "sidebar": "您建立的目標與舉措會顯示在這裡。"
+    },
+    "not_found": {
+      "title": "找不到舉措",
+      "description": "它可能已被刪除，或網址有誤。"
+    },
+    "progress": {
+      "projects": "已連結專案中的工作事項",
+      "epics": "已連結史詩的工作事項",
+      "done_of_total": "{total} 項中已完成 {done} 項",
+      "tooltip": "已完成 {percentage}% 的工作事項",
+      "partial_tooltip": "您可見的工作事項中已完成 {percentage}%",
+      "projects_empty": "已連結的專案中尚無工作事項。",
+      "epics_empty": "已連結的史詩中尚無子工作事項。",
+      "hidden_projects": "{count, plural, one {有 # 個已連結的專案您無法檢視，因此未計入。} other {有 # 個已連結的專案您無法檢視，因此未計入。}}",
+      "hidden_epics": "{count, plural, one {有 # 個已連結的史詩您無法檢視，因此未計入。} other {有 # 個已連結的史詩您無法檢視，因此未計入。}}",
+      "hidden_children": "部分子工作事項位於您無法檢視的專案中，因此未計入。",
+      "explained": "這兩個數值分開計算：否則已連結專案中的史詩會被重複計算。"
+    },
+    "children": {
+      "title": "舉措",
+      "empty": "尚無致力於此目標的舉措。"
+    },
+    "projects": {
+      "title": "專案",
+      "add": "新增專案",
+      "empty": "尚未連結任何專案。",
+      "of_goal": "此目標下各舉措的專案。請在舉措中連結專案。",
+      "remove": "取消連結「{name}」",
+      "unknown": "專案",
+      "archived": "已封存"
+    },
+    "epics": {
+      "title": "史詩",
+      "add": "新增史詩",
+      "search": "依名稱或 ID 搜尋史詩",
+      "none_to_add": "沒有可新增的史詩",
+      "empty": "尚未連結任何史詩。",
+      "of_goal": "此目標下各舉措的史詩。請在舉措中連結史詩。",
+      "remove": "取消連結「{name}」",
+      "progress_of": "「{name}」的進度"
+    },
+    "updates": {
+      "title": "狀態更新",
+      "text": "更新",
+      "placeholder": "進展如何？",
+      "post": "發布更新",
+      "posted": "已發布更新。",
+      "empty": "尚無狀態更新。"
+    },
+    "delete": {
+      "action": "刪除",
+      "goal_title": "刪除目標",
+      "initiative_title": "刪除舉措",
+      "goal_description": "確定要刪除目標「{name}」嗎？其下的舉措會保留，但不再隸屬任何目標。",
+      "initiative_description": "確定要刪除舉措「{name}」嗎？其與專案及史詩的連結以及狀態更新將被移除；專案與史詩本身會保留。"
+    },
+    "toast": {
+      "goal_created": "已建立目標。",
+      "initiative_created": "已建立舉措。",
+      "goal_deleted": "已刪除目標。",
+      "initiative_deleted": "已刪除舉措。",
+      "error": "發生錯誤，請再試一次。"
+    },
+    "project_list": {
+      "no_initiative": "無舉措",
+      "of_project": "此專案的舉措"
+    },
+    "roadmap": {
+      "title": "路線圖",
+      "chart_title": "目標、舉措與專案",
+      "hidden_projects": "{count, plural, one {# 個您無法檢視的專案} other {# 個您無法檢視的專案}}",
+      "projects_span": "專案：{start} – {end}",
+      "projects_start_early": "專案早於此舉措開始",
+      "projects_end_late": "專案晚於此舉措結束",
+      "initiatives_span": "舉措：{start} – {end}",
+      "initiatives_start_early": "舉措早於此目標開始",
+      "initiatives_end_late": "舉措晚於此目標結束",
+      "rolled_up_bar": "部分日期取自下方的列",
+      "expand": "展開 {name}",
+      "collapse": "收合 {name}"
+    },
+    "metric": {
+      "title": "目標指標",
+      "add": "新增目標指標",
+      "edit": "編輯",
+      "remove": "移除指標",
+      "name": "指標名稱",
+      "name_placeholder": "例如：新包裝的營收",
+      "unit": "單位",
+      "start": "起始值",
+      "target": "目標值",
+      "current": "目前值",
+      "save": "儲存",
+      "cancel": "取消",
+      "invalid_number": "請只輸入數字。小數點可用句點或逗號。",
+      "name_required": "有數值的指標需要名稱。",
+      "no_figure": "輸入起始值、目標值和目前值即可查看進度。",
+      "reached": "已達成目標",
+      "goes_down": "目標值低於起始值：該值應當下降。",
+      "percent": "已完成目標的 {percentage}%",
+      "range": "從 {start} 到 {target}",
+      "empty": "尚無目標指標。新增後，可在工作進度旁追蹤營收等數字。",
+      "list_tooltip": "{name}：已完成目標的 {percentage}%",
+      "update_value": "{name} 的新值"
+    },
+    "roadmap_empty": {
+      "title": "路線圖上還沒有內容",
+      "description": "路線圖會在時間軸上顯示目標與舉措。建立含日期的項目後，即可在此查看。"
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "將 <department/> 的角色從 <old_role/> 改為 <new_role/>。",
+      "removed": "移除了 <department/> 的角色 <old_role/>。",
+      "set": "為 <department/> 指定了角色 <new_role/>。"
+    },
+    "color_by_department": "負責部門",
+    "feature": {
+      "description": "部門在工作項目上的角色：負責、核准、諮詢、知會。",
+      "title": "RACI"
+    },
+    "my_department": "我的部門",
+    "departments_load_failed": "無法載入部門。",
+    "no_departments": "工作區還沒有部門。",
+    "none": "無",
+    "properties": {
+      "any": "部門（任意角色）",
+      "responsible": "負責",
+      "approver": "核准",
+      "consulted": "諮詢",
+      "informed": "知會"
+    },
+    "role_of": "{department} 的角色",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "負責"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "核准"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "諮詢"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "知會"
+      }
+    },
+    "save_failed": "無法儲存 RACI。",
+    "title": "RACI",
+    "notifications": {
+      "event": "事件",
+      "events": {
+        "new_version": "新草稿版本或附件",
+        "comment": "留言",
+        "approval_requested": "請求核准",
+        "approval_decided": "已核准或已拒絕",
+        "completed": "最終版本（已完成）",
+        "state_or_due_date": "狀態或到期日變更"
+      },
+      "nobody_by_role": "沒有具備這些角色的部門",
+      "people": "{count, plural, one {# 人} other {# 人}}",
+      "preview_hint": "訂閱者、負責人和被提及的人照常收到通知；做出變更的人不會收到。",
+      "preview_title": "誰會收到通知",
+      "restore_defaults": "還原預設值",
+      "settings_description": "針對工作項目上的每個事件，設定哪些角色的部門會收到通知，訂閱者和負責人另行通知。",
+      "settings_hint": "只有啟用 RACI 的專案成員會收到通知。已停用的部門不會通知任何人。",
+      "settings_title": "RACI 通知",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "驗收功能可用後傳送"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# 則 RACI 警告} other {# 則 RACI 警告}}",
+      "description": "未完成工作項目在角色與相依性上的缺口。不會阻止儲存。",
+      "kinds": {
+        "no_responsible": "沒有負責部門的工作項目",
+        "milestone_without_approver": "沒有核准部門的里程碑",
+        "no_predecessor": "沒有前置項目的工作項目",
+        "no_successor": "沒有任何工作相依的工作項目",
+        "department_without_members": "通知無人接收的部門"
+      },
+      "more": "未列出：{count}",
+      "reasons": {
+        "inactive": "已停用，其成員不會收到通知",
+        "no_members": "沒有成員",
+        "no_project_members": "其成員都不在此專案中"
+      },
+      "title": "RACI 警告"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "RACI 角色"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "關閉比較",
+    "compare": "比較",
+    "compare_pick": "選擇要顯示在此檔案旁的檔案。",
+    "download": "下載",
+    "error": "無法顯示此檔案。請下載原始檔案。",
+    "fit": "符合視窗",
+    "loading": "正在載入預覽…",
+    "next_page": "下一頁",
+    "page_label": "第 {page} 頁，共 {count} 頁",
+    "preview": "預覽",
+    "previous_page": "上一頁",
+    "unsupported": "無法預覽此類型的檔案。請下載原始檔案。",
+    "viewport_label": "{name} 的可捲動預覽",
+    "zoom_in": "放大",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "符合視窗 · {scale, number, percent}",
+    "zoom_out": "縮小"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "為專案的預設工作項目類型新增「程序步驟」和「表單」屬性，並在專案標題列中顯示程序。",
+      "needs_default_type": "請為專案設定預設工作項目類型，以啟用程序參照。",
+      "title": "程序參照"
+    },
+    "form_ref": "表單",
+    "header": {
+      "open_document": "開啟程序文件",
+      "procedure": "程序",
+      "version": "程序 {version}"
+    },
+    "procedure_ref": "程序條款",
+    "settings": {
+      "save_error": "無法儲存程序詳細資料。",
+      "saved": "程序詳細資料已儲存。",
+      "url": "程序文件連結",
+      "url_invalid": "請輸入 http 或 https 位址。",
+      "version": "程序版本",
+      "version_placeholder": "例如 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "瀏覽",
+    "tool_pin": "在某點新增留言",
+    "tool_rect": "標記區域",
+    "page_comment": "頁面留言",
+    "toolbar": "註解工具",
+    "export_xfdf": "匯出 XFDF",
+    "export_pdf": "含註解的 PDF",
+    "export_error": "無法完成匯出。",
+    "file_suffix": "註解",
+    "hint_pin": "按一下頁面上的位置，然後輸入註解。",
+    "hint_rect": "在頁面上拖曳以標記區域，然後輸入註解。",
+    "read_only": "這是舊版本：其註解為唯讀。",
+    "new_remark": "新註解 · 第 {page} 頁",
+    "edit_remark": "編輯註解 · 第 {page} 頁",
+    "body_placeholder": "描述註解內容…",
+    "save": "儲存註解",
+    "cancel": "取消",
+    "resolve": "標記為已解決",
+    "reopen": "重新開啟",
+    "resolved": "已解決",
+    "reply": "回覆",
+    "reply_placeholder": "輸入回覆…",
+    "send_reply": "送出回覆",
+    "edit": "編輯",
+    "edited": "已編輯",
+    "delete": "刪除",
+    "list_heading": "第 {page} 頁的註解（{count}）",
+    "empty": "此頁面沒有註解。",
+    "kind_page": "頁面留言",
+    "kind_pin": "點",
+    "kind_rect": "區域",
+    "marker_label": "{author} 的註解：{body}",
+    "save_error": "無法儲存註解。",
+    "activity": {
+      "created": "在 <document/>（版本 {version}）第 {page} 頁新增了註解。",
+      "replied": "回覆了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "edited": "編輯了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "resolved": "將 <document/>（版本 {version}）第 {page} 頁的註解標記為已解決。",
+      "reopened": "重新開啟了 <document/>（版本 {version}）第 {page} 頁的註解。",
+      "deleted": "刪除了 <document/>（版本 {version}）第 {page} 頁的註解。"
+    }
+  },
+  "date_modes": {
+    "both": "開始和結束已知",
+    "deadline_known": "截止日期已知，開始為預估",
+    "due_date_missing": "請設定截止日期：這是此模式下唯一確定的日期。",
+    "external_wait": "外部等待",
+    "external_wait_bar": "等待外部方",
+    "external_wait_filter": "等待外部方",
+    "external_wait_help": "等待組織外部的一方（供應商、實驗室、機關）；工期為預估",
+    "finish_unknown_help": "開始已知，結束未知：工期為預估",
+    "help": "哪些日期是確定的。預估日期不會阻擋相依關係。",
+    "label": "日期模式",
+    "latest_start": "最晚開始",
+    "latest_start_help": "仍能滿足此工作項目及其相依項目截止日期的最晚開始日期",
+    "misses_due_date": "前序工作使此工作項目超過其截止日期",
+    "relation_warning": "{issue} 和 {related} 不符合其相依關係；由於結束日期是預估，因此未強制執行。",
+    "relation_warning_title": "已儲存，但有相依關係警告",
+    "start_known": "開始已知，結束為預估",
+    "start_unknown": "開始 ?",
+    "start_unknown_help": "開始未知：工作必須在截止日期前完成",
+    "start_unknown_latest": "開始 ? · 最晚 {date}"
+  },
+  "lite": {
+    "refresh": "重新整理",
+    "home": {
+      "title": "今天與接下來",
+      "load_error": "無法載入清單。請稍後再試。",
+      "truncated": "顯示前 {shown} 項。",
+      "empty": {
+        "title": "目前沒有您的事項",
+        "description": "尚未指派任何事項給您。指派給您的工作項目會顯示在這裡，其餘內容都在專案中。"
+      },
+      "sections": {
+        "now": {
+          "title": "現在要做",
+          "empty": "目前沒有可以開始的事項。"
+        },
+        "waiting_on_others": {
+          "title": "在等別人",
+          "empty": "您的工作事項都沒有在等別人。"
+        },
+        "waiting_on_me": {
+          "title": "有人在等我",
+          "empty": "沒有人在等您的工作。"
+        },
+        "to_approve": {
+          "title": "待核准",
+          "empty": "沒有待核准的事項。"
+        },
+        "overdue": {
+          "title": "已逾期",
+          "empty": "沒有逾期的事項。"
+        }
+      }
+    },
+    "row": {
+      "starts": "開始於 {date}",
+      "due": "截止 {date}",
+      "planned_finish": "計畫完成日期 {date} 已過",
+      "waits_for": "在等",
+      "finish_waits_for": "完成在等",
+      "held_up_by_mine": "被您的工作事項阻擋：",
+      "for_person": "指派給 {name}",
+      "hidden_links": "{count, plural, one {以及 # 個您無法檢視的工作事項} other {以及 # 個您無法檢視的工作事項}}"
+    },
+    "board": {
+      "title": "看板",
+      "columns": {
+        "todo": "待辦",
+        "in_progress": "進行中",
+        "done": "已完成"
+      },
+      "empty_column": "這裡沒有內容",
+      "show_more": "再顯示 {count} 項",
+      "show_fewer": "收合",
+      "done_hint": "{count, plural, one {最近 # 天內完成} other {最近 # 天內完成}}",
+      "truncated": "顯示前 {shown} 個工作事項。",
+      "move_to": "移到「{column}」",
+      "no_state": "此專案沒有「{column}」對應的狀態。",
+      "move_error": "無法移動工作事項。",
+      "empty": {
+        "title": "您的看板是空的",
+        "description": "看板會將指派給您的工作項目分為待辦、進行中和已完成。可在專案中找到要承接的工作。"
+      }
+    },
+    "quick_add": {
+      "title": "快速新增",
+      "name": "名稱",
+      "name_placeholder": "新工作事項",
+      "project": "專案",
+      "due_date": "截止日期",
+      "after": "在此任務之後",
+      "after_none": "無前置任務",
+      "submit": "新增",
+      "created": "已新增工作事項。",
+      "relation_failed": "工作事項已新增，但無法設定為在所選任務之後。",
+      "error": "無法新增工作事項。",
+      "no_projects": "您沒有可以新增工作事項的專案。"
+    },
+    "calendar": {
+      "title": "未來兩週",
+      "day_label": "{date}：{count, plural, one {# 個工作事項到期} other {# 個工作事項到期}}"
+    },
+    "detail": {
+      "open_in_projects": "在專案中開啟",
+      "unavailable_title": "此工作項目無法使用",
+      "unavailable_description": "它不存在，或您無權查看。",
+      "assign_to_me": "指派給我",
+      "checklist_progress": "已完成 {done}/{total}",
+      "approval_note": "此工作項目是一項驗收。其版本、步驟和歷史記錄在專案應用程式中。",
+      "review": {
+        "title": "審核決定",
+        "status": {
+          "locked": "正在等待前面的步驟",
+          "paused": "已暫停：已要求修改",
+          "available": "可以做決定",
+          "approved": "已核准"
+        },
+        "approver": "核准者：{name}",
+        "acceptance": "所屬驗收",
+        "decided": "{name} 於 {date} 核准",
+        "request_corrections": "要求修改",
+        "comment_label": "需要修改什麼？（必填）",
+        "approved_toast": "已核准。",
+        "corrections_toast": "已要求修改。",
+        "error": "無法儲存決定。",
+        "load_error": "無法載入驗收。"
+      },
+      "back": "返回我的任務"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "進入工作區時開啟的應用程式。僅在本人未選擇預設應用程式時生效。",
+    "none": "無預設",
+    "roles": {
+      "admin": "管理員",
+      "guest": "訪客",
+      "member": "成員"
+    },
+    "title": "依角色設定預設應用程式"
+  },
+  "approval": {
+    "title": "驗收",
+    "configure_workflow": "設定工作流程",
+    "tabs": {
+      "approval": "核准"
+    },
+    "add_version": "新增版本",
+    "choose_approval": "選擇核准",
+    "request_corrections": "要求修改",
+    "versions": "版本",
+    "steps": "核准步驟",
+    "steps_of_version": "版本 {number} 的核准步驟",
+    "older_version_note": "舊版本：其步驟與決定將維持原樣，無法變更。核准適用於最新版本。",
+    "all_steps_required": "所有步驟皆為必要，包括一律可用的步驟。",
+    "load_error": "無法載入驗收。",
+    "state_managed": "驗收會變更此工作事項的狀態。",
+    "approved_count": "已核准 {approved} / {total}",
+    "version_number": "版本 {number}",
+    "show_steps": "顯示步驟",
+    "open_version": "開啟",
+    "version_state": {
+      "approved": "已核准",
+      "corrections": "已要求修改",
+      "in_approval": "核准中",
+      "older": "舊版本",
+      "withdrawn": "已撤回"
+    },
+    "status": {
+      "preparation": "準備中",
+      "in_approval": "核准中",
+      "corrections_requested": "已要求修改",
+      "approved": "已核准"
+    },
+    "banner": {
+      "preparation": "新增檔案的第一個版本以開始核准。",
+      "corrections_requested": "已要求修改。請新增版本以繼續核准。",
+      "approved": "所有步驟皆已核准此版本。"
+    },
+    "unlock": {
+      "always": "一律可用",
+      "sequential": "在所有先前的步驟之後",
+      "from_start": "從一開始，無條件",
+      "after": "在以下步驟之後：{steps}"
+    },
+    "removed_step": "已移除的步驟",
+    "step_state": {
+      "available": "可核准",
+      "incomplete": "未完成",
+      "paused": "需要修改後的版本",
+      "waiting_for": "等待：{steps}"
+    },
+    "due_on": "截止 {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "沿用自版本 {version}",
+    "restart_on": "↻ 新版本後重新開始",
+    "restart_off": "保留其核准",
+    "approve_step": "核准：{name}",
+    "corrections": {
+      "title": "對版本 {number} 的修改",
+      "description": "在新增版本之前，所有核准都將暫停。",
+      "label": "請描述需要的變更",
+      "placeholder": "例如：修改文字或更正刀模線……",
+      "comment_required": "留言為必填。",
+      "open_remarks": "此版本上未處理的備註將作為理由：{count} 則。留言為選填。",
+      "submit": "要求修改"
+    },
+    "choose": {
+      "title": "選擇核准",
+      "none": "目前沒有可供您核准的步驟。"
+    },
+    "editor": {
+      "title": "核准工作流程",
+      "description": "設定人員、截止日期與解鎖條件。條件相同的步驟可以平行核准。所有步驟皆為完成核准所必要。",
+      "restart_all": "新版本會重新開始所有核准",
+      "restart_all_hint": "為某個步驟關閉此項，可保留其先前已完成的核准。",
+      "step_number": "步驟 {number}",
+      "move_up": "將步驟 {number} 上移",
+      "move_down": "將步驟 {number} 下移",
+      "remove_step": "移除步驟 {number}",
+      "remove_blocked": "請先從以下步驟中移除對此步驟的相依性：{steps}。",
+      "unnamed_step": "未命名的步驟",
+      "name": "步驟名稱",
+      "name_placeholder": "例如：內容、品牌、印前",
+      "approver": "核准者",
+      "approver_placeholder": "選擇人員",
+      "no_due_date": "無截止日期",
+      "unlock": "解鎖",
+      "unlock_sequential": "在所有先前的步驟之後",
+      "unlock_custom": "在所選步驟之後 / 平行",
+      "unlock_always": "一律可用",
+      "prerequisites": "步驟 {number} 所需的核准",
+      "prerequisites_hint": "請選擇所有條件。若未選擇，該步驟從一開始即可用。",
+      "no_other_steps": "新增其他步驟以設定條件。",
+      "restart_step": "新版本後重新開始",
+      "restart_step_aria": "步驟 {number} 會在新版本後重新開始",
+      "add_step": "新增步驟",
+      "notice": "變更順序、名稱、核准者或解鎖條件會重設目前版本的核准。變更截止日期或重新開始開關則會保留已有的決定。",
+      "reset_notice": "此變更將重設版本 {number} 上已作出的核准。",
+      "reset_title": "重設版本 {number} 的核准？",
+      "reset_description": "此版本上已作出的決定將被清除，其核准將重新開始。舊版本不會變更。",
+      "back": "返回",
+      "save_and_reset": "儲存並重設核准",
+      "issues": {
+        "empty_workflow": "工作流程至少需要一個步驟。",
+        "name_required": "請為步驟命名。",
+        "approver_required": "請選擇此步驟的核准者。",
+        "self_dependency": "步驟不能等待其自身的核准。",
+        "missing_dependency": "該步驟正在等待一個不存在的步驟。",
+        "cycle": "解鎖條件形成了循環。請變更條件或步驟順序。"
+      },
+      "suggestions_title": "建議（RACI）：",
+      "suggestion_aria": "選擇 {name} 作為核准人"
+    },
+    "history": {
+      "load_error": "無法載入歷史。",
+      "empty": "尚無任何紀錄。",
+      "created": "{actor} 建立了驗收。",
+      "version_added": "{actor} 新增了版本 {number} 以供核准（保留了 {steps} 項核准中的 {kept} 項）。",
+      "step_approved": "{actor} 在版本 {number} 上核准了 {step}。",
+      "approved": "版本 {number} 已核准。",
+      "corrections_requested": "{actor} 要求修改版本 {number}。",
+      "workflow_changed": "{actor} 變更了工作流程。",
+      "approvals_reset": "版本 {number} 的核准已重設。",
+      "escalated": "步驟 {step}:已超過截止日期,已升級處理。",
+      "version_withdrawn": "{actor} 撤回了版本 {number}。",
+      "corrections_answered": "{actor} 回覆了上一版本的修改意見（{count} 則），請查看版本 {number}。",
+      "delegated": "{actor} 將 {step} 從 {from} 委派給了 {to}。"
+    },
+    "toasts": {
+      "approved": "已核准。",
+      "approve_failed": "無法核准該步驟。",
+      "corrections_requested": "已要求修改。",
+      "corrections_failed": "無法要求修改。",
+      "version_added": "已新增版本以供核准。",
+      "version_failed": "檔案已上傳，但無法送交核准。",
+      "workflow_saved": "工作流程已儲存。",
+      "workflow_saved_reset": "工作流程已儲存。版本 {number} 的核准已重設。",
+      "workflow_failed": "無法儲存工作流程。",
+      "withdrawn": "版本已撤回。",
+      "withdraw_failed": "無法撤回此版本。",
+      "answers_saved": "回覆已傳送。",
+      "answers_failed": "無法傳送回覆。",
+      "delegated": "步驟已委派。",
+      "delegate_failed": "無法委派該步驟。"
+    },
+    "bar": {
+      "progress": "v{version} · 已核准 {approved}/{total}",
+      "corrections_requested": "已要求修改"
+    },
+    "errors": {
+      "not_an_approval": "此工作事項不是驗收。",
+      "forbidden": "您無權檢視此工作事項。",
+      "not_found": "找不到。",
+      "not_allowed": "只有驗收的擁有者或專案管理員可以執行此操作。",
+      "not_approver": "只有被指派到步驟的人員才能核准該步驟。",
+      "step_not_available": "此步驟尚無法核准。",
+      "review_blocked": "已要求修改。請先新增修改後的版本。",
+      "not_latest_version": "只能對最新版本進行核准。",
+      "no_version": "請先新增檔案的版本。",
+      "comment_required": "請描述修改內容，或先在該版本上新增備註。",
+      "comment_too_long": "留言過長。",
+      "empty_workflow": "工作流程至少需要一個步驟。",
+      "duplicate_step": "步驟不能重複。",
+      "invalid_unlock_mode": "解鎖規則無效。",
+      "missing_dependency": "某個解鎖條件指向了已被移除的步驟。",
+      "self_dependency": "步驟不能等待其自身的核准。",
+      "cycle": "解鎖條件形成了循環。請變更條件或步驟順序。",
+      "invalid_approver": "核准者必須是專案的活躍成員。",
+      "approver_required": "每個步驟都需要核准者。",
+      "name_required": "每個步驟都需要名稱。",
+      "name_too_long": "步驟名稱過長。",
+      "too_many_steps": "一個工作流程最多有 50 個步驟。",
+      "invalid_due_date": "截止日期無效。",
+      "other_work_item": "該檔案屬於另一個工作事項。",
+      "other_document": "驗收的每個版本都必須是同一檔案的版本。",
+      "state_group_missing": "專案中沒有驗收所需群組的狀態。請在專案設定中新增。",
+      "invalid_type": "無法上傳此類型的檔案。",
+      "invalid_size": "檔案為空或其大小無效。",
+      "file_too_large": "檔案超出允許的大小。",
+      "type_changed": "新版本必須與第一個版本為同一類型的檔案。",
+      "changed_externally": "上一個版本之後，檔案已在 SharePoint 中被變更。",
+      "name_taken": "檔案庫中已存在同名檔案。",
+      "upload_incomplete": "檔案尚未完整抵達儲存空間。請重試。",
+      "size_mismatch": "已儲存檔案的大小與宣告的大小不符。請重試。",
+      "upload_expired": "上傳耗時過長。請重試。",
+      "not_configured": "文件儲存庫無法使用。",
+      "throttled": "儲存空間忙碌中。請稍後重試。",
+      "upload_unsupported": "此儲存空間不支援從瀏覽器上傳。",
+      "upload_failed": "無法將檔案傳送到儲存空間。",
+      "version_decided": "已有人對此版本作出決定，因此無法撤回。",
+      "request_not_current": "回覆應在被修改版本的下一個版本上提交。",
+      "explanation_required": "請說明此項為何維持原樣。",
+      "answer_too_long": "回覆過長。",
+      "delegate_not_allowed": "只有該步驟的核准人、驗收的擁有者或專案管理員可以委派它。",
+      "no_department": "核准人不屬於任何部門，因此只有專案管理員可以委派此步驟。",
+      "other_department": "步驟只能委派給與其核准人同部門的人。",
+      "step_decided": "該步驟已有決定，無法再委派。",
+      "same_approver": "此人已是該步驟的核准人。"
+    },
+    "withdraw": {
+      "action": "撤回",
+      "title": "撤回版本 {number}？",
+      "description": "此版本會以已撤回的狀態保留在歷史記錄中，核准會回到上一個版本。已收到通知的核准者會被告知此次撤回。",
+      "confirm": "撤回版本"
+    },
+    "reasons": {
+      "title": "版本 {number} 的修改意見",
+      "reason": "原因",
+      "remark": "備註，第 {page} 頁",
+      "fixed": "已修改",
+      "explained": "已說明",
+      "waiting": "尚無回覆",
+      "answer": "回覆修改意見",
+      "dialog_title": "回覆修改意見",
+      "dialog_description": "請針對每一項說明已在此版本中修改，或解釋為何維持原樣。核准者會在版本旁看到您的回覆。",
+      "text_placeholder": "簡短備註",
+      "save": "傳送回覆"
+    },
+    "delegate": {
+      "action": "委派",
+      "action_aria": "委派步驟 {name}",
+      "title": "委派步驟",
+      "description": "將 {step} 轉交給與 {approver} 同部門的人。已做出的決定仍歸做出決定的人。",
+      "label": "新核准人",
+      "placeholder": "選擇一個人",
+      "none": "沒有人可以接手此步驟。步驟可以轉交給核准人所在部門的人員；專案管理員可以選擇專案中的任何人。",
+      "submit": "委派"
+    }
+  },
+  "document_upload": {
+    "failed": "無法上傳檔案。",
+    "uploading": "上傳中…{percent}%",
+    "checking": "正在檢查檔案…{percent}%",
+    "finishing": "即將完成…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "等待我核准",
+      "owned": "我負責的",
+      "all": "全部"
+    },
+    "views": {
+      "label": "檢視",
+      "cards": "卡片",
+      "board": "看板",
+      "list": "清單"
+    },
+    "stages": {
+      "preparation": "準備中",
+      "in_approval": "核准中",
+      "corrections_requested": "已要求修改",
+      "approved": "已核准"
+    },
+    "table": {
+      "name": "工作項目",
+      "stage": "階段",
+      "version": "版本",
+      "steps": "步驟",
+      "due_date": "截止日期",
+      "owner": "負責人"
+    },
+    "csv": {
+      "key": "鍵",
+      "name": "名稱",
+      "stage": "階段",
+      "version": "版本",
+      "steps": "已核准步驟",
+      "due_date": "截止日期",
+      "owner": "負責人",
+      "approvers_now": "等待核准者"
+    },
+    "search_label": "搜尋驗收",
+    "search_placeholder": "依名稱或鍵搜尋",
+    "refresh": "重新整理",
+    "load_error": "無法載入驗收。",
+    "load_more": "載入更多",
+    "shown": "顯示 {shown} / {total}",
+    "board_partial": "看板顯示目前已載入的驗收。載入更多以查看其餘內容。",
+    "card": {
+      "version": "版本 {number}",
+      "no_version": "尚無版本",
+      "steps": "已核准 {approved} / {total} 個步驟",
+      "waiting_for_you": "等待您處理",
+      "no_owner": "無負責人",
+      "no_due_date": "無截止日期"
+    },
+    "filters": {
+      "button": "篩選",
+      "button_active": "篩選（{count}）",
+      "clear": "清除篩選",
+      "stage": "階段",
+      "all_stages": "所有階段",
+      "project": "專案",
+      "all_projects": "所有專案",
+      "owner": "負責人",
+      "approver": "核准者",
+      "anyone": "任何人",
+      "due_from": "截止日期起",
+      "due_to": "截止日期止",
+      "overdue": "僅顯示已逾期",
+      "sort": "排序方式",
+      "order": {
+        "due": "截止日期",
+        "-updated": "最近更新",
+        "name": "名稱"
+      }
+    },
+    "empty": {
+      "title_waiting": "沒有等待您核准的項目",
+      "description_waiting": "需要您決定的驗收會顯示在這裡。",
+      "title_owned": "您沒有負責的驗收",
+      "description_owned": "您負責的工作項目的驗收會顯示在這裡。",
+      "title_all": "尚無驗收",
+      "description_all": "在工作項目中將檔案送交驗收後，驗收會顯示在這裡。",
+      "filtered_title": "沒有符合的驗收",
+      "filtered_description": "變更或清除篩選條件以查看更多。"
+    },
+    "export": {
+      "button": "匯出 CSV",
+      "title": "匯出不完整",
+      "capped": "檔案僅包含前 {limit} 個驗收。",
+      "failed": "匯出失敗。請再試一次。"
+    },
+    "detail": {
+      "title": "驗收",
+      "back": "返回驗收",
+      "viewer": "檔案檢視器",
+      "no_version": "此驗收尚無版本。",
+      "unavailable_title": "驗收無法使用",
+      "unavailable_description": "無法載入該驗收。"
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新增頁面",
+    "new_subpage": "新增子頁面",
+    "workspace_pages": "工作區頁面",
+    "project_pages": "專案頁面",
+    "share_with_workspace": "與工作區共用",
+    "archived": "已封存的頁面",
+    "expand": "展開 {name}",
+    "collapse": "收合 {name}",
+    "move": "移動",
+    "move_description": "選擇要放在其下的頁面。",
+    "move_to_top": "最上層",
+    "empty_title": "尚無頁面",
+    "empty_description": "工作區頁面屬於整個工作區，而非某個專案。請建立第一個頁面。",
+    "home_description": "在側邊欄中選擇一個頁面，或建立新頁面。",
+    "projects_empty": "沒有您可以開啟的專案頁面。",
+    "more_pages": "此專案還有更多頁面：開啟專案即可查看全部。",
+    "archived_empty": "沒有已封存的頁面。",
+    "create_failed": "無法建立頁面。",
+    "move_failed": "無法移動頁面。頁面不能放在自身或其子頁面之下，巢狀深度也有限制。",
+    "moved": "頁面已移動。"
+  },
+  "sharepoint_attachments": {
+    "upload": "上傳到 SharePoint",
+    "link": "連結 SharePoint 檔案",
+    "link_title": "從 SharePoint 連結檔案",
+    "link_description": "請從媒體庫「{library}」中選擇檔案，或貼上其位址。檔案不會被複製，仍保留在 SharePoint 中。",
+    "browse_tab": "瀏覽",
+    "url_tab": "貼上位址",
+    "folder": "資料夾",
+    "not_linkable": "無法作為附件新增",
+    "link_action": "連結",
+    "loading": "載入中…",
+    "empty_folder": "此資料夾是空的。",
+    "load_error": "無法讀取該資料夾。",
+    "link_error": "無法連結該檔案。",
+    "url_label": "檔案在 SharePoint 中的位址",
+    "url_hint": "在 SharePoint 中開啟檔案後，從瀏覽器複製位址。共用連結無法使用。",
+    "url_invalid": "這看起來不是 SharePoint 位址。",
+    "uploaded_title": "檔案已上傳",
+    "uploaded_message": "檔案已存入 SharePoint，並已附加到此工作事項。",
+    "linked_title": "檔案已連結",
+    "linked_message": "SharePoint 檔案已附加到此工作事項，且未被複製。",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "此檔案儲存在 SharePoint 中。",
+    "checksum_mismatch": "已儲存的檔案與上傳的檔案不再一致。",
+    "open_in_sharepoint": "在 SharePoint 中開啟",
+    "take_over_changes": "取得 SharePoint 中的變更",
+    "updated_title": "附件已更新",
+    "updated_message": "附件現在顯示目前的檔案（版本 {number}）。",
+    "no_changes_title": "沒有變更",
+    "no_changes_message": "自所顯示的版本以來，檔案沒有變動。",
+    "update_error": "無法取得變更。",
+    "errors": {
+      "sharepoint_unavailable": "此專案無法附加 SharePoint 檔案。SharePoint 尚未設定，或此專案沒有 SharePoint 媒體庫。",
+      "invalid_path": "無法從此路徑連結 SharePoint 檔案。",
+      "invalid_url": "請貼上 SharePoint 在瀏覽器中顯示的檔案位址。",
+      "outside_library": "此位址不在本專案的 SharePoint 媒體庫中。",
+      "url_unavailable": "此媒體庫沒有位址，因此無法透過位址尋找檔案。請從清單中選擇。",
+      "sharing_link": "這是共用連結。請在 SharePoint 中開啟檔案並從瀏覽器複製位址，或從清單中選擇檔案。",
+      "not_a_file": "這是資料夾，不是檔案。",
+      "file_missing": "SharePoint 中已不存在此檔案。",
+      "already_attached": "此檔案已附加到此工作事項。",
+      "checksum_mismatch": "此版本已儲存的檔案與上傳的檔案不一致。",
+      "document_missing": "此附件的文件已不存在。"
     }
   }
 }

@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -10,6 +11,7 @@ import type { TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 // local imports
 import { IssueAttachmentItemList } from "../../attachment/attachment-item-list";
+import { SharePointAttachmentActions } from "../../attachment/sharepoint/sharepoint-attachment-actions";
 import { useAttachmentOperations } from "./helper";
 
 type Props = {
@@ -25,13 +27,22 @@ export const IssueAttachmentsCollapsibleContent = observer(function IssueAttachm
   // helper
   const attachmentHelpers = useAttachmentOperations(workspaceSlug, projectId, issueId, issueServiceType);
   return (
-    <IssueAttachmentItemList
-      workspaceSlug={workspaceSlug}
-      projectId={projectId}
-      issueId={issueId}
-      disabled={disabled}
-      attachmentHelpers={attachmentHelpers}
-      issueServiceType={issueServiceType}
-    />
+    <>
+      <SharePointAttachmentActions
+        workspaceSlug={workspaceSlug}
+        projectId={projectId}
+        issueId={issueId}
+        disabled={disabled}
+        issueServiceType={issueServiceType}
+      />
+      <IssueAttachmentItemList
+        workspaceSlug={workspaceSlug}
+        projectId={projectId}
+        issueId={issueId}
+        disabled={disabled}
+        attachmentHelpers={attachmentHelpers}
+        issueServiceType={issueServiceType}
+      />
+    </>
   );
 });

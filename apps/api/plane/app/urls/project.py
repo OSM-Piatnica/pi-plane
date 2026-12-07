@@ -28,6 +28,7 @@ from plane.app.views import (
     ProjectEpicsEndpoint,
     ProjectIssueTypeBulkAssignEndpoint,
     ProjectIssueTypePropertiesEndpoint,
+    ProjectProcedureReferencesEndpoint,
     ProjectDuplicateEndpoint,
     ProjectCopyStatusEndpoint,
     ProjectCopyRetryEndpoint,
@@ -230,5 +231,10 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-type-properties/",
         ProjectIssueTypePropertiesEndpoint.as_view(),
         name="project-issue-type-properties",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/procedure-references/",
+        ProjectProcedureReferencesEndpoint.as_view(),
+        name="project-procedure-references",
     ),
 ]

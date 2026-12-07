@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "任务",
+    "description": "需要完成的一项工作。",
+    "template": "<h3>目标</h3><p></p><h3>完成的定义</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "缺陷",
+    "description": "未按预期工作的问题。",
+    "template": "<h3>预期结果</h3><p></p><h3>实际结果</h3><p></p>",
+    "properties": [
+      {
+        "title": "严重程度",
+        "options": ["致命", "严重", "一般", "轻微"]
+      },
+      {
+        "title": "环境",
+        "description": "发生位置：系统、版本、浏览器"
+      },
+      {
+        "title": "复现步骤"
+      }
+    ]
+  },
+  "story": {
+    "name": "用户故事",
+    "description": "从用户角度描述的用户需求。",
+    "template": "<p>作为…，我希望…，以便…。</p><h3>验收标准</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "变更请求",
+    "description": "请求变更已商定或已交付的内容。",
+    "template": "<h3>建议的变更</h3><p></p><h3>考虑过的替代方案</h3><p></p>",
+    "properties": [
+      {
+        "title": "原因",
+        "description": "为什么需要此变更"
+      },
+      {
+        "title": "影响",
+        "description": "变更影响的方面：范围、进度、成本"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "里程碑",
+    "description": "进度计划中的一个时间点。开始和结束为同一天；截止日期即其最后期限。",
+    "template": "<h3>到此日期必须达成的事项</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}
