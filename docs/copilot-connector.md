@@ -113,6 +113,12 @@ docker exec -it <container> python sync_service.py --allow-mass-delete
 
 Names of states and priorities work in every language of the Plane UI (`plane_labels.py`, as for the sync): the filters of `list_work_items` and every change accept "In corso", "In Bearbeitung", "W trakcie" or "In Progress" alike, with or without diacritics, and plain words such as "zrobione" or "pilny". People are found by first and last name in either order, by surname alone, by display name or by e-mail, also without Polish letters, and are shown by their first and last name.
 
+"Me" and "nobody" also work in every language of the Plane UI ("me", "ja", "mnie", "ich", "moi", "я", "我"...; "nikt", "niemand", "никто"...): `list_work_items` with `assignee="me"` lists the person's own work items, including those assigned through a group, `assignee="nikt"` lists work items with neither people nor groups, and assigning accepts the same words. A project member whose name is such a word (for example "Ben", Turkish for "me") is matched as that person.
+
+When a person who sees only their own work items asks about someone else's ("What are Anna's tasks?"), `list_work_items` adds a `note` in the language the assistant passes as `language` (every Plane language; English when unknown): a member is told they have no access to work items not assigned to them, and the project lead is also told they see the unassigned ones. The assistant then does not claim that the other person has no work items.
+
+The server's messages are in Polish, so every error ends with a note for the assistant to reply in the language of the user's question (in that language by name when the tool was given `language`), and the server instructions say the same. Without it, smaller models answered in Polish to questions asked in English. A member who asks for something only the project lead may do is told who the lead is.
+
 ### Changes, always after the person's yes
 
 The server uses two bot tokens from God Mode (see [Bot tokens](bot-tokens.md)):

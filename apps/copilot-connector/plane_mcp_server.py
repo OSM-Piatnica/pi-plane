@@ -162,7 +162,48 @@ if DEV_ACT_AS:
 # --------------------------------------------------------------------------- #
 
 class PlaneError(ToolError):
-    """Przewidziany blad: jego tresc trafia do modelu jako czytelny komunikat (ToolError)."""
+    """Przewidziany blad: jego tresc trafia do modelu jako czytelny komunikat (ToolError).
+    Komunikaty sa po polsku, wiec dopisujemy polecenie po angielsku, w jakim jezyku odpowiedziec: bez niego
+    asystent odpowiadal po polsku takze komus, kto pisze po angielsku. Bez nazwy jezyka male modele rozumialy
+    "the language they wrote in" jako jezyk danych w Plane (polski)."""
+
+    LANGUAGE_HINT = (" [Note for the assistant: reply in the language of the user's own question, not in Polish just "
+                     "because Plane data and this message are in Polish.]")
+    NAMED_HINT = " [Note for the assistant: reply to the user in {name}.]"
+
+    def __init__(self, message="", language=None):
+        message = str(message)
+        if "[Note for the assistant:" not in message:
+            code = _note_language(language) if language else None
+            if code == "en" and not str(language).strip().lower().startswith("en"):
+                code = None  # nieznany kod: nie zgadujemy angielskiego
+            message += self.NAMED_HINT.format(name=LANGUAGE_NAMES[code]) if code else self.LANGUAGE_HINT
+        super().__init__(message)
+
+
+# Nazwy jezykow interfejsu Plane po angielsku, do polecenia dla asystenta
+LANGUAGE_NAMES = {
+    "be": "Belarusian", "bg": "Bulgarian", "cs": "Czech", "de": "German", "en": "English", "es": "Spanish",
+    "fr": "French", "id": "Indonesian", "it": "Italian", "ja": "Japanese", "ka-ge": "Georgian", "ko": "Korean",
+    "nl": "Dutch", "pl": "Polish", "pl-x-podlaski": "Polish", "pt-BR": "Brazilian Portuguese",
+    "pt-PT": "European Portuguese", "ro": "Romanian", "ru": "Russian", "sk": "Slovak", "tr-TR": "Turkish",
+    "ua": "Ukrainian", "vi-VN": "Vietnamese", "zh-CN": "Simplified Chinese", "zh-TW": "Traditional Chinese",
+}
+# Kody jezykow spoza Plane, ktore asystent moze podac zamiast kodu Plane
+_LANGUAGE_ALIASES = {"uk": "ua", "ka": "ka-ge", "pt": "pt-BR", "tr": "tr-TR", "vi": "vi-VN", "zh": "zh-CN",
+                     "zh-hans": "zh-CN", "zh-hant": "zh-TW", "zh-hk": "zh-TW"}
+
+
+def _note_language(language):
+    """Kod jezyka Plane dla 'language' ('pl', 'PL', 'pt_BR', 'de-AT', 'uk'); nieznany -> angielski."""
+    code = (language or "").strip().replace("_", "-")
+    by_lower = {lang.lower(): lang for lang in LANGUAGE_NAMES}
+    for candidate in (code.lower(), code.lower().split("-")[0]):
+        if candidate in by_lower:
+            return by_lower[candidate]
+        if candidate in _LANGUAGE_ALIASES:
+            return _LANGUAGE_ALIASES[candidate]
+    return "en"
 
 
 def _ssl_verify():
@@ -703,8 +744,162 @@ def _priority_key(wanted):
     raise PlaneError("Nieznany priorytet '" + str(wanted) + "'. Dostepne: " + available)
 
 
-_UNASSIGNED_WORDS = {"none", "nobody", "unassigned", "brak", "nikt", "nieprzypisane", "nieprzypisany",
-                     "nieprzypisana", "bez przypisania", "bez osoby"}
+# "Ja" i "nikt" we wszystkich jezykach interfejsu Plane (packages/i18n/src/locales), zeby filtr osob
+# i przypisywanie rozumialy uzytkownika piszacego w swoim jezyku. Porownujemy po _fold (bez wielkosci
+# liter i znakow diakrytycznych), wiec "mně", "mne" i "MNE" to to samo.
+SELF_WORDS = {
+    "be": ("я", "мяне", "мне", "мной", "сабе"),
+    "bg": ("аз", "мен", "мене", "мой", "себе си"),
+    "cs": ("já", "mě", "mně", "mi", "mnou", "sebe", "moje"),
+    "de": ("ich", "mich", "mir", "mein", "meine", "selbst"),
+    "en": ("me", "i", "myself", "mine", "my", "self", "assigned to me"),
+    "es": ("yo", "mí", "me", "mis", "mío", "a mí", "asignado a mí"),
+    "fr": ("moi", "je", "me", "moi-même", "mes", "assigné à moi"),
+    "id": ("saya", "aku", "diri saya", "milik saya"),
+    "it": ("io", "me", "mi", "miei", "me stesso", "assegnato a me"),
+    "ja": ("私", "わたし", "自分", "僕", "俺", "自分自身", "私に割り当て"),
+    "ka-ge": ("მე", "ჩემი", "თავად"),
+    "ko": ("나", "저", "내", "제", "본인", "나에게 할당"),
+    "nl": ("ik", "mij", "me", "mezelf", "mijn", "aan mij"),
+    "pl": ("ja", "mnie", "mi", "mną", "moje", "mój", "do mnie", "przypisane do mnie"),
+    "pl-x-podlaski": ("ja", "mnie", "mene", "mni", "moje"),
+    "pt-BR": ("eu", "mim", "me", "meus", "minhas", "atribuído a mim"),
+    "pt-PT": ("eu", "mim", "me", "meus", "minhas", "atribuído a mim"),
+    "ro": ("eu", "mine", "mie", "mă", "ale mele", "atribuit mie"),
+    "ru": ("я", "меня", "мне", "мной", "мои", "себя", "назначено мне"),
+    "sk": ("ja", "mňa", "mne", "mi", "mnou", "seba", "moje"),
+    "tr-TR": ("ben", "bana", "beni", "bende", "benim", "kendim", "bana atanan"),
+    "ua": ("я", "мене", "мені", "мною", "мої", "себе", "призначено мені"),
+    "vi-VN": ("tôi", "mình", "của tôi", "giao cho tôi"),
+    "zh-CN": ("我", "我自己", "自己", "分配给我"),
+    "zh-TW": ("我", "我自己", "自己", "指派給我"),
+}
+NOBODY_WORDS = {
+    "be": ("ніхто", "няма", "не прызначана"),
+    "bg": ("никой", "няма", "неназначено"),
+    "cs": ("nikdo", "žádný", "nepřiřazeno"),
+    "de": ("niemand", "keiner", "keine", "nicht zugewiesen"),
+    "en": ("none", "nobody", "no one", "noone", "unassigned"),
+    "es": ("nadie", "ninguno", "sin asignar"),
+    "fr": ("personne", "aucun", "non assigné"),
+    "id": ("tidak ada", "tidak ada siapa pun", "belum ditugaskan"),
+    "it": ("nessuno", "non assegnato"),
+    "ja": ("なし", "誰も", "未割り当て"),
+    "ka-ge": ("არავინ", "არცერთი"),
+    "ko": ("없음", "아무도", "미할당"),
+    "nl": ("niemand", "geen", "niet toegewezen"),
+    "pl": ("brak", "nikt", "nieprzypisane", "nieprzypisany", "nieprzypisana", "bez przypisania", "bez osoby"),
+    "pl-x-podlaski": ("brak", "nikt", "nichto"),
+    "pt-BR": ("ninguém", "nenhum", "não atribuído", "sem responsável"),
+    "pt-PT": ("ninguém", "nenhum", "não atribuído", "sem responsável"),
+    "ro": ("nimeni", "niciunul", "neatribuit"),
+    "ru": ("никто", "нет", "не назначено"),
+    "sk": ("nikto", "žiadny", "nepriradené"),
+    "tr-TR": ("kimse", "hiç kimse", "yok", "atanmamış"),
+    "ua": ("ніхто", "немає", "не призначено"),
+    "vi-VN": ("không ai", "không có", "chưa giao"),
+    "zh-CN": ("无", "没有人", "未分配"),
+    "zh-TW": ("無", "沒有人", "未指派", "未分配"),
+}
+
+
+def _folded_words(table):
+    return frozenset(_fold(word) for words in table.values() for word in words)
+
+
+_SELF = _folded_words(SELF_WORDS)
+_UNASSIGNED_WORDS = _folded_words(NOBODY_WORDS)
+
+
+def _is_self(ref, project_id=None):
+    """Czy 'ref' to "ja" w ktoryms jezyku Plane. Gdy w projekcie jest osoba o takim imieniu lub nazwie
+    (np. "Ben", "Minh"), chodzi o nia, nie o pytajacego."""
+    folded = _fold(ref)
+    if folded not in _SELF:
+        return False
+    if project_id is not None:
+        for member in _members(project_id):
+            full = _fold(member.get("full_name")).split()
+            if folded in {_fold(member.get("name")), _fold(member.get("full_name")), full[0] if full else ""}:
+                return False
+    return True
+
+
+# Uwaga, gdy ktos pyta o zadania innej osoby, a widzi tylko swoje: (wszyscy, dopisek dla lidera projektu)
+# we wszystkich jezykach interfejsu Plane. Bez niej asystent mowi "Anna nie ma zadan", choc po prostu ich nie widac.
+OTHERS_NOTE = {
+    "be": ("Я не маю доступу да задач, не прызначаных вам.",
+           "Як кіраўнік праекта вы бачыце задачы, прызначаныя вам, і непрызначаныя."),
+    "bg": ("Нямам достъп до задачи, които не са възложени на вас.",
+           "Като ръководител на проекта виждате задачите, възложени на вас, и невъзложените."),
+    "cs": ("Nemám přístup k úkolům, které vám nejsou přiřazeny.",
+           "Jako vedoucí projektu vidíte úkoly přiřazené vám a nepřiřazené úkoly."),
+    "de": ("Ich habe keinen Zugriff auf Arbeitselemente, die Ihnen nicht zugewiesen sind.",
+           "Als Projektleiter sehen Sie die Ihnen zugewiesenen und die nicht zugewiesenen Arbeitselemente."),
+    "en": ("I don't have access to work items not assigned to you.",
+           "As the project lead you see work items assigned to you and unassigned work items."),
+    "es": ("No tengo acceso a los elementos de trabajo que no están asignados a ti.",
+           "Como líder del proyecto ves los elementos asignados a ti y los no asignados."),
+    "fr": ("Je n'ai pas accès aux éléments de travail qui ne vous sont pas assignés.",
+           ("En tant que responsable du projet, vous voyez les éléments qui vous sont assignés et ceux qui ne sont "
+            "assignés à personne.")),
+    "id": ("Saya tidak memiliki akses ke item kerja yang tidak ditugaskan kepada Anda.",
+           "Sebagai pemimpin proyek, Anda melihat item kerja yang ditugaskan kepada Anda dan yang belum ditugaskan."),
+    "it": ("Non ho accesso agli elementi di lavoro non assegnati a te.",
+           "Come responsabile del progetto vedi gli elementi assegnati a te e quelli non assegnati."),
+    "ja": ("あなたに割り当てられていない作業項目にはアクセスできません。",
+           "プロジェクトリーダーとして、あなたに割り当てられた作業項目と未割り当ての作業項目を表示できます。"),
+    "ka-ge": ("არ მაქვს წვდომა სამუშაო ელემენტებზე, რომლებიც თქვენ არ გაქვთ მინიჭებული.",
+              "როგორც პროექტის ხელმძღვანელი, ხედავთ თქვენთვის მინიჭებულ და მიუნიჭებელ სამუშაო ელემენტებს."),
+    "ko": ("귀하에게 할당되지 않은 작업 항목에는 접근할 수 없습니다.",
+           "프로젝트 리더로서 귀하에게 할당된 작업 항목과 할당되지 않은 작업 항목을 볼 수 있습니다."),
+    "nl": ("Ik heb geen toegang tot werkitems die niet aan jou zijn toegewezen.",
+           "Als projectleider zie je de werkitems die aan jou zijn toegewezen en de niet-toegewezen werkitems."),
+    "pl": ("Nie mam dostępu do zadań nieprzypisanych do ciebie.",
+           "Jako lider projektu widzisz zadania przypisane do ciebie oraz nieprzypisane."),
+    "pl-x-podlaski": ("Nie mam dostępu do zadań nieprzypisanych do ciebie.",
+                      "Jako lider projektu widzisz zadania przypisane do ciebie oraz nieprzypisane."),
+    "pt-BR": ("Não tenho acesso a itens de trabalho que não estão atribuídos a você.",
+              "Como líder do projeto, você vê os itens atribuídos a você e os não atribuídos."),
+    "pt-PT": ("Não tenho acesso a itens de trabalho que não lhe estão atribuídos.",
+              "Como líder do projeto, vê os itens que lhe estão atribuídos e os não atribuídos."),
+    "ro": ("Nu am acces la elementele de lucru care nu vă sunt atribuite.",
+           "Ca lider al proiectului, vedeți elementele atribuite dumneavoastră și pe cele neatribuite."),
+    "ru": ("У меня нет доступа к задачам, не назначенным вам.",
+           "Как руководитель проекта вы видите задачи, назначенные вам, и неназначенные."),
+    "sk": ("Nemám prístup k úlohám, ktoré vám nie sú priradené.",
+           "Ako vedúci projektu vidíte úlohy priradené vám a nepriradené úlohy."),
+    "tr-TR": ("Size atanmamış iş öğelerine erişimim yok.",
+              "Proje lideri olarak size atanan ve atanmamış iş öğelerini görürsünüz."),
+    "ua": ("У мене немає доступу до задач, не призначених вам.",
+           "Як керівник проєкту ви бачите задачі, призначені вам, і непризначені."),
+    "vi-VN": ("Tôi không có quyền truy cập vào các mục công việc không được giao cho bạn.",
+              "Là trưởng dự án, bạn thấy các mục công việc được giao cho bạn và các mục chưa được giao."),
+    "zh-CN": ("我无法访问未分配给您的工作项。", "作为项目负责人，您可以看到分配给您的工作项和未分配的工作项。"),
+    "zh-TW": ("我無法存取未指派給您的工作項目。", "身為專案負責人，您可以看到指派給您的工作項目和未指派的工作項目。"),
+}
+
+
+def _sees_only_own_items():
+    """Czy pytajacy widzi tylko swoje zadania (lider: takze nieprzypisane), a nie wszystkie w projekcie."""
+    if not _current_emails():
+        return False
+    return bool(_reader_email()) or (AUTH_MODE == "entra" and VISIBILITY == "precise")
+
+
+def _others_note(project, assignee, language):
+    """Uwaga dla pytajacego o zadania innej osoby, gdy widzi tylko swoje; inaczej None."""
+    if not _sees_only_own_items():
+        return None
+    emails = _current_emails()
+    wanted = assignee.strip().casefold()
+    others = [m for m in _members(project["id"]) if m["email"] not in emails
+              and (m["email"] == wanted if "@" in wanted
+                   else _words_in(assignee, m.get("name"), m.get("full_name"), m.get("email")))]
+    if not others:
+        return None
+    everyone, lead_extra = OTHERS_NOTE[_note_language(language)]
+    return everyone + " " + lead_extra if _is_lead(project, _me_in(project["id"])) else everyone
 
 
 def _assignee_texts(project_id, item):
@@ -841,8 +1036,13 @@ def _check_can_edit(project, lead_only=None):
     if me is None or me.get("role") == GUEST_ROLE:
         raise PlaneError("Nie masz uprawnien do zmiany zadan w projekcie " + _label(project) + ".")
     if lead_only and not _is_lead(project, me):
-        raise PlaneError("Tylko lider projektu " + _label(project) + " moze " + lead_only + ". Ty mozesz zmieniac "
-                         "status, priorytet, opis i daty swoich zadan oraz je komentowac.")
+        lead = project.get("project_lead")
+        lead_id = str(lead.get("id") if isinstance(lead, dict) else lead or "")
+        lead_name = next((m.get("full_name") or m.get("name") for m in _members(project["id"])
+                          if str(m["id"]) == lead_id), None)
+        raise PlaneError("Tylko lider projektu " + _label(project) + (" (" + lead_name + ")" if lead_name else "")
+                         + " moze " + lead_only + ". Ty mozesz zmieniac status, priorytet, opis i daty swoich zadan"
+                         " oraz je komentowac - popros lidera o te zmiane.")
 
 
 def _writer_headers(path):
@@ -921,9 +1121,9 @@ def _parse_date(value, field):
 
 def _person_id(project, ref):
     """Czlonek projektu po imieniu, nazwisku, nazwie wyswietlanej albo e-mailu (bez polskich znakow tez);
-    'me' / 'ja' / 'mnie' - zalogowana osoba (tryb entra)."""
+    'me' / 'ja' / 'mnie' / 'ich' / 'я'... (w kazdym jezyku Plane) - zalogowana osoba (tryb entra)."""
     members = _members(project["id"])
-    if _fold(ref) in ("me", "ja", "mnie", "mi", "io", "ich", "moi"):
+    if _is_self(ref, project["id"]):
         me = _me_in(project["id"])
         if me is None:
             raise PlaneError("Nie wiem, kim jestes w Plane - podaj imie i nazwisko albo e-mail osoby.")
@@ -996,7 +1196,9 @@ INSTRUCTIONS = (
     "Plane shows: 'state_labels' / 'priority_labels' of a single work item, or for lists the response's "
     "'labels' ('states' / 'priorities': raw value -> language code -> name). Every language of the Plane "
     "UI is there (pl, en, it, de, fr, es, ...); translate yourself only for a language that is not listed. "
-    "Filters and status names may be given in any of these languages."
+    "Filters and status names may be given in any of these languages. Always answer in the language the user "
+    "writes in, even though the work items and the server's messages are in Polish, and pass that language as "
+    "'language' to the tools that accept it."
 )
 WRITE_INSTRUCTIONS = (
     " Every change in Plane is a two-step action that needs the user's explicit consent, and it is made as the "
@@ -1084,15 +1286,20 @@ def build_server(token_verifier=None, auth=None):
         priority: str | None = None,
         updated_after: str | None = None,
         limit: int = 50,
+        language: str | None = None,
     ) -> dict:
         """List work items of one project, newest changes first, with optional filters (any language, with or
         without Polish characters, case-insensitive):
         state - the state name as Plane shows it ('In Progress', 'W trakcie', 'Do zrobienia', 'Backlog') or a
         common word ('done', 'zrobione', 'w toku');
         assignee - a name, surname or e-mail of an assigned person ('Jan Kowalski', 'kowalski');
-        'none' / 'brak' = work items without assignees;
+        'me' = the user asking, in any Plane language ('ja', 'mnie', 'ich', 'moi', 'я', '我'...), directly or
+        through an assigned group; 'none' / 'nikt' / 'niemand' (any Plane language) = work items without assignees;
         priority - urgent/high/medium/low/none or the Polish name (pilny/wysoki/sredni/niski/brak);
-        updated_after - ISO date, e.g. '2026-11-01'.
+        updated_after - ISO date, e.g. '2026-11-01';
+        language - the language the user writes in (e.g. 'pl', 'en', 'de', 'pt-BR'), for 'note'.
+        If the result has 'note' (asked about another person's work items, but the user sees only their own),
+        tell the user exactly that note instead of saying that the person has no work items.
         An unknown state or priority returns an error with the values the project has.
         'total_matching' is the full count even when 'limit' truncates the list."""
         proj = _resolve_project(project)
@@ -1100,6 +1307,13 @@ def build_server(token_verifier=None, auth=None):
         wanted_priority = _priority_key(priority) if priority and priority.strip() else None
         assignee = (assignee or "").strip()
         unassigned = _fold(assignee) in _UNASSIGNED_WORDS
+        my_id = None
+        if assignee and _is_self(assignee, proj["id"]):
+            me = _me_in(proj["id"])
+            if me is None:
+                raise PlaneError("Nie wiem, kim jestes: filtr '" + assignee + "' dziala tylko dla zalogowanej osoby"
+                                 " (logowanie Entra). Podaj imie, nazwisko albo e-mail.", language)
+            my_id = str(me["id"])
         rows = []
         for item in _visible_items(proj):
             row = _summary(proj, item, labels=False)
@@ -1107,9 +1321,13 @@ def build_server(token_verifier=None, auth=None):
                 continue
             if wanted_priority and (row["priority"] or "none") != wanted_priority:
                 continue
-            if assignee:
+            if my_id is not None:
+                if not _is_assigned(item, my_id, proj["id"]):
+                    continue
+            elif assignee:
                 if unassigned:
-                    if row["assignees"]:
+                    # nieprzypisane: ani osoby, ani grupy
+                    if row["assignees"] or item.get("group_assignee_ids"):
                         continue
                 elif not _words_in(assignee, *_assignee_texts(proj["id"], item)):
                     continue
@@ -1118,7 +1336,12 @@ def build_server(token_verifier=None, auth=None):
             rows.append(row)
         rows.sort(key=lambda r: r["updated_at"] or "", reverse=True)
         shown = rows[:_clamp(limit, 1, 200)]
-        return {"project": _label(proj), "total_matching": len(rows), "items": shown, "labels": _legend(shown)}
+        result = {"project": _label(proj), "total_matching": len(rows), "items": shown, "labels": _legend(shown)}
+        if assignee and my_id is None and not unassigned:
+            note = _others_note(proj, assignee, language)
+            if note:
+                result["note"] = note
+        return result
 
     @mcp.tool(title="Get Plane work item", annotations=READ_ONLY)
     def get_work_item(key: str) -> dict:
