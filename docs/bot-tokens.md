@@ -33,14 +33,17 @@ With an MCP server, a person asks Copilot "set OSM-12 to Done" or "create a task
 - On top of that the token reaches only the person's **own work items**: the ones assigned to them, directly or through a group they belong to. The **project lead** also reaches the work items nobody is assigned to. Other people's work items do not exist for the token: lists leave them out and asking for one answers 404.
 - What the person can do with those work items:
 
-  |                                                              | Everybody | Project lead                                                       |
-  | ------------------------------------------------------------ | --------- | ------------------------------------------------------------------ |
-  | See them and their comments                                  | yes       | yes                                                                |
-  | Change state, priority, description, start date and due date | yes       | yes                                                                |
-  | Add a comment                                                | yes       | yes                                                                |
-  | Rename, change who they are assigned to (people and groups)  | no        | yes                                                                |
-  | Create a work item (`POST .../work-items/`)                  | no        | yes                                                                |
-  | Delete a work item                                           | no        | yes (Plane still allows it only to the creator or a project admin) |
+  |                                                                            | Everybody | Project lead                                                       |
+  | -------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------ |
+  | See them and their comments                                                | yes       | yes                                                                |
+  | Change state, priority, description, start date and due date               | yes¹      | yes                                                                |
+  | Add a comment                                                              | yes       | yes                                                                |
+  | Rename, change who they are assigned to (people and groups)                | no        | yes                                                                |
+  | Create a work item (name, state, priority, description, dates, assignees)  | no        | yes                                                                |
+  | Delete a work item                                                         | no        | yes (Plane still allows it only to the creator or a project admin) |
+  | Change labels or any other field, edit or delete comments                  | no        | no                                                                 |
+
+  ¹ Plane's own project roles still apply: a project guest cannot change work items.
 
   A change of any other field is refused with 403 and the list of allowed fields.
 
