@@ -15,8 +15,8 @@ versions of documents are described in [Annotations](annotations.md) (C3).
 - **Work item attachments.** Clicking a PDF or image in the attachment list opens the viewer; other files
   download as before. The row menu has "Preview" (for PDFs and images) and "Download".
 - **Document versions** (B3) open through `DocumentVersionViewer`, which adds remarks and their exports
-  ([Annotations](annotations.md)). No screen opens it yet: the acceptance panel (C4, C6) and SharePoint files in
-  the attachment list (B5) will.
+  ([Annotations](annotations.md)). The acceptance panel (C4, C6) and SharePoint files in the attachment list
+  (B5, [Document store](document-store.md#sharepoint-files-as-attachments)) open it.
 
 ## What it does
 

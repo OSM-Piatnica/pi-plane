@@ -217,6 +217,13 @@ from .issue.attachment import (
     IssueAttachmentV2Endpoint,
 )
 
+from .issue.document_attachment import (
+    IssueDocumentAttachmentBrowseEndpoint,
+    IssueDocumentAttachmentEndpoint,
+    IssueDocumentAttachmentLinkEndpoint,
+    IssueDocumentAttachmentTargetEndpoint,
+)
+
 from .issue.comment import IssueCommentViewSet, CommentReactionViewSet
 
 from .issue.label import LabelViewSet, BulkCreateIssueLabelsEndpoint
