@@ -148,6 +148,8 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
                 attachmentId={attachmentId}
                 disabled={disabled}
                 issueServiceType={issueServiceType}
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
               />
             ))}
           </div>

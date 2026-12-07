@@ -35,19 +35,17 @@ export type TDocumentUploadProgress = { phase: TDocumentUploadPhase; loaded: num
 /** What to upload: a new document of a work item, or a new version of a document. */
 export type TDocumentUploadTargetRef = { documentId: string } | { issueId: string };
 
-/** The two document calls the uploader needs; `DocumentService` has them. */
-export type TDocumentUploadApi = {
+/**
+ * The two document calls the uploader needs; `DocumentService` has them. `TResult` is what finishing answers: the
+ * document with its version, or (B5) the work item attachment the upload was attached as.
+ */
+export type TDocumentUploadApi<TResult = TDocumentUploadResult> = {
   beginUpload: (
     workspaceSlug: string,
     projectId: string,
     data: TDocumentUploadRequest
   ) => Promise<TDocumentUploadBegin>;
-  finishUpload: (
-    workspaceSlug: string,
-    projectId: string,
-    uploadToken: string,
-    sha256: string
-  ) => Promise<TDocumentUploadResult>;
+  finishUpload: (workspaceSlug: string, projectId: string, uploadToken: string, sha256: string) => Promise<TResult>;
 };
 
 type TTransferOptions = {
@@ -161,8 +159,8 @@ const sendRangeWithRetry = async (
   }
 };
 
-type TUploadOptions = {
-  api: TDocumentUploadApi;
+type TUploadOptions<TResult = TDocumentUploadResult> = {
+  api: TDocumentUploadApi<TResult>;
   workspaceSlug: string;
   projectId: string;
   file: File;
@@ -174,7 +172,9 @@ type TUploadOptions = {
 };
 
 /** Uploads `file` as a new document of a work item, or as the next version of a document. */
-export const uploadDocumentFile = async (options: TUploadOptions): Promise<TDocumentUploadResult> => {
+export const uploadDocumentFile = async <TResult = TDocumentUploadResult>(
+  options: TUploadOptions<TResult>
+): Promise<TResult> => {
   const { api, workspaceSlug, projectId, file, target, signal, onProgress, http = defaultHttp } = options;
   if (file.size <= 0) throw fail("invalid_size", "The file is empty.");
   const type = file.type || "application/octet-stream";

@@ -127,6 +127,7 @@ def begin_upload(
     issue=None,
     document=None,
     replace_external_change=False,
+    require_sharepoint=False,
     request=None,
 ):
     """
@@ -135,6 +136,8 @@ def begin_upload(
 
     A new version of a file that was changed outside Pi-Plane since its latest version is refused with
     ``changed_externally`` unless `replace_external_change`: the owner first decides whether to adopt that change.
+    `require_sharepoint` (new documents; B5, attachments in SharePoint) refuses with ``sharepoint_unavailable``
+    instead of falling back to Pi-Plane's own storage when the project's documents do not go to SharePoint.
     """
     name, mime_type, size = _clean_upload(name, mime_type, size)
     if document is not None:
@@ -165,6 +168,12 @@ def begin_upload(
         )
     else:
         store, library, target = store_for_new_document(project, request=request)
+        if require_sharepoint and store.provider != DocumentProvider.SHAREPOINT:
+            raise DocumentRequestError(
+                "This project does not keep its documents in SharePoint.",
+                code="sharepoint_unavailable",
+                http_status=409,
+            )
         upload_request = UploadRequest(
             workspace_id=str(project.workspace_id),
             name=name,
@@ -329,3 +338,44 @@ def adopt_external_change(document, *, user):
         )
         _schedule_checksum(version)
     return version
+
+
+def link_existing_file(*, project, issue, user, library, stored, mime_type):
+    """
+    The document for a file that is already in the library (B5, "Link existing SharePoint file"): nothing is copied.
+    `stored` is what the store says about the file now. A document of this work item that already points at the file
+    is reused. A new document records the file as it is as a first version of source ``adopted``, whose SHA-256 the
+    checksum check then records (the browser never saw the bytes). Returns ``(document, latest version)``.
+    """
+    with transaction.atomic():
+        document = (
+            Document.objects.select_for_update()
+            .filter(
+                project=project,
+                issue=issue,
+                provider=DocumentProvider.SHAREPOINT,
+                external_drive_id=stored.external_drive_id,
+                external_item_id=stored.external_item_id,
+            )
+            .first()
+        )
+        if document is None:
+            document = Document.objects.create(
+                project=project,
+                workspace_id=project.workspace_id,
+                issue=issue,
+                name=stored.name,
+                mime_type=mime_type,
+                provider=DocumentProvider.SHAREPOINT,
+                library=library,
+                external_drive_id=stored.external_drive_id,
+                external_item_id=stored.external_item_id,
+                web_url=stored.web_url,
+            )
+        version = latest_version(document)
+        if version is None:
+            version = _record_version(
+                document, stored, user=user, mime_type=document.mime_type, source=DocumentVersionSource.ADOPTED
+            )
+            _schedule_checksum(version)
+    return document, version
