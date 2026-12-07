@@ -122,12 +122,23 @@ def issue_hidden_from_guest(request, slug, project_id, issue_id):
     activity, worklog entries included), and for the guest's own issues.
     Callers should translate a True result into a 403.
     """
+    return issue_hidden_from_guest_user(request.user.id, project_id, issue_id, slug=slug)
+
+
+def issue_hidden_from_guest_user(user_id, project_id, issue_id, slug=None):
+    """``issue_hidden_from_guest`` for a user id instead of a request, for code
+    without one (e.g. background tasks deciding who to notify). ``slug``, when
+    given, also scopes both lookups to that workspace.
+    """
     from plane.db.models import Issue
 
+    scope = {"project_id": project_id}
+    if slug is not None:
+        scope["workspace__slug"] = slug
+
     is_restricted_guest = ProjectMember.objects.filter(
-        workspace__slug=slug,
-        project_id=project_id,
-        member=request.user,
+        **scope,
+        member_id=user_id,
         role=ROLE.GUEST.value,
         is_active=True,
         project__guest_view_all_features=False,
@@ -135,15 +146,10 @@ def issue_hidden_from_guest(request, slug, project_id, issue_id):
     if not is_restricted_guest:
         return False
 
-    if WorkspaceMember.objects.filter(
-        workspace__slug=slug, member=request.user, role=ROLE.ADMIN.value, is_active=True
-    ).exists():
+    # Active workspace admins can already change their own project role, so they are never restricted.
+    workspace_scope = {"workspace__slug": slug} if slug is not None else {"workspace__workspace_project__id": project_id}
+    if WorkspaceMember.objects.filter(**workspace_scope, member_id=user_id, role=ROLE.ADMIN.value, is_active=True).exists():
         return False
 
-    owns_issue = Issue.objects.filter(
-        pk=issue_id,
-        workspace__slug=slug,
-        project_id=project_id,
-        created_by=request.user,
-    ).exists()
+    owns_issue = Issue.objects.filter(pk=issue_id, created_by_id=user_id, **scope).exists()
     return not owns_issue
