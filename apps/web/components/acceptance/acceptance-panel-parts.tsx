@@ -181,13 +181,17 @@ type TStepsSectionProps = {
   isLoading: boolean;
   isPaused: boolean;
   approvableIds: string[];
+  /** The steps the person may hand to someone else (C8a). */
+  delegableIds: string[];
   busyStepId: string | undefined;
   onApprove: (stepId: string) => void;
+  onDelegate: (stepId: string) => void;
 };
 
 /** The steps of the version shown, with a note when it is an older one. */
 export const AcceptanceStepsSection = (props: TStepsSectionProps) => {
-  const { rows, shownNumber, isViewingOlder, isLoading, isPaused, approvableIds, busyStepId, onApprove } = props;
+  const { rows, shownNumber, isViewingOlder, isLoading, isPaused, approvableIds, delegableIds, busyStepId } = props;
+  const { onApprove, onDelegate } = props;
   const { t } = useTranslation();
   return (
     <div className="space-y-2">
@@ -210,8 +214,10 @@ export const AcceptanceStepsSection = (props: TStepsSectionProps) => {
           isCurrent={!isViewingOlder}
           isPaused={isPaused}
           approvableIds={approvableIds}
+          delegableIds={delegableIds}
           busyStepId={busyStepId}
           onApprove={onApprove}
+          onDelegate={onDelegate}
         />
       )}
       <p className="text-12 text-tertiary">{t("approval.all_steps_required")}</p>

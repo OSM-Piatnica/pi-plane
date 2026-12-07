@@ -16,11 +16,13 @@
       "projects": "Prepnúť na Projekty",
       "initiatives": "Prepnúť na Iniciatívy",
       "lite": "Prepnúť na Moje úlohy",
+      "wiki": "Prepnúť na Wiki",
       "approvals": "Prepnúť na Akceptácie"
     },
     "apps": {
       "initiatives": "Iniciatívy",
       "lite": "Moje úlohy",
+      "wiki": "Wiki",
       "approvals": "Akceptácie"
     },
     "open_projects": "Otvoriť Projekty",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Moje úlohy",
         "description": "Jednoduchá aplikácia s vlastnými pracovnými položkami každého: čo robiť teraz, čo čaká a čo je po termíne."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Stránky, ktoré patria pracovnému priestoru, s vnáraním, vedľa stránok projektov, v ktorých pracujete."
       },
       "approvals": {
         "title": "Akceptácie",
@@ -1455,7 +1461,9 @@
         "self_dependency": "Krok nemôže čakať na vlastné schválenie.",
         "missing_dependency": "Krok čaká na krok, ktorý neexistuje.",
         "cycle": "Podmienky odomknutia tvoria cyklus. Zmeňte podmienky alebo poradie krokov."
-      }
+      },
+      "suggestions_title": "Návrhy (RACI):",
+      "suggestion_aria": "Vybrať {name} ako schvaľovateľa"
     },
     "history": {
       "load_error": "Históriu sa nepodarilo načítať.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} zmenil(a) workflow.",
       "approvals_reset": "Schválenia verzie {number} boli vynulované.",
       "version_withdrawn": "{actor} stiahol(-la) verziu {number}.",
-      "corrections_answered": "{actor} odpovedal(a) na opravy predchádzajúcej verzie (odpovedí: {count}), pozri verziu {number}."
+      "corrections_answered": "{actor} odpovedal(a) na opravy predchádzajúcej verzie (odpovedí: {count}), pozri verziu {number}.",
+      "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}."
     },
     "toasts": {
       "approved": "Schválené.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Verzia bola stiahnutá.",
       "withdraw_failed": "Verziu sa nepodarilo stiahnuť.",
       "answers_saved": "Odpovede boli odoslané.",
-      "answers_failed": "Odpovede sa nepodarilo odoslať."
+      "answers_failed": "Odpovede sa nepodarilo odoslať.",
+      "delegated": "Krok bol delegovaný.",
+      "delegate_failed": "Krok sa nepodarilo delegovať."
     },
     "bar": {
       "progress": "v{version} · schválené {approved}/{total}",
@@ -1532,7 +1543,12 @@
       "version_decided": "O tejto verzii už niekto rozhodol, preto ju nemožno stiahnuť.",
       "request_not_current": "Odpovede sa zadávajú pri verzii, ktorá nasleduje po opravovanej.",
       "explanation_required": "Vysvetlite, prečo položka zostala bez zmeny.",
-      "answer_too_long": "Odpoveď je príliš dlhá."
+      "answer_too_long": "Odpoveď je príliš dlhá.",
+      "delegate_not_allowed": "Krok môže delegovať len jeho schvaľovateľ, vlastník schvaľovania alebo správca projektu.",
+      "no_department": "Schvaľovateľ nepatrí do žiadneho oddelenia, takže krok môže delegovať len správca projektu.",
+      "other_department": "Krok možno delegovať len niekomu z rovnakého oddelenia ako jeho schvaľovateľ.",
+      "step_decided": "O tomto kroku je už rozhodnuté, takže ho nemožno delegovať.",
+      "same_approver": "Táto osoba už krok schvaľuje."
     },
     "withdraw": {
       "action": "Stiahnuť",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Pri každej položke uveďte, že je v tejto verzii opravená, alebo vysvetlite, prečo zostala bez zmeny. Schvaľovatelia uvidia vaše odpovede vedľa verzie.",
       "text_placeholder": "Krátka poznámka",
       "save": "Odoslať odpovede"
+    },
+    "delegate": {
+      "action": "Delegovať",
+      "action_aria": "Delegovať krok {name}",
+      "title": "Delegovať krok",
+      "description": "Odovzdajte {step} niekomu z rovnakého oddelenia ako {approver}. Už urobené rozhodnutie zostáva u osoby, ktorá ho urobila.",
+      "label": "Nový schvaľovateľ",
+      "placeholder": "Vyberte osobu",
+      "none": "Nie je komu tento krok odovzdať. Krok možno odovzdať ľuďom z oddelenia schvaľovateľa; správca projektu môže vybrať kohokoľvek z projektu.",
+      "submit": "Delegovať"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Nahrávanie… {percent}%",
     "checking": "Kontrola súboru… {percent}%",
     "finishing": "Dokončovanie…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nová stránka",
+    "new_subpage": "Nová podstránka",
+    "workspace_pages": "Stránky pracovného priestoru",
+    "project_pages": "Stránky projektov",
+    "share_with_workspace": "Zdieľať s pracovným priestorom",
+    "archived": "Archivované stránky",
+    "expand": "Rozbaliť {name}",
+    "collapse": "Zbaliť {name}",
+    "move": "Presunúť",
+    "move_description": "Vyberte stránku, pod ktorú sa umiestni.",
+    "move_to_top": "Najvyššia úroveň",
+    "empty_title": "Zatiaľ žiadne stránky",
+    "empty_description": "Stránky pracovného priestoru patria celému priestoru, nie projektu. Vytvorte prvú.",
+    "home_description": "Vyberte stránku v bočnom paneli alebo vytvorte novú.",
+    "projects_empty": "Žiadne stránky projektov, ktoré môžete otvoriť.",
+    "more_pages": "V tomto projekte sú ďalšie stránky: otvorte projekt a uvidíte všetky.",
+    "archived_empty": "Žiadne archivované stránky.",
+    "create_failed": "Stránku sa nepodarilo vytvoriť.",
+    "move_failed": "Stránku sa nepodarilo presunúť. Nemôže byť pod sebou samou ani pod svojimi podstránkami a vnáranie má obmedzenú hĺbku.",
+    "moved": "Stránka bola presunutá."
+  },
+  "sharepoint_attachments": {
+    "upload": "Nahrať do SharePoint",
+    "link": "Prepojiť súbor zo SharePoint",
+    "link_title": "Prepojiť súbor zo SharePoint",
+    "link_description": "Vyberte súbor z knižnice „{library}“ alebo vložte jeho adresu. Súbor sa nekopíruje, zostáva v SharePoint.",
+    "browse_tab": "Prehľadávať",
+    "url_tab": "Vložiť adresu",
+    "folder": "priečinok",
+    "not_linkable": "nemožno pripojiť",
+    "link_action": "Prepojiť",
+    "loading": "Načítava sa…",
+    "empty_folder": "Tento priečinok je prázdny.",
+    "load_error": "Priečinok sa nepodarilo prečítať.",
+    "link_error": "Súbor sa nepodarilo prepojiť.",
+    "url_label": "Adresa súboru v SharePoint",
+    "url_hint": "Skopírujte adresu z prehliadača, keď je súbor otvorený v SharePoint. Odkazy na zdieľanie nefungujú.",
+    "url_invalid": "Toto nevyzerá ako adresa SharePoint.",
+    "uploaded_title": "Súbor nahraný",
+    "uploaded_message": "Súbor je v SharePoint a je pripojený k tejto pracovnej položke.",
+    "linked_title": "Súbor prepojený",
+    "linked_message": "Súbor zo SharePoint je pripojený k tejto pracovnej položke. Nebol skopírovaný.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Tento súbor je uložený v SharePoint.",
+    "checksum_mismatch": "Uložený súbor už nezodpovedá nahranému súboru.",
+    "open_in_sharepoint": "Otvoriť v SharePoint",
+    "take_over_changes": "Prevziať zmeny zo SharePoint",
+    "updated_title": "Príloha aktualizovaná",
+    "updated_message": "Príloha teraz zobrazuje aktuálny súbor (verzia {number}).",
+    "no_changes_title": "Žiadne zmeny",
+    "no_changes_message": "Súbor sa od zobrazenej verzie nezmenil.",
+    "update_error": "Zmeny sa nepodarilo prevziať.",
+    "errors": {
+      "sharepoint_unavailable": "V tomto projekte nemožno pripájať súbory zo SharePoint. SharePoint nie je nastavený, alebo projekt nemá knižnicu SharePoint.",
+      "invalid_path": "Z tejto cesty nemožno prepájať súbory zo SharePoint.",
+      "invalid_url": "Vložte adresu súboru tak, ako ju SharePoint zobrazuje v prehliadači.",
+      "outside_library": "Táto adresa nie je v knižnici SharePoint tohto projektu.",
+      "url_unavailable": "Táto knižnica nemá adresu, súbor preto nemožno nájsť podľa adresy. Vyberte ho zo zoznamu.",
+      "sharing_link": "Toto je odkaz na zdieľanie. Otvorte súbor v SharePoint a skopírujte adresu z prehliadača, alebo súbor vyberte zo zoznamu.",
+      "not_a_file": "Toto je priečinok, nie súbor.",
+      "file_missing": "SharePoint tento súbor už nemá.",
+      "already_attached": "Tento súbor je už pripojený k tejto pracovnej položke.",
+      "checksum_mismatch": "Uložený súbor tejto verzie nezodpovedá nahranému súboru.",
+      "document_missing": "Dokument tejto prílohy už neexistuje."
+    }
   },
   "approvals_app": {
     "sections": {

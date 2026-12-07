@@ -236,6 +236,7 @@ class ApprovalEventVerb(models.TextChoices):
     CORRECTIONS_REQUESTED = "corrections_requested", "Corrections requested"
     WORKFLOW_CHANGED = "workflow_changed", "Workflow changed"
     APPROVALS_RESET = "approvals_reset", "Approvals reset"
+    DELEGATED = "delegated", "Step delegated"
     CORRECTIONS_ANSWERED = "corrections_answered", "Corrections answered"
     VERSION_WITHDRAWN = "version_withdrawn", "Version withdrawn"
 

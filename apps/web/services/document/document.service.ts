@@ -42,6 +42,15 @@ export class DocumentService extends APIService {
       });
   }
 
+  /** Records the file as it now is in SharePoint as a new version (it was changed there directly). */
+  async adopt(workspaceSlug: string, projectId: string, documentId: string): Promise<TDocumentUploadResult> {
+    return this.post(this.url(workspaceSlug, projectId, `${documentId}/adopt/`), {})
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   async beginUpload(
     workspaceSlug: string,
     projectId: string,

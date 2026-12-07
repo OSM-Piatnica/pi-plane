@@ -12,6 +12,7 @@ import {
   cn,
   describeUnlock,
   getMissingPrerequisites,
+  canDelegateStep,
   getTodayISO,
   isStepOverdue,
   renderFormattedDate,
@@ -30,16 +31,19 @@ type TProps = {
   isPaused: boolean;
   /** The steps the person may approve now. */
   approvableIds: string[];
+  /** The steps the person may hand to someone else (C8a). */
+  delegableIds?: string[];
   /** The step being approved right now. */
   busyStepId?: string;
   onApprove: (stepId: string) => void;
+  onDelegate?: (stepId: string) => void;
 };
 
 const CIRCLE_BASE = "flex size-6 shrink-0 items-center justify-center rounded-full text-12 font-medium";
 
 /** The steps of an acceptance, or of one of its versions, with their status, approver, due date and decision. */
 export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) {
-  const { rows, isCurrent, isPaused, approvableIds, busyStepId, onApprove } = props;
+  const { rows, isCurrent, isPaused, approvableIds, delegableIds, busyStepId, onApprove, onDelegate } = props;
   const { t } = useTranslation();
   const { getUserDetails } = useMember();
   const today = getTodayISO();
@@ -139,6 +143,17 @@ export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) 
                   loading={busyStepId === row.id}
                   disabled={!!busyStepId}
                   onClick={() => onApprove(row.id)}
+                />
+              )}
+              {onDelegate && !approved && canDelegateStep(delegableIds, row.id, isCurrent) && (
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  stretch="auto"
+                  label={t("approval.delegate.action")}
+                  aria-label={t("approval.delegate.action_aria", { name: row.name })}
+                  disabled={!!busyStepId}
+                  onClick={() => onDelegate(row.id)}
                 />
               )}
             </div>

@@ -39,6 +39,7 @@ from plane.utils.path_validator import sanitize_filename
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
 from plane.throttles.asset import AssetRateThrottle
 from plane.utils.file_size_limit import get_file_size_limit
+from plane.utils.wiki import can_use_wiki_page
 
 
 def can_modify_asset(user, asset):
@@ -95,6 +96,9 @@ def can_bind_asset(user, workspace_id, entity_id_field, project_id=None):
     if field == "draft_issue_id":
         return DraftIssue.objects.filter(pk=entity_id, workspace_id=workspace_id, created_by=user).exists()
     if field not in ("issue_id", "comment_id", "page_id"):
+        return True
+    # a workspace wiki page has no project: its editors are the workspace admins and members who can open it
+    if field == "page_id" and not project_id and can_use_wiki_page(user, workspace_id, entity_id):
         return True
 
     model, project = {

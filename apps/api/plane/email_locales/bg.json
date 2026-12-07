@@ -194,6 +194,7 @@
     "corrections_requested": "<strong>{actor}</strong> поиска корекции към версия {version}.",
     "approved": "<strong>{actor}</strong> одобри версия {version}: всички етапи са одобрени.",
     "corrections_answered": "<strong>{actor}</strong> отговори на корекциите към предишната версия (отговори: {answered}): вижте версия {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> оттегли версия {version}."
+    "version_withdrawn": "<strong>{actor}</strong> оттегли версия {version}.",
+    "delegated": "<strong>{actor}</strong> ви делегира стъпката на одобрение <strong>{step}</strong>."
   }
 }

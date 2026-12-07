@@ -73,6 +73,7 @@ export const useApprovalScreen = (workspaceSlug: string, projectId: string, issu
   const [isEditing, setIsEditing] = useState(false);
   const [isChoosing, setIsChoosing] = useState(false);
   const [isRequesting, setIsRequesting] = useState(false);
+  const [delegatingStepId, setDelegatingStepId] = useState<string | undefined>(undefined);
   const versions = useAcceptanceVersions(workspaceSlug, projectId, issueId, approval);
   const actions = useAcceptanceActions({
     workspaceSlug,
@@ -129,7 +130,16 @@ export const useApprovalScreen = (workspaceSlug: string, projectId: string, issu
     myAvailable,
     initialDraft: approval ? draftFromSteps(approval.steps) : [],
     actions,
-    dialogs: { isEditing, isChoosing, isRequesting, setIsEditing, setIsChoosing, setIsRequesting },
+    dialogs: {
+      isEditing,
+      isChoosing,
+      isRequesting,
+      delegatingStepId,
+      setIsEditing,
+      setIsChoosing,
+      setIsRequesting,
+      setDelegatingStepId,
+    },
     startRequestingCorrections,
     countOpenRemarks,
   };

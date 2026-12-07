@@ -16,11 +16,13 @@
       "projects": "프로젝트로 전환",
       "initiatives": "이니셔티브로 전환",
       "lite": "내 작업으로 전환",
+      "wiki": "Wiki로 전환",
       "approvals": "승인으로 전환"
     },
     "apps": {
       "initiatives": "이니셔티브",
       "lite": "내 작업",
+      "wiki": "Wiki",
       "approvals": "승인"
     },
     "open_projects": "프로젝트 열기",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "내 작업",
         "description": "각자의 작업 항목을 보여 주는 간단한 앱입니다. 지금 할 일, 기다리는 일, 기한이 지난 일을 보여 줍니다."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "워크스페이스에 속한 페이지를 중첩 구조로 관리하고, 참여 중인 프로젝트의 페이지와 함께 보여 줍니다."
       },
       "approvals": {
         "title": "승인",
@@ -1455,7 +1461,9 @@
         "self_dependency": "단계는 자기 자신의 승인을 기다릴 수 없습니다.",
         "missing_dependency": "존재하지 않는 단계를 기다리고 있습니다.",
         "cycle": "잠금 해제 조건이 순환합니다. 조건 또는 단계 순서를 변경하세요."
-      }
+      },
+      "suggestions_title": "추천(RACI):",
+      "suggestion_aria": "{name}을(를) 승인자로 선택"
     },
     "history": {
       "load_error": "히스토리를 불러오지 못했습니다.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor}님이 워크플로를 변경했습니다.",
       "approvals_reset": "버전 {number}의 승인이 초기화되었습니다.",
       "version_withdrawn": "{actor}님이 버전 {number}을(를) 철회했습니다.",
-      "corrections_answered": "{actor}님이 이전 버전의 수정 요청에 답변했습니다({count}건). 버전 {number}을(를) 확인하십시오."
+      "corrections_answered": "{actor}님이 이전 버전의 수정 요청에 답변했습니다({count}건). 버전 {number}을(를) 확인하십시오.",
+      "delegated": "{actor}님이 {step} 단계를 {from}님에서 {to}님에게 위임했습니다."
     },
     "toasts": {
       "approved": "승인되었습니다.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "버전을 철회했습니다.",
       "withdraw_failed": "버전을 철회할 수 없습니다.",
       "answers_saved": "답변을 보냈습니다.",
-      "answers_failed": "답변을 보낼 수 없습니다."
+      "answers_failed": "답변을 보낼 수 없습니다.",
+      "delegated": "단계를 위임했습니다.",
+      "delegate_failed": "단계를 위임할 수 없습니다."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 승인됨",
@@ -1532,7 +1543,12 @@
       "version_decided": "이미 이 버전에 대한 결정이 내려져 철회할 수 없습니다.",
       "request_not_current": "답변은 수정 요청을 받은 버전의 다음 버전에서 합니다.",
       "explanation_required": "해당 항목을 그대로 둔 이유를 설명해 주십시오.",
-      "answer_too_long": "답변이 너무 깁니다."
+      "answer_too_long": "답변이 너무 깁니다.",
+      "delegate_not_allowed": "이 단계의 승인자, 승인 요청의 소유자 또는 프로젝트 관리자만 위임할 수 있습니다.",
+      "no_department": "승인자가 어느 부서에도 속해 있지 않으므로 프로젝트 관리자만 이 단계를 위임할 수 있습니다.",
+      "other_department": "단계는 승인자와 같은 부서의 사람에게만 위임할 수 있습니다.",
+      "step_decided": "이 단계는 이미 결정되어 더 이상 위임할 수 없습니다.",
+      "same_approver": "이 사람은 이미 이 단계의 승인자입니다."
     },
     "withdraw": {
       "action": "철회",
@@ -1552,6 +1568,16 @@
       "dialog_description": "각 항목에 대해 이 버전에서 수정했는지, 또는 그대로 둔 이유를 설명해 주십시오. 승인자는 버전 옆에서 답변을 볼 수 있습니다.",
       "text_placeholder": "짧은 메모",
       "save": "답변 보내기"
+    },
+    "delegate": {
+      "action": "위임",
+      "action_aria": "{name} 단계 위임",
+      "title": "단계 위임",
+      "description": "{step} 단계를 {approver}와(과) 같은 부서의 사람에게 넘깁니다. 이미 내린 결정은 결정한 사람에게 남습니다.",
+      "label": "새 승인자",
+      "placeholder": "사람 선택",
+      "none": "이 단계를 넘길 사람이 없습니다. 단계는 승인자의 부서 사람에게 위임할 수 있으며, 프로젝트 관리자는 프로젝트의 누구든 선택할 수 있습니다.",
+      "submit": "위임"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "업로드 중… {percent}%",
     "checking": "파일 확인 중… {percent}%",
     "finishing": "마무리하는 중…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "새 페이지",
+    "new_subpage": "새 하위 페이지",
+    "workspace_pages": "워크스페이스 페이지",
+    "project_pages": "프로젝트 페이지",
+    "share_with_workspace": "워크스페이스와 공유",
+    "archived": "보관된 페이지",
+    "expand": "{name} 펼치기",
+    "collapse": "{name} 접기",
+    "move": "이동",
+    "move_description": "이동할 상위 페이지를 선택하세요.",
+    "move_to_top": "최상위",
+    "empty_title": "아직 페이지가 없습니다",
+    "empty_description": "워크스페이스 페이지는 프로젝트가 아니라 워크스페이스 전체에 속합니다. 첫 페이지를 만들어 보세요.",
+    "home_description": "사이드바에서 페이지를 선택하거나 새로 만드세요.",
+    "projects_empty": "열 수 있는 프로젝트 페이지가 없습니다.",
+    "more_pages": "이 프로젝트에는 다른 페이지도 있습니다. 프로젝트를 열면 모두 볼 수 있습니다.",
+    "archived_empty": "보관된 페이지가 없습니다.",
+    "create_failed": "페이지를 만들 수 없습니다.",
+    "move_failed": "페이지를 이동할 수 없습니다. 자기 자신이나 하위 페이지 아래로는 이동할 수 없으며, 중첩 깊이에도 제한이 있습니다.",
+    "moved": "페이지를 이동했습니다."
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint에 업로드",
+    "link": "SharePoint 파일 연결",
+    "link_title": "SharePoint에서 파일 연결",
+    "link_description": "라이브러리 \"{library}\"에서 파일을 선택하거나 파일 주소를 붙여넣으세요. 파일은 복사되지 않고 SharePoint에 그대로 남습니다.",
+    "browse_tab": "찾아보기",
+    "url_tab": "주소 붙여넣기",
+    "folder": "폴더",
+    "not_linkable": "첨부할 수 없음",
+    "link_action": "연결",
+    "loading": "불러오는 중…",
+    "empty_folder": "이 폴더는 비어 있습니다.",
+    "load_error": "폴더를 읽을 수 없습니다.",
+    "link_error": "파일을 연결할 수 없습니다.",
+    "url_label": "SharePoint 파일 주소",
+    "url_hint": "SharePoint에서 파일을 연 상태에서 브라우저의 주소를 복사하세요. 공유 링크는 사용할 수 없습니다.",
+    "url_invalid": "SharePoint 주소가 아닌 것 같습니다.",
+    "uploaded_title": "파일을 업로드했습니다",
+    "uploaded_message": "파일이 SharePoint에 있으며 이 작업 항목에 첨부되었습니다.",
+    "linked_title": "파일을 연결했습니다",
+    "linked_message": "SharePoint 파일이 이 작업 항목에 첨부되었습니다. 파일은 복사되지 않았습니다.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "이 파일은 SharePoint에 보관되어 있습니다.",
+    "checksum_mismatch": "저장된 파일이 업로드된 파일과 더 이상 일치하지 않습니다.",
+    "open_in_sharepoint": "SharePoint에서 열기",
+    "take_over_changes": "SharePoint의 변경 사항 가져오기",
+    "updated_title": "첨부 파일을 업데이트했습니다",
+    "updated_message": "첨부 파일에 현재 파일(버전 {number})이 표시됩니다.",
+    "no_changes_title": "변경 사항 없음",
+    "no_changes_message": "표시된 버전 이후 파일이 변경되지 않았습니다.",
+    "update_error": "변경 사항을 가져올 수 없습니다.",
+    "errors": {
+      "sharepoint_unavailable": "이 프로젝트에서는 SharePoint 파일을 첨부할 수 없습니다. SharePoint가 설정되지 않았거나 프로젝트에 SharePoint 라이브러리가 없습니다.",
+      "invalid_path": "이 경로에서는 SharePoint 파일을 연결할 수 없습니다.",
+      "invalid_url": "SharePoint가 브라우저에 표시하는 그대로 파일 주소를 붙여넣으세요.",
+      "outside_library": "이 주소는 이 프로젝트의 SharePoint 라이브러리에 속하지 않습니다.",
+      "url_unavailable": "이 라이브러리에는 주소가 없어 주소로 파일을 찾을 수 없습니다. 목록에서 선택하세요.",
+      "sharing_link": "공유 링크입니다. SharePoint에서 파일을 열어 브라우저의 주소를 복사하거나 목록에서 파일을 선택하세요.",
+      "not_a_file": "파일이 아니라 폴더입니다.",
+      "file_missing": "SharePoint에 더 이상 이 파일이 없습니다.",
+      "already_attached": "이 파일은 이미 이 작업 항목에 첨부되어 있습니다.",
+      "checksum_mismatch": "이 버전의 저장된 파일이 업로드된 파일과 일치하지 않습니다.",
+      "document_missing": "이 첨부 파일의 문서가 더 이상 존재하지 않습니다."
+    }
   },
   "approvals_app": {
     "sections": {

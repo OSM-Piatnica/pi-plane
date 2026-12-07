@@ -16,11 +16,13 @@
       "projects": "Beralih ke Proyek",
       "initiatives": "Beralih ke Inisiatif",
       "lite": "Beralih ke Tugas saya",
+      "wiki": "Beralih ke Wiki",
       "approvals": "Beralih ke Akseptasi"
     },
     "apps": {
       "initiatives": "Inisiatif",
       "lite": "Tugas saya",
+      "wiki": "Wiki",
       "approvals": "Akseptasi"
     },
     "open_projects": "Buka Proyek",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Tugas saya",
         "description": "Aplikasi sederhana dengan item kerja milik setiap orang: apa yang dikerjakan sekarang, apa yang menunggu, dan apa yang terlambat."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Halaman milik ruang kerja, dengan susunan bertingkat, di samping halaman proyek yang Anda ikuti."
       },
       "approvals": {
         "title": "Akseptasi",
@@ -1455,7 +1461,9 @@
         "self_dependency": "Suatu langkah tidak dapat menunggu persetujuannya sendiri.",
         "missing_dependency": "Langkah menunggu langkah yang tidak ada.",
         "cycle": "Syarat pembukaan membentuk siklus. Ubah syarat atau urutan langkah."
-      }
+      },
+      "suggestions_title": "Saran (RACI):",
+      "suggestion_aria": "Pilih {name} sebagai penyetuju"
     },
     "history": {
       "load_error": "Riwayat tidak dapat dimuat.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} mengubah alur kerja.",
       "approvals_reset": "Persetujuan versi {number} telah direset.",
       "version_withdrawn": "{actor} menarik versi {number}.",
-      "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}."
+      "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}.",
+      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
     },
     "toasts": {
       "approved": "Disetujui.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Versi ditarik.",
       "withdraw_failed": "Versi tidak dapat ditarik.",
       "answers_saved": "Jawaban terkirim.",
-      "answers_failed": "Jawaban tidak dapat dikirim."
+      "answers_failed": "Jawaban tidak dapat dikirim.",
+      "delegated": "Langkah didelegasikan.",
+      "delegate_failed": "Langkah tidak dapat didelegasikan."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} disetujui",
@@ -1532,7 +1543,12 @@
       "version_decided": "Seseorang sudah memutuskan versi ini sehingga tidak dapat ditarik.",
       "request_not_current": "Jawaban diberikan pada versi yang mengikuti versi yang diperbaiki.",
       "explanation_required": "Jelaskan mengapa butir ini dibiarkan apa adanya.",
-      "answer_too_long": "Jawaban terlalu panjang."
+      "answer_too_long": "Jawaban terlalu panjang.",
+      "delegate_not_allowed": "Hanya penyetuju langkah ini, pemilik penerimaan, atau admin proyek yang dapat mendelegasikannya.",
+      "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
+      "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
+      "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
+      "same_approver": "Orang ini sudah menyetujui langkah tersebut."
     },
     "withdraw": {
       "action": "Tarik",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Untuk setiap butir, nyatakan bahwa butir itu sudah diperbaiki di versi ini atau jelaskan mengapa dibiarkan apa adanya. Penyetuju melihat jawaban Anda di samping versi.",
       "text_placeholder": "Catatan singkat",
       "save": "Kirim jawaban"
+    },
+    "delegate": {
+      "action": "Delegasikan",
+      "action_aria": "Delegasikan langkah {name}",
+      "title": "Delegasikan langkah",
+      "description": "Serahkan {step} kepada seseorang dari departemen yang sama dengan {approver}. Keputusan yang sudah diberikan tetap pada orang yang memberikannya.",
+      "label": "Penyetuju baru",
+      "placeholder": "Pilih seseorang",
+      "none": "Tidak ada orang yang dapat menerima langkah ini. Langkah dapat diserahkan kepada orang di departemen penyetuju; admin proyek dapat memilih siapa pun di proyek.",
+      "submit": "Delegasikan"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Mengunggah… {percent}%",
     "checking": "Memeriksa berkas… {percent}%",
     "finishing": "Menyelesaikan…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Halaman baru",
+    "new_subpage": "Subhalaman baru",
+    "workspace_pages": "Halaman ruang kerja",
+    "project_pages": "Halaman proyek",
+    "share_with_workspace": "Bagikan ke ruang kerja",
+    "archived": "Halaman terarsip",
+    "expand": "Perluas {name}",
+    "collapse": "Ciutkan {name}",
+    "move": "Pindahkan",
+    "move_description": "Pilih halaman tempat halaman ini akan diletakkan.",
+    "move_to_top": "Tingkat teratas",
+    "empty_title": "Belum ada halaman",
+    "empty_description": "Halaman ruang kerja milik seluruh ruang kerja, bukan milik proyek. Buat yang pertama.",
+    "home_description": "Pilih halaman di bilah samping atau buat yang baru.",
+    "projects_empty": "Tidak ada halaman proyek yang dapat Anda buka.",
+    "more_pages": "Ada halaman lain di proyek ini: buka proyek untuk melihat semuanya.",
+    "archived_empty": "Tidak ada halaman terarsip.",
+    "create_failed": "Halaman tidak dapat dibuat.",
+    "move_failed": "Halaman tidak dapat dipindahkan. Halaman tidak dapat berada di bawah dirinya sendiri atau subhalamannya, dan kedalaman susunan dibatasi.",
+    "moved": "Halaman dipindahkan."
+  },
+  "sharepoint_attachments": {
+    "upload": "Unggah ke SharePoint",
+    "link": "Tautkan file SharePoint",
+    "link_title": "Tautkan file dari SharePoint",
+    "link_description": "Pilih file dari pustaka \"{library}\" atau tempel alamatnya. File tidak disalin, tetap berada di SharePoint.",
+    "browse_tab": "Telusuri",
+    "url_tab": "Tempel alamat",
+    "folder": "folder",
+    "not_linkable": "tidak dapat dilampirkan",
+    "link_action": "Tautkan",
+    "loading": "Memuat…",
+    "empty_folder": "Folder ini kosong.",
+    "load_error": "Folder tidak dapat dibaca.",
+    "link_error": "File tidak dapat ditautkan.",
+    "url_label": "Alamat file di SharePoint",
+    "url_hint": "Salin alamat dari browser saat file dibuka di SharePoint. Tautan berbagi tidak berfungsi.",
+    "url_invalid": "Ini tidak terlihat seperti alamat SharePoint.",
+    "uploaded_title": "File diunggah",
+    "uploaded_message": "File berada di SharePoint dan dilampirkan ke item kerja ini.",
+    "linked_title": "File ditautkan",
+    "linked_message": "File SharePoint dilampirkan ke item kerja ini. File tidak disalin.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "File ini disimpan di SharePoint.",
+    "checksum_mismatch": "File yang tersimpan tidak lagi sesuai dengan yang diunggah.",
+    "open_in_sharepoint": "Buka di SharePoint",
+    "take_over_changes": "Ambil perubahan dari SharePoint",
+    "updated_title": "Lampiran diperbarui",
+    "updated_message": "Lampiran kini menampilkan file terbaru (versi {number}).",
+    "no_changes_title": "Tidak ada perubahan",
+    "no_changes_message": "File tidak berubah sejak versi yang ditampilkan.",
+    "update_error": "Perubahan tidak dapat diambil.",
+    "errors": {
+      "sharepoint_unavailable": "File SharePoint tidak dapat dilampirkan di proyek ini. SharePoint belum disiapkan, atau proyek tidak memiliki pustaka SharePoint.",
+      "invalid_path": "File SharePoint tidak dapat ditautkan dari jalur ini.",
+      "invalid_url": "Tempel alamat file seperti yang ditampilkan SharePoint di browser.",
+      "outside_library": "Alamat ini tidak berada di pustaka SharePoint proyek ini.",
+      "url_unavailable": "Pustaka ini tidak memiliki alamat, sehingga file tidak dapat ditemukan berdasarkan alamatnya. Pilih dari daftar.",
+      "sharing_link": "Ini adalah tautan berbagi. Buka file di SharePoint dan salin alamat dari browser, atau pilih file dari daftar.",
+      "not_a_file": "Ini adalah folder, bukan file.",
+      "file_missing": "SharePoint tidak lagi memiliki file ini.",
+      "already_attached": "File ini sudah dilampirkan ke item kerja ini.",
+      "checksum_mismatch": "File tersimpan dari versi ini tidak sesuai dengan yang diunggah.",
+      "document_missing": "Dokumen dari lampiran ini sudah tidak ada."
+    }
   },
   "approvals_app": {
     "sections": {

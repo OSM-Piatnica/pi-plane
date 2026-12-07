@@ -106,7 +106,8 @@
       "approval_corrections_requested": "要求修改版本 <value/>",
       "approval_approved": "核准了版本 <value/>",
       "approval_corrections_answered": "回覆了修改意見，請查看版本 <value/>",
-      "approval_version_withdrawn": "撤回了版本 <value/>"
+      "approval_version_withdrawn": "撤回了版本 <value/>",
+      "approval_delegated": "將核准步驟 <value/> 委派給了您"
     },
     "access_request": {
       "approved": "核准了您加入 <value/> 的請求",

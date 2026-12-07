@@ -194,6 +194,7 @@
     "corrections_requested": "<strong>{actor}</strong> ha richiesto correzioni alla versione {version}.",
     "approved": "<strong>{actor}</strong> ha approvato la versione {version}: tutti i passaggi sono approvati.",
     "corrections_answered": "<strong>{actor}</strong> ha risposto alle correzioni della versione precedente ({answered} risposte): vedere la versione {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> ha ritirato la versione {version}."
+    "version_withdrawn": "<strong>{actor}</strong> ha ritirato la versione {version}.",
+    "delegated": "<strong>{actor}</strong> Le ha delegato il passaggio di approvazione <strong>{step}</strong>."
   }
 }

@@ -36,7 +36,7 @@ import { DeletePageModal } from "@/components/pages/modals/delete-page-modal";
 // hooks
 import { usePageOperations } from "@/hooks/use-page-operations";
 import { MovePageModal } from "@/components/pages";
-import type { EPageStoreType } from "@/hooks/store";
+import { EPageStoreType } from "@/hooks/store";
 import { usePageFlag } from "@/hooks/use-page-flag";
 // store types
 import type { TPageInstance } from "@/store/pages/base-page";
@@ -114,7 +114,12 @@ export const PageActions = observer(function PageActions(props: Props) {
           title:
             access === EPageAccess.PUBLIC
               ? t("power_k.contextual_actions.page.make_private")
-              : t("power_k.contextual_actions.page.make_public"),
+              : // a workspace page is shared with the workspace, not with a project
+                t(
+                  storeType === EPageStoreType.WORKSPACE
+                    ? "wiki_app.share_with_workspace"
+                    : "power_k.contextual_actions.page.make_public"
+                ),
           icon: access === EPageAccess.PUBLIC ? LockOutline : GlobeOutline,
           shouldRender: canCurrentUserChangeAccess && !archived_at,
         },
@@ -185,6 +190,7 @@ export const PageActions = observer(function PageActions(props: Props) {
       canCurrentUserMovePage,
       isMovePageEnabled,
       pageOperations,
+      storeType,
       t,
     ]
   );

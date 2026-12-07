@@ -16,11 +16,13 @@
       "projects": "Comută la Proiecte",
       "initiatives": "Comută la Inițiative",
       "lite": "Comutați la Sarcinile mele",
+      "wiki": "Comutați la Wiki",
       "approvals": "Treci la Acceptări"
     },
     "apps": {
       "initiatives": "Inițiative",
       "lite": "Sarcinile mele",
+      "wiki": "Wiki",
       "approvals": "Acceptări"
     },
     "open_projects": "Deschide Proiecte",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Sarcinile mele",
         "description": "O aplicație simplă cu activitățile fiecărei persoane: ce este de făcut acum, ce așteaptă și ce a depășit termenul."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagini care aparțin spațiului de lucru, cu imbricare, alături de paginile proiectelor în care lucrați."
       },
       "approvals": {
         "title": "Acceptări",
@@ -1455,7 +1461,9 @@
         "self_dependency": "O etapă nu poate aștepta propria aprobare.",
         "missing_dependency": "Etapa așteaptă o etapă care nu există.",
         "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor."
-      }
+      },
+      "suggestions_title": "Sugestii (RACI):",
+      "suggestion_aria": "Alegeți-l pe {name} ca aprobator"
     },
     "history": {
       "load_error": "Istoricul nu a putut fi încărcat.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} a modificat fluxul.",
       "approvals_reset": "Aprobările versiunii {number} au fost resetate.",
       "version_withdrawn": "{actor} a retras versiunea {number}.",
-      "corrections_answered": "{actor} a răspuns la corecturile versiunii anterioare ({count} răspunsuri), vedeți versiunea {number}."
+      "corrections_answered": "{actor} a răspuns la corecturile versiunii anterioare ({count} răspunsuri), vedeți versiunea {number}.",
+      "delegated": "{actor} a delegat {step} de la {from} la {to}."
     },
     "toasts": {
       "approved": "Aprobat.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Versiune retrasă.",
       "withdraw_failed": "Versiunea nu a putut fi retrasă.",
       "answers_saved": "Răspunsuri trimise.",
-      "answers_failed": "Răspunsurile nu au putut fi trimise."
+      "answers_failed": "Răspunsurile nu au putut fi trimise.",
+      "delegated": "Pas delegat.",
+      "delegate_failed": "Pasul nu a putut fi delegat."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprobate",
@@ -1532,7 +1543,12 @@
       "version_decided": "Cineva a decis deja asupra acestei versiuni, deci nu poate fi retrasă.",
       "request_not_current": "Răspunsurile se dau pe versiunea care urmează celei corectate.",
       "explanation_required": "Explicați de ce punctul a fost lăsat ca atare.",
-      "answer_too_long": "Răspunsul este prea lung."
+      "answer_too_long": "Răspunsul este prea lung.",
+      "delegate_not_allowed": "Doar aprobatorul acestui pas, un proprietar al acceptării sau un administrator al proiectului îl poate delega.",
+      "no_department": "Aprobatorul nu aparține niciunui departament, deci doar un administrator al proiectului poate delega acest pas.",
+      "other_department": "Un pas poate fi delegat doar unei persoane din același departament cu aprobatorul său.",
+      "step_decided": "Acest pas este deja decis, deci nu mai poate fi delegat.",
+      "same_approver": "Această persoană aprobă deja pasul."
     },
     "withdraw": {
       "action": "Retrage",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Pentru fiecare punct, indicați că a fost corectat în această versiune sau explicați de ce a fost lăsat ca atare. Aprobatorii văd răspunsurile dumneavoastră lângă versiune.",
       "text_placeholder": "Notă scurtă",
       "save": "Trimite răspunsurile"
+    },
+    "delegate": {
+      "action": "Deleagă",
+      "action_aria": "Deleagă pasul {name}",
+      "title": "Deleagă pasul",
+      "description": "Predați {step} unei persoane din același departament cu {approver}. O decizie deja luată rămâne la persoana care a luat-o.",
+      "label": "Aprobator nou",
+      "placeholder": "Alegeți o persoană",
+      "none": "Nu există nimeni căruia să i se poată preda acest pas. Un pas poate merge la persoane din departamentul aprobatorului; un administrator al proiectului poate alege orice persoană din proiect.",
+      "submit": "Deleagă"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Se încarcă… {percent}%",
     "checking": "Se verifică fișierul… {percent}%",
     "finishing": "Se finalizează…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Pagină nouă",
+    "new_subpage": "Subpagină nouă",
+    "workspace_pages": "Paginile spațiului de lucru",
+    "project_pages": "Paginile proiectelor",
+    "share_with_workspace": "Partajează cu spațiul de lucru",
+    "archived": "Pagini arhivate",
+    "expand": "Extinde {name}",
+    "collapse": "Restrânge {name}",
+    "move": "Mută",
+    "move_description": "Alegeți pagina sub care va fi plasată.",
+    "move_to_top": "Nivel superior",
+    "empty_title": "Încă nu există pagini",
+    "empty_description": "Paginile spațiului de lucru aparțin întregului spațiu, nu unui proiect. Creați-o pe prima.",
+    "home_description": "Alegeți o pagină din bara laterală sau creați una nouă.",
+    "projects_empty": "Nu există pagini de proiect pe care să le puteți deschide.",
+    "more_pages": "Mai sunt pagini în acest proiect: deschideți proiectul pentru a le vedea pe toate.",
+    "archived_empty": "Nu există pagini arhivate.",
+    "create_failed": "Pagina nu a putut fi creată.",
+    "move_failed": "Pagina nu a putut fi mutată. Nu poate fi plasată sub ea însăși sau sub propriile subpagini, iar imbricarea are o adâncime limitată.",
+    "moved": "Pagina a fost mutată."
+  },
+  "sharepoint_attachments": {
+    "upload": "Încarcă în SharePoint",
+    "link": "Leagă un fișier SharePoint",
+    "link_title": "Leagă un fișier din SharePoint",
+    "link_description": "Alegeți un fișier din biblioteca „{library}” sau lipiți adresa lui. Fișierul nu este copiat, rămâne în SharePoint.",
+    "browse_tab": "Răsfoiește",
+    "url_tab": "Lipește adresa",
+    "folder": "dosar",
+    "not_linkable": "nu poate fi atașat",
+    "link_action": "Leagă",
+    "loading": "Se încarcă…",
+    "empty_folder": "Acest dosar este gol.",
+    "load_error": "Dosarul nu a putut fi citit.",
+    "link_error": "Fișierul nu a putut fi legat.",
+    "url_label": "Adresa fișierului în SharePoint",
+    "url_hint": "Copiați adresa din browser cât timp fișierul este deschis în SharePoint. Linkurile de partajare nu funcționează.",
+    "url_invalid": "Aceasta nu pare o adresă SharePoint.",
+    "uploaded_title": "Fișier încărcat",
+    "uploaded_message": "Fișierul este în SharePoint și atașat la această activitate.",
+    "linked_title": "Fișier legat",
+    "linked_message": "Fișierul SharePoint este atașat la această activitate. Nu a fost copiat.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Acest fișier este păstrat în SharePoint.",
+    "checksum_mismatch": "Fișierul stocat nu mai corespunde cu cel încărcat.",
+    "open_in_sharepoint": "Deschide în SharePoint",
+    "take_over_changes": "Preia modificările din SharePoint",
+    "updated_title": "Atașament actualizat",
+    "updated_message": "Atașamentul afișează acum fișierul curent (versiunea {number}).",
+    "no_changes_title": "Nicio modificare",
+    "no_changes_message": "Fișierul nu s-a schimbat de la versiunea afișată.",
+    "update_error": "Modificările nu au putut fi preluate.",
+    "errors": {
+      "sharepoint_unavailable": "În acest proiect nu se pot atașa fișiere SharePoint. SharePoint nu este configurat sau proiectul nu are o bibliotecă SharePoint.",
+      "invalid_path": "Din această cale nu se pot lega fișiere SharePoint.",
+      "invalid_url": "Lipiți adresa unui fișier așa cum o afișează SharePoint în browser.",
+      "outside_library": "Această adresă nu se află în biblioteca SharePoint a acestui proiect.",
+      "url_unavailable": "Această bibliotecă nu are adresă, deci un fișier nu poate fi găsit după adresă. Alegeți-l din listă.",
+      "sharing_link": "Acesta este un link de partajare. Deschideți fișierul în SharePoint și copiați adresa din browser sau alegeți fișierul din listă.",
+      "not_a_file": "Acesta este un dosar, nu un fișier.",
+      "file_missing": "SharePoint nu mai are acest fișier.",
+      "already_attached": "Acest fișier este deja atașat la această activitate.",
+      "checksum_mismatch": "Fișierul stocat al acestei versiuni nu corespunde cu cel încărcat.",
+      "document_missing": "Documentul acestui atașament nu mai există."
+    }
   },
   "approvals_app": {
     "sections": {

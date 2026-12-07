@@ -33,6 +33,7 @@ from plane.db.models import (
     IssueAssignee,
 )
 from plane.utils.approval import engine
+from plane.utils.approval.delegation import delegable_step_ids
 from plane.utils.approval.reasons import correction_json, previous_corrections
 from plane.utils.approval.withdrawal import can_withdraw
 from plane.utils.approval.service import (
@@ -141,6 +142,7 @@ def approval_json(approval, user) -> dict:
         ],
         "available_step_ids": available_ids,
         "my_available_step_ids": [step["id"] for step in available if step.get("approver") == str(user.id)],
+        "delegable_step_ids": delegable_step_ids(approval, steps, user),
         "can_configure": can_configure(approval, user),
         "can_request_corrections": can_request_corrections(approval, user, state),
         "can_withdraw_version": can_withdraw(approval, user, latest),

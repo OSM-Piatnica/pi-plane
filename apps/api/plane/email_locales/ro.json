@@ -202,6 +202,7 @@
     "corrections_requested": "<strong>{actor}</strong> a cerut corecturi pentru versiunea {version}.",
     "approved": "<strong>{actor}</strong> a aprobat versiunea {version}: toți pașii sunt aprobați.",
     "corrections_answered": "<strong>{actor}</strong> a răspuns la corecturile versiunii anterioare ({answered} răspunsuri): vedeți versiunea {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> a retras versiunea {version}."
+    "version_withdrawn": "<strong>{actor}</strong> a retras versiunea {version}.",
+    "delegated": "<strong>{actor}</strong> v-a delegat pasul de aprobare <strong>{step}</strong>."
   }
 }

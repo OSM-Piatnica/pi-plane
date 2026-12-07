@@ -106,7 +106,8 @@
       "approval_corrections_requested": "a cerut corecturi pentru versiunea <value/>",
       "approval_approved": "a aprobat versiunea <value/>",
       "approval_corrections_answered": "a răspuns la corecturi, vedeți versiunea <value/>",
-      "approval_version_withdrawn": "a retras versiunea <value/>"
+      "approval_version_withdrawn": "a retras versiunea <value/>",
+      "approval_delegated": "v-a delegat pasul de aprobare <value/>"
     },
     "access_request": {
       "approved": "a aprobat cererea ta de a te alătura <value/>",

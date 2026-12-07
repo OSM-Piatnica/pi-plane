@@ -69,5 +69,38 @@ export type TDocumentUploadResult = TDocument & { version: TDocumentVersion };
 
 /** A new document, or a new version of `document_id`. */
 export type TDocumentUploadRequest =
-  | { name: string; type: string; size: number; issue_id?: string }
+  | { name: string; type: string; size: number; issue_id?: string; provider?: "sharepoint" }
   | { document_id: string; type: string; size: number; replace_external_change?: boolean };
+
+// SharePoint files as work item attachments (B5), as `.../issues/<id>/document-attachments/` answers them.
+
+/** Whether the SharePoint actions are offered for a work item, and where the files go. */
+export type TDocumentAttachmentTarget = {
+  available: boolean;
+  /** "" when available; else "sharepoint_off", "no_library" or "chosen". */
+  reason: "" | "sharepoint_off" | "no_library" | "chosen";
+  message: string;
+  library: { id: string; name: string; web_url: string; folder_web_url: string; has_address: boolean } | null;
+  max_file_size: number | null;
+};
+
+/** A folder or file of the project's library. `path` is from the library's root folder. */
+export type TDocumentBrowseEntry = {
+  name: string;
+  path: string;
+  is_folder: boolean;
+  web_url: string;
+  size?: number;
+  mime_type?: string;
+  /** Files only: a name and a type that attachments take, not empty. */
+  linkable?: boolean;
+};
+
+export type TDocumentBrowse = {
+  path: string;
+  library: NonNullable<TDocumentAttachmentTarget["library"]>;
+  entries: TDocumentBrowseEntry[];
+};
+
+/** A file already in the library, by its path or by the address SharePoint shows for it. */
+export type TDocumentAttachmentLink = { path: string } | { url: string };

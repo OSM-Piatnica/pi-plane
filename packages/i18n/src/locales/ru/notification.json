@@ -106,7 +106,8 @@
       "approval_corrections_requested": "запросил(а) исправления к версии <value/>",
       "approval_approved": "согласовал(а) версию <value/>",
       "approval_corrections_answered": "ответил(а) на исправления, см. версию <value/>",
-      "approval_version_withdrawn": "отозвал(а) версию <value/>"
+      "approval_version_withdrawn": "отозвал(а) версию <value/>",
+      "approval_delegated": "делегировал(а) вам этап согласования <value/>"
     },
     "access_request": {
       "approved": "одобрил(а) ваш запрос на доступ к <value/>",

@@ -35,6 +35,7 @@ from plane.utils.approval.notifications import (
     APPROVED,
     CORRECTIONS_ANSWERED,
     CORRECTIONS_REQUESTED,
+    DELEGATED,
     RACI,
     SENDER,
     STEP_APPROVED,
@@ -55,6 +56,7 @@ TITLES = {
     STEP_APPROVED: "approved the step {steps}",
     CORRECTIONS_REQUESTED: "requested corrections to version {version}",
     APPROVED: "approved version {version}",
+    DELEGATED: "delegated the step {steps} to you",
     CORRECTIONS_ANSWERED: "answered {count} items of the corrections to the previous version, see version {version}",
     VERSION_WITHDRAWN: "withdrew version {version}",
 }
@@ -136,7 +138,7 @@ def notify_approval_events(approval_id, actor_id, version_id, events):
             title = TITLES[event].format(version=number, steps=", ".join(names), count=counts.get(event, 0))
             steps = ", ".join(names)
             # the value the inbox entry shows: the step for step events, the version number for the others
-            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED) else str(number or "")
+            value = steps if event in (STEP_UNLOCKED, STEP_APPROVED, DELEGATED) else str(number or "")
             activity = {
                 "id": str(uuid.uuid4()),
                 "verb": event,

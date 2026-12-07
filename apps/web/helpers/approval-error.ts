@@ -36,6 +36,12 @@ const TRANSLATED_CODES = new Set([
   "other_work_item",
   "other_document",
   "state_group_missing",
+  // delegating a step (C8a)
+  "delegate_not_allowed",
+  "no_department",
+  "other_department",
+  "step_decided",
+  "same_approver",
   // withdrawing a version and answering corrections (C8b)
   "version_decided",
   "request_not_current",

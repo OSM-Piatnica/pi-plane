@@ -202,6 +202,7 @@
     "corrections_requested": "<strong>{actor}</strong> zgłosił(a) poprawki do wersji {version}.",
     "approved": "<strong>{actor}</strong> zaakceptował(a) wersję {version}: wszystkie etapy są zaakceptowane.",
     "corrections_answered": "<strong>{actor}</strong> odpowiedział(a) na poprawki do poprzedniej wersji (odpowiedzi: {answered}): zobacz wersję {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> wycofał(a) wersję {version}."
+    "version_withdrawn": "<strong>{actor}</strong> wycofał(a) wersję {version}.",
+    "delegated": "<strong>{actor}</strong> przekazał(a) Ci etap akceptacji <strong>{step}</strong>."
   }
 }

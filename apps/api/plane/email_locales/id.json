@@ -186,6 +186,7 @@
     "corrections_requested": "<strong>{actor}</strong> meminta perbaikan pada versi {version}.",
     "approved": "<strong>{actor}</strong> menyetujui versi {version}: semua langkah telah disetujui.",
     "corrections_answered": "<strong>{actor}</strong> menjawab perbaikan versi sebelumnya ({answered} jawaban): lihat versi {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> menarik versi {version}."
+    "version_withdrawn": "<strong>{actor}</strong> menarik versi {version}.",
+    "delegated": "<strong>{actor}</strong> mendelegasikan langkah persetujuan <strong>{step}</strong> kepada Anda."
   }
 }

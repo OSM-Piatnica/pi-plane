@@ -16,11 +16,13 @@
       "projects": "Basculer vers Projets",
       "initiatives": "Basculer vers Initiatives",
       "lite": "Passer à Mes tâches",
+      "wiki": "Passer à Wiki",
       "approvals": "Passer à Acceptations"
     },
     "apps": {
       "initiatives": "Initiatives",
       "lite": "Mes tâches",
+      "wiki": "Wiki",
       "approvals": "Acceptations"
     },
     "open_projects": "Ouvrir Projets",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Mes tâches",
         "description": "Une application simple avec les éléments de travail de chaque personne : quoi faire maintenant, ce qui attend et ce qui est en retard."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Des pages qui appartiennent à l’espace de travail, avec imbrication, à côté des pages des projets auxquels vous participez."
       },
       "approvals": {
         "title": "Acceptations",
@@ -1455,7 +1461,9 @@
         "self_dependency": "Une étape ne peut pas attendre sa propre approbation.",
         "missing_dependency": "L’étape attend une étape qui n’existe pas.",
         "cycle": "Les conditions de déblocage forment un cycle. Modifiez les conditions ou l’ordre des étapes."
-      }
+      },
+      "suggestions_title": "Suggestions (RACI) :",
+      "suggestion_aria": "Choisir {name} comme approbateur"
     },
     "history": {
       "load_error": "L’historique n’a pas pu être chargé.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} a modifié le workflow.",
       "approvals_reset": "Les approbations de la version {number} ont été réinitialisées.",
       "version_withdrawn": "{actor} a retiré la version {number}.",
-      "corrections_answered": "{actor} a répondu aux corrections de la version précédente ({count} réponses), voir la version {number}."
+      "corrections_answered": "{actor} a répondu aux corrections de la version précédente ({count} réponses), voir la version {number}.",
+      "delegated": "{actor} a délégué {step} de {from} à {to}."
     },
     "toasts": {
       "approved": "Approuvé.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Version retirée.",
       "withdraw_failed": "La version n’a pas pu être retirée.",
       "answers_saved": "Réponses envoyées.",
-      "answers_failed": "Les réponses n’ont pas pu être envoyées."
+      "answers_failed": "Les réponses n’ont pas pu être envoyées.",
+      "delegated": "Étape déléguée.",
+      "delegate_failed": "L’étape n’a pas pu être déléguée."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approuvées",
@@ -1532,7 +1543,12 @@
       "version_decided": "Quelqu’un a déjà statué sur cette version, elle ne peut donc pas être retirée.",
       "request_not_current": "Les réponses se donnent sur la version qui suit celle qui a été corrigée.",
       "explanation_required": "Expliquez pourquoi le point est resté tel quel.",
-      "answer_too_long": "La réponse est trop longue."
+      "answer_too_long": "La réponse est trop longue.",
+      "delegate_not_allowed": "Seuls l’approbateur de cette étape, un propriétaire de l’acceptation ou un administrateur du projet peuvent la déléguer.",
+      "no_department": "L’approbateur n’appartient à aucun service : seul un administrateur du projet peut déléguer cette étape.",
+      "other_department": "Une étape ne peut être déléguée qu’à une personne du même service que son approbateur.",
+      "step_decided": "Cette étape est déjà décidée ; elle ne peut plus être déléguée.",
+      "same_approver": "Cette personne approuve déjà l’étape."
     },
     "withdraw": {
       "action": "Retirer",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Pour chaque point, indiquez qu’il est corrigé dans cette version, ou expliquez pourquoi il est resté tel quel. Les approbateurs voient vos réponses à côté de la version.",
       "text_placeholder": "Courte note",
       "save": "Envoyer les réponses"
+    },
+    "delegate": {
+      "action": "Déléguer",
+      "action_aria": "Déléguer l’étape {name}",
+      "title": "Déléguer l’étape",
+      "description": "Confiez {step} à une personne du même service que {approver}. Une décision déjà prise reste à la personne qui l’a prise.",
+      "label": "Nouvel approbateur",
+      "placeholder": "Choisir une personne",
+      "none": "Personne ne peut reprendre cette étape. Une étape peut être confiée aux personnes du service de l’approbateur ; un administrateur du projet peut choisir n’importe quelle personne du projet.",
+      "submit": "Déléguer"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Téléversement… {percent} %",
     "checking": "Vérification du fichier… {percent} %",
     "finishing": "Finalisation…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nouvelle page",
+    "new_subpage": "Nouvelle sous-page",
+    "workspace_pages": "Pages de l’espace de travail",
+    "project_pages": "Pages de projet",
+    "share_with_workspace": "Partager avec l’espace de travail",
+    "archived": "Pages archivées",
+    "expand": "Développer {name}",
+    "collapse": "Réduire {name}",
+    "move": "Déplacer",
+    "move_description": "Choisissez la page sous laquelle la placer.",
+    "move_to_top": "Niveau supérieur",
+    "empty_title": "Aucune page pour l’instant",
+    "empty_description": "Les pages de l’espace de travail appartiennent à tout l’espace de travail, et non à un projet. Créez la première.",
+    "home_description": "Choisissez une page dans la barre latérale ou créez-en une nouvelle.",
+    "projects_empty": "Aucune page de projet que vous pouvez ouvrir.",
+    "more_pages": "D’autres pages existent dans ce projet : ouvrez le projet pour toutes les voir.",
+    "archived_empty": "Aucune page archivée.",
+    "create_failed": "Impossible de créer la page.",
+    "move_failed": "Impossible de déplacer la page. Elle ne peut pas être placée sous elle-même ni sous ses propres sous-pages, et l’imbrication est limitée en profondeur.",
+    "moved": "Page déplacée."
+  },
+  "sharepoint_attachments": {
+    "upload": "Téléverser dans SharePoint",
+    "link": "Lier un fichier SharePoint",
+    "link_title": "Lier un fichier depuis SharePoint",
+    "link_description": "Choisissez un fichier dans la bibliothèque « {library} » ou collez son adresse. Le fichier n'est pas copié, il reste dans SharePoint.",
+    "browse_tab": "Parcourir",
+    "url_tab": "Coller l'adresse",
+    "folder": "dossier",
+    "not_linkable": "ne peut pas être joint",
+    "link_action": "Lier",
+    "loading": "Chargement…",
+    "empty_folder": "Ce dossier est vide.",
+    "load_error": "Le dossier n'a pas pu être lu.",
+    "link_error": "Le fichier n'a pas pu être lié.",
+    "url_label": "Adresse du fichier dans SharePoint",
+    "url_hint": "Copiez l'adresse depuis le navigateur lorsque le fichier est ouvert dans SharePoint. Les liens de partage ne fonctionnent pas.",
+    "url_invalid": "Cela ne ressemble pas à une adresse SharePoint.",
+    "uploaded_title": "Fichier téléversé",
+    "uploaded_message": "Le fichier est dans SharePoint et joint à cet élément de travail.",
+    "linked_title": "Fichier lié",
+    "linked_message": "Le fichier SharePoint est joint à cet élément de travail. Il n'a pas été copié.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Ce fichier est conservé dans SharePoint.",
+    "checksum_mismatch": "Le fichier enregistré ne correspond plus à celui qui a été téléversé.",
+    "open_in_sharepoint": "Ouvrir dans SharePoint",
+    "take_over_changes": "Reprendre les modifications de SharePoint",
+    "updated_title": "Pièce jointe mise à jour",
+    "updated_message": "La pièce jointe affiche maintenant le fichier actuel (version {number}).",
+    "no_changes_title": "Aucune modification",
+    "no_changes_message": "Le fichier n'a pas changé depuis la version affichée.",
+    "update_error": "Les modifications n'ont pas pu être reprises.",
+    "errors": {
+      "sharepoint_unavailable": "Les fichiers SharePoint ne peuvent pas être joints dans ce projet. SharePoint n'est pas configuré, ou le projet n'a pas de bibliothèque SharePoint.",
+      "invalid_path": "Les fichiers SharePoint ne peuvent pas être liés depuis ce chemin.",
+      "invalid_url": "Collez l'adresse d'un fichier telle que SharePoint l'affiche dans le navigateur.",
+      "outside_library": "Cette adresse ne se trouve pas dans la bibliothèque SharePoint de ce projet.",
+      "url_unavailable": "Cette bibliothèque n'a pas d'adresse, un fichier ne peut donc pas être retrouvé par son adresse. Choisissez-le dans la liste.",
+      "sharing_link": "Il s'agit d'un lien de partage. Ouvrez le fichier dans SharePoint et copiez l'adresse depuis le navigateur, ou choisissez le fichier dans la liste.",
+      "not_a_file": "Il s'agit d'un dossier, pas d'un fichier.",
+      "file_missing": "SharePoint ne contient plus ce fichier.",
+      "already_attached": "Ce fichier est déjà joint à cet élément de travail.",
+      "checksum_mismatch": "Le fichier enregistré de cette version ne correspond pas à celui qui a été téléversé.",
+      "document_missing": "Le document de cette pièce jointe n'existe plus."
+    }
   },
   "approvals_app": {
     "sections": {

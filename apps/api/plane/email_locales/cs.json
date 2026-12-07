@@ -202,6 +202,7 @@
     "corrections_requested": "<strong>{actor}</strong> požádal(a) o opravy verze {version}.",
     "approved": "<strong>{actor}</strong> schválil(a) verzi {version}: všechny kroky jsou schváleny.",
     "corrections_answered": "<strong>{actor}</strong> odpověděl(a) na opravy předchozí verze (odpovědí: {answered}): viz verze {version}.",
-    "version_withdrawn": "<strong>{actor}</strong> stáhl(a) verzi {version}."
+    "version_withdrawn": "<strong>{actor}</strong> stáhl(a) verzi {version}.",
+    "delegated": "<strong>{actor}</strong> vám delegoval(a) krok schválení <strong>{step}</strong>."
   }
 }

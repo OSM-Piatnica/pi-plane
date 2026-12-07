@@ -16,11 +16,13 @@
       "projects": "Projeler'e geç",
       "initiatives": "Girişimler'e geç",
       "lite": "Görevlerim'e geç",
+      "wiki": "Wiki'ye geç",
       "approvals": "Kabuller'e geç"
     },
     "apps": {
       "initiatives": "Girişimler",
       "lite": "Görevlerim",
+      "wiki": "Wiki",
       "approvals": "Kabuller"
     },
     "open_projects": "Projeler'i aç",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Görevlerim",
         "description": "Herkesin kendi iş öğelerini gösteren basit bir uygulama: şimdi ne yapılacak, ne bekliyor ve ne gecikti."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Çalışma alanına ait, iç içe geçebilen sayfalar; katıldığınız projelerin sayfalarının yanında."
       },
       "approvals": {
         "title": "Kabuller",
@@ -1455,7 +1461,9 @@
         "self_dependency": "Bir adım kendi onayını bekleyemez.",
         "missing_dependency": "Adım, var olmayan bir adımı bekliyor.",
         "cycle": "Kilit açma koşulları bir döngü oluşturuyor. Koşulları veya adımların sırasını değiştirin."
-      }
+      },
+      "suggestions_title": "Öneriler (RACI):",
+      "suggestion_aria": "{name} kişisini onaylayan olarak seç"
     },
     "history": {
       "load_error": "Geçmiş yüklenemedi.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} iş akışını değiştirdi.",
       "approvals_reset": "{number}. sürümün onayları sıfırlandı.",
       "version_withdrawn": "{actor} {number} sürümünü geri çekti.",
-      "corrections_answered": "{actor} önceki sürümün düzeltmelerini yanıtladı ({count} yanıt), {number} sürümüne bakın."
+      "corrections_answered": "{actor} önceki sürümün düzeltmelerini yanıtladı ({count} yanıt), {number} sürümüne bakın.",
+      "delegated": "{actor}, {step} adımını {from} kişisinden {to} kişisine devretti."
     },
     "toasts": {
       "approved": "Onaylandı.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Sürüm geri çekildi.",
       "withdraw_failed": "Sürüm geri çekilemedi.",
       "answers_saved": "Yanıtlar gönderildi.",
-      "answers_failed": "Yanıtlar gönderilemedi."
+      "answers_failed": "Yanıtlar gönderilemedi.",
+      "delegated": "Adım devredildi.",
+      "delegate_failed": "Adım devredilemedi."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} onaylandı",
@@ -1532,7 +1543,12 @@
       "version_decided": "Bu sürüm hakkında biri zaten karar verdi, bu yüzden geri çekilemez.",
       "request_not_current": "Yanıtlar, düzeltilen sürümü izleyen sürümde verilir.",
       "explanation_required": "Maddenin neden olduğu gibi bırakıldığını açıklayın.",
-      "answer_too_long": "Yanıt çok uzun."
+      "answer_too_long": "Yanıt çok uzun.",
+      "delegate_not_allowed": "Bir adımı yalnızca onaylayanı, kabulün sahibi veya bir proje yöneticisi devredebilir.",
+      "no_department": "Onaylayan hiçbir departmana ait değil; bu adımı yalnızca bir proje yöneticisi devredebilir.",
+      "other_department": "Bir adım yalnızca onaylayanıyla aynı departmandaki birine devredilebilir.",
+      "step_decided": "Bu adım için karar zaten verilmiş, bu yüzden artık devredilemez.",
+      "same_approver": "Bu kişi adımı zaten onaylıyor."
     },
     "withdraw": {
       "action": "Geri çek",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Her madde için bu sürümde düzeltildiğini belirtin veya neden olduğu gibi bırakıldığını açıklayın. Onaylayıcılar yanıtlarınızı sürümün yanında görür.",
       "text_placeholder": "Kısa not",
       "save": "Yanıtları gönder"
+    },
+    "delegate": {
+      "action": "Devret",
+      "action_aria": "{name} adımını devret",
+      "title": "Adımı devret",
+      "description": "{step} adımını {approver} ile aynı departmandaki birine devredin. Verilmiş bir karar, onu veren kişide kalır.",
+      "label": "Yeni onaylayan",
+      "placeholder": "Bir kişi seçin",
+      "none": "Bu adımı devredecek kimse yok. Bir adım, onaylayanın departmanındaki kişilere devredilebilir; proje yöneticisi projedeki herkesi seçebilir.",
+      "submit": "Devret"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Yükleniyor… {percent}%",
     "checking": "Dosya denetleniyor… {percent}%",
     "finishing": "Tamamlanıyor…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Yeni sayfa",
+    "new_subpage": "Yeni alt sayfa",
+    "workspace_pages": "Çalışma alanı sayfaları",
+    "project_pages": "Proje sayfaları",
+    "share_with_workspace": "Çalışma alanıyla paylaş",
+    "archived": "Arşivlenmiş sayfalar",
+    "expand": "{name} öğesini genişlet",
+    "collapse": "{name} öğesini daralt",
+    "move": "Taşı",
+    "move_description": "Altına yerleştirileceği sayfayı seçin.",
+    "move_to_top": "En üst düzey",
+    "empty_title": "Henüz sayfa yok",
+    "empty_description": "Çalışma alanı sayfaları bir projeye değil, tüm çalışma alanına aittir. İlkini oluşturun.",
+    "home_description": "Kenar çubuğundan bir sayfa seçin veya yeni bir sayfa oluşturun.",
+    "projects_empty": "Açabileceğiniz proje sayfası yok.",
+    "more_pages": "Bu projede başka sayfalar var: hepsini görmek için projeyi açın.",
+    "archived_empty": "Arşivlenmiş sayfa yok.",
+    "create_failed": "Sayfa oluşturulamadı.",
+    "move_failed": "Sayfa taşınamadı. Kendi altına veya kendi alt sayfalarının altına taşınamaz ve iç içe geçme derinliği sınırlıdır.",
+    "moved": "Sayfa taşındı."
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint'e yükle",
+    "link": "SharePoint dosyasını bağla",
+    "link_title": "SharePoint'ten bir dosya bağla",
+    "link_description": "\"{library}\" kitaplığından bir dosya seçin veya adresini yapıştırın. Dosya kopyalanmaz, SharePoint'te kalır.",
+    "browse_tab": "Gözat",
+    "url_tab": "Adresi yapıştır",
+    "folder": "klasör",
+    "not_linkable": "ek olarak eklenemez",
+    "link_action": "Bağla",
+    "loading": "Yükleniyor…",
+    "empty_folder": "Bu klasör boş.",
+    "load_error": "Klasör okunamadı.",
+    "link_error": "Dosya bağlanamadı.",
+    "url_label": "Dosyanın SharePoint'teki adresi",
+    "url_hint": "Dosya SharePoint'te açıkken adresi tarayıcıdan kopyalayın. Paylaşım bağlantıları çalışmaz.",
+    "url_invalid": "Bu bir SharePoint adresine benzemiyor.",
+    "uploaded_title": "Dosya yüklendi",
+    "uploaded_message": "Dosya SharePoint'te ve bu iş öğesine ek olarak eklendi.",
+    "linked_title": "Dosya bağlandı",
+    "linked_message": "SharePoint dosyası bu iş öğesine ek olarak eklendi. Kopyalanmadı.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Bu dosya SharePoint'te saklanıyor.",
+    "checksum_mismatch": "Saklanan dosya artık yüklenen dosyayla eşleşmiyor.",
+    "open_in_sharepoint": "SharePoint'te aç",
+    "take_over_changes": "SharePoint'teki değişiklikleri al",
+    "updated_title": "Ek güncellendi",
+    "updated_message": "Ek artık güncel dosyayı gösteriyor (sürüm {number}).",
+    "no_changes_title": "Değişiklik yok",
+    "no_changes_message": "Dosya, gösterilen sürümden bu yana değişmedi.",
+    "update_error": "Değişiklikler alınamadı.",
+    "errors": {
+      "sharepoint_unavailable": "Bu projede SharePoint dosyaları eklenemez. SharePoint kurulmamış veya projede SharePoint kitaplığı yok.",
+      "invalid_path": "Bu yoldan SharePoint dosyaları bağlanamaz.",
+      "invalid_url": "Bir dosyanın adresini SharePoint'in tarayıcıda gösterdiği şekilde yapıştırın.",
+      "outside_library": "Bu adres, bu projenin SharePoint kitaplığında değil.",
+      "url_unavailable": "Bu kitaplığın adresi yok, bu yüzden dosya adresiyle bulunamaz. Dosyayı listeden seçin.",
+      "sharing_link": "Bu bir paylaşım bağlantısı. Dosyayı SharePoint'te açıp adresi tarayıcıdan kopyalayın veya dosyayı listeden seçin.",
+      "not_a_file": "Bu bir klasör, dosya değil.",
+      "file_missing": "SharePoint'te artık bu dosya yok.",
+      "already_attached": "Bu dosya zaten bu iş öğesine ekli.",
+      "checksum_mismatch": "Bu sürümün saklanan dosyası yüklenen dosyayla eşleşmiyor.",
+      "document_missing": "Bu ekin belgesi artık mevcut değil."
+    }
   },
   "approvals_app": {
     "sections": {

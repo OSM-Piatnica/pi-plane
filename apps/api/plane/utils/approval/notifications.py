@@ -16,6 +16,8 @@ Events and their direct recipients (the person who made the change is never told
 * ``corrections_requested``: the owners of the acceptance and every approver;
 * ``approved``: the owners, every approver and the subscribers of the work item;
 * ``step_approved``: nobody directly (the next approver hears ``step_unlocked``);
+* ``delegated`` (C8a): the new approver of the step. The person who handed it over is never told (the history has it),
+  and no department hears about it.
 * ``corrections_answered`` (C8b): the approvers of the steps that need approval on the latest version, who see the
   owner's answers next to it;
 * ``version_withdrawn`` (C8b): the approvers of the steps that needed approval on the version, who were told about it.
@@ -46,6 +48,7 @@ STEP_UNLOCKED = "step_unlocked"
 STEP_APPROVED = "step_approved"
 CORRECTIONS_REQUESTED = "corrections_requested"
 APPROVED = "approved"
+DELEGATED = "delegated"
 # C8b: the owner answered the items of a request for corrections; a version sent by mistake was withdrawn
 CORRECTIONS_ANSWERED = "corrections_answered"
 VERSION_WITHDRAWN = "version_withdrawn"
@@ -58,6 +61,7 @@ EVENT_PRIORITY = (
     VERSION_WITHDRAWN,
     CORRECTIONS_ANSWERED,
     STEP_UNLOCKED,
+    DELEGATED,
     STEP_APPROVED,
 )
 
@@ -74,6 +78,7 @@ ADMIN_ROLE = 20
 RACI_EVENTS = {
     VERSION_ADDED: ("approval_requested",),
     STEP_UNLOCKED: (),
+    DELEGATED: (),
     STEP_APPROVED: ("approval_decided",),
     CORRECTIONS_REQUESTED: ("approval_decided",),
     APPROVED: ("approval_decided", "completed"),
@@ -93,7 +98,7 @@ def direct_recipients(event, *, owner_ids, approver_by_step, step_ids=(), subscr
     about (needing approval on a new version, or newly unlocked).
     """
     found = defaultdict(list)
-    if event in (VERSION_ADDED, STEP_UNLOCKED, VERSION_WITHDRAWN, CORRECTIONS_ANSWERED):
+    if event in (VERSION_ADDED, STEP_UNLOCKED, DELEGATED, VERSION_WITHDRAWN, CORRECTIONS_ANSWERED):
         for step_id in step_ids:
             approver = approver_by_step.get(str(step_id))
             if approver is not None:

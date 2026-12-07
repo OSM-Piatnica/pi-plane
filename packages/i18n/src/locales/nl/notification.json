@@ -106,7 +106,8 @@
       "approval_corrections_requested": "heeft correcties gevraagd voor versie <value/>",
       "approval_approved": "heeft versie <value/> goedgekeurd",
       "approval_corrections_answered": "heeft de correcties beantwoord, zie versie <value/>",
-      "approval_version_withdrawn": "heeft versie <value/> ingetrokken"
+      "approval_version_withdrawn": "heeft versie <value/> ingetrokken",
+      "approval_delegated": "heeft de goedkeuringsstap <value/> aan u gedelegeerd"
     },
     "access_request": {
       "approved": "heeft uw verzoek om lid te worden van <value/> goedgekeurd",

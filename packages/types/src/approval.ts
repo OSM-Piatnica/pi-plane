@@ -134,6 +134,8 @@ export type TApproval = {
   steps: TApprovalStep[];
   available_step_ids: string[];
   my_available_step_ids: string[];
+  /** The steps without a decision on the latest version that the caller may start to hand over (C8a). */
+  delegable_step_ids: string[];
   can_configure: boolean;
   can_request_corrections: boolean;
   /** The latest version can be withdrawn by this person now (C8b). */
@@ -163,6 +165,7 @@ export type TApprovalEventVerb =
   | "corrections_requested"
   | "workflow_changed"
   | "approvals_reset"
+  | "delegated"
   | "corrections_answered"
   | "version_withdrawn";
 
@@ -177,3 +180,26 @@ export type TApprovalEvent = {
 
 /** `{"error": message, "error_code": code}` of the approval endpoints. */
 export type TApprovalError = { error?: string; error_code?: string };
+
+/** A person suggested as the approver of a step, from the RACI approver departments (C8a). Names come from the members. */
+export type TApproverSuggestion = {
+  id: string;
+  name: string;
+  department_id: string | null;
+  department_order: number;
+  is_guest: boolean;
+  /** Already approves a step of this workflow. */
+  already_approver: boolean;
+};
+
+/** `.../approval/approver-suggestions/`: empty `people` while RACI is off or no department approves the work item. */
+export type TApproverSuggestions = {
+  raci_enabled: boolean;
+  /** Where the approver departments come from: the work item, or its parent. */
+  source: "issue" | "parent" | null;
+  departments: { id: string; name: string; code: string }[];
+  people: TApproverSuggestion[];
+};
+
+/** Someone a step can be handed to (C8a). */
+export type TDelegationCandidate = { id: string; department_id: string | null };

@@ -16,11 +16,13 @@
       "projects": "プロジェクトに切り替え",
       "initiatives": "イニシアチブに切り替え",
       "lite": "マイタスクに切り替え",
+      "wiki": "Wiki に切り替え",
       "approvals": "承認に切り替え"
     },
     "apps": {
       "initiatives": "イニシアチブ",
       "lite": "マイタスク",
+      "wiki": "Wiki",
       "approvals": "承認"
     },
     "open_projects": "プロジェクトを開く",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "マイタスク",
         "description": "各自の作業項目をまとめたシンプルなアプリです。今やること、待っていること、期限切れのものを表示します。"
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "ワークスペースに属するページを入れ子構造で管理し、参加しているプロジェクトのページと並べて表示します。"
       },
       "approvals": {
         "title": "承認",
@@ -1455,7 +1461,9 @@
         "self_dependency": "ステップは自身の承認を待つことはできません。",
         "missing_dependency": "ステップが存在しないステップを待っています。",
         "cycle": "解除条件が循環しています。条件またはステップの順序を変更してください。"
-      }
+      },
+      "suggestions_title": "候補（RACI）：",
+      "suggestion_aria": "{name}を承認者にする"
     },
     "history": {
       "load_error": "履歴を読み込めませんでした。",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor}がワークフローを変更しました。",
       "approvals_reset": "バージョン{number}の承認がリセットされました。",
       "version_withdrawn": "{actor} がバージョン {number} を取り下げました。",
-      "corrections_answered": "{actor} が前のバージョンの修正依頼に回答しました（{count} 件）。バージョン {number} をご覧ください。"
+      "corrections_answered": "{actor} が前のバージョンの修正依頼に回答しました（{count} 件）。バージョン {number} をご覧ください。",
+      "delegated": "{actor}が{step}を{from}から{to}に委任しました。"
     },
     "toasts": {
       "approved": "承認しました。",
@@ -1483,7 +1492,9 @@
       "withdrawn": "バージョンを取り下げました。",
       "withdraw_failed": "バージョンを取り下げられませんでした。",
       "answers_saved": "回答を送信しました。",
-      "answers_failed": "回答を送信できませんでした。"
+      "answers_failed": "回答を送信できませんでした。",
+      "delegated": "ステップを委任しました。",
+      "delegate_failed": "ステップを委任できませんでした。"
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 承認済み",
@@ -1532,7 +1543,12 @@
       "version_decided": "このバージョンについては既に判断が下されているため、取り下げることはできません。",
       "request_not_current": "回答は、修正依頼を受けたバージョンの次のバージョンで行います。",
       "explanation_required": "その項目をそのままにした理由を説明してください。",
-      "answer_too_long": "回答が長すぎます。"
+      "answer_too_long": "回答が長すぎます。",
+      "delegate_not_allowed": "ステップを委任できるのは、そのステップの承認者、受入れの所有者、またはプロジェクト管理者のみです。",
+      "no_department": "承認者がどの部署にも属していないため、このステップを委任できるのはプロジェクト管理者のみです。",
+      "other_department": "ステップは、承認者と同じ部署の人にのみ委任できます。",
+      "step_decided": "このステップはすでに判断済みのため、委任できません。",
+      "same_approver": "この人はすでにこのステップの承認者です。"
     },
     "withdraw": {
       "action": "取り下げる",
@@ -1552,6 +1568,16 @@
       "dialog_description": "各項目について、このバージョンで修正したか、そのままにした理由を説明してください。承認者にはバージョンの横に回答が表示されます。",
       "text_placeholder": "短いメモ",
       "save": "回答を送信"
+    },
+    "delegate": {
+      "action": "委任",
+      "action_aria": "ステップ「{name}」を委任",
+      "title": "ステップを委任",
+      "description": "{step}を{approver}と同じ部署の人に引き継ぎます。すでに出た判断は、判断した人に残ります。",
+      "label": "新しい承認者",
+      "placeholder": "担当者を選択",
+      "none": "このステップを引き継げる人がいません。ステップは承認者の部署の人に委任できます。プロジェクト管理者はプロジェクト内の誰でも選べます。",
+      "submit": "委任"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "アップロード中…{percent}%",
     "checking": "ファイルを確認中…{percent}%",
     "finishing": "完了処理中…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "新しいページ",
+    "new_subpage": "新しいサブページ",
+    "workspace_pages": "ワークスペースのページ",
+    "project_pages": "プロジェクトのページ",
+    "share_with_workspace": "ワークスペースと共有",
+    "archived": "アーカイブ済みのページ",
+    "expand": "{name}を展開",
+    "collapse": "{name}を折りたたむ",
+    "move": "移動",
+    "move_description": "移動先の親ページを選択してください。",
+    "move_to_top": "最上位",
+    "empty_title": "ページはまだありません",
+    "empty_description": "ワークスペースのページは、プロジェクトではなくワークスペース全体に属します。最初のページを作成してください。",
+    "home_description": "サイドバーでページを選択するか、新しいページを作成してください。",
+    "projects_empty": "開けるプロジェクトのページはありません。",
+    "more_pages": "このプロジェクトにはほかにもページがあります。プロジェクトを開くとすべて表示されます。",
+    "archived_empty": "アーカイブ済みのページはありません。",
+    "create_failed": "ページを作成できませんでした。",
+    "move_failed": "ページを移動できませんでした。自分自身やそのサブページの下には移動できず、入れ子の深さにも上限があります。",
+    "moved": "ページを移動しました。"
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint にアップロード",
+    "link": "SharePoint のファイルをリンク",
+    "link_title": "SharePoint からファイルをリンク",
+    "link_description": "ライブラリ「{library}」からファイルを選択するか、ファイルのアドレスを貼り付けてください。ファイルはコピーされず、SharePoint に残ります。",
+    "browse_tab": "参照",
+    "url_tab": "アドレスを貼り付け",
+    "folder": "フォルダー",
+    "not_linkable": "添付できません",
+    "link_action": "リンク",
+    "loading": "読み込み中……",
+    "empty_folder": "このフォルダーは空です。",
+    "load_error": "フォルダーを読み取れませんでした。",
+    "link_error": "ファイルをリンクできませんでした。",
+    "url_label": "SharePoint 上のファイルのアドレス",
+    "url_hint": "SharePoint でファイルを開いた状態で、ブラウザーからアドレスをコピーしてください。共有リンクは使用できません。",
+    "url_invalid": "SharePoint のアドレスではないようです。",
+    "uploaded_title": "ファイルをアップロードしました",
+    "uploaded_message": "ファイルは SharePoint にあり、この作業項目に添付されました。",
+    "linked_title": "ファイルをリンクしました",
+    "linked_message": "SharePoint のファイルがこの作業項目に添付されました。ファイルはコピーされていません。",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "このファイルは SharePoint に保存されています。",
+    "checksum_mismatch": "保存されているファイルが、アップロードされたファイルと一致しなくなりました。",
+    "open_in_sharepoint": "SharePoint で開く",
+    "take_over_changes": "SharePoint の変更を取り込む",
+    "updated_title": "添付ファイルを更新しました",
+    "updated_message": "添付ファイルに最新のファイル（バージョン {number}）が表示されています。",
+    "no_changes_title": "変更はありません",
+    "no_changes_message": "表示中のバージョンから、ファイルは変更されていません。",
+    "update_error": "変更を取り込めませんでした。",
+    "errors": {
+      "sharepoint_unavailable": "このプロジェクトでは SharePoint のファイルを添付できません。SharePoint が設定されていないか、プロジェクトに SharePoint ライブラリがありません。",
+      "invalid_path": "このパスからは SharePoint のファイルをリンクできません。",
+      "invalid_url": "SharePoint がブラウザーに表示するとおりに、ファイルのアドレスを貼り付けてください。",
+      "outside_library": "このアドレスは、このプロジェクトの SharePoint ライブラリにありません。",
+      "url_unavailable": "このライブラリにはアドレスがないため、アドレスからファイルを探せません。一覧から選択してください。",
+      "sharing_link": "これは共有リンクです。SharePoint でファイルを開いてブラウザーからアドレスをコピーするか、一覧からファイルを選択してください。",
+      "not_a_file": "これはフォルダーであり、ファイルではありません。",
+      "file_missing": "このファイルは SharePoint に存在しなくなりました。",
+      "already_attached": "このファイルはすでにこの作業項目に添付されています。",
+      "checksum_mismatch": "このバージョンの保存済みファイルが、アップロードされたファイルと一致しません。",
+      "document_missing": "この添付ファイルのドキュメントは存在しなくなりました。"
+    }
   },
   "approvals_app": {
     "sections": {

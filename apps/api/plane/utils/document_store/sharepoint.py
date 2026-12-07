@@ -272,6 +272,44 @@ class SharePointStore(DocumentStore):
             web_url=item.web_url,
         )
 
+    # ------------------------------------------------------------------ the library's own folders (B5)
+    # Both look inside the library's root folder only: `path` is relative to it, and `root` is put in front here.
+
+    def _library_path(self, path: str) -> str:
+        if self.library is None:
+            raise StoreNotConfiguredError("No SharePoint library is set for this workspace.")
+        root = [segment for segment in str(self.library.root_path or "").split("/") if segment]
+        rest = [segment for segment in str(path or "").split("/") if segment]
+        return "/".join([*root, *rest])
+
+    def list_folder(self, path: str = "") -> list:
+        """The entries (``DriveItem``) of a folder of the library, `path` from the library's root folder."""
+        with self._client() as client:
+            return client.list_folder(self.library.drive_id if self.library else "", self._library_path(path))
+
+    def file_at_path(self, path: str) -> StoredFile:
+        """The file at `path` (from the library's root folder) as a version to record; folders are refused."""
+        full_path = self._library_path(path)
+        if not full_path:
+            raise DocumentStoreError("This is a folder, not a file.", code="not_a_file", http_status=400)
+        with self._client() as client:
+            item = client.get_item_by_path(self.library.drive_id, full_path)
+            if item.is_folder:
+                raise DocumentStoreError("This is a folder, not a file.", code="not_a_file", http_status=400)
+            versions = client.list_versions(self.library.drive_id, item.id)
+        if not versions:
+            raise FileMissingError("SharePoint shows no version of the file.")
+        return StoredFile(
+            name=item.name,
+            size=item.size,
+            etag=item.etag,
+            content_tag=item.content_tag,
+            external_drive_id=item.drive_id or self.library.drive_id,
+            external_item_id=item.id,
+            external_version_id=versions[0].id,
+            web_url=item.web_url,
+        )
+
     def open_stream(self, document, version):
         with self._client() as client:
             yield from client.iter_download(self._download_url(client, document, version))

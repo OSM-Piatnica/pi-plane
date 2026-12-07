@@ -16,11 +16,13 @@
       "projects": "Chuyển sang Dự án",
       "initiatives": "Chuyển sang Sáng kiến",
       "lite": "Chuyển sang Việc của tôi",
+      "wiki": "Chuyển sang Wiki",
       "approvals": "Chuyển sang Nghiệm thu"
     },
     "apps": {
       "initiatives": "Sáng kiến",
       "lite": "Việc của tôi",
+      "wiki": "Wiki",
       "approvals": "Nghiệm thu"
     },
     "open_projects": "Mở Dự án",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Việc của tôi",
         "description": "Ứng dụng đơn giản với các mục công việc của mỗi người: việc cần làm ngay, việc đang chờ và việc trễ hạn."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Các trang thuộc về không gian làm việc, có thể lồng nhau, bên cạnh các trang của những dự án bạn tham gia."
       },
       "approvals": {
         "title": "Nghiệm thu",
@@ -1455,7 +1461,9 @@
         "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
         "missing_dependency": "Bước đang chờ một bước không tồn tại.",
         "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước."
-      }
+      },
+      "suggestions_title": "Gợi ý (RACI):",
+      "suggestion_aria": "Chọn {name} làm người phê duyệt"
     },
     "history": {
       "load_error": "Không thể tải lịch sử.",
@@ -1468,7 +1476,8 @@
       "workflow_changed": "{actor} đã thay đổi quy trình.",
       "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại.",
       "version_withdrawn": "{actor} đã rút lại phiên bản {number}.",
-      "corrections_answered": "{actor} đã phản hồi các chỉnh sửa của phiên bản trước ({count} phản hồi), xem phiên bản {number}."
+      "corrections_answered": "{actor} đã phản hồi các chỉnh sửa của phiên bản trước ({count} phản hồi), xem phiên bản {number}.",
+      "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}."
     },
     "toasts": {
       "approved": "Đã duyệt.",
@@ -1483,7 +1492,9 @@
       "withdrawn": "Đã rút lại phiên bản.",
       "withdraw_failed": "Không thể rút lại phiên bản.",
       "answers_saved": "Đã gửi phản hồi.",
-      "answers_failed": "Không thể gửi phản hồi."
+      "answers_failed": "Không thể gửi phản hồi.",
+      "delegated": "Đã ủy quyền bước.",
+      "delegate_failed": "Không thể ủy quyền bước này."
     },
     "bar": {
       "progress": "v{version} · đã duyệt {approved}/{total}",
@@ -1532,7 +1543,12 @@
       "version_decided": "Đã có người quyết định về phiên bản này nên không thể rút lại.",
       "request_not_current": "Phản hồi được gửi ở phiên bản tiếp theo sau phiên bản đã chỉnh sửa.",
       "explanation_required": "Hãy giải thích vì sao mục này được giữ nguyên.",
-      "answer_too_long": "Phản hồi quá dài."
+      "answer_too_long": "Phản hồi quá dài.",
+      "delegate_not_allowed": "Chỉ người phê duyệt của bước này, chủ sở hữu việc nghiệm thu hoặc quản trị viên dự án mới có thể ủy quyền bước.",
+      "no_department": "Người phê duyệt không thuộc phòng ban nào, nên chỉ quản trị viên dự án mới có thể ủy quyền bước này.",
+      "other_department": "Một bước chỉ có thể được ủy quyền cho người cùng phòng ban với người phê duyệt của nó.",
+      "step_decided": "Bước này đã có quyết định nên không thể ủy quyền nữa.",
+      "same_approver": "Người này đã phê duyệt bước này."
     },
     "withdraw": {
       "action": "Rút lại",
@@ -1552,6 +1568,16 @@
       "dialog_description": "Với mỗi mục, hãy cho biết đã sửa trong phiên bản này hoặc giải thích vì sao giữ nguyên. Người phê duyệt sẽ thấy phản hồi của bạn bên cạnh phiên bản.",
       "text_placeholder": "Ghi chú ngắn",
       "save": "Gửi phản hồi"
+    },
+    "delegate": {
+      "action": "Ủy quyền",
+      "action_aria": "Ủy quyền bước {name}",
+      "title": "Ủy quyền bước",
+      "description": "Chuyển {step} cho một người cùng phòng ban với {approver}. Quyết định đã đưa ra vẫn thuộc về người đã đưa ra.",
+      "label": "Người phê duyệt mới",
+      "placeholder": "Chọn một người",
+      "none": "Không có ai để chuyển bước này. Một bước có thể chuyển cho người trong phòng ban của người phê duyệt; quản trị viên dự án có thể chọn bất kỳ ai trong dự án.",
+      "submit": "Ủy quyền"
     }
   },
   "document_upload": {
@@ -1559,6 +1585,75 @@
     "uploading": "Đang tải lên… {percent}%",
     "checking": "Đang kiểm tra tệp… {percent}%",
     "finishing": "Đang hoàn tất…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Trang mới",
+    "new_subpage": "Trang con mới",
+    "workspace_pages": "Trang của không gian làm việc",
+    "project_pages": "Trang của dự án",
+    "share_with_workspace": "Chia sẻ với không gian làm việc",
+    "archived": "Trang đã lưu trữ",
+    "expand": "Mở rộng {name}",
+    "collapse": "Thu gọn {name}",
+    "move": "Di chuyển",
+    "move_description": "Chọn trang mà nó sẽ nằm dưới.",
+    "move_to_top": "Cấp cao nhất",
+    "empty_title": "Chưa có trang nào",
+    "empty_description": "Trang của không gian làm việc thuộc về toàn bộ không gian, không thuộc một dự án. Hãy tạo trang đầu tiên.",
+    "home_description": "Chọn một trang ở thanh bên hoặc tạo trang mới.",
+    "projects_empty": "Không có trang dự án nào bạn có thể mở.",
+    "more_pages": "Dự án này còn nhiều trang khác: hãy mở dự án để xem tất cả.",
+    "archived_empty": "Không có trang đã lưu trữ.",
+    "create_failed": "Không thể tạo trang.",
+    "move_failed": "Không thể di chuyển trang. Trang không thể nằm dưới chính nó hoặc các trang con của nó, và độ sâu lồng nhau có giới hạn.",
+    "moved": "Đã di chuyển trang."
+  },
+  "sharepoint_attachments": {
+    "upload": "Tải lên SharePoint",
+    "link": "Liên kết tệp SharePoint",
+    "link_title": "Liên kết một tệp từ SharePoint",
+    "link_description": "Chọn một tệp từ thư viện \"{library}\" hoặc dán địa chỉ của tệp. Tệp không được sao chép, vẫn nằm trong SharePoint.",
+    "browse_tab": "Duyệt",
+    "url_tab": "Dán địa chỉ",
+    "folder": "thư mục",
+    "not_linkable": "không thể đính kèm",
+    "link_action": "Liên kết",
+    "loading": "Đang tải…",
+    "empty_folder": "Thư mục này trống.",
+    "load_error": "Không thể đọc thư mục.",
+    "link_error": "Không thể liên kết tệp.",
+    "url_label": "Địa chỉ của tệp trong SharePoint",
+    "url_hint": "Sao chép địa chỉ từ trình duyệt khi tệp đang mở trong SharePoint. Liên kết chia sẻ không hoạt động.",
+    "url_invalid": "Đây không giống địa chỉ SharePoint.",
+    "uploaded_title": "Đã tải tệp lên",
+    "uploaded_message": "Tệp nằm trong SharePoint và được đính kèm vào mục công việc này.",
+    "linked_title": "Đã liên kết tệp",
+    "linked_message": "Tệp SharePoint được đính kèm vào mục công việc này. Tệp không được sao chép.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Tệp này được lưu trong SharePoint.",
+    "checksum_mismatch": "Tệp đã lưu không còn khớp với tệp đã tải lên.",
+    "open_in_sharepoint": "Mở trong SharePoint",
+    "take_over_changes": "Lấy các thay đổi từ SharePoint",
+    "updated_title": "Đã cập nhật tệp đính kèm",
+    "updated_message": "Tệp đính kèm hiện hiển thị tệp mới nhất (phiên bản {number}).",
+    "no_changes_title": "Không có thay đổi",
+    "no_changes_message": "Tệp không thay đổi kể từ phiên bản đang hiển thị.",
+    "update_error": "Không thể lấy các thay đổi.",
+    "errors": {
+      "sharepoint_unavailable": "Không thể đính kèm tệp SharePoint trong dự án này. SharePoint chưa được thiết lập, hoặc dự án không có thư viện SharePoint.",
+      "invalid_path": "Không thể liên kết tệp SharePoint từ đường dẫn này.",
+      "invalid_url": "Dán địa chỉ của tệp như SharePoint hiển thị trong trình duyệt.",
+      "outside_library": "Địa chỉ này không thuộc thư viện SharePoint của dự án này.",
+      "url_unavailable": "Thư viện này không có địa chỉ nên không thể tìm tệp theo địa chỉ. Hãy chọn tệp từ danh sách.",
+      "sharing_link": "Đây là liên kết chia sẻ. Hãy mở tệp trong SharePoint và sao chép địa chỉ từ trình duyệt, hoặc chọn tệp từ danh sách.",
+      "not_a_file": "Đây là thư mục, không phải tệp.",
+      "file_missing": "SharePoint không còn tệp này.",
+      "already_attached": "Tệp này đã được đính kèm vào mục công việc này.",
+      "checksum_mismatch": "Tệp đã lưu của phiên bản này không khớp với tệp đã tải lên.",
+      "document_missing": "Tài liệu của tệp đính kèm này không còn tồn tại."
+    }
   },
   "approvals_app": {
     "sections": {

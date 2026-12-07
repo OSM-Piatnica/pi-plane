@@ -8,11 +8,12 @@ switches are:
 | `lite`        | the "My tasks" app (roadmap E)   | yes       |
 | `approvals`   | the Approvals app (roadmap C6)   | yes       |
 | `initiatives` | the Initiatives app (roadmap F2) | yes       |
-| `wiki`        | the workspace wiki (roadmap G4)  | no        |
+| `wiki`        | the workspace wiki (roadmap G4)  | yes       |
 | `raci`        | RACI on work items (roadmap D2)  | yes       |
 
-"Available" means the feature is built. My tasks (E1, [`lite.md`](./lite.md)), Initiatives (F2), RACI (D2) and Approvals (C6, [`approvals-app.md`](./approvals-app.md))
-are, so the "Features" settings page is in the sidebar with four switches. The initiative endpoints check the switch with
+"Available" means the feature is built. My tasks (E1, [`lite.md`](./lite.md)), Initiatives (F2), the wiki (G4,
+[`wiki.md`](./wiki.md)), RACI (D2) and Approvals (C6, [`approvals-app.md`](./approvals-app.md))
+are, so the "Features" settings page is in the sidebar with five switches. The initiative endpoints check the switch with
 `is_workspace_feature_enabled(workspace, "initiatives")` (see [`initiatives.md`](./initiatives.md)); RACI is
 described in [`raci.md`](./raci.md).
 

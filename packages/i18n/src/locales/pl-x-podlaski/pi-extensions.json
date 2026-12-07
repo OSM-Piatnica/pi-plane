@@ -16,11 +16,13 @@
       "projects": "Przełącz na Projekty",
       "initiatives": "Przełącz na Inicjatywy",
       "lite": "Przełącz na Moje zadania",
+      "wiki": "Przełącz na Wiki",
       "approvals": "Przejdź do Akceptacji"
     },
     "apps": {
       "initiatives": "Inicjatywy",
       "lite": "Moje zadania",
+      "wiki": "Wiki",
       "approvals": "Akceptacje"
     },
     "open_projects": "Otwórz Projekty",
@@ -370,6 +372,10 @@
       "lite": {
         "title": "Moje zadania",
         "description": "Prosta aplikacja z własnymi elementami pracy każdej osoby: co zrobić teraz, co czeka i co jest po terminie."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Strony należące do przestrzeni roboczej, z zagnieżdżaniem, obok stron projektów, w których uczestniczysz."
       },
       "approvals": {
         "title": "Akceptacje",
@@ -1469,7 +1475,9 @@
         "self_dependency": "Krok nie może czekać na własne zatwierdzenie.",
         "missing_dependency": "Krok czeka na krok, który nie istnieje.",
         "cycle": "Warunki odblokowania tworzą cykl. Zmień warunki albo kolejność kroków."
-      }
+      },
+      "suggestions_title": "Sugestie (RACI):",
+      "suggestion_aria": "Wybierz {name} jako zatwierdzającego"
     },
     "history": {
       "load_error": "Nie udało się wczytać historii.",
@@ -1482,7 +1490,8 @@
       "workflow_changed": "{actor} zmienił(a) workflow.",
       "approvals_reset": "Zatwierdzenia wersji {number} zostały zresetowane.",
       "version_withdrawn": "{actor} wycofał(a) wersję {number}.",
-      "corrections_answered": "{actor} odpowiedział(a) na poprawki do poprzedniej wersji (odpowiedzi: {count}), zobacz wersję {number}."
+      "corrections_answered": "{actor} odpowiedział(a) na poprawki do poprzedniej wersji (odpowiedzi: {count}), zobacz wersję {number}.",
+      "delegated": "{actor} przekazał(a) krok {step} od {from} do {to}."
     },
     "toasts": {
       "approved": "Zatwierdzono.",
@@ -1497,7 +1506,9 @@
       "withdrawn": "Wersja została wycofana.",
       "withdraw_failed": "Nie udało się wycofać wersji.",
       "answers_saved": "Odpowiedzi zostały wysłane.",
-      "answers_failed": "Nie udało się wysłać odpowiedzi."
+      "answers_failed": "Nie udało się wysłać odpowiedzi.",
+      "delegated": "Krok został przekazany.",
+      "delegate_failed": "Nie udało się przekazać kroku."
     },
     "bar": {
       "progress": "w{version} · zatwierdzono {approved}/{total}",
@@ -1546,7 +1557,12 @@
       "version_decided": "Ktoś już zdecydował o tej wersji, więc nie można jej wycofać.",
       "request_not_current": "Odpowiedzi podaje się w wersji następującej po tej, do której zgłoszono poprawki.",
       "explanation_required": "Wyjaśnij, dlaczego pozycja została bez zmian.",
-      "answer_too_long": "Odpowiedź jest zbyt długa."
+      "answer_too_long": "Odpowiedź jest zbyt długa.",
+      "delegate_not_allowed": "Krok może przekazać tylko jego zatwierdzający, właściciel akceptacji lub administrator projektu.",
+      "no_department": "Zatwierdzający nie należy do żadnego działu, więc krok może przekazać tylko administrator projektu.",
+      "other_department": "Krok można przekazać tylko osobie z tego samego działu co jego zatwierdzający.",
+      "step_decided": "Ten krok jest już rozstrzygnięty, więc nie można go już przekazać.",
+      "same_approver": "Ta osoba już zatwierdza ten krok."
     },
     "withdraw": {
       "action": "Wycofaj",
@@ -1566,6 +1582,16 @@
       "dialog_description": "Przy każdej pozycji wskaż, że została poprawiona w tej wersji, albo wyjaśnij, dlaczego została bez zmian. Osoby akceptujące zobaczą odpowiedzi obok wersji.",
       "text_placeholder": "Krótka notatka",
       "save": "Wyślij odpowiedzi"
+    },
+    "delegate": {
+      "action": "Deleguj",
+      "action_aria": "Deleguj krok {name}",
+      "title": "Deleguj krok",
+      "description": "Przekaż krok {step} osobie z tego samego działu co {approver}. Decyzja już podjęta zostaje przy osobie, która ją podjęła.",
+      "label": "Nowy zatwierdzający",
+      "placeholder": "Wybierz osobę",
+      "none": "Nie ma komu przekazać tego kroku. Krok można przekazać osobom z działu zatwierdzającego; administrator projektu może wybrać dowolną osobę z projektu.",
+      "submit": "Deleguj"
     }
   },
   "document_upload": {
@@ -1573,6 +1599,75 @@
     "uploading": "Przesyłanie… {percent}%",
     "checking": "Sprawdzanie pliku… {percent}%",
     "finishing": "Kończenie…"
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nowa strona",
+    "new_subpage": "Nowa podstrona",
+    "workspace_pages": "Strony przestrzeni roboczej",
+    "project_pages": "Strony projektów",
+    "share_with_workspace": "Udostępnij przestrzeni roboczej",
+    "archived": "Zarchiwizowane strony",
+    "expand": "Rozwiń {name}",
+    "collapse": "Zwiń {name}",
+    "move": "Przenieś",
+    "move_description": "Wybierz stronę, pod którą ma trafić.",
+    "move_to_top": "Najwyższy poziom",
+    "empty_title": "Brak stron",
+    "empty_description": "Strony przestrzeni roboczej należą do całej przestrzeni, a nie do projektu. Utwórz pierwszą.",
+    "home_description": "Wybierz stronę na pasku bocznym lub utwórz nową.",
+    "projects_empty": "Brak stron projektów, które możesz otworzyć.",
+    "more_pages": "Więcej stron w tym projekcie: otwórz projekt, aby zobaczyć wszystkie.",
+    "archived_empty": "Brak zarchiwizowanych stron.",
+    "create_failed": "Nie udało się utworzyć strony.",
+    "move_failed": "Nie udało się przenieść strony. Nie może trafić pod samą siebie ani pod własne podstrony, a zagnieżdżenie ma limit głębokości.",
+    "moved": "Strona przeniesiona."
+  },
+  "sharepoint_attachments": {
+    "upload": "Prześlij do SharePoint",
+    "link": "Powiąż plik z SharePoint",
+    "link_title": "Powiąż plik z SharePoint",
+    "link_description": "Wybierz plik z biblioteki „{library}” albo wklej jego adres. Plik nie jest kopiowany, pozostaje w SharePoint.",
+    "browse_tab": "Przeglądaj",
+    "url_tab": "Wklej adres",
+    "folder": "folder",
+    "not_linkable": "nie można dodać jako załącznika",
+    "link_action": "Powiąż",
+    "loading": "Ładowanie…",
+    "empty_folder": "Ten folder jest pusty.",
+    "load_error": "Nie udało się odczytać folderu.",
+    "link_error": "Nie udało się powiązać pliku.",
+    "url_label": "Adres pliku w SharePoint",
+    "url_hint": "Skopiuj adres z przeglądarki, gdy plik jest otwarty w SharePoint. Linki udostępniania nie działają.",
+    "url_invalid": "To nie wygląda na adres SharePoint.",
+    "uploaded_title": "Plik przesłany",
+    "uploaded_message": "Plik jest w SharePoint i dodany jako załącznik tego elementu pracy.",
+    "linked_title": "Plik powiązany",
+    "linked_message": "Plik z SharePoint jest załącznikiem tego elementu pracy. Nie został skopiowany.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · w. {number}",
+    "badge_hint": "Ten plik jest przechowywany w SharePoint.",
+    "checksum_mismatch": "Zapisany plik nie zgadza się już z przesłanym.",
+    "open_in_sharepoint": "Otwórz w SharePoint",
+    "take_over_changes": "Przejmij zmiany z SharePoint",
+    "updated_title": "Załącznik zaktualizowany",
+    "updated_message": "Załącznik pokazuje teraz aktualny plik (wersja {number}).",
+    "no_changes_title": "Brak zmian",
+    "no_changes_message": "Plik nie zmienił się od pokazanej wersji.",
+    "update_error": "Nie udało się przejąć zmian.",
+    "errors": {
+      "sharepoint_unavailable": "W tym projekcie nie można dodawać plików z SharePoint. SharePoint nie jest skonfigurowany albo projekt nie ma biblioteki SharePoint.",
+      "invalid_path": "Z tej ścieżki nie można powiązać plików SharePoint.",
+      "invalid_url": "Wklej adres pliku w takiej postaci, w jakiej SharePoint pokazuje go w przeglądarce.",
+      "outside_library": "Ten adres nie należy do biblioteki SharePoint tego projektu.",
+      "url_unavailable": "Ta biblioteka nie ma adresu, więc nie można znaleźć pliku po adresie. Wybierz go z listy.",
+      "sharing_link": "To jest link udostępniania. Otwórz plik w SharePoint i skopiuj adres z przeglądarki albo wybierz plik z listy.",
+      "not_a_file": "To jest folder, a nie plik.",
+      "file_missing": "SharePoint nie ma już tego pliku.",
+      "already_attached": "Ten plik jest już załącznikiem tego elementu pracy.",
+      "checksum_mismatch": "Zapisany plik tej wersji nie zgadza się z przesłanym.",
+      "document_missing": "Dokument tego załącznika już nie istnieje."
+    }
   },
   "approvals_app": {
     "sections": {

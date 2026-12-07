@@ -106,7 +106,8 @@
       "approval_corrections_requested": "a demandé des corrections pour la version <value/>",
       "approval_approved": "a approuvé la version <value/>",
       "approval_corrections_answered": "a répondu aux corrections, voir la version <value/>",
-      "approval_version_withdrawn": "a retiré la version <value/>"
+      "approval_version_withdrawn": "a retiré la version <value/>",
+      "approval_delegated": "vous a délégué l’étape d’approbation <value/>"
     },
     "access_request": {
       "approved": "a approuvé votre demande pour rejoindre <value/>",

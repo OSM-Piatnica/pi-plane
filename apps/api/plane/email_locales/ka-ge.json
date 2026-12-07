@@ -194,6 +194,7 @@
     "corrections_requested": "<strong>{actor}</strong> მოითხოვა ვერსიის {version} შესწორება.",
     "approved": "<strong>{actor}</strong> დაამტკიცა ვერსია {version}: ყველა ეტაპი დამტკიცებულია.",
     "corrections_answered": "<strong>{actor}</strong>-მა უპასუხა წინა ვერსიის შესწორებებს (პასუხები: {answered}): იხილეთ ვერსია {version}.",
-    "version_withdrawn": "<strong>{actor}</strong>-მა უკან გაიწვია ვერსია {version}."
+    "version_withdrawn": "<strong>{actor}</strong>-მა უკან გაიწვია ვერსია {version}.",
+    "delegated": "<strong>{actor}</strong>-მა თქვენ დაგიდელეგირათ დამტკიცების ეტაპი <strong>{step}</strong>."
   }
 }

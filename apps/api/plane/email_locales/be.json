@@ -210,6 +210,7 @@
     "corrections_requested": "<strong>{actor}</strong>: запатрабаваны праўкі да версіі {version}.",
     "approved": "<strong>{actor}</strong>: версія {version} зацверджана, усе этапы зацверджаны.",
     "corrections_answered": "<strong>{actor}</strong>: адказы на праўкі да папярэдняй версіі (адказаў: {answered}), гл. версію {version}.",
-    "version_withdrawn": "<strong>{actor}</strong>: адкліканая версія {version}."
+    "version_withdrawn": "<strong>{actor}</strong>: адкліканая версія {version}.",
+    "delegated": "<strong>{actor}</strong> дэлегаваў(-ла) вам этап узгаднення <strong>{step}</strong>."
   }
 }

@@ -119,12 +119,13 @@ describe("the lists the API validates against", () => {
   });
 });
 
-describe("what ships: Projects, and My tasks, Approvals, Initiatives and RACI behind their switches", () => {
-  it("offers the My tasks, Approvals, Initiatives and RACI switches and nothing else", () => {
+describe("what ships: Projects, and My tasks, Approvals, Initiatives, the wiki and RACI behind their switches", () => {
+  it("offers the My tasks, Approvals, Initiatives, wiki and RACI switches and nothing else", () => {
     expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual([
       "lite",
       "approvals",
       "initiatives",
+      "wiki",
       "raci",
     ]);
   });
@@ -147,6 +148,16 @@ describe("what ships: Projects, and My tasks, Approvals, Initiatives and RACI be
     expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.GUEST })).toEqual(["projects"]);
     expect(keys({ features: on })).toEqual(["projects"]);
     expect(keys({ workspaceRole: EUserWorkspaceRoles.ADMIN })).toEqual(["projects"]);
+  });
+
+  it("enables the wiki for members once the switch is on, never for guests", () => {
+    const on = { ...getWorkspaceFeatureFlags(undefined), wiki: true };
+    const keys = (overrides: Partial<TAppRailContext>) =>
+      getEnabledAppRailApps(APP_RAIL_APPS, context(overrides)).map((app) => app.key);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.MEMBER })).toEqual(["projects", "wiki"]);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.ADMIN })).toEqual(["projects", "wiki"]);
+    expect(keys({ features: on, workspaceRole: EUserWorkspaceRoles.GUEST })).toEqual(["projects"]);
+    expect(keys({ features: on })).toEqual(["projects"]);
   });
 
   it("enables My tasks for every role once the switch is on", () => {

@@ -18,6 +18,7 @@ const approval = (extra: Partial<TApproval> = {}): TApproval => ({
   steps: [],
   available_step_ids: [],
   my_available_step_ids: [],
+  delegable_step_ids: [],
   can_configure: true,
   can_request_corrections: true,
   can_withdraw_version: false,
@@ -34,6 +35,14 @@ const makeStore = () => {
     approveStep: vi.fn(async () => approval({ status: "approved" })),
     requestCorrections: vi.fn(async () => approval({ status: "corrections_requested" })),
     listEvents: vi.fn(async () => []),
+    approverSuggestions: vi.fn(async () => ({
+      raci_enabled: true,
+      source: "issue" as const,
+      departments: [],
+      people: [],
+    })),
+    delegates: vi.fn(async () => ({ candidates: [{ id: "u2", department_id: "d1" }] })),
+    delegateStep: vi.fn(async () => approval({ delegable_step_ids: ["s1"] })),
     withdrawVersion: vi.fn(async () => approval({ status: "preparation", current_version: null })),
     answerCorrections: vi.fn(async () => ({ id: "r1" }) as TApprovalCorrectionRequest),
   };
@@ -103,6 +112,29 @@ describe("ApprovalStore", () => {
     service.approveStep.mockRejectedValueOnce({ error_code: "step_not_available" });
     await expect(store.approveStep("w", "p", "i1", "s1")).rejects.toMatchObject({ error_code: "step_not_available" });
     expect(store.getApproval("i1")?.status).toBe("in_approval");
+  });
+
+  it("replaces the acceptance with what a delegation answers, and drops the history", async () => {
+    const { store, service } = makeStore();
+    await store.fetchEvents("w", "p", "i1");
+    await store.delegateStep("w", "p", "i1", "s1", "u2");
+    expect(service.delegateStep).toHaveBeenCalledWith("w", "p", "i1", "s1", "u2");
+    expect(store.getApproval("i1")?.delegable_step_ids).toEqual(["s1"]);
+    expect(store.getEvents("i1")).toBeUndefined();
+  });
+
+  it("leaves the acceptance as it was when a delegation is refused", async () => {
+    const { store, service } = makeStore();
+    await store.fetchApproval("w", "p", "i1");
+    service.delegateStep.mockRejectedValueOnce({ error_code: "step_decided" });
+    await expect(store.delegateStep("w", "p", "i1", "s1", "u2")).rejects.toMatchObject({ error_code: "step_decided" });
+    expect(store.getApproval("i1")?.delegable_step_ids).toEqual([]);
+  });
+
+  it("reads the candidates of a delegation and the suggestions without keeping them", async () => {
+    const { store } = makeStore();
+    expect(await store.fetchDelegates("w", "p", "i1", "s1")).toEqual([{ id: "u2", department_id: "d1" }]);
+    expect((await store.fetchApproverSuggestions("w", "p", "i1")).raci_enabled).toBe(true);
   });
 
   it("takes the withdrawn version out of the acceptance and drops what was fetched about its versions", async () => {
