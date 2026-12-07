@@ -15,6 +15,7 @@ from plane.utils.approval import notifications as rules
 from plane.utils.approval.notifications import (
     APPROVED,
     CORRECTIONS_REQUESTED,
+    DELEGATED,
     DIRECT,
     RACI,
     STEP_APPROVED,
@@ -306,6 +307,14 @@ class TestTheEmail:
         assert polish != english
         assert "2" in polish and "2" in english
 
+    def test_a_delegated_step_names_the_person_and_the_step_in_both_languages(self):
+        polish = _visible(self.render("pl", [self.approval("delegated")]))
+        english = _visible(self.render("en", [self.approval("delegated")]))
+
+        assert "Jan Kowalski delegated the approval step Brand to you." in english
+        assert "Jan Kowalski" in polish and "Brand" in polish and polish != english
+        assert "approval_updates" not in polish + english
+
     def test_the_actor_and_the_step_are_named(self):
         text = _visible(self.render("en", [self.approval("step_approved")]))
 
@@ -326,3 +335,25 @@ class TestTheEmail:
         text = _visible(self.render("en", []))
 
         assert "Approval" not in text
+
+
+class TestDelegated:
+    """C8a: the new approver of a handed-over step hears about it; nobody else does."""
+
+    def test_the_event_goes_to_the_approver_the_step_has_now(self):
+        assert recipients(DELEGATED, ["brand"]) == {"celina": ["brand"]}
+
+    def test_a_step_that_is_gone_tells_nobody(self):
+        assert recipients(DELEGATED, ["removed"]) == {}
+
+    def test_departments_hear_nothing(self):
+        assert rules.RACI_EVENTS[DELEGATED] == ()
+
+    def test_the_person_who_delegated_is_never_told(self):
+        direct = {DELEGATED: recipients(DELEGATED, ["brand"])}
+
+        assert merge_events(direct, {}, {}, actor_id="celina") == {}
+        assert merge_events(direct, {}, {}, actor_id="anna") == {"celina": (DELEGATED, DIRECT, ["brand"])}
+
+    def test_the_event_has_a_place_in_the_priority_list(self):
+        assert DELEGATED in rules.EVENT_PRIORITY

@@ -39,6 +39,7 @@ import {
   ApprovalBanner,
 } from "./acceptance-panel-parts";
 import { AcceptanceDialogs } from "./acceptance-dialogs";
+import { CorrectionAnswersSection } from "./correction-answers-section";
 import { useAcceptance, useIsApprovalWorkItem } from "./use-acceptance";
 import { useAcceptanceActions } from "./use-acceptance-actions";
 import { useAcceptanceVersions, useVersionSource } from "./use-acceptance-versions";
@@ -74,6 +75,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
   const [isEditing, setIsEditing] = useState(false);
   const [isChoosing, setIsChoosing] = useState(false);
   const [isRequesting, setIsRequesting] = useState(false);
+  const [delegatingStepId, setDelegatingStepId] = useState<string | undefined>(undefined);
   const [tab, setTab] = useState<string>("approval");
 
   const {
@@ -87,7 +89,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
     olderDetail,
     setViewedNumber,
   } = useAcceptanceVersions(workspaceSlug, projectId, issueId, approval);
-  const { busyStepId, approve, requestCorrections, addVersion, saveWorkflow } = useAcceptanceActions({
+  const { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, saveWorkflow } = useAcceptanceActions({
     workspaceSlug,
     projectId,
     issueId,
@@ -95,6 +97,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
     refresh,
     onApproved: () => setIsChoosing(false),
     onVersionAdded: () => setViewedNumber(undefined),
+    onVersionWithdrawn: () => setViewedNumber(undefined),
   });
   const sourceOf = useVersionSource(workspaceSlug, projectId, documentDetail);
 
@@ -185,6 +188,16 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
               getSource={sourceOf}
               onSelect={setViewedNumber}
               onOpen={setOpenNumber}
+              withdrawableNumber={approval.can_withdraw_version && !disabled ? latestNumber : undefined}
+              onWithdraw={withdrawVersion}
+            />
+            <CorrectionAnswersSection
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              shownNumber={shownNumber}
+              revision={revision}
+              canAnswer={approval.can_configure && !disabled && !isViewingOlder}
             />
             <AcceptanceStepsSection
               rows={stepRows}
@@ -193,10 +206,12 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
               isLoading={isViewingOlder && !olderDetail}
               isPaused={isPaused}
               approvableIds={approval.my_available_step_ids}
+              delegableIds={disabled ? [] : (approval.delegable_step_ids ?? [])}
               busyStepId={busyStepId}
               onApprove={(stepId) => {
                 if (!disabled) void approve(stepId);
               }}
+              onDelegate={setDelegatingStepId}
             />
           </div>
         </TabsPanel>
@@ -215,6 +230,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
       <AcceptanceDialogs
         workspaceSlug={workspaceSlug}
         projectId={projectId}
+        issueId={issueId}
         approval={approval}
         initialDraft={draftFromSteps(approval.steps)}
         myAvailable={myAvailable}
@@ -222,10 +238,12 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
         isEditing={isEditing}
         isChoosing={isChoosing}
         isRequesting={isRequesting}
+        delegatingStep={approval.steps.find((step) => step.id === delegatingStepId)}
         openRemarks={countOpenRemarks}
         onCloseEditor={() => setIsEditing(false)}
         onCloseChoosing={() => setIsChoosing(false)}
         onCloseRequesting={() => setIsRequesting(false)}
+        onCloseDelegating={() => setDelegatingStepId(undefined)}
         onSaveWorkflow={saveWorkflow}
         onApprove={(stepId) => void approve(stepId)}
         onSubmitCorrections={requestCorrections}

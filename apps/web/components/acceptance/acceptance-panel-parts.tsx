@@ -150,10 +150,12 @@ type TVersionsSectionProps = {
   getSource: (row: TApprovalVersionRow) => TDocumentSource | undefined;
   onSelect: (number: number | undefined) => void;
   onOpen: (number: number) => void;
+  withdrawableNumber?: number;
+  onWithdraw?: (number: number) => Promise<void>;
 };
 
 export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
-  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen } = props;
+  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
   const { t } = useTranslation();
   if (rows.length === 0) return null;
   return (
@@ -165,6 +167,8 @@ export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
         getSource={getSource}
         onSelect={(number) => onSelect(number === latestNumber ? undefined : number)}
         onOpen={onOpen}
+        withdrawableNumber={withdrawableNumber}
+        onWithdraw={onWithdraw}
       />
     </div>
   );
@@ -177,13 +181,17 @@ type TStepsSectionProps = {
   isLoading: boolean;
   isPaused: boolean;
   approvableIds: string[];
+  /** The steps the person may hand to someone else (C8a). */
+  delegableIds: string[];
   busyStepId: string | undefined;
   onApprove: (stepId: string) => void;
+  onDelegate: (stepId: string) => void;
 };
 
 /** The steps of the version shown, with a note when it is an older one. */
 export const AcceptanceStepsSection = (props: TStepsSectionProps) => {
-  const { rows, shownNumber, isViewingOlder, isLoading, isPaused, approvableIds, busyStepId, onApprove } = props;
+  const { rows, shownNumber, isViewingOlder, isLoading, isPaused, approvableIds, delegableIds, busyStepId } = props;
+  const { onApprove, onDelegate } = props;
   const { t } = useTranslation();
   return (
     <div className="space-y-2">
@@ -206,8 +214,10 @@ export const AcceptanceStepsSection = (props: TStepsSectionProps) => {
           isCurrent={!isViewingOlder}
           isPaused={isPaused}
           approvableIds={approvableIds}
+          delegableIds={delegableIds}
           busyStepId={busyStepId}
           onApprove={onApprove}
+          onDelegate={onDelegate}
         />
       )}
       <p className="text-12 text-tertiary">{t("approval.all_steps_required")}</p>

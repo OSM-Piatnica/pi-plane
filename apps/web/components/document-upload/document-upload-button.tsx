@@ -13,14 +13,14 @@ import { useTranslation } from "@plane/i18n";
 import type { TDocumentUploadResult } from "@plane/types";
 // helpers
 import { getApprovalErrorMessage } from "@/helpers/approval-error";
-import type { TDocumentUploadProgress, TDocumentUploadTargetRef } from "@/helpers/document-upload";
+import type { TDocumentUploadApi, TDocumentUploadProgress, TDocumentUploadTargetRef } from "@/helpers/document-upload";
 import { getUploadPercent, uploadDocumentFile } from "@/helpers/document-upload";
 // services
 import { DocumentService } from "@/services/document/document.service";
 
 const documentService = new DocumentService();
 
-type TProps = {
+type TProps<TResult> = {
   workspaceSlug: string;
   projectId: string;
   /** A new document of a work item, or a new version of a document. */
@@ -34,7 +34,12 @@ type TProps = {
    * Called with the document and the version the upload recorded. It may reject (a toast has been shown by the caller);
    * the button then only ends the upload.
    */
-  onUploaded: (result: TDocumentUploadResult) => Promise<void> | void;
+  onUploaded: (result: TResult) => Promise<void> | void;
+  /**
+   * The calls that begin and finish the upload; the document store's own by default. A work item attachment in
+   * SharePoint (B5) finishes through the attachment endpoint and gets the attachment back.
+   */
+  api?: TDocumentUploadApi<TResult>;
 };
 
 /**
@@ -42,8 +47,8 @@ type TProps = {
  * share done while it works, and says what went wrong in the person's language. See `helpers/document-upload.ts` for
  * what happens to the bytes in the native store and in SharePoint.
  */
-export function DocumentUploadButton(props: TProps) {
-  const { workspaceSlug, projectId, target, label, disabled, accept, variant = "secondary", onUploaded } = props;
+export function DocumentUploadButton<TResult = TDocumentUploadResult>(props: TProps<TResult>) {
+  const { workspaceSlug, projectId, target, label, disabled, accept, variant = "secondary", onUploaded, api } = props;
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<TDocumentUploadProgress | undefined>(undefined);
@@ -53,8 +58,9 @@ export function DocumentUploadButton(props: TProps) {
     setIsWorking(true);
     setProgress(undefined);
     try {
-      const result = await uploadDocumentFile({
-        api: documentService,
+      const result = await uploadDocumentFile<TResult>({
+        // the default is the document store's own, whose answer is a `TDocumentUploadResult`
+        api: api ?? (documentService as unknown as TDocumentUploadApi<TResult>),
         workspaceSlug,
         projectId,
         file,

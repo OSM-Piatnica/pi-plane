@@ -16,11 +16,13 @@
       "projects": "Switch to Projects",
       "initiatives": "Switch to Initiatives",
       "lite": "Switch to My tasks",
+      "wiki": "Switch to Wiki",
       "approvals": "Switch to Approvals"
     },
     "apps": {
       "initiatives": "Initiatives",
       "lite": "My tasks",
+      "wiki": "Wiki",
       "approvals": "Approvals"
     },
     "open_projects": "Open Projects",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "My tasks",
         "description": "A simple app with each person's own work items: what to do now, what waits and what is late."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pages that belong to the workspace, with nesting, next to the pages of the projects you are in."
       },
       "approvals": {
         "title": "Approvals",
@@ -1370,7 +1376,8 @@
       "approved": "Approved",
       "corrections": "Corrections requested",
       "in_approval": "In approval",
-      "older": "Older version"
+      "older": "Older version",
+      "withdrawn": "Withdrawn"
     },
     "status": {
       "preparation": "Preparation",
@@ -1454,7 +1461,9 @@
         "self_dependency": "A step cannot wait for its own approval.",
         "missing_dependency": "The step waits for a step that does not exist.",
         "cycle": "The unlock conditions form a cycle. Change the conditions or the order of the steps."
-      }
+      },
+      "suggestions_title": "Suggested (RACI):",
+      "suggestion_aria": "Use {name} as the approver"
     },
     "history": {
       "load_error": "The history could not be loaded.",
@@ -1466,7 +1475,10 @@
       "corrections_requested": "{actor} requested corrections to version {number}.",
       "workflow_changed": "{actor} changed the workflow.",
       "approvals_reset": "The approvals of version {number} were reset.",
-      "escalated": "Step {step}: due date passed, escalated."
+      "escalated": "Step {step}: due date passed, escalated.",
+      "version_withdrawn": "{actor} withdrew version {number}.",
+      "corrections_answered": "{actor} answered the corrections to the previous version ({count} answered), see version {number}.",
+      "delegated": "{actor} delegated {step} from {from} to {to}."
     },
     "toasts": {
       "approved": "Approved.",
@@ -1477,7 +1489,13 @@
       "version_failed": "The file was uploaded, but it could not be sent for approval.",
       "workflow_saved": "Workflow saved.",
       "workflow_saved_reset": "Workflow saved. The approvals of version {number} were reset.",
-      "workflow_failed": "The workflow could not be saved."
+      "workflow_failed": "The workflow could not be saved.",
+      "withdrawn": "Version withdrawn.",
+      "withdraw_failed": "The version could not be withdrawn.",
+      "answers_saved": "Answers sent.",
+      "answers_failed": "The answers could not be sent.",
+      "delegated": "Step delegated.",
+      "delegate_failed": "The step could not be delegated."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approved",
@@ -1522,7 +1540,45 @@
       "not_configured": "The document store is not available.",
       "throttled": "The storage is busy. Try again in a moment.",
       "upload_unsupported": "This storage cannot take uploads from the browser.",
-      "upload_failed": "The file could not be sent to the storage."
+      "upload_failed": "The file could not be sent to the storage.",
+      "version_decided": "Somebody has already decided on this version, so it cannot be withdrawn.",
+      "request_not_current": "Answers are given on the version that follows the corrected one.",
+      "explanation_required": "Explain why the item was left as it is.",
+      "answer_too_long": "The answer is too long.",
+      "delegate_not_allowed": "Only the approver of this step, an owner of the acceptance or a project admin can delegate it.",
+      "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
+      "other_department": "A step can only be delegated to someone in the same department as its approver.",
+      "step_decided": "This step is already decided, so it can no longer be delegated.",
+      "same_approver": "This person already approves the step."
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw version {number}?",
+      "description": "The version stays in the history as withdrawn and the acceptance goes back to the version before it. The approvers who were asked are told.",
+      "confirm": "Withdraw version"
+    },
+    "reasons": {
+      "title": "Corrections to version {number}",
+      "reason": "Reason",
+      "remark": "Remark, page {page}",
+      "fixed": "Fixed",
+      "explained": "Explained",
+      "waiting": "No answer yet",
+      "answer": "Answer corrections",
+      "dialog_title": "Answer the corrections",
+      "dialog_description": "For each item, say it is fixed in this version, or explain why it was left as it is. The approvers see your answers next to the version.",
+      "text_placeholder": "Short note",
+      "save": "Send answers"
+    },
+    "delegate": {
+      "action": "Delegate",
+      "action_aria": "Delegate step {name}",
+      "title": "Delegate step",
+      "description": "Hand {step} over to someone in the same department as {approver}. A decision already given stays with the person who gave it.",
+      "label": "New approver",
+      "placeholder": "Choose a person",
+      "none": "There is nobody to hand this step to. A step can go to people in the approver's department; a project admin can choose anyone in the project.",
+      "submit": "Delegate"
     }
   },
   "document_upload": {
@@ -1626,6 +1682,75 @@
       "no_version": "This approval has no version yet.",
       "unavailable_title": "The approval is not available",
       "unavailable_description": "The approval could not be loaded."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "New page",
+    "new_subpage": "New subpage",
+    "workspace_pages": "Workspace pages",
+    "project_pages": "Project pages",
+    "share_with_workspace": "Share with the workspace",
+    "archived": "Archived pages",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "move": "Move",
+    "move_description": "Choose the page it goes under.",
+    "move_to_top": "Top level",
+    "empty_title": "No pages yet",
+    "empty_description": "Workspace pages belong to the whole workspace, not to a project. Create the first one.",
+    "home_description": "Pick a page in the sidebar or create a new one.",
+    "projects_empty": "No project pages that you can open.",
+    "more_pages": "More pages in this project: open the project to see them all.",
+    "archived_empty": "No archived pages.",
+    "create_failed": "The page could not be created.",
+    "move_failed": "The page could not be moved. It cannot go under itself or its own subpages, and pages nest only so deep.",
+    "moved": "Page moved."
+  },
+  "sharepoint_attachments": {
+    "upload": "Upload to SharePoint",
+    "link": "Link SharePoint file",
+    "link_title": "Link a file from SharePoint",
+    "link_description": "Pick a file from the library “{library}” or paste its address. The file is not copied; it stays in SharePoint.",
+    "browse_tab": "Browse",
+    "url_tab": "Paste address",
+    "folder": "folder",
+    "not_linkable": "cannot be attached",
+    "link_action": "Link",
+    "loading": "Loading…",
+    "empty_folder": "This folder is empty.",
+    "load_error": "The folder could not be read.",
+    "link_error": "The file could not be linked.",
+    "url_label": "Address of the file in SharePoint",
+    "url_hint": "Copy the address from the browser while the file is open in SharePoint. Sharing links do not work.",
+    "url_invalid": "This does not look like a SharePoint address.",
+    "uploaded_title": "File uploaded",
+    "uploaded_message": "The file is in SharePoint and attached to this work item.",
+    "linked_title": "File linked",
+    "linked_message": "The SharePoint file is attached to this work item. It was not copied.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "This file is kept in SharePoint.",
+    "checksum_mismatch": "The stored file no longer matches what was uploaded.",
+    "open_in_sharepoint": "Open in SharePoint",
+    "take_over_changes": "Take over changes from SharePoint",
+    "updated_title": "Attachment updated",
+    "updated_message": "The attachment now shows the current file (version {number}).",
+    "no_changes_title": "No changes",
+    "no_changes_message": "The file has not changed since the version shown.",
+    "update_error": "The changes could not be taken over.",
+    "errors": {
+      "sharepoint_unavailable": "SharePoint files cannot be attached in this project. SharePoint is not set up, or the project has no SharePoint library.",
+      "invalid_path": "This is not a path SharePoint files can be linked from.",
+      "invalid_url": "Paste the address of a file as SharePoint shows it in the browser.",
+      "outside_library": "This address is not in the SharePoint library of this project.",
+      "url_unavailable": "This library has no address, so a file cannot be found by its address. Pick it from the list.",
+      "sharing_link": "This is a sharing link. Open the file in SharePoint and copy the address from the browser, or pick the file from the list.",
+      "not_a_file": "This is a folder, not a file.",
+      "file_missing": "SharePoint no longer has this file.",
+      "already_attached": "This file is already attached to this work item.",
+      "checksum_mismatch": "The stored file of this version does not match what was uploaded.",
+      "document_missing": "The document of this attachment no longer exists."
     }
   }
 }

@@ -35,17 +35,19 @@ describe("WORKSPACE_FEATURES as shipped", () => {
     for (const [key, feature] of Object.entries(WORKSPACE_FEATURES)) expect(feature.key).toBe(key);
   });
 
-  it("has My tasks, Approvals, Initiatives and RACI as the only available features, so only they can be on", () => {
+  it("has My tasks, Approvals, Initiatives, the wiki and RACI as the only available features, so only they can be on", () => {
     expect(WORKSPACE_FEATURE_LIST.filter((feature) => feature.isAvailable).map((feature) => feature.key)).toEqual([
       "lite",
       "approvals",
       "initiatives",
+      "wiki",
       "raci",
     ]);
     expect(getAvailableWorkspaceFeatures().map((feature) => feature.key)).toEqual([
       "lite",
       "approvals",
       "initiatives",
+      "wiki",
       "raci",
     ]);
     expect(hasAvailableWorkspaceFeatures()).toBe(true);
@@ -53,7 +55,7 @@ describe("WORKSPACE_FEATURES as shipped", () => {
       lite: true,
       approvals: true,
       initiatives: true,
-      wiki: false,
+      wiki: true,
       raci: true,
     });
   });

@@ -27,11 +27,14 @@ type TParams = {
   refresh: () => Promise<unknown>;
   onApproved: () => void;
   onVersionAdded: () => void;
+  /** The latest version was withdrawn: the one shown may be gone. */
+  onVersionWithdrawn: () => void;
 };
 
 /** What a person does on an acceptance: approve a step, request corrections, add a version, change the workflow. */
 export const useAcceptanceActions = (params: TParams) => {
-  const { workspaceSlug, projectId, issueId, currentVersion, refresh, onApproved, onVersionAdded } = params;
+  const { workspaceSlug, projectId, issueId, currentVersion, refresh, onApproved, onVersionAdded, onVersionWithdrawn } =
+    params;
   const { t } = useTranslation();
   const store = useApproval();
   const { fetchIssue, fetchActivities } = useIssueDetail();
@@ -90,6 +93,21 @@ export const useAcceptanceActions = (params: TParams) => {
     }
   };
 
+  /** C8b: withdraw the latest version sent by mistake. A refusal is shown and thrown, so the dialog stays open. */
+  const withdrawVersion = async (number: number) => {
+    try {
+      await store.withdrawVersion(workspaceSlug, projectId, issueId, number);
+      onVersionWithdrawn();
+      setToast({ type: "success", title: t("toast.success"), message: t("approval.toasts.withdrawn") });
+      void afterChange();
+    } catch (error) {
+      fail(error, "approval.toasts.withdraw_failed");
+      // somebody may have decided meanwhile: show what is true now
+      void refresh();
+      throw error;
+    }
+  };
+
   const saveWorkflow = async (draft: TWorkflowDraftStep[]) => {
     const result = await store.replaceWorkflow(workspaceSlug, projectId, issueId, draftToPayload(draft));
     setToast({
@@ -102,5 +120,5 @@ export const useAcceptanceActions = (params: TParams) => {
     void afterChange();
   };
 
-  return { busyStepId, approve, requestCorrections, addVersion, saveWorkflow };
+  return { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, saveWorkflow };
 };

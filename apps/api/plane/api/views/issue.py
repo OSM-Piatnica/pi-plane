@@ -69,6 +69,7 @@ from plane.app.permissions import (
     ProjectMemberPermission,
 )
 from plane.bgtasks.issue_activities_task import issue_activity
+from plane.db.models.document import DOCUMENT_ATTACHMENT_SOURCE
 from plane.db.models import (
     Issue,
     IssueActivity,
@@ -2224,7 +2225,8 @@ class IssueAttachmentListCreateAPIEndpoint(BaseAPIView):
             raise Issue.DoesNotExist()
 
         # Get all the attachments
-        issue_attachments = FileAsset.objects.filter(
+        # SharePoint attachments (B5) have no file in the bucket and are not part of this API yet
+        issue_attachments = FileAsset.objects.exclude(external_source=DOCUMENT_ATTACHMENT_SOURCE).filter(
             issue_id=issue_id,
             entity_type=FileAsset.EntityTypeContext.ISSUE_ATTACHMENT,
             workspace__slug=slug,
@@ -2361,7 +2363,7 @@ class IssueAttachmentDetailAPIEndpoint(BaseAPIView):
             raise Issue.DoesNotExist()
 
         # Get the asset
-        asset = FileAsset.objects.get(
+        asset = FileAsset.objects.exclude(external_source=DOCUMENT_ATTACHMENT_SOURCE).get(
             id=pk,
             workspace__slug=slug,
             project_id=project_id,

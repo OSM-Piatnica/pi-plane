@@ -105,7 +105,10 @@
       "approval_step_approved": "批准了步骤 <value/>",
       "approval_corrections_requested": "要求修改版本 <value/>",
       "approval_approved": "批准了版本 <value/>",
-      "approval_escalated": "审批步骤 <value/> 已超过截止日期"
+      "approval_escalated": "审批步骤 <value/> 已超过截止日期",
+      "approval_corrections_answered": "回复了修改意见，请查看版本 <value/>",
+      "approval_version_withdrawn": "撤回了版本 <value/>",
+      "approval_delegated": "将审批步骤 <value/> 委派给了您"
     },
     "access_request": {
       "approved": "批准了您加入 <value/> 的请求",

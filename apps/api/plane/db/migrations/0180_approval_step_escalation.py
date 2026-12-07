@@ -10,7 +10,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0175_initiative_target_metric"),
+        ("db", "0179_approval_rejection_reasons"),
     ]
 
     operations = [
@@ -26,6 +26,9 @@ class Migration(migrations.Migration):
                     ("corrections_requested", "Corrections requested"),
                     ("workflow_changed", "Workflow changed"),
                     ("approvals_reset", "Approvals reset"),
+                    ("delegated", "Step delegated"),
+                    ("corrections_answered", "Corrections answered"),
+                    ("version_withdrawn", "Version withdrawn"),
                     ("escalated", "Escalated"),
                 ],
                 max_length=40,

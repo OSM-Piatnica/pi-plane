@@ -18,7 +18,7 @@ WORKSPACE_FEATURES = {
     "lite": True,
     "approvals": True,
     "initiatives": True,
-    "wiki": False,
+    "wiki": True,
     "raci": True,
 }
 

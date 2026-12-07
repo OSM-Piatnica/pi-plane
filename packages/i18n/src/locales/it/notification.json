@@ -105,7 +105,10 @@
       "approval_step_approved": "ha approvato il passaggio <value/>",
       "approval_corrections_requested": "ha richiesto correzioni alla versione <value/>",
       "approval_approved": "ha approvato la versione <value/>",
-      "approval_escalated": "La scadenza del passaggio di approvazione <value/> è trascorsa"
+      "approval_escalated": "La scadenza del passaggio di approvazione <value/> è trascorsa",
+      "approval_corrections_answered": "ha risposto alle correzioni, vedere la versione <value/>",
+      "approval_version_withdrawn": "ha ritirato la versione <value/>",
+      "approval_delegated": "Le ha delegato il passaggio di approvazione <value/>"
     },
     "access_request": {
       "approved": "ha approvato la tua richiesta di unirti a <value/>",

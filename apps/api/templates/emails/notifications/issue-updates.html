@@ -641,7 +641,7 @@ See the LICENSE file for details.
             <p style="font-size: 0.8rem; font-weight: 600; color: #121a26; padding-bottom: 10px">{% etr "approval_updates.title" %}</p>
             {% for approval in approvals %}
             <p style="font-size: 0.9rem; line-height: 24px; color: #1f2d5c; margin-bottom: 8px">
-              {% etr approval.key actor=approval.actor_name version=approval.version step=approval.step %}
+              {% etr approval.key actor=approval.actor_name version=approval.version step=approval.step answered=approval.count %}
             </p>
             {% if approval.comment %}
             <div

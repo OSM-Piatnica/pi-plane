@@ -33,6 +33,9 @@ from plane.db.models import (
     IssueAssignee,
 )
 from plane.utils.approval import engine
+from plane.utils.approval.delegation import delegable_step_ids
+from plane.utils.approval.reasons import correction_json, previous_corrections
+from plane.utils.approval.withdrawal import can_withdraw
 from plane.utils.approval.service import (
     ApprovalRequestError,
     add_version,
@@ -89,19 +92,20 @@ def version_json(version, latest_number, detail=False) -> dict:
         "approved_by": _id(version.approved_by_id),
         "step_count": len(version.workflow_snapshot or []),
         "decision_count": version.decisions.count(),
+        "withdrawn_at": version.withdrawn_at,
+        "withdrawn_by": _id(version.withdrawn_by_id),
     }
     if detail:
         data["workflow"] = engine.snapshot(version.workflow_snapshot or [])
         data["decisions"] = [decision_json(decision) for decision in version.decisions.order_by("decided_at")]
+        # C8b: each request with its items and the owner's answers, and what the version before it was sent back with
         data["correction_requests"] = [
-            {
-                "id": str(correction.id),
-                "requested_by": _id(correction.requested_by_id),
-                "comment": correction.comment,
-                "created_at": correction.created_at,
-            }
-            for correction in version.correction_requests.order_by("created_at")
+            correction_json(correction)
+            for correction in version.correction_requests.select_related("version")
+            .prefetch_related("answers")
+            .order_by("created_at")
         ]
+        data["previous_corrections"] = previous_corrections(version)
     return data
 
 
@@ -138,8 +142,10 @@ def approval_json(approval, user) -> dict:
         ],
         "available_step_ids": available_ids,
         "my_available_step_ids": [step["id"] for step in available if step.get("approver") == str(user.id)],
+        "delegable_step_ids": delegable_step_ids(approval, steps, user),
         "can_configure": can_configure(approval, user),
         "can_request_corrections": can_request_corrections(approval, user, state),
+        "can_withdraw_version": can_withdraw(approval, user, latest),
     }
 
 
@@ -239,7 +245,7 @@ class ApprovalVersionEndpoint(_ApprovalView):
         if error:
             return error
         versions = ApprovalVersion.objects.filter(approval=approval).select_related("document_version")
-        latest = versions.order_by("-number").first()
+        latest = versions.filter(withdrawn_at__isnull=True).order_by("-number").first()
         latest_number = latest.number if latest else None
         if number is None:
             return Response([version_json(version, latest_number) for version in versions.order_by("number")])

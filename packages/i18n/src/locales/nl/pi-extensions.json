@@ -16,11 +16,13 @@
       "projects": "Overschakelen naar Projecten",
       "initiatives": "Overschakelen naar Initiatieven",
       "lite": "Overschakelen naar Mijn taken",
+      "wiki": "Overschakelen naar Wiki",
       "approvals": "Overschakelen naar Acceptaties"
     },
     "apps": {
       "initiatives": "Initiatieven",
       "lite": "Mijn taken",
+      "wiki": "Wiki",
       "approvals": "Acceptaties"
     },
     "open_projects": "Projecten openen",
@@ -356,6 +358,10 @@
       "lite": {
         "title": "Mijn taken",
         "description": "Een eenvoudige app met de eigen werkitems van iedereen: wat nu te doen, wat wacht en wat te laat is."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagina’s die bij de werkruimte horen, met nesting, naast de pagina’s van de projecten waaraan u deelneemt."
       },
       "approvals": {
         "title": "Acceptaties",
@@ -1370,7 +1376,8 @@
       "approved": "Goedgekeurd",
       "corrections": "Correcties aangevraagd",
       "in_approval": "In goedkeuring",
-      "older": "Oudere versie"
+      "older": "Oudere versie",
+      "withdrawn": "Ingetrokken"
     },
     "status": {
       "preparation": "Voorbereiding",
@@ -1454,7 +1461,9 @@
         "self_dependency": "Een stap kan niet wachten op zijn eigen goedkeuring.",
         "missing_dependency": "De stap wacht op een stap die niet bestaat.",
         "cycle": "De ontgrendelvoorwaarden vormen een cirkel. Wijzig de voorwaarden of de volgorde van de stappen."
-      }
+      },
+      "suggestions_title": "Suggesties (RACI):",
+      "suggestion_aria": "{name} kiezen als goedkeurder"
     },
     "history": {
       "load_error": "De geschiedenis kon niet worden geladen.",
@@ -1466,7 +1475,10 @@
       "corrections_requested": "{actor} heeft correcties aangevraagd voor versie {number}.",
       "workflow_changed": "{actor} heeft de workflow gewijzigd.",
       "approvals_reset": "De goedkeuringen van versie {number} zijn teruggezet.",
-      "escalated": "Stap {step}: deadline verstreken, geëscaleerd."
+      "escalated": "Stap {step}: deadline verstreken, geëscaleerd.",
+      "version_withdrawn": "{actor} heeft versie {number} ingetrokken.",
+      "corrections_answered": "{actor} heeft de correcties op de vorige versie beantwoord ({count} beantwoord), zie versie {number}.",
+      "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
@@ -1477,7 +1489,13 @@
       "version_failed": "Het bestand is geüpload, maar kon niet ter goedkeuring worden verstuurd.",
       "workflow_saved": "Workflow opgeslagen.",
       "workflow_saved_reset": "Workflow opgeslagen. De goedkeuringen van versie {number} zijn teruggezet.",
-      "workflow_failed": "De workflow kon niet worden opgeslagen."
+      "workflow_failed": "De workflow kon niet worden opgeslagen.",
+      "withdrawn": "Versie ingetrokken.",
+      "withdraw_failed": "De versie kon niet worden ingetrokken.",
+      "answers_saved": "Antwoorden verstuurd.",
+      "answers_failed": "De antwoorden konden niet worden verstuurd.",
+      "delegated": "Stap gedelegeerd.",
+      "delegate_failed": "De stap kon niet worden gedelegeerd."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} goedgekeurd",
@@ -1522,7 +1540,45 @@
       "not_configured": "De documentopslag is niet beschikbaar.",
       "throttled": "De opslag is bezet. Probeer het zo meteen opnieuw.",
       "upload_unsupported": "Deze opslag kan geen uploads vanuit de browser aannemen.",
-      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd."
+      "upload_failed": "Het bestand kon niet naar de opslag worden verstuurd.",
+      "version_decided": "Iemand heeft al over deze versie beslist, dus ze kan niet worden ingetrokken.",
+      "request_not_current": "Antwoorden worden gegeven op de versie die volgt op de gecorrigeerde.",
+      "explanation_required": "Leg uit waarom het punt is gelaten zoals het was.",
+      "answer_too_long": "Het antwoord is te lang.",
+      "delegate_not_allowed": "Alleen de goedkeurder van deze stap, een eigenaar van de acceptatie of een projectbeheerder kan hem delegeren.",
+      "no_department": "De goedkeurder hoort bij geen enkele afdeling, dus alleen een projectbeheerder kan deze stap delegeren.",
+      "other_department": "Een stap kan alleen worden gedelegeerd aan iemand uit dezelfde afdeling als de goedkeurder.",
+      "step_decided": "Deze stap is al beslist en kan niet meer worden gedelegeerd.",
+      "same_approver": "Deze persoon keurt de stap al goed."
+    },
+    "withdraw": {
+      "action": "Intrekken",
+      "title": "Versie {number} intrekken?",
+      "description": "De versie blijft als ingetrokken in de geschiedenis staan en de goedkeuring gaat terug naar de vorige versie. De goedkeurders die gevraagd waren, worden op de hoogte gebracht.",
+      "confirm": "Versie intrekken"
+    },
+    "reasons": {
+      "title": "Correcties op versie {number}",
+      "reason": "Reden",
+      "remark": "Opmerking, pagina {page}",
+      "fixed": "Opgelost",
+      "explained": "Toegelicht",
+      "waiting": "Nog geen antwoord",
+      "answer": "Correcties beantwoorden",
+      "dialog_title": "Correcties beantwoorden",
+      "dialog_description": "Geef bij elk punt aan dat het in deze versie is opgelost, of leg uit waarom het is gelaten zoals het was. De goedkeurders zien uw antwoorden naast de versie.",
+      "text_placeholder": "Korte notitie",
+      "save": "Antwoorden versturen"
+    },
+    "delegate": {
+      "action": "Delegeren",
+      "action_aria": "Stap {name} delegeren",
+      "title": "Stap delegeren",
+      "description": "Draag {step} over aan iemand uit dezelfde afdeling als {approver}. Een beslissing die al is genomen blijft bij degene die haar nam.",
+      "label": "Nieuwe goedkeurder",
+      "placeholder": "Kies een persoon",
+      "none": "Er is niemand aan wie deze stap kan worden overgedragen. Een stap kan naar mensen van de afdeling van de goedkeurder; een projectbeheerder kan iedereen in het project kiezen.",
+      "submit": "Delegeren"
     }
   },
   "document_upload": {
@@ -1626,6 +1682,75 @@
       "no_version": "Deze acceptatie heeft nog geen versie.",
       "unavailable_title": "De acceptatie is niet beschikbaar",
       "unavailable_description": "De acceptatie kon niet worden geladen."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Nieuwe pagina",
+    "new_subpage": "Nieuwe subpagina",
+    "workspace_pages": "Pagina’s van de werkruimte",
+    "project_pages": "Projectpagina’s",
+    "share_with_workspace": "Delen met de werkruimte",
+    "archived": "Gearchiveerde pagina’s",
+    "expand": "{name} uitklappen",
+    "collapse": "{name} inklappen",
+    "move": "Verplaatsen",
+    "move_description": "Kies de pagina waaronder deze komt.",
+    "move_to_top": "Hoogste niveau",
+    "empty_title": "Nog geen pagina’s",
+    "empty_description": "Pagina’s van de werkruimte horen bij de hele werkruimte, niet bij een project. Maak de eerste aan.",
+    "home_description": "Kies een pagina in de zijbalk of maak een nieuwe aan.",
+    "projects_empty": "Geen projectpagina’s die u kunt openen.",
+    "more_pages": "Meer pagina’s in dit project: open het project om ze allemaal te zien.",
+    "archived_empty": "Geen gearchiveerde pagina’s.",
+    "create_failed": "De pagina kon niet worden aangemaakt.",
+    "move_failed": "De pagina kon niet worden verplaatst. Ze kan niet onder zichzelf of onder haar eigen subpagina’s komen, en nesting heeft een maximale diepte.",
+    "moved": "Pagina verplaatst."
+  },
+  "sharepoint_attachments": {
+    "upload": "Uploaden naar SharePoint",
+    "link": "SharePoint-bestand koppelen",
+    "link_title": "Een bestand uit SharePoint koppelen",
+    "link_description": "Kies een bestand uit de bibliotheek „{library}” of plak het adres ervan. Het bestand wordt niet gekopieerd en blijft in SharePoint.",
+    "browse_tab": "Bladeren",
+    "url_tab": "Adres plakken",
+    "folder": "map",
+    "not_linkable": "kan niet worden toegevoegd als bijlage",
+    "link_action": "Koppelen",
+    "loading": "Laden…",
+    "empty_folder": "Deze map is leeg.",
+    "load_error": "De map kon niet worden gelezen.",
+    "link_error": "Het bestand kon niet worden gekoppeld.",
+    "url_label": "Adres van het bestand in SharePoint",
+    "url_hint": "Kopieer het adres uit de browser terwijl het bestand in SharePoint is geopend. Deellinks werken niet.",
+    "url_invalid": "Dit lijkt niet op een SharePoint-adres.",
+    "uploaded_title": "Bestand geüpload",
+    "uploaded_message": "Het bestand staat in SharePoint en is als bijlage aan dit werkitem toegevoegd.",
+    "linked_title": "Bestand gekoppeld",
+    "linked_message": "Het SharePoint-bestand is als bijlage aan dit werkitem toegevoegd. Het is niet gekopieerd.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Dit bestand wordt bewaard in SharePoint.",
+    "checksum_mismatch": "Het opgeslagen bestand komt niet meer overeen met het geüploade bestand.",
+    "open_in_sharepoint": "Openen in SharePoint",
+    "take_over_changes": "Wijzigingen overnemen uit SharePoint",
+    "updated_title": "Bijlage bijgewerkt",
+    "updated_message": "De bijlage toont nu het actuele bestand (versie {number}).",
+    "no_changes_title": "Geen wijzigingen",
+    "no_changes_message": "Het bestand is niet gewijzigd sinds de getoonde versie.",
+    "update_error": "De wijzigingen konden niet worden overgenomen.",
+    "errors": {
+      "sharepoint_unavailable": "In dit project kunnen geen SharePoint-bestanden worden toegevoegd. SharePoint is niet ingesteld of het project heeft geen SharePoint-bibliotheek.",
+      "invalid_path": "Vanaf dit pad kunnen geen SharePoint-bestanden worden gekoppeld.",
+      "invalid_url": "Plak het adres van een bestand zoals SharePoint het in de browser toont.",
+      "outside_library": "Dit adres staat niet in de SharePoint-bibliotheek van dit project.",
+      "url_unavailable": "Deze bibliotheek heeft geen adres, dus een bestand kan niet op adres worden gevonden. Kies het uit de lijst.",
+      "sharing_link": "Dit is een deellink. Open het bestand in SharePoint en kopieer het adres uit de browser, of kies het bestand uit de lijst.",
+      "not_a_file": "Dit is een map, geen bestand.",
+      "file_missing": "SharePoint heeft dit bestand niet meer.",
+      "already_attached": "Dit bestand is al als bijlage aan dit werkitem toegevoegd.",
+      "checksum_mismatch": "Het opgeslagen bestand van deze versie komt niet overeen met het geüploade bestand.",
+      "document_missing": "Het document van deze bijlage bestaat niet meer."
     }
   }
 }

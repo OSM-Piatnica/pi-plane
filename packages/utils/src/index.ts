@@ -49,6 +49,7 @@ export * from "./work-item-filters";
 export * from "./work-item";
 export * from "./workspace";
 export * from "./workspace-features";
+export * from "./wiki";
 export * from "./user-group-filter";
 export * from "./raci";
 export * from "./procedure-reference";

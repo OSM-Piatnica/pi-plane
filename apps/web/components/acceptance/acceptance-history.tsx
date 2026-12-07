@@ -8,7 +8,7 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 // plane imports
 import { useTranslation } from "@plane/i18n";
-import { getApprovalEventParams, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import { getApprovalEventParams, getDelegationParties, renderFormattedDate, renderFormattedTime } from "@plane/utils";
 // hooks
 import { useApproval } from "@/hooks/store/use-approval";
 import { useMember } from "@/hooks/store/use-member";
@@ -49,7 +49,9 @@ export const AcceptanceHistory = observer(function AcceptanceHistory(props: TPro
         const params = getApprovalEventParams(event);
         const actor = event.actor ? (getUserDetails(event.actor)?.display_name ?? "") : "";
         const key = `approval.history.${event.verb}`;
-        const text = t(key, { ...params, actor });
+        const parties = getDelegationParties(event);
+        const nameOf = (id: string) => (id ? (getUserDetails(id)?.display_name ?? "") : "");
+        const text = t(key, { ...params, actor, from: nameOf(parties.from), to: nameOf(parties.to) });
         return (
           <li key={event.id} className="rounded-md border border-subtle p-2.5" data-testid="acceptance-event">
             <p className="text-body-xs-regular text-primary">{text === key ? event.verb : text}</p>

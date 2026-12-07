@@ -5,11 +5,16 @@
 from django.urls import path
 
 from plane.app.views import (
+    ApprovalApproverSuggestionsEndpoint,
+    ApprovalCorrectionAnswersEndpoint,
     ApprovalCorrectionsEndpoint,
     ApprovalEndpoint,
     ApprovalEventsEndpoint,
     ApprovalStepApproveEndpoint,
+    ApprovalStepDelegateEndpoint,
+    ApprovalStepDelegatesEndpoint,
     ApprovalVersionEndpoint,
+    ApprovalVersionWithdrawEndpoint,
     ApprovalWorkflowEndpoint,
     WorkspaceApprovalListEndpoint,
 )
@@ -37,6 +42,33 @@ urlpatterns = [
         f"{APPROVAL}/request-corrections/",
         ApprovalCorrectionsEndpoint.as_view(),
         name="issue-approval-request-corrections",
+    ),
+    # C8a: approvers suggested from RACI, delegation of a step
+    path(
+        f"{APPROVAL}/approver-suggestions/",
+        ApprovalApproverSuggestionsEndpoint.as_view(),
+        name="issue-approval-approver-suggestions",
+    ),
+    path(
+        f"{APPROVAL}/steps/<uuid:step_id>/delegates/",
+        ApprovalStepDelegatesEndpoint.as_view(),
+        name="issue-approval-step-delegates",
+    ),
+    path(
+        f"{APPROVAL}/steps/<uuid:step_id>/delegate/",
+        ApprovalStepDelegateEndpoint.as_view(),
+        name="issue-approval-step-delegate",
+    ),
+    # C8b: withdrawal of a version sent by mistake, and the owner's answers to a request for corrections
+    path(
+        f"{APPROVAL}/versions/<int:number>/withdraw/",
+        ApprovalVersionWithdrawEndpoint.as_view(),
+        name="issue-approval-version-withdraw",
+    ),
+    path(
+        f"{APPROVAL}/corrections/<uuid:correction_id>/answers/",
+        ApprovalCorrectionAnswersEndpoint.as_view(),
+        name="issue-approval-correction-answers",
     ),
     path(f"{APPROVAL}/events/", ApprovalEventsEndpoint.as_view(), name="issue-approval-events"),
 ]

@@ -193,6 +193,9 @@
     "step_approved": "<strong>{actor}</strong> aprobó el paso <strong>{step}</strong> en la versión {version}.",
     "corrections_requested": "<strong>{actor}</strong> solicitó correcciones de la versión {version}.",
     "approved": "<strong>{actor}</strong> aprobó la versión {version}: todos los pasos están aprobados.",
-    "escalated": "Venció el plazo del paso de aprobación <strong>{step}</strong> (versión {version})."
+    "escalated": "Venció el plazo del paso de aprobación <strong>{step}</strong> (versión {version}).",
+    "corrections_answered": "<strong>{actor}</strong> respondió a las correcciones de la versión anterior ({answered} respuestas): consulte la versión {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> retiró la versión {version}.",
+    "delegated": "<strong>{actor}</strong> le delegó el paso de aprobación <strong>{step}</strong>."
   }
 }

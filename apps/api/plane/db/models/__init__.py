@@ -166,5 +166,7 @@ from .approval import (
     ApprovalStep,
     ApprovalUnlockMode,
     ApprovalVersion,
+    CorrectionAnswer,
+    CorrectionAnswerOutcome,
     CorrectionRequest,
 )

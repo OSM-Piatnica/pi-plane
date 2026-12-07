@@ -105,7 +105,10 @@
       "approval_step_approved": "<value/> adımını onayladı",
       "approval_corrections_requested": "<value/> sürümü için düzeltme istedi",
       "approval_approved": "<value/> sürümünü onayladı",
-      "approval_escalated": "<value/> onay adımının son tarihi geçti"
+      "approval_escalated": "<value/> onay adımının son tarihi geçti",
+      "approval_corrections_answered": "düzeltmeleri yanıtladı, <value/> sürümüne bakın",
+      "approval_version_withdrawn": "<value/> sürümünü geri çekti",
+      "approval_delegated": "onay adımını (<value/>) size devretti"
     },
     "access_request": {
       "approved": "<value/> projesine katılma isteğinizi onayladı",
