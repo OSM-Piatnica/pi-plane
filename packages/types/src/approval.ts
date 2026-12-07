@@ -167,7 +167,8 @@ export type TApprovalEventVerb =
   | "approvals_reset"
   | "delegated"
   | "corrections_answered"
-  | "version_withdrawn";
+  | "version_withdrawn"
+  | "escalated";
 
 export type TApprovalEvent = {
   id: string;

@@ -44,6 +44,13 @@ const answer = (outcome: "fixed" | "explained", text = "") => ({
   answered_at: "2027-01-02T10:00:00Z",
 });
 
+const draft = (outcome: "fixed" | "explained" | null, text = "") => ({
+  key: "reason",
+  annotationId: null,
+  outcome,
+  text,
+});
+
 describe("buildAnswerDrafts", () => {
   it("makes a draft for each item, with the answer already given", () => {
     const drafts = buildAnswerDrafts(
@@ -57,13 +64,6 @@ describe("buildAnswerDrafts", () => {
 });
 
 describe("answers ready to send", () => {
-  const draft = (outcome: "fixed" | "explained" | null, text = "") => ({
-    key: "reason",
-    annotationId: null,
-    outcome,
-    text,
-  });
-
   it("needs a text for an explanation, not for a fix", () => {
     expect(isDraftValid(draft("fixed"))).toBe(true);
     expect(isDraftValid(draft("explained", "  "))).toBe(false);

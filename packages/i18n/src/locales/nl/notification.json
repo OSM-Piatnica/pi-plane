@@ -105,6 +105,7 @@
       "approval_step_approved": "heeft de stap <value/> goedgekeurd",
       "approval_corrections_requested": "heeft correcties gevraagd voor versie <value/>",
       "approval_approved": "heeft versie <value/> goedgekeurd",
+      "approval_escalated": "De deadline van goedkeuringsstap <value/> is verstreken",
       "approval_corrections_answered": "heeft de correcties beantwoord, zie versie <value/>",
       "approval_version_withdrawn": "heeft versie <value/> ingetrokken",
       "approval_delegated": "heeft de goedkeuringsstap <value/> aan u gedelegeerd"

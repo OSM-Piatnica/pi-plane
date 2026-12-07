@@ -105,6 +105,7 @@
       "approval_step_approved": "согласовал(а) этап <value/>",
       "approval_corrections_requested": "запросил(а) исправления к версии <value/>",
       "approval_approved": "согласовал(а) версию <value/>",
+      "approval_escalated": "Срок этапа согласования <value/> истёк",
       "approval_corrections_answered": "ответил(а) на исправления, см. версию <value/>",
       "approval_version_withdrawn": "отозвал(а) версию <value/>",
       "approval_delegated": "делегировал(а) вам этап согласования <value/>"

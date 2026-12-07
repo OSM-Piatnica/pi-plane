@@ -52,11 +52,14 @@ export const areDraftsReady = (drafts: TAnswerDraft[]): boolean =>
 export const draftsToPayload = (drafts: TAnswerDraft[]): TApprovalAnswerPayload[] =>
   drafts
     .filter((draft): draft is TAnswerDraft & { outcome: TApprovalAnswerOutcome } => draft.outcome !== null)
-    .map((draft) => ({
-      ...(draft.annotationId ? { annotation_id: draft.annotationId } : {}),
-      outcome: draft.outcome,
-      text: draft.text.trim(),
-    }));
+    .map((draft) => {
+      const payload: TApprovalAnswerPayload = {
+        outcome: draft.outcome,
+        text: draft.text.trim(),
+      };
+      if (draft.annotationId) payload.annotation_id = draft.annotationId;
+      return payload;
+    });
 
 /** How many items of the requests have no answer yet. */
 export const countUnansweredItems = (previous: TApprovalPreviousCorrections | null | undefined): number =>

@@ -105,6 +105,7 @@
       "approval_step_approved": "одобри етапа <value/>",
       "approval_corrections_requested": "поиска корекции към версия <value/>",
       "approval_approved": "одобри версия <value/>",
+      "approval_escalated": "Срокът на етапа на одобрение <value/> изтече",
       "approval_corrections_answered": "отговори на корекциите, вижте версия <value/>",
       "approval_version_withdrawn": "оттегли версия <value/>",
       "approval_delegated": "ви делегира стъпката на одобрение <value/>"

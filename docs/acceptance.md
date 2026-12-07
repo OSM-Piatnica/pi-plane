@@ -87,24 +87,63 @@ From SPEC-05 ("wycofanie rundy ... zostaje w historii"). The owner or a project 
 
 Roadmap step C5. The service queues the notifications where it writes its events, after the transaction has committed and the lock on the acceptance is released (`plane.utils.approval.notifications`, task `plane.bgtasks.approval_notification_task`). A change that is refused tells nobody. Each person gets an entry in the inbox, written in their language by the web app, and an email log that the email tasks send at once or in the digest, as for any work item update. The entry names the work item, the version number and the person who acted.
 
-| Event                    | Who is told                                                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| New version              | the approvers of the steps that need approval on it (a step that keeps its approval, restart off, is not asked) |
-| A step becomes available | the approver of that step, when a decision unlocked it                                                          |
-| Corrections requested    | the owners and every approver                                                                                   |
-| Version approved         | the owners, every approver and the subscribers of the work item                                                 |
-| A step approved          | nobody directly: the next approver hears "available", and departments by role (below)                           |
-| Corrections answered     | the approvers of the steps that need approval on the latest version (C8b)                                       |
-| Version withdrawn        | the approvers of the steps that were asked for approval on it (C8b)                                             |
+| Event                    | Who is told                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| New version              | the approvers of the steps that need approval on it (a step that keeps its approval, restart off, is not asked)        |
+| A step becomes available | the approver of that step, when a decision unlocked it                                                                 |
+| Corrections requested    | the owners and every approver                                                                                          |
+| Version approved         | the owners, every approver and the subscribers of the work item                                                        |
+| A step approved          | nobody directly: the next approver hears "available", and departments by role (below)                                  |
+| Step delegated           | the new approver (C8a)                                                                                                 |
+| Corrections answered     | the approvers of the steps that need approval on the latest version (C8b)                                              |
+| Version withdrawn        | the approvers of the steps that were asked for approval on it (C8b)                                                    |
+| A step is late           | the owners, the approver and the heads of the approver's department (see [escalation](#escalation-after-the-due-date)) |
 
 - **Owners** are the assignees of the acceptance work item, directly or through a group.
 - **Not the actor.** The person who made the change is never told. A person who qualifies for several events of one action hears one, the most important (approved, corrections, new version, available, step approved).
 - **Departments (RACI).** With RACI on for the workspace and the project, the people of the departments with a role on the work item also hear the events the workspace's notification matrix gives that role (Settings → Departments): "approval requested" for a new version, "approved or rejected" for a step approved, corrections requested and the final approval (the last also "final version"). The inbox entry has the RACI sender. Nobody is told twice: a person who is also addressed directly is told as that. "Available" reaches no department, since it is a message to the approver.
 - **Who may be told.** Only active members of the project who can see the work item. A guest of a project that does not show everything to guests sees only the work items they created, so they hear nothing about other acceptances, except those they approve or own (as the endpoints allow). The text of a request for corrections goes only into the notifications of people who may see it, which is everyone who is told.
 - **Email** follows the preferences of each person, as for work item updates: it is sent when "Property changes" or "State changes" is on, and the final approval also when "Work item completed" is on (on by default). The inbox entry is made either way. People on an hourly or daily digest get the events in it. The email is written in the language of the profile; it names the step and the version, and for corrections it quotes the comment (one line, at most 500 characters).
-- **Due dates of steps** use the existing work item due reminder (the step sub-item is assigned to its approver); nothing new is built for them.
+- **Due dates of steps** use the existing work item due reminder (the step sub-item is assigned to its approver), and after the due date the step is [escalated](#escalation-after-the-due-date).
 
 Left out: webhook events `approval.*` (the webhook subscriptions are fields of the `Webhook` model, which needs a migration), and notifications for a change of the workflow that resets the approvals or unlocks a step.
+
+## Escalation after the due date
+
+Roadmap step C8c (an extension from SPEC-05, adopted as decision 12). A step whose due date has passed and that nobody has dealt with is escalated once, by a task that runs every hour (`escalate_overdue_approval_steps`, `plane.bgtasks.approval_escalation_task`).
+
+- **Which steps.** The acceptance is in approval, and the step is available on the latest version (its conditions are met) and not decided. A locked step cannot be approved yet, so it is not late; a step of an acceptance paused by a request for corrections, or already approved, is left alone, as is one without a due date. A step that keeps its approval on a new version (restart off) is decided, so it is not escalated.
+- **When it is late.** From 09:00 of the calendar day after the due date, in the timezone of the project (Project settings). The due date itself is still in time. Working days and the weekend are not looked at: a step due on Friday is late on Saturday morning. (The due date reminder of work items, which says "overdue" to the assignee, uses one timezone for the whole instance; escalation uses the project's.)
+- **Once.** Each escalation writes the history event `escalated` (no actor, the payload has the step, its due date and the version number). A step with an event for the same step, due date and version is not escalated again, so a second run does nothing. Moving the due date to another date, or a new version that makes the step wait again (restart on), is a new combination and escalates again when it is late. Nothing is stored on the step, and the event does not appear in the activity of the work item, only in the history of the acceptance.
+- **Who hears.** The owners, the approver of the step, and the **head of the approver's department**. D1 has no field for a head of a department, so the nearest thing is used: the members of the department group with the role _Group admin_. An approver who belongs to no (active) department, or whose department has no group admin, has no head to tell, and nobody is invented. A person who is several of these hears one entry naming all the steps that concern them. Departments by RACI letter are not told (the matrix has no event for it).
+- **Visibility and preferences** are those of the other events: only active members of the project who can see the work item are told (a guest hears only of an acceptance they approve or own); the inbox entry is always made, the email follows "Property changes" or "State changes".
+- **Nobody is the actor.** It is an event of the system: the inbox entry has no triggering user and the text names nobody. The email log needs a user, so the receiver stands in, and the email and the digest leave the name out for this event.
+- The inbox phrase is "The due date of the approval step X has passed"; the email says the same with the version, and the history "Step X: due date passed, escalated", all in every language.
+
+## Who is told, by RACI letter
+
+Roadmap step C8c, the check of the notifications by RACI letter (SPEC-02 and SPEC-05). The people of departments with a role on the work item are told by the workspace's matrix (Settings → Departments, defaults from SPEC-02), only when RACI is on for the workspace and the project. The table gives, for each event of an acceptance, who is told directly and which RACI letters are told through their departments with the default matrix. `tests/unit/utils/test_approval_escalation.py` pins it.
+
+| Event                                   | Directly                                                 | Responsible | Approver | Consulted | Informed |
+| --------------------------------------- | -------------------------------------------------------- | ----------- | -------- | --------- | -------- |
+| New version (`version_added`)           | approvers of the steps that need approval                | yes         | yes      | no        | no       |
+| Step available (`step_unlocked`)        | the approver of that step                                | no          | no       | no        | no       |
+| Step approved (`step_approved`)         | nobody (the next approver hears "available")             | yes         | yes      | yes       | no       |
+| Corrections requested                   | owners and every approver                                | yes         | yes      | yes       | no       |
+| Version approved (`approved`)           | owners, every approver, subscribers                      | yes         | yes      | yes       | yes      |
+| Step late (`escalated`)                 | owners, the approver, heads of the approver's department | no          | no       | no        | no       |
+| Step delegated (`delegated`, C8a, #621) | the new approver                                         | no          | no       | no        | no       |
+| Corrections answered (C8b, #623)        | approvers of the steps that need approval                | no          | no       | no        | no       |
+| Version withdrawn (C8b, #623)           | approvers of the steps that needed approval              | no          | no       | no        | no       |
+
+The last three rows describe the open pull requests of C8a and C8b and are checked again when they merge. Each letter is a column of the workspace's matrix, so a workspace that ticks other boxes changes the "yes" cells (the test uses the defaults). Whoever is also addressed directly is told as that, nobody is told twice for one action, and the person who acted is not told.
+
+The check found no wrong recipient, missing label or missing translation: every event of preview has an inbox phrase in all 25 languages and an email text in the 24 email languages, and a rule (possibly "no department") in `RACI_EVENTS`; a test fails for an event that has none. Gaps that were not fixed, because they are decisions and not slips:
+
+- The **owners do not hear of an approved step**, only of corrections and the final approval; departments with a role hear a step approved, the owner is not a department. SPEC-05 does not ask for it, and it would repeat what the next approver's "available" already says.
+- **Departments by RACI letter do not hear** the events that were added after the matrix (`escalated`, `delegated`, `corrections_answered`, `version_withdrawn`): the matrix has six events and a seventh needs a migration and a column on the Departments page. A department that is responsible for the work item is told of the final approval but not of a late step.
+- **Consulted and Informed do not hear a new version** (the SPEC-02 defaults give "approval requested" to Responsible and Approver); a workspace can tick it.
+- The subscribers of the work item hear only the final approval.
 
 ## Approvers suggested from RACI
 
@@ -140,7 +179,7 @@ All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_
 | `GET /steps/<step_id>/delegates/` | C8a: who the caller may hand the step to                                                                                                                                                                                                                                      |
 | `POST /steps/<step_id>/delegate/` | C8a: `{"approver_id"}`: hands the step over                                                                                                                                                                                                                                   |
 | `POST /versions/<n>/withdraw/`    | withdraws the latest version while nobody has decided on it (C8b, below)                                                                                                                                                                                                      |
-| `GET /events/`                    | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested, step delegated, corrections answered, version withdrawn                                                                                 |
+| `GET /events/`                    | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested, step delegated, corrections answered, version withdrawn, escalated                                                                      |
 
 Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
 

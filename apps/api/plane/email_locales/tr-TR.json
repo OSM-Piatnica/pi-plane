@@ -193,6 +193,7 @@
     "step_approved": "<strong>{actor}</strong> {version} sürümünde <strong>{step}</strong> adımını onayladı.",
     "corrections_requested": "<strong>{actor}</strong> {version} sürümü için düzeltme istedi.",
     "approved": "<strong>{actor}</strong> {version} sürümünü onayladı: tüm adımlar onaylandı.",
+    "escalated": "<strong>{step}</strong> onay adımının son tarihi geçti ({version} sürümü).",
     "corrections_answered": "<strong>{actor}</strong> önceki sürümün düzeltmelerini yanıtladı ({answered} yanıt): {version} sürümüne bakın.",
     "version_withdrawn": "<strong>{actor}</strong> {version} sürümünü geri çekti.",
     "delegated": "<strong>{actor}</strong>, <strong>{step}</strong> onay adımını size devretti."

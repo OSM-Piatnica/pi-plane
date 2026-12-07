@@ -266,12 +266,12 @@ def _visible(html):
 
 
 class TestTheEmail:
-    def render(self, language, approvals):
+    def render(self, language, approvals, lead_actor="Jan Kowalski"):
         return render_to_string(
             "emails/notifications/issue-updates.html",
             {
                 "email_language": language,
-                "lead_actor": "Jan Kowalski",
+                "lead_actor": lead_actor,
                 "data": [],
                 "actors_involved": 1,
                 "issue": {"issue_identifier": "ACC-7", "name": "Label artwork", "issue_url": "https://x/i"},
@@ -295,7 +295,7 @@ class TestTheEmail:
         }
 
     @pytest.mark.parametrize(
-        "event", ["version_added", "step_unlocked", "step_approved", "corrections_requested", "approved"]
+        "event", ["version_added", "step_unlocked", "step_approved", "corrections_requested", "approved", "escalated"]
     )
     def test_each_event_is_written_in_the_language_of_the_receiver(self, event):
         polish = _visible(self.render("pl", [self.approval(event)]))
@@ -324,6 +324,12 @@ class TestTheEmail:
         html = self.render("en", [self.approval("corrections_requested", comment="Fix <b>this</b> & that")])
 
         assert "Fix &lt;b&gt;this&lt;/b&gt; &amp; that" in html
+
+    def test_an_event_of_the_system_names_nobody_who_made_updates(self):
+        text = _visible(self.render("en", [self.approval("escalated", actor_name="")], lead_actor=""))
+
+        assert "has passed (version 2)" in text and "Brand" in text
+        assert "Updates were made" not in text
 
     def test_an_email_without_acceptance_events_has_no_such_box(self):
         text = _visible(self.render("en", []))

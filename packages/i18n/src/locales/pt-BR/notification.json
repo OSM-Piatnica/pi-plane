@@ -105,6 +105,7 @@
       "approval_step_approved": "aprovou a etapa <value/>",
       "approval_corrections_requested": "solicitou correções na versão <value/>",
       "approval_approved": "aprovou a versão <value/>",
+      "approval_escalated": "O prazo da etapa de aprovação <value/> venceu",
       "approval_corrections_answered": "respondeu às correções, veja a versão <value/>",
       "approval_version_withdrawn": "retirou a versão <value/>",
       "approval_delegated": "delegou a você a etapa de aprovação <value/>"

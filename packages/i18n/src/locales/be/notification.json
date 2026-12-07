@@ -105,6 +105,7 @@
       "approval_step_approved": "— этап <value/> зацверджаны",
       "approval_corrections_requested": "— запатрабаваны праўкі да версіі <value/>",
       "approval_approved": "— версія <value/> зацверджана",
+      "approval_escalated": "Тэрмін этапу зацвярджэння <value/> мінуў",
       "approval_corrections_answered": "адказаў(-ла) на праўкі, гл. версію <value/>",
       "approval_version_withdrawn": "адклікаў(-ла) версію <value/>",
       "approval_delegated": "дэлегаваў(-ла) вам этап узгаднення <value/>"

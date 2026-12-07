@@ -239,6 +239,7 @@ class ApprovalEventVerb(models.TextChoices):
     DELEGATED = "delegated", "Step delegated"
     CORRECTIONS_ANSWERED = "corrections_answered", "Corrections answered"
     VERSION_WITHDRAWN = "version_withdrawn", "Version withdrawn"
+    ESCALATED = "escalated", "Escalated"
 
 
 class ApprovalEvent(ProjectBaseModel):
