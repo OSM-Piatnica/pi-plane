@@ -68,6 +68,7 @@ from plane.db.models import (
 from plane.utils.filters import ComplexFilterBackend, IssueFilterSet
 from plane.utils.global_paginator import paginate
 from plane.utils.user_groups import group_assignee_ids_annotation
+from plane.utils.raci import raci_annotation
 from plane.utils.grouper import (
     issue_group_values,
     issue_on_results,
@@ -76,12 +77,13 @@ from plane.utils.grouper import (
 from plane.utils.host import base_host
 from plane.utils.serializers import writable_data
 from plane.utils.issue_filters import issue_filters
-from plane.utils.issue_reschedule import apply_shifts, is_shift_confirmed, plan_for_batch
-from plane.utils.issue_timeline_relation_validation import validate_issue_dates_batch
+from plane.utils.issue_reschedule import apply_shifts, decide_for_batch
+from plane.utils.issue_timeline_relation_validation import RelationWarnings, validate_issue_dates_batch
 from plane.utils.order_queryset import order_issue_queryset
 from plane.utils.paginator import GroupedOffsetPaginator, SubGroupedOffsetPaginator
 from plane.utils.timezone_converter import user_timezone_converter
 from plane.utils.project_weekend_days import get_project_weekend_days
+from plane.utils.milestone_dates import apply_milestone_dates, milestone_payload_for_logging
 from plane.utils.work_item_dates import ORIGIN_MANUAL, resolve_for_logging
 from plane.utils.work_item_duration import (
     WORK_ITEM_DURATION_MIN,
@@ -201,6 +203,8 @@ class IssueListEndpoint(BaseAPIView):
                 "finish_date",
                 "dates_initialized",
                 "due_date_at_completion",
+                "date_mode",
+                "is_external_wait",
                 "duration",
                 "sequence_id",
                 "project_id",
@@ -210,6 +214,7 @@ class IssueListEndpoint(BaseAPIView):
                 "label_ids",
                 "assignee_ids",
                 "group_assignee_ids",
+                "raci",
                 "sub_issues_count",
                 "created_at",
                 "updated_at",
@@ -431,7 +436,9 @@ class IssueViewSet(BaseViewSet):
         # The serializer derives the duration and the one-time paired finish/due date on save.
         # Mirror that here so the activity feed reports the derived values too, since it is built
         # from the raw request payload rather than from what was saved.
-        logged_data = {**request.data, **resolve_for_logging(None, request.data, project.weekend_days)}
+        # A milestone's start follows its finish (see `apply_milestone_dates`)
+        logged_request = milestone_payload_for_logging(None, request.data)
+        logged_data = {**logged_request, **resolve_for_logging(None, logged_request, project.weekend_days)}
         logged_data.pop("initialize_paired_date", None)
         logged_data.pop("paired_date_defaulted", None)
 
@@ -480,6 +487,8 @@ class IssueViewSet(BaseViewSet):
                     "finish_date",
                     "dates_initialized",
                     "due_date_at_completion",
+                    "date_mode",
+                    "is_external_wait",
                     "duration",
                     "sequence_id",
                     "project_id",
@@ -489,6 +498,7 @@ class IssueViewSet(BaseViewSet):
                     "label_ids",
                     "assignee_ids",
                     "group_assignee_ids",
+                    "raci",
                     "sub_issues_count",
                     "created_at",
                     "updated_at",
@@ -575,6 +585,7 @@ class IssueViewSet(BaseViewSet):
                     Value([], output_field=ArrayField(UUIDField())),
                 ),
                 group_assignee_ids=group_assignee_ids_annotation(),
+                raci=raci_annotation(),
                 assignee_ids=Coalesce(
                     Subquery(
                         IssueAssignee.objects.filter(
@@ -681,6 +692,7 @@ class IssueViewSet(BaseViewSet):
                     Value([], output_field=ArrayField(UUIDField())),
                 ),
                 group_assignee_ids=group_assignee_ids_annotation(),
+                raci=raci_annotation(),
                 assignee_ids=Coalesce(
                     ArrayAgg(
                         "assignees__id",
@@ -718,9 +730,11 @@ class IssueViewSet(BaseViewSet):
         # Mirror the serializer's derived values (duration, defaulted paired date) so the activity
         # feed reports them too, since it is built from the raw request payload.
         request_only_keys = ("initialize_paired_date", "paired_date_defaulted")
+        # A milestone's start follows its finish (see `apply_milestone_dates`)
+        logged_request = milestone_payload_for_logging(issue, request.data)
         requested_payload = {
-            **{k: v for k, v in request.data.items() if k not in request_only_keys},
-            **resolve_for_logging(issue, request.data, get_project_weekend_days(project_id)),
+            **{k: v for k, v in logged_request.items() if k not in request_only_keys},
+            **resolve_for_logging(issue, logged_request, get_project_weekend_days(project_id)),
         }
         serializer = IssueCreateSerializer(
             issue, data=request.data, partial=True, context={"project_id": project_id, "request": request}
@@ -761,8 +775,13 @@ class IssueViewSet(BaseViewSet):
                 )
             # A defaulted paired date is reported so the client can say so (and offer Undo).
             date_notices = getattr(serializer, "date_notices", [])
-            if date_notices:
-                return Response({"date_notices": date_notices}, status=status.HTTP_200_OK)
+            # Relations broken only through an estimated finish were saved: the client warns about them.
+            relation_warnings = getattr(serializer, "relation_warnings", [])
+            if date_notices or relation_warnings:
+                body = {"date_notices": date_notices}
+                if relation_warnings:
+                    body["relation_warnings"] = relation_warnings
+                return Response(body, status=status.HTTP_200_OK)
             return Response(status=status.HTTP_204_NO_CONTENT)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -926,6 +945,8 @@ class IssuePaginatedViewSet(BaseViewSet):
             "finish_date",
             "dates_initialized",
             "due_date_at_completion",
+            "date_mode",
+            "is_external_wait",
             "duration",
             "sequence_id",
             "project_id",
@@ -941,6 +962,7 @@ class IssuePaginatedViewSet(BaseViewSet):
             "label_ids",
             "assignee_ids",
             "group_assignee_ids",
+            "raci",
             "link_count",
             "attachment_count",
             "sub_issues_count",
@@ -984,6 +1006,7 @@ class IssuePaginatedViewSet(BaseViewSet):
                 Value([], output_field=ArrayField(UUIDField())),
             ),
             group_assignee_ids=group_assignee_ids_annotation(),
+            raci=raci_annotation(),
             assignee_ids=Coalesce(
                 Subquery(
                     IssueAssignee.objects.filter(
@@ -1191,7 +1214,7 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
         # Fetch all relevant issues in a single query
         issues = list(
             Issue.objects.filter(id__in=issue_ids, workspace__slug=slug, project_id=project_id).select_related(
-                "state", "project"
+                "state", "project", "type"
             )
         )
         issues_dict = {str(issue.id): issue for issue in issues}
@@ -1202,6 +1225,10 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
             if not issue:
                 continue
 
+            # A milestone stays one day when its bar is dragged or resized: the start follows the finish
+            if "start_date" in update or "finish_date" in update:
+                apply_milestone_dates(issue, update, issue.type)
+
             if not self.validate_dates(issue.start_date, issue.finish_date, update):
                 return Response(
                     {"message": "Finish must be on or after start."},
@@ -1210,15 +1237,16 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
 
         # The whole batch is validated against its own proposed state, so dragging two linked
         # work items at once is not rejected because one of them still sees a stale neighbour.
-        timeline_error = validate_issue_dates_batch(updates, issues_dict)
-        reschedule_plan = None
-        if timeline_error:
-            # Work items that come too early for what depends on them can be moved along, once the person agrees
-            reschedule_plan = plan_for_batch(updates, issues_dict, request.user, timeline_error)
-            if reschedule_plan is None:
-                return Response(timeline_error, status=status.HTTP_400_BAD_REQUEST)
-            if not is_shift_confirmed(request.data):
-                return Response(reschedule_plan.payload(timeline_error), status=status.HTTP_400_BAD_REQUEST)
+        relation_warnings = RelationWarnings()
+        timeline_error = validate_issue_dates_batch(updates, issues_dict, relation_warnings)
+        # Work items that come too early for what depends on them can be moved along, and sub-work items can
+        # follow their parents, once the person agrees
+        decision = decide_for_batch(updates, issues_dict, request.user, timeline_error, request.data)
+        if decision.refusal:
+            return Response(decision.refusal, status=status.HTTP_400_BAD_REQUEST)
+        if decision.offer:
+            return Response(decision.offer, status=status.HTTP_400_BAD_REQUEST)
+        reschedule_plan = decision.plan
 
         for update in updates:
             issue_id = str(update.get("id"))
@@ -1319,7 +1347,11 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
             if reschedule_plan:
                 apply_shifts(reschedule_plan, request.user.id)
 
-        return Response({"message": "Issues updated successfully"}, status=status.HTTP_200_OK)
+        body = {"message": "Issues updated successfully"}
+        # Relations broken only through an estimated finish (date mode `start_known`) were saved: the client warns
+        if relation_warnings:
+            body["relation_warnings"] = relation_warnings.payload()
+        return Response(body, status=status.HTTP_200_OK)
 
 
 class IssueMetaEndpoint(BaseAPIView):
@@ -1407,6 +1439,7 @@ class IssueDetailIdentifierEndpoint(BaseAPIView):
                     Value([], output_field=ArrayField(UUIDField())),
                 ),
                 group_assignee_ids=group_assignee_ids_annotation(),
+                raci=raci_annotation(),
                 assignee_ids=Coalesce(
                     ArrayAgg(
                         "assignees__id",

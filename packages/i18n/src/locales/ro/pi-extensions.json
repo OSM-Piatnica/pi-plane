@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "Aplicație implicită",
+      "default_app_description": "Aplicația care se deschide la intrarea în acest spațiu de lucru.",
+      "heading": "Aplicații",
+      "last_used_app": "Ultima aplicație folosită",
+      "workspace_default": "Implicită a spațiului de lucru: {app}"
+    },
     "switch_to": {
-      "projects": "Comută la Proiecte"
+      "projects": "Comută la Proiecte",
+      "initiatives": "Comută la Inițiative",
+      "lite": "Comutați la Sarcinile mele",
+      "wiki": "Comutați la Wiki",
+      "approvals": "Treci la Acceptări"
+    },
+    "apps": {
+      "initiatives": "Inițiative",
+      "lite": "Sarcinile mele",
+      "wiki": "Wiki",
+      "approvals": "Acceptări"
+    },
+    "open_projects": "Deschide Proiecte",
+    "hint": {
+      "title": "Aplicațiile dumneavoastră sunt în stânga",
+      "description": "Bara din stânga comută între aplicațiile acestui spațiu de lucru: {apps}. Apăsați G, apoi o cifră, pentru a trece la una dintre ele.",
+      "dismiss": "Am înțeles"
     }
   },
   "approve": "Aprobă",
+  "baseline": {
+    "active": "activ",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Compară cu acest plan de referință",
+    "delete_confirm": "Ștergeți planul de referință „{name}”? Acțiunea nu poate fi anulată.",
+    "delete_error": "Planul de referință nu a putut fi șters.",
+    "delete_title": "Șterge planul de referință",
+    "deleted": "Planul de referință a fost șters.",
+    "end_variance_tooltip": "Sfârșitul planului: {variance}.",
+    "label": "Plan de referință",
+    "limit_reached": "Un proiect păstrează cel mult {count} planuri de referință. Ștergeți mai întâi unul.",
+    "load_error": "Planul de referință nu a putut fi încărcat.",
+    "none": "Nu a fost salvat încă niciun plan de referință",
+    "on_plan": "conform planului",
+    "rename": "Redenumește",
+    "rename_title": "Redenumește planul de referință",
+    "save": "Salvează planul de referință",
+    "save_description": "Salvează datele curente ale elementelor de lucru ale proiectului ca un nou plan de referință și îl face activ.",
+    "save_error": "Planul de referință nu a putut fi salvat.",
+    "saved": "Planul de referință a fost salvat.",
+    "saved_baselines": "Planuri de referință salvate",
+    "saved_deadline": "Termen în {name}: {date}",
+    "set_active": "Fă-l activ",
+    "show": "Afișează planul de referință",
+    "tooltip": "Afișează planul salvat ca o urmă gri sub fiecare bară, cu diferența în zile lucrătoare.",
+    "update_error": "Planul de referință nu a putut fi modificat.",
+    "variance_days": "{days} z"
+  },
   "duration": "Durată",
   "duration_days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Mută",
         "content": "Această modificare ar încălca dependențe. Aceste activități pot fi mutate mai târziu, păstrându-și durata, astfel încât toate dependențele să rămână respectate:",
+        "deadline_overrun": "{issue} va depăși data limită cu {count, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}}.",
+        "deadline_overrun_more": "{issue} depășește deja data limită cu {previous, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}} și o va depăși cu {count, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}}.",
+        "save": "Salvează",
+        "sub_items_content": "Această activitate are sub-activități. Ele se pot muta odată cu ea cu același număr de zile lucrătoare, păstrându-și durata.",
+        "sub_items_dependents": "Se mută și activitățile care depind de ele:",
+        "sub_items_title": "Muți și sub-activitățile?",
+        "sub_items_toggle": "{count, plural, one {Mută și sub-activitatea} few {Mută și cele # sub-activități} other {Mută și cele # de sub-activități}}",
         "title": "Muți și activitățile dependente?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Când o activitate are o persoană atribuită, doar cei atribuiți, liderul proiectului și administratorii proiectului o pot modifica: câmpuri, stare, date, sub-activități, relații, linkuri, atașamente, cicluri și module, ștergere și arhivare. Oricine poate comenta în continuare. Activitățile fără persoană atribuită rămân deschise tuturor membrilor.",
           "title": "O activitate pot să o modifice doar cei atribuiți, liderul proiectului și administratorii"
+        },
+        "reschedule_offer": {
+          "description": "Când o modificare de dată ar încălca o dependență, se propune mutarea mai târziu a activităților dependente în loc să se refuze modificarea. Când opțiunea este dezactivată, o astfel de modificare este refuzată. Se propune și mutarea sub-activităților unei activități părinte mutate; când opțiunea este dezactivată, ele rămân pe loc.",
+          "title": "Propune mutarea activităților dependente"
         }
       },
       "save_error": "Nu s-a putut salva configurația fluxului de lucru.",
@@ -196,6 +258,36 @@
           "title": "Duplicată a"
         }
       }
+    },
+    "documents": {
+      "heading": "Documente",
+      "description": "Unde sunt păstrate documentele noi ale acestui proiect: în locația implicită a spațiului de lucru, în altă bibliotecă sau în stocarea Pi-Plane, și în ce folder.",
+      "not_configured": "SharePoint nu este configurat în această instanță, așa că documentele acestui proiect sunt păstrate în stocarea Pi-Plane. Un administrator al instanței îl configurează în God Mode, la Integrări → SharePoint.",
+      "native_name": "stocarea Pi-Plane",
+      "store": {
+        "label": "Documentele noi ajung în",
+        "workspace": "Locația implicită a spațiului de lucru ({name})",
+        "sharepoint": "O bibliotecă a spațiului de lucru",
+        "native": "Stocare Pi-Plane"
+      },
+      "no_libraries": "Spațiul de lucru nu are încă biblioteci de documente. Administratorii spațiului de lucru le adaugă în setările spațiului de lucru, la Biblioteci de documente.",
+      "library": "Bibliotecă",
+      "folder": "Folderul proiectului",
+      "folder_hint": "În folderul rădăcină al bibliotecii; gol înseamnă {identifier}. Documentele noi ajung în {path}, iar documentele unei activități într-un folder din interiorul acestuia, denumit după activitate.",
+      "existing_stay": "Documentele deja stocate nu sunt mutate.",
+      "saved": "Salvat.",
+      "current": {
+        "label": "Documentele noi ajung în",
+        "sharepoint": "SharePoint, biblioteca {library}, folderul {folder}",
+        "native": {
+          "chosen": "Stocare Pi-Plane, conform alegerii pentru acest proiect.",
+          "no_library": "Stocare Pi-Plane: spațiul de lucru nu are o bibliotecă de documente implicită.",
+          "sharepoint_off": "Stocare Pi-Plane: SharePoint nu este configurat în această instanță."
+        }
+      },
+      "open_folder": "Deschideți folderul în SharePoint",
+      "open_root_folder": "Deschideți folderul bibliotecii în SharePoint",
+      "folder_not_yet": "Folderul proiectului este creat odată cu primul său document."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Respinge",
+  "schedule_analysis": {
+    "critical_bar": "Pe drumul critic: o întârziere mută sfârșitul proiectului",
+    "critical_path": "Drum critic",
+    "critical_path_tooltip": "Evidențiază activitățile a căror întârziere mută sfârșitul proiectului.",
+    "cycles": "Unele activități depind una de alta în cerc; aceste relații au fost omise.",
+    "filter_ignored": "Filtrul Drum critic a fost omis: prea multe activități au date pentru a putea stabili drumul critic.",
+    "float": "Rezervă",
+    "float_critical": "Niciuna (drum critic)",
+    "float_days": "{count, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}}",
+    "float_help": "Câte zile lucrătoare poate întârzia această activitate fără a muta sfârșitul proiectului",
+    "inverted": "Unele activități se termină înainte să înceapă; au fost omise.",
+    "load_error": "Drumul critic nu a putut fi încărcat.",
+    "needed_by": "Necesar până la",
+    "needed_by_help": "Cea mai târzie finalizare care permite activităților dependente de aceasta să își respecte termenele limită",
+    "truncated": "Au fost analizate doar primele activități cu date (limită: {count}). Nimic nu este evidențiat."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "Nu ai nicio înregistrare de import momentan. După ce imporți un fișier într-un proiect, toate înregistrările vor apărea aici.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Se încarcă tipurile…",
+    "milestone_after_due": "După termenul limită",
     "property_values_save_failed": "Activitatea a fost creată, dar proprietățile suplimentare nu au putut fi salvate. Completează-le din detaliile activității.",
-    "select_placeholder": "Tip"
+    "select_placeholder": "Tip",
+    "system_managed": {
+      "change_refused": "Acest tip de activitate este gestionat de sistem. O activitate nu poate fi trecută la acest tip și nici de la acest tip la altul.",
+      "tooltip": "Acest tip este stabilit de sistem. Nu poate fi modificat.",
+      "state_refused": "Acceptarea schimbă starea acestei activități. Nu poate fi schimbată manual.",
+      "review_refused": "O activitate de revizuire se creează ca etapă a unei acceptări. Nu poate fi creată manual."
+    }
+  },
+  "workspace_features": {
+    "description": "Activați sau dezactivați părți din Pi-Plane pentru toți cei din acest spațiu de lucru.",
+    "items": {
+      "initiatives": {
+        "title": "Inițiative",
+        "description": "Obiective și inițiative care cuprind mai multe proiecte, cu progres și actualizări de status."
+      },
+      "raci": {
+        "description": "Departamentele primesc roluri pe elementele de lucru (responsabil, aprobator, consultat, informat). Fiecare proiect îl activează în funcționalitățile sale.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Sarcinile mele",
+        "description": "O aplicație simplă cu activitățile fiecărei persoane: ce este de făcut acum, ce așteaptă și ce a depășit termenul."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Pagini care aparțin spațiului de lucru, cu imbricare, alături de paginile proiectelor în care lucrați."
+      },
+      "approvals": {
+        "title": "Acceptări",
+        "description": "O aplicație cu toate acceptările într-un singur loc: carduri, o listă și o tablă pe etape, plus o pagină pe tot ecranul pentru revizuirea unui fișier."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Activează",
+        "add": "Adaugă departament",
+        "code": "Cod",
+        "code_hint": "O etichetă scurtă, de exemplu RM.",
+        "color": "Culoare",
+        "created": "Departament adăugat.",
+        "deactivate": "Dezactivează",
+        "delete_content": "Persoanele din acest departament rămân în spațiul de lucru și nu mai au departament. Activitățile atribuite departamentului pierd această atribuire. Această acțiune nu poate fi anulată.",
+        "deleted": "Departament șters.",
+        "department": "Departament",
+        "description": "Departamentele organizației dumneavoastră. Fiecare persoană are un departament în spațiul de lucru. Un departament este și un grup, așadar are membri și i se pot atribui activități.",
+        "edit": "Editează departamentul",
+        "empty": "Nu există încă niciun departament.",
+        "import": "Importă lista",
+        "import_done": "Departamente adăugate: {count}.",
+        "import_hint": "Lipiți câte un departament pe linie, în forma COD;Nume. Departamentele care există deja sunt omise.",
+        "import_invalid_lines": "Linii care nu pot fi folosite: {lines}",
+        "import_summary": "De adăugat: {create}. Există deja: {existing}.",
+        "import_title": "Importă departamente",
+        "inactive": "Dezactivat",
+        "move_down": "Mută în jos",
+        "move_up": "Mută în sus",
+        "no_color": "Fără culoare",
+        "title": "Departamente",
+        "updated": "Departament salvat."
+      },
       "exports": {
         "all_projects": "Toate proiectele",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Etichete",
             "modules": "Module",
             "parents": "Activități părinte",
+            "raci": "Roluri RACI",
             "relations": "Relații între activități",
             "select_all": "Selectează tot",
             "subscribers": "Abonați"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "Opțional",
             "properties_empty": "Nicio proprietate personalizată pentru acest tip.",
+            "system_type_name": "Acesta este numele unui tip gestionat de sistem. Intrarea nu va fi salvată împreună cu șablonul.",
             "task": {
               "description": "Tip de activitate standard pentru sarcinile curente.",
               "title": "Sarcină"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "Adaugă tip",
+        "catalogue": {
+          "add_selected": "Adaugă selecția",
+          "button": "Adaugă din catalog",
+          "in_workspace": "Deja în spațiul de lucru",
+          "intro": "Tipuri gata făcute cu pictogramă, șablon de descriere și proprietăți sugerate. Tipurile pe care spațiul de lucru le are deja nu sunt adăugate din nou; există un singur tip Etapă importantă per spațiu de lucru.",
+          "no_properties": "Nicio proprietate sugerată",
+          "properties": "Proprietăți: {properties}",
+          "title": "Adaugă din catalog",
+          "toasts": {
+            "add_failed": {
+              "message": "Încearcă din nou.",
+              "title": "Tipurile nu au putut fi adăugate"
+            },
+            "added": {
+              "message": "Tipurile selectate au fost adăugate în spațiul de lucru.",
+              "title": "Tipuri adăugate"
+            }
+          }
+        },
         "delete_confirm": "Elimini acest tip de activitate? Activitățile existente își păstrează datele.",
         "description": "Definește tipuri de activități cu identitate proprie, proprietăți personalizate și domeniu de aplicare la nivel de proiect. Activează sau dezactivează tipurile fără a afecta activitățile existente.",
         "edit_type": "Editează tipul",
         "epic_badge": "Sarcină majoră",
         "form": {
           "description_label": "Descriere",
+          "description_template_hint": "Se pune în descrierea unui element de lucru nou de acest tip cât timp descrierea este goală.",
+          "description_template_label": "Șablon de descriere",
+          "description_template_placeholder": "Titluri și liste cu care începe fiecare element de lucru de acest tip",
           "is_active": "Activ",
           "is_epic": "Tip epic",
           "modal_intro": "Denumește tipul, alege o pictogramă și atașează doar proprietățile de care are nevoie acest tip de activitate. Asignează-l proiectelor în care trebuie să fie disponibil.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Aprobare",
+          "milestone": "Etapă importantă",
+          "review": "Revizuire"
+        },
+        "system_type_hint": "Sistemul folosește acest tip. Numele, pictograma, descrierea și proprietățile pot fi modificate, dar tipul nu poate fi eliminat, dezactivat sau asignat proiectelor de aici.",
         "table": {
           "name": "Tip",
           "no_projects": "Neasignat",
@@ -629,7 +826,932 @@
             "title": "Tip salvat"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Biblioteci de documente",
+        "description": "Unde sunt păstrate documentele acestui spațiu de lucru: în biblioteci de documente SharePoint sau în stocarea Pi-Plane. Documentele noi ajung în locația implicită, cu excepția cazului în care un proiect alege alta.",
+        "add": "Adăugați o bibliotecă",
+        "added": "Biblioteca a fost adăugată.",
+        "edit": "Editați biblioteca",
+        "updated": "Biblioteca a fost actualizată.",
+        "remove": "Eliminați",
+        "removing": "Se elimină",
+        "removed": "Biblioteca a fost eliminată.",
+        "remove_title": "Eliminați {name}?",
+        "remove_content": "Documentele care sunt deja în această bibliotecă rămân acolo și pot fi deschise în continuare. Proiectele care au ales-o revin la setarea implicită a spațiului de lucru. Nu se șterge nimic în SharePoint.",
+        "default": "Implicită",
+        "make_default": "Setați ca implicită",
+        "default_inactive": "Biblioteca implicită nu este folosită cât timp SharePoint nu este configurat: documentele noi ajung în stocarea Pi-Plane.",
+        "open_in_sharepoint": "Deschideți în SharePoint",
+        "root_folder_value": "Folder rădăcină: {folder}",
+        "usage": "{documents, plural, one {# document} few {# documente} other {# de documente}}, aleasă de {projects, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
+        "not_configured_title": "SharePoint nu este configurat",
+        "native": {
+          "name": "Stocare Pi-Plane",
+          "description": "Stocarea de fișiere proprie a Pi-Plane. Întotdeauna disponibilă; folosită când SharePoint nu este configurat sau nicio bibliotecă nu este implicită."
+        },
+        "site_url": "Adresa site-ului SharePoint",
+        "site_url_hint": "Adresa paginii principale a site-ului, de exemplu https://contoso.sharepoint.com/sites/Projects. Un administrator SharePoint trebuie mai întâi să acorde Pi-Plane acces la site.",
+        "look_up": "Căutați",
+        "no_drives": "Site-ul {site} nu are biblioteci de documente vizibile pentru Pi-Plane.",
+        "pick_drive": "Bibliotecile de documente ale site-ului {site}",
+        "already_added": "Deja adăugată cu folderul rădăcină: {folders}",
+        "name": "Nume",
+        "root_folder": "Folder rădăcină",
+        "root_folder_hint": "Un folder din bibliotecă, de exemplu Pi-Plane/Proiecte. Lăsați gol pentru a folosi rădăcina bibliotecii. Folderele lipsă sunt create odată cu primul document.",
+        "root_folder_change_hint": "Documentele noi ajung în noul folder. Documentele deja stocate rămân unde sunt.",
+        "make_default_on_add": "Setați ca bibliotecă implicită",
+        "errors": {
+          "not_configured": "Un administrator al instanței configurează și activează SharePoint în God Mode, la Integrări → SharePoint. Până atunci, documentele sunt păstrate în stocarea Pi-Plane.",
+          "invalid_site_url": "Lipiți adresa unui site SharePoint Online, de exemplu https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane nu are acces la acest site. Un administrator SharePoint trebuie să acorde aplicației acces la el.",
+          "site_not_found": "Nu există niciun site la această adresă. Verificați adresa site-ului.",
+          "library_not_found": "Site-ul nu are o astfel de bibliotecă de documente.",
+          "library_exists": "Acest folder al acestei biblioteci a fost deja adăugat.",
+          "invalid_folder": "Numele unui folder nu poate conține \" * : < > ? \\ | # % și nici nu se poate termina cu punct.",
+          "throttled": "Microsoft limitează solicitările. Încercați din nou mai târziu.",
+          "timeout": "Microsoft nu a putut fi contactat la timp. Încercați din nou mai târziu."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Inițiative",
+    "all": "Toate inițiativele",
+    "without_goal": "Fără obiectiv",
+    "no_goal": "Niciun obiectiv",
+    "no_goals_yet": "Încă nu există obiective",
+    "no_lead": "Fără lider",
+    "new_goal": "Obiectiv nou",
+    "new_initiative": "Inițiativă nouă",
+    "create_goal": "Creează obiectiv",
+    "create_initiative": "Creează inițiativă",
+    "expand_goal": "Extinde {name}",
+    "collapse_goal": "Restrânge {name}",
+    "properties": "Proprietăți",
+    "show_properties": "Afișează proprietățile",
+    "hide_properties": "Ascunde proprietățile",
+    "description_placeholder": "La ce folosește și cum veți ști că este gata?",
+    "kind": {
+      "goal": "Obiectiv",
+      "initiative": "Inițiativă"
+    },
+    "status": {
+      "planned": "Planificat",
+      "active": "Activ",
+      "paused": "În pauză",
+      "completed": "Finalizat",
+      "cancelled": "Anulat"
+    },
+    "health": {
+      "on_track": "Pe drumul cel bun",
+      "at_risk": "În pericol",
+      "off_track": "În afara traiectoriei",
+      "none": "Nicio actualizare încă",
+      "pick": "Stare"
+    },
+    "fields": {
+      "name": "Nume",
+      "status": "Stadiu",
+      "health": "Stare",
+      "lead": "Lider",
+      "dates": "Date",
+      "goal": "Obiectiv",
+      "created_by": "Creat de"
+    },
+    "form": {
+      "placeholder": "Numele inițiativei",
+      "goal_placeholder": "Numele obiectivului",
+      "name_required": "Numele este obligatoriu."
+    },
+    "empty": {
+      "title": "Încă nu există inițiative",
+      "description": "Grupați munca din mai multe proiecte în inițiative, iar inițiativele în obiective, pentru a le urmări progresul într-un singur loc.",
+      "sidebar": "Obiectivele și inițiativele pe care le creați apar aici."
+    },
+    "not_found": {
+      "title": "Inițiativa nu a fost găsită",
+      "description": "Este posibil să fi fost ștearsă sau adresa este greșită."
+    },
+    "progress": {
+      "projects": "Activități din proiectele asociate",
+      "epics": "Activități ale Epicelor asociate",
+      "done_of_total": "{done} din {total} finalizate",
+      "tooltip": "{percentage}% din activități finalizate",
+      "partial_tooltip": "{percentage}% din activitățile pe care le vedeți finalizate",
+      "projects_empty": "Încă nu există activități în proiectele asociate.",
+      "epics_empty": "Încă nu există sub-activități în Epicele asociate.",
+      "hidden_projects": "{count, plural, one {# proiect asociat nu vă este vizibil și nu este numărat.} few {# proiecte asociate nu vă sunt vizibile și nu sunt numărate.} other {# de proiecte asociate nu vă sunt vizibile și nu sunt numărate.}}",
+      "hidden_epics": "{count, plural, one {# Epic asociat nu vă este vizibil și nu este numărat.} few {# Epice asociate nu vă sunt vizibile și nu sunt numărate.} other {# de Epice asociate nu vă sunt vizibile și nu sunt numărate.}}",
+      "hidden_children": "Unele sub-activități se află în proiecte pe care nu le puteți vedea și nu sunt numărate.",
+      "explained": "Cele două cifre sunt calculate separat: altfel, un Epic dintr-un proiect asociat ar fi numărat de două ori."
+    },
+    "children": {
+      "title": "Inițiative",
+      "empty": "Încă nicio inițiativă nu contribuie la acest obiectiv."
+    },
+    "projects": {
+      "title": "Proiecte",
+      "add": "Adaugă proiecte",
+      "empty": "Încă nu există proiecte asociate.",
+      "of_goal": "Proiectele inițiativelor acestui obiectiv. Asociați proiectele la nivelul unei inițiative.",
+      "remove": "Elimină asocierea cu {name}",
+      "unknown": "Proiect",
+      "archived": "Arhivat"
+    },
+    "epics": {
+      "title": "Epice",
+      "add": "Adaugă Epic",
+      "search": "Căutați Epice după nume sau ID",
+      "none_to_add": "Niciun Epic de adăugat",
+      "empty": "Încă nu există Epice asociate.",
+      "of_goal": "Epicele inițiativelor acestui obiectiv. Asociați Epicele la nivelul unei inițiative.",
+      "remove": "Elimină asocierea cu {name}",
+      "progress_of": "Progresul pentru {name}"
+    },
+    "updates": {
+      "title": "Actualizări de status",
+      "text": "Actualizare",
+      "placeholder": "Cum merge?",
+      "post": "Publică actualizarea",
+      "posted": "Actualizarea a fost publicată.",
+      "empty": "Încă nu există actualizări de status."
+    },
+    "delete": {
+      "action": "Șterge",
+      "goal_title": "Șterge obiectivul",
+      "initiative_title": "Șterge inițiativa",
+      "goal_description": "Ștergeți obiectivul {name}? Inițiativele sale rămân, fără obiectiv.",
+      "initiative_description": "Ștergeți inițiativa {name}? Legăturile sale cu proiecte și Epice și actualizările de status sunt eliminate; proiectele și Epicele rămân."
+    },
+    "toast": {
+      "goal_created": "Obiectivul a fost creat.",
+      "initiative_created": "Inițiativa a fost creată.",
+      "goal_deleted": "Obiectivul a fost șters.",
+      "initiative_deleted": "Inițiativa a fost ștearsă.",
+      "error": "Ceva nu a funcționat. Încercați din nou."
+    },
+    "project_list": {
+      "no_initiative": "Nicio inițiativă",
+      "of_project": "Inițiativele acestui proiect"
+    },
+    "roadmap": {
+      "title": "Foaie de parcurs",
+      "chart_title": "Obiective, inițiative și proiecte",
+      "hidden_projects": "{count, plural, one {# proiect pe care nu îl puteți vedea} few {# proiecte pe care nu le puteți vedea} other {# de proiecte pe care nu le puteți vedea}}",
+      "projects_span": "Proiecte: {start} – {end}",
+      "projects_start_early": "Proiectele încep înaintea acestei inițiative",
+      "projects_end_late": "Proiectele se termină după această inițiativă",
+      "initiatives_span": "Inițiative: {start} – {end}",
+      "initiatives_start_early": "Inițiativele încep înaintea acestui obiectiv",
+      "initiatives_end_late": "Inițiativele se termină după acest obiectiv",
+      "rolled_up_bar": "Unele date provin din rândurile de mai jos",
+      "expand": "Extinde {name}",
+      "collapse": "Restrânge {name}"
+    },
+    "metric": {
+      "title": "Indicator țintă",
+      "add": "Adăugați un indicator țintă",
+      "edit": "Editați",
+      "remove": "Eliminați indicatorul",
+      "name": "Numele indicatorului",
+      "name_placeholder": "De exemplu: venituri din ambalajele noi",
+      "unit": "Unitate",
+      "start": "Valoare inițială",
+      "target": "Valoare țintă",
+      "current": "Valoare curentă",
+      "save": "Salvați",
+      "cancel": "Anulați",
+      "invalid_number": "Introduceți doar numere. Un punct sau o virgulă marchează zecimalele.",
+      "name_required": "Un indicator cu valori trebuie să aibă un nume.",
+      "no_figure": "Introduceți valoarea inițială, cea țintă și cea curentă pentru a vedea progresul.",
+      "reached": "Țintă atinsă",
+      "goes_down": "Ținta este sub valoarea inițială: valoarea trebuie să scadă.",
+      "percent": "{percentage}% din drumul spre țintă",
+      "range": "De la {start} la {target}",
+      "empty": "Niciun indicator țintă. Adăugați unul pentru a urmări o valoare, de exemplu veniturile, lângă progresul lucrărilor.",
+      "list_tooltip": "{name}: {percentage}% din drumul spre țintă",
+      "update_value": "Valoare nouă pentru {name}"
+    },
+    "roadmap_empty": {
+      "title": "Încă nu este nimic în foaia de parcurs",
+      "description": "Foaia de parcurs afișează obiectivele și inițiativele pe o axă a timpului. Creați una cu date pentru a o vedea aici."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "a schimbat rolul departamentului <department/> din <old_role/> în <new_role/>.",
+      "removed": "a retras departamentului <department/> rolul <old_role/>.",
+      "set": "a dat departamentului <department/> rolul <new_role/>."
+    },
+    "color_by_department": "Departament responsabil",
+    "feature": {
+      "description": "Rolurile departamentelor pe elementele de lucru: responsabil, aprobator, consultat, informat.",
+      "title": "RACI"
+    },
+    "my_department": "Departamentul meu",
+    "departments_load_failed": "Departamentele nu au putut fi încărcate.",
+    "no_departments": "Spațiul de lucru nu are încă departamente.",
+    "none": "Niciunul",
+    "properties": {
+      "any": "Departament (orice rol)",
+      "responsible": "Responsabil",
+      "approver": "Aprobator",
+      "consulted": "Consultat",
+      "informed": "Informat"
+    },
+    "role_of": "Rolul pentru {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Responsabil"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Aprobator"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Consultat"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Informat"
+      }
+    },
+    "save_failed": "RACI nu a putut fi salvat.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Eveniment",
+      "events": {
+        "new_version": "Versiune de lucru nouă sau atașament",
+        "comment": "Comentariu",
+        "approval_requested": "Aprobare solicitată",
+        "approval_decided": "Aprobat sau respins",
+        "completed": "Versiune finală (finalizat)",
+        "state_or_due_date": "Schimbare de stare sau de termen"
+      },
+      "nobody_by_role": "Niciun departament cu aceste roluri",
+      "people": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+      "preview_hint": "Abonații, persoanele atribuite și cele menționate sunt notificate ca înainte; autorul modificării nu.",
+      "preview_title": "Cine va fi notificat",
+      "restore_defaults": "Restabilește valorile implicite",
+      "settings_description": "Pentru fiecare eveniment pe un element de lucru, rolurile ale căror departamente sunt notificate, pe lângă abonați și persoanele atribuite.",
+      "settings_hint": "Sunt notificați doar membrii proiectului, în proiectele cu RACI activat. Un departament dezactivat nu notifică pe nimeni.",
+      "settings_title": "Notificări RACI",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Trimis când acceptarea va fi disponibilă"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# avertisment RACI} few {# avertismente RACI} other {# de avertismente RACI}}",
+      "description": "Lipsuri în rolurile și dependențele elementelor de lucru deschise. Nu blochează salvarea.",
+      "kinds": {
+        "no_responsible": "Elemente de lucru fără departament responsabil",
+        "milestone_without_approver": "Repere fără aprobator",
+        "no_predecessor": "Elemente de lucru fără predecesor",
+        "no_successor": "Elemente de lucru de care nu depinde nimic",
+        "department_without_members": "Departamente ale căror notificări nu ajung la nimeni"
+      },
+      "more": "Nelistate: {count}",
+      "reasons": {
+        "inactive": "Dezactivat, deci membrii lui nu sunt notificați",
+        "no_members": "Nu are membri",
+        "no_project_members": "Niciunul dintre membrii lui nu este în acest proiect"
+      },
+      "title": "Avertismente RACI"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "Roluri RACI"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Închideți comparația",
+    "compare": "Comparați",
+    "compare_pick": "Alegeți un fișier de afișat lângă acesta.",
+    "download": "Descărcați",
+    "error": "Fișierul nu poate fi afișat. Descărcați originalul.",
+    "fit": "Potrivire",
+    "loading": "Se încarcă previzualizarea…",
+    "next_page": "Pagina următoare",
+    "page_label": "Pagina {page} din {count}",
+    "preview": "Previzualizare",
+    "previous_page": "Pagina anterioară",
+    "unsupported": "Acest tip de fișier nu poate fi previzualizat. Descărcați originalul.",
+    "viewport_label": "Previzualizare derulabilă pentru {name}",
+    "zoom_in": "Mărire",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Potrivire · {scale, number, percent}",
+    "zoom_out": "Micșorare"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Adaugă proprietățile Pas de procedură și Formular la tipul implicit de element de lucru al proiectului și afișează procedura în antetul proiectului.",
+      "needs_default_type": "Setați un tip implicit de element de lucru pentru proiect pentru a activa referințele la procedură.",
+      "title": "Referințe la procedură"
+    },
+    "form_ref": "Formular",
+    "header": {
+      "open_document": "Deschideți documentul procedurii",
+      "procedure": "Procedură",
+      "version": "Procedura {version}"
+    },
+    "procedure_ref": "Punct din procedură",
+    "settings": {
+      "save_error": "Datele procedurii nu au putut fi salvate.",
+      "saved": "Datele procedurii au fost salvate.",
+      "url": "Link către documentul procedurii",
+      "url_invalid": "Introduceți o adresă http sau https.",
+      "version": "Versiunea procedurii",
+      "version_placeholder": "de ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Navigare",
+    "tool_pin": "Comentariu într-un punct",
+    "tool_rect": "Marcați o zonă",
+    "page_comment": "Comentariu la pagină",
+    "toolbar": "Instrumente pentru observații",
+    "export_xfdf": "Exportați XFDF",
+    "export_pdf": "PDF cu observații",
+    "export_error": "Exportul nu a putut fi realizat.",
+    "file_suffix": "observații",
+    "hint_pin": "Faceți clic pe un loc din pagină, apoi scrieți observația.",
+    "hint_rect": "Trageți pe pagină pentru a marca o zonă, apoi scrieți observația.",
+    "read_only": "Aceasta este o versiune mai veche: observațiile ei sunt doar pentru citire.",
+    "new_remark": "Observație nouă · pagina {page}",
+    "edit_remark": "Editați observația · pagina {page}",
+    "body_placeholder": "Descrieți observația…",
+    "save": "Salvați observația",
+    "cancel": "Anulați",
+    "resolve": "Marcați ca rezolvată",
+    "reopen": "Redeschideți",
+    "resolved": "rezolvată",
+    "reply": "Răspundeți",
+    "reply_placeholder": "Scrieți un răspuns…",
+    "send_reply": "Trimiteți răspunsul",
+    "edit": "Editați",
+    "edited": "editată",
+    "delete": "Eliminați",
+    "list_heading": "Observații pe pagina {page} ({count})",
+    "empty": "Nu există observații pe această pagină.",
+    "kind_page": "comentariu la pagină",
+    "kind_pin": "punct",
+    "kind_rect": "zonă",
+    "marker_label": "Observație de la {author}: {body}",
+    "save_error": "Observația nu a putut fi salvată.",
+    "activity": {
+      "created": "a adăugat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "replied": "a răspuns la o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "edited": "a editat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "resolved": "a rezolvat o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "reopened": "a redeschis o observație pe pagina {page} din <document/> (versiunea {version}).",
+      "deleted": "a eliminat o observație pe pagina {page} din <document/> (versiunea {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Început și sfârșit cunoscute",
+    "deadline_known": "Termen cunoscut, început estimat",
+    "due_date_missing": "Setați un termen: este singura dată fermă în acest mod.",
+    "external_wait": "Așteptare externă",
+    "external_wait_bar": "În așteptarea unei părți externe",
+    "external_wait_filter": "În așteptarea părților externe",
+    "external_wait_help": "Așteptare după o parte din afara organizației (furnizor, laborator, instituție); durata este o estimare",
+    "finish_unknown_help": "Început cunoscut, sfârșit necunoscut: durata este o estimare",
+    "help": "Ce date sunt ferme. Datele estimate nu blochează dependențele.",
+    "label": "Mod date",
+    "latest_start": "Cel mai târziu început",
+    "latest_start_help": "Cel mai târziu început care încă respectă termenul acestui element de lucru și al celor care depind de el",
+    "misses_due_date": "Ce vine înainte împinge acest element de lucru dincolo de termen",
+    "relation_warning": "{issue} și {related} nu respectă dependența; nu este impusă deoarece sfârșitul este o estimare.",
+    "relation_warning_title": "Salvat cu un avertisment de dependență",
+    "start_known": "Început cunoscut, sfârșit estimat",
+    "start_unknown": "început ?",
+    "start_unknown_help": "Început necunoscut: lucrul trebuie terminat până la termen",
+    "start_unknown_latest": "început ? · cel târziu {date}"
+  },
+  "lite": {
+    "refresh": "Reîmprospătați",
+    "home": {
+      "title": "Azi și în continuare",
+      "load_error": "Listele nu au putut fi încărcate. Încercați din nou mai târziu.",
+      "truncated": "Sunt afișate primele {shown}.",
+      "empty": {
+        "title": "Nimic pentru dumneavoastră acum",
+        "description": "Nu v-a fost încă atribuit nimic. Elementele de lucru care vă sunt atribuite apar aici; tot restul este în Proiecte."
+      },
+      "sections": {
+        "now": {
+          "title": "De făcut acum",
+          "empty": "Nimic ce puteți începe acum."
+        },
+        "waiting_on_others": {
+          "title": "Aștept pe cineva",
+          "empty": "Niciuna dintre activitățile dumneavoastră nu așteaptă pe altcineva."
+        },
+        "waiting_on_me": {
+          "title": "Cineva mă așteaptă",
+          "empty": "Nimeni nu vă așteaptă munca."
+        },
+        "to_approve": {
+          "title": "De aprobat",
+          "empty": "Nimic de aprobat."
+        },
+        "overdue": {
+          "title": "Termen depășit",
+          "empty": "Nimic nu a depășit termenul."
+        }
+      }
+    },
+    "row": {
+      "starts": "Începe pe {date}",
+      "due": "Termen {date}",
+      "planned_finish": "Sfârșitul planificat din {date} a trecut",
+      "waits_for": "Așteaptă",
+      "finish_waits_for": "Sfârșitul așteaptă",
+      "held_up_by_mine": "Reținut de activitatea dumneavoastră",
+      "for_person": "Atribuit lui {name}",
+      "hidden_links": "{count, plural, one {și # activitate pe care nu o puteți vedea} few {și # activități pe care nu le puteți vedea} other {și # de activități pe care nu le puteți vedea}}"
+    },
+    "board": {
+      "title": "Panou",
+      "columns": {
+        "todo": "De făcut",
+        "in_progress": "În lucru",
+        "done": "Gata"
+      },
+      "empty_column": "Nimic aici",
+      "show_more": "Afișează încă {count}",
+      "show_fewer": "Afișează mai puține",
+      "done_hint": "{count, plural, one {Finalizate în ultima # zi} few {Finalizate în ultimele # zile} other {Finalizate în ultimele # de zile}}",
+      "truncated": "Sunt afișate primele {shown} activități.",
+      "move_to": "Mutați în {column}",
+      "no_state": "Acest proiect nu are o stare pentru „{column}”.",
+      "move_error": "Activitatea nu a putut fi mutată.",
+      "empty": {
+        "title": "Tabloul dumneavoastră este gol",
+        "description": "Tabloul așază elementele de lucru care vă sunt atribuite în De făcut, În lucru și Gata. Găsiți de lucru în Proiecte."
+      }
+    },
+    "quick_add": {
+      "title": "Adăugare rapidă",
+      "name": "Nume",
+      "name_placeholder": "Activitate nouă",
+      "project": "Proiect",
+      "due_date": "Termen",
+      "after": "După sarcina",
+      "after_none": "Fără sarcină anterioară",
+      "submit": "Adăugați",
+      "created": "Activitate adăugată.",
+      "relation_failed": "Activitatea a fost adăugată, dar nu a putut fi plasată după sarcina aleasă.",
+      "error": "Activitatea nu a putut fi adăugată.",
+      "no_projects": "Nu aveți niciun proiect în care să puteți adăuga activități."
+    },
+    "calendar": {
+      "title": "Următoarele două săptămâni",
+      "day_label": "{date}: {count, plural, one {# activitate cu termen} few {# activități cu termen} other {# de activități cu termen}}"
+    },
+    "detail": {
+      "open_in_projects": "Deschide în Proiecte",
+      "unavailable_title": "Acest element de lucru nu este disponibil",
+      "unavailable_description": "Nu există sau nu aveți voie să îl vedeți.",
+      "assign_to_me": "Atribuie-mi",
+      "checklist_progress": "{done} din {total} finalizate",
+      "approval_note": "Acest element de lucru este o acceptare. Versiunile, pașii și istoricul ei sunt în aplicația Proiecte.",
+      "review": {
+        "title": "Decizia de revizuire",
+        "status": {
+          "locked": "Așteaptă pașii anteriori",
+          "paused": "În pauză: s-au cerut corecturi",
+          "available": "Gata pentru decizie",
+          "approved": "Aprobat"
+        },
+        "approver": "Aprobator: {name}",
+        "acceptance": "Parte din acceptare",
+        "decided": "Aprobat de {name} la {date}",
+        "request_corrections": "Cere corecturi",
+        "comment_label": "Ce trebuie corectat? (obligatoriu)",
+        "approved_toast": "Aprobat.",
+        "corrections_toast": "Corecturi cerute.",
+        "error": "Decizia nu a putut fi salvată.",
+        "load_error": "Acceptarea nu a putut fi încărcată."
+      },
+      "back": "Înapoi la Sarcinile mele"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "Aplicația în care ajung persoanele când intră în spațiul de lucru și nu și-au ales o aplicație implicită proprie.",
+    "none": "Fără aplicație implicită",
+    "roles": {
+      "admin": "Administratori",
+      "guest": "Invitați",
+      "member": "Membri"
+    },
+    "title": "Aplicația implicită pe rol"
+  },
+  "approval": {
+    "title": "Acceptare",
+    "configure_workflow": "Configurează fluxul",
+    "tabs": {
+      "approval": "Aprobare"
+    },
+    "add_version": "Adaugă versiune",
+    "choose_approval": "Alege aprobarea",
+    "request_corrections": "Solicită corecturi",
+    "versions": "Versiuni",
+    "steps": "Etapele aprobării",
+    "steps_of_version": "Etapele aprobării pentru versiunea {number}",
+    "older_version_note": "Versiune mai veche: etapele și deciziile ei sunt păstrate așa cum au fost și nu pot fi modificate. Aprobările se aplică ultimei versiuni.",
+    "all_steps_required": "Toate etapele sunt obligatorii, inclusiv cele care sunt mereu disponibile.",
+    "load_error": "Acceptarea nu a putut fi încărcată.",
+    "state_managed": "Acceptarea schimbă starea acestei activități.",
+    "approved_count": "{approved} / {total} aprobate",
+    "version_number": "Versiunea {number}",
+    "show_steps": "Arată etapele",
+    "open_version": "Deschide",
+    "version_state": {
+      "approved": "Aprobată",
+      "corrections": "Corecturi solicitate",
+      "in_approval": "În aprobare",
+      "older": "Versiune mai veche",
+      "withdrawn": "Retrasă"
+    },
+    "status": {
+      "preparation": "Pregătire",
+      "in_approval": "În aprobare",
+      "corrections_requested": "Corecturi solicitate",
+      "approved": "Aprobată"
+    },
+    "banner": {
+      "preparation": "Adaugă prima versiune a fișierului pentru a începe aprobarea.",
+      "corrections_requested": "Au fost solicitate corecturi. Adaugă o versiune nouă pentru a continua aprobarea.",
+      "approved": "Toate etapele au aprobat această versiune."
+    },
+    "unlock": {
+      "always": "Mereu disponibilă",
+      "sequential": "După toate etapele anterioare",
+      "from_start": "De la început, fără condiții",
+      "after": "După: {steps}"
+    },
+    "removed_step": "Etapă eliminată",
+    "step_state": {
+      "available": "Disponibilă pentru aprobare",
+      "incomplete": "Neterminată",
+      "paused": "Necesită o versiune corectată",
+      "waiting_for": "Se așteaptă: {steps}"
+    },
+    "due_on": "până la {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "păstrată din versiunea {version}",
+    "restart_on": "↻ Reîncepe după o versiune nouă",
+    "restart_off": "Își păstrează aprobarea",
+    "approve_step": "Aprobă: {name}",
+    "corrections": {
+      "title": "Corecturi pentru versiunea {number}",
+      "description": "Toate aprobările sunt suspendate până când se adaugă o versiune nouă.",
+      "label": "Descrie modificările necesare",
+      "placeholder": "De ex. schimbă textul sau corectează cuțitul de tăiere…",
+      "comment_required": "Comentariul este obligatoriu.",
+      "open_remarks": "Observațiile deschise la această versiune țin loc de motiv: {count}. Comentariul este opțional.",
+      "submit": "Solicită corecturi"
+    },
+    "choose": {
+      "title": "Alege aprobarea",
+      "none": "Nicio etapă nu este disponibilă acum pentru aprobarea ta."
+    },
+    "editor": {
+      "title": "Fluxul de aprobare",
+      "description": "Stabilește persoanele, datele limită și condițiile de deblocare. Etapele cu aceleași condiții pot fi aprobate în paralel. Fiecare etapă este necesară pentru a finaliza aprobarea.",
+      "restart_all": "O versiune nouă reia toate aprobările",
+      "restart_all_hint": "Dezactivează pentru o etapă ca să-și păstreze aprobarea anterioară, deja finalizată.",
+      "step_number": "Etapa {number}",
+      "move_up": "Mută etapa {number} mai sus",
+      "move_down": "Mută etapa {number} mai jos",
+      "remove_step": "Elimină etapa {number}",
+      "remove_blocked": "Mai întâi elimină dependențele de această etapă din: {steps}.",
+      "unnamed_step": "Etapă fără nume",
+      "name": "Numele etapei",
+      "name_placeholder": "De ex. Conținut, Brand, Prepress",
+      "approver": "Aprobator",
+      "approver_placeholder": "Alege o persoană",
+      "no_due_date": "Fără dată limită",
+      "unlock": "Deblocare",
+      "unlock_sequential": "După toate etapele anterioare",
+      "unlock_custom": "După etape selectate / în paralel",
+      "unlock_always": "Mereu disponibilă",
+      "prerequisites": "Aprobări necesare pentru etapa {number}",
+      "prerequisites_hint": "Alege toate condițiile. Dacă nu alegi niciuna, etapa este disponibilă de la început.",
+      "no_other_steps": "Adaugă alte etape pentru a stabili condiții.",
+      "restart_step": "Reia după o versiune nouă",
+      "restart_step_aria": "Etapa {number} se reia după o versiune nouă",
+      "add_step": "Adaugă etapă",
+      "notice": "Schimbarea ordinii, a numelor, a aprobatorilor sau a condițiilor de deblocare resetează aprobările versiunii curente. Schimbarea datelor limită sau a comutatoarelor de reluare păstrează deciziile.",
+      "reset_notice": "Această modificare resetează aprobările deja date pentru versiunea {number}.",
+      "reset_title": "Resetezi aprobările versiunii {number}?",
+      "reset_description": "Deciziile deja date pentru această versiune sunt șterse, iar aprobarea ei reîncepe. Versiunile mai vechi nu se modifică.",
+      "back": "Înapoi",
+      "save_and_reset": "Salvează și resetează aprobările",
+      "issues": {
+        "empty_workflow": "Fluxul are nevoie de cel puțin o etapă.",
+        "name_required": "Dă etapei un nume.",
+        "approver_required": "Alege cine aprobă această etapă.",
+        "self_dependency": "O etapă nu poate aștepta propria aprobare.",
+        "missing_dependency": "Etapa așteaptă o etapă care nu există.",
+        "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor."
+      },
+      "suggestions_title": "Sugestii (RACI):",
+      "suggestion_aria": "Alegeți-l pe {name} ca aprobator"
+    },
+    "history": {
+      "load_error": "Istoricul nu a putut fi încărcat.",
+      "empty": "Nu s-a întâmplat nimic încă.",
+      "created": "{actor} a creat acceptarea.",
+      "version_added": "{actor} a adăugat versiunea {number} spre aprobare ({kept} din {steps} aprobări păstrate).",
+      "step_approved": "{actor} a aprobat {step} la versiunea {number}.",
+      "approved": "Versiunea {number} este aprobată.",
+      "corrections_requested": "{actor} a solicitat corecturi pentru versiunea {number}.",
+      "workflow_changed": "{actor} a modificat fluxul.",
+      "approvals_reset": "Aprobările versiunii {number} au fost resetate.",
+      "escalated": "Pasul {step}: termen expirat, escaladat.",
+      "version_withdrawn": "{actor} a retras versiunea {number}.",
+      "corrections_answered": "{actor} a răspuns la corecturile versiunii anterioare ({count} răspunsuri), vedeți versiunea {number}.",
+      "delegated": "{actor} a delegat {step} de la {from} la {to}."
+    },
+    "toasts": {
+      "approved": "Aprobat.",
+      "approve_failed": "Etapa nu a putut fi aprobată.",
+      "corrections_requested": "Corecturi solicitate.",
+      "corrections_failed": "Corecturile nu au putut fi solicitate.",
+      "version_added": "Versiune adăugată spre aprobare.",
+      "version_failed": "Fișierul a fost încărcat, dar nu a putut fi trimis spre aprobare.",
+      "workflow_saved": "Flux salvat.",
+      "workflow_saved_reset": "Flux salvat. Aprobările versiunii {number} au fost resetate.",
+      "workflow_failed": "Fluxul nu a putut fi salvat.",
+      "withdrawn": "Versiune retrasă.",
+      "withdraw_failed": "Versiunea nu a putut fi retrasă.",
+      "answers_saved": "Răspunsuri trimise.",
+      "answers_failed": "Răspunsurile nu au putut fi trimise.",
+      "delegated": "Pas delegat.",
+      "delegate_failed": "Pasul nu a putut fi delegat."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} aprobate",
+      "corrections_requested": "corecturi solicitate"
+    },
+    "errors": {
+      "not_an_approval": "Această activitate nu este o acceptare.",
+      "forbidden": "Nu ai permisiunea de a vedea această activitate.",
+      "not_found": "Nu a fost găsit.",
+      "not_allowed": "Doar un proprietar al acceptării sau un administrator de proiect poate face asta.",
+      "not_approver": "Doar persoana atribuită unei etape o poate aproba.",
+      "step_not_available": "Această etapă nu poate fi încă aprobată.",
+      "review_blocked": "Au fost solicitate corecturi. Adaugă mai întâi o versiune corectată.",
+      "not_latest_version": "Aprobările sunt posibile doar pentru ultima versiune.",
+      "no_version": "Adaugă mai întâi o versiune a fișierului.",
+      "comment_required": "Descrie corecturile sau adaugă mai întâi o observație la versiune.",
+      "comment_too_long": "Comentariul este prea lung.",
+      "empty_workflow": "Fluxul are nevoie de cel puțin o etapă.",
+      "duplicate_step": "Etapele trebuie să fie diferite.",
+      "invalid_unlock_mode": "Regulă de deblocare nevalidă.",
+      "missing_dependency": "O condiție de deblocare indică o etapă care a fost eliminată.",
+      "self_dependency": "O etapă nu poate aștepta propria aprobare.",
+      "cycle": "Condițiile de deblocare formează un ciclu. Schimbă condițiile sau ordinea etapelor.",
+      "invalid_approver": "Un aprobator trebuie să fie un membru activ al proiectului.",
+      "approver_required": "Fiecare etapă are nevoie de un aprobator.",
+      "name_required": "Fiecare etapă are nevoie de un nume.",
+      "name_too_long": "Numele unei etape este prea lung.",
+      "too_many_steps": "Un flux poate avea cel mult 50 de etape.",
+      "invalid_due_date": "O dată limită nu este validă.",
+      "other_work_item": "Fișierul aparține altei activități.",
+      "other_document": "Fiecare versiune a unei acceptări trebuie să fie o versiune a aceluiași fișier.",
+      "state_group_missing": "Proiectul nu are nicio stare în grupul de care are nevoie acceptarea. Adaugă una în setările proiectului.",
+      "invalid_type": "Acest tip de fișier nu poate fi încărcat.",
+      "invalid_size": "Fișierul este gol sau dimensiunea lui nu este validă.",
+      "file_too_large": "Fișierul este mai mare decât este permis.",
+      "type_changed": "O versiune nouă trebuie să fie de același tip de fișier ca prima.",
+      "changed_externally": "Fișierul a fost modificat în SharePoint după ultima versiune.",
+      "name_taken": "Există deja un fișier cu acest nume în bibliotecă.",
+      "upload_incomplete": "Fișierul nu a ajuns complet în spațiul de stocare. Încearcă din nou.",
+      "size_mismatch": "Fișierul stocat nu are dimensiunea anunțată. Încearcă din nou.",
+      "upload_expired": "Încărcarea a durat prea mult. Încearcă din nou.",
+      "not_configured": "Depozitul de documente nu este disponibil.",
+      "throttled": "Spațiul de stocare este ocupat. Încearcă din nou peste puțin timp.",
+      "upload_unsupported": "Acest spațiu de stocare nu poate primi încărcări din browser.",
+      "upload_failed": "Fișierul nu a putut fi trimis în spațiul de stocare.",
+      "version_decided": "Cineva a decis deja asupra acestei versiuni, deci nu poate fi retrasă.",
+      "request_not_current": "Răspunsurile se dau pe versiunea care urmează celei corectate.",
+      "explanation_required": "Explicați de ce punctul a fost lăsat ca atare.",
+      "answer_too_long": "Răspunsul este prea lung.",
+      "delegate_not_allowed": "Doar aprobatorul acestui pas, un proprietar al acceptării sau un administrator al proiectului îl poate delega.",
+      "no_department": "Aprobatorul nu aparține niciunui departament, deci doar un administrator al proiectului poate delega acest pas.",
+      "other_department": "Un pas poate fi delegat doar unei persoane din același departament cu aprobatorul său.",
+      "step_decided": "Acest pas este deja decis, deci nu mai poate fi delegat.",
+      "same_approver": "Această persoană aprobă deja pasul."
+    },
+    "withdraw": {
+      "action": "Retrage",
+      "title": "Retrageți versiunea {number}?",
+      "description": "Versiunea rămâne în istoric ca retrasă, iar aprobarea revine la versiunea anterioară. Aprobatorii care fuseseră solicitați sunt înștiințați.",
+      "confirm": "Retrage versiunea"
+    },
+    "reasons": {
+      "title": "Corecturi la versiunea {number}",
+      "reason": "Motiv",
+      "remark": "Observație, pagina {page}",
+      "fixed": "Corectat",
+      "explained": "Explicat",
+      "waiting": "Încă fără răspuns",
+      "answer": "Răspundeți la corecturi",
+      "dialog_title": "Răspundeți la corecturi",
+      "dialog_description": "Pentru fiecare punct, indicați că a fost corectat în această versiune sau explicați de ce a fost lăsat ca atare. Aprobatorii văd răspunsurile dumneavoastră lângă versiune.",
+      "text_placeholder": "Notă scurtă",
+      "save": "Trimite răspunsurile"
+    },
+    "delegate": {
+      "action": "Deleagă",
+      "action_aria": "Deleagă pasul {name}",
+      "title": "Deleagă pasul",
+      "description": "Predați {step} unei persoane din același departament cu {approver}. O decizie deja luată rămâne la persoana care a luat-o.",
+      "label": "Aprobator nou",
+      "placeholder": "Alegeți o persoană",
+      "none": "Nu există nimeni căruia să i se poată preda acest pas. Un pas poate merge la persoane din departamentul aprobatorului; un administrator al proiectului poate alege orice persoană din proiect.",
+      "submit": "Deleagă"
+    }
+  },
+  "document_upload": {
+    "failed": "Fișierul nu a putut fi încărcat.",
+    "uploading": "Se încarcă… {percent}%",
+    "checking": "Se verifică fișierul… {percent}%",
+    "finishing": "Se finalizează…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Așteaptă aprobarea mea",
+      "owned": "Ale mele",
+      "all": "Toate"
+    },
+    "views": {
+      "label": "Vizualizare",
+      "cards": "Carduri",
+      "board": "Tablă",
+      "list": "Listă"
+    },
+    "stages": {
+      "preparation": "Pregătire",
+      "in_approval": "În aprobare",
+      "corrections_requested": "Corecturi solicitate",
+      "approved": "Aprobată"
+    },
+    "table": {
+      "name": "Element de lucru",
+      "stage": "Etapă",
+      "version": "Versiune",
+      "steps": "Pași",
+      "due_date": "Termen",
+      "owner": "Proprietar"
+    },
+    "csv": {
+      "key": "Cheie",
+      "name": "Nume",
+      "stage": "Etapă",
+      "version": "Versiune",
+      "steps": "Pași aprobați",
+      "due_date": "Termen",
+      "owner": "Proprietar",
+      "approvers_now": "Așteaptă după"
+    },
+    "search_label": "Caută acceptări",
+    "search_placeholder": "Caută după nume sau cheie",
+    "refresh": "Reîmprospătează",
+    "load_error": "Acceptările nu au putut fi încărcate.",
+    "load_more": "Încarcă mai multe",
+    "shown": "Se afișează {shown} din {total}",
+    "board_partial": "Tabla afișează acceptările încărcate până acum. Încarcă mai multe pentru a vedea restul.",
+    "card": {
+      "version": "Versiunea {number}",
+      "no_version": "Nicio versiune încă",
+      "steps": "{approved} / {total} pași aprobați",
+      "waiting_for_you": "Te așteaptă",
+      "no_owner": "Fără proprietar",
+      "no_due_date": "Fără termen"
+    },
+    "filters": {
+      "button": "Filtre",
+      "button_active": "Filtre ({count})",
+      "clear": "Șterge filtrele",
+      "stage": "Etapă",
+      "all_stages": "Toate etapele",
+      "project": "Proiect",
+      "all_projects": "Toate proiectele",
+      "owner": "Proprietar",
+      "approver": "Aprobator",
+      "anyone": "Oricine",
+      "due_from": "Termen de la",
+      "due_to": "Termen până la",
+      "overdue": "Doar întârziate",
+      "sort": "Sortează după",
+      "order": {
+        "due": "Termen",
+        "-updated": "Actualizate recent",
+        "name": "Nume"
+      }
+    },
+    "empty": {
+      "title_waiting": "Nimic nu așteaptă aprobarea ta",
+      "description_waiting": "Acceptările care necesită decizia ta apar aici.",
+      "title_owned": "Nu ești proprietarul niciunei acceptări",
+      "description_owned": "Acceptările elementelor de lucru pe care le deții apar aici.",
+      "title_all": "Nicio acceptare încă",
+      "description_all": "Acceptările apar aici după ce un fișier este trimis spre acceptare într-un element de lucru.",
+      "filtered_title": "Nicio acceptare nu se potrivește",
+      "filtered_description": "Modifică sau șterge filtrele pentru a vedea mai multe."
+    },
+    "export": {
+      "button": "Exportă CSV",
+      "title": "Export incomplet",
+      "capped": "Fișierul conține doar primele {limit} acceptări.",
+      "failed": "Exportul a eșuat. Încearcă din nou."
+    },
+    "detail": {
+      "title": "Acceptare",
+      "back": "Înapoi la acceptări",
+      "viewer": "Vizualizator de fișiere",
+      "no_version": "Această acceptare nu are încă nicio versiune.",
+      "unavailable_title": "Acceptarea nu este disponibilă",
+      "unavailable_description": "Acceptarea nu a putut fi încărcată."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Pagină nouă",
+    "new_subpage": "Subpagină nouă",
+    "workspace_pages": "Paginile spațiului de lucru",
+    "project_pages": "Paginile proiectelor",
+    "share_with_workspace": "Partajează cu spațiul de lucru",
+    "archived": "Pagini arhivate",
+    "expand": "Extinde {name}",
+    "collapse": "Restrânge {name}",
+    "move": "Mută",
+    "move_description": "Alegeți pagina sub care va fi plasată.",
+    "move_to_top": "Nivel superior",
+    "empty_title": "Încă nu există pagini",
+    "empty_description": "Paginile spațiului de lucru aparțin întregului spațiu, nu unui proiect. Creați-o pe prima.",
+    "home_description": "Alegeți o pagină din bara laterală sau creați una nouă.",
+    "projects_empty": "Nu există pagini de proiect pe care să le puteți deschide.",
+    "more_pages": "Mai sunt pagini în acest proiect: deschideți proiectul pentru a le vedea pe toate.",
+    "archived_empty": "Nu există pagini arhivate.",
+    "create_failed": "Pagina nu a putut fi creată.",
+    "move_failed": "Pagina nu a putut fi mutată. Nu poate fi plasată sub ea însăși sau sub propriile subpagini, iar imbricarea are o adâncime limitată.",
+    "moved": "Pagina a fost mutată."
+  },
+  "sharepoint_attachments": {
+    "upload": "Încarcă în SharePoint",
+    "link": "Leagă un fișier SharePoint",
+    "link_title": "Leagă un fișier din SharePoint",
+    "link_description": "Alegeți un fișier din biblioteca „{library}” sau lipiți adresa lui. Fișierul nu este copiat, rămâne în SharePoint.",
+    "browse_tab": "Răsfoiește",
+    "url_tab": "Lipește adresa",
+    "folder": "dosar",
+    "not_linkable": "nu poate fi atașat",
+    "link_action": "Leagă",
+    "loading": "Se încarcă…",
+    "empty_folder": "Acest dosar este gol.",
+    "load_error": "Dosarul nu a putut fi citit.",
+    "link_error": "Fișierul nu a putut fi legat.",
+    "url_label": "Adresa fișierului în SharePoint",
+    "url_hint": "Copiați adresa din browser cât timp fișierul este deschis în SharePoint. Linkurile de partajare nu funcționează.",
+    "url_invalid": "Aceasta nu pare o adresă SharePoint.",
+    "uploaded_title": "Fișier încărcat",
+    "uploaded_message": "Fișierul este în SharePoint și atașat la această activitate.",
+    "linked_title": "Fișier legat",
+    "linked_message": "Fișierul SharePoint este atașat la această activitate. Nu a fost copiat.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Acest fișier este păstrat în SharePoint.",
+    "checksum_mismatch": "Fișierul stocat nu mai corespunde cu cel încărcat.",
+    "open_in_sharepoint": "Deschide în SharePoint",
+    "take_over_changes": "Preia modificările din SharePoint",
+    "updated_title": "Atașament actualizat",
+    "updated_message": "Atașamentul afișează acum fișierul curent (versiunea {number}).",
+    "no_changes_title": "Nicio modificare",
+    "no_changes_message": "Fișierul nu s-a schimbat de la versiunea afișată.",
+    "update_error": "Modificările nu au putut fi preluate.",
+    "errors": {
+      "sharepoint_unavailable": "În acest proiect nu se pot atașa fișiere SharePoint. SharePoint nu este configurat sau proiectul nu are o bibliotecă SharePoint.",
+      "invalid_path": "Din această cale nu se pot lega fișiere SharePoint.",
+      "invalid_url": "Lipiți adresa unui fișier așa cum o afișează SharePoint în browser.",
+      "outside_library": "Această adresă nu se află în biblioteca SharePoint a acestui proiect.",
+      "url_unavailable": "Această bibliotecă nu are adresă, deci un fișier nu poate fi găsit după adresă. Alegeți-l din listă.",
+      "sharing_link": "Acesta este un link de partajare. Deschideți fișierul în SharePoint și copiați adresa din browser sau alegeți fișierul din listă.",
+      "not_a_file": "Acesta este un dosar, nu un fișier.",
+      "file_missing": "SharePoint nu mai are acest fișier.",
+      "already_attached": "Acest fișier este deja atașat la această activitate.",
+      "checksum_mismatch": "Fișierul stocat al acestei versiuni nu corespunde cu cel încărcat.",
+      "document_missing": "Documentul acestui atașament nu mai există."
     }
   }
 }

@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "Ứng dụng mặc định",
+      "default_app_description": "Ứng dụng sẽ mở khi bạn vào không gian làm việc này.",
+      "heading": "Ứng dụng",
+      "last_used_app": "Ứng dụng dùng gần đây nhất",
+      "workspace_default": "Mặc định của không gian làm việc: {app}"
+    },
     "switch_to": {
-      "projects": "Chuyển sang Dự án"
+      "projects": "Chuyển sang Dự án",
+      "initiatives": "Chuyển sang Sáng kiến",
+      "lite": "Chuyển sang Việc của tôi",
+      "wiki": "Chuyển sang Wiki",
+      "approvals": "Chuyển sang Nghiệm thu"
+    },
+    "apps": {
+      "initiatives": "Sáng kiến",
+      "lite": "Việc của tôi",
+      "wiki": "Wiki",
+      "approvals": "Nghiệm thu"
+    },
+    "open_projects": "Mở Dự án",
+    "hint": {
+      "title": "Các ứng dụng của bạn ở bên trái",
+      "description": "Thanh bên trái cho phép chuyển giữa các ứng dụng của không gian làm việc này: {apps}. Nhấn G, rồi nhấn một số để chuyển tới ứng dụng đó.",
+      "dismiss": "Đã hiểu"
     }
   },
   "approve": "Phê duyệt",
+  "baseline": {
+    "active": "đang dùng",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "So sánh với đường cơ sở này",
+    "delete_confirm": "Xóa đường cơ sở \"{name}\"? Không thể hoàn tác thao tác này.",
+    "delete_error": "Không thể xóa đường cơ sở.",
+    "delete_title": "Xóa đường cơ sở",
+    "deleted": "Đã xóa đường cơ sở.",
+    "end_variance_tooltip": "Kết thúc kế hoạch: {variance}.",
+    "label": "Đường cơ sở",
+    "limit_reached": "Một dự án giữ tối đa {count} đường cơ sở. Hãy xóa một đường trước.",
+    "load_error": "Không thể tải đường cơ sở.",
+    "none": "Chưa có đường cơ sở nào được lưu",
+    "on_plan": "đúng kế hoạch",
+    "rename": "Đổi tên",
+    "rename_title": "Đổi tên đường cơ sở",
+    "save": "Lưu đường cơ sở",
+    "save_description": "Lưu các ngày hiện tại của các mục công việc trong dự án thành đường cơ sở mới và đặt làm đường đang dùng.",
+    "save_error": "Không thể lưu đường cơ sở.",
+    "saved": "Đã lưu đường cơ sở.",
+    "saved_baselines": "Đường cơ sở đã lưu",
+    "saved_deadline": "Hạn chót trong {name}: {date}",
+    "set_active": "Đặt làm đang dùng",
+    "show": "Hiện đường cơ sở",
+    "tooltip": "Hiển thị kế hoạch đã lưu dưới dạng vệt xám bên dưới mỗi thanh, kèm chênh lệch theo ngày làm việc.",
+    "update_error": "Không thể thay đổi đường cơ sở.",
+    "variance_days": "{days} ng"
+  },
   "duration": "Thời lượng",
   "duration_days": "{count, plural, other {# ngày}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "Di chuyển",
         "content": "Thay đổi này sẽ phá vỡ các phụ thuộc. Có thể dời các mục công việc sau đây về sau, giữ nguyên thời lượng, để mọi phụ thuộc vẫn được đáp ứng:",
+        "deadline_overrun": "{issue} sẽ vượt ngày hết hạn {count, plural, one {# ngày làm việc} other {# ngày làm việc}}.",
+        "deadline_overrun_more": "{issue} đã vượt ngày hết hạn {previous, plural, one {# ngày làm việc} other {# ngày làm việc}} và sẽ vượt {count, plural, one {# ngày làm việc} other {# ngày làm việc}}.",
+        "save": "Lưu",
+        "sub_items_content": "Mục công việc này có các mục công việc con. Chúng có thể di chuyển cùng nó với cùng số ngày làm việc, giữ nguyên thời lượng.",
+        "sub_items_dependents": "Các mục công việc phụ thuộc vào chúng cũng sẽ được di chuyển:",
+        "sub_items_title": "Di chuyển cả các mục công việc con?",
+        "sub_items_toggle": "{count, plural, one {Di chuyển cả # mục công việc con} other {Di chuyển cả # mục công việc con}}",
         "title": "Di chuyển cả các mục công việc phụ thuộc?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "Khi một mục công việc đã có người được giao, chỉ những người được giao, trưởng dự án và quản trị viên dự án mới được thay đổi: trường, trạng thái, ngày, mục con, quan hệ, liên kết, tệp đính kèm, chu kỳ và mô-đun, xóa và lưu trữ. Mọi người vẫn có thể bình luận. Mục chưa có người được giao vẫn mở cho mọi thành viên.",
           "title": "Chỉ người được giao, trưởng dự án và quản trị viên mới được thay đổi mục công việc"
+        },
+        "reschedule_offer": {
+          "description": "Khi một thay đổi ngày sẽ phá vỡ phụ thuộc, hệ thống đề xuất dời các mục công việc phụ thuộc về sau thay vì từ chối thay đổi. Khi tắt, thay đổi như vậy sẽ bị từ chối. Hệ thống cũng đề xuất di chuyển các mục công việc con của một mục cha được di chuyển; khi tắt, chúng giữ nguyên vị trí.",
+          "title": "Đề xuất dời các mục công việc phụ thuộc"
         }
       },
       "save_error": "Không thể lưu cấu hình quy trình làm việc.",
@@ -196,6 +258,36 @@
           "title": "Trùng lặp"
         }
       }
+    },
+    "documents": {
+      "heading": "Tài liệu",
+      "description": "Nơi lưu trữ tài liệu mới của dự án này: mặc định của không gian làm việc, một thư viện khác hoặc bộ nhớ Pi-Plane, và trong thư mục nào.",
+      "not_configured": "SharePoint chưa được thiết lập trên hệ thống này, vì vậy tài liệu của dự án này được lưu trong bộ nhớ Pi-Plane. Quản trị viên hệ thống thiết lập SharePoint trong God Mode, tại Tích hợp → SharePoint.",
+      "native_name": "bộ nhớ Pi-Plane",
+      "store": {
+        "label": "Tài liệu mới được lưu vào",
+        "workspace": "Mặc định của không gian làm việc ({name})",
+        "sharepoint": "Một thư viện của không gian làm việc",
+        "native": "Bộ nhớ Pi-Plane"
+      },
+      "no_libraries": "Không gian làm việc chưa có thư viện tài liệu nào. Quản trị viên không gian làm việc thêm thư viện trong cài đặt không gian làm việc, tại Thư viện tài liệu.",
+      "library": "Thư viện",
+      "folder": "Thư mục dự án",
+      "folder_hint": "Bên trong thư mục gốc của thư viện; để trống nghĩa là {identifier}. Tài liệu mới được lưu vào {path}, còn tài liệu của một mục công việc được lưu vào thư mục mang tên mục công việc đó bên trong.",
+      "existing_stay": "Các tài liệu đã lưu sẽ không bị di chuyển.",
+      "saved": "Đã lưu.",
+      "current": {
+        "label": "Tài liệu mới được lưu vào",
+        "sharepoint": "SharePoint, thư viện {library}, thư mục {folder}",
+        "native": {
+          "chosen": "Bộ nhớ Pi-Plane, theo lựa chọn cho dự án này.",
+          "no_library": "Bộ nhớ Pi-Plane: không gian làm việc không có thư viện tài liệu mặc định.",
+          "sharepoint_off": "Bộ nhớ Pi-Plane: SharePoint chưa được thiết lập trên hệ thống này."
+        }
+      },
+      "open_folder": "Mở thư mục trong SharePoint",
+      "open_root_folder": "Mở thư mục thư viện trong SharePoint",
+      "folder_not_yet": "Thư mục của dự án được tạo cùng tài liệu đầu tiên."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "Từ chối",
+  "schedule_analysis": {
+    "critical_bar": "Nằm trên đường găng: chậm trễ sẽ đẩy lùi ngày kết thúc dự án",
+    "critical_path": "Đường găng",
+    "critical_path_tooltip": "Làm nổi bật các mục công việc mà sự chậm trễ sẽ đẩy lùi ngày kết thúc dự án.",
+    "cycles": "Một số mục công việc phụ thuộc vòng tròn vào nhau; các quan hệ đó đã bị bỏ qua.",
+    "filter_ignored": "Bộ lọc Đường găng đã bị bỏ qua: có quá nhiều mục công việc có ngày để xác định đường găng.",
+    "float": "Thời gian dự trữ",
+    "float_critical": "Không có (đường găng)",
+    "float_days": "{count, plural, one {# ngày làm việc} other {# ngày làm việc}}",
+    "float_help": "Số ngày làm việc mà mục công việc này có thể trễ mà không đẩy lùi ngày kết thúc dự án",
+    "inverted": "Một số mục công việc kết thúc trước khi bắt đầu; chúng đã bị bỏ qua.",
+    "load_error": "Không thể tải đường găng.",
+    "needed_by": "Cần xong trước",
+    "needed_by_help": "Ngày kết thúc muộn nhất để các mục công việc phụ thuộc vào mục này vẫn kịp ngày hết hạn",
+    "truncated": "Chỉ những mục công việc có ngày đầu tiên được phân tích (giới hạn: {count}). Không có gì được làm nổi bật."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "Bạn hiện chưa có bản ghi nhập nào. Sau khi bạn nhập một tệp vào dự án, tất cả các bản ghi sẽ xuất hiện tại đây.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "Đang tải loại…",
+    "milestone_after_due": "Sau ngày đến hạn",
     "property_values_save_failed": "Mục công việc đã được tạo, nhưng không thể lưu các thuộc tính bổ sung. Hãy điền chúng từ trang chi tiết mục công việc.",
-    "select_placeholder": "Loại"
+    "select_placeholder": "Loại",
+    "system_managed": {
+      "change_refused": "Loại mục công việc này do hệ thống quản lý. Không thể chuyển một mục công việc sang loại này hoặc từ loại này sang loại khác.",
+      "tooltip": "Hệ thống đặt loại này. Không thể thay đổi.",
+      "state_refused": "Nghiệm thu sẽ chuyển trạng thái của mục công việc này. Không thể thay đổi thủ công.",
+      "review_refused": "Mục công việc xem xét được tạo thành một bước của bản nghiệm thu. Không thể tạo thủ công."
+    }
+  },
+  "workspace_features": {
+    "description": "Bật hoặc tắt các phần của Pi-Plane cho mọi người trong không gian làm việc này.",
+    "items": {
+      "initiatives": {
+        "title": "Sáng kiến",
+        "description": "Mục tiêu và sáng kiến xuyên suốt các dự án, kèm tiến độ và cập nhật trạng thái."
+      },
+      "raci": {
+        "description": "Các phòng ban nhận vai trò trên mục công việc (chịu trách nhiệm, phê duyệt, tham vấn, được thông báo). Mỗi dự án bật tính năng này trong phần tính năng của mình.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Việc của tôi",
+        "description": "Ứng dụng đơn giản với các mục công việc của mỗi người: việc cần làm ngay, việc đang chờ và việc trễ hạn."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Các trang thuộc về không gian làm việc, có thể lồng nhau, bên cạnh các trang của những dự án bạn tham gia."
+      },
+      "approvals": {
+        "title": "Nghiệm thu",
+        "description": "Ứng dụng gom mọi hồ sơ nghiệm thu vào một nơi: thẻ, danh sách và bảng theo giai đoạn, cùng trang toàn màn hình để xem xét tệp."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "Bật",
+        "add": "Thêm phòng ban",
+        "code": "Mã",
+        "code_hint": "Một nhãn ngắn, ví dụ RM.",
+        "color": "Màu",
+        "created": "Đã thêm phòng ban.",
+        "deactivate": "Tắt",
+        "delete_content": "Những người trong phòng ban này vẫn ở lại không gian làm việc và không có phòng ban. Các mục công việc được giao cho phòng ban sẽ mất lượt giao đó. Không thể hoàn tác hành động này.",
+        "deleted": "Đã xóa phòng ban.",
+        "department": "Phòng ban",
+        "description": "Các phòng ban của tổ chức bạn. Mỗi người có một phòng ban trong không gian làm việc. Phòng ban cũng là một nhóm, vì vậy có thành viên và có thể được giao các mục công việc.",
+        "edit": "Chỉnh sửa phòng ban",
+        "empty": "Chưa có phòng ban nào.",
+        "import": "Nhập danh sách",
+        "import_done": "Số phòng ban đã thêm: {count}.",
+        "import_hint": "Dán mỗi dòng một phòng ban theo dạng MÃ;Tên. Các phòng ban đã tồn tại sẽ được bỏ qua.",
+        "import_invalid_lines": "Các dòng không dùng được: {lines}",
+        "import_summary": "Sẽ thêm: {create}. Đã có: {existing}.",
+        "import_title": "Nhập phòng ban",
+        "inactive": "Đã tắt",
+        "move_down": "Chuyển xuống",
+        "move_up": "Chuyển lên",
+        "no_color": "Không có màu",
+        "title": "Phòng ban",
+        "updated": "Đã lưu phòng ban."
+      },
       "exports": {
         "all_projects": "Tất cả dự án",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "Nhãn",
             "modules": "Mô-đun",
             "parents": "Mục công việc cha",
+            "raci": "Vai trò RACI",
             "relations": "Mối quan hệ giữa các mục công việc",
             "select_all": "Chọn tất cả",
             "subscribers": "Người theo dõi"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "Không bắt buộc",
             "properties_empty": "Không có thuộc tính tùy chỉnh cho loại này.",
+            "system_type_name": "Đây là tên của một loại do hệ thống quản lý. Mục này sẽ không được lưu cùng mẫu.",
             "task": {
               "description": "Loại mục công việc tiêu chuẩn cho các công việc hằng ngày.",
               "title": "Nhiệm vụ"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "Thêm loại",
+        "catalogue": {
+          "add_selected": "Thêm mục đã chọn",
+          "button": "Thêm từ danh mục",
+          "in_workspace": "Đã có trong không gian làm việc",
+          "intro": "Các loại có sẵn với biểu tượng, mẫu mô tả và thuộc tính gợi ý. Các loại không gian làm việc đã có sẽ không được thêm lại; mỗi không gian làm việc có một loại Cột mốc.",
+          "no_properties": "Không có thuộc tính gợi ý",
+          "properties": "Thuộc tính: {properties}",
+          "title": "Thêm từ danh mục",
+          "toasts": {
+            "add_failed": {
+              "message": "Vui lòng thử lại.",
+              "title": "Không thể thêm loại"
+            },
+            "added": {
+              "message": "Các loại đã chọn đã được thêm vào không gian làm việc.",
+              "title": "Đã thêm loại"
+            }
+          }
+        },
         "delete_confirm": "Xóa loại mục công việc này? Các mục công việc hiện có sẽ vẫn giữ nguyên dữ liệu.",
         "description": "Định nghĩa các loại mục công việc với danh tính riêng, thuộc tính tùy chỉnh và phạm vi dự án. Bật hoặc tắt các loại mà không ảnh hưởng đến các mục hiện có.",
         "edit_type": "Chỉnh sửa loại",
         "epic_badge": "Sử thi",
         "form": {
           "description_label": "Mô tả",
+          "description_template_hint": "Được chèn vào mô tả của mục công việc mới thuộc loại này khi mô tả còn trống.",
+          "description_template_label": "Mẫu mô tả",
+          "description_template_placeholder": "Tiêu đề và danh sách mà mọi mục công việc thuộc loại này bắt đầu",
           "is_active": "Hoạt động",
           "is_epic": "Loại sử thi",
           "modal_intro": "Đặt tên cho loại, chọn một biểu tượng và chỉ đính kèm các thuộc tính mà loại công việc này cần. Gán nó cho các dự án mà nó nên khả dụng.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "Phê duyệt",
+          "milestone": "Cột mốc",
+          "review": "Xem xét"
+        },
+        "system_type_hint": "Hệ thống sử dụng loại này. Có thể đổi tên, biểu tượng, mô tả và thuộc tính, nhưng không thể xóa, vô hiệu hóa hoặc gán loại này cho dự án tại đây.",
         "table": {
           "name": "Loại",
           "no_projects": "Chưa được gán",
@@ -629,7 +826,932 @@
             "title": "Đã lưu loại"
           }
         }
+      },
+      "document_libraries": {
+        "title": "Thư viện tài liệu",
+        "description": "Nơi lưu trữ tài liệu của không gian làm việc này: thư viện tài liệu SharePoint hoặc bộ nhớ Pi-Plane. Tài liệu mới được lưu vào vị trí mặc định, trừ khi dự án chọn vị trí khác.",
+        "add": "Thêm thư viện",
+        "added": "Đã thêm thư viện.",
+        "edit": "Chỉnh sửa thư viện",
+        "updated": "Đã cập nhật thư viện.",
+        "remove": "Gỡ bỏ",
+        "removing": "Đang gỡ bỏ",
+        "removed": "Đã gỡ bỏ thư viện.",
+        "remove_title": "Gỡ bỏ {name}?",
+        "remove_content": "Các tài liệu đã có trong thư viện này vẫn ở đó và vẫn có thể mở được. Các dự án đã chọn thư viện này sẽ quay về mặc định của không gian làm việc. Không có gì bị xóa trong SharePoint.",
+        "default": "Mặc định",
+        "make_default": "Đặt làm mặc định",
+        "default_inactive": "Thư viện mặc định không được dùng khi SharePoint chưa được thiết lập: tài liệu mới được lưu vào bộ nhớ Pi-Plane.",
+        "open_in_sharepoint": "Mở trong SharePoint",
+        "root_folder_value": "Thư mục gốc: {folder}",
+        "usage": "{documents, plural, one {# tài liệu} other {# tài liệu}}, được {projects, plural, one {# dự án} other {# dự án}} chọn",
+        "not_configured_title": "SharePoint chưa được thiết lập",
+        "native": {
+          "name": "Bộ nhớ Pi-Plane",
+          "description": "Bộ nhớ tệp riêng của Pi-Plane. Luôn có sẵn; được dùng khi SharePoint chưa được thiết lập hoặc không có thư viện nào là mặc định."
+        },
+        "site_url": "Địa chỉ trang SharePoint",
+        "site_url_hint": "Địa chỉ trang chủ của trang, ví dụ https://contoso.sharepoint.com/sites/Projects. Quản trị viên SharePoint phải cấp cho Pi-Plane quyền truy cập trang trước.",
+        "look_up": "Tra cứu",
+        "no_drives": "Trang {site} không có thư viện tài liệu nào mà Pi-Plane có thể thấy.",
+        "pick_drive": "Thư viện tài liệu của {site}",
+        "already_added": "Đã được thêm với thư mục gốc: {folders}",
+        "name": "Tên",
+        "root_folder": "Thư mục gốc",
+        "root_folder_hint": "Một thư mục trong thư viện, ví dụ Pi-Plane/Dự án. Để trống để dùng thư mục gốc của thư viện. Các thư mục còn thiếu sẽ được tạo cùng tài liệu đầu tiên.",
+        "root_folder_change_hint": "Tài liệu mới sẽ được lưu vào thư mục mới. Các tài liệu đã lưu vẫn ở nguyên chỗ cũ.",
+        "make_default_on_add": "Đặt làm thư viện mặc định",
+        "errors": {
+          "not_configured": "Quản trị viên hệ thống thiết lập và bật SharePoint trong God Mode, tại Tích hợp → SharePoint. Cho đến lúc đó, tài liệu được lưu trong bộ nhớ Pi-Plane.",
+          "invalid_site_url": "Dán địa chỉ của một trang SharePoint Online, ví dụ https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane không có quyền truy cập trang này. Quản trị viên SharePoint phải cấp cho ứng dụng quyền truy cập trang này.",
+          "site_not_found": "Không có trang nào ở địa chỉ này. Hãy kiểm tra địa chỉ của trang.",
+          "library_not_found": "Trang không có thư viện tài liệu như vậy.",
+          "library_exists": "Thư mục này của thư viện này đã được thêm.",
+          "invalid_folder": "Tên thư mục không được chứa \" * : < > ? \\ | # % hoặc kết thúc bằng dấu chấm.",
+          "throttled": "Microsoft đang giới hạn yêu cầu. Hãy thử lại sau.",
+          "timeout": "Không thể kết nối tới Microsoft kịp thời. Hãy thử lại sau."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "Sáng kiến",
+    "all": "Tất cả sáng kiến",
+    "without_goal": "Không có mục tiêu",
+    "no_goal": "Không có mục tiêu",
+    "no_goals_yet": "Chưa có mục tiêu nào",
+    "no_lead": "Không có người phụ trách",
+    "new_goal": "Mục tiêu mới",
+    "new_initiative": "Sáng kiến mới",
+    "create_goal": "Tạo mục tiêu",
+    "create_initiative": "Tạo sáng kiến",
+    "expand_goal": "Mở rộng {name}",
+    "collapse_goal": "Thu gọn {name}",
+    "properties": "Thuộc tính",
+    "show_properties": "Hiện thuộc tính",
+    "hide_properties": "Ẩn thuộc tính",
+    "description_placeholder": "Mục đích là gì, và làm sao bạn biết khi nào đã hoàn thành?",
+    "kind": {
+      "goal": "Mục tiêu",
+      "initiative": "Sáng kiến"
+    },
+    "status": {
+      "planned": "Đã lên kế hoạch",
+      "active": "Đang thực hiện",
+      "paused": "Tạm dừng",
+      "completed": "Đã hoàn thành",
+      "cancelled": "Đã hủy"
+    },
+    "health": {
+      "on_track": "Đúng tiến độ",
+      "at_risk": "Có nguy cơ",
+      "off_track": "Chệch hướng",
+      "none": "Chưa có cập nhật",
+      "pick": "Tình trạng"
+    },
+    "fields": {
+      "name": "Tên",
+      "status": "Trạng thái",
+      "health": "Tình trạng",
+      "lead": "Người phụ trách",
+      "dates": "Ngày tháng",
+      "goal": "Mục tiêu",
+      "created_by": "Người tạo"
+    },
+    "form": {
+      "placeholder": "Tên sáng kiến",
+      "goal_placeholder": "Tên mục tiêu",
+      "name_required": "Tên là bắt buộc."
+    },
+    "empty": {
+      "title": "Chưa có sáng kiến nào",
+      "description": "Nhóm công việc từ nhiều dự án thành các sáng kiến, và các sáng kiến vào mục tiêu, để theo dõi tiến độ tại một nơi.",
+      "sidebar": "Các mục tiêu và sáng kiến bạn tạo sẽ xuất hiện tại đây."
+    },
+    "not_found": {
+      "title": "Không tìm thấy sáng kiến",
+      "description": "Sáng kiến có thể đã bị xóa hoặc địa chỉ không đúng."
+    },
+    "progress": {
+      "projects": "Mục công việc trong các dự án được liên kết",
+      "epics": "Mục công việc của các Epic được liên kết",
+      "done_of_total": "Đã xong {done}/{total}",
+      "tooltip": "Đã hoàn thành {percentage}% mục công việc",
+      "partial_tooltip": "Đã hoàn thành {percentage}% mục công việc mà bạn có thể xem",
+      "projects_empty": "Các dự án được liên kết chưa có mục công việc nào.",
+      "epics_empty": "Các Epic được liên kết chưa có mục công việc con nào.",
+      "hidden_projects": "{count, plural, one {Có # dự án được liên kết mà bạn không thể xem nên không được tính.} other {Có # dự án được liên kết mà bạn không thể xem nên không được tính.}}",
+      "hidden_epics": "{count, plural, one {Có # Epic được liên kết mà bạn không thể xem nên không được tính.} other {Có # Epic được liên kết mà bạn không thể xem nên không được tính.}}",
+      "hidden_children": "Một số mục công việc con nằm trong các dự án mà bạn không thể xem nên không được tính.",
+      "explained": "Hai số liệu được tính riêng: nếu không, một Epic nằm trong dự án được liên kết sẽ bị tính hai lần."
+    },
+    "children": {
+      "title": "Sáng kiến",
+      "empty": "Chưa có sáng kiến nào hướng tới mục tiêu này."
+    },
+    "projects": {
+      "title": "Dự án",
+      "add": "Thêm dự án",
+      "empty": "Chưa có dự án nào được liên kết.",
+      "of_goal": "Các dự án của những sáng kiến thuộc mục tiêu này. Hãy liên kết dự án trên một sáng kiến.",
+      "remove": "Hủy liên kết {name}",
+      "unknown": "Dự án",
+      "archived": "Đã lưu trữ"
+    },
+    "epics": {
+      "title": "Epic",
+      "add": "Thêm Epic",
+      "search": "Tìm Epic theo tên hoặc ID",
+      "none_to_add": "Không có Epic nào để thêm",
+      "empty": "Chưa có Epic nào được liên kết.",
+      "of_goal": "Các Epic của những sáng kiến thuộc mục tiêu này. Hãy liên kết Epic trên một sáng kiến.",
+      "remove": "Hủy liên kết {name}",
+      "progress_of": "Tiến độ của {name}"
+    },
+    "updates": {
+      "title": "Cập nhật trạng thái",
+      "text": "Cập nhật",
+      "placeholder": "Mọi việc tiến triển thế nào?",
+      "post": "Đăng cập nhật",
+      "posted": "Đã đăng cập nhật.",
+      "empty": "Chưa có cập nhật trạng thái nào."
+    },
+    "delete": {
+      "action": "Xóa",
+      "goal_title": "Xóa mục tiêu",
+      "initiative_title": "Xóa sáng kiến",
+      "goal_description": "Xóa mục tiêu {name}? Các sáng kiến của mục tiêu này vẫn được giữ lại, nhưng không còn mục tiêu.",
+      "initiative_description": "Xóa sáng kiến {name}? Các liên kết tới dự án và Epic cùng các cập nhật trạng thái của sáng kiến sẽ bị xóa; bản thân các dự án và Epic vẫn được giữ lại."
+    },
+    "toast": {
+      "goal_created": "Đã tạo mục tiêu.",
+      "initiative_created": "Đã tạo sáng kiến.",
+      "goal_deleted": "Đã xóa mục tiêu.",
+      "initiative_deleted": "Đã xóa sáng kiến.",
+      "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+    },
+    "project_list": {
+      "no_initiative": "Không có sáng kiến",
+      "of_project": "Các sáng kiến của dự án này"
+    },
+    "roadmap": {
+      "title": "Lộ trình",
+      "chart_title": "Mục tiêu, sáng kiến và dự án",
+      "hidden_projects": "{count, plural, one {# dự án bạn không thể xem} other {# dự án bạn không thể xem}}",
+      "projects_span": "Dự án: {start} – {end}",
+      "projects_start_early": "Các dự án bắt đầu trước sáng kiến này",
+      "projects_end_late": "Các dự án kết thúc sau sáng kiến này",
+      "initiatives_span": "Sáng kiến: {start} – {end}",
+      "initiatives_start_early": "Các sáng kiến bắt đầu trước mục tiêu này",
+      "initiatives_end_late": "Các sáng kiến kết thúc sau mục tiêu này",
+      "rolled_up_bar": "Một số ngày được lấy từ các hàng bên dưới",
+      "expand": "Mở rộng {name}",
+      "collapse": "Thu gọn {name}"
+    },
+    "metric": {
+      "title": "Chỉ số mục tiêu",
+      "add": "Thêm chỉ số mục tiêu",
+      "edit": "Sửa",
+      "remove": "Xóa chỉ số",
+      "name": "Tên chỉ số",
+      "name_placeholder": "Ví dụ: doanh thu từ bao bì mới",
+      "unit": "Đơn vị",
+      "start": "Giá trị ban đầu",
+      "target": "Giá trị mục tiêu",
+      "current": "Giá trị hiện tại",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "invalid_number": "Chỉ nhập số. Dấu chấm hoặc dấu phẩy ngăn cách phần thập phân.",
+      "name_required": "Chỉ số có giá trị phải có tên.",
+      "no_figure": "Nhập giá trị ban đầu, mục tiêu và hiện tại để xem tiến độ.",
+      "reached": "Đã đạt mục tiêu",
+      "goes_down": "Mục tiêu thấp hơn giá trị ban đầu: giá trị cần giảm.",
+      "percent": "{percentage}% quãng đường đến mục tiêu",
+      "range": "Từ {start} đến {target}",
+      "empty": "Chưa có chỉ số mục tiêu. Hãy thêm để theo dõi một con số như doanh thu bên cạnh tiến độ công việc.",
+      "list_tooltip": "{name}: {percentage}% quãng đường đến mục tiêu",
+      "update_value": "Giá trị mới của {name}"
+    },
+    "roadmap_empty": {
+      "title": "Lộ trình chưa có gì",
+      "description": "Lộ trình hiển thị các mục tiêu và sáng kiến trên một dòng thời gian. Hãy tạo một mục có ngày để xem tại đây."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "đã đổi vai trò của <department/> từ <old_role/> thành <new_role/>.",
+      "removed": "đã gỡ vai trò <old_role/> khỏi <department/>.",
+      "set": "đã giao cho <department/> vai trò <new_role/>."
+    },
+    "color_by_department": "Phòng ban chịu trách nhiệm",
+    "feature": {
+      "description": "Vai trò của các phòng ban trên mục công việc: chịu trách nhiệm, phê duyệt, tham vấn, được thông báo.",
+      "title": "RACI"
+    },
+    "my_department": "Phòng ban của tôi",
+    "departments_load_failed": "Không thể tải các phòng ban.",
+    "no_departments": "Không gian làm việc chưa có phòng ban nào.",
+    "none": "Không có",
+    "properties": {
+      "any": "Phòng ban (vai trò bất kỳ)",
+      "responsible": "Chịu trách nhiệm",
+      "approver": "Phê duyệt",
+      "consulted": "Tham vấn",
+      "informed": "Được thông báo"
+    },
+    "role_of": "Vai trò của {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Chịu trách nhiệm"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Phê duyệt"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Tham vấn"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Được thông báo"
+      }
+    },
+    "save_failed": "Không thể lưu RACI.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Sự kiện",
+      "events": {
+        "new_version": "Phiên bản nháp mới hoặc tệp đính kèm",
+        "comment": "Bình luận",
+        "approval_requested": "Yêu cầu phê duyệt",
+        "approval_decided": "Đã phê duyệt hoặc từ chối",
+        "completed": "Phiên bản cuối (hoàn thành)",
+        "state_or_due_date": "Thay đổi trạng thái hoặc hạn chót"
+      },
+      "nobody_by_role": "Không có phòng ban nào có các vai trò này",
+      "people": "{count, plural, one {# người} other {# người}}",
+      "preview_hint": "Người theo dõi, người được giao và người được nhắc đến vẫn nhận thông báo như trước; người thực hiện thay đổi thì không.",
+      "preview_title": "Ai sẽ được thông báo",
+      "restore_defaults": "Khôi phục mặc định",
+      "settings_description": "Với mỗi sự kiện trên mục công việc, các vai trò có phòng ban được thông báo, bên cạnh người theo dõi và người được giao.",
+      "settings_hint": "Chỉ thành viên dự án được thông báo, trong các dự án đã bật RACI. Phòng ban đã tắt không thông báo cho ai.",
+      "settings_title": "Thông báo theo RACI",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Sẽ được gửi khi có tính năng chấp nhận"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# cảnh báo RACI} other {# cảnh báo RACI}}",
+      "description": "Thiếu sót trong vai trò và phụ thuộc của các mục công việc đang mở. Không chặn việc lưu.",
+      "kinds": {
+        "no_responsible": "Mục công việc không có phòng ban chịu trách nhiệm",
+        "milestone_without_approver": "Cột mốc không có người phê duyệt",
+        "no_predecessor": "Mục công việc không có mục đứng trước",
+        "no_successor": "Mục công việc không có gì phụ thuộc vào",
+        "department_without_members": "Phòng ban mà thông báo không đến được ai"
+      },
+      "more": "Không được liệt kê: {count}",
+      "reasons": {
+        "inactive": "Đã tắt nên các thành viên không được thông báo",
+        "no_members": "Không có thành viên",
+        "no_project_members": "Không thành viên nào thuộc dự án này"
+      },
+      "title": "Cảnh báo RACI"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "Vai trò RACI"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Đóng so sánh",
+    "compare": "So sánh",
+    "compare_pick": "Chọn một tệp để hiển thị cạnh tệp này.",
+    "download": "Tải xuống",
+    "error": "Không thể hiển thị tệp. Hãy tải xuống bản gốc.",
+    "fit": "Vừa khung",
+    "loading": "Đang tải bản xem trước…",
+    "next_page": "Trang sau",
+    "page_label": "Trang {page} / {count}",
+    "preview": "Xem trước",
+    "previous_page": "Trang trước",
+    "unsupported": "Không thể xem trước loại tệp này. Hãy tải xuống bản gốc.",
+    "viewport_label": "Bản xem trước có thể cuộn của {name}",
+    "zoom_in": "Phóng to",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Vừa khung · {scale, number, percent}",
+    "zoom_out": "Thu nhỏ"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Thêm thuộc tính Bước quy trình và Biểu mẫu vào loại mục công việc mặc định của dự án và hiển thị quy trình trong tiêu đề dự án.",
+      "needs_default_type": "Hãy đặt loại mục công việc mặc định cho dự án để bật tham chiếu quy trình.",
+      "title": "Tham chiếu quy trình"
+    },
+    "form_ref": "Biểu mẫu",
+    "header": {
+      "open_document": "Mở tài liệu quy trình",
+      "procedure": "Quy trình",
+      "version": "Quy trình {version}"
+    },
+    "procedure_ref": "Mục quy trình",
+    "settings": {
+      "save_error": "Không thể lưu thông tin quy trình.",
+      "saved": "Đã lưu thông tin quy trình.",
+      "url": "Liên kết đến tài liệu quy trình",
+      "url_invalid": "Nhập địa chỉ http hoặc https.",
+      "version": "Phiên bản quy trình",
+      "version_placeholder": "ví dụ: 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Duyệt",
+    "tool_pin": "Bình luận tại một điểm",
+    "tool_rect": "Đánh dấu vùng",
+    "page_comment": "Bình luận trang",
+    "toolbar": "Công cụ góp ý",
+    "export_xfdf": "Xuất XFDF",
+    "export_pdf": "PDF kèm góp ý",
+    "export_error": "Không thể thực hiện xuất.",
+    "file_suffix": "góp-ý",
+    "hint_pin": "Nhấp vào một vị trí trên trang, rồi viết góp ý.",
+    "hint_rect": "Kéo trên trang để đánh dấu một vùng, rồi viết góp ý.",
+    "read_only": "Đây là phiên bản cũ: các góp ý của phiên bản này chỉ có thể đọc.",
+    "new_remark": "Góp ý mới · trang {page}",
+    "edit_remark": "Sửa góp ý · trang {page}",
+    "body_placeholder": "Mô tả góp ý…",
+    "save": "Lưu góp ý",
+    "cancel": "Hủy",
+    "resolve": "Đánh dấu đã giải quyết",
+    "reopen": "Mở lại",
+    "resolved": "đã giải quyết",
+    "reply": "Trả lời",
+    "reply_placeholder": "Viết câu trả lời…",
+    "send_reply": "Gửi câu trả lời",
+    "edit": "Sửa",
+    "edited": "đã sửa",
+    "delete": "Xóa",
+    "list_heading": "Góp ý trên trang {page} ({count})",
+    "empty": "Trang này chưa có góp ý.",
+    "kind_page": "bình luận trang",
+    "kind_pin": "điểm",
+    "kind_rect": "vùng",
+    "marker_label": "Góp ý của {author}: {body}",
+    "save_error": "Không thể lưu góp ý.",
+    "activity": {
+      "created": "đã thêm một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "replied": "đã trả lời một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "edited": "đã sửa một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "resolved": "đã giải quyết một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "reopened": "đã mở lại một góp ý trên trang {page} của <document/> (phiên bản {version}).",
+      "deleted": "đã xóa một góp ý trên trang {page} của <document/> (phiên bản {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Biết ngày bắt đầu và kết thúc",
+    "deadline_known": "Biết hạn chót, ngày bắt đầu ước tính",
+    "due_date_missing": "Hãy đặt hạn chót: đó là ngày cố định duy nhất trong chế độ này.",
+    "external_wait": "Chờ bên ngoài",
+    "external_wait_bar": "Đang chờ một bên ngoài",
+    "external_wait_filter": "Đang chờ các bên ngoài",
+    "external_wait_help": "Chờ một bên ngoài tổ chức (nhà cung cấp, phòng thí nghiệm, cơ quan); thời lượng là ước tính",
+    "finish_unknown_help": "Biết ngày bắt đầu, chưa biết ngày kết thúc: thời lượng là ước tính",
+    "help": "Những ngày nào là cố định. Ngày ước tính không chặn các phụ thuộc.",
+    "label": "Chế độ ngày",
+    "latest_start": "Bắt đầu muộn nhất",
+    "latest_start_help": "Ngày bắt đầu muộn nhất vẫn đáp ứng hạn chót của mục công việc này và các mục phụ thuộc vào nó",
+    "misses_due_date": "Các bước trước đẩy mục công việc này quá hạn chót",
+    "relation_warning": "{issue} và {related} không đáp ứng phụ thuộc của chúng; phụ thuộc không bị áp dụng vì ngày kết thúc là ước tính.",
+    "relation_warning_title": "Đã lưu kèm cảnh báo phụ thuộc",
+    "start_known": "Biết ngày bắt đầu, ngày kết thúc ước tính",
+    "start_unknown": "bắt đầu ?",
+    "start_unknown_help": "Chưa biết ngày bắt đầu: công việc phải xong trước hạn chót",
+    "start_unknown_latest": "bắt đầu ? · muộn nhất {date}"
+  },
+  "lite": {
+    "refresh": "Làm mới",
+    "home": {
+      "title": "Hôm nay và tiếp theo",
+      "load_error": "Không thể tải danh sách. Vui lòng thử lại sau.",
+      "truncated": "Đang hiển thị {shown} mục đầu tiên.",
+      "empty": {
+        "title": "Hiện chưa có gì cho bạn",
+        "description": "Bạn chưa được giao việc nào. Các mục công việc được giao cho bạn sẽ xuất hiện ở đây; mọi thứ khác nằm trong Dự án."
+      },
+      "sections": {
+        "now": {
+          "title": "Làm ngay",
+          "empty": "Không có gì bạn có thể bắt đầu ngay."
+        },
+        "waiting_on_others": {
+          "title": "Đang chờ người khác",
+          "empty": "Không mục công việc nào của bạn đang chờ người khác."
+        },
+        "waiting_on_me": {
+          "title": "Có người đang chờ tôi",
+          "empty": "Không ai đang chờ công việc của bạn."
+        },
+        "to_approve": {
+          "title": "Cần phê duyệt",
+          "empty": "Không có gì cần phê duyệt."
+        },
+        "overdue": {
+          "title": "Trễ hạn",
+          "empty": "Không có gì trễ hạn."
+        }
+      }
+    },
+    "row": {
+      "starts": "Bắt đầu {date}",
+      "due": "Hạn chót {date}",
+      "planned_finish": "Đã qua ngày kết thúc dự kiến {date}",
+      "waits_for": "Chờ",
+      "finish_waits_for": "Kết thúc chờ",
+      "held_up_by_mine": "Bị giữ lại bởi mục của bạn",
+      "for_person": "Giao cho {name}",
+      "hidden_links": "{count, plural, one {và # mục công việc bạn không thể xem} other {và # mục công việc bạn không thể xem}}"
+    },
+    "board": {
+      "title": "Bảng",
+      "columns": {
+        "todo": "Cần làm",
+        "in_progress": "Đang làm",
+        "done": "Đã xong"
+      },
+      "empty_column": "Không có gì",
+      "show_more": "Hiện thêm {count}",
+      "show_fewer": "Thu gọn",
+      "done_hint": "{count, plural, one {Hoàn thành trong # ngày qua} other {Hoàn thành trong # ngày qua}}",
+      "truncated": "Đang hiển thị {shown} mục công việc đầu tiên.",
+      "move_to": "Chuyển sang {column}",
+      "no_state": "Dự án này không có trạng thái cho \"{column}\".",
+      "move_error": "Không thể di chuyển mục công việc.",
+      "empty": {
+        "title": "Bảng của bạn đang trống",
+        "description": "Bảng xếp các mục công việc được giao cho bạn vào Cần làm, Đang làm và Đã xong. Hãy tìm việc để nhận trong Dự án."
+      }
+    },
+    "quick_add": {
+      "title": "Thêm nhanh",
+      "name": "Tên",
+      "name_placeholder": "Mục công việc mới",
+      "project": "Dự án",
+      "due_date": "Hạn chót",
+      "after": "Sau công việc",
+      "after_none": "Không có công việc trước",
+      "submit": "Thêm",
+      "created": "Đã thêm mục công việc.",
+      "relation_failed": "Đã thêm mục công việc, nhưng không thể đặt nó sau công việc đã chọn.",
+      "error": "Không thể thêm mục công việc.",
+      "no_projects": "Bạn không có dự án nào để thêm mục công việc."
+    },
+    "calendar": {
+      "title": "Hai tuần tới",
+      "day_label": "{date}: {count, plural, one {# mục công việc đến hạn} other {# mục công việc đến hạn}}"
+    },
+    "detail": {
+      "open_in_projects": "Mở trong Dự án",
+      "unavailable_title": "Mục công việc này không khả dụng",
+      "unavailable_description": "Mục này không tồn tại hoặc bạn không có quyền xem.",
+      "assign_to_me": "Giao cho tôi",
+      "checklist_progress": "Đã xong {done}/{total}",
+      "approval_note": "Mục công việc này là một bản nghiệm thu. Các phiên bản, bước và lịch sử của nó nằm trong ứng dụng Dự án.",
+      "review": {
+        "title": "Quyết định đánh giá",
+        "status": {
+          "locked": "Đang chờ các bước trước",
+          "paused": "Tạm dừng: đã yêu cầu chỉnh sửa",
+          "available": "Sẵn sàng để quyết định",
+          "approved": "Đã phê duyệt"
+        },
+        "approver": "Người phê duyệt: {name}",
+        "acceptance": "Thuộc bản nghiệm thu",
+        "decided": "{name} đã phê duyệt vào {date}",
+        "request_corrections": "Yêu cầu chỉnh sửa",
+        "comment_label": "Cần chỉnh sửa gì? (bắt buộc)",
+        "approved_toast": "Đã phê duyệt.",
+        "corrections_toast": "Đã yêu cầu chỉnh sửa.",
+        "error": "Không thể lưu quyết định.",
+        "load_error": "Không thể tải bản nghiệm thu."
+      },
+      "back": "Quay lại Việc của tôi"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "Ứng dụng mở ra khi mọi người vào không gian làm việc mà chưa chọn ứng dụng mặc định riêng.",
+    "none": "Không có mặc định",
+    "roles": {
+      "admin": "Quản trị viên",
+      "guest": "Khách",
+      "member": "Thành viên"
+    },
+    "title": "Ứng dụng mặc định theo vai trò"
+  },
+  "approval": {
+    "title": "Nghiệm thu",
+    "configure_workflow": "Cấu hình quy trình",
+    "tabs": {
+      "approval": "Phê duyệt"
+    },
+    "add_version": "Thêm phiên bản",
+    "choose_approval": "Chọn phê duyệt",
+    "request_corrections": "Yêu cầu chỉnh sửa",
+    "versions": "Phiên bản",
+    "steps": "Các bước phê duyệt",
+    "steps_of_version": "Các bước phê duyệt của phiên bản {number}",
+    "older_version_note": "Phiên bản cũ hơn: các bước và quyết định của phiên bản này được giữ nguyên và không thể thay đổi. Việc phê duyệt áp dụng cho phiên bản mới nhất.",
+    "all_steps_required": "Tất cả các bước đều bắt buộc, kể cả những bước luôn khả dụng.",
+    "load_error": "Không thể tải bản nghiệm thu.",
+    "state_managed": "Nghiệm thu sẽ chuyển trạng thái của mục công việc này.",
+    "approved_count": "Đã duyệt {approved} / {total}",
+    "version_number": "Phiên bản {number}",
+    "show_steps": "Hiện các bước",
+    "open_version": "Mở",
+    "version_state": {
+      "approved": "Đã duyệt",
+      "corrections": "Đã yêu cầu chỉnh sửa",
+      "in_approval": "Đang phê duyệt",
+      "older": "Phiên bản cũ hơn",
+      "withdrawn": "Đã rút lại"
+    },
+    "status": {
+      "preparation": "Chuẩn bị",
+      "in_approval": "Đang phê duyệt",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa",
+      "approved": "Đã duyệt"
+    },
+    "banner": {
+      "preparation": "Thêm phiên bản đầu tiên của tệp để bắt đầu phê duyệt.",
+      "corrections_requested": "Đã có yêu cầu chỉnh sửa. Hãy thêm phiên bản mới để tiếp tục phê duyệt.",
+      "approved": "Mọi bước đều đã duyệt phiên bản này."
+    },
+    "unlock": {
+      "always": "Luôn khả dụng",
+      "sequential": "Sau tất cả các bước trước",
+      "from_start": "Ngay từ đầu, không có điều kiện",
+      "after": "Sau: {steps}"
+    },
+    "removed_step": "Bước đã xóa",
+    "step_state": {
+      "available": "Sẵn sàng để phê duyệt",
+      "incomplete": "Chưa hoàn thành",
+      "paused": "Cần phiên bản đã chỉnh sửa",
+      "waiting_for": "Đang chờ: {steps}"
+    },
+    "due_on": "trước {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "giữ lại từ phiên bản {version}",
+    "restart_on": "↻ Bắt đầu lại sau phiên bản mới",
+    "restart_off": "Giữ nguyên phê duyệt",
+    "approve_step": "Phê duyệt: {name}",
+    "corrections": {
+      "title": "Chỉnh sửa cho phiên bản {number}",
+      "description": "Mọi phê duyệt sẽ tạm dừng cho đến khi có phiên bản mới.",
+      "label": "Mô tả các thay đổi cần thiết",
+      "placeholder": "Ví dụ: đổi nội dung văn bản hoặc sửa khuôn bế…",
+      "comment_required": "Cần có bình luận.",
+      "open_remarks": "Các ghi chú đang mở trên phiên bản này được tính là lý do: {count}. Bình luận không bắt buộc.",
+      "submit": "Yêu cầu chỉnh sửa"
+    },
+    "choose": {
+      "title": "Chọn phê duyệt",
+      "none": "Hiện không có bước nào để bạn phê duyệt."
+    },
+    "editor": {
+      "title": "Quy trình phê duyệt",
+      "description": "Đặt người phụ trách, hạn chót và điều kiện mở khóa. Các bước có cùng điều kiện có thể được phê duyệt song song. Mỗi bước đều cần thiết để hoàn tất phê duyệt.",
+      "restart_all": "Phiên bản mới sẽ bắt đầu lại mọi phê duyệt",
+      "restart_all_hint": "Tắt tùy chọn này ở một bước để giữ lại phê duyệt đã hoàn thành trước đó.",
+      "step_number": "Bước {number}",
+      "move_up": "Chuyển bước {number} lên",
+      "move_down": "Chuyển bước {number} xuống",
+      "remove_step": "Xóa bước {number}",
+      "remove_blocked": "Trước tiên hãy xóa các phụ thuộc vào bước này khỏi: {steps}.",
+      "unnamed_step": "Bước chưa đặt tên",
+      "name": "Tên bước",
+      "name_placeholder": "Ví dụ: Nội dung, Thương hiệu, Tiền in ấn",
+      "approver": "Người phê duyệt",
+      "approver_placeholder": "Chọn một người",
+      "no_due_date": "Không có hạn chót",
+      "unlock": "Mở khóa",
+      "unlock_sequential": "Sau tất cả các bước trước",
+      "unlock_custom": "Sau các bước đã chọn / song song",
+      "unlock_always": "Luôn khả dụng",
+      "prerequisites": "Các phê duyệt cần có cho bước {number}",
+      "prerequisites_hint": "Chọn mọi điều kiện. Nếu không chọn điều kiện nào, bước sẽ khả dụng ngay từ đầu.",
+      "no_other_steps": "Hãy thêm các bước khác để đặt điều kiện.",
+      "restart_step": "Bắt đầu lại sau phiên bản mới",
+      "restart_step_aria": "Bước {number} bắt đầu lại sau phiên bản mới",
+      "add_step": "Thêm bước",
+      "notice": "Thay đổi thứ tự, tên, người phê duyệt hoặc điều kiện mở khóa sẽ đặt lại các phê duyệt của phiên bản hiện tại. Thay đổi hạn chót hoặc công tắc bắt đầu lại sẽ giữ nguyên các quyết định.",
+      "reset_notice": "Thay đổi này sẽ đặt lại các phê duyệt đã có trên phiên bản {number}.",
+      "reset_title": "Đặt lại các phê duyệt của phiên bản {number}?",
+      "reset_description": "Các quyết định đã có trên phiên bản này sẽ bị xóa và quá trình phê duyệt bắt đầu lại. Các phiên bản cũ hơn không bị thay đổi.",
+      "back": "Quay lại",
+      "save_and_reset": "Lưu và đặt lại phê duyệt",
+      "issues": {
+        "empty_workflow": "Quy trình cần ít nhất một bước.",
+        "name_required": "Hãy đặt tên cho bước.",
+        "approver_required": "Hãy chọn người phê duyệt bước này.",
+        "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
+        "missing_dependency": "Bước đang chờ một bước không tồn tại.",
+        "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước."
+      },
+      "suggestions_title": "Gợi ý (RACI):",
+      "suggestion_aria": "Chọn {name} làm người phê duyệt"
+    },
+    "history": {
+      "load_error": "Không thể tải lịch sử.",
+      "empty": "Chưa có gì xảy ra.",
+      "created": "{actor} đã tạo bản nghiệm thu.",
+      "version_added": "{actor} đã thêm phiên bản {number} để phê duyệt (giữ lại {kept} trên {steps} phê duyệt).",
+      "step_approved": "{actor} đã phê duyệt {step} trên phiên bản {number}.",
+      "approved": "Phiên bản {number} đã được duyệt.",
+      "corrections_requested": "{actor} đã yêu cầu chỉnh sửa phiên bản {number}.",
+      "workflow_changed": "{actor} đã thay đổi quy trình.",
+      "approvals_reset": "Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "escalated": "Bước {step}: đã quá hạn, đã báo cấp trên.",
+      "version_withdrawn": "{actor} đã rút lại phiên bản {number}.",
+      "corrections_answered": "{actor} đã phản hồi các chỉnh sửa của phiên bản trước ({count} phản hồi), xem phiên bản {number}.",
+      "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}."
+    },
+    "toasts": {
+      "approved": "Đã duyệt.",
+      "approve_failed": "Không thể phê duyệt bước này.",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa.",
+      "corrections_failed": "Không thể yêu cầu chỉnh sửa.",
+      "version_added": "Đã thêm phiên bản để phê duyệt.",
+      "version_failed": "Tệp đã được tải lên nhưng không thể gửi để phê duyệt.",
+      "workflow_saved": "Đã lưu quy trình.",
+      "workflow_saved_reset": "Đã lưu quy trình. Các phê duyệt của phiên bản {number} đã được đặt lại.",
+      "workflow_failed": "Không thể lưu quy trình.",
+      "withdrawn": "Đã rút lại phiên bản.",
+      "withdraw_failed": "Không thể rút lại phiên bản.",
+      "answers_saved": "Đã gửi phản hồi.",
+      "answers_failed": "Không thể gửi phản hồi.",
+      "delegated": "Đã ủy quyền bước.",
+      "delegate_failed": "Không thể ủy quyền bước này."
+    },
+    "bar": {
+      "progress": "v{version} · đã duyệt {approved}/{total}",
+      "corrections_requested": "đã yêu cầu chỉnh sửa"
+    },
+    "errors": {
+      "not_an_approval": "Mục công việc này không phải là bản nghiệm thu.",
+      "forbidden": "Bạn không có quyền xem mục công việc này.",
+      "not_found": "Không tìm thấy.",
+      "not_allowed": "Chỉ chủ sở hữu của bản nghiệm thu hoặc quản trị viên dự án mới có thể thực hiện việc này.",
+      "not_approver": "Chỉ người được giao cho một bước mới có thể phê duyệt bước đó.",
+      "step_not_available": "Bước này chưa thể được phê duyệt.",
+      "review_blocked": "Đã có yêu cầu chỉnh sửa. Trước tiên hãy thêm phiên bản đã chỉnh sửa.",
+      "not_latest_version": "Chỉ có thể phê duyệt trên phiên bản mới nhất.",
+      "no_version": "Trước tiên hãy thêm một phiên bản của tệp.",
+      "comment_required": "Hãy mô tả các chỉnh sửa, hoặc thêm ghi chú vào phiên bản trước.",
+      "comment_too_long": "Bình luận quá dài.",
+      "empty_workflow": "Quy trình cần ít nhất một bước.",
+      "duplicate_step": "Các bước phải khác nhau.",
+      "invalid_unlock_mode": "Quy tắc mở khóa không hợp lệ.",
+      "missing_dependency": "Một điều kiện mở khóa trỏ tới bước đã bị xóa.",
+      "self_dependency": "Một bước không thể chờ chính phê duyệt của nó.",
+      "cycle": "Các điều kiện mở khóa tạo thành vòng lặp. Hãy đổi điều kiện hoặc thứ tự các bước.",
+      "invalid_approver": "Người phê duyệt phải là thành viên đang hoạt động của dự án.",
+      "approver_required": "Mỗi bước cần có người phê duyệt.",
+      "name_required": "Mỗi bước cần có tên.",
+      "name_too_long": "Tên của một bước quá dài.",
+      "too_many_steps": "Một quy trình có tối đa 50 bước.",
+      "invalid_due_date": "Một hạn chót không hợp lệ.",
+      "other_work_item": "Tệp thuộc về mục công việc khác.",
+      "other_document": "Mọi phiên bản của một bản nghiệm thu phải là phiên bản của cùng một tệp.",
+      "state_group_missing": "Dự án không có trạng thái nào trong nhóm mà bản nghiệm thu cần. Hãy thêm một trạng thái trong phần cài đặt dự án.",
+      "invalid_type": "Không thể tải lên loại tệp này.",
+      "invalid_size": "Tệp trống hoặc kích thước không hợp lệ.",
+      "file_too_large": "Tệp lớn hơn mức cho phép.",
+      "type_changed": "Phiên bản mới phải cùng loại tệp với phiên bản đầu tiên.",
+      "changed_externally": "Tệp đã bị thay đổi trên SharePoint sau phiên bản cuối cùng.",
+      "name_taken": "Đã có tệp trùng tên trong thư viện.",
+      "upload_incomplete": "Tệp chưa đến được kho lưu trữ đầy đủ. Hãy thử lại.",
+      "size_mismatch": "Tệp đã lưu không có kích thước như đã thông báo. Hãy thử lại.",
+      "upload_expired": "Quá trình tải lên mất quá nhiều thời gian. Hãy thử lại.",
+      "not_configured": "Kho tài liệu không khả dụng.",
+      "throttled": "Kho lưu trữ đang bận. Hãy thử lại sau giây lát.",
+      "upload_unsupported": "Kho lưu trữ này không nhận tải lên từ trình duyệt.",
+      "upload_failed": "Không thể gửi tệp đến kho lưu trữ.",
+      "version_decided": "Đã có người quyết định về phiên bản này nên không thể rút lại.",
+      "request_not_current": "Phản hồi được gửi ở phiên bản tiếp theo sau phiên bản đã chỉnh sửa.",
+      "explanation_required": "Hãy giải thích vì sao mục này được giữ nguyên.",
+      "answer_too_long": "Phản hồi quá dài.",
+      "delegate_not_allowed": "Chỉ người phê duyệt của bước này, chủ sở hữu việc nghiệm thu hoặc quản trị viên dự án mới có thể ủy quyền bước.",
+      "no_department": "Người phê duyệt không thuộc phòng ban nào, nên chỉ quản trị viên dự án mới có thể ủy quyền bước này.",
+      "other_department": "Một bước chỉ có thể được ủy quyền cho người cùng phòng ban với người phê duyệt của nó.",
+      "step_decided": "Bước này đã có quyết định nên không thể ủy quyền nữa.",
+      "same_approver": "Người này đã phê duyệt bước này."
+    },
+    "withdraw": {
+      "action": "Rút lại",
+      "title": "Rút lại phiên bản {number}?",
+      "description": "Phiên bản vẫn nằm trong lịch sử với trạng thái đã rút lại và quy trình phê duyệt quay về phiên bản trước đó. Những người phê duyệt đã được yêu cầu sẽ được thông báo.",
+      "confirm": "Rút lại phiên bản"
+    },
+    "reasons": {
+      "title": "Chỉnh sửa cho phiên bản {number}",
+      "reason": "Lý do",
+      "remark": "Nhận xét, trang {page}",
+      "fixed": "Đã sửa",
+      "explained": "Đã giải thích",
+      "waiting": "Chưa có phản hồi",
+      "answer": "Phản hồi các chỉnh sửa",
+      "dialog_title": "Phản hồi các chỉnh sửa",
+      "dialog_description": "Với mỗi mục, hãy cho biết đã sửa trong phiên bản này hoặc giải thích vì sao giữ nguyên. Người phê duyệt sẽ thấy phản hồi của bạn bên cạnh phiên bản.",
+      "text_placeholder": "Ghi chú ngắn",
+      "save": "Gửi phản hồi"
+    },
+    "delegate": {
+      "action": "Ủy quyền",
+      "action_aria": "Ủy quyền bước {name}",
+      "title": "Ủy quyền bước",
+      "description": "Chuyển {step} cho một người cùng phòng ban với {approver}. Quyết định đã đưa ra vẫn thuộc về người đã đưa ra.",
+      "label": "Người phê duyệt mới",
+      "placeholder": "Chọn một người",
+      "none": "Không có ai để chuyển bước này. Một bước có thể chuyển cho người trong phòng ban của người phê duyệt; quản trị viên dự án có thể chọn bất kỳ ai trong dự án.",
+      "submit": "Ủy quyền"
+    }
+  },
+  "document_upload": {
+    "failed": "Không thể tải tệp lên.",
+    "uploading": "Đang tải lên… {percent}%",
+    "checking": "Đang kiểm tra tệp… {percent}%",
+    "finishing": "Đang hoàn tất…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Đang chờ tôi phê duyệt",
+      "owned": "Của tôi",
+      "all": "Tất cả"
+    },
+    "views": {
+      "label": "Chế độ xem",
+      "cards": "Thẻ",
+      "board": "Bảng",
+      "list": "Danh sách"
+    },
+    "stages": {
+      "preparation": "Chuẩn bị",
+      "in_approval": "Đang phê duyệt",
+      "corrections_requested": "Đã yêu cầu chỉnh sửa",
+      "approved": "Đã duyệt"
+    },
+    "table": {
+      "name": "Mục công việc",
+      "stage": "Giai đoạn",
+      "version": "Phiên bản",
+      "steps": "Các bước",
+      "due_date": "Hạn chót",
+      "owner": "Chủ sở hữu"
+    },
+    "csv": {
+      "key": "Khóa",
+      "name": "Tên",
+      "stage": "Giai đoạn",
+      "version": "Phiên bản",
+      "steps": "Số bước đã duyệt",
+      "due_date": "Hạn chót",
+      "owner": "Chủ sở hữu",
+      "approvers_now": "Đang chờ"
+    },
+    "search_label": "Tìm kiếm nghiệm thu",
+    "search_placeholder": "Tìm theo tên hoặc khóa",
+    "refresh": "Làm mới",
+    "load_error": "Không thể tải các hồ sơ nghiệm thu.",
+    "load_more": "Tải thêm",
+    "shown": "Hiển thị {shown} trên {total}",
+    "board_partial": "Bảng hiển thị các hồ sơ nghiệm thu đã tải đến hiện tại. Tải thêm để xem phần còn lại.",
+    "card": {
+      "version": "Phiên bản {number}",
+      "no_version": "Chưa có phiên bản",
+      "steps": "Đã duyệt {approved} / {total} bước",
+      "waiting_for_you": "Đang chờ bạn",
+      "no_owner": "Không có chủ sở hữu",
+      "no_due_date": "Không có hạn chót"
+    },
+    "filters": {
+      "button": "Bộ lọc",
+      "button_active": "Bộ lọc ({count})",
+      "clear": "Xóa bộ lọc",
+      "stage": "Giai đoạn",
+      "all_stages": "Tất cả giai đoạn",
+      "project": "Dự án",
+      "all_projects": "Tất cả dự án",
+      "owner": "Chủ sở hữu",
+      "approver": "Người phê duyệt",
+      "anyone": "Bất kỳ ai",
+      "due_from": "Hạn chót từ",
+      "due_to": "Hạn chót đến",
+      "overdue": "Chỉ quá hạn",
+      "sort": "Sắp xếp theo",
+      "order": {
+        "due": "Hạn chót",
+        "-updated": "Mới cập nhật",
+        "name": "Tên"
+      }
+    },
+    "empty": {
+      "title_waiting": "Không có gì đang chờ bạn phê duyệt",
+      "description_waiting": "Các hồ sơ nghiệm thu cần bạn quyết định sẽ xuất hiện tại đây.",
+      "title_owned": "Bạn không sở hữu hồ sơ nghiệm thu nào",
+      "description_owned": "Hồ sơ nghiệm thu của các mục công việc bạn sở hữu sẽ xuất hiện tại đây.",
+      "title_all": "Chưa có hồ sơ nghiệm thu",
+      "description_all": "Hồ sơ nghiệm thu sẽ xuất hiện tại đây khi một tệp được gửi nghiệm thu trong một mục công việc.",
+      "filtered_title": "Không có hồ sơ nghiệm thu phù hợp",
+      "filtered_description": "Thay đổi hoặc xóa bộ lọc để xem thêm."
+    },
+    "export": {
+      "button": "Xuất CSV",
+      "title": "Xuất chưa đầy đủ",
+      "capped": "Tệp chỉ chứa {limit} hồ sơ nghiệm thu đầu tiên.",
+      "failed": "Xuất thất bại. Hãy thử lại."
+    },
+    "detail": {
+      "title": "Nghiệm thu",
+      "back": "Quay lại nghiệm thu",
+      "viewer": "Trình xem tệp",
+      "no_version": "Hồ sơ nghiệm thu này chưa có phiên bản.",
+      "unavailable_title": "Hồ sơ nghiệm thu không khả dụng",
+      "unavailable_description": "Không thể tải hồ sơ nghiệm thu."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Trang mới",
+    "new_subpage": "Trang con mới",
+    "workspace_pages": "Trang của không gian làm việc",
+    "project_pages": "Trang của dự án",
+    "share_with_workspace": "Chia sẻ với không gian làm việc",
+    "archived": "Trang đã lưu trữ",
+    "expand": "Mở rộng {name}",
+    "collapse": "Thu gọn {name}",
+    "move": "Di chuyển",
+    "move_description": "Chọn trang mà nó sẽ nằm dưới.",
+    "move_to_top": "Cấp cao nhất",
+    "empty_title": "Chưa có trang nào",
+    "empty_description": "Trang của không gian làm việc thuộc về toàn bộ không gian, không thuộc một dự án. Hãy tạo trang đầu tiên.",
+    "home_description": "Chọn một trang ở thanh bên hoặc tạo trang mới.",
+    "projects_empty": "Không có trang dự án nào bạn có thể mở.",
+    "more_pages": "Dự án này còn nhiều trang khác: hãy mở dự án để xem tất cả.",
+    "archived_empty": "Không có trang đã lưu trữ.",
+    "create_failed": "Không thể tạo trang.",
+    "move_failed": "Không thể di chuyển trang. Trang không thể nằm dưới chính nó hoặc các trang con của nó, và độ sâu lồng nhau có giới hạn.",
+    "moved": "Đã di chuyển trang."
+  },
+  "sharepoint_attachments": {
+    "upload": "Tải lên SharePoint",
+    "link": "Liên kết tệp SharePoint",
+    "link_title": "Liên kết một tệp từ SharePoint",
+    "link_description": "Chọn một tệp từ thư viện \"{library}\" hoặc dán địa chỉ của tệp. Tệp không được sao chép, vẫn nằm trong SharePoint.",
+    "browse_tab": "Duyệt",
+    "url_tab": "Dán địa chỉ",
+    "folder": "thư mục",
+    "not_linkable": "không thể đính kèm",
+    "link_action": "Liên kết",
+    "loading": "Đang tải…",
+    "empty_folder": "Thư mục này trống.",
+    "load_error": "Không thể đọc thư mục.",
+    "link_error": "Không thể liên kết tệp.",
+    "url_label": "Địa chỉ của tệp trong SharePoint",
+    "url_hint": "Sao chép địa chỉ từ trình duyệt khi tệp đang mở trong SharePoint. Liên kết chia sẻ không hoạt động.",
+    "url_invalid": "Đây không giống địa chỉ SharePoint.",
+    "uploaded_title": "Đã tải tệp lên",
+    "uploaded_message": "Tệp nằm trong SharePoint và được đính kèm vào mục công việc này.",
+    "linked_title": "Đã liên kết tệp",
+    "linked_message": "Tệp SharePoint được đính kèm vào mục công việc này. Tệp không được sao chép.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Tệp này được lưu trong SharePoint.",
+    "checksum_mismatch": "Tệp đã lưu không còn khớp với tệp đã tải lên.",
+    "open_in_sharepoint": "Mở trong SharePoint",
+    "take_over_changes": "Lấy các thay đổi từ SharePoint",
+    "updated_title": "Đã cập nhật tệp đính kèm",
+    "updated_message": "Tệp đính kèm hiện hiển thị tệp mới nhất (phiên bản {number}).",
+    "no_changes_title": "Không có thay đổi",
+    "no_changes_message": "Tệp không thay đổi kể từ phiên bản đang hiển thị.",
+    "update_error": "Không thể lấy các thay đổi.",
+    "errors": {
+      "sharepoint_unavailable": "Không thể đính kèm tệp SharePoint trong dự án này. SharePoint chưa được thiết lập, hoặc dự án không có thư viện SharePoint.",
+      "invalid_path": "Không thể liên kết tệp SharePoint từ đường dẫn này.",
+      "invalid_url": "Dán địa chỉ của tệp như SharePoint hiển thị trong trình duyệt.",
+      "outside_library": "Địa chỉ này không thuộc thư viện SharePoint của dự án này.",
+      "url_unavailable": "Thư viện này không có địa chỉ nên không thể tìm tệp theo địa chỉ. Hãy chọn tệp từ danh sách.",
+      "sharing_link": "Đây là liên kết chia sẻ. Hãy mở tệp trong SharePoint và sao chép địa chỉ từ trình duyệt, hoặc chọn tệp từ danh sách.",
+      "not_a_file": "Đây là thư mục, không phải tệp.",
+      "file_missing": "SharePoint không còn tệp này.",
+      "already_attached": "Tệp này đã được đính kèm vào mục công việc này.",
+      "checksum_mismatch": "Tệp đã lưu của phiên bản này không khớp với tệp đã tải lên.",
+      "document_missing": "Tài liệu của tệp đính kèm này không còn tồn tại."
     }
   }
 }

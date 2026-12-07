@@ -100,7 +100,7 @@ export const ProjectIssuesMobileHeader = observer(function ProjectIssuesMobileHe
 
         <button
           onClick={() => setAnalyticsModal(true)}
-          className="flex flex-grow justify-center border-l border-subtle text-13 text-secondary"
+          className="flex flex-grow items-center justify-center border-l border-subtle text-13 text-secondary"
         >
           {t("common.analytics")}
         </button>

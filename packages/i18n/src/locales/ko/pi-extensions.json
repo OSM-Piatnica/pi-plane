@@ -5,11 +5,62 @@
     }
   },
   "app_rail": {
+    "preferences": {
+      "default_app": "기본 앱",
+      "default_app_description": "이 워크스페이스에 들어올 때 열리는 앱입니다.",
+      "heading": "앱",
+      "last_used_app": "마지막으로 사용한 앱",
+      "workspace_default": "워크스페이스 기본값: {app}"
+    },
     "switch_to": {
-      "projects": "프로젝트로 전환"
+      "projects": "프로젝트로 전환",
+      "initiatives": "이니셔티브로 전환",
+      "lite": "내 작업으로 전환",
+      "wiki": "Wiki로 전환",
+      "approvals": "승인으로 전환"
+    },
+    "apps": {
+      "initiatives": "이니셔티브",
+      "lite": "내 작업",
+      "wiki": "Wiki",
+      "approvals": "승인"
+    },
+    "open_projects": "프로젝트 열기",
+    "hint": {
+      "title": "앱은 왼쪽에 있습니다",
+      "description": "왼쪽 막대에서 이 워크스페이스의 앱({apps})을 전환할 수 있습니다. G를 누른 다음 숫자를 누르면 해당 앱으로 이동합니다.",
+      "dismiss": "확인"
     }
   },
   "approve": "승인",
+  "baseline": {
+    "active": "활성",
+    "bar_tooltip": "{name}: {start} ~ {end}",
+    "compare": "이 기준선과 비교",
+    "delete_confirm": "기준선 \"{name}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+    "delete_error": "기준선을 삭제하지 못했습니다.",
+    "delete_title": "기준선 삭제",
+    "deleted": "기준선을 삭제했습니다.",
+    "end_variance_tooltip": "계획 종료: {variance}.",
+    "label": "기준선",
+    "limit_reached": "프로젝트는 기준선을 최대 {count}개까지 보관합니다. 먼저 하나를 삭제하세요.",
+    "load_error": "기준선을 불러오지 못했습니다.",
+    "none": "저장된 기준선이 아직 없습니다",
+    "on_plan": "계획대로",
+    "rename": "이름 바꾸기",
+    "rename_title": "기준선 이름 바꾸기",
+    "save": "기준선 저장",
+    "save_description": "프로젝트 작업 항목의 현재 날짜를 새 기준선으로 저장하고 활성화합니다.",
+    "save_error": "기준선을 저장하지 못했습니다.",
+    "saved": "기준선을 저장했습니다.",
+    "saved_baselines": "저장된 기준선",
+    "saved_deadline": "{name}의 마감일: {date}",
+    "set_active": "활성으로 설정",
+    "show": "기준선 표시",
+    "tooltip": "저장된 계획을 각 막대 아래에 회색 자취로 표시하고 근무일 기준 차이를 보여 줍니다.",
+    "update_error": "기준선을 변경하지 못했습니다.",
+    "variance_days": "{days}일"
+  },
   "duration": "기간",
   "duration_days": "{count, plural, other {#일}}",
   "epic": {
@@ -74,6 +125,13 @@
       "reschedule": {
         "confirm": "옮기기",
         "content": "이 변경은 종속 관계를 깨뜨립니다. 모든 종속 관계가 유지되도록 다음 작업 항목을 기간은 그대로 두고 뒤로 옮길 수 있습니다:",
+        "deadline_overrun": "{issue}은(는) 마감일을 {count, plural, one {근무일 기준 #일} other {근무일 기준 #일}} 초과합니다.",
+        "deadline_overrun_more": "{issue}은(는) 이미 마감일을 {previous, plural, one {근무일 기준 #일} other {근무일 기준 #일}} 초과했으며, {count, plural, one {근무일 기준 #일} other {근무일 기준 #일}} 초과하게 됩니다.",
+        "save": "저장",
+        "sub_items_content": "이 작업 항목에는 하위 작업 항목이 있습니다. 기간을 유지한 채 같은 근무일 수만큼 함께 옮길 수 있습니다.",
+        "sub_items_dependents": "이들에 종속된 작업 항목도 함께 옮겨집니다:",
+        "sub_items_title": "하위 작업 항목도 함께 옮기시겠습니까?",
+        "sub_items_toggle": "{count, plural, one {하위 작업 항목 #개도 함께 옮기기} other {하위 작업 항목 #개도 함께 옮기기}}",
         "title": "종속된 작업 항목도 함께 옮기시겠습니까?"
       },
       "duplicate_cancel": {
@@ -168,6 +226,10 @@
         "assignee_edit": {
           "description": "작업 항목에 담당자가 있으면 필드, 상태, 날짜, 하위 항목, 관계, 링크, 첨부 파일, 사이클과 모듈, 삭제와 보관은 해당 담당자, 프로젝트 리더, 프로젝트 관리자만 변경할 수 있습니다. 댓글은 누구나 계속 남길 수 있습니다. 담당자가 없는 작업 항목은 모든 멤버에게 열려 있습니다.",
           "title": "작업 항목은 담당자, 프로젝트 리더, 관리자만 변경할 수 있습니다"
+        },
+        "reschedule_offer": {
+          "description": "날짜 변경이 종속 관계를 깨뜨리는 경우 변경을 거부하는 대신 종속된 작업 항목을 뒤로 옮기도록 제안합니다. 끄면 이러한 변경은 거부됩니다. 옮긴 상위 항목의 하위 작업 항목도 함께 옮기도록 제안합니다. 끄면 하위 작업 항목은 그대로 유지됩니다.",
+          "title": "종속된 작업 항목 이동 제안"
         }
       },
       "save_error": "워크플로우 구성을 저장할 수 없습니다.",
@@ -196,6 +258,36 @@
           "title": "중복"
         }
       }
+    },
+    "documents": {
+      "heading": "문서",
+      "description": "이 프로젝트의 새 문서가 보관되는 위치(워크스페이스 기본값, 다른 라이브러리 또는 Pi-Plane 저장소)와 폴더입니다.",
+      "not_configured": "이 인스턴스에 SharePoint가 설정되지 않아 이 프로젝트의 문서는 Pi-Plane 저장소에 보관됩니다. 인스턴스 관리자가 God Mode의 인테그레이션 → SharePoint에서 설정합니다.",
+      "native_name": "Pi-Plane 저장소",
+      "store": {
+        "label": "새 문서 저장 위치",
+        "workspace": "워크스페이스 기본값({name})",
+        "sharepoint": "워크스페이스의 라이브러리",
+        "native": "Pi-Plane 저장소"
+      },
+      "no_libraries": "워크스페이스에 아직 문서 라이브러리가 없습니다. 워크스페이스 관리자가 워크스페이스 설정의 문서 라이브러리에서 추가합니다.",
+      "library": "라이브러리",
+      "folder": "프로젝트 폴더",
+      "folder_hint": "라이브러리의 루트 폴더 안입니다. 비워 두면 {identifier}이(가) 사용됩니다. 새 문서는 {path}에 저장되고, 작업 항목의 문서는 그 안의 작업 항목 이름으로 된 폴더에 저장됩니다.",
+      "existing_stay": "이미 저장된 문서는 이동되지 않습니다.",
+      "saved": "저장했습니다.",
+      "current": {
+        "label": "새 문서 저장 위치",
+        "sharepoint": "SharePoint, 라이브러리 {library}, 폴더 {folder}",
+        "native": {
+          "chosen": "Pi-Plane 저장소(이 프로젝트에서 선택함).",
+          "no_library": "Pi-Plane 저장소: 워크스페이스에 기본 문서 라이브러리가 없습니다.",
+          "sharepoint_off": "Pi-Plane 저장소: 이 인스턴스에 SharePoint가 설정되지 않았습니다."
+        }
+      },
+      "open_folder": "SharePoint에서 폴더 열기",
+      "open_root_folder": "SharePoint에서 라이브러리 폴더 열기",
+      "folder_not_yet": "프로젝트 폴더는 첫 문서와 함께 생성됩니다."
     }
   },
   "project_templates": {
@@ -212,6 +304,22 @@
     }
   },
   "reject": "거부",
+  "schedule_analysis": {
+    "critical_bar": "크리티컬 패스에 있습니다: 지연되면 프로젝트 종료일이 밀립니다",
+    "critical_path": "크리티컬 패스",
+    "critical_path_tooltip": "지연되면 프로젝트 종료일이 밀리는 작업 항목을 강조 표시합니다.",
+    "cycles": "일부 작업 항목이 서로 순환하여 의존합니다. 해당 관계는 분석에서 제외되었습니다.",
+    "filter_ignored": "크리티컬 패스 필터는 적용되지 않았습니다. 날짜가 있는 작업 항목이 너무 많아 크리티컬 패스를 구할 수 없습니다.",
+    "float": "여유 기간",
+    "float_critical": "없음(크리티컬 패스)",
+    "float_days": "{count, plural, one {근무일 기준 #일} other {근무일 기준 #일}}",
+    "float_help": "프로젝트 종료일을 밀지 않고 이 작업 항목이 지연될 수 있는 근무일 수입니다",
+    "inverted": "일부 작업 항목은 시작 전에 종료됩니다. 해당 항목은 분석에서 제외되었습니다.",
+    "load_error": "크리티컬 패스를 불러올 수 없습니다.",
+    "needed_by": "필요 기한",
+    "needed_by_help": "이 작업 항목에 의존하는 작업 항목이 마감일을 지킬 수 있는 가장 늦은 완료일입니다",
+    "truncated": "날짜가 있는 작업 항목 중 처음 항목만 분석했습니다(한도: {count}). 아무것도 강조 표시되지 않습니다."
+  },
   "settings_empty_state": {
     "imports": {
       "description": "지금은 가져오기 기록이 없습니다. 파일을 프로젝트로 가져오면 모든 기록이 여기에 표시됩니다.",
@@ -226,11 +334,70 @@
   },
   "work_item_types": {
     "loading": "유형 로딩 중…",
+    "milestone_after_due": "마감일 이후",
     "property_values_save_failed": "작업 항목이 생성되었지만 추가 속성을 저장할 수 없습니다. 작업 항목 세부 정보에서 입력하세요.",
-    "select_placeholder": "유형"
+    "select_placeholder": "유형",
+    "system_managed": {
+      "change_refused": "이 작업 항목 유형은 시스템에서 관리합니다. 작업 항목을 이 유형으로 전환하거나 이 유형에서 다른 유형으로 전환할 수 없습니다.",
+      "tooltip": "이 유형은 시스템에서 설정합니다. 변경할 수 없습니다.",
+      "state_refused": "승인이 이 작업 항목의 상태를 변경합니다. 수동으로 변경할 수 없습니다.",
+      "review_refused": "검토 작업 항목은 승인의 단계로 만들어집니다. 수동으로 생성할 수 없습니다."
+    }
+  },
+  "workspace_features": {
+    "description": "이 워크스페이스의 모든 사용자를 대상으로 Pi-Plane의 일부 기능을 켜거나 끕니다.",
+    "items": {
+      "initiatives": {
+        "title": "이니셔티브",
+        "description": "프로젝트 전반의 목표와 이니셔티브를 진행 상황 및 상태 업데이트와 함께 관리합니다."
+      },
+      "raci": {
+        "description": "부서가 작업 항목에서 역할(실행 책임, 승인, 협의, 통보)을 받습니다. 각 프로젝트가 기능 설정에서 켭니다.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "내 작업",
+        "description": "각자의 작업 항목을 보여 주는 간단한 앱입니다. 지금 할 일, 기다리는 일, 기한이 지난 일을 보여 줍니다."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "워크스페이스에 속한 페이지를 중첩 구조로 관리하고, 참여 중인 프로젝트의 페이지와 함께 보여 줍니다."
+      },
+      "approvals": {
+        "title": "승인",
+        "description": "모든 승인을 한곳에서 확인하는 앱입니다. 카드, 목록, 단계별 보드, 파일을 검토하는 전체 화면 페이지를 제공합니다."
+      }
+    }
   },
   "workspace_settings": {
     "settings": {
+      "departments": {
+        "activate": "사용",
+        "add": "부서 추가",
+        "code": "코드",
+        "code_hint": "짧은 약칭입니다(예: RM).",
+        "color": "색상",
+        "created": "부서를 추가했습니다.",
+        "deactivate": "사용 중지",
+        "delete_content": "이 부서의 사람들은 워크스페이스에 그대로 남으며 부서가 없는 상태가 됩니다. 부서에 할당된 작업 항목은 해당 할당이 해제됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "deleted": "부서를 삭제했습니다.",
+        "department": "부서",
+        "description": "조직의 부서입니다. 각 사람은 워크스페이스에서 하나의 부서에 속합니다. 부서는 그룹이기도 하므로 멤버가 있으며 작업 항목을 부서에 할당할 수 있습니다.",
+        "edit": "부서 편집",
+        "empty": "아직 부서가 없습니다.",
+        "import": "목록 가져오기",
+        "import_done": "추가된 부서: {count}.",
+        "import_hint": "한 줄에 부서 하나씩 코드;이름 형식으로 붙여 넣으십시오. 이미 있는 부서는 제외됩니다.",
+        "import_invalid_lines": "사용할 수 없는 줄: {lines}",
+        "import_summary": "추가 예정: {create}. 이미 있음: {existing}.",
+        "import_title": "부서 가져오기",
+        "inactive": "사용 중지됨",
+        "move_down": "아래로 이동",
+        "move_up": "위로 이동",
+        "no_color": "색상 없음",
+        "title": "부서",
+        "updated": "부서를 저장했습니다."
+      },
       "exports": {
         "all_projects": "모든 프로젝트",
         "history": {
@@ -286,6 +453,7 @@
             "labels": "레이블",
             "modules": "모듈",
             "parents": "상위 작업 항목",
+            "raci": "RACI 역할",
             "relations": "작업 항목 간 관계",
             "select_all": "모두 선택",
             "subscribers": "구독자"
@@ -438,6 +606,7 @@
             },
             "optional_badge": "선택",
             "properties_empty": "이 유형에 대한 커스텀 프로퍼티가 없습니다.",
+            "system_type_name": "시스템에서 관리하는 유형의 이름입니다. 이 항목은 템플릿에 저장되지 않습니다.",
             "task": {
               "description": "일상적인 작업을 위한 표준 작업 항목 유형입니다.",
               "title": "작업"
@@ -569,12 +738,34 @@
       },
       "work_item_types": {
         "add_type": "유형 추가",
+        "catalogue": {
+          "add_selected": "선택 항목 추가",
+          "button": "카탈로그에서 추가",
+          "in_workspace": "이미 워크스페이스에 있음",
+          "intro": "아이콘, 설명 템플릿, 추천 속성이 포함된 기성 유형입니다. 워크스페이스에 이미 있는 유형은 다시 추가되지 않으며, 마일스톤 유형은 워크스페이스당 하나입니다.",
+          "no_properties": "추천 속성 없음",
+          "properties": "속성: {properties}",
+          "title": "카탈로그에서 추가",
+          "toasts": {
+            "add_failed": {
+              "message": "다시 시도해 주세요.",
+              "title": "유형을 추가할 수 없습니다"
+            },
+            "added": {
+              "message": "선택한 유형이 워크스페이스에 추가되었습니다.",
+              "title": "유형 추가됨"
+            }
+          }
+        },
         "delete_confirm": "이 작업 항목 유형을 제거하시겠습니까? 기존 작업 항목은 데이터를 유지합니다.",
         "description": "고유한 정체성, 커스텀 프로퍼티, 프로젝트 범위를 가진 작업 항목 유형을 정의하세요. 기존 항목에 영향을 주지 않고 유형을 켜거나 끌 수 있습니다.",
         "edit_type": "유형 편집",
         "epic_badge": "에픽",
         "form": {
           "description_label": "설명",
+          "description_template_hint": "설명이 비어 있는 동안 이 유형의 새 작업 항목 설명에 삽입됩니다.",
+          "description_template_label": "설명 템플릿",
+          "description_template_placeholder": "이 유형의 모든 작업 항목이 시작하는 제목과 목록",
           "is_active": "활성",
           "is_epic": "에픽 유형",
           "modal_intro": "유형의 이름을 지정하고 아이콘을 선택한 다음, 이 작업 종류에 필요한 프로퍼티만 연결하세요. 사용할 수 있어야 하는 프로젝트에 할당하세요.",
@@ -603,6 +794,12 @@
             }
           }
         },
+        "kinds": {
+          "approval": "승인",
+          "milestone": "마일스톤",
+          "review": "검토"
+        },
+        "system_type_hint": "시스템에서 이 유형을 사용합니다. 이름, 아이콘, 설명, 속성은 변경할 수 있지만 여기에서 삭제하거나 비활성화하거나 프로젝트에 할당할 수는 없습니다.",
         "table": {
           "name": "유형",
           "no_projects": "할당되지 않음",
@@ -629,7 +826,932 @@
             "title": "유형 저장됨"
           }
         }
+      },
+      "document_libraries": {
+        "title": "문서 라이브러리",
+        "description": "이 워크스페이스의 문서가 보관되는 위치입니다. SharePoint 문서 라이브러리 또는 Pi-Plane 저장소를 사용할 수 있습니다. 프로젝트에서 다른 위치를 선택하지 않으면 새 문서는 기본 위치에 저장됩니다.",
+        "add": "라이브러리 추가",
+        "added": "라이브러리를 추가했습니다.",
+        "edit": "라이브러리 편집",
+        "updated": "라이브러리를 업데이트했습니다.",
+        "remove": "제거",
+        "removing": "제거 중",
+        "removed": "라이브러리를 제거했습니다.",
+        "remove_title": "{name}을(를) 제거하시겠습니까?",
+        "remove_content": "이 라이브러리에 이미 있는 문서는 그대로 남아 있으며 계속 열 수 있습니다. 이 라이브러리를 선택한 프로젝트는 워크스페이스 기본값으로 돌아갑니다. SharePoint에서는 아무것도 삭제되지 않습니다.",
+        "default": "기본값",
+        "make_default": "기본값으로 설정",
+        "default_inactive": "SharePoint가 설정되지 않은 동안에는 기본 라이브러리가 사용되지 않습니다. 새 문서는 Pi-Plane 저장소에 저장됩니다.",
+        "open_in_sharepoint": "SharePoint에서 열기",
+        "root_folder_value": "루트 폴더: {folder}",
+        "usage": "{documents, plural, one {문서 #개} other {문서 #개}}, {projects, plural, one {프로젝트 #개에서 선택} other {프로젝트 #개에서 선택}}",
+        "not_configured_title": "SharePoint가 설정되지 않았습니다",
+        "native": {
+          "name": "Pi-Plane 저장소",
+          "description": "Pi-Plane 자체 파일 저장소입니다. 항상 사용할 수 있으며, SharePoint가 설정되지 않았거나 기본 라이브러리가 없을 때 사용됩니다."
+        },
+        "site_url": "SharePoint 사이트 주소",
+        "site_url_hint": "사이트 홈페이지의 주소입니다(예: https://contoso.sharepoint.com/sites/Projects). SharePoint 관리자가 먼저 Pi-Plane에 사이트 액세스 권한을 부여해야 합니다.",
+        "look_up": "조회",
+        "no_drives": "{site} 사이트에 Pi-Plane이 볼 수 있는 문서 라이브러리가 없습니다.",
+        "pick_drive": "{site}의 문서 라이브러리",
+        "already_added": "다음 루트 폴더로 이미 추가됨: {folders}",
+        "name": "이름",
+        "root_folder": "루트 폴더",
+        "root_folder_hint": "라이브러리 안의 폴더입니다(예: Pi-Plane/프로젝트). 라이브러리 루트를 사용하려면 비워 두세요. 없는 폴더는 첫 문서와 함께 생성됩니다.",
+        "root_folder_change_hint": "새 문서는 새 폴더에 저장됩니다. 이미 저장된 문서는 그대로 유지됩니다.",
+        "make_default_on_add": "기본 라이브러리로 설정",
+        "errors": {
+          "not_configured": "인스턴스 관리자가 God Mode의 인테그레이션 → SharePoint에서 SharePoint를 설정하고 활성화합니다. 그때까지 문서는 Pi-Plane 저장소에 보관됩니다.",
+          "invalid_site_url": "SharePoint Online 사이트 주소를 붙여 넣으세요(예: https://contoso.sharepoint.com/sites/Projects).",
+          "site_access_denied": "Pi-Plane에 이 사이트에 대한 액세스 권한이 없습니다. SharePoint 관리자가 애플리케이션에 액세스 권한을 부여해야 합니다.",
+          "site_not_found": "이 주소에 사이트가 없습니다. 사이트 주소를 확인하세요.",
+          "library_not_found": "사이트에 해당 문서 라이브러리가 없습니다.",
+          "library_exists": "이 라이브러리의 이 폴더는 이미 추가되었습니다.",
+          "invalid_folder": "폴더 이름에는 \" * : < > ? \\ | # % 문자를 포함하거나 마침표로 끝낼 수 없습니다.",
+          "throttled": "Microsoft에서 요청을 제한하고 있습니다. 나중에 다시 시도하세요.",
+          "timeout": "제한 시간 내에 Microsoft에 연결할 수 없습니다. 나중에 다시 시도하세요."
+        }
       }
+    }
+  },
+  "initiatives": {
+    "title": "이니셔티브",
+    "all": "모든 이니셔티브",
+    "without_goal": "목표 없음",
+    "no_goal": "목표 없음",
+    "no_goals_yet": "아직 목표가 없습니다",
+    "no_lead": "리드 없음",
+    "new_goal": "새 목표",
+    "new_initiative": "새 이니셔티브",
+    "create_goal": "목표 만들기",
+    "create_initiative": "이니셔티브 만들기",
+    "expand_goal": "{name} 펼치기",
+    "collapse_goal": "{name} 접기",
+    "properties": "속성",
+    "show_properties": "속성 표시",
+    "hide_properties": "속성 숨기기",
+    "description_placeholder": "무엇을 위한 것이며, 완료되었는지 어떻게 알 수 있습니까?",
+    "kind": {
+      "goal": "목표",
+      "initiative": "이니셔티브"
+    },
+    "status": {
+      "planned": "계획됨",
+      "active": "진행 중",
+      "paused": "일시 중지됨",
+      "completed": "완료됨",
+      "cancelled": "취소됨"
+    },
+    "health": {
+      "on_track": "계획대로 진행 중",
+      "at_risk": "위험",
+      "off_track": "계획 이탈",
+      "none": "아직 업데이트 없음",
+      "pick": "건전성"
+    },
+    "fields": {
+      "name": "이름",
+      "status": "상태",
+      "health": "건전성",
+      "lead": "리드",
+      "dates": "날짜",
+      "goal": "목표",
+      "created_by": "생성자"
+    },
+    "form": {
+      "placeholder": "이니셔티브 이름",
+      "goal_placeholder": "목표 이름",
+      "name_required": "이름은 필수입니다."
+    },
+    "empty": {
+      "title": "아직 이니셔티브가 없습니다",
+      "description": "여러 프로젝트의 작업을 이니셔티브로, 이니셔티브를 목표 아래로 묶어 진행 상황을 한곳에서 확인하십시오.",
+      "sidebar": "생성한 목표와 이니셔티브가 여기에 표시됩니다."
+    },
+    "not_found": {
+      "title": "이니셔티브를 찾을 수 없습니다",
+      "description": "삭제되었거나 주소가 잘못되었을 수 있습니다."
+    },
+    "progress": {
+      "projects": "연결된 프로젝트의 작업 항목",
+      "epics": "연결된 에픽의 작업 항목",
+      "done_of_total": "{total}개 중 {done}개 완료",
+      "tooltip": "작업 항목의 {percentage}% 완료",
+      "partial_tooltip": "볼 수 있는 작업 항목의 {percentage}% 완료",
+      "projects_empty": "연결된 프로젝트에 아직 작업 항목이 없습니다.",
+      "epics_empty": "연결된 에픽에 아직 하위 작업 항목이 없습니다.",
+      "hidden_projects": "{count, plural, one {연결된 프로젝트 #개는 볼 수 없으므로 집계에 포함되지 않습니다.} other {연결된 프로젝트 #개는 볼 수 없으므로 집계에 포함되지 않습니다.}}",
+      "hidden_epics": "{count, plural, one {연결된 에픽 #개는 볼 수 없으므로 집계에 포함되지 않습니다.} other {연결된 에픽 #개는 볼 수 없으므로 집계에 포함되지 않습니다.}}",
+      "hidden_children": "일부 하위 작업 항목은 볼 수 없는 프로젝트에 있으므로 집계에 포함되지 않습니다.",
+      "explained": "두 수치는 따로 집계됩니다. 그렇지 않으면 연결된 프로젝트 안의 에픽이 두 번 집계됩니다."
+    },
+    "children": {
+      "title": "이니셔티브",
+      "empty": "아직 이 목표를 위해 진행 중인 이니셔티브가 없습니다."
+    },
+    "projects": {
+      "title": "프로젝트",
+      "add": "프로젝트 추가",
+      "empty": "아직 연결된 프로젝트가 없습니다.",
+      "of_goal": "이 목표에 속한 이니셔티브의 프로젝트입니다. 프로젝트는 이니셔티브에서 연결하십시오.",
+      "remove": "{name} 연결 해제",
+      "unknown": "프로젝트",
+      "archived": "보관됨"
+    },
+    "epics": {
+      "title": "에픽",
+      "add": "에픽 추가",
+      "search": "이름 또는 ID로 에픽 검색",
+      "none_to_add": "추가할 에픽이 없습니다",
+      "empty": "아직 연결된 에픽이 없습니다.",
+      "of_goal": "이 목표에 속한 이니셔티브의 에픽입니다. 에픽은 이니셔티브에서 연결하십시오.",
+      "remove": "{name} 연결 해제",
+      "progress_of": "{name} 진행 상황"
+    },
+    "updates": {
+      "title": "상태 업데이트",
+      "text": "업데이트",
+      "placeholder": "진행 상황은 어떻습니까?",
+      "post": "업데이트 게시",
+      "posted": "업데이트를 게시했습니다.",
+      "empty": "아직 상태 업데이트가 없습니다."
+    },
+    "delete": {
+      "action": "삭제",
+      "goal_title": "목표 삭제",
+      "initiative_title": "이니셔티브 삭제",
+      "goal_description": "목표 {name}을(를) 삭제하시겠습니까? 해당 이니셔티브는 목표 없이 유지됩니다.",
+      "initiative_description": "이니셔티브 {name}을(를) 삭제하시겠습니까? 프로젝트 및 에픽과의 연결과 상태 업데이트는 제거되지만, 프로젝트와 에픽은 유지됩니다."
+    },
+    "toast": {
+      "goal_created": "목표를 만들었습니다.",
+      "initiative_created": "이니셔티브를 만들었습니다.",
+      "goal_deleted": "목표를 삭제했습니다.",
+      "initiative_deleted": "이니셔티브를 삭제했습니다.",
+      "error": "문제가 발생했습니다. 다시 시도하십시오."
+    },
+    "project_list": {
+      "no_initiative": "이니셔티브 없음",
+      "of_project": "이 프로젝트의 이니셔티브"
+    },
+    "roadmap": {
+      "title": "로드맵",
+      "chart_title": "목표, 이니셔티브 및 프로젝트",
+      "hidden_projects": "{count, plural, one {볼 수 없는 프로젝트 #개} other {볼 수 없는 프로젝트 #개}}",
+      "projects_span": "프로젝트: {start} – {end}",
+      "projects_start_early": "프로젝트가 이 이니셔티브보다 먼저 시작됩니다",
+      "projects_end_late": "프로젝트가 이 이니셔티브보다 늦게 끝납니다",
+      "initiatives_span": "이니셔티브: {start} – {end}",
+      "initiatives_start_early": "이니셔티브가 이 목표보다 먼저 시작됩니다",
+      "initiatives_end_late": "이니셔티브가 이 목표보다 늦게 끝납니다",
+      "rolled_up_bar": "일부 날짜는 아래 행에서 가져옵니다",
+      "expand": "{name} 펼치기",
+      "collapse": "{name} 접기"
+    },
+    "metric": {
+      "title": "목표 지표",
+      "add": "목표 지표 추가",
+      "edit": "편집",
+      "remove": "지표 삭제",
+      "name": "지표 이름",
+      "name_placeholder": "예: 새 포장재 매출",
+      "unit": "단위",
+      "start": "시작 값",
+      "target": "목표 값",
+      "current": "현재 값",
+      "save": "저장",
+      "cancel": "취소",
+      "invalid_number": "숫자만 입력하십시오. 소수점은 마침표 또는 쉼표로 표시합니다.",
+      "name_required": "값이 있는 지표에는 이름이 필요합니다.",
+      "no_figure": "진행 상황을 보려면 시작 값, 목표 값, 현재 값을 입력하십시오.",
+      "reached": "목표를 달성했습니다",
+      "goes_down": "목표가 시작 값보다 낮으므로 값이 줄어야 하는 지표입니다.",
+      "percent": "목표까지 {percentage}%",
+      "range": "{start}에서 {target}까지",
+      "empty": "목표 지표가 없습니다. 추가하면 작업 진행 상황과 함께 매출 같은 수치를 추적할 수 있습니다.",
+      "list_tooltip": "{name}: 목표까지 {percentage}%",
+      "update_value": "{name}의 새 값"
+    },
+    "roadmap_empty": {
+      "title": "로드맵에 아직 아무것도 없습니다",
+      "description": "로드맵은 목표와 이니셔티브를 타임라인에 보여 줍니다. 날짜가 있는 항목을 만들면 여기에 표시됩니다."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "<department/>의 역할을 <old_role/>에서 <new_role/>(으)로 변경했습니다.",
+      "removed": "<department/>에서 <old_role/> 역할을 제거했습니다.",
+      "set": "<department/>에 <new_role/> 역할을 부여했습니다."
+    },
+    "color_by_department": "책임 부서",
+    "feature": {
+      "description": "작업 항목에서 부서의 역할: 실행 책임, 승인, 협의, 통보.",
+      "title": "RACI"
+    },
+    "my_department": "내 부서",
+    "departments_load_failed": "부서를 불러오지 못했습니다.",
+    "no_departments": "워크스페이스에 아직 부서가 없습니다.",
+    "none": "없음",
+    "properties": {
+      "any": "부서(모든 역할)",
+      "responsible": "실행 책임",
+      "approver": "승인",
+      "consulted": "협의",
+      "informed": "통보"
+    },
+    "role_of": "{department}의 역할",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "실행 책임"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "승인"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "협의"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "통보"
+      }
+    },
+    "save_failed": "RACI를 저장할 수 없습니다.",
+    "title": "RACI",
+    "notifications": {
+      "event": "이벤트",
+      "events": {
+        "new_version": "새 초안 버전 또는 첨부 파일",
+        "comment": "댓글",
+        "approval_requested": "승인 요청",
+        "approval_decided": "승인 또는 반려",
+        "completed": "최종 버전(완료)",
+        "state_or_due_date": "상태 또는 마감일 변경"
+      },
+      "nobody_by_role": "이 역할을 가진 부서가 없습니다",
+      "people": "{count, plural, one {#명} other {#명}}",
+      "preview_hint": "구독자, 담당자, 멘션된 사람은 이전처럼 알림을 받습니다. 변경한 사람은 받지 않습니다.",
+      "preview_title": "알림을 받을 사람",
+      "restore_defaults": "기본값 복원",
+      "settings_description": "작업 항목의 각 이벤트마다 해당 부서가 알림을 받을 역할을 정합니다. 구독자와 담당자도 알림을 받습니다.",
+      "settings_hint": "RACI가 켜진 프로젝트의 멤버만 알림을 받습니다. 꺼진 부서는 아무에게도 알리지 않습니다.",
+      "settings_title": "RACI 알림",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "승인 기능이 제공되면 전송됩니다"
+    },
+    "warnings": {
+      "button": "{count, plural, one {RACI 경고 #개} other {RACI 경고 #개}}",
+      "description": "열린 작업 항목의 역할과 종속성에 있는 빈틈입니다. 저장을 막지 않습니다.",
+      "kinds": {
+        "no_responsible": "실행 책임 부서가 없는 작업 항목",
+        "milestone_without_approver": "승인자가 없는 마일스톤",
+        "no_predecessor": "선행 항목이 없는 작업 항목",
+        "no_successor": "아무것도 의존하지 않는 작업 항목",
+        "department_without_members": "알림이 아무에게도 가지 않는 부서"
+      },
+      "more": "표시되지 않음: {count}",
+      "reasons": {
+        "inactive": "꺼져 있어 멤버가 알림을 받지 않습니다",
+        "no_members": "멤버가 없습니다",
+        "no_project_members": "이 프로젝트에 속한 멤버가 없습니다"
+      },
+      "title": "RACI 경고"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "RACI 역할"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "비교 닫기",
+    "compare": "비교",
+    "compare_pick": "이 파일 옆에 표시할 파일을 선택하세요.",
+    "download": "다운로드",
+    "error": "파일을 표시할 수 없습니다. 원본을 다운로드하세요.",
+    "fit": "맞춤",
+    "loading": "미리 보기를 불러오는 중…",
+    "next_page": "다음 페이지",
+    "page_label": "{count}페이지 중 {page}페이지",
+    "preview": "미리 보기",
+    "previous_page": "이전 페이지",
+    "unsupported": "이 파일 형식은 미리 볼 수 없습니다. 원본을 다운로드하세요.",
+    "viewport_label": "{name}의 스크롤 가능한 미리 보기",
+    "zoom_in": "확대",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "맞춤 · {scale, number, percent}",
+    "zoom_out": "축소"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "프로젝트의 기본 작업 항목 유형에 절차 단계 및 양식 속성을 추가하고 프로젝트 헤더에 절차를 표시합니다.",
+      "needs_default_type": "절차 참조를 켜려면 프로젝트의 기본 작업 항목 유형을 설정하십시오.",
+      "title": "절차 참조"
+    },
+    "form_ref": "양식",
+    "header": {
+      "open_document": "절차 문서 열기",
+      "procedure": "절차",
+      "version": "절차 {version}"
+    },
+    "procedure_ref": "절차 항목",
+    "settings": {
+      "save_error": "절차 정보를 저장하지 못했습니다.",
+      "saved": "절차 정보를 저장했습니다.",
+      "url": "절차 문서 링크",
+      "url_invalid": "http 또는 https 주소를 입력하십시오.",
+      "version": "절차 버전",
+      "version_placeholder": "예: 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "탐색",
+    "tool_pin": "지점에 댓글",
+    "tool_rect": "영역 표시",
+    "page_comment": "페이지 댓글",
+    "toolbar": "주석 도구",
+    "export_xfdf": "XFDF 내보내기",
+    "export_pdf": "주석 포함 PDF",
+    "export_error": "내보내기를 완료할 수 없습니다.",
+    "file_suffix": "주석",
+    "hint_pin": "페이지에서 위치를 클릭한 다음 주석을 작성하세요.",
+    "hint_rect": "페이지를 드래그하여 영역을 표시한 다음 주석을 작성하세요.",
+    "read_only": "이전 버전입니다. 이 버전의 주석은 읽기 전용입니다.",
+    "new_remark": "새 주석 · {page}페이지",
+    "edit_remark": "주석 편집 · {page}페이지",
+    "body_placeholder": "주석 내용을 입력하세요…",
+    "save": "주석 저장",
+    "cancel": "취소",
+    "resolve": "해결됨으로 표시",
+    "reopen": "다시 열기",
+    "resolved": "해결됨",
+    "reply": "답글",
+    "reply_placeholder": "답글을 작성하세요…",
+    "send_reply": "답글 보내기",
+    "edit": "편집",
+    "edited": "편집됨",
+    "delete": "삭제",
+    "list_heading": "{page}페이지의 주석({count})",
+    "empty": "이 페이지에 주석이 없습니다.",
+    "kind_page": "페이지 댓글",
+    "kind_pin": "지점",
+    "kind_rect": "영역",
+    "marker_label": "{author}의 주석: {body}",
+    "save_error": "주석을 저장할 수 없습니다.",
+    "activity": {
+      "created": "<document/>(버전 {version})의 {page}페이지에 주석을 추가했습니다.",
+      "replied": "<document/>(버전 {version})의 {page}페이지 주석에 답글을 달았습니다.",
+      "edited": "<document/>(버전 {version})의 {page}페이지 주석을 편집했습니다.",
+      "resolved": "<document/>(버전 {version})의 {page}페이지 주석을 해결됨으로 표시했습니다.",
+      "reopened": "<document/>(버전 {version})의 {page}페이지 주석을 다시 열었습니다.",
+      "deleted": "<document/>(버전 {version})의 {page}페이지 주석을 삭제했습니다."
+    }
+  },
+  "date_modes": {
+    "both": "시작과 종료 확정",
+    "deadline_known": "기한 확정, 시작 예상",
+    "due_date_missing": "기한을 설정하십시오. 이 모드에서 유일한 확정 날짜입니다.",
+    "external_wait": "외부 대기",
+    "external_wait_bar": "외부 대기 중",
+    "external_wait_filter": "외부 대기 중",
+    "external_wait_help": "조직 외부(공급업체, 연구소, 관공서)를 기다리는 중이며 기간은 예상치입니다",
+    "finish_unknown_help": "시작은 확정, 종료는 미정: 기간은 예상치입니다",
+    "help": "확정된 날짜를 나타냅니다. 예상 날짜는 종속성을 막지 않습니다.",
+    "label": "날짜 모드",
+    "latest_start": "최종 시작일",
+    "latest_start_help": "이 작업 항목과 이에 종속된 항목의 기한을 지킬 수 있는 가장 늦은 시작일",
+    "misses_due_date": "선행 작업 때문에 이 작업 항목이 기한을 넘깁니다",
+    "relation_warning": "{issue}과(와) {related}이(가) 종속성을 충족하지 않습니다. 종료가 예상치이므로 강제되지 않습니다.",
+    "relation_warning_title": "종속성 경고와 함께 저장되었습니다",
+    "start_known": "시작 확정, 종료 예상",
+    "start_unknown": "시작 ?",
+    "start_unknown_help": "시작 미정: 기한까지 작업을 마쳐야 합니다",
+    "start_unknown_latest": "시작 ? · 늦어도 {date}"
+  },
+  "lite": {
+    "refresh": "새로 고침",
+    "home": {
+      "title": "오늘과 다음",
+      "load_error": "목록을 불러올 수 없습니다. 나중에 다시 시도하십시오.",
+      "truncated": "처음 {shown}개를 표시합니다.",
+      "empty": {
+        "title": "지금은 할 일이 없습니다",
+        "description": "아직 할당된 항목이 없습니다. 할당된 작업 항목이 여기에 표시되며, 나머지는 프로젝트에 있습니다."
+      },
+      "sections": {
+        "now": {
+          "title": "지금 할 일",
+          "empty": "지금 시작할 수 있는 항목이 없습니다."
+        },
+        "waiting_on_others": {
+          "title": "다른 사람을 기다리는 중",
+          "empty": "다른 사람을 기다리는 작업 항목이 없습니다."
+        },
+        "waiting_on_me": {
+          "title": "누군가 나를 기다리는 중",
+          "empty": "내 작업을 기다리는 사람이 없습니다."
+        },
+        "to_approve": {
+          "title": "승인할 항목",
+          "empty": "승인할 항목이 없습니다."
+        },
+        "overdue": {
+          "title": "기한 지남",
+          "empty": "기한이 지난 항목이 없습니다."
+        }
+      }
+    },
+    "row": {
+      "starts": "시작 {date}",
+      "due": "마감 {date}",
+      "planned_finish": "예정 종료일 {date}이 지났습니다",
+      "waits_for": "대기 중:",
+      "finish_waits_for": "종료 대기 중:",
+      "held_up_by_mine": "내 항목이 막고 있음:",
+      "for_person": "담당: {name}",
+      "hidden_links": "{count, plural, one {볼 수 없는 작업 항목 #개 더} other {볼 수 없는 작업 항목 #개 더}}"
+    },
+    "board": {
+      "title": "보드",
+      "columns": {
+        "todo": "할 일",
+        "in_progress": "진행 중",
+        "done": "완료"
+      },
+      "empty_column": "항목이 없습니다",
+      "show_more": "{count}개 더 보기",
+      "show_fewer": "간단히 보기",
+      "done_hint": "{count, plural, one {최근 #일 동안 완료} other {최근 #일 동안 완료}}",
+      "truncated": "처음 {shown}개의 작업 항목을 표시합니다.",
+      "move_to": "{column}(으)로 이동",
+      "no_state": "이 프로젝트에는 \"{column}\"에 해당하는 상태가 없습니다.",
+      "move_error": "작업 항목을 이동할 수 없습니다.",
+      "empty": {
+        "title": "보드가 비어 있습니다",
+        "description": "보드는 할당된 작업 항목을 할 일, 진행 중, 완료로 나누어 보여 줍니다. 맡을 작업은 프로젝트에서 찾을 수 있습니다."
+      }
+    },
+    "quick_add": {
+      "title": "빠른 추가",
+      "name": "이름",
+      "name_placeholder": "새 작업 항목",
+      "project": "프로젝트",
+      "due_date": "마감일",
+      "after": "이 작업 다음",
+      "after_none": "이전 작업 없음",
+      "submit": "추가",
+      "created": "작업 항목을 추가했습니다.",
+      "relation_failed": "작업 항목을 추가했지만 선택한 작업 다음으로 설정할 수 없습니다.",
+      "error": "작업 항목을 추가할 수 없습니다.",
+      "no_projects": "작업 항목을 추가할 수 있는 프로젝트가 없습니다."
+    },
+    "calendar": {
+      "title": "앞으로 2주",
+      "day_label": "{date}: {count, plural, one {마감 작업 항목 #개} other {마감 작업 항목 #개}}"
+    },
+    "detail": {
+      "open_in_projects": "프로젝트에서 열기",
+      "unavailable_title": "이 작업 항목을 사용할 수 없습니다",
+      "unavailable_description": "존재하지 않거나 볼 수 있는 권한이 없습니다.",
+      "assign_to_me": "나에게 할당",
+      "checklist_progress": "{total}개 중 {done}개 완료",
+      "approval_note": "이 작업 항목은 수락입니다. 버전, 단계, 기록은 프로젝트 앱에 있습니다.",
+      "review": {
+        "title": "검토 결정",
+        "status": {
+          "locked": "이전 단계를 기다리는 중",
+          "paused": "일시 중지됨: 수정 요청됨",
+          "available": "결정 가능",
+          "approved": "승인됨"
+        },
+        "approver": "승인자: {name}",
+        "acceptance": "속한 수락",
+        "decided": "{name}님이 {date}에 승인",
+        "request_corrections": "수정 요청",
+        "comment_label": "무엇을 수정해야 하나요? (필수)",
+        "approved_toast": "승인했습니다.",
+        "corrections_toast": "수정을 요청했습니다.",
+        "error": "결정을 저장하지 못했습니다.",
+        "load_error": "수락을 불러오지 못했습니다."
+      },
+      "back": "내 작업으로 돌아가기"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "워크스페이스에 들어갈 때 열리는 앱입니다. 본인이 기본 앱을 선택하지 않은 경우에 적용됩니다.",
+    "none": "기본값 없음",
+    "roles": {
+      "admin": "관리자",
+      "guest": "게스트",
+      "member": "멤버"
+    },
+    "title": "역할별 기본 앱"
+  },
+  "approval": {
+    "title": "승인",
+    "configure_workflow": "워크플로 구성",
+    "tabs": {
+      "approval": "승인"
+    },
+    "add_version": "버전 추가",
+    "choose_approval": "승인 선택",
+    "request_corrections": "수정 요청",
+    "versions": "버전",
+    "steps": "승인 단계",
+    "steps_of_version": "버전 {number}의 승인 단계",
+    "older_version_note": "이전 버전입니다. 단계와 결정은 그대로 유지되며 변경할 수 없습니다. 승인은 최신 버전에 적용됩니다.",
+    "all_steps_required": "항상 사용 가능한 단계를 포함하여 모든 단계가 필수입니다.",
+    "load_error": "승인을 불러오지 못했습니다.",
+    "state_managed": "승인이 이 작업 항목의 상태를 변경합니다.",
+    "approved_count": "{approved} / {total} 승인됨",
+    "version_number": "버전 {number}",
+    "show_steps": "단계 보기",
+    "open_version": "열기",
+    "version_state": {
+      "approved": "승인됨",
+      "corrections": "수정 요청됨",
+      "in_approval": "승인 중",
+      "older": "이전 버전",
+      "withdrawn": "철회됨"
+    },
+    "status": {
+      "preparation": "준비 중",
+      "in_approval": "승인 중",
+      "corrections_requested": "수정 요청됨",
+      "approved": "승인됨"
+    },
+    "banner": {
+      "preparation": "승인을 시작하려면 파일의 첫 번째 버전을 추가하세요.",
+      "corrections_requested": "수정이 요청되었습니다. 승인을 계속하려면 새 버전을 추가하세요.",
+      "approved": "모든 단계에서 이 버전을 승인했습니다."
+    },
+    "unlock": {
+      "always": "항상 사용 가능",
+      "sequential": "이전의 모든 단계 이후",
+      "from_start": "처음부터, 조건 없음",
+      "after": "이후: {steps}"
+    },
+    "removed_step": "삭제된 단계",
+    "step_state": {
+      "available": "승인 가능",
+      "incomplete": "완료되지 않음",
+      "paused": "수정된 버전이 필요합니다",
+      "waiting_for": "대기 중: {steps}"
+    },
+    "due_on": "{date}까지",
+    "decided_by": "{name} · {date}",
+    "carried_from": "버전 {version}에서 유지됨",
+    "restart_on": "↻ 새 버전 이후 다시 시작",
+    "restart_off": "승인 유지",
+    "approve_step": "승인: {name}",
+    "corrections": {
+      "title": "버전 {number}에 대한 수정",
+      "description": "새 버전이 추가될 때까지 모든 승인이 일시 중지됩니다.",
+      "label": "필요한 변경 사항을 설명하세요",
+      "placeholder": "예: 텍스트를 변경하거나 칼선을 수정하세요…",
+      "comment_required": "댓글은 필수입니다.",
+      "open_remarks": "이 버전의 미해결 의견이 사유로 간주됩니다: {count}개. 댓글은 선택 사항입니다.",
+      "submit": "수정 요청"
+    },
+    "choose": {
+      "title": "승인 선택",
+      "none": "지금 승인할 수 있는 단계가 없습니다."
+    },
+    "editor": {
+      "title": "승인 워크플로",
+      "description": "담당자, 마감일, 잠금 해제 조건을 설정하세요. 조건이 같은 단계는 병렬로 승인할 수 있습니다. 승인을 완료하려면 모든 단계가 필수입니다.",
+      "restart_all": "새 버전이 모든 승인을 다시 시작",
+      "restart_all_hint": "단계에 대해 끄면 이전에 완료된 승인이 유지됩니다.",
+      "step_number": "단계 {number}",
+      "move_up": "단계 {number} 위로 이동",
+      "move_down": "단계 {number} 아래로 이동",
+      "remove_step": "단계 {number} 제거",
+      "remove_blocked": "먼저 다음 단계에서 이 단계에 대한 종속성을 제거하세요: {steps}.",
+      "unnamed_step": "이름 없는 단계",
+      "name": "단계 이름",
+      "name_placeholder": "예: 콘텐츠, 브랜드, 프리프레스",
+      "approver": "승인자",
+      "approver_placeholder": "사람 선택",
+      "no_due_date": "마감일 없음",
+      "unlock": "잠금 해제",
+      "unlock_sequential": "이전의 모든 단계 이후",
+      "unlock_custom": "선택한 단계 이후 / 병렬",
+      "unlock_always": "항상 사용 가능",
+      "prerequisites": "단계 {number}에 필요한 승인",
+      "prerequisites_hint": "해당하는 조건을 모두 선택하세요. 아무것도 선택하지 않으면 단계는 처음부터 사용할 수 있습니다.",
+      "no_other_steps": "조건을 설정하려면 다른 단계를 추가하세요.",
+      "restart_step": "새 버전 이후 다시 시작",
+      "restart_step_aria": "단계 {number}은(는) 새 버전 이후 다시 시작됩니다",
+      "add_step": "단계 추가",
+      "notice": "순서, 이름, 승인자 또는 잠금 해제 조건을 변경하면 현재 버전의 승인이 초기화됩니다. 마감일이나 다시 시작 스위치를 변경하면 결정은 유지됩니다.",
+      "reset_notice": "이 변경으로 버전 {number}에서 이미 이루어진 승인이 초기화됩니다.",
+      "reset_title": "버전 {number}의 승인을 초기화하시겠습니까?",
+      "reset_description": "이 버전에서 이미 이루어진 결정이 삭제되고 승인이 처음부터 다시 시작됩니다. 이전 버전은 변경되지 않습니다.",
+      "back": "뒤로",
+      "save_and_reset": "저장 및 승인 초기화",
+      "issues": {
+        "empty_workflow": "워크플로에는 단계가 최소 하나 필요합니다.",
+        "name_required": "단계에 이름을 지정하세요.",
+        "approver_required": "이 단계를 승인할 사람을 선택하세요.",
+        "self_dependency": "단계는 자기 자신의 승인을 기다릴 수 없습니다.",
+        "missing_dependency": "존재하지 않는 단계를 기다리고 있습니다.",
+        "cycle": "잠금 해제 조건이 순환합니다. 조건 또는 단계 순서를 변경하세요."
+      },
+      "suggestions_title": "추천(RACI):",
+      "suggestion_aria": "{name}을(를) 승인자로 선택"
+    },
+    "history": {
+      "load_error": "히스토리를 불러오지 못했습니다.",
+      "empty": "아직 아무 일도 없었습니다.",
+      "created": "{actor}님이 승인을 생성했습니다.",
+      "version_added": "{actor}님이 승인을 위해 버전 {number}을(를) 추가했습니다({steps}개 중 {kept}개 승인 유지).",
+      "step_approved": "{actor}님이 버전 {number}의 {step}을(를) 승인했습니다.",
+      "approved": "버전 {number}이(가) 승인되었습니다.",
+      "corrections_requested": "{actor}님이 버전 {number}에 대한 수정을 요청했습니다.",
+      "workflow_changed": "{actor}님이 워크플로를 변경했습니다.",
+      "approvals_reset": "버전 {number}의 승인이 초기화되었습니다.",
+      "escalated": "단계 {step}: 기한 초과, 에스컬레이션되었습니다.",
+      "version_withdrawn": "{actor}님이 버전 {number}을(를) 철회했습니다.",
+      "corrections_answered": "{actor}님이 이전 버전의 수정 요청에 답변했습니다({count}건). 버전 {number}을(를) 확인하십시오.",
+      "delegated": "{actor}님이 {step} 단계를 {from}님에서 {to}님에게 위임했습니다."
+    },
+    "toasts": {
+      "approved": "승인되었습니다.",
+      "approve_failed": "단계를 승인하지 못했습니다.",
+      "corrections_requested": "수정을 요청했습니다.",
+      "corrections_failed": "수정을 요청하지 못했습니다.",
+      "version_added": "승인을 위해 버전을 추가했습니다.",
+      "version_failed": "파일은 업로드되었지만 승인을 위해 전송하지 못했습니다.",
+      "workflow_saved": "워크플로를 저장했습니다.",
+      "workflow_saved_reset": "워크플로를 저장했습니다. 버전 {number}의 승인이 초기화되었습니다.",
+      "workflow_failed": "워크플로를 저장하지 못했습니다.",
+      "withdrawn": "버전을 철회했습니다.",
+      "withdraw_failed": "버전을 철회할 수 없습니다.",
+      "answers_saved": "답변을 보냈습니다.",
+      "answers_failed": "답변을 보낼 수 없습니다.",
+      "delegated": "단계를 위임했습니다.",
+      "delegate_failed": "단계를 위임할 수 없습니다."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} 승인됨",
+      "corrections_requested": "수정 요청됨"
+    },
+    "errors": {
+      "not_an_approval": "이 작업 항목은 승인이 아닙니다.",
+      "forbidden": "이 작업 항목을 볼 권한이 없습니다.",
+      "not_found": "찾을 수 없습니다.",
+      "not_allowed": "승인의 소유자 또는 프로젝트 관리자만 수행할 수 있습니다.",
+      "not_approver": "단계에 지정된 사람만 해당 단계를 승인할 수 있습니다.",
+      "step_not_available": "이 단계는 아직 승인할 수 없습니다.",
+      "review_blocked": "수정이 요청되었습니다. 먼저 수정된 버전을 추가하세요.",
+      "not_latest_version": "승인은 최신 버전에서만 가능합니다.",
+      "no_version": "먼저 파일 버전을 추가하세요.",
+      "comment_required": "수정 사항을 설명하거나 먼저 버전에 의견을 추가하세요.",
+      "comment_too_long": "댓글이 너무 깁니다.",
+      "empty_workflow": "워크플로에는 단계가 최소 하나 필요합니다.",
+      "duplicate_step": "단계는 서로 달라야 합니다.",
+      "invalid_unlock_mode": "잠금 해제 규칙이 올바르지 않습니다.",
+      "missing_dependency": "잠금 해제 조건이 삭제된 단계를 가리킵니다.",
+      "self_dependency": "단계는 자기 자신의 승인을 기다릴 수 없습니다.",
+      "cycle": "잠금 해제 조건이 순환합니다. 조건 또는 단계 순서를 변경하세요.",
+      "invalid_approver": "승인자는 프로젝트의 활성 멤버여야 합니다.",
+      "approver_required": "모든 단계에 승인자가 필요합니다.",
+      "name_required": "모든 단계에 이름이 필요합니다.",
+      "name_too_long": "단계 이름이 너무 깁니다.",
+      "too_many_steps": "워크플로는 최대 50개의 단계를 가질 수 있습니다.",
+      "invalid_due_date": "마감일이 올바르지 않습니다.",
+      "other_work_item": "이 파일은 다른 작업 항목에 속해 있습니다.",
+      "other_document": "승인의 모든 버전은 같은 파일의 버전이어야 합니다.",
+      "state_group_missing": "프로젝트에 승인에 필요한 그룹의 상태가 없습니다. 프로젝트 설정에서 추가하세요.",
+      "invalid_type": "이 유형의 파일은 업로드할 수 없습니다.",
+      "invalid_size": "파일이 비어 있거나 크기가 올바르지 않습니다.",
+      "file_too_large": "파일이 허용된 크기보다 큽니다.",
+      "type_changed": "새 버전은 첫 번째 버전과 같은 유형의 파일이어야 합니다.",
+      "changed_externally": "마지막 버전 이후 SharePoint에서 파일이 변경되었습니다.",
+      "name_taken": "이 이름의 파일이 라이브러리에 이미 있습니다.",
+      "upload_incomplete": "파일이 스토리지에 완전히 도착하지 않았습니다. 다시 시도하세요.",
+      "size_mismatch": "저장된 파일의 크기가 안내된 크기와 다릅니다. 다시 시도하세요.",
+      "upload_expired": "업로드 시간이 너무 오래 걸렸습니다. 다시 시도하세요.",
+      "not_configured": "문서 저장소를 사용할 수 없습니다.",
+      "throttled": "스토리지가 사용 중입니다. 잠시 후 다시 시도하세요.",
+      "upload_unsupported": "이 스토리지는 브라우저에서 업로드를 받을 수 없습니다.",
+      "upload_failed": "파일을 스토리지로 보내지 못했습니다.",
+      "version_decided": "이미 이 버전에 대한 결정이 내려져 철회할 수 없습니다.",
+      "request_not_current": "답변은 수정 요청을 받은 버전의 다음 버전에서 합니다.",
+      "explanation_required": "해당 항목을 그대로 둔 이유를 설명해 주십시오.",
+      "answer_too_long": "답변이 너무 깁니다.",
+      "delegate_not_allowed": "이 단계의 승인자, 승인 요청의 소유자 또는 프로젝트 관리자만 위임할 수 있습니다.",
+      "no_department": "승인자가 어느 부서에도 속해 있지 않으므로 프로젝트 관리자만 이 단계를 위임할 수 있습니다.",
+      "other_department": "단계는 승인자와 같은 부서의 사람에게만 위임할 수 있습니다.",
+      "step_decided": "이 단계는 이미 결정되어 더 이상 위임할 수 없습니다.",
+      "same_approver": "이 사람은 이미 이 단계의 승인자입니다."
+    },
+    "withdraw": {
+      "action": "철회",
+      "title": "버전 {number}을(를) 철회하시겠습니까?",
+      "description": "이 버전은 철회된 상태로 기록에 남고, 승인은 이전 버전으로 돌아갑니다. 이미 알림을 받은 승인자에게 철회 사실이 알려집니다.",
+      "confirm": "버전 철회"
+    },
+    "reasons": {
+      "title": "버전 {number}에 대한 수정 요청",
+      "reason": "사유",
+      "remark": "의견, {page}페이지",
+      "fixed": "수정됨",
+      "explained": "설명됨",
+      "waiting": "아직 답변 없음",
+      "answer": "수정 요청에 답변",
+      "dialog_title": "수정 요청에 답변하기",
+      "dialog_description": "각 항목에 대해 이 버전에서 수정했는지, 또는 그대로 둔 이유를 설명해 주십시오. 승인자는 버전 옆에서 답변을 볼 수 있습니다.",
+      "text_placeholder": "짧은 메모",
+      "save": "답변 보내기"
+    },
+    "delegate": {
+      "action": "위임",
+      "action_aria": "{name} 단계 위임",
+      "title": "단계 위임",
+      "description": "{step} 단계를 {approver}와(과) 같은 부서의 사람에게 넘깁니다. 이미 내린 결정은 결정한 사람에게 남습니다.",
+      "label": "새 승인자",
+      "placeholder": "사람 선택",
+      "none": "이 단계를 넘길 사람이 없습니다. 단계는 승인자의 부서 사람에게 위임할 수 있으며, 프로젝트 관리자는 프로젝트의 누구든 선택할 수 있습니다.",
+      "submit": "위임"
+    }
+  },
+  "document_upload": {
+    "failed": "파일을 업로드하지 못했습니다.",
+    "uploading": "업로드 중… {percent}%",
+    "checking": "파일 확인 중… {percent}%",
+    "finishing": "마무리하는 중…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "내 승인 대기",
+      "owned": "내가 소유",
+      "all": "전체"
+    },
+    "views": {
+      "label": "보기",
+      "cards": "카드",
+      "board": "보드",
+      "list": "목록"
+    },
+    "stages": {
+      "preparation": "준비 중",
+      "in_approval": "승인 중",
+      "corrections_requested": "수정 요청됨",
+      "approved": "승인됨"
+    },
+    "table": {
+      "name": "작업 항목",
+      "stage": "단계",
+      "version": "버전",
+      "steps": "절차",
+      "due_date": "기한",
+      "owner": "소유자"
+    },
+    "csv": {
+      "key": "키",
+      "name": "이름",
+      "stage": "단계",
+      "version": "버전",
+      "steps": "승인된 절차",
+      "due_date": "기한",
+      "owner": "소유자",
+      "approvers_now": "승인 대기 대상"
+    },
+    "search_label": "승인 검색",
+    "search_placeholder": "이름 또는 키로 검색",
+    "refresh": "새로고침",
+    "load_error": "승인을 불러오지 못했습니다.",
+    "load_more": "더 불러오기",
+    "shown": "{total}개 중 {shown}개 표시 중",
+    "board_partial": "보드에는 지금까지 불러온 승인이 표시됩니다. 나머지를 보려면 더 불러오세요.",
+    "card": {
+      "version": "버전 {number}",
+      "no_version": "아직 버전 없음",
+      "steps": "{approved} / {total}개 절차 승인됨",
+      "waiting_for_you": "내 승인 대기 중",
+      "no_owner": "소유자 없음",
+      "no_due_date": "기한 없음"
+    },
+    "filters": {
+      "button": "필터",
+      "button_active": "필터({count})",
+      "clear": "필터 지우기",
+      "stage": "단계",
+      "all_stages": "모든 단계",
+      "project": "프로젝트",
+      "all_projects": "모든 프로젝트",
+      "owner": "소유자",
+      "approver": "승인자",
+      "anyone": "누구나",
+      "due_from": "기한 시작",
+      "due_to": "기한 종료",
+      "overdue": "기한 초과만",
+      "sort": "정렬 기준",
+      "order": {
+        "due": "기한",
+        "-updated": "최근 업데이트",
+        "name": "이름"
+      }
+    },
+    "empty": {
+      "title_waiting": "승인을 기다리는 항목이 없습니다",
+      "description_waiting": "결정이 필요한 승인이 여기에 표시됩니다.",
+      "title_owned": "소유한 승인이 없습니다",
+      "description_owned": "내가 소유한 작업 항목의 승인이 여기에 표시됩니다.",
+      "title_all": "아직 승인이 없습니다",
+      "description_all": "작업 항목에서 파일이 승인 요청되면 승인이 여기에 표시됩니다.",
+      "filtered_title": "일치하는 승인이 없습니다",
+      "filtered_description": "더 보려면 필터를 변경하거나 지우세요."
+    },
+    "export": {
+      "button": "CSV 내보내기",
+      "title": "내보내기 불완전",
+      "capped": "파일에는 처음 {limit}개의 승인만 포함되어 있습니다.",
+      "failed": "내보내기에 실패했습니다. 다시 시도하세요."
+    },
+    "detail": {
+      "title": "승인",
+      "back": "승인 목록으로 돌아가기",
+      "viewer": "파일 뷰어",
+      "no_version": "이 승인에는 아직 버전이 없습니다.",
+      "unavailable_title": "승인을 사용할 수 없습니다",
+      "unavailable_description": "승인을 불러오지 못했습니다."
+    }
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "새 페이지",
+    "new_subpage": "새 하위 페이지",
+    "workspace_pages": "워크스페이스 페이지",
+    "project_pages": "프로젝트 페이지",
+    "share_with_workspace": "워크스페이스와 공유",
+    "archived": "보관된 페이지",
+    "expand": "{name} 펼치기",
+    "collapse": "{name} 접기",
+    "move": "이동",
+    "move_description": "이동할 상위 페이지를 선택하세요.",
+    "move_to_top": "최상위",
+    "empty_title": "아직 페이지가 없습니다",
+    "empty_description": "워크스페이스 페이지는 프로젝트가 아니라 워크스페이스 전체에 속합니다. 첫 페이지를 만들어 보세요.",
+    "home_description": "사이드바에서 페이지를 선택하거나 새로 만드세요.",
+    "projects_empty": "열 수 있는 프로젝트 페이지가 없습니다.",
+    "more_pages": "이 프로젝트에는 다른 페이지도 있습니다. 프로젝트를 열면 모두 볼 수 있습니다.",
+    "archived_empty": "보관된 페이지가 없습니다.",
+    "create_failed": "페이지를 만들 수 없습니다.",
+    "move_failed": "페이지를 이동할 수 없습니다. 자기 자신이나 하위 페이지 아래로는 이동할 수 없으며, 중첩 깊이에도 제한이 있습니다.",
+    "moved": "페이지를 이동했습니다."
+  },
+  "sharepoint_attachments": {
+    "upload": "SharePoint에 업로드",
+    "link": "SharePoint 파일 연결",
+    "link_title": "SharePoint에서 파일 연결",
+    "link_description": "라이브러리 \"{library}\"에서 파일을 선택하거나 파일 주소를 붙여넣으세요. 파일은 복사되지 않고 SharePoint에 그대로 남습니다.",
+    "browse_tab": "찾아보기",
+    "url_tab": "주소 붙여넣기",
+    "folder": "폴더",
+    "not_linkable": "첨부할 수 없음",
+    "link_action": "연결",
+    "loading": "불러오는 중…",
+    "empty_folder": "이 폴더는 비어 있습니다.",
+    "load_error": "폴더를 읽을 수 없습니다.",
+    "link_error": "파일을 연결할 수 없습니다.",
+    "url_label": "SharePoint 파일 주소",
+    "url_hint": "SharePoint에서 파일을 연 상태에서 브라우저의 주소를 복사하세요. 공유 링크는 사용할 수 없습니다.",
+    "url_invalid": "SharePoint 주소가 아닌 것 같습니다.",
+    "uploaded_title": "파일을 업로드했습니다",
+    "uploaded_message": "파일이 SharePoint에 있으며 이 작업 항목에 첨부되었습니다.",
+    "linked_title": "파일을 연결했습니다",
+    "linked_message": "SharePoint 파일이 이 작업 항목에 첨부되었습니다. 파일은 복사되지 않았습니다.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "이 파일은 SharePoint에 보관되어 있습니다.",
+    "checksum_mismatch": "저장된 파일이 업로드된 파일과 더 이상 일치하지 않습니다.",
+    "open_in_sharepoint": "SharePoint에서 열기",
+    "take_over_changes": "SharePoint의 변경 사항 가져오기",
+    "updated_title": "첨부 파일을 업데이트했습니다",
+    "updated_message": "첨부 파일에 현재 파일(버전 {number})이 표시됩니다.",
+    "no_changes_title": "변경 사항 없음",
+    "no_changes_message": "표시된 버전 이후 파일이 변경되지 않았습니다.",
+    "update_error": "변경 사항을 가져올 수 없습니다.",
+    "errors": {
+      "sharepoint_unavailable": "이 프로젝트에서는 SharePoint 파일을 첨부할 수 없습니다. SharePoint가 설정되지 않았거나 프로젝트에 SharePoint 라이브러리가 없습니다.",
+      "invalid_path": "이 경로에서는 SharePoint 파일을 연결할 수 없습니다.",
+      "invalid_url": "SharePoint가 브라우저에 표시하는 그대로 파일 주소를 붙여넣으세요.",
+      "outside_library": "이 주소는 이 프로젝트의 SharePoint 라이브러리에 속하지 않습니다.",
+      "url_unavailable": "이 라이브러리에는 주소가 없어 주소로 파일을 찾을 수 없습니다. 목록에서 선택하세요.",
+      "sharing_link": "공유 링크입니다. SharePoint에서 파일을 열어 브라우저의 주소를 복사하거나 목록에서 파일을 선택하세요.",
+      "not_a_file": "파일이 아니라 폴더입니다.",
+      "file_missing": "SharePoint에 더 이상 이 파일이 없습니다.",
+      "already_attached": "이 파일은 이미 이 작업 항목에 첨부되어 있습니다.",
+      "checksum_mismatch": "이 버전의 저장된 파일이 업로드된 파일과 일치하지 않습니다.",
+      "document_missing": "이 첨부 파일의 문서가 더 이상 존재하지 않습니다."
     }
   }
 }

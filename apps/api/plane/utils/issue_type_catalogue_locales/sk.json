@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Úloha",
+    "description": "Práca, ktorú treba urobiť.",
+    "template": "<h3>Cieľ</h3><p></p><h3>Kritériá dokončenia</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Chyba",
+    "description": "Niečo, čo nefunguje tak, ako má.",
+    "template": "<h3>Očakávaný výsledok</h3><p></p><h3>Skutočný výsledok</h3><p></p>",
+    "properties": [
+      {
+        "title": "Závažnosť",
+        "options": ["Kritická", "Vysoká", "Nízka", "Kozmetická"]
+      },
+      {
+        "title": "Prostredie",
+        "description": "Kde sa to vyskytuje: systém, verzia, prehliadač"
+      },
+      {
+        "title": "Kroky na reprodukciu"
+      }
+    ]
+  },
+  "story": {
+    "name": "Používateľský príbeh",
+    "description": "Potreba používateľa opísaná z jeho pohľadu.",
+    "template": "<p>Ako … chcem …, aby som ….</p><h3>Kritériá prijatia</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Žiadosť o zmenu",
+    "description": "Žiadosť o zmenu niečoho dohodnutého alebo už dodaného.",
+    "template": "<h3>Navrhovaná zmena</h3><p></p><h3>Zvažované alternatívy</h3><p></p>",
+    "properties": [
+      {
+        "title": "Dôvod",
+        "description": "Prečo je zmena potrebná"
+      },
+      {
+        "title": "Dopad",
+        "description": "Čo zmena ovplyvní: rozsah, harmonogram, náklady"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Míľnik",
+    "description": "Bod v harmonograme. Začiatok a koniec pripadajú na jeden deň; termín je jeho konečná lehota.",
+    "template": "<h3>Čo musí platiť do tohto dátumu</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

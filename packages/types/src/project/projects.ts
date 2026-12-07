@@ -41,7 +41,16 @@ export interface IPartialProject {
   is_relation_traceability_enabled?: boolean;
   is_relation_relates_to_enabled?: boolean;
   is_relation_duplicate_enabled?: boolean;
+  /** Offer to move dependent work items when a date change breaks a relation; on unless set to false. */
+  is_reschedule_offer_enabled?: boolean;
   is_time_tracking_enabled?: boolean;
+  is_raci_enabled?: boolean;
+  /** Procedure references: the "Procedure step" and "Form" properties of the default work item type. */
+  is_procedure_reference_enabled?: boolean;
+  /** The version of the procedure the project follows, shown in the project header. */
+  procedure_version?: string | null;
+  /** An http(s) link to the document of the procedure. */
+  procedure_url?: string | null;
   project_lead?: IUserLite | string | null;
   network?: number;
   /** Whether the signed-in user has an open request to join this Private project (gallery list only). */
@@ -76,6 +85,11 @@ export interface IProject extends IPartialProject {
   has_group?: boolean;
   /** Whether the project has a project group among the requester's groups. */
   in_my_groups?: boolean;
+  /**
+   * The initiatives the project is linked to (never goals), in list order. Empty while the Initiatives feature is
+   * off, for workspace guests, and for a project whose work items the person may not see (`docs/initiatives.md`).
+   */
+  initiative_ids?: string[];
   timezone?: string;
   start_of_the_week?: EStartOfTheWeek;
   /** Days that count as non-working time in this project, 0 = Sunday ... 6 = Saturday. */

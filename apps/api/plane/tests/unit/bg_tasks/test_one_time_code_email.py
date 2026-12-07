@@ -23,7 +23,8 @@ class TestLanguageFromAcceptHeader:
         [
             ("pl-PL,pl;q=0.9,en;q=0.8", "pl"),
             ("de-AT", "de"),
-            ("uk-UA,uk;q=0.9", "ua"),
+            ("uk-UA,uk;q=0.9", "uk"),
+            ("ua", "uk"),
             ("ka", "ka-ge"),
             ("tr-TR", "tr-TR"),
             ("zh-Hant-TW", "zh-TW"),

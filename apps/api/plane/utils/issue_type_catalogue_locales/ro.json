@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Sarcină",
+    "description": "O lucrare de făcut.",
+    "template": "<h3>Obiectiv</h3><p></p><h3>Criterii de finalizare</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Defect",
+    "description": "Ceva ce nu funcționează așa cum ar trebui.",
+    "template": "<h3>Rezultat așteptat</h3><p></p><h3>Rezultat obținut</h3><p></p>",
+    "properties": [
+      {
+        "title": "Severitate",
+        "options": ["Critică", "Majoră", "Minoră", "Neglijabilă"]
+      },
+      {
+        "title": "Mediu",
+        "description": "Unde apare: sistem, versiune, browser"
+      },
+      {
+        "title": "Pași de reproducere"
+      }
+    ]
+  },
+  "story": {
+    "name": "Poveste de utilizator",
+    "description": "O nevoie a unui utilizator, descrisă din perspectiva sa.",
+    "template": "<p>Ca …, vreau …, pentru ca ….</p><h3>Criterii de acceptare</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Cerere de modificare",
+    "description": "O cerere de a modifica ceva convenit sau deja livrat.",
+    "template": "<h3>Modificare propusă</h3><p></p><h3>Alternative analizate</h3><p></p>",
+    "properties": [
+      {
+        "title": "Motiv",
+        "description": "De ce este necesară modificarea"
+      },
+      {
+        "title": "Impact",
+        "description": "Ce afectează modificarea: domeniu, program, cost"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Etapă importantă",
+    "description": "Un punct din program. Începutul și finalul sunt în aceeași zi; data limită este termenul său.",
+    "template": "<h3>Ce trebuie să fie îndeplinit până la această dată</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

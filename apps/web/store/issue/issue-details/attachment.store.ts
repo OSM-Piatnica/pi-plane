@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -26,6 +27,8 @@ export type TAttachmentUploadStatus = {
 export interface IIssueAttachmentStoreActions {
   // actions
   addAttachments: (issueId: string, attachments: TIssueAttachment[]) => void;
+  /** Adds an attachment the API made elsewhere than through `createAttachment` (a SharePoint file, B5) and updates the count. */
+  addCreatedAttachment: (issueId: string, attachment: TIssueAttachment) => void;
   fetchAttachments: (workspaceSlug: string, projectId: string, issueId: string) => Promise<TIssueAttachment[]>;
   createAttachment: (
     workspaceSlug: string,
@@ -76,6 +79,7 @@ export class IssueAttachmentStore implements IIssueAttachmentStore {
       issueAttachments: computed,
       // actions
       addAttachments: action.bound,
+      addCreatedAttachment: action.bound,
       fetchAttachments: action,
       createAttachment: action,
       removeAttachment: action,
@@ -125,6 +129,15 @@ export class IssueAttachmentStore implements IIssueAttachmentStore {
         attachments.forEach((attachment) => set(this.attachmentMap, attachment.id, attachment));
       });
     }
+  };
+
+  addCreatedAttachment = (issueId: string, attachment: TIssueAttachment) => {
+    this.addAttachments(issueId, [attachment]);
+    runInAction(() => {
+      this.rootIssueStore.issues.updateIssue(issueId, {
+        attachment_count: this.getAttachmentsCountByIssueId(issueId),
+      });
+    });
   };
 
   fetchAttachments = async (workspaceSlug: string, projectId: string, issueId: string) => {

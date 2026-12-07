@@ -193,5 +193,17 @@
     "message": "Сообщение:",
     "reply": "Ответьте на это письмо, чтобы ответить {sender} напрямую.",
     "note": "Примечание: это письмо отправлено на адрес <span>{email}</span>, потому что вы администратор этого рабочего пространства."
+  },
+  "approval_updates": {
+    "title": "Согласование",
+    "version_added": "<strong>{actor}</strong> добавил(а) версию {version} на согласование.",
+    "step_unlocked": "Ваш этап согласования <strong>{step}</strong> теперь доступен (версия {version}).",
+    "step_approved": "<strong>{actor}</strong> согласовал(а) этап <strong>{step}</strong> в версии {version}.",
+    "corrections_requested": "<strong>{actor}</strong> запросил(а) исправления к версии {version}.",
+    "approved": "<strong>{actor}</strong> согласовал(а) версию {version}: все этапы согласованы.",
+    "escalated": "Срок этапа согласования <strong>{step}</strong> истёк (версия {version}).",
+    "corrections_answered": "<strong>{actor}</strong> ответил(а) на исправления к предыдущей версии (ответов: {answered}): см. версию {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> отозвал(а) версию {version}.",
+    "delegated": "<strong>{actor}</strong> делегировал(а) вам этап согласования <strong>{step}</strong>."
   }
 }

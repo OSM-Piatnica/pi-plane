@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Aufgabe",
+    "description": "Eine Arbeit, die zu erledigen ist.",
+    "template": "<h3>Ziel</h3><p></p><h3>Fertigstellungskriterien</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Fehler",
+    "description": "Etwas, das nicht so funktioniert, wie es sollte.",
+    "template": "<h3>Erwartetes Ergebnis</h3><p></p><h3>Tatsächliches Ergebnis</h3><p></p>",
+    "properties": [
+      {
+        "title": "Schweregrad",
+        "options": ["Kritisch", "Schwer", "Gering", "Unwesentlich"]
+      },
+      {
+        "title": "Umgebung",
+        "description": "Wo es auftritt: System, Version, Browser"
+      },
+      {
+        "title": "Schritte zur Reproduktion"
+      }
+    ]
+  },
+  "story": {
+    "name": "User Story",
+    "description": "Ein Bedürfnis eines Benutzers, aus seiner Sicht beschrieben.",
+    "template": "<p>Als … möchte ich …, damit ….</p><h3>Akzeptanzkriterien</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Änderungsantrag",
+    "description": "Ein Antrag, etwas Vereinbartes oder bereits Geliefertes zu ändern.",
+    "template": "<h3>Vorgeschlagene Änderung</h3><p></p><h3>Geprüfte Alternativen</h3><p></p>",
+    "properties": [
+      {
+        "title": "Grund",
+        "description": "Warum die Änderung nötig ist"
+      },
+      {
+        "title": "Auswirkung",
+        "description": "Worauf sich die Änderung auswirkt: Umfang, Zeitplan, Kosten"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Meilenstein",
+    "description": "Ein Punkt im Zeitplan. Start und Ende liegen auf einem Tag; das Fälligkeitsdatum ist seine Frist.",
+    "template": "<h3>Was bis zu diesem Datum erfüllt sein muss</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}

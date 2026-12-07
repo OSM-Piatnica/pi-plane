@@ -1,0 +1,118 @@
+/**
+ * Copyright (c) 2026-present Okręgowa Spółdzielnia Mleczarska w Piątnicy
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { observer } from "mobx-react";
+// plane imports
+import { Badge } from "@makeplane/propel/components/badge";
+import type { BadgeVariant } from "@makeplane/propel/components/badge";
+import { Button } from "@makeplane/propel/components/button";
+import { useTranslation } from "@plane/i18n";
+import { cn, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import type { TApprovalVersionRow, TApprovalVersionRowState } from "@plane/utils";
+// components
+import { DocumentThumbnail, isPreviewable } from "@/components/document-viewer";
+import type { TDocumentSource } from "@/components/document-viewer";
+// hooks
+import { useMember } from "@/hooks/store/use-member";
+// local imports
+import { WithdrawVersionControl } from "./withdraw-version-control";
+
+/** Only the newest versions show a thumbnail: each one reads the whole file to draw its first page. */
+export const THUMBNAIL_VERSION_LIMIT = 6;
+
+const STATE_BADGE: Record<TApprovalVersionRowState, BadgeVariant> = {
+  approved: "success",
+  corrections: "danger",
+  in_approval: "info",
+  older: "neutral",
+  withdrawn: "warning",
+};
+
+type TProps = {
+  rows: TApprovalVersionRow[];
+  /** The version whose steps are shown below. */
+  selectedNumber: number;
+  /** The file of a version, as the viewer takes it; undefined while the document is loading. */
+  getSource: (row: TApprovalVersionRow) => TDocumentSource | undefined;
+  onSelect: (number: number) => void;
+  onOpen: (number: number) => void;
+  /** The version the person may withdraw now (the latest, while nobody has decided on it), if any (C8b). */
+  withdrawableNumber?: number;
+  onWithdraw?: (number: number) => Promise<void>;
+};
+
+/** The versions of an acceptance, newest first: thumbnail, author, date, and how far its approval went. */
+export const AcceptanceVersionList = observer(function AcceptanceVersionList(props: TProps) {
+  const { rows, selectedNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
+  const { t } = useTranslation();
+  const { getUserDetails } = useMember();
+
+  return (
+    <ul className="space-y-2" data-testid="acceptance-versions">
+      {rows.map((row, index) => {
+        const source = getSource(row);
+        const selected = row.number === selectedNumber;
+        const author = row.createdBy ? getUserDetails(row.createdBy)?.display_name : undefined;
+        return (
+          <li
+            key={row.number}
+            data-testid="acceptance-version"
+            className={cn(
+              "flex items-center gap-3 rounded-md border p-2",
+              selected ? "border-accent-strong bg-accent-subtle" : "border-subtle"
+            )}
+          >
+            <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-layer-1">
+              {source && index < THUMBNAIL_VERSION_LIMIT && isPreviewable(source.mimeType, source.name) ? (
+                <DocumentThumbnail source={source} size={56} />
+              ) : (
+                <span className="text-body-xs-medium text-tertiary">v{row.number}</span>
+              )}
+            </div>
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-body-sm-medium text-primary">
+                  {t("approval.version_number", { number: row.number })}
+                </span>
+                <Badge variant={STATE_BADGE[row.state]} size="sm" label={t(`approval.version_state.${row.state}`)} />
+              </div>
+              <p className="truncate text-body-xs-regular text-secondary">
+                {[author, `${renderFormattedDate(row.createdAt)} ${renderFormattedTime(row.createdAt)}`]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <p className="text-body-xs-regular text-tertiary">
+                {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-1">
+              <Button
+                variant={selected ? "secondary" : "tertiary"}
+                size="sm"
+                stretch="auto"
+                label={t("approval.show_steps")}
+                aria-pressed={selected}
+                disabled={selected || row.state === "withdrawn"}
+                onClick={() => onSelect(row.number)}
+              />
+              <Button
+                variant="tertiary"
+                size="sm"
+                stretch="auto"
+                label={t("approval.open_version")}
+                disabled={!source}
+                onClick={() => onOpen(row.number)}
+              />
+              {onWithdraw && row.number === withdrawableNumber && (
+                <WithdrawVersionControl number={row.number} onWithdraw={onWithdraw} />
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+});
