@@ -64,9 +64,9 @@ app.conf.beat_schedule = {
         "schedule": schedule(run_every=timedelta(minutes=METRICS_PUSH_INTERVAL_MINUTES)),
     },
     # People's Microsoft To Do, both ways (does nothing unless the Microsoft sign-in's To Do switch is on)
-    "check-every-five-minutes-to-sync-microsoft-todo": {
+    "sync-microsoft-todo": {
         "task": "plane.bgtasks.microsoft_todo_task.stack_microsoft_todo_syncs",
-        "schedule": crontab(minute="*/5"),  # Every 5 minutes
+        "schedule": crontab(minute="*/2"),  # Every 2 minutes
     },
     # Ticks hourly, the task itself sends only at WORK_ITEM_DUE_REMINDER_HOUR in its own timezone
     "check-every-hour-to-send-due-reminders": {

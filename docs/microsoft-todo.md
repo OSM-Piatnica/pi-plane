@@ -66,10 +66,11 @@ tried again, and keeps its list from being removed as empty.
 
 ## How it works
 
-Every 5 minutes (Celery beat, `stack_microsoft_todo_syncs`) Pi-Plane syncs each connected person: first it reads the
+Every 2 minutes (Celery beat, `stack_microsoft_todo_syncs`) Pi-Plane syncs each connected person: first it reads the
 tasks of their Pi-Plane lists and takes over what they did in To Do (ticks, due dates, new tasks), then it sends what
 changed in Pi-Plane. A task is only sent again when what it shows changes. Changes made on either side reach the other
-within about 5 minutes.
+within about 2 minutes. A run for one person never overlaps the previous one (a lock); the interval is set in
+`apps/api/plane/celery.py`.
 
 Microsoft does not let an application create To Do tasks on its own (the application permission is not supported for
 creating tasks), so Pi-Plane acts as the person, with the delegated permission `Tasks.ReadWrite`. **Connect Microsoft
