@@ -5,15 +5,27 @@
  * See the LICENSE file for details.
  */
 
+import { lazy } from "react";
 import { observer } from "mobx-react";
 // components
-import { CycleCreateUpdateModal } from "@/components/cycles/modal";
-import { CreateUpdateModuleModal } from "@/components/modules";
-import { CreatePageModal } from "@/components/pages/modals/create-page-modal";
-import { CreateUpdateProjectViewModal } from "@/components/views/modal";
+import { RenderOnceOpen } from "@/components/common/render-once-open";
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { EPageStoreType } from "@/hooks/store";
+
+// the modals are fetched when first opened, so the page does not load their code (forms, editor, charts) up front
+const CycleCreateUpdateModal = lazy(() =>
+  import("@/components/cycles/modal").then((module) => ({ default: module.CycleCreateUpdateModal }))
+);
+const CreateUpdateModuleModal = lazy(() =>
+  import("@/components/modules/modal").then((module) => ({ default: module.CreateUpdateModuleModal }))
+);
+const CreatePageModal = lazy(() =>
+  import("@/components/pages/modals/create-page-modal").then((module) => ({ default: module.CreatePageModal }))
+);
+const CreateUpdateProjectViewModal = lazy(() =>
+  import("@/components/views/modal").then((module) => ({ default: module.CreateUpdateProjectViewModal }))
+);
 
 export type TProjectLevelModalsProps = {
   workspaceSlug: string;
@@ -36,33 +48,41 @@ export const ProjectLevelModals = observer(function ProjectLevelModals(props: TP
 
   return (
     <>
-      <CycleCreateUpdateModal
-        isOpen={isCreateCycleModalOpen}
-        handleClose={() => toggleCreateCycleModal(false)}
-        workspaceSlug={workspaceSlug.toString()}
-        projectId={projectId.toString()}
-      />
-      <CreateUpdateModuleModal
-        isOpen={isCreateModuleModalOpen}
-        onClose={() => toggleCreateModuleModal(false)}
-        workspaceSlug={workspaceSlug.toString()}
-        projectId={projectId.toString()}
-      />
-      <CreateUpdateProjectViewModal
-        isOpen={isCreateViewModalOpen}
-        onClose={() => toggleCreateViewModal(false)}
-        workspaceSlug={workspaceSlug.toString()}
-        projectId={projectId.toString()}
-      />
-      <CreatePageModal
-        workspaceSlug={workspaceSlug.toString()}
-        projectId={projectId.toString()}
-        isModalOpen={createPageModal.isOpen}
-        pageAccess={createPageModal.pageAccess}
-        handleModalClose={() => toggleCreatePageModal({ isOpen: false })}
-        redirectionEnabled
-        storeType={EPageStoreType.PROJECT}
-      />
+      <RenderOnceOpen isOpen={isCreateCycleModalOpen}>
+        <CycleCreateUpdateModal
+          isOpen={isCreateCycleModalOpen}
+          handleClose={() => toggleCreateCycleModal(false)}
+          workspaceSlug={workspaceSlug.toString()}
+          projectId={projectId.toString()}
+        />
+      </RenderOnceOpen>
+      <RenderOnceOpen isOpen={isCreateModuleModalOpen}>
+        <CreateUpdateModuleModal
+          isOpen={isCreateModuleModalOpen}
+          onClose={() => toggleCreateModuleModal(false)}
+          workspaceSlug={workspaceSlug.toString()}
+          projectId={projectId.toString()}
+        />
+      </RenderOnceOpen>
+      <RenderOnceOpen isOpen={isCreateViewModalOpen}>
+        <CreateUpdateProjectViewModal
+          isOpen={isCreateViewModalOpen}
+          onClose={() => toggleCreateViewModal(false)}
+          workspaceSlug={workspaceSlug.toString()}
+          projectId={projectId.toString()}
+        />
+      </RenderOnceOpen>
+      <RenderOnceOpen isOpen={createPageModal.isOpen}>
+        <CreatePageModal
+          workspaceSlug={workspaceSlug.toString()}
+          projectId={projectId.toString()}
+          isModalOpen={createPageModal.isOpen}
+          pageAccess={createPageModal.pageAccess}
+          handleModalClose={() => toggleCreatePageModal({ isOpen: false })}
+          redirectionEnabled
+          storeType={EPageStoreType.PROJECT}
+        />
+      </RenderOnceOpen>
     </>
   );
 });
