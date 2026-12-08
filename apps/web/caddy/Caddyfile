@@ -29,6 +29,15 @@
 		X-XSS-Protection "1; mode=block"
 	}
 
+	# Compress what the browser downloads on first load: the JS bundles are ~20 MB raw and ~6 MB gzipped.
+	# Without this every visit pulls them uncompressed, which keeps the loading spinner up for seconds on
+	# a slow link. Caddy leaves a response alone when it is already encoded.
+	encode zstd gzip
+
+	# Built assets carry a content hash in their file name, so a URL never changes its content
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
 	# SPA fallback
 	try_files {path} /index.html
 	file_server
