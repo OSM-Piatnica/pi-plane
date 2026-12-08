@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+# lokalne notatki z sekretami - nigdy do repozytorium
+cos.txt
+info.txt
 *.pem
 *.cer
 *.key
