@@ -54,7 +54,7 @@ import { isProjectLead } from "@/helpers/project-lead";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
 import { useProjectNavigationPreferences } from "@/hooks/use-navigation-preferences";
 import { usePlatformOS } from "@/hooks/use-platform-os";
-import { useNavigationItems } from "@/components/navigations";
+import { useNavigationItems } from "@/components/navigations/use-navigation-items";
 import { ProjectNavigationRoot } from "@/components/sidebar";
 // local imports
 import { HIGHLIGHT_CLASS, highlightIssueOnDrop } from "../../issues/issue-layouts/utils";

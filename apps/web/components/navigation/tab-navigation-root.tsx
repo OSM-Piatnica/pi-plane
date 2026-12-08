@@ -17,7 +17,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
 import { isProjectLead } from "@/helpers/project-lead";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
-import { useNavigationItems } from "@/components/navigations";
+import { useNavigationItems } from "@/components/navigations/use-navigation-items";
 // local imports
 import { LeaveProjectModal } from "../project/leave-project-modal";
 import { PublishProjectModal } from "../project/publish-project/modal";
