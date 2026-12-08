@@ -5,7 +5,7 @@
  * See the LICENSE file for details.
  */
 
-import { useState, useRef, useEffect } from "react";
+import { lazy, useState, useRef, useEffect } from "react";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
 import { observer } from "mobx-react";
@@ -22,7 +22,7 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { Loader } from "@plane/blocks/skeleton";
 import { copyUrlToClipboard, cn, orderJoinedProjects } from "@plane/utils";
 // components
-import { CreateProjectModal } from "@/components/project/create-project-modal";
+import { RenderOnceOpen } from "@/components/common/render-once-open";
 import { SidebarNavItem } from "@/components/sidebar/sidebar-navigation";
 // hooks
 import { useAppTheme } from "@/hooks/store/use-app-theme";
@@ -33,6 +33,11 @@ import { useProjectNavigationPreferences } from "@/hooks/use-navigation-preferen
 import type { TProject } from "@plane/types";
 // local imports
 import { SidebarProjectsListItem } from "./projects-list-item";
+
+// fetched when first opened
+const CreateProjectModal = lazy(() =>
+  import("@/components/project/create-project-modal").then((module) => ({ default: module.CreateProjectModal }))
+);
 
 export const SidebarProjectsList = observer(function SidebarProjectsList() {
   // states
@@ -157,12 +162,14 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
   return (
     <>
       {workspaceSlug && (
-        <CreateProjectModal
-          isOpen={isProjectModalOpen}
-          onClose={() => setIsProjectModalOpen(false)}
-          setToFavorite={false}
-          workspaceSlug={workspaceSlug.toString()}
-        />
+        <RenderOnceOpen isOpen={isProjectModalOpen}>
+          <CreateProjectModal
+            isOpen={isProjectModalOpen}
+            onClose={() => setIsProjectModalOpen(false)}
+            setToFavorite={false}
+            workspaceSlug={workspaceSlug.toString()}
+          />
+        </RenderOnceOpen>
       )}
       <div
         ref={containerRef}
