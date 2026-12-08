@@ -307,7 +307,7 @@ def _remove_item(item_id, reason):
 # Graph nie pozwala wylistowac elementow konektora, wiec zapamietujemy je lokalnie:
 # - zadanie usuniete w Plane (albo z usunietego projektu) jest usuwane z Copilota,
 # - zadanie, w ktorym nic sie nie zmienilo (tresc i uprawnienia), nie jest wysylane
-#   ponownie - dzieki temu synchronizacje mozna uruchamiac czesto (np. co 30 minut).
+#   ponownie - dzieki temu synchronizacje mozna uruchamiac czesto (np. co 5 minut).
 # Raz na dobe wszystko jest wysylane od nowa. Plik zawiera tylko identyfikatory i skroty.
 STATE_FILE = settings.STATE_DIR / "sync_state.json"
 LOCK_FILE = settings.STATE_DIR / "sync.lock"
@@ -538,8 +538,10 @@ def _run_sync(allow_mass_delete, full):
         for gid in gone:
             if not _remove_item(gid, "usuniete w Plane"):
                 kept[gid] = previous[gid]
-    # pelna wysylka zaliczona tylko wtedy, gdy wszystko sie udalo
-    clean = not total_failed and not unreadable_projects
+    # Pelna wysylka zaliczona, gdy wszystkie odczytane zadania trafily do Graph. Projekty
+    # niedostepne dla tokena (HTTP 403) jej nie blokuja: i tak nic z nich nie wysylamy ani nie
+    # usuwamy, a inaczej kazdy przebieg bylby pelny (wysylka wszystkich zadan co kilka minut).
+    clean = not total_failed
     _save_state({**kept, **present}, started if full and clean else last_full)
 
     print("")

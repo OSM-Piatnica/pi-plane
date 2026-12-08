@@ -46,7 +46,7 @@ def test_an_exception_does_not_stop_the_service():
     assert scheduler.run_once(sync, graph) == 1
 
 
-@pytest.mark.parametrize(("value", "minutes"), [("", 30), ("15", 15), ("1", 5), ("abc", 30)])
+@pytest.mark.parametrize(("value", "minutes"), [("", 5), ("15", 15), ("1", 5), ("abc", 5)])
 def test_interval(monkeypatch, value, minutes):
     monkeypatch.setenv("COPILOT_SYNC_INTERVAL_MINUTES", value)
     assert scheduler._interval_seconds() == minutes * 60

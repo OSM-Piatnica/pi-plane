@@ -16,20 +16,27 @@ from config import settings
 GRAPH_SCOPE = ["https://graph.microsoft.com/.default"]
 
 
+_app = None
+
+
+def _msal_app():
+    """Jedna aplikacja MSAL na proces - tylko wtedy dziala jej pamiec tokenow. Nowa aplikacja
+    przy kazdym wywolaniu oznaczalaby logowanie do Entra ID przy kazdym zapytaniu do Graph."""
+    global _app
+    if _app is None:
+        _app = msal.ConfidentialClientApplication(
+            client_id=settings.AZURE_CLIENT_ID,
+            client_credential=settings.AZURE_CLIENT_SECRET,
+            authority=f"https://login.microsoftonline.com/{settings.AZURE_TENANT_ID}",
+        )
+    return _app
+
+
 def get_access_token() -> str:
     """Zwraca ważny token dostępu (Bearer token) do wywoływania Microsoft Graph API."""
-    authority = f"https://login.microsoftonline.com/{settings.AZURE_TENANT_ID}"
-
-    app = msal.ConfidentialClientApplication(
-        client_id=settings.AZURE_CLIENT_ID,
-        client_credential=settings.AZURE_CLIENT_SECRET,
-        authority=authority,
-    )
-
-    # Najpierw próbuje z cache (jeśli token jeszcze ważny), inaczej pobiera nowy
-    result = app.acquire_token_silent(GRAPH_SCOPE, account=None)
-    if not result:
-        result = app.acquire_token_for_client(scopes=GRAPH_SCOPE)
+    # acquire_token_for_client sam zwraca token z pamieci, dopoki jest wazny
+    # (i pobiera nowy dopiero przed jego wygasnieciem).
+    result = _msal_app().acquire_token_for_client(scopes=GRAPH_SCOPE)
 
     if "access_token" not in result:
         error = result.get("error")

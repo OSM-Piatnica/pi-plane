@@ -98,6 +98,11 @@ class TestFrequentRuns:
         _, pushed, _, _ = run([P1], {"p1": [it("a"), it("b")]}, keep_state=True)
         assert pushed == []
 
+    def test_a_project_the_token_cannot_read_does_not_make_every_run_full(self, run):
+        run([P1, P2], {"p1": [it("a"), it("b")]}, unreadable={"p2"})
+        _, pushed, _, _ = run([P1, P2], {"p1": [it("a"), it("b")]}, unreadable={"p2"}, keep_state=True)
+        assert pushed == []
+
     def test_only_the_changed_work_item_is_sent(self, run):
         run([P1], {"p1": [it("a"), it("b")]})
         _, pushed, _, _ = run([P1], {"p1": [it("a"), it("b", name="nowa nazwa")]}, keep_state=True)

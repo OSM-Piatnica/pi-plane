@@ -12,7 +12,7 @@ The code is in `apps/copilot-connector`; the image is `ghcr.io/osm-piatnica/pi-p
 
 ## What it does
 
-Every `COPILOT_SYNC_INTERVAL_MINUTES` (30 by default) it:
+Every `COPILOT_SYNC_INTERVAL_MINUTES` (5 by default, at least 5) it:
 
 1. checks the connection and its schema in Microsoft Graph, and creates or updates them when they are missing or older than the code (the first time this takes 5–15 minutes);
 2. reads every project of the workspace through the public API, with a [bot token](bot-tokens.md);
@@ -49,7 +49,7 @@ In every mode the rules of Plane still apply: only active members of the project
    COPILOT_PLANE_WORKSPACE_SLUG=<workspace slug>
    COPILOT_PLANE_API_TOKEN=<bot token>
    COPILOT_ACL_TYPE=precise
-   COPILOT_SYNC_INTERVAL_MINUTES=30
+   COPILOT_SYNC_INTERVAL_MINUTES=5
    ```
 
    Restart the stack (`./swarm.sh restart`, or `docker stack deploy` again).

@@ -17,7 +17,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
-DEFAULT_INTERVAL_MINUTES = 30
+DEFAULT_INTERVAL_MINUTES = 5
 MIN_INTERVAL_MINUTES = 5
 # Po bledzie konfiguracji (brak zmiennych) nie restartujemy w kolko - czekamy i konczymy.
 CONFIG_ERROR_SLEEP_SECONDS = 600
