@@ -5,7 +5,7 @@
  */
 
 import { expect, it, vi } from "vitest";
-import { redirectToSignIn } from "../../lib/auth-redirect";
+import { redirectToPath, redirectToSignIn } from "../../lib/auth-redirect";
 
 it.each([
   ["/osm/", "", ""],
@@ -20,6 +20,20 @@ it.each([
 it("keeps the existing destination if already on sign-in", () => {
   const replace = vi.fn();
   redirectToSignIn({ pathname: "/", search: "?next_path=%2Fosm%2F", hash: "", replace });
+
+  expect(replace).not.toHaveBeenCalled();
+});
+
+it("loads the destination after sign-in as a new document, replacing the sign-in entry", () => {
+  const replace = vi.fn();
+  redirectToPath({ pathname: "/", search: "?next_path=%2Fosm%2F", hash: "", replace }, "/osm/");
+
+  expect(replace).toHaveBeenCalledExactlyOnceWith("/osm/");
+});
+
+it("does not reload the page it is already on", () => {
+  const replace = vi.fn();
+  redirectToPath({ pathname: "/onboarding", search: "", hash: "", replace }, "/onboarding");
 
   expect(replace).not.toHaveBeenCalled();
 });
