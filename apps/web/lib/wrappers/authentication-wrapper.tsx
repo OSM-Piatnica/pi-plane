@@ -17,8 +17,7 @@ import { EPageTypes } from "@/helpers/authentication.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser, useUserProfile, useUserSettings } from "@/hooks/store/user";
-import { useAppRouter } from "@/hooks/use-app-router";
-import { redirectToSignIn } from "@/lib/auth-redirect";
+import { redirectToPath, redirectToSignIn } from "@/lib/auth-redirect";
 
 type TPageType = EPageTypes;
 
@@ -41,12 +40,7 @@ type TAuthenticationWrapper = {
 // to use.
 const isValidURL = isValidNextPath;
 
-function SignInRedirect() {
-  useEffect(() => {
-    // Load sign-in as a new document so a pending router transition cannot keep the protected route mounted.
-    redirectToSignIn(window.location);
-  }, []);
-
+function RedirectSpinner() {
   return (
     <div className="relative flex h-screen w-full items-center justify-center">
       <LogoSpinner />
@@ -54,8 +48,29 @@ function SignInRedirect() {
   );
 }
 
+function SignInRedirect() {
+  useEffect(() => {
+    // Load sign-in as a new document so a pending router transition cannot keep the protected route mounted.
+    redirectToSignIn(window.location);
+  }, []);
+
+  return <RedirectSpinner />;
+}
+
+/**
+ * Leaves the page once, after render, as a new document. A router.push from render ran again on
+ * every re-render of this observer, each one cancelling the previous navigation, so after SSO the
+ * sign-in page (`/?next_path=/osm/`) never reached the workspace: blank page, progress bar stuck.
+ */
+function PathRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    redirectToPath(window.location, to);
+  }, [to]);
+
+  return <RedirectSpinner />;
+}
+
 export const AuthenticationWrapper = observer(function AuthenticationWrapper(props: TAuthenticationWrapper) {
-  const router = useAppRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next_path");
   // props
@@ -115,15 +130,12 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
     if (!currentUser?.id) return <>{children}</>;
     else {
       if (currentUserProfile?.id && isUserOnboard) {
-        const currentRedirectRoute = getWorkspaceRedirectionUrl();
-        router.push(currentRedirectRoute);
-        return <></>;
+        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
       } else {
         // A new account still follows next_path: an invite link is a public
         // page, and accepting the invite there is what gives the user a
         // workspace before onboarding. Private pages send them on to /onboarding.
-        router.push(nextPath && isValidURL(nextPath) ? nextPath : "/onboarding");
-        return <></>;
+        return <PathRedirect to={nextPath && isValidURL(nextPath) ? nextPath : "/onboarding"} />;
       }
     }
   }
@@ -133,9 +145,7 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
       return <SignInRedirect />;
     } else {
       if (currentUser && currentUserProfile?.id && isUserOnboard) {
-        const currentRedirectRoute = getWorkspaceRedirectionUrl();
-        router.replace(currentRedirectRoute);
-        return <></>;
+        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
       } else return <>{children}</>;
     }
   }
@@ -145,9 +155,7 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
       return <SignInRedirect />;
     } else {
       if (currentUser && !currentUser?.is_password_autoset && currentUserProfile?.id && isUserOnboard) {
-        const currentRedirectRoute = getWorkspaceRedirectionUrl();
-        router.push(currentRedirectRoute);
-        return <></>;
+        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
       } else return <>{children}</>;
     }
   }
@@ -155,10 +163,7 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
   if (pageType === EPageTypes.AUTHENTICATED) {
     if (currentUser?.id) {
       if (currentUserProfile && currentUserProfile?.id && isUserOnboard) return <>{children}</>;
-      else {
-        router.push(`/onboarding`);
-        return <></>;
-      }
+      else return <PathRedirect to="/onboarding" />;
     } else {
       return <SignInRedirect />;
     }
