@@ -24,16 +24,39 @@ it("keeps the existing destination if already on sign-in", () => {
   expect(replace).not.toHaveBeenCalled();
 });
 
-it("loads the destination after sign-in as a new document, replacing the sign-in entry", () => {
-  const replace = vi.fn();
-  redirectToPath({ pathname: "/", search: "?next_path=%2Fosm%2F", hash: "", replace }, "/osm/");
+const origin = "https://plane.example.test";
 
+it("loads the workspace after sign-in with its canonical trailing slash", () => {
+  const replace = vi.fn();
+  const location = { origin, pathname: "/", search: "?next_path=%2Fosm", hash: "", replace };
+
+  expect(redirectToPath(location, "/osm")).toBe(true);
   expect(replace).toHaveBeenCalledExactlyOnceWith("/osm/");
 });
 
-it("does not reload the page it is already on", () => {
+it("uses the default workspace short link and preserves the query and fragment", () => {
   const replace = vi.fn();
-  redirectToPath({ pathname: "/onboarding", search: "", hash: "", replace }, "/onboarding");
+  const location = { origin, pathname: "/", search: "", hash: "", replace };
 
+  expect(redirectToPath(location, "/osm/browse/PROJ-7?tab=details#activity", "osm")).toBe(true);
+  expect(replace).toHaveBeenCalledExactlyOnceWith("/i/PROJ-7/?tab=details#activity");
+});
+
+it("does not reload when the current address already matches the canonical destination", () => {
+  const replace = vi.fn();
+  const location = { origin, pathname: "/onboarding/", search: "", hash: "", replace };
+
+  expect(redirectToPath(location, "/onboarding")).toBe(true);
   expect(replace).not.toHaveBeenCalled();
 });
+
+it.each(["https://example.test/workspace/", "//example.test/workspace/"])(
+  "rejects a destination outside the app origin",
+  (path) => {
+    const replace = vi.fn();
+    const location = { origin, pathname: "/", search: "", hash: "", replace };
+
+    expect(redirectToPath(location, path)).toBe(false);
+    expect(replace).not.toHaveBeenCalled();
+  }
+);

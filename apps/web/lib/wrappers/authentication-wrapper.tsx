@@ -15,6 +15,7 @@ import { LogoSpinner } from "@/components/common/logo-spinner";
 import { isValidNextPath } from "@plane/utils";
 import { EPageTypes } from "@/helpers/authentication.helper";
 // hooks
+import { useRoutePolicy } from "@/app/compat/next/route-policy-context";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser, useUserProfile, useUserSettings } from "@/hooks/store/user";
 import { redirectToPath, redirectToSignIn } from "@/lib/auth-redirect";
@@ -62,10 +63,15 @@ function SignInRedirect() {
  * every re-render of this observer, each one cancelling the previous navigation, so after SSO the
  * sign-in page (`/?next_path=/osm/`) never reached the workspace: blank page, progress bar stuck.
  */
-function PathRedirect({ to }: { to: string }) {
+function PathRedirect({ to, nextPath }: { to: string; nextPath?: string | null }) {
+  const { defaultWorkspaceSlug } = useRoutePolicy();
+
   useEffect(() => {
-    redirectToPath(window.location, to);
-  }, [to]);
+    const location = window.location;
+    if (nextPath && isValidURL(nextPath) && redirectToPath(location, nextPath, defaultWorkspaceSlug)) return;
+
+    redirectToPath(location, to, defaultWorkspaceSlug);
+  }, [defaultWorkspaceSlug, nextPath, to]);
 
   return <RedirectSpinner />;
 }
@@ -94,27 +100,12 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
       currentUserProfile?.onboarding_step?.workspace_join) ||
     false;
 
-  const getWorkspaceRedirectionUrl = (): string => {
-    let redirectionRoute = "/create-workspace";
-
-    // validating the nextPath from the router query
-    if (nextPath && isValidURL(nextPath.toString())) {
-      redirectionRoute = nextPath.toString();
-      return redirectionRoute;
-    }
-
-    // validate the last and fallback workspace_slug
-    const currentWorkspaceSlug =
+  const getWorkspaceFallbackPath = (): string => {
+    const slug =
       currentUserSettings?.workspace?.last_workspace_slug || currentUserSettings?.workspace?.fallback_workspace_slug;
-
-    // validate the current workspace_slug is available in the user's workspace list
-    const isCurrentWorkspaceValid = Object.values(workspaces || {}).findIndex(
-      (workspace) => workspace.slug === currentWorkspaceSlug
-    );
-
-    if (isCurrentWorkspaceValid >= 0) redirectionRoute = `/${currentWorkspaceSlug}`;
-
-    return redirectionRoute;
+    return slug && Object.values(workspaces || {}).some((workspace) => workspace.slug === slug)
+      ? `/${slug}`
+      : "/create-workspace";
   };
 
   if ((isUserSWRLoading || isUserLoading || workspacesLoader) && !currentUser?.id)
@@ -130,12 +121,12 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
     if (!currentUser?.id) return <>{children}</>;
     else {
       if (currentUserProfile?.id && isUserOnboard) {
-        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
+        return <PathRedirect to={getWorkspaceFallbackPath()} nextPath={nextPath} />;
       } else {
         // A new account still follows next_path: an invite link is a public
         // page, and accepting the invite there is what gives the user a
         // workspace before onboarding. Private pages send them on to /onboarding.
-        return <PathRedirect to={nextPath && isValidURL(nextPath) ? nextPath : "/onboarding"} />;
+        return <PathRedirect to="/onboarding" nextPath={nextPath} />;
       }
     }
   }
@@ -145,7 +136,7 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
       return <SignInRedirect />;
     } else {
       if (currentUser && currentUserProfile?.id && isUserOnboard) {
-        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
+        return <PathRedirect to={getWorkspaceFallbackPath()} nextPath={nextPath} />;
       } else return <>{children}</>;
     }
   }
@@ -155,7 +146,7 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
       return <SignInRedirect />;
     } else {
       if (currentUser && !currentUser?.is_password_autoset && currentUserProfile?.id && isUserOnboard) {
-        return <PathRedirect to={getWorkspaceRedirectionUrl()} />;
+        return <PathRedirect to={getWorkspaceFallbackPath()} nextPath={nextPath} />;
       } else return <>{children}</>;
     }
   }
