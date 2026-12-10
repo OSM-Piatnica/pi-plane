@@ -1,5 +1,6 @@
 # Copyright (c) 2023-present Plane Software, Inc. and contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
 """
@@ -42,6 +43,13 @@ def _signup_disabled(db, monkeypatch):
     )
     yield
     cache.delete_pattern("throttle_authentication_*")
+
+
+@pytest.fixture(autouse=True)
+def _no_signup_code():
+    # With SMTP set up the fork asks for an emailed code at password sign-up; the tests below cover the path without it
+    with patch("plane.authentication.views.app.email.is_signup_email_verification_required", return_value=False):
+        yield
 
 
 @pytest.fixture
@@ -92,12 +100,37 @@ class TestSignUpDisabledInvitee:
         assert _error_code(response) == "5015"
         assert not User.objects.filter(email="nobody@plane.so").exists()
 
+    def test_password_sign_up_confirmed_by_its_emailed_code_needs_no_token(self, invite):
+        # The fork's emailed sign-up code proves the mailbox, so the invite link's token is not needed as well
+        with (
+            patch("plane.authentication.views.app.email.is_signup_email_verification_required", return_value=True),
+            patch("plane.authentication.views.app.email.SignUpEmailVerification"),
+        ):
+            response = Client(HTTP_USER_AGENT="Mozilla/5.0").post(
+                reverse("sign-up"), {"email": INVITEE_EMAIL, "password": PASSWORD, "code": "12345678"}
+            )
+
+        assert _error_code(response) is None
+        assert User.objects.get(email=INVITEE_EMAIL).is_email_verified is True
+
+    def test_uninvited_email_is_rejected_even_with_a_confirmed_code(self):
+        with (
+            patch("plane.authentication.views.app.email.is_signup_email_verification_required", return_value=True),
+            patch("plane.authentication.views.app.email.SignUpEmailVerification"),
+        ):
+            response = Client(HTTP_USER_AGENT="Mozilla/5.0").post(
+                reverse("sign-up"), {"email": "nobody@plane.so", "password": PASSWORD, "code": "12345678"}
+            )
+
+        assert _error_code(response) == "5015"
+        assert not User.objects.filter(email="nobody@plane.so").exists()
+
     def test_magic_code_sign_up_by_an_invitee_is_allowed(self, invite):
         ri = redis_instance()
-        ri.delete(f"magic_{INVITEE_EMAIL}", f"magic_{INVITEE_EMAIL}:issued")
-        with patch("plane.bgtasks.magic_link_code_task.magic_link.delay"):
+        ri.delete(f"one_time_code_{INVITEE_EMAIL}", f"one_time_code_{INVITEE_EMAIL}:issued")
+        with patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay"):
             Client().post(reverse("magic-generate"), {"email": INVITEE_EMAIL}, content_type="application/json")
-        code = json.loads(ri.get(f"magic_{INVITEE_EMAIL}"))["token"]
+        code = json.loads(ri.get(f"one_time_code_{INVITEE_EMAIL}"))["token"]
 
         response = Client(HTTP_USER_AGENT="Mozilla/5.0").post(
             reverse("magic-sign-up"), {"email": INVITEE_EMAIL, "code": code}

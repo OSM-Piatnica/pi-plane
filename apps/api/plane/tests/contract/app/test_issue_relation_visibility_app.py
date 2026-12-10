@@ -1,5 +1,6 @@
 # Copyright (c) 2023-present Plane Software, Inc. and contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
 """Work item relations only reach work items the caller can view.
@@ -188,7 +189,9 @@ def _related_rows(issue_id):
 
 
 def _requested_issue_ids(activity):
-    assert activity.delay.called
+    if not activity.delay.called:
+        # The fork records no activity when nothing was created
+        return set()
     return {str(i) for i in json.loads(activity.delay.call_args.kwargs["requested_data"])["issues"]}
 
 
