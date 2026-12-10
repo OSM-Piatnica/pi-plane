@@ -68,7 +68,7 @@ def signed_up(db, setup_instance):
     return user, client, APIToken.objects.create(user=user)
 
 
-@patch("plane.bgtasks.magic_link_code_task.magic_link.delay")
+@patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
 def magic_sign_in(_mock):
     redis_instance().delete(f"magic_{EMAIL}", f"magic_{EMAIL}:issued")
     browser().post(reverse("magic-generate"), {"email": EMAIL}, content_type="application/json")
