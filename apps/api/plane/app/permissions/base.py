@@ -147,8 +147,12 @@ def issue_hidden_from_guest_user(user_id, project_id, issue_id, slug=None):
         return False
 
     # Active workspace admins can already change their own project role, so they are never restricted.
-    workspace_scope = {"workspace__slug": slug} if slug is not None else {"workspace__workspace_project__id": project_id}
-    if WorkspaceMember.objects.filter(**workspace_scope, member_id=user_id, role=ROLE.ADMIN.value, is_active=True).exists():
+    workspace_scope = (
+        {"workspace__slug": slug} if slug is not None else {"workspace__workspace_project__id": project_id}
+    )
+    if WorkspaceMember.objects.filter(
+        **workspace_scope, member_id=user_id, role=ROLE.ADMIN.value, is_active=True
+    ).exists():
         return False
 
     owns_issue = Issue.objects.filter(pk=issue_id, created_by_id=user_id, **scope).exists()
