@@ -300,3 +300,25 @@ def test_other_errors_after_a_save_are_still_reported(plane):
     with (mock.patch.object(srv, "_get", side_effect=srv.PlaneError("Plane: HTTP 500 - blad serwera")),
           pytest.raises(Exception, match="HTTP 500")):
         call("confirm_work_item_change", confirmation_token=prepared["confirmation_token"])
+
+
+def raw(name, **args):
+    async def run():
+        return await srv.build_server().call_tool(name, args)
+    return anyio.run(run)
+
+
+@pytest.mark.parametrize("tool, args", [("list_work_items", {"project": "OSM"}), ("get_work_item", {"key": "OSM-7"}),
+                                         ("search_work_items", {"query": "OSM-7"})])
+def test_work_items_come_with_links_to_plane(plane, tool, args):
+    # Copilot shows these as the sources instead of a fragment of the JSON; the JSON stays first, for the model
+    result = raw(tool, **args)
+    text, *links = result.content
+    assert json.loads(text.text) == result.structured_content
+    assert [(link.type, link.name, link.mime_type) for link in links] == [("resource_link", "OSM-7", "text/html")]
+    assert links[0].uri.endswith("/issues/" + plane["item"]["id"])
+    assert links[0].title.startswith("OSM-7 — ")
+
+
+def test_results_without_work_items_have_no_links(plane):
+    assert {c.type for c in raw("list_projects").content} == {"text"}

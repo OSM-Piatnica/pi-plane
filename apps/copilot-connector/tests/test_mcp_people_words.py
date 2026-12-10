@@ -77,7 +77,7 @@ def call(name, **arguments):
         result = anyio.run(srv.build_server().call_tool, name, arguments)
     except ToolError as error:
         raise srv.PlaneError(str(error)) from error
-    return json.loads("".join(c.text for c in result.content))
+    return json.loads("".join(c.text for c in result.content if c.type == "text"))
 
 
 def list_items(**arguments):

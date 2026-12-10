@@ -91,7 +91,8 @@ from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
-from mcp.types import ToolAnnotations
+from mcp.server.mcpserver.utilities.func_metadata import _convert_to_content
+from mcp.types import CallToolResult, ResourceLink, ToolAnnotations
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
@@ -231,6 +232,27 @@ def _log_tool_call(name, outcome, seconds):
         log.info("narzedzie %s: %s (%.2f s)", name, outcome, seconds)
 
 
+MAX_LINKS = 20
+
+
+def _with_links(result):
+    """Wynik narzedzia z zadaniami: ten sam JSON dla modelu, a do tego link do kazdego zadania w Plane (blok
+    'resource_link': tytul "KLUCZ - tytul" i adres zadania). Klient MCP (np. Copilot) moze pokazac je jako zrodla
+    zamiast fragmentu JSON-a. Wynik bez zadan - bez zmian."""
+    if not isinstance(result, dict):
+        return result
+    rows = result.get("items") or result.get("results") or ([result] if result.get("url") else [])
+    links = []
+    for row in rows:
+        if isinstance(row, dict) and str(row.get("url") or "").startswith("http") and row.get("key"):
+            title = str(row["key"]) + (" — " + str(row["title"]) if row.get("title") else "")
+            links.append(ResourceLink(uri=row["url"], name=str(row["key"]), title=title,
+                                      description=str(row.get("project") or "") or None, mimeType="text/html"))
+    if not links:
+        return result
+    return CallToolResult(content=[*_convert_to_content(result), *links[:MAX_LINKS]], structured_content=result)
+
+
 def _with_language(fn):
     """Daje narzedziu parametr 'language' (o ile go nie ma) i ustawia go na czas wywolania, zeby kazdy PlaneError
     mowil asystentowi, w jakim jezyku odpowiedziec. Bez tego odmowy z prepare_* mialy tylko ogolna wskazowke,
@@ -245,7 +267,7 @@ def _with_language(fn):
         started = time.monotonic()
         outcome = "ok"
         try:
-            return fn(*args, **kwargs)
+            return _with_links(fn(*args, **kwargs))
         except Exception as e:
             outcome = "blad (" + type(e).__name__ + ")"
             raise
