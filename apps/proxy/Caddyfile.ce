@@ -34,6 +34,11 @@
 
 	reverse_proxy /static/* api:8000
 
+	# MCP server for Copilot agents (service copilot-mcp, off unless COPILOT_MCP_REPLICAS=1) and the address of
+	# its Entra ID sign-in for MCP clients
+	reverse_proxy /mcp copilot-mcp:3000
+	reverse_proxy /.well-known/oauth-protected-resource* copilot-mcp:3000
+
 	reverse_proxy /{$BUCKET_NAME}/* plane-minio:9000
 	reverse_proxy /{$BUCKET_NAME} plane-minio:9000
 

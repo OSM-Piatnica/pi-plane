@@ -13,7 +13,7 @@ znaleźć odpowiadający mu Object ID w Waszym tenancie.
 Dokumentacja: https://learn.microsoft.com/en-us/graph/api/user-get
 
 WAŻNE - dodatkowe uprawnienie: żeby to działało, aplikacja w Entra ID
-potrzebuje jeszcze jednego uprawnienia typu Application: User.Read.All
+potrzebuje jeszcze jednego uprawnienia typu Application: User.ReadBasic.All (tylko podstawowy profil: id, mail, UPN)
 (oprócz tych dwóch, które już macie). Bez tego wyszukiwanie użytkowników
 zwróci błąd 403 Forbidden.
 """

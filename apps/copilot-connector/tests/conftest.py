@@ -24,5 +24,9 @@ os.environ.update(
         "DEFAULT_ACL_TYPE": "precise",
         "STATE_DIR": str(ROOT / "tests" / ".state"),
         "PLANE_SSL_VERIFY": "true",
+        # a local .env for trying the server (MCP Inspector) must not change what the tests see
+        "MCP_AUTH_MODE": "none",
+        "MCP_DEV_ACT_AS": "",
+        "PLANE_WRITE_TOKEN": "",
     }
 )

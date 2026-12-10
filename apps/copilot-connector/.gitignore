@@ -11,4 +11,7 @@ sync_state.json
 sync_state.tmp
 sync.lock
 sync.log
+# nazwy statusow i priorytetow pobrane z interfejsu tej instancji Plane (plane_labels.py)
+plane_labels.json
+plane_labels.tmp
 __pycache__/
