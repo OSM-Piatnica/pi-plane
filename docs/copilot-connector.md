@@ -60,7 +60,7 @@ In every mode the rules of Plane still apply: only active members of the project
 
 ## Turning it on
 
-1. **Entra ID app.** Register an app with the application permissions `ExternalConnection.ReadWrite.OwnedBy`, `ExternalItem.ReadWrite.OwnedBy` and `User.Read.All`, grant admin consent, and create a client secret.
+1. **Entra ID app.** Register an app with the application permissions `ExternalConnection.ReadWrite.OwnedBy`, `ExternalItem.ReadWrite.OwnedBy` and `User.ReadBasic.All` (only the object ID and e-mail of people are read), grant admin consent, and create a client secret.
 2. **Bot token.** In God Mode → Bot tokens, create a token for the workspace ([bot tokens](bot-tokens.md)).
 3. **plane.env** on the server (next to `compose.yaml`; never commit it):
 
@@ -109,7 +109,7 @@ docker exec -it <container> python sync_service.py --allow-mass-delete
 
 ## The MCP server
 
-`apps/copilot-connector/plane_mcp_server.py` answers the same questions live, without copying data, for Copilot agents and other MCP clients. It is not part of the stack yet: it needs a public HTTPS address and Entra ID sign-in. In Entra mode it identifies the person by the `oid` of their token and reads their address from Graph (the app needs `User.Read.All`, as for the sync), never from the address text in the token. Its settings are described at the top of the file.
+`apps/copilot-connector/plane_mcp_server.py` answers the same questions live, without copying data, for Copilot agents and other MCP clients. In the stack it is the service `copilot-mcp`, at `<WEB_URL>/mcp` with Entra ID sign-in (see below). In Entra mode it identifies the person by the `oid` of their token and reads their address from Graph (the app needs `User.ReadBasic.All`, as for the sync), never from the address text in the token. Its settings are described at the top of the file.
 
 Names of states and priorities work in every language of the Plane UI (`plane_labels.py`, as for the sync): the filters of `list_work_items` and every change accept "In corso", "In Bearbeitung", "W trakcie" or "In Progress" alike, with or without diacritics, and plain words such as "zrobione" or "pilny". People are found by first and last name in either order, by surname alone, by display name or by e-mail, also without Polish letters, and are shown by their first and last name.
 
@@ -140,6 +140,36 @@ With `PLANE_WRITE_TOKEN` and `MCP_AUTH_MODE=entra`, every request runs as the pe
 | `prepare_work_item_delete`: deleting a work item                                             | `confirm_work_item_change`         | project lead |
 
 The code is valid for 10 minutes, only for the person it was issued to, and only once. A change is refused when the same fields (or, for deleting, the work item) were changed in Plane in the meantime. What only the project lead may do is refused before the person is asked; Plane checks the same rules again when the change is saved. Set `MCP_CONFIRM_SECRET` when more than one instance of the server runs. Without `PLANE_WRITE_TOKEN`, or without Entra sign-in, the server only reads.
+
+### Running it for Copilot Studio
+
+In the Pi-Plane stack the server is the service `copilot-mcp` (the same image as the sync). It starts with the stack, restarts on its own and answers at `<WEB_URL>/mcp` through the bundled proxy, on Plane's own HTTPS address: no tunnel and no extra reverse proxy. Everything below is per installation: never commit the values.
+
+1. **Bot tokens.** In God Mode create a **Read only** and an **Acts for the person (MCP)** bot token for the workspace.
+2. **Entra ID app "Pi-Plane MCP".** Under *Expose an API* set the Application ID URI `api://<client-id>` and add the scope `access_as_user`. Add the delegated Microsoft Graph permissions `openid`, `profile`, `offline_access` and `User.Read`, create a client secret, set `"requestedAccessTokenVersion": 2` in the manifest and grant admin consent. The server reads the signed-in person's e-mail with the app of `COPILOT_AZURE_*`, which needs `User.ReadBasic.All` (as for the sync).
+3. **`plane.env`**, next to the `COPILOT_*` values of the sync (`COPILOT_AZURE_*`, `COPILOT_PLANE_WORKSPACE_SLUG`, `COPILOT_PLANE_API_TOKEN` = the **Read only** token):
+
+   | Setting                         | Value                                                  |
+   | ------------------------------- | ------------------------------------------------------ |
+   | `COPILOT_MCP_PLANE_WRITE_TOKEN` | the **Acts for the person (MCP)** token                |
+   | `COPILOT_MCP_ENTRA_AUDIENCE`    | `api://<client-id>,<client-id>` of "Pi-Plane MCP"      |
+   | `COPILOT_MCP_CONFIRM_SECRET`    | `openssl rand -hex 32`                                 |
+   | `COPILOT_MCP_REPLICAS`          | `1`                                                    |
+
+   Then restart the stack. The log of `copilot-mcp` shows `uwierzytelnianie: entra, zmiany: tak` and `Plane: polaczenie i bot token dzialaja`; a wrong workspace or token is reported right there.
+4. **Copilot Studio:** *Tools → Add → Model Context Protocol*, URL `<WEB_URL>/mcp`, authentication **OAuth 2.0 (manual)**:
+
+   | Field                  | Value                                                                 |
+   | ---------------------- | --------------------------------------------------------------------- |
+   | Client ID / secret     | of "Pi-Plane MCP"                                                     |
+   | Authorization URL      | `https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize` |
+   | Token URL, Refresh URL | `https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token`     |
+   | Resource URL           | `api://<client-id>`                                                   |
+   | Scopes                 | `api://<client-id>/access_as_user offline_access`                     |
+
+   Add the redirect URL Copilot Studio shows to the app (*Authentication → Web*). `offline_access` and the refresh URL let Copilot renew the sign-in, which Entra issues for about an hour; without them people are asked to connect again every hour. An expired token gets HTTP 401 with `WWW-Authenticate`, which is what makes the client renew it.
+
+Outside the stack (a test through Dev Tunnels), `apps/copilot-connector/start-http.sh` starts the same server from `apps/copilot-connector/.env` (template: `.env.example`): with `MCP_AUTH_MODE=entra` as above (`PLANE_BASE_URL` without a path, `MCP_ENTRA_AUDIENCE`, `MCP_PUBLIC_URL` = the tunnel), otherwise with an API key (`MCP_API_KEY`, header `x-api-key`).
 
 ### Trying it locally
 

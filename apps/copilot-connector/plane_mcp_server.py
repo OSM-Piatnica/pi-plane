@@ -24,6 +24,7 @@ zadania (liderowi projektu takze nieprzypisane) i w historii zadania widac te os
 Uruchamianie:
   python plane_mcp_server.py                      # stdio (VS Code, Claude Desktop, MCP Inspector)
   python plane_mcp_server.py --transport http     # Streamable HTTP pod /mcp (Copilot, Copilot Studio)
+  python plane_mcp_server.py --http               # to samo; albo MCP_TRANSPORT=http (domyslnie stdio)
 
 Zmienne srodowiskowe (plik .env):
   PLANE_BASE_URL, PLANE_WORKSPACE_SLUG, PLANE_API_TOKEN   - te same co dla synchronizacji
@@ -36,10 +37,12 @@ Zmienne srodowiskowe (plik .env):
                           serwera (bez niego kazdy proces losuje wlasny klucz). Kod dziala raz - w obrebie
                           jednej instancji serwera.
   MCP_DEV_ACT_AS        - TYLKO TESTY LOKALNE: e-mail osoby, w imieniu ktorej serwer dziala bez logowania
-                          (MCP_AUTH_MODE=none, stdio albo localhost), np. w MCP Inspectorze
+                          (MCP_AUTH_MODE=none, stdio albo localhost), np. w MCP Inspectorze; albo z
+                          MCP_AUTH_MODE=apikey za tunelem (np. Copilot Studio) - nasluch nadal tylko na localhost
 
+  MCP_TRANSPORT         - stdio | http   (domyslnie stdio; to samo co --transport)
   MCP_AUTH_MODE         - none | apikey | entra   (domyslnie none)
-  MCP_API_KEY           - dla apikey: klient wysyla naglowek "Authorization: Bearer <klucz>"
+  MCP_API_KEY           - dla apikey: klient wysyla naglowek "x-api-key: <klucz>" albo "Authorization: Bearer <klucz>"
   MCP_ENTRA_AUDIENCE    - dla entra: dozwolone wartosci 'aud' tokena, po przecinku
                           (np. "api://<client-id>,<client-id>")
   MCP_ENTRA_TENANT_ID   - dla entra: tenant (domyslnie AZURE_TENANT_ID)
@@ -146,10 +149,11 @@ if VISIBILITY not in ("precise", "project", "everyone"):
 PLANE_WRITE_TOKEN = _env("PLANE_WRITE_TOKEN")
 ACT_AS_HEADER = "X-Plane-Act-As"
 # Tylko do testow na wlasnym komputerze (MCP Inspector): e-mail osoby, w imieniu ktorej serwer dziala bez
-# logowania. Wylacznie z MCP_AUTH_MODE=none, w stdio albo na localhost (patrz main()).
+# logowania. Z MCP_AUTH_MODE=none (stdio albo localhost) albo z MCP_AUTH_MODE=apikey (jedna osoba testuje
+# serwer za tunelem, np. z Copilot Studio; nasluch nadal tylko na localhost) - patrz main().
 DEV_ACT_AS = _env("MCP_DEV_ACT_AS").lower()
-if DEV_ACT_AS and AUTH_MODE != "none":
-    sys.exit("MCP_DEV_ACT_AS dziala tylko z MCP_AUTH_MODE=none (testy lokalne). Usun go przy logowaniu Entra.")
+if DEV_ACT_AS and AUTH_MODE == "entra":
+    sys.exit("MCP_DEV_ACT_AS dziala tylko z MCP_AUTH_MODE=none albo apikey (testy). Usun go przy logowaniu Entra.")
 ALLOW_WRITE = bool(PLANE_WRITE_TOKEN) and (AUTH_MODE == "entra" or bool(DEV_ACT_AS))
 if PLANE_WRITE_TOKEN and not ALLOW_WRITE:
     log.warning("PLANE_WRITE_TOKEN jest ustawiony, ale zmiany dzialaja tylko z MCP_AUTH_MODE=entra - serwer tylko czyta.")
@@ -217,6 +221,16 @@ LANGUAGE_DOC = ("\n        language - the language the user writes in (e.g. 'en'
                 "language to answer in.")
 
 
+# Tryb HTTP (main) wlacza log kazdego wywolania narzedzia: nazwa, wynik, czas. Bez argumentow i tresci
+# (tytuly, opisy, komentarze zadan) i bez tokenow - tylko typ bledu, nie jego komunikat.
+_LOG_TOOL_CALLS = False
+
+
+def _log_tool_call(name, outcome, seconds):
+    if _LOG_TOOL_CALLS:
+        log.info("narzedzie %s: %s (%.2f s)", name, outcome, seconds)
+
+
 def _with_language(fn):
     """Daje narzedziu parametr 'language' (o ile go nie ma) i ustawia go na czas wywolania, zeby kazdy PlaneError
     mowil asystentowi, w jakim jezyku odpowiedziec. Bez tego odmowy z prepare_* mialy tylko ogolna wskazowke,
@@ -228,10 +242,16 @@ def _with_language(fn):
     def wrapper(*args, **kwargs):
         language = kwargs.get("language") if has_language else kwargs.pop("language", None)
         token = _REPLY_LANGUAGE.set(language)
+        started = time.monotonic()
+        outcome = "ok"
         try:
             return fn(*args, **kwargs)
+        except Exception as e:
+            outcome = "blad (" + type(e).__name__ + ")"
+            raise
         finally:
             _REPLY_LANGUAGE.reset(token)
+            _log_tool_call(fn.__name__, outcome, time.monotonic() - started)
 
     if not has_language:
         parameter = inspect.Parameter("language", inspect.Parameter.KEYWORD_ONLY, default=None,
@@ -297,17 +317,18 @@ def _get(path, params=None):
             continue
         break
 
+    if "html" in response.headers.get("content-type", ""):
+        raise PlaneError(
+            "Adres " + API_ROOT.split("/api/v1/")[0] + " odpowiedzial strona HTML (HTTP " + str(response.status_code)
+            + ") zamiast API Plane. Sprawdz PLANE_API_URL / PLANE_BASE_URL (sam adres serwera, bez sciezki - "
+            "przestrzen robocza idzie do PLANE_WORKSPACE_SLUG) oraz czy serwer jest osiagalny z tej sieci "
+            "(VPN, reverse proxy)."
+        )
     if response.status_code == 200:
         try:
             return response.json()
         except ValueError:
             raise PlaneError("Plane zwrocil odpowiedz, ktora nie jest JSON-em (" + path + ").")
-
-    if "html" in response.headers.get("content-type", ""):
-        raise PlaneError(
-            "Adres " + PLANE_BASE_URL + " odpowiedzial strona HTML (HTTP " + str(response.status_code) + ") "
-            "zamiast API Plane. Sprawdz PLANE_BASE_URL oraz czy serwer jest osiagalny z tej sieci (VPN, reverse proxy)."
-        )
     hints = {
         401: "token API Plane jest nieprawidlowy albo wygasl",
         403: "token API Plane nie ma dostepu do tego zasobu",
@@ -528,6 +549,10 @@ def _me_in(project_id):
 
 def _visible_projects():
     projects = _all_projects()
+    if _reader_email():
+        # Lista czytana w imieniu osoby: Plane pokazuje jej tez projekty publiczne, w ktorych nie jest czlonkiem
+        # (is_member=False), ale ich zadan juz nie (HTTP 403) - takich projektow nie podsuwamy asystentowi.
+        projects = [p for p in projects if p.get("is_member") is not False]
     if AUTH_MODE != "entra" or VISIBILITY == "everyone":
         return projects
 
@@ -556,7 +581,24 @@ def _resolve_project(ref):
     if len(partial) == 1:
         return partial[0]
     available = ", ".join(sorted(_label(p) for p in projects)) or "(brak dostepnych projektow)"
+    outside = _project_without_membership(needle)
+    if outside:
+        raise PlaneError("Projekt " + _label(outside) + " istnieje, ale nie jesteś jego członkiem, więc nie widzisz "
+                         "jego zadań. Poproś lidera projektu o dodanie. Twoje projekty: " + available)
     raise PlaneError("Nie znaleziono projektu '" + str(ref) + "'. Dostepne projekty: " + available)
+
+
+def _project_without_membership(needle):
+    """Projekt o dokladnie tym identyfikatorze, nazwie albo UUID, ktory osoba widzi na liscie Plane, ale nie jest jego
+    czlonkiem (is_member=False), albo None. Tylko gdy liste czytamy w imieniu osoby - Plane i tak pokazuje jej te
+    projekty; tokenem widzacym wszystko nie zdradzamy nazw projektow, ktorych osoba nie widzi."""
+    if not needle or not _reader_email():
+        return None
+    for field in ("id", "identifier", "name"):
+        for project in _all_projects():
+            if project.get("is_member") is False and str(project.get(field) or "").casefold() == needle:
+                return project
+    return None
 
 
 def _label(project):
@@ -1136,6 +1178,21 @@ def _delete(path):
     return _write("DELETE", path)
 
 
+NO_LONGER_VISIBLE = ("Po tej zmianie zadanie nie jest już przypisane do Ciebie, więc nie zobaczysz go na swojej "
+                     "liście zadań.")
+
+
+def _read_after_write(path, params=None):
+    """Zadanie odczytane po udanym zapisie albo None, gdy osoba juz go nie widzi (Plane: 403/404 - np. zdjela
+    siebie z przypisanych). Inne bledy - dalej."""
+    try:
+        return _get(path, params)
+    except PlaneError as e:
+        if "HTTP 403" in str(e) or "HTTP 404" in str(e):
+            return None
+        raise
+
+
 MAX_DESCRIPTION_INPUT = 20000
 _CLEAR_WORDS = {"", "none", "brak", "nic", "usun", "clear", "nessuna", "keine", "aucun"}
 
@@ -1585,7 +1642,13 @@ def register_write_tools(mcp):
             give_back()
             raise
         _drop_items_cache(proj["id"])
-        after_item = _get(path, {"expand": "state"})
+        after_item = _read_after_write(path, {"expand": "state"})
+        if after_item is None:
+            log.info("Zmiana statusu %s: %s -> %s (uzytkownik: %s; zadanie juz niewidoczne)", item_key, before,
+                     target_name, payload["u"] or "-")
+            return {"success": True, "changed": True, "key": item_key, "title": title, "previous_state": before,
+                    "state": target_name, "visible_now": False,
+                    "message": "Status zadania " + item_key + " „" + title + "” został zmieniony. " + NO_LONGER_VISIBLE}
         after = _state_name(proj["id"], after_item.get("state"))
         after_pl = _pl(state_labels(after, _state_group(proj["id"], after_item.get("state"))))
         log.info("Zmiana statusu %s: %s -> %s (uzytkownik: %s)", item_key, before, after, payload["u"] or "-")
@@ -1877,7 +1940,18 @@ def register_write_tools(mcp):
             give_back()
             raise
         _drop_items_cache(proj["id"])
-        after = _get(path)
+        after = _read_after_write(path)
+        if after is None:
+            # Zapis sie udal, ale osoba juz nie widzi zadania - np. zdjela siebie z przypisanych albo oddala zadanie
+            # komus innemu. To sukces, nie blad: inaczej asystent mowil "nie udalo sie" i porzucal kolejne zmiany.
+            log.info("Zmiana zadania %s: %s (uzytkownik: %s; zadanie juz niewidoczne)", item_key,
+                     ", ".join(sorted(payload["b"])), payload["u"] or "-")
+            result = {"success": True, "key": item_key, "title": payload["b"].get("name") or name,
+                      "changed": sorted(payload["b"]), "not_saved": [], "visible_now": False,
+                      "message": "Zadanie " + item_key + " zostało zmienione. " + NO_LONGER_VISIBLE}
+            if "assignees" in payload["b"]:
+                result["now"] = {"assignees": [_person_name(proj["id"], i) for i in payload["b"]["assignees"]]}
+            return result
         check = {
             "name": after.get("name"),
             "priority": after.get("priority") or "none",
@@ -1913,8 +1987,28 @@ def register_write_tools(mcp):
 # Uwierzytelnianie klientow serwera MCP (tylko transport HTTP)
 # --------------------------------------------------------------------------- #
 
+class ApiKeyHeaderMiddleware:
+    """Tryb apikey: klucz mozna podac takze w naglowku 'x-api-key' (Copilot Studio, uwierzytelnianie "API key").
+    Gdy zapytanie nie ma naglowka Authorization, 'x-api-key: <klucz>' zamieniamy na 'Authorization: Bearer
+    <klucz>' - klucz sprawdza dalej StaticKeyVerifier (zly albo brak klucza = 401, narzedzia sie nie wykonuja)."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            headers = scope.get("headers") or []
+            names = {name.lower() for name, _ in headers}
+            if b"authorization" not in names:
+                key = next((value for name, value in headers if name.lower() == b"x-api-key"), None)
+                if key:
+                    headers = [h for h in headers if h[0].lower() != b"x-api-key"]
+                    scope = {**scope, "headers": headers + [(b"authorization", b"Bearer " + key.strip())]}
+        await self.app(scope, receive, send)
+
+
 class StaticKeyVerifier:
-    """Tryb apikey: jeden wspolny klucz w naglowku 'Authorization: Bearer <klucz>'."""
+    """Tryb apikey: jeden wspolny klucz w naglowku 'Authorization: Bearer <klucz>' albo 'x-api-key: <klucz>'."""
 
     def __init__(self, key):
         self._key = key.encode()
@@ -1950,6 +2044,7 @@ class EntraVerifier:
             claims = self._jwt.decode(
                 token, signing_key, algorithms=["RS256"], audience=self._audiences,
                 options={"require": ["exp", "iss", "aud"]},
+                leeway=120,  # zegar serwera moze sie spozniac wzgledem Entra (nbf/iat swiezego tokena "z przyszlosci")
             )
         except Exception as e:
             log.info("Odrzucono token Entra: %s", type(e).__name__)
@@ -1993,12 +2088,56 @@ def _auth_for_http(public_url):
     return None, None
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Serwer MCP dla Plane (tylko odczyt)")
-    parser.add_argument("--transport", choices=["stdio", "http"], default="stdio")
+def _startup_problem(is_local, has_public_url):
+    """Powod odmowy startu HTTP albo None.
+    MCP_DEV_ACT_AS (kazde wywolanie w imieniu jednej osoby) tylko z nasluchem na localhost; za tunelem
+    (MCP_PUBLIC_URL) wylacznie z kluczem API - bez niego kazdy znajacy adres dzialalby jako ta osoba."""
+    if DEV_ACT_AS and not is_local:
+        return "Odmowa startu: MCP_DEV_ACT_AS (tryb testowy) wymaga nasluchu na localhost (MCP_HOST=127.0.0.1)."
+    if DEV_ACT_AS and has_public_url and AUTH_MODE != "apikey":
+        return "Odmowa startu: MCP_DEV_ACT_AS z MCP_PUBLIC_URL (tunel) dziala tylko z MCP_AUTH_MODE=apikey."
+    if AUTH_MODE == "none" and (not is_local or has_public_url) and _env("MCP_ALLOW_ANONYMOUS").lower() != "true":
+        return ("Odmowa startu: serwer bylby dostepny poza localhost bez uwierzytelniania, a pokazuje wszystko, "
+                "co widzi token API Plane. Ustaw MCP_AUTH_MODE=entra lub apikey (albo swiadomie "
+                "MCP_ALLOW_ANONYMOUS=true).")
+    return None
+
+
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Serwer MCP dla Plane")
+    transport = _env("MCP_TRANSPORT", "stdio").lower()
+    if transport not in ("stdio", "http"):
+        sys.exit("MCP_TRANSPORT musi miec wartosc: stdio albo http.")
+    parser.add_argument("--transport", choices=["stdio", "http"], default=transport,
+                        help="stdio (domyslnie) albo http; domyslna wartosc z MCP_TRANSPORT")
+    parser.add_argument("--http", dest="transport", action="store_const", const="http",
+                        help="skrot dla --transport http")
     parser.add_argument("--host", default=_env("MCP_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(_env("MCP_PORT", "8000")))
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def _check_plane():
+    """Przy starcie: czy Plane odpowiada i czy token widzi przestrzen robocza. Tylko ostrzega (Plane moze sie
+    jeszcze uruchamiac) - zeby blad konfiguracji bylo widac w logu od razu, a nie dopiero w odpowiedzi Copilota."""
+    for name in ("PLANE_BASE_URL", "PLANE_API_URL"):
+        path = urlparse(_env(name)).path
+        if path not in ("", "/"):
+            log.warning("%s zawiera sciezke (%s) - podaj sam adres serwera Plane; przestrzen robocza ustawia "
+                        "PLANE_WORKSPACE_SLUG.", name, path)
+    try:
+        _get("/projects/", {"per_page": 1})
+    except PlaneError as e:
+        problem = str(e).split(" [Note for the assistant")[0]   # notka dla asystenta nie dotyczy logu
+        log.warning("Plane nie odpowiada poprawnie: %s Sprawdz PLANE_API_URL, PLANE_WORKSPACE_SLUG i bot token.",
+                    problem)
+    else:
+        log.info("Plane: polaczenie i bot token dzialaja (przestrzen %s).", PLANE_WORKSPACE_SLUG)
+
+
+def main():
+    global _LOG_TOOL_CALLS
+    args = _parse_args()
 
     labels_problem = plane_labels.ensure_fresh(PLANE_BASE_URL, _session.verify)
     if labels_problem:
@@ -2014,26 +2153,24 @@ def main():
     public_url = _env("MCP_PUBLIC_URL") or "http://" + ("localhost" if is_local else args.host) + ":" + str(args.port)
     public_url = public_url.rstrip("/")
 
-    if DEV_ACT_AS and (not is_local or _env("MCP_PUBLIC_URL")):
-        sys.exit("Odmowa startu: MCP_DEV_ACT_AS (tryb testowy) dziala tylko na localhost, bez MCP_PUBLIC_URL.")
-    if AUTH_MODE == "none" and (not is_local or _env("MCP_PUBLIC_URL")) and _env("MCP_ALLOW_ANONYMOUS").lower() != "true":
-        sys.exit(
-            "Odmowa startu: serwer bylby dostepny poza localhost bez uwierzytelniania, a pokazuje wszystko, "
-            "co widzi token API Plane. Ustaw MCP_AUTH_MODE=entra lub apikey (albo swiadomie MCP_ALLOW_ANONYMOUS=true)."
-        )
+    problem = _startup_problem(is_local, bool(_env("MCP_PUBLIC_URL")))
+    if problem:
+        sys.exit(problem)
 
     verifier, auth = _auth_for_http(public_url)
+    _check_plane()
 
     allowed_hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*"] + _env_list("MCP_ALLOWED_HOSTS")
     public_host = urlparse(public_url).netloc
     if public_host:
         allowed_hosts += [public_host, public_host + ":*"]
 
-    log.info("Plane MCP: %s/mcp (nasluch %s:%s, uwierzytelnianie: %s)", public_url, args.host, args.port, AUTH_MODE)
-    build_server(verifier, auth).run(
-        "streamable-http",
-        host=args.host,
-        port=args.port,
+    log.info("Plane MCP: %s/mcp (nasluch %s:%s, uwierzytelnianie: %s, zmiany: %s%s)", public_url, args.host,
+             args.port, AUTH_MODE, "tak" if ALLOW_WRITE else "nie",
+             ", w imieniu " + DEV_ACT_AS if DEV_ACT_AS else "")
+    _LOG_TOOL_CALLS = True
+    server = build_server(verifier, auth)
+    app = server.streamable_http_app(
         stateless_http=True,   # bez sesji po stronie serwera - dziala za load balancerem / reverse proxy
         json_response=True,
         transport_security=TransportSecuritySettings(
@@ -2042,7 +2179,14 @@ def main():
             allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"]
             + _env_list("MCP_ALLOWED_ORIGINS"),
         ),
+        host=args.host,
     )
+    if AUTH_MODE == "apikey":
+        app = ApiKeyHeaderMiddleware(app)
+
+    import uvicorn
+
+    uvicorn.run(app, host=args.host, port=args.port, log_level=server.settings.log_level.lower())
 
 
 if __name__ == "__main__":

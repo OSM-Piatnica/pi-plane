@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 #
-# Microsoft 365 Copilot connector for Pi-Plane: syncs work items to Microsoft Graph on a schedule.
+# Microsoft 365 Copilot connector for Pi-Plane: syncs work items to Microsoft Graph on a schedule, and the MCP
+# server for Copilot agents (plane_mcp_server.py).
 # Build context: apps/copilot-connector. See docs/copilot-connector.md.
 FROM python:3.12.12-alpine
 
@@ -18,20 +19,22 @@ RUN echo "apk-security-patch ${APK_SECURITY_PATCH}" && apk update && apk upgrade
     && apk add --no-cache ca-certificates && rm -rf /var/cache/apk/*
 
 WORKDIR /app
-COPY requirements.txt ./
+COPY requirements.txt requirements-mcp.txt ./
 # pip is build tooling only and is removed afterwards (its vendored certifi still trusts the emSign G3 root,
-# GHSA-6q48-6c7w-9gw2), as in the API image
-RUN pip install --no-compile -r requirements.txt \
+# GHSA-6q48-6c7w-9gw2), as in the API image. requirements-mcp.txt = the sync plus the MCP server.
+RUN pip install --no-compile -r requirements-mcp.txt \
     && rm -rf /usr/local/lib/python3.12/site-packages/pip \
               /usr/local/lib/python3.12/site-packages/pip-*.dist-info \
               /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.12
 
 COPY config.py graph_auth.py graph_users.py graph_connection.py html_text.py plane_client.py \
-     sync_service.py scheduler.py plane_graph_diag.py plane_labels.py plane_labels_builtin.json ./
+     sync_service.py scheduler.py plane_graph_diag.py plane_labels.py plane_labels_builtin.json \
+     plane_mcp_server.py ./
 
 RUN addgroup -S connector && adduser -S -G connector -H connector \
     && mkdir -p /data && chown connector:connector /data
 USER connector
 VOLUME ["/data"]
 
+# The sync; the MCP server runs from the same image with another command (service copilot-mcp in compose.yaml)
 CMD ["python", "scheduler.py"]

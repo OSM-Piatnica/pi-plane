@@ -232,6 +232,31 @@ services:
     depends_on:
       - api
 
+  # MCP server for Copilot agents, at <WEB_URL>/mcp through the proxy: every person signs in with Entra ID and
+  # reads and changes Plane as themselves. Off unless COPILOT_MCP_REPLICAS=1 (needs the Entra ID app "Pi-Plane
+  # MCP" and the bot token "Acts for the person (MCP)"); see docs/copilot-connector.md
+  copilot-mcp:
+    image: ${IMAGE_REPO:-ghcr.io/osm-piatnica/pi-plane}-copilot-connector:${APP_RELEASE:-latest}
+    command: ["python", "plane_mcp_server.py", "--http", "--host", "0.0.0.0", "--port", "3000"]
+    deploy:
+      replicas: ${COPILOT_MCP_REPLICAS:-0}
+      restart_policy:
+        condition: any
+        delay: 10s
+    environment:
+      <<: *copilot-connector-env
+      PLANE_WRITE_TOKEN: ${COPILOT_MCP_PLANE_WRITE_TOKEN:-}
+      MCP_AUTH_MODE: entra
+      MCP_ENTRA_AUDIENCE: ${COPILOT_MCP_ENTRA_AUDIENCE:-}
+      MCP_ENTRA_REQUIRED_SCOPES: access_as_user
+      MCP_PUBLIC_URL: ${WEB_URL:-http://localhost}
+      # set it so the codes of pending changes survive a restart and work on every replica
+      MCP_CONFIRM_SECRET: ${COPILOT_MCP_CONFIRM_SECRET:-}
+    volumes:
+      - copilot_mcp_data:/data
+    depends_on:
+      - api
+
   # Comment this if you already have a database running
   plane-db:
     image: postgres:15.7-alpine
@@ -318,3 +343,4 @@ volumes:
   proxy_config:
   proxy_data:
   copilot_connector_data:
+  copilot_mcp_data:

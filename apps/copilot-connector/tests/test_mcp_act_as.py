@@ -38,14 +38,20 @@ class Response:
 @pytest.fixture
 def plane():
     """A fake Plane behind the HTTP session: records every request with its headers."""
-    store = {"item": copy.deepcopy(ITEM), "requests": [], "comments": 0}
+    # hide_after_write: after a save Plane no longer shows the work item to the person (they gave it away)
+    store = {"item": copy.deepcopy(ITEM), "requests": [], "comments": 0, "projects": [PROJECT],
+             "hide_after_write": False, "hidden": False}
 
     def request(method, url, params=None, json=None, headers=None, timeout=None):
         path = url[len(srv.API_ROOT):]
         store["requests"].append({"method": method, "path": path, "body": json, "headers": headers or {}})
         if method == "GET":
             if path == "/projects/":
-                return Response(200, [PROJECT])
+                return Response(200, copy.deepcopy(store["projects"]))
+            if path.startswith("/projects/p-public/"):
+                return Response(403, {"detail": "You do not have permission"})
+            if path == "/projects/p1/work-items/i1/" and store["hidden"]:
+                return Response(404, {"detail": "Not found"})
             if path.endswith("/project-members-lite/"):
                 return Response(200, LITE)
             if path.endswith("/states/"):
@@ -58,6 +64,7 @@ def plane():
                 return Response(200, copy.deepcopy(store["item"]))
         if method == "PATCH":
             store["item"].update(json)
+            store["hidden"] = store["hide_after_write"]
             return Response(200, copy.deepcopy(store["item"]))
         if method == "POST" and path.endswith("/comments/"):
             store["comments"] += 1
@@ -215,3 +222,81 @@ def test_a_status_code_works_once_even_when_the_state_is_already_there(plane):
         with pytest.raises(Exception, match="zostal juz uzyty"):
             call("confirm_work_item_state_change", confirmation_token=prepared["confirmation_token"])
     assert len(writes(plane)) == 1
+
+
+PUBLIC = {"id": "p-public", "identifier": "PUB", "name": "Publiczny", "project_lead": A}
+
+
+def project_keys():
+    async def run():
+        result = await srv.build_server().call_tool("list_projects", {})
+        return [json.loads(c.text)["identifier"] for c in result.content]
+    return anyio.run(run)
+
+
+def test_a_public_project_the_person_is_not_a_member_of_is_not_offered(plane):
+    # Plane lists public projects to everyone (is_member=False) but refuses their work items (403)
+    plane["projects"] = [dict(PROJECT, is_member=True), dict(PUBLIC, is_member=False)]
+    assert project_keys() == ["OSM"]
+    listed = call("list_work_items")
+    assert not [r for r in plane["requests"] if r["path"].startswith("/projects/p-public/")]
+    assert listed  # the projects the person belongs to are still listed
+
+
+@pytest.mark.parametrize("tool, args", [("list_work_items", {"project": "PUB"}),
+                                         ("list_work_items", {"project": "publiczny"}),
+                                         ("get_work_item", {"key": "PUB-3"})])
+def test_asking_for_a_project_the_person_is_not_a_member_of_says_so(plane, tool, args):
+    plane["projects"] = [dict(PROJECT, is_member=True), dict(PUBLIC, is_member=False)]
+    with pytest.raises(Exception, match=r"PUB \(Publiczny\) istnieje, ale nie jesteś jego członkiem.*OSM"):
+        call(tool, **args)
+    assert not [r for r in plane["requests"] if r["path"].startswith("/projects/p-public/")]
+
+
+def test_a_project_that_does_not_exist_is_still_not_found(plane):
+    plane["projects"] = [dict(PROJECT, is_member=True), dict(PUBLIC, is_member=False)]
+    with pytest.raises(Exception, match="Nie znaleziono projektu 'XYZ'"):
+        call("list_work_items", project="XYZ")
+
+
+def test_without_reading_as_the_person_hidden_projects_are_not_named(plane):
+    # read-only bot token: the server must not reveal projects the person cannot see
+    plane["projects"] = [dict(PROJECT, is_member=True), dict(PUBLIC, is_member=False)]
+    with (mock.patch.object(srv, "ALLOW_WRITE", False),
+          mock.patch.object(srv, "_visible_projects", lambda: [dict(PROJECT)]),
+          pytest.raises(Exception, match="Nie znaleziono projektu 'PUB'") as error):
+        call("list_work_items", project="PUB")
+    assert "Publiczny" not in str(error.value)
+
+
+def test_projects_without_the_flag_stay_visible(plane):
+    # an older Plane without 'is_member' in the list: nothing is hidden
+    assert project_keys() == ["OSM"]
+
+
+def test_giving_a_work_item_away_is_a_success_not_an_error(plane):
+    # Anna (lead) removes herself; afterwards Plane no longer shows her the work item (404)
+    plane["item"]["assignees"] = [A, B]
+    with as_person("a@x.test"):
+        prepared = call("prepare_work_item_update", key="OSM-7", remove_assignees="Anna")
+        plane["hide_after_write"] = True
+        result = call("confirm_work_item_change", confirmation_token=prepared["confirmation_token"])
+    assert result["success"] is True and result["visible_now"] is False
+    assert result["now"]["assignees"] == ["Bartek"]
+    assert "nie jest już przypisane do Ciebie" in result["message"]
+    assert plane["item"]["assignees"] == [B]
+
+
+def test_a_status_change_that_hides_the_work_item_is_a_success(plane):
+    prepared = call("prepare_work_item_state_change", key="OSM-7", new_state="Done")
+    plane["hide_after_write"] = True
+    result = call("confirm_work_item_state_change", confirmation_token=prepared["confirmation_token"])
+    assert result["success"] is True and result["visible_now"] is False
+    assert plane["item"]["state"] == "s-done"
+
+
+def test_other_errors_after_a_save_are_still_reported(plane):
+    prepared = call("prepare_work_item_update", key="OSM-7", priority="pilny")
+    with (mock.patch.object(srv, "_get", side_effect=srv.PlaneError("Plane: HTTP 500 - blad serwera")),
+          pytest.raises(Exception, match="HTTP 500")):
+        call("confirm_work_item_change", confirmation_token=prepared["confirmation_token"])
