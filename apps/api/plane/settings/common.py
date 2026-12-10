@@ -433,6 +433,8 @@ CELERY_IMPORTS = (
     "plane.bgtasks.approval_escalation_task",
     # notifications for acceptance events: the web process imports it lazily, so the worker must load it itself
     "plane.bgtasks.approval_notification_task",
+    # people's Microsoft To Do
+    "plane.bgtasks.microsoft_todo_task",
 )
 
 # Work item due date reminders

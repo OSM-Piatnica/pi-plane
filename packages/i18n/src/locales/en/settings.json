@@ -129,6 +129,24 @@
         "title": "No work items yet",
         "description": "Subscribe to work items you are interested in, track all of them here."
       }
+    },
+    "microsoft_todo": {
+      "description": "Get your work items in Microsoft To Do, one list per project. Ticking a task off there marks the work item as done in Pi-Plane.",
+      "connect": "Connect Microsoft To Do",
+      "disconnect": "Disconnect",
+      "reconnect": "Connect again",
+      "connected_as": "Connected as {email}",
+      "last_synced": "Last synced: {time}",
+      "first_sync": "The first sync can take a few minutes.",
+      "needs_sign_in": "Microsoft no longer accepts this connection. Connect again to keep your work items in sync.",
+      "disconnect_note": "Disconnecting stops the sync. Lists already in your Microsoft To Do stay there.",
+      "disconnected": "Microsoft To Do is disconnected.",
+      "result": {
+        "connected": "Microsoft To Do is connected. Your work items will appear there within a few minutes.",
+        "denied": "Connecting was cancelled in Microsoft.",
+        "failed": "Microsoft To Do could not be connected. Try again.",
+        "unavailable": "Microsoft To Do is not available on this Pi-Plane."
+      }
     }
   },
   "themes": {

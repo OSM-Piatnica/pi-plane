@@ -47,4 +47,34 @@ sharepoint_config_variables = [
     },
 ]
 
-extended_config_variables = [*oidc_config_variables(), *sharepoint_config_variables]
+microsoft_todo_config_variables = [
+    {
+        # People may connect their Microsoft To Do (Profile settings → Connections)
+        "key": "IS_MICROSOFT_TODO_ENABLED",
+        "value": os.environ.get("IS_MICROSOFT_TODO_ENABLED", "0"),
+        "category": "MICROSOFT_TODO",
+        "is_encrypted": False,
+    },
+    {
+        # The directory (tenant) ID of the Entra tenant the app registration lives in
+        "key": "MICROSOFT_TODO_TENANT_ID",
+        "value": os.environ.get("MICROSOFT_TODO_TENANT_ID", ""),
+        "category": "MICROSOFT_TODO",
+        "is_encrypted": False,
+    },
+    {
+        # The application (client) ID of the app registration with the delegated Tasks.ReadWrite and offline_access
+        "key": "MICROSOFT_TODO_CLIENT_ID",
+        "value": os.environ.get("MICROSOFT_TODO_CLIENT_ID", ""),
+        "category": "MICROSOFT_TODO",
+        "is_encrypted": False,
+    },
+    {
+        "key": "MICROSOFT_TODO_CLIENT_SECRET",
+        "value": os.environ.get("MICROSOFT_TODO_CLIENT_SECRET", ""),
+        "category": "MICROSOFT_TODO",
+        "is_encrypted": True,
+    },
+]
+
+extended_config_variables = [*oidc_config_variables(), *sharepoint_config_variables, *microsoft_todo_config_variables]

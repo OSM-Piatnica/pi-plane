@@ -129,6 +129,24 @@
         "title": "Nog geen werkitems",
         "description": "Abonneer je op werkitems waarin je geïnteresseerd bent en volg ze hier allemaal."
       }
+    },
+    "microsoft_todo": {
+      "description": "Ontvang uw werkitems in Microsoft To Do, één lijst per project. Een taak daar afvinken markeert het werkitem als voltooid in Pi-Plane.",
+      "connect": "Microsoft To Do koppelen",
+      "disconnect": "Ontkoppelen",
+      "reconnect": "Opnieuw koppelen",
+      "connected_as": "Gekoppeld als {email}",
+      "last_synced": "Laatst gesynchroniseerd: {time}",
+      "first_sync": "De eerste synchronisatie kan enkele minuten duren.",
+      "needs_sign_in": "Microsoft accepteert deze koppeling niet meer. Koppel opnieuw om uw werkitems gesynchroniseerd te houden.",
+      "disconnect_note": "Ontkoppelen stopt de synchronisatie. Lijsten die al in Microsoft To Do staan, blijven daar.",
+      "disconnected": "Microsoft To Do is ontkoppeld.",
+      "result": {
+        "connected": "Microsoft To Do is gekoppeld. Uw werkitems verschijnen daar binnen enkele minuten.",
+        "denied": "Het koppelen is bij Microsoft geannuleerd.",
+        "failed": "Microsoft To Do kon niet worden gekoppeld. Probeer het opnieuw.",
+        "unavailable": "Microsoft To Do is niet beschikbaar op deze Pi-Plane."
+      }
     }
   },
   "themes": {

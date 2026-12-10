@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { CloseOutline } from "@makeplane/propel/icons";
 import { observer } from "mobx-react";
 // plane imports
@@ -14,6 +14,7 @@ import { IconButton } from "@makeplane/propel/components/icon-button";
 import { useTranslation } from "@plane/i18n";
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
+import { MICROSOFT_TODO_RESULT_PARAM } from "@/services/microsoft-todo.service";
 // local imports
 import { ProfileSettingsContent } from "./content";
 import { ProfileSettingsSidebarRoot } from "./sidebar";
@@ -25,6 +26,12 @@ export const ProfileSettingsModal = observer(function ProfileSettingsModal() {
   const { profileSettingsModal, toggleProfileSettingsModal } = useCommandPalette();
   // derived values
   const activeTab = profileSettingsModal.activeTab ?? "general";
+
+  // Back from connecting Microsoft To Do in this window: open it again on Connections, which says how it went
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has(MICROSOFT_TODO_RESULT_PARAM))
+      toggleProfileSettingsModal({ isOpen: true, activeTab: "connections" });
+  }, [toggleProfileSettingsModal]);
 
   const handleClose = useCallback(() => {
     toggleProfileSettingsModal({

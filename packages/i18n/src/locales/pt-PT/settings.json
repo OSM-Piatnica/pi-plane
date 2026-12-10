@@ -129,6 +129,24 @@
         "title": "Nenhum item de trabalho ainda",
         "description": "Inscreva-se nos itens de trabalho nos quais está interessado, rastreie todos eles aqui."
       }
+    },
+    "microsoft_todo": {
+      "description": "Receba os seus itens de trabalho no Microsoft To Do, uma lista por projeto. Assinalar uma tarefa como concluída lá conclui-a no Pi-Plane.",
+      "connect": "Ligar o Microsoft To Do",
+      "disconnect": "Desligar",
+      "reconnect": "Ligar novamente",
+      "connected_as": "Ligado como {email}",
+      "last_synced": "Última sincronização: {time}",
+      "first_sync": "A primeira sincronização pode demorar alguns minutos.",
+      "needs_sign_in": "A Microsoft já não aceita esta ligação. Ligue novamente para manter os seus itens de trabalho sincronizados.",
+      "disconnect_note": "Desligar interrompe a sincronização. As listas já existentes no Microsoft To Do mantêm-se.",
+      "disconnected": "O Microsoft To Do foi desligado.",
+      "result": {
+        "connected": "O Microsoft To Do está ligado. Os seus itens de trabalho aparecerão lá dentro de alguns minutos.",
+        "denied": "A ligação foi cancelada na Microsoft.",
+        "failed": "Não foi possível ligar o Microsoft To Do. Tente novamente.",
+        "unavailable": "O Microsoft To Do não está disponível neste Pi-Plane."
+      }
     }
   },
   "themes": {
