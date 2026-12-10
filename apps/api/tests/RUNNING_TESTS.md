@@ -32,6 +32,20 @@ docker compose -f compose-test.yaml up \
 - `--abort-on-container-exit` stops the dependency services as soon as `api-tests` exits.
 - `--exit-code-from api-tests` propagates pytest's exit code so this works in CI.
 
+### Running in parallel
+
+`PYTEST_WORKERS=N` runs the suite on N [pytest-xdist](https://pytest-xdist.readthedocs.io) workers (the default, `0`, is one process). CI uses 4.
+
+```bash
+PYTEST_WORKERS=4 docker compose -f compose-test.yaml up --build \
+  --abort-on-container-exit --exit-code-from api-tests
+```
+
+- Each worker has its own Postgres database (pytest-django adds `_gw0`, `_gw1`, ...) and its own Redis database (`plane.settings.test` appends the worker number to `REDIS_URL`; Redis has 16, so use at most 15 workers).
+- `--dist loadfile` keeps all tests of a file on one worker, in order.
+- Every worker must collect the same test ids, so do not put random values (`uuid4()`, `random`, timestamps) in `pytest.mark.parametrize` arguments or ids; use fixed values.
+- The tests use MD5 as the password hasher (`plane.settings.test`): the default PBKDF2 made fixture set-up the main cost of the suite.
+
 ### Filtered runs
 
 Use `docker compose run` to override the default `pytest` command. Anything you pass after the service name is forwarded to pytest.
