@@ -43,7 +43,10 @@ jobs:
           echo "SECRET_KEY=\"$(openssl rand -hex 25)\"" >> apps/api/.env
 
       # Boots Postgres, Valkey, RabbitMQ and object storage, runs pytest and exits with its status.
+      # 4 pytest-xdist workers (the runner has 4 vCPUs): each has its own Postgres and Redis database.
       - name: Run API tests
+        env:
+          PYTEST_WORKERS: 4
         run: >
           docker compose -f compose-test.yaml up --build
           --abort-on-container-exit --exit-code-from api-tests
