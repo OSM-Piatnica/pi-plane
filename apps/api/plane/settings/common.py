@@ -424,6 +424,9 @@ CELERY_IMPORTS = (
     "plane.bgtasks.work_item_due_reminder_task",
     # project duplication: the background copy of the work items, and its sweeper
     "plane.bgtasks.project_copy_task",
+    # background tasks
+    "plane.bgtasks.logger_task",
+    "plane.bgtasks.webhook_task",
 )
 
 # Work item due date reminders
