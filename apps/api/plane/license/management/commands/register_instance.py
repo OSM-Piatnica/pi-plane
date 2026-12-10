@@ -27,8 +27,10 @@ class Command(BaseCommand):
         parser.add_argument("machine_signature", type=str, help="Machine signature")
 
     def check_for_current_version(self):
-        if os.environ.get("APP_VERSION", False):
-            return os.environ.get("APP_VERSION")
+        # Set by the image build to the release tag; the admin UI adds its own "v", so drop the tag's.
+        app_version = os.environ.get("APP_VERSION", "").strip()
+        if app_version:
+            return app_version[1:] if app_version[:1] == "v" and app_version[1:2].isdigit() else app_version
 
         try:
             with open("package.json", "r") as file:
