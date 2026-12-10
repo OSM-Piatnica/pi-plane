@@ -63,6 +63,7 @@ from plane.db.models import (
     ModuleIssue,
     Project,
     ProjectMember,
+    WorkspaceMember,
     UserRecentVisit,
 )
 from plane.utils.filters import ComplexFilterBackend, IssueFilterSet
@@ -74,6 +75,7 @@ from plane.utils.grouper import (
     issue_queryset_grouper,
 )
 from plane.utils.host import base_host
+from plane.utils.issue_delete import detach_sub_issues_not_created_by
 from plane.utils.serializers import writable_data
 from plane.utils.issue_filters import issue_filters
 from plane.utils.issue_reschedule import apply_shifts, is_shift_confirmed, plan_for_batch
@@ -770,6 +772,18 @@ class IssueViewSet(BaseViewSet):
     @restrict_work_item_changes(param="pk")
     def destroy(self, request, slug, project_id, pk=None):
         issue = Issue.objects.get(workspace__slug=slug, project_id=project_id, pk=pk)
+
+        # Only admins may delete work items they did not create, through the sub-work-item cascade too
+        is_admin = (
+            ProjectMember.objects.filter(
+                workspace__slug=slug, project_id=project_id, member=request.user, is_active=True, role=ROLE.ADMIN.value
+            ).exists()
+            or WorkspaceMember.objects.filter(
+                workspace__slug=slug, member=request.user, is_active=True, role=ROLE.ADMIN.value
+            ).exists()
+        )
+        if not is_admin:
+            detach_sub_issues_not_created_by(issue.id, request.user.id)
 
         issue.delete()
         # delete the issue from recent visits

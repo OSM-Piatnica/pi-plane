@@ -95,6 +95,7 @@ from .base import BaseAPIView
 from plane.utils.host import base_host
 from plane.utils.worklog_access import can_view_worklogs
 from plane.utils.issue_relation_constraints import STORED_TIMELINE_RELATION_TYPES, TIMELINE_RELATION_TYPES
+from plane.utils.issue_delete import detach_sub_issues_not_created_by
 from plane.utils.serializers import writable_data
 from plane.utils.issue_relation_mapper import get_actual_relation, get_inverse_relation
 from plane.utils.issue_relation_service import (
@@ -951,6 +952,11 @@ class IssueDetailAPIEndpoint(BaseAPIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
         current_instance = json.dumps(IssueSerializer(issue).data, cls=DjangoJSONEncoder)
+        # A creator who is not a project admin only deletes their own sub-work items with it
+        if not ProjectMember.objects.filter(
+            workspace__slug=slug, member=request.user, role=20, project_id=project_id, is_active=True
+        ).exists():
+            detach_sub_issues_not_created_by(issue.id, request.user.id)
         issue.delete()
         issue_activity.delay(
             type="issue.activity.deleted",
