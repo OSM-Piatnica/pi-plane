@@ -92,6 +92,7 @@ To ensure consistency throughout the source code, please keep these rules in min
 - Backend tests run in Docker: `docker compose -f compose-test.yaml run --rm --build api-tests pytest -m unit`. See `apps/api/tests/RUNNING_TESTS.md` and `apps/api/plane/tests/TESTING_GUIDE.md`.
 - We lint with [OxLint](https://oxc.rs/docs/guide/usage/linter) using the shared `.oxlintrc.json` and format with [oxfmt](https://oxc.rs/docs/guide/usage/formatter) using `.oxfmtrc.json`.
 - Keep the per-file copyright notices accurate on every `.ts`, `.tsx` and `.py` file you touch (see the README, "per-file notices"). New files carry only the OSM Piątnica line, changed upstream files keep the Plane line and gain `Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.`, and substantially rewritten upstream files also gain the OSM Piątnica copyright line. JSON locale files carry no notice.
+- User-facing strings go through `t()`. CI fails a pull request that adds a hardcoded one (see [Hardcoded strings](#hardcoded-strings)).
 
 ## Branches and pull requests
 
@@ -186,6 +187,34 @@ Messages use ICU syntax, handled by [IntlMessageFormat](https://formatjs.github.
 1. Add the key to the matching namespace file in **all** language folders. Use English as a placeholder where a translation is not available yet.
 2. Keep the nesting structure consistent across all languages.
 3. If the key needs variables or pluralization, apply the same ICU format in every language.
+
+### Hardcoded strings
+
+User-facing text in `apps/web`, `apps/admin`, `apps/space` and `packages/*` must go through `t()`. This covers JSX text, attributes such as `placeholder`, `title` or `aria-label`, and object props such as `title`, `message` or `description`. CI fails a pull request that adds a new hardcoded string. Existing strings, and strings that only moved, do not fail it. Run the same check locally before pushing (it compares your branch with `origin/preview`):
+
+```bash
+pnpm --filter=@plane/i18n check:hardcoded
+```
+
+To fix a failure, add the string to `locales/en/` (see [Adding new translation keys](#adding-new-translation-keys)) and use `t()`.
+
+If a string must not be translated (a standalone product name such as `Wiki`, a code sample), mark it with `i18n-ignore` and a reason:
+
+```tsx
+const app = { title: "Plane" }; // i18n-ignore: product name
+
+<nav>
+  {/* i18n-ignore: product name */}
+  <span>Wiki</span>
+</nav>;
+```
+
+- The reason is required.
+- Put the marker on the same line as the string, or on a comment-only line directly above it.
+- Inside JSX, use `{/* i18n-ignore: <reason> */}`. A bare `//` there is text that shows on screen, and the check ignores it.
+- A marker covers one string. On a line with several strings it covers none, so put the string on its own line.
+
+If copy is not final, or a hotfix cannot wait for translations, a maintainer can add the `i18n-hardcoded-ok` label. The check then lists the new strings as a warning and passes.
 
 ### Adding new languages
 
