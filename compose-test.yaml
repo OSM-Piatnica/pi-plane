@@ -150,7 +150,9 @@ services:
         exec "$@"
       - --
     # --durations prints the slowest tests so the CI log shows where the time goes.
-    command: ["pytest", "--durations=30"]
+    # PYTEST_WORKERS=N runs the suite on N pytest-xdist workers (each with its own database and Redis database,
+    # whole files stay on one worker); 0, the default, is the plain single-process run.
+    command: ["pytest", "--durations=30", "-n", "${PYTEST_WORKERS:-0}", "--dist", "loadfile"]
 
 networks:
   test_env:
