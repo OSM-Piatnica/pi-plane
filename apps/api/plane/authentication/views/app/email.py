@@ -228,6 +228,7 @@ class SignUpAuthEndpoint(View):
                 code=password,
                 is_signup=True,
                 callback=post_user_auth_workflow,
+                email_proven=verification is not None,
             )
             user = provider.authenticate()
             if verification:

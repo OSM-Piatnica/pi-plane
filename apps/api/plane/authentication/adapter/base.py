@@ -41,6 +41,8 @@ class Adapter:
         self.callback = callback
         self.token_data = None
         self.user_data = None
+        # Set by a sign-up that proved the mailbox itself, e.g. with the emailed sign-up code
+        self.email_proven = False
         self.logger = logging.getLogger("plane.authentication")
 
     def get_user_token(self, data, headers=None):
@@ -121,11 +123,11 @@ class Adapter:
     def __is_proven_invitee(self, email):
         """Whether the email has a pending invitation and the sign-up proves the mailbox is the invitee's.
 
-        A magic code or OAuth sign-up proves it. A password sign-up does not, so it must carry the
-        invite link's token, which reaches the form as next_path.
+        A magic code, OAuth or an emailed sign-up code proves it. A password sign-up without a code does
+        not, so it must carry the invite link's token, which reaches the form as next_path.
         """
         invites = WorkspaceMemberInvite.objects.filter(email=email)
-        if self.user_data.get("user", {}).get("is_password_autoset"):
+        if self.email_proven or self.user_data.get("user", {}).get("is_password_autoset"):
             return invites.exists()
         next_path = self.request.POST.get("next_path") or ""
         token = parse_qs(urlparse(next_path).query).get("token", [""])[0]
