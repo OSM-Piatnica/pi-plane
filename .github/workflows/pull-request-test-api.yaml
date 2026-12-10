@@ -59,7 +59,7 @@ jobs:
     name: Test API
     runs-on: ubuntu-latest
     # The suite takes 27-30 min on a normal runner and 43+ min on a slow one; 45 cancelled it with every test passed.
-    timeout-minutes: 60
+    timeout-minutes: 20
     needs: changes
     if: needs.changes.outputs.run == 'true'
     steps:
@@ -97,7 +97,7 @@ jobs:
     name: API tests
     runs-on: ubuntu-latest
     # Waits for Test API, so it must outlast it.
-    timeout-minutes: 70
+    timeout-minutes: 25
     needs: [changes, test-api]
     if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
     permissions:
