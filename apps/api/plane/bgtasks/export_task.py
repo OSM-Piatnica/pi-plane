@@ -96,6 +96,9 @@ def _get_s3_client(*, presign: bool = False):
     }
     if endpoint_url:
         client_kwargs["endpoint_url"] = endpoint_url
+        if not settings.USE_MINIO:
+            # boto3 won't infer the region from the endpoint, and presigned URLs are signed for it
+            client_kwargs["region_name"] = settings.AWS_REGION or None
     elif not presign:
         client_kwargs["region_name"] = settings.AWS_REGION
 
