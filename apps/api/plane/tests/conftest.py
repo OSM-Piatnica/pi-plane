@@ -4,8 +4,6 @@
 # See the LICENSE file for details.
 
 import pytest
-import redis
-from django.conf import settings
 from rest_framework.test import APIClient
 from pytest_django.fixtures import django_db_setup
 
@@ -14,24 +12,6 @@ from plane.tests.conftest_external import mock_celery, mock_redis  # noqa: F401
 
 from plane.db.models import User, Workspace, WorkspaceMember
 from plane.db.models.api import APIToken
-
-
-def pytest_configure(config):
-    """
-    Under pytest-xdist every worker talks to its own Redis database (see ``XDIST_REDIS_DB`` in the test settings).
-    ``redis_instance()`` pins database 0 whatever the URL says, so the redis client is told to use the worker's
-    database instead; the Django cache already does through its URL.
-    """
-    worker_db = getattr(settings, "XDIST_REDIS_DB", None)
-    if worker_db is None:
-        return
-    from_url = redis.Redis.from_url
-
-    def from_url_in_worker_db(url, **kwargs):
-        kwargs["db"] = worker_db
-        return from_url(url, **kwargs)
-
-    redis.Redis.from_url = staticmethod(from_url_in_worker_db)
 
 
 @pytest.hookimpl(tryfirst=True)
