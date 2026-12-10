@@ -18,6 +18,10 @@ INSTALLED_APPS.append(  # noqa
     "plane.tests"
 )
 
+# The default PBKDF2 hasher is deliberately slow (about 1M iterations); the tests create and check passwords all
+# the time and spent most of their set-up time in it. MD5 is fine for throwaway test users.
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
 # pytest-xdist runs the tests in several worker processes (PYTEST_XDIST_WORKER=gw0, gw1, ...). pytest-django already
 # gives each worker its own database; the Redis URL gets its own database number too, so the workers cannot clear
 # or overwrite each other's keys (both the Django cache and redis_instance() read it). Database 0 stays with a plain
