@@ -8,6 +8,7 @@ from django.utils import timezone
 
 # Third Party imports
 from rest_framework import serializers
+from plane.utils.content_validator import validate_reaction_value
 
 # Module imports
 from .base import BaseSerializer
@@ -160,6 +161,9 @@ class IssueReactionSerializer(BaseSerializer):
         model = IssueReaction
         fields = ["issue", "reaction", "workspace", "project", "actor"]
         read_only_fields = ["workspace", "project", "issue", "actor"]
+
+    def validate_reaction(self, value):
+        return validate_reaction_value(value)
 
 
 class IssueSerializer(BaseSerializer):
@@ -415,6 +419,9 @@ class CommentReactionSerializer(BaseSerializer):
         model = CommentReaction
         fields = "__all__"
         read_only_fields = ["workspace", "project", "comment", "actor"]
+
+    def validate_reaction(self, value):
+        return validate_reaction_value(value)
 
 
 class IssueVoteSerializer(BaseSerializer):
