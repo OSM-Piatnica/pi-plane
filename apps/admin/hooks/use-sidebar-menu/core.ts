@@ -5,7 +5,7 @@
  * See the LICENSE file for details.
  */
 
-import { Blocks, BrainCog, Palette } from "lucide-react";
+import { Blocks, Bot, BrainCog, Palette } from "lucide-react";
 // plane imports
 import { ImageOutline, LockOutline, MailOutline, SettingsOutline, WorkspaceOutline } from "@makeplane/propel/icons";
 // types
@@ -19,7 +19,8 @@ export type TCoreSidebarMenuKey =
   | "ai"
   | "image"
   | "themes"
-  | "integrations";
+  | "integrations"
+  | "botTokens";
 
 export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
   general: {
@@ -69,5 +70,11 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Integrations",
     description: "Connect SharePoint and other systems.",
     href: `/integrations/`,
+  },
+  botTokens: {
+    Icon: Bot,
+    name: "Bot tokens",
+    description: "Read-only API tokens that see every project.",
+    href: `/bot-tokens/`,
   },
 };
