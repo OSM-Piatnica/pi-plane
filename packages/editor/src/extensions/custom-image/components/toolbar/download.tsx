@@ -8,6 +8,8 @@
 import { DownloadOutline } from "@makeplane/propel/icons";
 // plane imports
 import { Tooltip } from "@makeplane/propel/components/tooltip";
+// local imports
+import { openImageInNewTab } from "../../utils";
 
 type Props = {
   src: string;
@@ -20,7 +22,7 @@ export function ImageDownloadAction(props: Props) {
     <Tooltip label="Download">
       <button
         type="button"
-        onClick={() => window.open(src, "_blank", "noopener,noreferrer")}
+        onClick={() => openImageInNewTab(src)}
         className="grid h-full flex-shrink-0 place-items-center text-white/60 transition-colors hover:text-white"
         aria-label="Download image"
       >
