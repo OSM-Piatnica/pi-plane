@@ -8,12 +8,14 @@
 import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
+import { validate as uuidValidate } from "uuid";
 import { BoxesOutline, CloseOutline, StarOutline, TickOutline, UserOutline } from "@makeplane/propel/icons";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { EmptySpace, EmptySpaceItem } from "@/components/ui/empty-space";
 // constants
 import { PI_PLANE_REPO_URL, WORKSPACE_INVITATION } from "@plane/constants";
+import { SLUG_REGEX } from "@plane/utils";
 // helpers
 import { EPageTypes } from "@/helpers/authentication.helper";
 // hooks
@@ -34,8 +36,11 @@ function WorkspaceInvitationPage() {
   const router = useAppRouter();
   // query params
   const searchParams = useSearchParams();
-  const invitation_id = searchParams.get("invitation_id");
-  const slug = searchParams.get("slug");
+  // Both go into API request paths, so accept only a UUID and a workspace slug.
+  const rawInvitationId = searchParams.get("invitation_id");
+  const rawSlug = searchParams.get("slug");
+  const invitation_id = rawInvitationId && uuidValidate(rawInvitationId) ? rawInvitationId : null;
+  const slug = rawSlug && SLUG_REGEX.test(rawSlug) ? rawSlug : null;
   const token = searchParams.get("token");
   // store hooks
   const { data: currentUser } = useUser();
@@ -48,15 +53,15 @@ function WorkspaceInvitationPage() {
   );
 
   const handleAccept = () => {
-    if (!invitationDetail) return;
+    if (!invitationDetail || !slug || !invitation_id) return;
     workspaceService
-      .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
+      .joinWorkspace(slug, invitation_id, {
         accepted: true,
         token: token,
       })
       .then(() => {
         if (invitationDetail.email === currentUser?.email) {
-          router.push(`/${invitationDetail.workspace.slug}`);
+          router.push(`/${slug}`);
         } else {
           router.push("/");
         }
@@ -66,9 +71,9 @@ function WorkspaceInvitationPage() {
   };
 
   const handleReject = () => {
-    if (!invitationDetail || !token) return;
+    if (!invitationDetail || !token || !slug || !invitation_id) return;
     void workspaceService
-      .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
+      .joinWorkspace(slug, invitation_id, {
         accepted: false,
         token: token,
       })
@@ -96,7 +101,7 @@ function WorkspaceInvitationPage() {
               <EmptySpaceItem Icon={CloseOutline} title={t("core_ui.invitation.ignore")} action={handleReject} />
             </EmptySpace>
           )
-        ) : error || invitationDetail?.responded_at ? (
+        ) : error || invitationDetail?.responded_at || !invitation_id || !slug ? (
           invitationDetail?.accepted ? (
             <EmptySpace
               title={t("core_ui.invitation.already_member", { workspace: invitationDetail.workspace.name })}
