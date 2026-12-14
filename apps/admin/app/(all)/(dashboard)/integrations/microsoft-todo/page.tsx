@@ -11,6 +11,7 @@ import { ListChecks } from "lucide-react";
 // plane internal packages
 import { Switch } from "@makeplane/propel/components/switch";
 import { setPromiseToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // components
 import { AuthenticationMethodCard } from "@/components/authentication/authentication-method-card";
 import { PageWrapper } from "@/components/common/page-wrapper";
@@ -23,6 +24,7 @@ import type { Route } from "./+types/page";
 import { InstanceMicrosoftTodoConfigForm } from "./form";
 
 const InstanceMicrosoftTodoPage = observer(function InstanceMicrosoftTodoPage(_props: Route.ComponentProps) {
+  const { t } = useTranslation();
   // store
   const { fetchInstanceConfigurations, formattedConfig, updateInstanceConfigurations } = useInstance();
   // state
@@ -44,14 +46,14 @@ const InstanceMicrosoftTodoPage = observer(function InstanceMicrosoftTodoPage(_p
     const updateConfigPromise = updateInstanceConfigurations({ IS_MICROSOFT_TODO_ENABLED: value });
 
     setPromiseToast(updateConfigPromise, {
-      loading: "Saving configuration",
+      loading: t("microsoft_todo_admin.saving_configuration"),
       success: {
-        title: "Configuration saved",
-        message: () => `Microsoft To Do is now ${value === "1" ? "enabled" : "disabled"}.`,
+        title: t("microsoft_todo_admin.configuration_saved"),
+        message: () => t(value === "1" ? "microsoft_todo_admin.now_enabled" : "microsoft_todo_admin.now_disabled"),
       },
       error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
+        title: t("error"),
+        message: () => t("microsoft_todo_admin.configuration_save_failed"),
       },
     });
 
@@ -68,16 +70,16 @@ const InstanceMicrosoftTodoPage = observer(function InstanceMicrosoftTodoPage(_p
     <PageWrapper
       customHeader={
         <AuthenticationMethodCard
-          name="Microsoft To Do"
+          name="Microsoft To Do" // i18n-ignore: product name
           description={
             hasCredentials || isEnabled
-              ? "People connect their Microsoft To Do in their profile settings and get their work items there; ticking a task off closes the work item."
-              : "Save the app registration below, then switch Microsoft To Do on."
+              ? t("microsoft_todo_admin.page_description")
+              : t("microsoft_todo_admin.page_description_setup")
           }
           icon={<ListChecks className="h-5 w-5 text-secondary" aria-hidden="true" />}
           config={
             <Switch
-              aria-label="Enable Microsoft To Do"
+              aria-label={t("microsoft_todo_admin.enable")}
               checked={isEnabled}
               onCheckedChange={() => {
                 void toggle();
@@ -105,6 +107,7 @@ const InstanceMicrosoftTodoPage = observer(function InstanceMicrosoftTodoPage(_p
   );
 });
 
+// i18n-ignore: product names in the browser tab title, like the other God Mode pages
 export const meta: Route.MetaFunction = () => [{ title: "Microsoft To Do - God Mode" }];
 
 export default InstanceMicrosoftTodoPage;

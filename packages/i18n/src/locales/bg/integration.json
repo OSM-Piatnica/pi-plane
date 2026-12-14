@@ -327,5 +327,29 @@
     "finished": "Завършено",
     "error": "Грешка",
     "cancelled": "Отменено"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "Потребителите свързват своя Microsoft To Do в настройките на профила си и получават там работните си елементи.",
+    "page_description": "Потребителите свързват своя Microsoft To Do в настройките на профила си и получават там работните си елементи; отбелязването на задача като изпълнена затваря работния елемент.",
+    "page_description_setup": "Запазете регистрацията на приложението по-долу, след това включете Microsoft To Do.",
+    "enable": "Включване на Microsoft To Do",
+    "saving_configuration": "Запазване на конфигурацията",
+    "configuration_saved": "Конфигурацията е запазена",
+    "now_enabled": "Microsoft To Do вече е включен.",
+    "now_disabled": "Microsoft To Do вече е изключен.",
+    "configuration_save_failed": "Конфигурацията не можа да бъде запазена",
+    "app_registration": "Регистрация на приложението",
+    "app_registration_description": "Потребителите свързват собствения си Microsoft To Do в настройките на профила си („Връзки“). След това Pi-Plane работи само в техния To Do, от тяхно име.",
+    "tenant_id": "Идентификатор на директорията (наемателя)",
+    "tenant_id_description": "Показва се на страницата „Overview“ на регистрацията на приложението в Microsoft Entra.",
+    "client_id": "Идентификатор на приложението (клиента)",
+    "client_id_description": "На регистрацията на приложението с делегираните разрешения на Microsoft Graph Tasks.ReadWrite, offline_access и User.Read, със съгласие на администратора.",
+    "client_secret": "Клиентска тайна",
+    "client_secret_description": "Стойността на тайна от „Certificates & secrets“, а не нейният идентификатор. Съхранява се криптирана.",
+    "client_secret_placeholder": "Стойност на клиентската тайна",
+    "redirect_uri": "URI за пренасочване",
+    "redirect_uri_description": "Добавете го в регистрацията на приложението в раздела „Authentication“, платформа „Web“.",
+    "settings_saved": "Настройките на Microsoft To Do са запазени",
+    "settings_save_failed": "Настройките на Microsoft To Do не можаха да бъдат запазени"
   }
 }

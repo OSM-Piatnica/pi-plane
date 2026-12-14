@@ -327,5 +327,29 @@
     "finished": "Tamamlandı",
     "error": "Hata",
     "cancelled": "İptal Edildi"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "Kullanıcılar Microsoft To Do'larını profil ayarlarından bağlar ve iş öğelerini orada alır.",
+    "page_description": "Kullanıcılar Microsoft To Do'larını profil ayarlarından bağlar ve iş öğelerini orada alır; bir görevi işaretlemek iş öğesini kapatır.",
+    "page_description_setup": "Aşağıdaki uygulama kaydını kaydedin, ardından Microsoft To Do'yu açın.",
+    "enable": "Microsoft To Do'yu etkinleştir",
+    "saving_configuration": "Yapılandırma kaydediliyor",
+    "configuration_saved": "Yapılandırma kaydedildi",
+    "now_enabled": "Microsoft To Do artık etkin.",
+    "now_disabled": "Microsoft To Do artık devre dışı.",
+    "configuration_save_failed": "Yapılandırma kaydedilemedi",
+    "app_registration": "Uygulama kaydı",
+    "app_registration_description": "Kullanıcılar kendi Microsoft To Do'larını profil ayarlarından (\"Bağlantılar\") bağlar. Pi-Plane daha sonra yalnızca onların To Do'sunda, onlar adına işlem yapar.",
+    "tenant_id": "Dizin (kiracı) kimliği",
+    "tenant_id_description": "Microsoft Entra'daki uygulama kaydının \"Overview\" sayfasında gösterilir.",
+    "client_id": "Uygulama (istemci) kimliği",
+    "client_id_description": "Yönetici onayıyla Microsoft Graph Tasks.ReadWrite, offline_access ve User.Read temsilci izinlerine sahip uygulama kaydının kimliği.",
+    "client_secret": "İstemci gizli anahtarı",
+    "client_secret_description": "\"Certificates & secrets\" bölümündeki bir gizli anahtarın kimliği değil, değeri. Şifrelenmiş olarak saklanır.",
+    "client_secret_placeholder": "İstemci gizli anahtarı değeri",
+    "redirect_uri": "Yeniden yönlendirme URI'si",
+    "redirect_uri_description": "Bunu uygulama kaydında \"Authentication\" altında, \"Web\" platformuna ekleyin.",
+    "settings_saved": "Microsoft To Do ayarları kaydedildi",
+    "settings_save_failed": "Microsoft To Do ayarları kaydedilemedi"
   }
 }

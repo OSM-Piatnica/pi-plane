@@ -327,5 +327,29 @@
     "finished": "დასრულებულია",
     "error": "შეცდომა",
     "cancelled": "გაუქმებულია"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "მომხმარებლები Microsoft To Do-ს პროფილის პარამეტრებში აკავშირებენ და იქ იღებენ თავიანთ სამუშაო ელემენტებს.",
+    "page_description": "მომხმარებლები Microsoft To Do-ს პროფილის პარამეტრებში აკავშირებენ და იქ იღებენ თავიანთ სამუშაო ელემენტებს; ამოცანის მონიშვნა სამუშაო ელემენტს ხურავს.",
+    "page_description_setup": "შეინახეთ ქვემოთ აპის რეგისტრაცია, შემდეგ ჩართეთ Microsoft To Do.",
+    "enable": "Microsoft To Do-ს ჩართვა",
+    "saving_configuration": "კონფიგურაციის შენახვა",
+    "configuration_saved": "კონფიგურაცია შენახულია",
+    "now_enabled": "Microsoft To Do ახლა ჩართულია.",
+    "now_disabled": "Microsoft To Do ახლა გამორთულია.",
+    "configuration_save_failed": "კონფიგურაციის შენახვა ვერ მოხერხდა",
+    "app_registration": "აპის რეგისტრაცია",
+    "app_registration_description": "მომხმარებლები საკუთარ Microsoft To Do-ს პროფილის პარამეტრებში („კავშირები“) აკავშირებენ. შემდეგ Pi-Plane მოქმედებს მხოლოდ მათ To Do-ში, მათი სახელით.",
+    "tenant_id": "დირექტორიის (ტენანტის) ID",
+    "tenant_id_description": "ნაჩვენებია Microsoft Entra-ში აპის რეგისტრაციის „Overview“ გვერდზე.",
+    "client_id": "აპლიკაციის (კლიენტის) ID",
+    "client_id_description": "აპის რეგისტრაციისა, რომელსაც აქვს Microsoft Graph-ის დელეგირებული ნებართვები Tasks.ReadWrite, offline_access და User.Read, ადმინისტრატორის თანხმობით.",
+    "client_secret": "კლიენტის საიდუმლო",
+    "client_secret_description": "საიდუმლოს მნიშვნელობა „Certificates & secrets“-დან და არა მისი ID. ინახება დაშიფრული სახით.",
+    "client_secret_placeholder": "კლიენტის საიდუმლოს მნიშვნელობა",
+    "redirect_uri": "გადამისამართების URI",
+    "redirect_uri_description": "დაამატეთ იგი აპის რეგისტრაციაში „Authentication“ განყოფილებაში, პლატფორმა „Web“.",
+    "settings_saved": "Microsoft To Do-ს პარამეტრები შენახულია",
+    "settings_save_failed": "Microsoft To Do-ს პარამეტრების შენახვა ვერ მოხერხდა"
   }
 }

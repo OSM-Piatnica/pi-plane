@@ -327,5 +327,29 @@
     "finished": "完了",
     "error": "エラー",
     "cancelled": "キャンセル済み"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "ユーザーはプロフィール設定で Microsoft To Do を接続し、そこで作業項目を受け取ります。",
+    "page_description": "ユーザーはプロフィール設定で Microsoft To Do を接続し、そこで作業項目を受け取ります。タスクを完了にすると作業項目が閉じられます。",
+    "page_description_setup": "下のアプリの登録を保存してから、Microsoft To Do をオンにしてください。",
+    "enable": "Microsoft To Do を有効にする",
+    "saving_configuration": "構成を保存しています",
+    "configuration_saved": "構成を保存しました",
+    "now_enabled": "Microsoft To Do が有効になりました。",
+    "now_disabled": "Microsoft To Do が無効になりました。",
+    "configuration_save_failed": "構成を保存できませんでした",
+    "app_registration": "アプリの登録",
+    "app_registration_description": "ユーザーはプロフィール設定（「接続」）で自分の Microsoft To Do を接続します。Pi-Plane はその後、本人として本人の To Do のみを操作します。",
+    "tenant_id": "ディレクトリ (テナント) ID",
+    "tenant_id_description": "Microsoft Entra のアプリの登録の「Overview」ページに表示されます。",
+    "client_id": "アプリケーション (クライアント) ID",
+    "client_id_description": "Microsoft Graph の委任されたアクセス許可 Tasks.ReadWrite、offline_access、User.Read を持ち、管理者の同意を得たアプリの登録の ID です。",
+    "client_secret": "クライアント シークレット",
+    "client_secret_description": "「Certificates & secrets」にあるシークレットの値です（ID ではありません）。暗号化して保存されます。",
+    "client_secret_placeholder": "クライアント シークレットの値",
+    "redirect_uri": "リダイレクト URI",
+    "redirect_uri_description": "アプリの登録の「Authentication」で、プラットフォーム「Web」に追加してください。",
+    "settings_saved": "Microsoft To Do の設定を保存しました",
+    "settings_save_failed": "Microsoft To Do の設定を保存できませんでした"
   }
 }

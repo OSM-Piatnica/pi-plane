@@ -327,5 +327,29 @@
     "finished": "Hoàn thành",
     "error": "Lỗi",
     "cancelled": "Đã hủy"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "Người dùng kết nối Microsoft To Do trong cài đặt hồ sơ và nhận các mục công việc của họ tại đó.",
+    "page_description": "Người dùng kết nối Microsoft To Do trong cài đặt hồ sơ và nhận các mục công việc của họ tại đó; đánh dấu hoàn thành một tác vụ sẽ đóng mục công việc.",
+    "page_description_setup": "Lưu đăng ký ứng dụng bên dưới, sau đó bật Microsoft To Do.",
+    "enable": "Bật Microsoft To Do",
+    "saving_configuration": "Đang lưu cấu hình",
+    "configuration_saved": "Đã lưu cấu hình",
+    "now_enabled": "Microsoft To Do hiện đã được bật.",
+    "now_disabled": "Microsoft To Do hiện đã bị tắt.",
+    "configuration_save_failed": "Không thể lưu cấu hình",
+    "app_registration": "Đăng ký ứng dụng",
+    "app_registration_description": "Người dùng kết nối Microsoft To Do của riêng họ trong cài đặt hồ sơ (\"Kết nối\"). Sau đó Pi-Plane chỉ thao tác trên To Do của họ, thay mặt họ.",
+    "tenant_id": "ID thư mục (tenant)",
+    "tenant_id_description": "Hiển thị trên trang \"Overview\" của đăng ký ứng dụng trong Microsoft Entra.",
+    "client_id": "ID ứng dụng (client)",
+    "client_id_description": "Của đăng ký ứng dụng có các quyền ủy quyền Microsoft Graph Tasks.ReadWrite, offline_access và User.Read, với sự đồng ý của quản trị viên.",
+    "client_secret": "Bí mật client",
+    "client_secret_description": "Giá trị của một bí mật trong \"Certificates & secrets\", không phải ID của nó. Giá trị này được lưu trữ ở dạng mã hóa.",
+    "client_secret_placeholder": "Giá trị bí mật client",
+    "redirect_uri": "URI chuyển hướng",
+    "redirect_uri_description": "Thêm URI này trong đăng ký ứng dụng tại \"Authentication\", nền tảng \"Web\".",
+    "settings_saved": "Đã lưu cài đặt Microsoft To Do",
+    "settings_save_failed": "Không thể lưu cài đặt Microsoft To Do"
   }
 }

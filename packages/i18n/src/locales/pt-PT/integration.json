@@ -327,5 +327,29 @@
     "finished": "Finalizado",
     "error": "Erro",
     "cancelled": "Cancelado"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "As pessoas ligam o Microsoft To Do nas definições do perfil e recebem lá os seus itens de trabalho.",
+    "page_description": "As pessoas ligam o Microsoft To Do nas definições do perfil e recebem lá os seus itens de trabalho; assinalar uma tarefa como concluída fecha o item de trabalho.",
+    "page_description_setup": "Guarde o registo da aplicação abaixo e depois ative o Microsoft To Do.",
+    "enable": "Ativar o Microsoft To Do",
+    "saving_configuration": "A guardar a configuração",
+    "configuration_saved": "Configuração guardada",
+    "now_enabled": "O Microsoft To Do está agora ativado.",
+    "now_disabled": "O Microsoft To Do está agora desativado.",
+    "configuration_save_failed": "Não foi possível guardar a configuração",
+    "app_registration": "Registo da aplicação",
+    "app_registration_description": "As pessoas ligam o seu próprio Microsoft To Do nas definições do perfil (\"Ligações\"). O Pi-Plane age então apenas no To Do delas, em seu nome.",
+    "tenant_id": "ID do diretório (inquilino)",
+    "tenant_id_description": "Apresentado na página \"Overview\" do registo da aplicação no Microsoft Entra.",
+    "client_id": "ID da aplicação (cliente)",
+    "client_id_description": "Do registo da aplicação com as permissões delegadas do Microsoft Graph Tasks.ReadWrite, offline_access e User.Read, com consentimento do administrador.",
+    "client_secret": "Segredo do cliente",
+    "client_secret_description": "O valor de um segredo de \"Certificates & secrets\", não o seu ID. É guardado encriptado.",
+    "client_secret_placeholder": "Valor do segredo do cliente",
+    "redirect_uri": "URI de redirecionamento",
+    "redirect_uri_description": "Adicione-o no registo da aplicação em \"Authentication\", plataforma \"Web\".",
+    "settings_saved": "Definições do Microsoft To Do guardadas",
+    "settings_save_failed": "Não foi possível guardar as definições do Microsoft To Do"
   }
 }

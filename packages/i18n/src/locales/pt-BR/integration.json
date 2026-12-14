@@ -327,5 +327,29 @@
     "finished": "Finalizado",
     "error": "Erro",
     "cancelled": "Cancelado"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "As pessoas conectam o Microsoft To Do nas configurações do perfil e recebem lá seus itens de trabalho.",
+    "page_description": "As pessoas conectam o Microsoft To Do nas configurações do perfil e recebem lá seus itens de trabalho; marcar uma tarefa como concluída fecha o item de trabalho.",
+    "page_description_setup": "Salve o registro do aplicativo abaixo e depois ative o Microsoft To Do.",
+    "enable": "Ativar o Microsoft To Do",
+    "saving_configuration": "Salvando a configuração",
+    "configuration_saved": "Configuração salva",
+    "now_enabled": "O Microsoft To Do agora está ativado.",
+    "now_disabled": "O Microsoft To Do agora está desativado.",
+    "configuration_save_failed": "Falha ao salvar a configuração",
+    "app_registration": "Registro do aplicativo",
+    "app_registration_description": "As pessoas conectam o próprio Microsoft To Do nas configurações do perfil (\"Conexões\"). O Pi-Plane então age apenas no To Do delas, em nome delas.",
+    "tenant_id": "ID do diretório (locatário)",
+    "tenant_id_description": "Exibido na página \"Overview\" do registro do aplicativo no Microsoft Entra.",
+    "client_id": "ID do aplicativo (cliente)",
+    "client_id_description": "Do registro do aplicativo com as permissões delegadas do Microsoft Graph Tasks.ReadWrite, offline_access e User.Read, com consentimento do administrador.",
+    "client_secret": "Segredo do cliente",
+    "client_secret_description": "O valor de um segredo de \"Certificates & secrets\", não o ID dele. Ele é armazenado criptografado.",
+    "client_secret_placeholder": "Valor do segredo do cliente",
+    "redirect_uri": "URI de redirecionamento",
+    "redirect_uri_description": "Adicione-o no registro do aplicativo em \"Authentication\", plataforma \"Web\".",
+    "settings_saved": "Configurações do Microsoft To Do salvas",
+    "settings_save_failed": "Não foi possível salvar as configurações do Microsoft To Do"
   }
 }

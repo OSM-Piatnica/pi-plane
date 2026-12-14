@@ -26,6 +26,8 @@ import {
 
 const microsoftTodoService = new MicrosoftTodoService();
 const MICROSOFT_TODO_CONNECTION = "MICROSOFT_TODO_CONNECTION";
+// i18n-ignore: product name
+const PRODUCT_NAME = "Microsoft To Do";
 const RESULTS = ["connected", "denied", "failed", "unavailable"] as const;
 type TResult = (typeof RESULTS)[number];
 
@@ -51,7 +53,7 @@ export const ConnectionsProfileSettings = observer(function ConnectionsProfileSe
     if (!result || !RESULTS.includes(result)) return;
     setToast({
       type: result === "connected" ? "success" : "error",
-      title: "Microsoft To Do",
+      title: PRODUCT_NAME,
       message: t(`profile.microsoft_todo.result.${result}`),
     });
     url.searchParams.delete(RESULT_PARAM);
@@ -68,9 +70,9 @@ export const ConnectionsProfileSettings = observer(function ConnectionsProfileSe
     try {
       await microsoftTodoService.disconnect();
       await mutate();
-      setToast({ type: "success", title: "Microsoft To Do", message: t("profile.microsoft_todo.disconnected") });
+      setToast({ type: "success", title: PRODUCT_NAME, message: t("profile.microsoft_todo.disconnected") });
     } catch {
-      setToast({ type: "error", title: "Microsoft To Do", message: t("profile.microsoft_todo.result.failed") });
+      setToast({ type: "error", title: PRODUCT_NAME, message: t("profile.microsoft_todo.result.failed") });
     } finally {
       setIsDisconnecting(false);
     }
@@ -86,7 +88,7 @@ export const ConnectionsProfileSettings = observer(function ConnectionsProfileSe
           <div className="flex flex-col gap-4 rounded-lg border border-subtle bg-surface-1 p-4 md:flex-row md:items-start">
             <MicrosoftTodoLogo />
             <div className="flex grow flex-col gap-1">
-              <p className="text-body-sm-medium text-primary">Microsoft To Do</p>
+              <p className="text-body-sm-medium text-primary">{PRODUCT_NAME}</p>
               <p className="text-body-xs-regular text-tertiary">{t("profile.microsoft_todo.description")}</p>
               {data.connected && !needsSignIn && (
                 <div className="mt-2 flex flex-col gap-1">

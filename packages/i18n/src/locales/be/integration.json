@@ -327,5 +327,29 @@
     "finished": "Завершана",
     "error": "Памылка",
     "cancelled": "Скасавана"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "Карыстальнікі падключаюць свой Microsoft To Do у наладах профілю і атрымліваюць там свае працоўныя элементы.",
+    "page_description": "Карыстальнікі падключаюць свой Microsoft To Do у наладах профілю і атрымліваюць там свае працоўныя элементы; адзнака задачы як выкананай закрывае працоўны элемент.",
+    "page_description_setup": "Захавайце ніжэй рэгістрацыю праграмы, потым уключыце Microsoft To Do.",
+    "enable": "Уключыць Microsoft To Do",
+    "saving_configuration": "Захаванне канфігурацыі",
+    "configuration_saved": "Канфігурацыя захавана",
+    "now_enabled": "Microsoft To Do цяпер уключаны.",
+    "now_disabled": "Microsoft To Do цяпер адключаны.",
+    "configuration_save_failed": "Не ўдалося захаваць канфігурацыю",
+    "app_registration": "Рэгістрацыя праграмы",
+    "app_registration_description": "Карыстальнікі падключаюць уласны Microsoft To Do у наладах профілю («Падключэнні»). Потым Pi-Plane працуе толькі з іх To Do, ад іх імя.",
+    "tenant_id": "Ідэнтыфікатар каталога (арандатара)",
+    "tenant_id_description": "Паказваецца на старонцы «Overview» рэгістрацыі праграмы ў Microsoft Entra.",
+    "client_id": "Ідэнтыфікатар праграмы (кліента)",
+    "client_id_description": "Рэгістрацыі праграмы з дэлегаванымі дазволамі Microsoft Graph Tasks.ReadWrite, offline_access і User.Read са згодай адміністратара.",
+    "client_secret": "Сакрэт кліента",
+    "client_secret_description": "Значэнне сакрэту з «Certificates & secrets», а не яго ідэнтыфікатар. Захоўваецца ў зашыфраваным выглядзе.",
+    "client_secret_placeholder": "Значэнне сакрэту кліента",
+    "redirect_uri": "URI перанакіравання",
+    "redirect_uri_description": "Дадайце яго ў рэгістрацыі праграмы ў раздзеле «Authentication», платформа «Web».",
+    "settings_saved": "Налады Microsoft To Do захаваны",
+    "settings_save_failed": "Не ўдалося захаваць налады Microsoft To Do"
   }
 }

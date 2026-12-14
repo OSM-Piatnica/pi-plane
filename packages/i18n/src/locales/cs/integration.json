@@ -327,5 +327,29 @@
     "finished": "Dokončeno",
     "error": "Chyba",
     "cancelled": "Zrušeno"
+  },
+  "microsoft_todo_admin": {
+    "card_description": "Uživatelé si připojí Microsoft To Do v nastavení profilu a dostávají tam své pracovní položky.",
+    "page_description": "Uživatelé si připojí Microsoft To Do v nastavení profilu a dostávají tam své pracovní položky; odškrtnutí úkolu pracovní položku uzavře.",
+    "page_description_setup": "Níže uložte registraci aplikace a potom zapněte Microsoft To Do.",
+    "enable": "Zapnout Microsoft To Do",
+    "saving_configuration": "Ukládání konfigurace",
+    "configuration_saved": "Konfigurace uložena",
+    "now_enabled": "Microsoft To Do je nyní zapnuto.",
+    "now_disabled": "Microsoft To Do je nyní vypnuto.",
+    "configuration_save_failed": "Konfiguraci se nepodařilo uložit",
+    "app_registration": "Registrace aplikace",
+    "app_registration_description": "Uživatelé si připojí vlastní Microsoft To Do v nastavení profilu („Spojení“). Pi-Plane pak pracuje jen s jejich To Do, jejich jménem.",
+    "tenant_id": "ID adresáře (tenanta)",
+    "tenant_id_description": "Zobrazuje se na stránce „Overview“ registrace aplikace v Microsoft Entra.",
+    "client_id": "ID aplikace (klienta)",
+    "client_id_description": "Registrace aplikace s delegovanými oprávněními Microsoft Graph Tasks.ReadWrite, offline_access a User.Read se souhlasem správce.",
+    "client_secret": "Tajný klíč klienta",
+    "client_secret_description": "Hodnota tajného klíče z „Certificates & secrets“, nikoli jeho ID. Ukládá se šifrovaně.",
+    "client_secret_placeholder": "Hodnota tajného klíče klienta",
+    "redirect_uri": "URI přesměrování",
+    "redirect_uri_description": "Přidejte ho v registraci aplikace v části „Authentication“, platforma „Web“.",
+    "settings_saved": "Nastavení Microsoft To Do uloženo",
+    "settings_save_failed": "Nastavení Microsoft To Do se nepodařilo uložit"
   }
 }
