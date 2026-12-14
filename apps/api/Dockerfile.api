@@ -71,6 +71,10 @@ COPY plane plane/
 COPY templates templates/
 COPY package.json package.json
 
+# The release version, reported by register_instance. Without it the version of package.json is used.
+ARG APP_VERSION=
+ENV APP_VERSION=${APP_VERSION}
+
 RUN apk --no-cache add "bash~=5.3"
 COPY ./bin ./bin/
 

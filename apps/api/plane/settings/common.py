@@ -435,6 +435,9 @@ CELERY_IMPORTS = (
     "plane.bgtasks.approval_notification_task",
     # people's Microsoft To Do
     "plane.bgtasks.microsoft_todo_task",
+    # background tasks
+    "plane.bgtasks.logger_task",
+    "plane.bgtasks.webhook_task",
 )
 
 # Work item due date reminders

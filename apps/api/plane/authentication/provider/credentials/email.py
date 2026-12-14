@@ -19,8 +19,9 @@ from plane.license.utils.instance_value import get_configuration_value
 class EmailProvider(CredentialAdapter):
     provider = "email"
 
-    def __init__(self, request, key=None, code=None, is_signup=False, callback=None):
+    def __init__(self, request, key=None, code=None, is_signup=False, callback=None, email_proven=False):
         super().__init__(request=request, provider=self.provider, callback=callback)
+        self.email_proven = email_proven
         self.key = key
         self.code = code
         self.is_signup = is_signup

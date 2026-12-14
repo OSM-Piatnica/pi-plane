@@ -185,7 +185,9 @@ class SignUpAuthSpaceEndpoint(View):
         try:
             if verification:
                 verification.verify(request.POST.get("code"))
-            provider = EmailProvider(request=request, key=email, code=password, is_signup=True)
+            provider = EmailProvider(
+                request=request, key=email, code=password, is_signup=True, email_proven=verification is not None
+            )
             user = provider.authenticate()
             if verification:
                 verification.consume()

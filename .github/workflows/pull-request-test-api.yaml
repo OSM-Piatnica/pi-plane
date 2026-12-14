@@ -58,7 +58,8 @@ jobs:
   test-api:
     name: Test API
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The suite takes 27-30 min on a normal runner and 43+ min on a slow one; 45 cancelled it with every test passed.
+    timeout-minutes: 20
     needs: changes
     if: needs.changes.outputs.run == 'true'
     steps:
@@ -74,7 +75,10 @@ jobs:
           echo "SECRET_KEY=\"$(openssl rand -hex 25)\"" >> apps/api/.env
 
       # Boots Postgres, Valkey, RabbitMQ and object storage, runs pytest and exits with its status.
+      # 4 pytest-xdist workers (the runner has 4 vCPUs): each has its own Postgres and Redis database.
       - name: Run API tests
+        env:
+          PYTEST_WORKERS: 4
         run: >
           docker compose -f compose-test.yaml up --build
           --abort-on-container-exit --exit-code-from api-tests
@@ -92,7 +96,8 @@ jobs:
   api-tests:
     name: API tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Waits for Test API, so it must outlast it.
+    timeout-minutes: 25
     needs: [changes, test-api]
     if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
     permissions:

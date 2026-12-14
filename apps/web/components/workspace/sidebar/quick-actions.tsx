@@ -1,10 +1,11 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
-import { useRef, useState } from "react";
+import { lazy, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // plane imports
@@ -13,13 +14,18 @@ import { useTranslation } from "@plane/i18n";
 import { AddWorkItemOutline } from "@makeplane/propel/icons";
 import type { TIssue } from "@plane/types";
 // components
-import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
+import { RenderOnceOpen } from "@/components/common/render-once-open";
 import { SidebarAddButton } from "@/components/sidebar/add-button";
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 import useLocalStorage from "@/hooks/use-local-storage";
+
+// fetched when first opened: the modal carries the rich text editor
+const CreateUpdateIssueModal = lazy(() =>
+  import("@/components/issues/issue-modal/modal").then((module) => ({ default: module.CreateUpdateIssueModal }))
+);
 
 export const SidebarQuickActions = observer(function SidebarQuickActions() {
   const { t } = useTranslation();
@@ -69,14 +75,16 @@ export const SidebarQuickActions = observer(function SidebarQuickActions() {
 
   return (
     <>
-      <CreateUpdateIssueModal
-        isOpen={isDraftIssueModalOpen}
-        onClose={() => setIsDraftIssueModalOpen(false)}
-        data={workspaceDraftIssue ?? {}}
-        onSubmit={() => removeWorkspaceDraftIssue()}
-        fetchIssueDetails={false}
-        isDraft
-      />
+      <RenderOnceOpen isOpen={isDraftIssueModalOpen}>
+        <CreateUpdateIssueModal
+          isOpen={isDraftIssueModalOpen}
+          onClose={() => setIsDraftIssueModalOpen(false)}
+          data={workspaceDraftIssue ?? {}}
+          onSubmit={() => removeWorkspaceDraftIssue()}
+          fetchIssueDetails={false}
+          isDraft
+        />
+      </RenderOnceOpen>
       <div className="flex cursor-pointer items-center justify-between gap-2">
         <SidebarAddButton
           label={

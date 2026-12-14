@@ -16,7 +16,7 @@ import { Select } from "@plane/blocks/select";
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
-import { useNavigationItems } from "@/components/navigations";
+import { useNavigationItems } from "@/components/navigations/use-navigation-items";
 // local imports
 import { SwitcherIcon } from "../common/switcher-label";
 import { ProjectHeaderButton } from "./project-header-button";

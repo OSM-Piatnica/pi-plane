@@ -8,6 +8,7 @@ import logging
 import os
 import uuid
 from io import BytesIO
+from urllib.parse import parse_qs, urlparse
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -21,12 +22,14 @@ from plane.bgtasks.user_activation_email_task import user_activation_email
 
 # Module imports
 from plane.db.models import FileAsset, Profile, User, WorkspaceMemberInvite
+from plane.license.models import InstanceAdmin
 from plane.license.utils.instance_value import get_configuration_value
 from plane.settings.storage import get_storage
 from plane.utils.exception_logger import log_exception
 from plane.utils.host import base_host
 from plane.utils.ip_address import get_client_ip
 from plane.utils.language_codes import normalize_language_code
+from plane.authentication.utils.account_claim import end_unverified_access
 from plane.authentication.utils.password import is_password_strong
 
 from .error import AUTHENTICATION_ERROR_CODES, AuthenticationException
@@ -41,6 +44,8 @@ class Adapter:
         self.callback = callback
         self.token_data = None
         self.user_data = None
+        # Set by a sign-up that proved the mailbox itself, e.g. with the emailed sign-up code
+        self.email_proven = False
         self.logger = logging.getLogger("plane.authentication")
 
     def get_user_token(self, data, headers=None):
@@ -106,8 +111,8 @@ class Adapter:
             [{"key": "ENABLE_SIGNUP", "default": os.environ.get("ENABLE_SIGNUP", "1")}]
         )
 
-        # Check if sign up is disabled and invite is present or not
-        if ENABLE_SIGNUP == "0" and not WorkspaceMemberInvite.objects.filter(email=email).exists():
+        # With sign up disabled only an invitee can sign up, and only by proving the address is theirs
+        if ENABLE_SIGNUP == "0" and not self.__is_proven_invitee(email):
             self.logger.warning("Sign up is disabled and invite is not present")
             # Raise exception
             raise AuthenticationException(
@@ -117,6 +122,19 @@ class Adapter:
             )
 
         return True
+
+    def __is_proven_invitee(self, email):
+        """Whether the email has a pending invitation and the sign-up proves the mailbox is the invitee's.
+
+        A magic code, OAuth or an emailed sign-up code proves it. A password sign-up without a code does
+        not, so it must carry the invite link's token, which reaches the form as next_path.
+        """
+        invites = WorkspaceMemberInvite.objects.filter(email=email)
+        if self.email_proven or self.user_data.get("user", {}).get("is_password_autoset"):
+            return invites.exists()
+        next_path = self.request.POST.get("next_path") or ""
+        token = parse_qs(urlparse(next_path).query).get("token", [""])[0]
+        return bool(token) and invites.filter(token=token).exists()
 
     def get_avatar_download_headers(self):
         return {}
@@ -419,6 +437,16 @@ class Adapter:
             Profile.objects.create(user=user, language=self.resolve_initial_language(email))
 
         elif self.user_data.get("user").get("is_password_autoset"):
+            # A password sign-up never proved the mailbox, so its password may be someone else's.
+            # Instance admins are exempt: they set up the instance and sign in to it with that password.
+            if not user.is_email_verified and not InstanceAdmin.objects.filter(user=user).exists():
+                # The new password is saved on its own first, so the old one can't open a session after the
+                # sessions are ended. is_password_autoset flips only at the final save, so set-password keeps
+                # refusing whoever is still signed in until then.
+                user.set_password(uuid.uuid4().hex)
+                user.save(update_fields=["password"])
+                end_unverified_access(user)
+                user.is_password_autoset = True
             # A magic code or OAuth sign-in proves control of the mailbox
             user.is_email_verified = True
 

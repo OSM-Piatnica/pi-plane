@@ -5,6 +5,7 @@
  * See the LICENSE file for details.
  */
 
+import { lazy, Suspense } from "react";
 import { observer } from "mobx-react";
 import { useParams, usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -21,10 +22,20 @@ import { useHome } from "@/hooks/store/use-home";
 import { useProject } from "@/hooks/store/use-project";
 import { HomePageHeader } from "@/components/home/header";
 // local imports
-import { StickiesWidget } from "../stickies/widget";
 import { HomeLoader, NoProjectsEmptyState, RecentActivityWidget } from "./widgets";
 import { DashboardQuickLinks } from "./widgets/links";
 import { ManageWidgetsModal } from "./widgets/manage";
+
+// the sticky notes carry the rich text editor: fetched after the first paint, not with the page
+const StickiesWidgetLazy = lazy(() =>
+  import("../stickies/widget").then((module) => ({ default: module.StickiesWidget }))
+);
+
+const StickiesWidget = () => (
+  <Suspense fallback={null}>
+    <StickiesWidgetLazy />
+  </Suspense>
+);
 
 export const HOME_WIDGETS_LIST: {
   [key in THomeWidgetKeys]: {

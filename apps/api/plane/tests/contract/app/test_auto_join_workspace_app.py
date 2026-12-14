@@ -262,7 +262,8 @@ class TestSettings:
         assert response.status_code == 200, response.data
         assert InstanceConfiguration.objects.get(key=WORKSPACE_KEY).value == ""
 
-    @pytest.mark.parametrize("value", [str(uuid.uuid4()), "not-a-workspace"])
+    # A fixed id: a random one changes the test id on every collection, which pytest-xdist workers must agree on
+    @pytest.mark.parametrize("value", ["5d1c2f0e-3a4b-4c6d-9e8f-0a1b2c3d4e5f", "not-a-workspace"])
     def test_an_unknown_workspace_is_refused(self, session_client, instance_admin, company, value):
         response = session_client.patch(CONFIGURATIONS, {WORKSPACE_KEY: value}, format="json")
 

@@ -3,7 +3,9 @@
 # Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
-from plane.db.models import WorkspaceMember, ProjectMember
+from django.db.models import Prefetch, Q
+
+from plane.db.models import Issue, IssueRelation, WorkspaceMember, ProjectMember
 from functools import wraps
 from rest_framework.response import Response
 from rest_framework import status
@@ -122,12 +124,23 @@ def issue_hidden_from_guest(request, slug, project_id, issue_id):
     activity, worklog entries included), and for the guest's own issues.
     Callers should translate a True result into a 403.
     """
+    return issue_hidden_from_guest_user(request.user.id, project_id, issue_id, slug=slug)
+
+
+def issue_hidden_from_guest_user(user_id, project_id, issue_id, slug=None):
+    """``issue_hidden_from_guest`` for a user id instead of a request, for code
+    without one (e.g. background tasks deciding who to notify). ``slug``, when
+    given, also scopes both lookups to that workspace.
+    """
     from plane.db.models import Issue
 
+    scope = {"project_id": project_id}
+    if slug is not None:
+        scope["workspace__slug"] = slug
+
     is_restricted_guest = ProjectMember.objects.filter(
-        workspace__slug=slug,
-        project_id=project_id,
-        member=request.user,
+        **scope,
+        member_id=user_id,
         role=ROLE.GUEST.value,
         is_active=True,
         project__guest_view_all_features=False,
@@ -135,15 +148,55 @@ def issue_hidden_from_guest(request, slug, project_id, issue_id):
     if not is_restricted_guest:
         return False
 
+    # Active workspace admins can already change their own project role, so they are never restricted.
+    workspace_scope = (
+        {"workspace__slug": slug} if slug is not None else {"workspace__workspace_project__id": project_id}
+    )
     if WorkspaceMember.objects.filter(
-        workspace__slug=slug, member=request.user, role=ROLE.ADMIN.value, is_active=True
+        **workspace_scope, member_id=user_id, role=ROLE.ADMIN.value, is_active=True
     ).exists():
         return False
 
-    owns_issue = Issue.objects.filter(
-        pk=issue_id,
-        workspace__slug=slug,
-        project_id=project_id,
-        created_by=request.user,
-    ).exists()
+    owns_issue = Issue.objects.filter(pk=issue_id, created_by_id=user_id, **scope).exists()
     return not owns_issue
+
+
+def visible_issue_q(user):
+    """Issue filter for work items `user` may view, across projects: every
+    issue in a project where they are an active member above GUEST or a GUEST
+    with `guest_view_all_features`, otherwise only the issues they created."""
+    return (
+        Q(
+            project__project_projectmember__member=user,
+            project__project_projectmember__is_active=True,
+            project__project_projectmember__role__gt=ROLE.GUEST.value,
+        )
+        | Q(
+            project__project_projectmember__member=user,
+            project__project_projectmember__is_active=True,
+            project__project_projectmember__role=ROLE.GUEST.value,
+            project__guest_view_all_features=True,
+        )
+        | Q(
+            project__project_projectmember__member=user,
+            project__project_projectmember__is_active=True,
+            project__project_projectmember__role=ROLE.GUEST.value,
+            project__guest_view_all_features=False,
+            created_by=user,
+        )
+    )
+
+
+def visible_relation_prefetches(user, expand=("issue_relation", "issue_related")):
+    """Prefetches for the `issue_relation` / `issue_related` names in `expand`,
+    keeping only relations whose other work item `user` may view."""
+    visible_issue_ids = Issue.objects.filter(visible_issue_q(user)).values("id")
+    querysets = {
+        "issue_relation": IssueRelation.objects.filter(related_issue_id__in=visible_issue_ids).select_related(
+            "related_issue__project", "related_issue__state"
+        ),
+        "issue_related": IssueRelation.objects.filter(issue_id__in=visible_issue_ids).select_related(
+            "issue__project", "issue__state"
+        ),
+    }
+    return [Prefetch(name, queryset=queryset) for name, queryset in querysets.items() if name in (expand or ())]

@@ -21,7 +21,7 @@ from django.utils import timezone
 from django.db.models import Prefetch, Q
 
 # Module imports
-from plane.app.permissions import ROLE
+from plane.app.permissions import ROLE, visible_relation_prefetches
 from plane.db.models import (
     ExporterHistory,
     Issue,
@@ -30,7 +30,6 @@ from plane.db.models import (
     IssueGroupAssignee,
     IssuePropertyValue,
     IssueRaci,
-    IssueRelation,
     IssueSubscriber,
     Profile,
     Project,
@@ -97,6 +96,9 @@ def _get_s3_client(*, presign: bool = False):
     }
     if endpoint_url:
         client_kwargs["endpoint_url"] = endpoint_url
+        if not settings.USE_MINIO:
+            # boto3 won't infer the region from the endpoint, and presigned URLs are signed for it
+            client_kwargs["region_name"] = settings.AWS_REGION or None
     elif not presign:
         client_kwargs["region_name"] = settings.AWS_REGION
 
@@ -284,14 +286,7 @@ def issue_export_task(
                     "issue_comments",
                     queryset=IssueComment.objects.select_related("actor").order_by("created_at"),
                 ),
-                Prefetch(
-                    "issue_relation",
-                    queryset=IssueRelation.objects.select_related("related_issue", "related_issue__project"),
-                ),
-                Prefetch(
-                    "issue_related",
-                    queryset=IssueRelation.objects.select_related("issue", "issue__project"),
-                ),
+                *visible_relation_prefetches(exporter_instance.initiated_by_id),
                 Prefetch(
                     "parent",
                     queryset=Issue.objects.select_related("type", "project"),

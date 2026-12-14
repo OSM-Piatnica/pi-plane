@@ -22,6 +22,7 @@ from django.core.cache import cache
 from django.test import RequestFactory, override_settings
 from django.utils import timezone
 
+from plane.authentication.utils.login import ADMIN_SESSION_KEY
 from plane.db.models import User
 from plane.db.models.session import SessionStore
 from plane.license.models import Instance, InstanceAdmin, InstanceConfiguration
@@ -221,6 +222,8 @@ def signed_in_session(user):
     request = RequestFactory().post("/api/instances/admins/sign-in/")
     request.session = SessionStore()
     login(request, user)
+    # What the God Mode sign-in adds (user_login(is_admin=True)): the admin paths honour no other session
+    request.session[ADMIN_SESSION_KEY] = True
     request.session.save()
     return request.session.session_key
 
