@@ -6,7 +6,6 @@
 
 import { useState, useEffect } from "react";
 import { observer } from "mobx-react";
-import { useRouter } from "next/navigation";
 import { LogOutOutline, SettingsOutline } from "@makeplane/propel/icons";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
@@ -17,6 +16,7 @@ import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { getFileURL } from "@plane/utils";
 // components
+import { ensureTrailingSlash } from "@/app/compat/next/helper";
 import { CoverImage } from "@/components/common/cover-image";
 import { AppSidebarItem } from "@/components/sidebar/sidebar-item";
 // hooks
@@ -27,8 +27,6 @@ import { useUser } from "@/hooks/store/user";
 export const UserMenuRoot = observer(function UserMenuRoot() {
   // states
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  // router
-  const router = useRouter();
   // store hooks
   const { toggleAnySidebarDropdown } = useAppTheme();
   const { data: currentUser } = useUser();
@@ -136,7 +134,12 @@ export const UserMenuRoot = observer(function UserMenuRoot() {
             <div>
               <MenuItem icon={<Icon icon={LogOutOutline} />} label={t("sign_out")} onClick={handleSignOut} />
               {isUserInstanceAdmin && (
-                <MenuItem variant="accent" label={t("enter_god_mode")} onClick={() => router.push(GOD_MODE_URL)} />
+                <MenuItem
+                  variant="accent"
+                  label={t("enter_god_mode")}
+                  // God mode is the admin app, usually on another origin, which router navigation refuses to leave for.
+                  onClick={() => window.location.assign(ensureTrailingSlash(GOD_MODE_URL))}
+                />
               )}
             </div>
           </div>
