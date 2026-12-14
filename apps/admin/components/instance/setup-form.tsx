@@ -33,6 +33,15 @@ enum EErrorCodes {
   USER_ALREADY_EXISTS = "USER_ALREADY_EXISTS",
 }
 
+const ERROR_MESSAGES: Record<EErrorCodes, string> = {
+  [EErrorCodes.INSTANCE_NOT_CONFIGURED]: "The instance is not configured yet.",
+  [EErrorCodes.ADMIN_ALREADY_EXIST]: "An admin already exists for this instance.",
+  [EErrorCodes.REQUIRED_EMAIL_PASSWORD_FIRST_NAME]: "Email, password and first name are required.",
+  [EErrorCodes.INVALID_EMAIL]: "Please enter a valid email address.",
+  [EErrorCodes.INVALID_PASSWORD]: "Please enter a valid password.",
+  [EErrorCodes.USER_ALREADY_EXISTS]: "A user with this email already exists.",
+};
+
 type TError = {
   type: EErrorCodes | undefined;
   message: string | undefined;
@@ -69,7 +78,6 @@ export function InstanceSetupForm() {
   // The API redirects back here with the submitted value after a failed setup; only an explicit "True" turns it on.
   const isTelemetryEnabledParam = searchParams?.get("is_telemetry_enabled") === "True";
   const errorCode = searchParams?.get("error_code") || undefined;
-  const errorMessage = searchParams?.get("error_message") || undefined;
   // state
   const [showPassword, setShowPassword] = useState({
     password: false,
@@ -96,26 +104,11 @@ export function InstanceSetupForm() {
   }, [firstNameParam, lastNameParam, companyParam, emailParam, isTelemetryEnabledParam]);
 
   // derived values
+  // Fixed texts keyed by error_code: error_message from the URL is never rendered (anyone can craft that link)
   const errorData: TError = useMemo(() => {
-    if (errorCode && errorMessage) {
-      switch (errorCode) {
-        case EErrorCodes.INSTANCE_NOT_CONFIGURED:
-          return { type: EErrorCodes.INSTANCE_NOT_CONFIGURED, message: errorMessage };
-        case EErrorCodes.ADMIN_ALREADY_EXIST:
-          return { type: EErrorCodes.ADMIN_ALREADY_EXIST, message: errorMessage };
-        case EErrorCodes.REQUIRED_EMAIL_PASSWORD_FIRST_NAME:
-          return { type: EErrorCodes.REQUIRED_EMAIL_PASSWORD_FIRST_NAME, message: errorMessage };
-        case EErrorCodes.INVALID_EMAIL:
-          return { type: EErrorCodes.INVALID_EMAIL, message: errorMessage };
-        case EErrorCodes.INVALID_PASSWORD:
-          return { type: EErrorCodes.INVALID_PASSWORD, message: errorMessage };
-        case EErrorCodes.USER_ALREADY_EXISTS:
-          return { type: EErrorCodes.USER_ALREADY_EXISTS, message: errorMessage };
-        default:
-          return { type: undefined, message: undefined };
-      }
-    } else return { type: undefined, message: undefined };
-  }, [errorCode, errorMessage]);
+    const type = errorCode ? Object.values(EErrorCodes).find((code) => code === errorCode) : undefined;
+    return type ? { type, message: ERROR_MESSAGES[type] } : { type: undefined, message: undefined };
+  }, [errorCode]);
 
   const isButtonDisabled = useMemo(
     () =>

@@ -145,8 +145,14 @@ export const AuthenticationWrapper = observer(function AuthenticationWrapper(pro
     if (!currentUser?.id) {
       return <SignInRedirect />;
     } else {
-      if (currentUser && !currentUser?.is_password_autoset && currentUserProfile?.id && isUserOnboard) {
-        return <PathRedirect to={getWorkspaceFallbackPath()} nextPath={nextPath} />;
+      // a user who already has a password has nothing to set: the store skips the request, so the form would fake a success
+      if (!currentUser.is_password_autoset) {
+        return (
+          <PathRedirect
+            to={currentUserProfile?.id && isUserOnboard ? getWorkspaceFallbackPath() : "/onboarding"}
+            nextPath={nextPath}
+          />
+        );
       } else return <>{children}</>;
     }
   }

@@ -446,6 +446,8 @@ class WorkspaceUserProfileStatsEndpoint(BaseAPIView):
 
     def get(self, request, slug, user_id):
         filters = issue_filters(request.query_params, "GET", request=request)
+        # The subscribed count queries IssueSubscriber, so the same filters apply through its issue.
+        subscriber_filters = issue_filters(request.query_params, "GET", prefix="issue__", request=request)
 
         state_distribution = (
             Issue.issue_objects.filter(
@@ -531,7 +533,8 @@ class WorkspaceUserProfileStatsEndpoint(BaseAPIView):
                 subscriber_id=user_id,
                 project__archived_at__isnull=True,
             )
-            .filter(**filters)
+            .filter(**subscriber_filters)
+            .distinct()
             .count()
         )
 

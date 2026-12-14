@@ -8,6 +8,9 @@ import ipaddress
 import socket
 from urllib.parse import urlparse
 
+# Django imports
+from django.conf import settings
+
 
 # Networks that must never be reachable as an outbound request target but which
 # the stdlib ``ipaddress`` flags (is_private/is_loopback/...) do NOT reliably
@@ -187,9 +190,17 @@ def validate_url(url, allowed_ips=None, allowed_hosts=None):
 
 
 def get_client_ip(request):
-    x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(",")[0]
-    else:
-        ip = request.META.get("REMOTE_ADDR")
+    """Client IP, resolved like DRF's throttles: the X-Forwarded-For entry
+    NUM_PROXIES from the right (the left side is client-controlled)."""
+    remote_addr = request.META.get("REMOTE_ADDR")
+    xff = request.META.get("HTTP_X_FORWARDED_FOR")
+    num_proxies = settings.REST_FRAMEWORK.get("NUM_PROXIES")
+    if not xff or not num_proxies:
+        return remote_addr
+    addrs = [a.strip() for a in xff.split(",")]
+    ip = addrs[-min(num_proxies, len(addrs))]
+    try:
+        ipaddress.ip_address(ip)
+    except ValueError:
+        return remote_addr
     return ip
