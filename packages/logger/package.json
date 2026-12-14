@@ -33,7 +33,7 @@
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "^4.1.12"
   },
   "inlinedDependencies": {
     "@types/express": "4.17.23",
