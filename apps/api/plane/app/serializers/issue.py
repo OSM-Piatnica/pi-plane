@@ -12,6 +12,7 @@ from django.db import IntegrityError, transaction
 
 # Third Party imports
 from rest_framework import serializers
+from plane.utils.content_validator import validate_reaction_value
 
 # Module imports
 from .base import BaseSerializer, DynamicBaseSerializer
@@ -974,6 +975,9 @@ class IssueReactionSerializer(BaseSerializer):
         fields = "__all__"
         read_only_fields = ["workspace", "project", "issue", "actor", "deleted_at"]
 
+    def validate_reaction(self, value):
+        return validate_reaction_value(value)
+
 
 class IssueReactionLiteSerializer(DynamicBaseSerializer):
     display_name = serializers.CharField(source="actor.display_name", read_only=True)
@@ -1003,6 +1007,9 @@ class CommentReactionSerializer(BaseSerializer):
             "updated_by",
         ]
         read_only_fields = ["workspace", "project", "comment", "actor", "deleted_at", "created_by", "updated_by"]
+
+    def validate_reaction(self, value):
+        return validate_reaction_value(value)
 
 
 class IssueVoteSerializer(BaseSerializer):

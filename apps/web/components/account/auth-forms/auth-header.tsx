@@ -7,8 +7,10 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { validate as uuidValidate } from "uuid";
 import { useTranslation } from "@plane/i18n";
 import type { IWorkspaceMemberInvitation } from "@plane/types";
+import { SLUG_REGEX } from "@plane/utils";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { WorkspaceLogo } from "@/components/workspace/logo";
@@ -64,8 +66,11 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
   // plane imports
   const { t } = useTranslation();
 
+  // Both go into an API request path, so accept only a workspace slug and a UUID.
+  const isValidInvitation =
+    !!workspaceSlug && SLUG_REGEX.test(workspaceSlug) && !!invitationId && uuidValidate(invitationId);
   const { data: invitation, isLoading } = useSWR(
-    workspaceSlug && invitationId ? `WORKSPACE_INVITATION_${workspaceSlug}_${invitationId}` : null,
+    isValidInvitation ? `WORKSPACE_INVITATION_${workspaceSlug}_${invitationId}` : null,
     async () => workspaceSlug && invitationId && workSpaceService.getWorkspaceInvitation(workspaceSlug, invitationId),
     {
       revalidateOnFocus: false,
