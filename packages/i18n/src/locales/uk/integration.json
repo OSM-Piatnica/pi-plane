@@ -327,29 +327,5 @@
     "finished": "Завершено",
     "error": "Помилка",
     "cancelled": "Скасовано"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Користувачі підключають свій Microsoft To Do у налаштуваннях профілю й отримують там свої робочі елементи.",
-    "page_description": "Користувачі підключають свій Microsoft To Do у налаштуваннях профілю й отримують там свої робочі елементи; позначення завдання як виконаного закриває робочий елемент.",
-    "page_description_setup": "Збережіть нижче реєстрацію застосунку, потім увімкніть Microsoft To Do.",
-    "enable": "Увімкнути Microsoft To Do",
-    "saving_configuration": "Збереження конфігурації",
-    "configuration_saved": "Конфігурацію збережено",
-    "now_enabled": "Microsoft To Do тепер увімкнено.",
-    "now_disabled": "Microsoft To Do тепер вимкнено.",
-    "configuration_save_failed": "Не вдалося зберегти конфігурацію",
-    "app_registration": "Реєстрація застосунку",
-    "app_registration_description": "Користувачі підключають власний Microsoft To Do у налаштуваннях профілю («Коннекшнс»). Потім Pi-Plane працює лише з їхнім To Do, від їхнього імені.",
-    "tenant_id": "Ідентифікатор каталогу (клієнта)",
-    "tenant_id_description": "Показано на сторінці «Overview» реєстрації застосунку в Microsoft Entra.",
-    "client_id": "Ідентифікатор застосунку (клієнта)",
-    "client_id_description": "Реєстрації застосунку з делегованими дозволами Microsoft Graph Tasks.ReadWrite, offline_access і User.Read зі згодою адміністратора.",
-    "client_secret": "Секрет клієнта",
-    "client_secret_description": "Значення секрету з «Certificates & secrets», а не його ідентифікатор. Зберігається в зашифрованому вигляді.",
-    "client_secret_placeholder": "Значення секрету клієнта",
-    "redirect_uri": "URI перенаправлення",
-    "redirect_uri_description": "Додайте його в реєстрації застосунку в розділі «Authentication», платформа «Web».",
-    "settings_saved": "Налаштування Microsoft To Do збережено",
-    "settings_save_failed": "Не вдалося зберегти налаштування Microsoft To Do"
   }
 }

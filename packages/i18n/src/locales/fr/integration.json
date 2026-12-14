@@ -327,29 +327,5 @@
     "finished": "Terminé",
     "error": "Erreur",
     "cancelled": "Annulé"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Les utilisateurs connectent leur Microsoft To Do dans les paramètres de leur profil et y retrouvent leurs éléments de travail.",
-    "page_description": "Les utilisateurs connectent leur Microsoft To Do dans les paramètres de leur profil et y retrouvent leurs éléments de travail ; cocher une tâche ferme l’élément de travail.",
-    "page_description_setup": "Enregistrez l’inscription d’application ci-dessous, puis activez Microsoft To Do.",
-    "enable": "Activer Microsoft To Do",
-    "saving_configuration": "Enregistrement de la configuration",
-    "configuration_saved": "Configuration enregistrée",
-    "now_enabled": "Microsoft To Do est maintenant activé.",
-    "now_disabled": "Microsoft To Do est maintenant désactivé.",
-    "configuration_save_failed": "Échec de l’enregistrement de la configuration",
-    "app_registration": "Inscription d’application",
-    "app_registration_description": "Les utilisateurs connectent leur propre Microsoft To Do dans les paramètres de leur profil (« Connexions »). Pi-Plane agit alors uniquement sur leur To Do, en leur nom.",
-    "tenant_id": "ID de l’annuaire (locataire)",
-    "tenant_id_description": "Affiché sur la page « Overview » de l’inscription d’application dans Microsoft Entra.",
-    "client_id": "ID d’application (client)",
-    "client_id_description": "De l’inscription d’application disposant des autorisations déléguées Microsoft Graph Tasks.ReadWrite, offline_access et User.Read, avec le consentement de l’administrateur.",
-    "client_secret": "Secret client",
-    "client_secret_description": "La valeur d’un secret de « Certificates & secrets », et non son ID. Elle est stockée chiffrée.",
-    "client_secret_placeholder": "Valeur du secret client",
-    "redirect_uri": "URI de redirection",
-    "redirect_uri_description": "Ajoutez-le dans l’inscription d’application sous « Authentication », plateforme « Web ».",
-    "settings_saved": "Paramètres Microsoft To Do enregistrés",
-    "settings_save_failed": "Les paramètres Microsoft To Do n’ont pas pu être enregistrés"
   }
 }

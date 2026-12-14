@@ -327,29 +327,5 @@
     "finished": "已完成",
     "error": "錯誤",
     "cancelled": "已取消"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "使用者在個人資料設定中連接 Microsoft To Do，並在那裡接收他們的工作項目。",
-    "page_description": "使用者在個人資料設定中連接 Microsoft To Do，並在那裡接收他們的工作項目；勾選工作即可關閉工作項目。",
-    "page_description_setup": "請先儲存下方的應用程式註冊，然後開啟 Microsoft To Do。",
-    "enable": "啟用 Microsoft To Do",
-    "saving_configuration": "正在儲存設定",
-    "configuration_saved": "設定已儲存",
-    "now_enabled": "Microsoft To Do 現已啟用。",
-    "now_disabled": "Microsoft To Do 現已停用。",
-    "configuration_save_failed": "無法儲存設定",
-    "app_registration": "應用程式註冊",
-    "app_registration_description": "使用者在個人資料設定（「連接」）中連接自己的 Microsoft To Do。之後 Pi-Plane 僅以使用者本人身分操作其 To Do。",
-    "tenant_id": "目錄（租用戶）ID",
-    "tenant_id_description": "顯示在 Microsoft Entra 中應用程式註冊的「Overview」頁面上。",
-    "client_id": "應用程式（用戶端）ID",
-    "client_id_description": "該應用程式註冊需具有 Microsoft Graph 委派權限 Tasks.ReadWrite、offline_access 和 User.Read，並已取得管理員同意。",
-    "client_secret": "用戶端密碼",
-    "client_secret_description": "「Certificates & secrets」中密碼的值，而不是其 ID。此值會加密儲存。",
-    "client_secret_placeholder": "用戶端密碼值",
-    "redirect_uri": "重新導向 URI",
-    "redirect_uri_description": "請在應用程式註冊的「Authentication」下將其新增至「Web」平台。",
-    "settings_saved": "Microsoft To Do 設定已儲存",
-    "settings_save_failed": "無法儲存 Microsoft To Do 設定"
   }
 }

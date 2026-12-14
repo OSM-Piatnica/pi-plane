@@ -327,29 +327,5 @@
     "finished": "Finished",
     "error": "Error",
     "cancelled": "Cancelled"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "People connect their Microsoft To Do in their profile settings and get their work items there.",
-    "page_description": "People connect their Microsoft To Do in their profile settings and get their work items there; ticking a task off closes the work item.",
-    "page_description_setup": "Save the app registration below, then switch Microsoft To Do on.",
-    "enable": "Enable Microsoft To Do",
-    "saving_configuration": "Saving configuration",
-    "configuration_saved": "Configuration saved",
-    "now_enabled": "Microsoft To Do is now enabled.",
-    "now_disabled": "Microsoft To Do is now disabled.",
-    "configuration_save_failed": "Failed to save configuration",
-    "app_registration": "App registration",
-    "app_registration_description": "People connect their own Microsoft To Do in their profile settings (Connections). Pi-Plane then acts only on their To Do, as them.",
-    "tenant_id": "Directory (tenant) ID",
-    "tenant_id_description": "Shown on the Overview page of the app registration in Microsoft Entra.",
-    "client_id": "Application (client) ID",
-    "client_id_description": "Of the app registration with the delegated Microsoft Graph permissions Tasks.ReadWrite, offline_access and User.Read, with admin consent.",
-    "client_secret": "Client secret",
-    "client_secret_description": "The value of a secret from Certificates & secrets, not its ID. It is stored encrypted.",
-    "client_secret_placeholder": "Client secret value",
-    "redirect_uri": "Redirect URI",
-    "redirect_uri_description": "Add it in the app registration under Authentication, platform Web.",
-    "settings_saved": "Microsoft To Do settings saved",
-    "settings_save_failed": "The Microsoft To Do settings could not be saved"
   }
 }

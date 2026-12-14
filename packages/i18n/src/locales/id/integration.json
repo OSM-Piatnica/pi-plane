@@ -327,29 +327,5 @@
     "finished": "Selesai",
     "error": "Kesalahan",
     "cancelled": "Dibatalkan"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Pengguna menghubungkan Microsoft To Do mereka di pengaturan profil dan menerima item kerja mereka di sana.",
-    "page_description": "Pengguna menghubungkan Microsoft To Do mereka di pengaturan profil dan menerima item kerja mereka di sana; mencentang tugas akan menutup item kerja.",
-    "page_description_setup": "Simpan pendaftaran aplikasi di bawah, lalu aktifkan Microsoft To Do.",
-    "enable": "Aktifkan Microsoft To Do",
-    "saving_configuration": "Menyimpan konfigurasi",
-    "configuration_saved": "Konfigurasi disimpan",
-    "now_enabled": "Microsoft To Do sekarang aktif.",
-    "now_disabled": "Microsoft To Do sekarang nonaktif.",
-    "configuration_save_failed": "Gagal menyimpan konfigurasi",
-    "app_registration": "Pendaftaran aplikasi",
-    "app_registration_description": "Pengguna menghubungkan Microsoft To Do mereka sendiri di pengaturan profil (\"Koneksi\"). Pi-Plane kemudian hanya bertindak di To Do mereka, atas nama mereka.",
-    "tenant_id": "ID direktori (tenant)",
-    "tenant_id_description": "Ditampilkan di halaman \"Overview\" pendaftaran aplikasi di Microsoft Entra.",
-    "client_id": "ID aplikasi (klien)",
-    "client_id_description": "Dari pendaftaran aplikasi dengan izin terdelegasi Microsoft Graph Tasks.ReadWrite, offline_access, dan User.Read, dengan persetujuan admin.",
-    "client_secret": "Rahasia klien",
-    "client_secret_description": "Nilai rahasia dari \"Certificates & secrets\", bukan ID-nya. Nilai ini disimpan dalam bentuk terenkripsi.",
-    "client_secret_placeholder": "Nilai rahasia klien",
-    "redirect_uri": "URI pengalihan",
-    "redirect_uri_description": "Tambahkan di pendaftaran aplikasi pada \"Authentication\", platform \"Web\".",
-    "settings_saved": "Pengaturan Microsoft To Do disimpan",
-    "settings_save_failed": "Pengaturan Microsoft To Do tidak dapat disimpan"
   }
 }

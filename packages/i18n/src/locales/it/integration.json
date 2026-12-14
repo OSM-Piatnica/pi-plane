@@ -327,29 +327,5 @@
     "finished": "Completato",
     "error": "Errore",
     "cancelled": "Annullato"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Gli utenti collegano il proprio Microsoft To Do nelle impostazioni del profilo e lì ricevono i propri elementi di lavoro.",
-    "page_description": "Gli utenti collegano il proprio Microsoft To Do nelle impostazioni del profilo e lì ricevono i propri elementi di lavoro; spuntare un’attività chiude l’elemento di lavoro.",
-    "page_description_setup": "Salvi qui sotto la registrazione dell’app, poi attivi Microsoft To Do.",
-    "enable": "Attiva Microsoft To Do",
-    "saving_configuration": "Salvataggio della configurazione",
-    "configuration_saved": "Configurazione salvata",
-    "now_enabled": "Microsoft To Do è ora attivo.",
-    "now_disabled": "Microsoft To Do è ora disattivato.",
-    "configuration_save_failed": "Impossibile salvare la configurazione",
-    "app_registration": "Registrazione dell’app",
-    "app_registration_description": "Gli utenti collegano il proprio Microsoft To Do nelle impostazioni del profilo («Connessioni»). Pi-Plane agisce quindi solo sul loro To Do, per loro conto.",
-    "tenant_id": "ID directory (tenant)",
-    "tenant_id_description": "Visualizzato nella pagina «Overview» della registrazione dell’app in Microsoft Entra.",
-    "client_id": "ID applicazione (client)",
-    "client_id_description": "Della registrazione dell’app con le autorizzazioni delegate di Microsoft Graph Tasks.ReadWrite, offline_access e User.Read, con il consenso dell’amministratore.",
-    "client_secret": "Segreto client",
-    "client_secret_description": "Il valore di un segreto da «Certificates & secrets», non il suo ID. Viene archiviato crittografato.",
-    "client_secret_placeholder": "Valore del segreto client",
-    "redirect_uri": "URI di reindirizzamento",
-    "redirect_uri_description": "Lo aggiunga nella registrazione dell’app in «Authentication», piattaforma «Web».",
-    "settings_saved": "Impostazioni di Microsoft To Do salvate",
-    "settings_save_failed": "Impossibile salvare le impostazioni di Microsoft To Do"
   }
 }

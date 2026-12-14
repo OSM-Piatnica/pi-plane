@@ -327,29 +327,5 @@
     "finished": "Voltooid",
     "error": "Fout",
     "cancelled": "Geannuleerd"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Gebruikers koppelen hun Microsoft To Do in hun profielinstellingen en krijgen daar hun werkitems.",
-    "page_description": "Gebruikers koppelen hun Microsoft To Do in hun profielinstellingen en krijgen daar hun werkitems; een taak afvinken sluit het werkitem.",
-    "page_description_setup": "Sla hieronder de app-registratie op en schakel daarna Microsoft To Do in.",
-    "enable": "Microsoft To Do inschakelen",
-    "saving_configuration": "Configuratie opslaan",
-    "configuration_saved": "Configuratie opgeslagen",
-    "now_enabled": "Microsoft To Do is nu ingeschakeld.",
-    "now_disabled": "Microsoft To Do is nu uitgeschakeld.",
-    "configuration_save_failed": "Configuratie kon niet worden opgeslagen",
-    "app_registration": "App-registratie",
-    "app_registration_description": "Gebruikers koppelen hun eigen Microsoft To Do in hun profielinstellingen (\"Verbindingen\"). Pi-Plane werkt dan alleen in hun To Do, namens hen.",
-    "tenant_id": "Map-id (tenant)",
-    "tenant_id_description": "Wordt getoond op de pagina \"Overview\" van de app-registratie in Microsoft Entra.",
-    "client_id": "Toepassings-id (client)",
-    "client_id_description": "Van de app-registratie met de gedelegeerde Microsoft Graph-machtigingen Tasks.ReadWrite, offline_access en User.Read, met beheerderstoestemming.",
-    "client_secret": "Clientgeheim",
-    "client_secret_description": "De waarde van een geheim uit \"Certificates & secrets\", niet de id ervan. Deze wordt versleuteld opgeslagen.",
-    "client_secret_placeholder": "Waarde van het clientgeheim",
-    "redirect_uri": "Omleidings-URI",
-    "redirect_uri_description": "Voeg deze toe in de app-registratie onder \"Authentication\", platform \"Web\".",
-    "settings_saved": "Instellingen van Microsoft To Do opgeslagen",
-    "settings_save_failed": "De instellingen van Microsoft To Do konden niet worden opgeslagen"
   }
 }

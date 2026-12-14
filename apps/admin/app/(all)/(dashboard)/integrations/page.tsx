@@ -12,7 +12,6 @@ import { FolderSync, ListChecks } from "lucide-react";
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { SettingsOutline } from "@makeplane/propel/icons";
-import { useTranslation } from "@plane/i18n";
 // components
 import { AuthenticationMethodCard } from "@/components/authentication/authentication-method-card";
 import { PageWrapper } from "@/components/common/page-wrapper";
@@ -24,9 +23,10 @@ import type { Route } from "./+types/page";
 
 const SHAREPOINT_HREF = "/integrations/sharepoint";
 const MICROSOFT_TODO_HREF = "/integrations/microsoft-todo";
+const ENABLED = "Enabled";
+const DISABLED = "Disabled";
 
 const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_props: Route.ComponentProps) {
-  const { t } = useTranslation();
   // store hooks
   const { fetchInstanceConfigurations, formattedConfig } = useInstance();
 
@@ -77,19 +77,18 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
           />
           <AuthenticationMethodCard
             name="Microsoft To Do"
-            description={t("microsoft_todo_admin.card_description")}
+            // i18n-ignore: God Mode is English-only, like the SharePoint card above
+            description="People connect their own Microsoft To Do in their profile settings and get their work items there as tasks."
             icon={<ListChecks className="h-5 w-5 text-secondary" aria-hidden="true" />}
             config={
               isMicrosoftTodoConfigured ? (
                 <div className="flex items-center gap-4">
-                  <span className="text-11 text-tertiary">
-                    {isMicrosoftTodoEnabled ? t("common.enabled") : t("common.disabled")}
-                  </span>
+                  <span className="text-11 text-tertiary">{isMicrosoftTodoEnabled ? ENABLED : DISABLED}</span>
                   <AnchorButton
                     variant="primary"
                     size="sm"
                     render={<Link href={MICROSOFT_TODO_HREF} />}
-                    label={t("common.edit")}
+                    label="Edit" // i18n-ignore: God Mode is English-only, like the SharePoint card above
                   />
                 </div>
               ) : (
@@ -100,7 +99,7 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
                   nativeButton={false}
                   render={<Link href={MICROSOFT_TODO_HREF} />}
                   icon={<SettingsOutline className="h-4 w-4 p-0.5 text-tertiary" />}
-                  label={t("integrations.configure")}
+                  label="Configure" // i18n-ignore: God Mode is English-only, like the SharePoint card above
                 />
               )
             }

@@ -327,29 +327,5 @@
     "finished": "Finalizat",
     "error": "Eroare",
     "cancelled": "Anulat"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Utilizatorii își conectează Microsoft To Do în setările profilului și primesc acolo elementele de lucru.",
-    "page_description": "Utilizatorii își conectează Microsoft To Do în setările profilului și primesc acolo elementele de lucru; bifarea unei sarcini închide elementul de lucru.",
-    "page_description_setup": "Salvați mai jos înregistrarea aplicației, apoi activați Microsoft To Do.",
-    "enable": "Activați Microsoft To Do",
-    "saving_configuration": "Se salvează configurația",
-    "configuration_saved": "Configurație salvată",
-    "now_enabled": "Microsoft To Do este acum activat.",
-    "now_disabled": "Microsoft To Do este acum dezactivat.",
-    "configuration_save_failed": "Configurația nu a putut fi salvată",
-    "app_registration": "Înregistrarea aplicației",
-    "app_registration_description": "Utilizatorii își conectează propriul Microsoft To Do în setările profilului („Conexiuni”). Pi-Plane acționează apoi doar în To Do-ul lor, în numele lor.",
-    "tenant_id": "ID director (chiriaș)",
-    "tenant_id_description": "Afișat pe pagina „Overview” a înregistrării aplicației în Microsoft Entra.",
-    "client_id": "ID aplicație (client)",
-    "client_id_description": "Al înregistrării aplicației cu permisiunile delegate Microsoft Graph Tasks.ReadWrite, offline_access și User.Read, cu consimțământul administratorului.",
-    "client_secret": "Secret client",
-    "client_secret_description": "Valoarea unui secret din „Certificates & secrets”, nu ID-ul acestuia. Este stocată criptat.",
-    "client_secret_placeholder": "Valoarea secretului client",
-    "redirect_uri": "URI de redirecționare",
-    "redirect_uri_description": "Adăugați-l în înregistrarea aplicației la „Authentication”, platforma „Web”.",
-    "settings_saved": "Setările Microsoft To Do au fost salvate",
-    "settings_save_failed": "Setările Microsoft To Do nu au putut fi salvate"
   }
 }

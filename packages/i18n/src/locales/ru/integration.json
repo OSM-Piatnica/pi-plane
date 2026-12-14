@@ -327,29 +327,5 @@
     "finished": "Завершено",
     "error": "Ошибка",
     "cancelled": "Отменено"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Пользователи подключают свой Microsoft To Do в настройках профиля и получают там свои рабочие элементы.",
-    "page_description": "Пользователи подключают свой Microsoft To Do в настройках профиля и получают там свои рабочие элементы; отметка задачи как выполненной закрывает рабочий элемент.",
-    "page_description_setup": "Сохраните ниже регистрацию приложения, затем включите Microsoft To Do.",
-    "enable": "Включить Microsoft To Do",
-    "saving_configuration": "Сохранение конфигурации",
-    "configuration_saved": "Конфигурация сохранена",
-    "now_enabled": "Microsoft To Do теперь включён.",
-    "now_disabled": "Microsoft To Do теперь отключён.",
-    "configuration_save_failed": "Не удалось сохранить конфигурацию",
-    "app_registration": "Регистрация приложения",
-    "app_registration_description": "Пользователи подключают собственный Microsoft To Do в настройках профиля («Соединения»). Затем Pi-Plane работает только с их To Do, от их имени.",
-    "tenant_id": "Идентификатор каталога (клиента)",
-    "tenant_id_description": "Отображается на странице «Overview» регистрации приложения в Microsoft Entra.",
-    "client_id": "Идентификатор приложения (клиента)",
-    "client_id_description": "Регистрации приложения с делегированными разрешениями Microsoft Graph Tasks.ReadWrite, offline_access и User.Read с согласием администратора.",
-    "client_secret": "Секрет клиента",
-    "client_secret_description": "Значение секрета из «Certificates & secrets», а не его идентификатор. Хранится в зашифрованном виде.",
-    "client_secret_placeholder": "Значение секрета клиента",
-    "redirect_uri": "URI перенаправления",
-    "redirect_uri_description": "Добавьте его в регистрации приложения в разделе «Authentication», платформа «Web».",
-    "settings_saved": "Настройки Microsoft To Do сохранены",
-    "settings_save_failed": "Не удалось сохранить настройки Microsoft To Do"
   }
 }

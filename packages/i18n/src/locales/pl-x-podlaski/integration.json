@@ -327,29 +327,5 @@
     "finished": "Zakończono",
     "error": "Błąd",
     "cancelled": "Anulowano"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "Użytkownicy łączą swoje Microsoft To Do w ustawieniach profilu i tam otrzymują swoje elementy pracy.",
-    "page_description": "Użytkownicy łączą swoje Microsoft To Do w ustawieniach profilu i tam otrzymują swoje elementy pracy; odhaczenie zadania zamyka element pracy.",
-    "page_description_setup": "Zapisz poniżej rejestrację aplikacji, a następnie włącz Microsoft To Do.",
-    "enable": "Włącz Microsoft To Do",
-    "saving_configuration": "Zapisywanie konfiguracji",
-    "configuration_saved": "Konfiguracja zapisana",
-    "now_enabled": "Microsoft To Do jest teraz włączone.",
-    "now_disabled": "Microsoft To Do jest teraz wyłączone.",
-    "configuration_save_failed": "Nie udało się zapisać konfiguracji",
-    "app_registration": "Rejestracja aplikacji",
-    "app_registration_description": "Użytkownicy łączą własne Microsoft To Do w ustawieniach profilu („Połączenia”). Pi-Plane działa wtedy tylko na ich To Do, w ich imieniu.",
-    "tenant_id": "Identyfikator katalogu (dzierżawy)",
-    "tenant_id_description": "Widoczny na stronie „Overview” rejestracji aplikacji w Microsoft Entra.",
-    "client_id": "Identyfikator aplikacji (klienta)",
-    "client_id_description": "Rejestracji aplikacji z delegowanymi uprawnieniami Microsoft Graph Tasks.ReadWrite, offline_access i User.Read, ze zgodą administratora.",
-    "client_secret": "Klucz tajny klienta",
-    "client_secret_description": "Wartość klucza tajnego z sekcji „Certificates & secrets”, a nie jego identyfikator. Jest przechowywana w postaci zaszyfrowanej.",
-    "client_secret_placeholder": "Wartość klucza tajnego klienta",
-    "redirect_uri": "Identyfikator URI przekierowania",
-    "redirect_uri_description": "Dodaj go w rejestracji aplikacji w sekcji „Authentication”, platforma „Web”.",
-    "settings_saved": "Ustawienia Microsoft To Do zapisane",
-    "settings_save_failed": "Nie udało się zapisać ustawień Microsoft To Do"
   }
 }

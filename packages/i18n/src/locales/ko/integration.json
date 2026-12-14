@@ -327,29 +327,5 @@
     "finished": "완료됨",
     "error": "오류",
     "cancelled": "취소됨"
-  },
-  "microsoft_todo_admin": {
-    "card_description": "사용자는 프로필 설정에서 Microsoft To Do를 연결하고 그곳에서 작업 항목을 받습니다.",
-    "page_description": "사용자는 프로필 설정에서 Microsoft To Do를 연결하고 그곳에서 작업 항목을 받습니다. 작업을 완료로 표시하면 작업 항목이 닫힙니다.",
-    "page_description_setup": "아래 앱 등록을 저장한 다음 Microsoft To Do를 켜십시오.",
-    "enable": "Microsoft To Do 사용",
-    "saving_configuration": "구성을 저장하는 중",
-    "configuration_saved": "구성이 저장되었습니다",
-    "now_enabled": "이제 Microsoft To Do가 사용 설정되었습니다.",
-    "now_disabled": "이제 Microsoft To Do가 사용 중지되었습니다.",
-    "configuration_save_failed": "구성을 저장하지 못했습니다",
-    "app_registration": "앱 등록",
-    "app_registration_description": "사용자는 프로필 설정(\"커넥션\")에서 자신의 Microsoft To Do를 연결합니다. 그러면 Pi-Plane은 사용자 본인으로서 해당 사용자의 To Do에서만 작업합니다.",
-    "tenant_id": "디렉터리(테넌트) ID",
-    "tenant_id_description": "Microsoft Entra의 앱 등록 \"Overview\" 페이지에 표시됩니다.",
-    "client_id": "애플리케이션(클라이언트) ID",
-    "client_id_description": "관리자 동의를 받은 Microsoft Graph 위임된 권한 Tasks.ReadWrite, offline_access, User.Read가 있는 앱 등록의 ID입니다.",
-    "client_secret": "클라이언트 암호",
-    "client_secret_description": "\"Certificates & secrets\"에 있는 암호의 ID가 아닌 값입니다. 암호화되어 저장됩니다.",
-    "client_secret_placeholder": "클라이언트 암호 값",
-    "redirect_uri": "리디렉션 URI",
-    "redirect_uri_description": "앱 등록의 \"Authentication\"에서 \"Web\" 플랫폼에 추가하십시오.",
-    "settings_saved": "Microsoft To Do 설정이 저장되었습니다",
-    "settings_save_failed": "Microsoft To Do 설정을 저장하지 못했습니다"
   }
 }
