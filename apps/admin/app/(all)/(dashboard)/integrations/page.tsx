@@ -81,17 +81,11 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
             description="People connect their own Microsoft To Do in their profile settings and get their work items there as tasks."
             icon={<ListChecks className="h-5 w-5 text-secondary" aria-hidden="true" />}
             config={
-              isMicrosoftTodoConfigured ? (
-                <div className="flex items-center gap-4">
+              // Always the Configure button of the SharePoint card; once set up, the state is shown beside it
+              <div className="flex items-center gap-4">
+                {isMicrosoftTodoConfigured && (
                   <span className="text-11 text-tertiary">{isMicrosoftTodoEnabled ? ENABLED : DISABLED}</span>
-                  <AnchorButton
-                    variant="primary"
-                    size="sm"
-                    render={<Link href={MICROSOFT_TODO_HREF} />}
-                    label="Edit" // i18n-ignore: God Mode is English-only, like the SharePoint card above
-                  />
-                </div>
-              ) : (
+                )}
                 <Button
                   variant="secondary"
                   size="sm"
@@ -101,7 +95,7 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
                   icon={<SettingsOutline className="h-4 w-4 p-0.5 text-tertiary" />}
                   label="Configure" // i18n-ignore: God Mode is English-only, like the SharePoint card above
                 />
-              )
+              </div>
             }
           />
         </div>
