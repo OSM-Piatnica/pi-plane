@@ -304,6 +304,25 @@ class TestKindTypeOnDemand:
         assert epic_type.is_epic is True
 
     @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "language, approval, review",
+        [("pl", "Akceptacja", "Przegląd"), ("pl-x-podlaski", "Akceptacja", "Przegląd"), ("xx", "Approval", "Review")],
+    )
+    def test_system_types_are_named_in_the_language_of_the_person_who_causes_them(
+        self, workspace, create_user, language, approval, review
+    ):
+        from plane.db.models import Profile
+
+        Profile.objects.update_or_create(user=create_user, defaults={"language": language})
+        assert workspace_kind_type(workspace.id, IssueTypeKind.APPROVAL, created_by_id=create_user.id).name == approval
+        assert workspace_kind_type(workspace.id, IssueTypeKind.REVIEW, created_by_id=create_user.id).name == review
+
+    @pytest.mark.django_db
+    def test_system_types_are_named_in_english_without_a_person(self, workspace):
+        assert workspace_kind_type(workspace.id, IssueTypeKind.APPROVAL).name == "Approval"
+        assert workspace_kind_type(workspace.id, IssueTypeKind.EPIC).name == "Epic"
+
+    @pytest.mark.django_db
     @pytest.mark.parametrize("kind", SYSTEM_KINDS)
     def test_creation_takes_turns_per_workspace(self, workspace, project, kind):
         def workspace_locks(queries):
