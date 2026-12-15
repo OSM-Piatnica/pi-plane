@@ -38,6 +38,7 @@
   "display_name": "Zobrazované jméno",
   "role": "Role",
   "timezone": "Časové pásmo",
+  "select_a_timezone": "Vyberte časové pásmo",
   "avatar": "Profilový obrázek",
   "cover_image": "Úvodní obrázek",
   "password": "Heslo",

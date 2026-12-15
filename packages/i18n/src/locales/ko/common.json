@@ -38,6 +38,7 @@
   "display_name": "표시 이름",
   "role": "역할",
   "timezone": "시간대",
+  "select_a_timezone": "시간대 선택",
   "avatar": "아바타",
   "cover_image": "커버 이미지",
   "password": "비밀번호",

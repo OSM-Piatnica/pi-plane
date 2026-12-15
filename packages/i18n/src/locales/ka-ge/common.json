@@ -38,6 +38,7 @@
   "display_name": "საჩვენებელი სახელი",
   "role": "როლი",
   "timezone": "დროის სარტყელი",
+  "select_a_timezone": "აირჩიეთ დროის სარტყელი",
   "avatar": "ავატარი",
   "cover_image": "გარეკანის სურათი",
   "password": "პაროლი",

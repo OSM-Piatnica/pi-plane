@@ -38,6 +38,7 @@
   "display_name": "Nom d'affichage",
   "role": "Rôle",
   "timezone": "Fuseau horaire",
+  "select_a_timezone": "Sélectionner un fuseau horaire",
   "avatar": "Avatar",
   "cover_image": "Image de couverture",
   "password": "Mot de passe",

@@ -38,6 +38,7 @@
   "display_name": "表示名",
   "role": "役割",
   "timezone": "タイムゾーン",
+  "select_a_timezone": "タイムゾーンを選択",
   "avatar": "アバター",
   "cover_image": "カバー画像",
   "password": "パスワード",

@@ -38,6 +38,7 @@
   "display_name": "Display name",
   "role": "Role",
   "timezone": "Timezone",
+  "select_a_timezone": "Select a timezone",
   "avatar": "Avatar",
   "cover_image": "Cover image",
   "password": "Password",

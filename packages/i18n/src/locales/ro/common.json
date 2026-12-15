@@ -38,6 +38,7 @@
   "display_name": "Nume afișat",
   "role": "Rol",
   "timezone": "Fus orar",
+  "select_a_timezone": "Selectează un fus orar",
   "avatar": "Imagine de profil",
   "cover_image": "Copertă",
   "password": "Parolă",

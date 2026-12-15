@@ -38,6 +38,7 @@
   "display_name": "Weergavenaam",
   "role": "Rol",
   "timezone": "Tijdzone",
+  "select_a_timezone": "Selecteer een tijdzone",
   "avatar": "Avatar",
   "cover_image": "Omslagafbeelding",
   "password": "Wachtwoord",

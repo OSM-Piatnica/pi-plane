@@ -38,6 +38,7 @@
   "display_name": "Отображаемое имя",
   "role": "Роль",
   "timezone": "Часовой пояс",
+  "select_a_timezone": "Выберите часовой пояс",
   "avatar": "Аватар",
   "cover_image": "Обложка",
   "password": "Пароль",
