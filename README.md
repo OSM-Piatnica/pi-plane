@@ -10,6 +10,7 @@
 <p align="center">
     <a href="https://github.com/OSM-Piatnica/pi-plane"><b>Repository</b></a> •
     <a href="https://github.com/OSM-Piatnica/pi-plane/issues"><b>Issues</b></a> •
+    <a href="docs/user-guide.md"><b>User guide</b></a> •
     <a href="https://github.com/OSM-Piatnica/pi-plane/blob/preview/CONTRIBUTING.md"><b>Contributing</b></a> •
     <a href="https://docs.plane.so/"><b>Upstream documentation</b></a>
 </p>
