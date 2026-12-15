@@ -63,32 +63,34 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
             key={row.number}
             data-testid="acceptance-version"
             className={cn(
-              "flex items-center gap-3 rounded-md border p-2",
+              "flex flex-col gap-2 rounded-md border p-2",
               selected ? "border-accent-strong bg-accent-subtle" : "border-subtle"
             )}
           >
-            <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-layer-1">
-              {source && index < THUMBNAIL_VERSION_LIMIT && isPreviewable(source.mimeType, source.name) ? (
-                <DocumentThumbnail source={source} size={56} />
-              ) : (
-                <span className="text-body-xs-medium text-tertiary">v{row.number}</span>
-              )}
-            </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-body-sm-medium text-primary">
-                  {t("approval.version_number", { number: row.number })}
-                </span>
-                <Badge variant={STATE_BADGE[row.state]} size="sm" label={t(`approval.version_state.${row.state}`)} />
+            <div className="flex items-center gap-3">
+              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-layer-1">
+                {source && index < THUMBNAIL_VERSION_LIMIT && isPreviewable(source.mimeType, source.name) ? (
+                  <DocumentThumbnail source={source} size={56} />
+                ) : (
+                  <span className="text-body-xs-medium text-tertiary">v{row.number}</span>
+                )}
               </div>
-              <p className="truncate text-body-xs-regular text-secondary">
-                {[author, `${formatDate(row.createdAt)} ${formatTime(row.createdAt)}`].filter(Boolean).join(" · ")}
-              </p>
-              <p className="text-body-xs-regular text-tertiary">
-                {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}
-              </p>
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-body-sm-medium text-primary">
+                    {t("approval.version_number", { number: row.number })}
+                  </span>
+                  <Badge variant={STATE_BADGE[row.state]} size="sm" label={t(`approval.version_state.${row.state}`)} />
+                </div>
+                <p className="truncate text-body-xs-regular text-secondary">
+                  {[author, `${formatDate(row.createdAt)} ${formatTime(row.createdAt)}`].filter(Boolean).join(" · ")}
+                </p>
+                <p className="text-body-xs-regular text-tertiary">
+                  {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}
+                </p>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-col gap-1">
+            <div className="flex flex-wrap gap-1">
               <Button
                 variant={selected ? "secondary" : "tertiary"}
                 size="sm"
