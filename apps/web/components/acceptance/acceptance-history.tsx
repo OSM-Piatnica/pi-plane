@@ -8,10 +8,11 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 // plane imports
 import { useTranslation } from "@plane/i18n";
-import { getApprovalEventParams, getDelegationParties, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import { getApprovalEventParams, getDelegationParties } from "@plane/utils";
 // hooks
 import { useApproval } from "@/hooks/store/use-approval";
 import { useMember } from "@/hooks/store/use-member";
+import { useLocalizedDates } from "@/hooks/use-localized-dates";
 
 type TProps = {
   workspaceSlug: string;
@@ -27,6 +28,7 @@ export const AcceptanceHistory = observer(function AcceptanceHistory(props: TPro
   const { t } = useTranslation();
   const store = useApproval();
   const { getUserDetails } = useMember();
+  const { formatDate, formatTime } = useLocalizedDates();
   const { isLoading, error } = useSWR(
     `ACCEPTANCE_EVENTS_${workspaceSlug}_${projectId}_${issueId}_${revision}`,
     () => store.fetchEvents(workspaceSlug, projectId, issueId),
@@ -59,7 +61,7 @@ export const AcceptanceHistory = observer(function AcceptanceHistory(props: TPro
               <p className="mt-1 text-body-xs-regular whitespace-pre-wrap text-secondary">{params.comment}</p>
             )}
             <p className="mt-0.5 text-12 text-tertiary">
-              {renderFormattedDate(event.created_at)} {renderFormattedTime(event.created_at)}
+              {formatDate(event.created_at)} {formatTime(event.created_at)}
             </p>
           </li>
         );

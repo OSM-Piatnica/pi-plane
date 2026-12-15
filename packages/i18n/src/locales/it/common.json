@@ -38,6 +38,7 @@
   "display_name": "Nome visualizzato",
   "role": "Ruolo",
   "timezone": "Fuso orario",
+  "select_a_timezone": "Seleziona un fuso orario",
   "avatar": "Avatar",
   "cover_image": "Immagine di copertina",
   "password": "Password",

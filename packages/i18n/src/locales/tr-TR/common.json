@@ -38,6 +38,7 @@
   "display_name": "Görünen ad",
   "role": "Rol",
   "timezone": "Saat dilimi",
+  "select_a_timezone": "Saat dilimi seçin",
   "avatar": "Profil resmi",
   "cover_image": "Kapak resmi",
   "password": "Şifre",

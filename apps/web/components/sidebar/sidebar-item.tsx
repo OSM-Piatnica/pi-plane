@@ -72,7 +72,7 @@ function AppSidebarItemLabel({ highlight = false, label }: AppSidebarItemLabelPr
 
   return (
     <span
-      className={cn(styles.label, {
+      className={cn(styles.label, "text-center", {
         [styles.labelActive]: highlight,
         [styles.labelInactive]: !highlight,
       })}

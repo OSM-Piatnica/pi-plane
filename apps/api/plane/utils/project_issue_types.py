@@ -23,6 +23,7 @@ from plane.db.models import (
     ProjectIssueType,
     Workspace,
 )
+from plane.utils.kind_type_names import localized_kind_type_name
 
 # The name a kind's type gets when the workspace has none yet; admins can rename it afterwards
 KIND_TYPE_NAMES = {
@@ -206,12 +207,23 @@ def _workspace_kind_types(workspace_id, kind):
     ).order_by("created_at", "id")
 
 
+def _creator_language(created_by_id):
+    """The interface language of the person a type is created for; None without one."""
+
+    if not created_by_id:
+        return None
+    from plane.db.models import Profile
+
+    return Profile.objects.filter(user_id=created_by_id).values_list("language", flat=True).first()
+
+
 def workspace_kind_type(workspace_id, kind, *, created_by_id=None, name=None, defaults=None):
     """The type of this kind that the system uses: the oldest active one, created when the workspace has none.
 
     Other types of the kind that admins made stay usable through the normal type linking. `name` is the name a new
-    type gets (the name of the kind when left out) and `defaults` are further fields of a new type (the type
-    catalogue passes its icon and description template); neither changes a type that already exists.
+    type gets (when left out: the name of the kind in the language of `created_by_id`, see `kind_type_names`) and
+    `defaults` are further fields of a new type (the type catalogue passes its icon and description template);
+    neither changes a type that already exists.
     """
 
     kind = _system_kind(kind)
@@ -227,7 +239,11 @@ def workspace_kind_type(workspace_id, kind, *, created_by_id=None, name=None, de
         if existing:
             return existing
         # A type of another kind may already own the name, so the new one gets a free name
-        name = (name or "").strip()[:255] or KIND_TYPE_NAMES[kind]
+        name = (
+            (name or "").strip()[:255]
+            or localized_kind_type_name(kind, _creator_language(created_by_id))
+            or KIND_TYPE_NAMES[kind]
+        )
         if IssueType.objects.filter(workspace_id=workspace_id, name__iexact=name, deleted_at__isnull=True).exists():
             name = f"{name} work item"
         if IssueType.objects.filter(workspace_id=workspace_id, name__iexact=name, deleted_at__isnull=True).exists():

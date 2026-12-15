@@ -54,7 +54,7 @@ export const ApprovalScreen = observer(function ApprovalScreen(props: TProps) {
         </div>
       ) : (
         <div
-          className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[14rem_minmax(0,1fr)_22rem] lg:grid-rows-1 lg:overflow-hidden"
+          className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[16rem_minmax(0,1fr)_22rem] lg:grid-rows-1 lg:overflow-hidden xl:grid-cols-[18rem_minmax(0,1fr)_22rem]"
           data-testid="approval-screen"
         >
           <VersionsColumn screen={screen} />

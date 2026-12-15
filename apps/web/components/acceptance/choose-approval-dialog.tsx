@@ -16,7 +16,7 @@ import {
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
 import { useTranslation } from "@plane/i18n";
-import { renderFormattedDate } from "@plane/utils";
+import { useLocalizedDates } from "@/hooks/use-localized-dates";
 import type { TApprovalStep } from "@plane/types";
 
 type TProps = {
@@ -31,6 +31,7 @@ type TProps = {
 export function ChooseApprovalDialog(props: TProps) {
   const { steps, busyStepId, onClose, onApprove } = props;
   const { t } = useTranslation();
+  const { formatDate } = useLocalizedDates();
 
   return (
     <Dialog
@@ -60,7 +61,7 @@ export function ChooseApprovalDialog(props: TProps) {
                       <p className="truncate text-body-sm-medium text-primary">{step.name}</p>
                       {step.due_date && (
                         <p className="text-12 text-tertiary">
-                          {t("approval.due_on", { date: renderFormattedDate(step.due_date) })}
+                          {t("approval.due_on", { date: formatDate(step.due_date) })}
                         </p>
                       )}
                     </div>
