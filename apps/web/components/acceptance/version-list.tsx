@@ -10,13 +10,14 @@ import { Badge } from "@makeplane/propel/components/badge";
 import type { BadgeVariant } from "@makeplane/propel/components/badge";
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
-import { cn, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import { cn } from "@plane/utils";
 import type { TApprovalVersionRow, TApprovalVersionRowState } from "@plane/utils";
 // components
 import { DocumentThumbnail, isPreviewable } from "@/components/document-viewer";
 import type { TDocumentSource } from "@/components/document-viewer";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
+import { useLocalizedDates } from "@/hooks/use-localized-dates";
 // local imports
 import { WithdrawVersionControl } from "./withdraw-version-control";
 
@@ -49,6 +50,7 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
   const { rows, selectedNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
   const { t } = useTranslation();
   const { getUserDetails } = useMember();
+  const { formatDate, formatTime } = useLocalizedDates();
 
   return (
     <ul className="space-y-2" data-testid="acceptance-versions">
@@ -80,9 +82,7 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
                 <Badge variant={STATE_BADGE[row.state]} size="sm" label={t(`approval.version_state.${row.state}`)} />
               </div>
               <p className="truncate text-body-xs-regular text-secondary">
-                {[author, `${renderFormattedDate(row.createdAt)} ${renderFormattedTime(row.createdAt)}`]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {[author, `${formatDate(row.createdAt)} ${formatTime(row.createdAt)}`].filter(Boolean).join(" · ")}
               </p>
               <p className="text-body-xs-regular text-tertiary">
                 {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}

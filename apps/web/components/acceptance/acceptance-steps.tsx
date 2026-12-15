@@ -15,13 +15,12 @@ import {
   canDelegateStep,
   getTodayISO,
   isStepOverdue,
-  renderFormattedDate,
-  renderFormattedTime,
   ruleStepOfRow,
 } from "@plane/utils";
 import type { TApprovalStepRow } from "@plane/utils";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
+import { useLocalizedDates } from "@/hooks/use-localized-dates";
 
 type TProps = {
   rows: TApprovalStepRow[];
@@ -46,11 +45,12 @@ export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) 
   const { rows, isCurrent, isPaused, approvableIds, delegableIds, busyStepId, onApprove, onDelegate } = props;
   const { t } = useTranslation();
   const { getUserDetails } = useMember();
+  const { formatDate, formatTime } = useLocalizedDates();
   const today = getTodayISO();
   const approvable = new Set(approvableIds);
   const rules = rows.map(ruleStepOfRow);
   const nameOf = (id: string | null) => (id ? (getUserDetails(id)?.display_name ?? "") : "");
-  const when = (value: string) => `${renderFormattedDate(value)} ${renderFormattedTime(value)}`;
+  const when = (value: string) => `${formatDate(value)} ${formatTime(value)}`;
 
   const unlockText = (row: TApprovalStepRow) => {
     const description = describeUnlock(rules, ruleStepOfRow(row));
@@ -114,7 +114,7 @@ export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) 
                   <>
                     {" · "}
                     <span className={cn(overdue && "text-danger-primary")}>
-                      {t("approval.due_on", { date: renderFormattedDate(row.dueDate) })}
+                      {t("approval.due_on", { date: formatDate(row.dueDate) })}
                     </span>
                   </>
                 )}
