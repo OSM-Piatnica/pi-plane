@@ -10,6 +10,7 @@
       "default_app_description": "De app die wordt geopend wanneer je deze werkruimte opent.",
       "heading": "Apps",
       "last_used_app": "Laatst gebruikte app",
+      "resume_last_used": "Doorgaan met de laatst gebruikte app",
       "workspace_default": "Standaard van de werkruimte: {app}"
     },
     "switch_to": {

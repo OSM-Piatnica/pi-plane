@@ -10,6 +10,7 @@
       "default_app_description": "このワークスペースを開いたときに表示されるアプリです。",
       "heading": "アプリ",
       "last_used_app": "最後に使用したアプリ",
+      "resume_last_used": "最後に使ったアプリを再開",
       "workspace_default": "ワークスペースの既定: {app}"
     },
     "switch_to": {

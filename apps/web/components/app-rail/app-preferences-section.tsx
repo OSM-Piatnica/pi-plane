@@ -10,6 +10,7 @@ import { Checkbox } from "@makeplane/propel/components/checkbox";
 import { DragDropOutline } from "@makeplane/propel/icons";
 import { Sortable } from "@plane/blocks/common";
 import { setToast } from "@plane/blocks/toast";
+import { APP_RAIL_RESUME_LAST_USED_APP } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import type { TAppRailAppKey } from "@plane/types";
 import {
@@ -77,6 +78,10 @@ export const AppRailPreferencesSection = observer(function AppRailPreferencesSec
         ? t("app_rail.preferences.workspace_default", { app: t(workspaceDefaultApp.i18n_label) })
         : t("app_rail.preferences.last_used_app"),
     },
+    // "last used" only differs from "no choice" when the role has a default; it is kept while it is the stored value
+    ...(workspaceDefaultApp || defaultAppKey === APP_RAIL_RESUME_LAST_USED_APP
+      ? [{ value: APP_RAIL_RESUME_LAST_USED_APP as string, label: t("app_rail.preferences.resume_last_used") }]
+      : []),
     ...enabledApps.map((app) => ({ value: app.key as string, label: t(app.i18n_label) })),
   ];
 

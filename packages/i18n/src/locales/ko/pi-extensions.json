@@ -10,6 +10,7 @@
       "default_app_description": "이 워크스페이스에 들어올 때 열리는 앱입니다.",
       "heading": "앱",
       "last_used_app": "마지막으로 사용한 앱",
+      "resume_last_used": "마지막으로 사용한 앱 이어서 열기",
       "workspace_default": "워크스페이스 기본값: {app}"
     },
     "switch_to": {

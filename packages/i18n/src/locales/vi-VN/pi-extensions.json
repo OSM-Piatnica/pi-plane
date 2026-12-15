@@ -10,6 +10,7 @@
       "default_app_description": "Ứng dụng sẽ mở khi bạn vào không gian làm việc này.",
       "heading": "Ứng dụng",
       "last_used_app": "Ứng dụng dùng gần đây nhất",
+      "resume_last_used": "Tiếp tục ứng dụng dùng gần nhất",
       "workspace_default": "Mặc định của không gian làm việc: {app}"
     },
     "switch_to": {

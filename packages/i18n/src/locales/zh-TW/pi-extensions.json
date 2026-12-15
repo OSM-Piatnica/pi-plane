@@ -10,6 +10,7 @@
       "default_app_description": "進入此工作區時開啟的應用程式。",
       "heading": "應用程式",
       "last_used_app": "上次使用的應用程式",
+      "resume_last_used": "繼續使用上次使用的應用程式",
       "workspace_default": "工作區預設：{app}"
     },
     "switch_to": {

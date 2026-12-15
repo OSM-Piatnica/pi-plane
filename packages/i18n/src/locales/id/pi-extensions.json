@@ -10,6 +10,7 @@
       "default_app_description": "Aplikasi yang terbuka saat Anda masuk ke ruang kerja ini.",
       "heading": "Aplikasi",
       "last_used_app": "Aplikasi yang terakhir digunakan",
+      "resume_last_used": "Lanjutkan aplikasi yang terakhir digunakan",
       "workspace_default": "Default ruang kerja: {app}"
     },
     "switch_to": {

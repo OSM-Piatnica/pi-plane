@@ -261,14 +261,16 @@ The pure logic is `arrangeAppRailApps` in `packages/utils/src/app-rail.ts`.
 `default_app` is the key of the app a user wants to land in. It lives on the user's
 `WorkspaceUserProperties` row of the workspace (`/api/workspaces/:slug/user-properties/`, which
 the web app already loads), is `null` by default, and the API rejects a key that is not in
-`APP_RAIL_APP_KEYS`. The user sets it in the same "Apps" section: "Last used app" (no default) or
+`APP_RAIL_APP_KEYS` (or the value `last_used`, see below). The user sets it in the same "Apps" section: "Last used app" (no default) or
 one of their enabled apps.
 
 When a user enters a workspace, `<AppRailLanding>` (in the workspace layout) decides where they
 go. The order is:
 
 1. **An explicit deep link.** Any path other than the workspace root is opened as it is.
-2. **The person's own default app**, when one is set and it is enabled for them.
+2. **The person's own default app**, when one is set and it is enabled for them. The own choice
+   "Resume the last used app" (stored as `default_app = "last_used"`) takes the place of step 4 here,
+   ahead of the role default; with nothing remembered on this device it falls through.
 3. **The workspace default of their role** (E4, see "Default app per role" below), when the
    workspace has one for their workspace role and it is enabled for them.
 4. **The last used app** in this workspace, when it is still enabled. It is kept in
@@ -325,7 +327,8 @@ person's workspace role.
 - **Web.** `useWorkspaceDefaultApps` (SWR, one key shared by the landing, the dialog and the
   settings page). The Features settings page has a section "Default app per role" with one
   select per role. In the customise navigation dialog the person's "no choice" option reads
-  "Workspace default: My tasks" when their role has a default, else "Last used app". The landing
+  "Workspace default: My tasks" when their role has a default, else "Last used app"; a second option,
+  "Resume the last used app", appears when the role has a default (or is already the stored value). The landing
   waits for the answer together with the person's properties (and gives up after the same three
   seconds if the request fails).
 - **Pure logic.** `getAppRailLandingApp(enabledApps, own, lastUsed, roleDefault)` and the
@@ -336,9 +339,6 @@ person's workspace role.
 - **A workspace admin setting another member's own default app.** `default_app` is on the row
   keyed by workspace and user, so an admin endpoint could write it without touching
   `WorkspaceMember`; not done, the role default covers the use case.
-- **Opting out of the role default.** "Last used app" in the dialog means "no choice", so a person
-  whose role has a default cannot ask for the last used app; that would need an explicit stored
-  value.
 - **Restricting a role to some apps** (`WorkspaceMember.allowed_apps`, "restrict a role to Lite";
   later). That is an `isEnabled` concern: the landing already handles a user whose root app is not
   enabled.

@@ -10,6 +10,7 @@
       "default_app_description": "O aplicativo que abre quando você entra neste espaço de trabalho.",
       "heading": "Aplicativos",
       "last_used_app": "Último aplicativo usado",
+      "resume_last_used": "Retomar o último aplicativo usado",
       "workspace_default": "Padrão do espaço de trabalho: {app}"
     },
     "switch_to": {

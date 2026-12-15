@@ -29,7 +29,7 @@ from plane.db.models import (
     Sticky,
     WorkspaceUserPreference,
 )
-from plane.utils.app_rail import is_app_rail_app_key
+from plane.utils.app_rail import is_valid_default_app
 from plane.utils.constants import RESTRICTED_WORKSPACE_SLUGS
 from plane.utils.workspace_features import enabled_workspace_feature_keys
 from plane.utils.url import contains_url
@@ -204,8 +204,8 @@ class WorkspaceUserPropertiesSerializer(BaseSerializer):
         read_only_fields = ["workspace", "user"]
 
     def validate_default_app(self, value):
-        # null clears the preference; anything else has to be a rail app the web app knows
-        if value is not None and not is_app_rail_app_key(value):
+        # null clears the preference; anything else has to be a rail app the web app knows, or "resume the last used"
+        if value is not None and not is_valid_default_app(value):
             raise serializers.ValidationError("Unknown app")
         return value
 

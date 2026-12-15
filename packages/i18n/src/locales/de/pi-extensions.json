@@ -10,6 +10,7 @@
       "default_app_description": "Die App, die beim Öffnen dieses Arbeitsbereichs angezeigt wird.",
       "heading": "Apps",
       "last_used_app": "Zuletzt verwendete App",
+      "resume_last_used": "Mit der zuletzt verwendeten App fortfahren",
       "workspace_default": "Standard des Arbeitsbereichs: {app}"
     },
     "switch_to": {
