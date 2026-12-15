@@ -10,6 +10,7 @@
       "default_app_description": "Aplikace, která se otevře při vstupu do tohoto pracovního prostoru.",
       "heading": "Aplikace",
       "last_used_app": "Naposledy použitá aplikace",
+      "resume_last_used": "Pokračovat v naposledy použité aplikaci",
       "workspace_default": "Výchozí aplikace pracovního prostoru: {app}"
     },
     "switch_to": {

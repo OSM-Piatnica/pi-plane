@@ -131,3 +131,20 @@ class TestWorkspaceFeatureKeys:
         _only_available(monkeypatch, "approvals")
 
         assert workspace_feature_states(_Workspace()) == {"approvals": False}
+
+
+@pytest.mark.unit
+class TestDefaultAppValue:
+    """`default_app` is an app key or "last_used" (resume the last used app, ahead of the role default)."""
+
+    @pytest.mark.parametrize("value", [*app_rail.APP_RAIL_APP_KEYS, "last_used"])
+    def test_accepts(self, value):
+        assert app_rail.is_valid_default_app(value)
+
+    @pytest.mark.parametrize("value", ["", "nonsense", "Last_Used", None, 1])
+    def test_rejects(self, value):
+        assert not app_rail.is_valid_default_app(value)
+
+    def test_the_resume_value_is_not_an_app(self):
+        assert not is_app_rail_app_key("last_used")
+        assert not is_app_rail_preference_key("app_rail:last_used")

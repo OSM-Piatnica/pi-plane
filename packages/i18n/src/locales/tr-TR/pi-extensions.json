@@ -10,6 +10,7 @@
       "default_app_description": "Bu çalışma alanına girdiğinizde açılan uygulama.",
       "heading": "Uygulamalar",
       "last_used_app": "Son kullanılan uygulama",
+      "resume_last_used": "Son kullanılan uygulamayla devam et",
       "workspace_default": "Çalışma alanı varsayılanı: {app}"
     },
     "switch_to": {

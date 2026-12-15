@@ -74,6 +74,14 @@ class TestDefaultApp:
         assert response.status_code == status.HTTP_200_OK
         assert response.data["default_app"] is None
 
+    def test_resume_last_used_is_accepted(self, session_client, workspace):
+        response = session_client.patch(
+            PROPERTIES_URL.format(slug=workspace.slug), {"default_app": "last_used"}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data["default_app"] == "last_used"
+
     @pytest.mark.parametrize("role", [20, 15, 5])
     def test_every_member_sets_and_clears_their_own(self, workspace, role):
         user, client = _member(workspace, role)

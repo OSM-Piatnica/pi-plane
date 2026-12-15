@@ -10,6 +10,7 @@
       "default_app_description": "The app that opens when you enter this workspace.",
       "heading": "Apps",
       "last_used_app": "Last used app",
+      "resume_last_used": "Resume the last used app",
       "workspace_default": "Workspace default: {app}"
     },
     "switch_to": {

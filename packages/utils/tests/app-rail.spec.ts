@@ -5,6 +5,7 @@
  */
 
 import { describe, expect, it } from "vitest";
+import { APP_RAIL_RESUME_LAST_USED_APP } from "@plane/constants";
 import type { TAppRailApp, TAppRailContext } from "@plane/types";
 import {
   arrangeAppRailApps,
@@ -454,6 +455,20 @@ describe("getAppRailLandingApp", () => {
     expect(getAppRailLandingApp(APPS, undefined, undefined)).toBeUndefined();
   });
 
+  it("resumes the last used app ahead of the role default when the user asked for it", () => {
+    expect(getAppRailLandingApp(APPS, APP_RAIL_RESUME_LAST_USED_APP, "approvals", "wiki")?.key).toBe("approvals");
+    // a role default does win over "no choice"
+    expect(getAppRailLandingApp(APPS, null, "approvals", "wiki")?.key).toBe("wiki");
+  });
+
+  it("falls to the role default when nothing is remembered or the remembered app is off", () => {
+    expect(getAppRailLandingApp(APPS, APP_RAIL_RESUME_LAST_USED_APP, undefined, "wiki")?.key).toBe("wiki");
+    expect(getAppRailLandingApp([projects, wiki], APP_RAIL_RESUME_LAST_USED_APP, "approvals", "wiki")?.key).toBe(
+      "wiki"
+    );
+    expect(getAppRailLandingApp([projects, wiki], APP_RAIL_RESUME_LAST_USED_APP, undefined)).toBeUndefined();
+  });
+
   it("skips a default app that is not enabled for the user and falls to the last used app", () => {
     expect(getAppRailLandingApp([projects, wiki], "approvals", "wiki")?.key).toBe("wiki");
     expect(getAppRailLandingApp([projects, wiki], "approvals", undefined)).toBeUndefined();
@@ -605,6 +620,10 @@ describe("resolveAppRailLanding", () => {
 describe("getAppRailDefaultAppKey", () => {
   it("shows the stored app when it is enabled", () => {
     expect(getAppRailDefaultAppKey(APPS, "wiki")).toBe("wiki");
+  });
+
+  it("keeps the choice to resume the last used app", () => {
+    expect(getAppRailDefaultAppKey(APPS, APP_RAIL_RESUME_LAST_USED_APP)).toBe(APP_RAIL_RESUME_LAST_USED_APP);
   });
 
   it("reads as no default when nothing is stored or the app is not enabled", () => {

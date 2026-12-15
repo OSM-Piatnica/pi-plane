@@ -10,6 +10,7 @@
       "default_app_description": "Aplikacja otwierana po wejściu do tej przestrzeni roboczej.",
       "heading": "Aplikacje",
       "last_used_app": "Ostatnio używana aplikacja",
+      "resume_last_used": "Wznów ostatnio używaną aplikację",
       "workspace_default": "Domyślna aplikacja przestrzeni roboczej: {app}"
     },
     "switch_to": {

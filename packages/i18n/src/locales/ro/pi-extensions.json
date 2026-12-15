@@ -10,6 +10,7 @@
       "default_app_description": "Aplicația care se deschide la intrarea în acest spațiu de lucru.",
       "heading": "Aplicații",
       "last_used_app": "Ultima aplicație folosită",
+      "resume_last_used": "Reia ultima aplicație folosită",
       "workspace_default": "Implicită a spațiului de lucru: {app}"
     },
     "switch_to": {

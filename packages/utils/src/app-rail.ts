@@ -8,6 +8,7 @@ import {
   APP_RAIL_MAX_SWITCH_SHORTCUTS,
   APP_RAIL_NON_APP_ROUTE_SEGMENTS,
   APP_RAIL_PREFERENCE_KEY_PREFIX,
+  APP_RAIL_RESUME_LAST_USED_APP,
   APP_RAIL_SWITCH_KEY_SEQUENCE_PREFIX,
 } from "@plane/constants";
 import type { TAppRailApp, TAppRailContext } from "@plane/types";
@@ -228,6 +229,8 @@ export const isWorkspaceRootPath = (pathname: string, workspaceSlug: string | un
  * The app a user should land in when entering a workspace without a deep link:
  *
  * 1. their default app (`default_app` of their workspace properties), when it is enabled for them;
+ *    the value `APP_RAIL_RESUME_LAST_USED_APP` stands for "the app I used last" and takes the place of step 3 here,
+ *    ahead of the role default (with nothing remembered on this device it falls through);
  * 2. else the workspace default of their role (E4), when it is enabled for them;
  * 3. else the app they last used in this workspace, when it is still enabled;
  * 4. else nothing: the workspace root renders as it always did (the home of the default app).
@@ -241,10 +244,17 @@ export const getAppRailLandingApp = <TKey extends string>(
   lastUsedAppKey: string | null | undefined,
   roleDefaultAppKey?: string | null
 ): TAppRailApp<TKey> | undefined => {
+  const lastUsedApp = lastUsedAppKey ? enabledApps.find((app) => app.key === lastUsedAppKey) : undefined;
+  const ownChoice =
+    defaultAppKey === APP_RAIL_RESUME_LAST_USED_APP
+      ? lastUsedApp
+      : defaultAppKey
+        ? enabledApps.find((app) => app.key === defaultAppKey)
+        : undefined;
   const preferred =
-    (defaultAppKey ? enabledApps.find((app) => app.key === defaultAppKey) : undefined) ??
+    ownChoice ??
     (roleDefaultAppKey ? enabledApps.find((app) => app.key === roleDefaultAppKey) : undefined) ??
-    (lastUsedAppKey ? enabledApps.find((app) => app.key === lastUsedAppKey) : undefined);
+    lastUsedApp;
   if (preferred) return preferred;
   return enabledApps.some((app) => app.isDefault) ? undefined : enabledApps[0];
 };
@@ -286,13 +296,17 @@ export const getAppRailLandingRedirect = <TKey extends string>({
 };
 
 /**
- * The value of the "default app" control: the stored key when it names an enabled app, else
- * undefined ("no default"). A key of an app that was switched off later reads as no default.
+ * The value of the "default app" control: the stored key when it names an enabled app, or
+ * `APP_RAIL_RESUME_LAST_USED_APP`, else undefined ("no default"). A key of an app that was switched off later
+ * reads as no default.
  */
 export const getAppRailDefaultAppKey = <TKey extends string>(
   enabledApps: readonly TAppRailApp<TKey>[],
   defaultAppKey: string | null | undefined
-): TKey | undefined => enabledApps.find((app) => app.key === defaultAppKey)?.key;
+): TKey | typeof APP_RAIL_RESUME_LAST_USED_APP | undefined =>
+  defaultAppKey === APP_RAIL_RESUME_LAST_USED_APP
+    ? APP_RAIL_RESUME_LAST_USED_APP
+    : enabledApps.find((app) => app.key === defaultAppKey)?.key;
 
 export type TAppRailLandingStep =
   /** The user's default app is not known yet: render nothing at the workspace root and wait */
