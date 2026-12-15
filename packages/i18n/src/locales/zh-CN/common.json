@@ -38,6 +38,7 @@
   "display_name": "显示名称",
   "role": "角色",
   "timezone": "时区",
+  "select_a_timezone": "选择时区",
   "avatar": "头像",
   "cover_image": "封面图片",
   "password": "密码",

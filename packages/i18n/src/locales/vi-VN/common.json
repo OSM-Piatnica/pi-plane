@@ -38,6 +38,7 @@
   "display_name": "Tên hiển thị",
   "role": "Vai trò",
   "timezone": "Múi giờ",
+  "select_a_timezone": "Chọn múi giờ",
   "avatar": "Ảnh đại diện",
   "cover_image": "Ảnh bìa",
   "password": "Mật khẩu",

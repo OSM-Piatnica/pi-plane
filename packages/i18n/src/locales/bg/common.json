@@ -37,6 +37,7 @@
   "display_name": "Показвано име",
   "role": "Роля",
   "timezone": "Часова зона",
+  "select_a_timezone": "Изберете часова зона",
   "avatar": "Аватар",
   "cover_image": "Изображение на корицата",
   "password": "Парола",

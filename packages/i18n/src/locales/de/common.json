@@ -38,6 +38,7 @@
   "display_name": "Anzeigename",
   "role": "Rolle",
   "timezone": "Zeitzone",
+  "select_a_timezone": "Zeitzone auswählen",
   "avatar": "Profilbild",
   "cover_image": "Titelbild",
   "password": "Passwort",

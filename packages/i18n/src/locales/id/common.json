@@ -38,6 +38,7 @@
   "display_name": "Nama tampilan",
   "role": "Peran",
   "timezone": "Zona waktu",
+  "select_a_timezone": "Pilih zona waktu",
   "avatar": "Avatar",
   "cover_image": "Gambar sampul",
   "password": "Kata sandi",

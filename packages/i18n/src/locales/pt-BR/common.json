@@ -38,6 +38,7 @@
   "display_name": "Nome de exibição",
   "role": "Cargo",
   "timezone": "Fuso horário",
+  "select_a_timezone": "Selecionar um fuso horário",
   "avatar": "Avatar",
   "cover_image": "Imagem de capa",
   "password": "Senha",
