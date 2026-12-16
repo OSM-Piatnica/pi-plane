@@ -17,6 +17,9 @@ concurrency:
   # a skipped `edited` run (title/description edit) must not cancel the real run of the latest push
   cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
 
+permissions:
+  contents: read
+
 jobs:
   # Format check has no build dependencies - run immediately in parallel
   check-format:
@@ -25,8 +28,7 @@ jobs:
     timeout-minutes: 10
     if: |
       (github.event.action != 'edited' || github.event.changes.base != null) &&
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.requested_reviewers != null
+      github.event.pull_request.draft == false
     env:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
       TURBO_SCM_HEAD: ${{ github.sha }}
@@ -70,8 +72,7 @@ jobs:
     timeout-minutes: 15
     if: |
       (github.event.action != 'edited' || github.event.changes.base != null) &&
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.requested_reviewers != null
+      github.event.pull_request.draft == false
     env:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
       TURBO_SCM_HEAD: ${{ github.sha }}
@@ -131,8 +132,7 @@ jobs:
     timeout-minutes: 10
     if: |
       (github.event.action != 'edited' || github.event.changes.base != null) &&
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.requested_reviewers != null
+      github.event.pull_request.draft == false
     env:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
       TURBO_SCM_HEAD: ${{ github.sha }}

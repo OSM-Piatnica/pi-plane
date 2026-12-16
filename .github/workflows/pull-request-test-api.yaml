@@ -58,7 +58,7 @@ jobs:
   test-api:
     name: Test API
     runs-on: ubuntu-latest
-    # The suite takes 27-30 min on a normal runner and 43+ min on a slow one; 45 cancelled it with every test passed.
+    # The suite takes 4-5 min with 4 pytest-xdist workers; 20 leaves room for a slow runner.
     timeout-minutes: 20
     needs: changes
     if: needs.changes.outputs.run == 'true'
@@ -120,7 +120,7 @@ jobs:
             # Mirror the newest real (non-edit-only) run of this workflow for the same commit,
             # ignoring this run. Wait while it is still running. Fail if there is none, or it
             # did not succeed, so an unknown state never passes.
-            deadline=$((SECONDS + 2400))
+            deadline=$((SECONDS + 1200))
             while :; do
               row="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${HEAD_SHA}&event=pull_request&per_page=100" --jq '.workflow_runs[] | select(.path == env.WF_PATH) | select(.id != (env.GITHUB_RUN_ID | tonumber)) | select(.display_title | endswith("(edit)") | not) | [.created_at, .status, (.conclusion // "")] | @tsv' | sort | tail -n 1)"
               if [ -z "$row" ]; then echo "No other $GATE run for $HEAD_SHA"; exit 1; fi

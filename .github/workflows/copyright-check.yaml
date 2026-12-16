@@ -12,11 +12,20 @@ on:
       - "reopened"
       - "edited"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # a skipped `edited` run (title/description edit) must not cancel the real run of the latest push
+  cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
+
+permissions:
+  contents: read
+
 jobs:
   license-check:
     if: (github.event.action != 'edited' || github.event.changes.base != null)
     name: Copy Right Check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -28,7 +37,7 @@ jobs:
 
       - name: Install addlicense
         run: |
-          go install github.com/google/addlicense@latest
+          go install github.com/google/addlicense@v1.2.0
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
       - name: Check Copyright For Python Files

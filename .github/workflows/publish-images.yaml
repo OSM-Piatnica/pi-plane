@@ -29,6 +29,7 @@ jobs:
   setup:
     name: Setup
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.vars.outputs.version }}
       is_prerelease: ${{ steps.vars.outputs.is_prerelease }}
@@ -60,6 +61,7 @@ jobs:
     name: Build ${{ matrix.component }} (${{ matrix.platform }})
     needs: setup
     runs-on: ${{ matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -158,6 +160,7 @@ jobs:
     name: Publish ${{ matrix.component }}
     needs: [setup, build]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -235,6 +238,7 @@ jobs:
     name: Build all-in-one (${{ matrix.platform }})
     needs: [setup, merge]
     runs-on: ${{ matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -310,6 +314,7 @@ jobs:
     name: Publish all-in-one
     needs: [setup, aio-build]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Download digests
         uses: actions/download-artifact@v8
@@ -383,6 +388,7 @@ jobs:
     name: Create GitHub release
     needs: [setup, aio]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:

@@ -44,14 +44,17 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "22.22.0"
+          node-version-file: .node-version
 
       - name: Enable Corepack and pnpm
         run: corepack enable pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --filter @plane/i18n
 
       - name: Run sync check
         # Reports only (no --ci): this fork actively maintains en/pl, but carries
         # the other locales as-is from upstream, so most of them are genuinely
         # incomplete against our fork-only keys. Failing the build on that would
         # just train people to ignore a permanently-red check.
-        run: pnpm dlx tsx packages/i18n/scripts/sync-check.ts
+        run: pnpm --filter=@plane/i18n sync:check

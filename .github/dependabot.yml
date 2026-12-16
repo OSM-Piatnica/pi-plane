@@ -1,0 +1,13 @@
+# Keeps the pinned GitHub Actions up to date. Scope is deliberately actions only:
+# uv and npm updates are handled by hand for now (see #514).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "preview"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
