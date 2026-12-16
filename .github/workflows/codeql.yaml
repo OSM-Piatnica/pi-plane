@@ -3,16 +3,25 @@ name: "CodeQL"
 on:
   workflow_dispatch:
   push:
-    branches: ["preview", "canary", "master"]
+    branches: ["preview"]
   pull_request:
-    branches: ["preview", "canary", "master"]
+    branches: ["preview"]
     types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # never cancel a scan of a pushed commit: its result belongs to that commit in the Security tab
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   analyze:
     if: (github.event.action != 'edited' || github.event.changes.base != null)
     name: Analyze
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       actions: read
       contents: read
