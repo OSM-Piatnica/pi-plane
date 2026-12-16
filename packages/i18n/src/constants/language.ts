@@ -38,3 +38,10 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
 ];
 
 export const LANGUAGE_STORAGE_KEY = "userLanguage";
+
+/**
+ * Inline script for the document head: sets `<html lang>` to the saved language before the first paint. The static
+ * `lang="en"` of the HTML shell would otherwise make a browser treat the page as English at load time and offer to
+ * translate (or silently translate) already-localised text, e.g. the Polish month "sty" into "chlew".
+ */
+export const LANGUAGE_PRELOAD_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringify(LANGUAGE_STORAGE_KEY)});if(${JSON.stringify(SUPPORTED_LANGUAGES.map((language) => language.value))}.indexOf(l)>-1)document.documentElement.lang=l}catch(e){}`;
