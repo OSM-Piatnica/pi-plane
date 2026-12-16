@@ -27,5 +27,6 @@ export {
   FALLBACK_LANGUAGE,
   SUPPORTED_LANGUAGES,
   LANGUAGE_STORAGE_KEY,
+  LANGUAGE_PRELOAD_SCRIPT,
   normalizeLanguageCode,
 } from "./constants/language";

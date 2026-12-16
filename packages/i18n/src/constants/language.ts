@@ -47,3 +47,10 @@ const LEGACY_LANGUAGE_CODES: Record<string, TLanguage> = {
 
 /** The current code for a language code that may be a legacy one (`ua` gives `uk`); other codes come back as they are. */
 export const normalizeLanguageCode = (code: string): string => LEGACY_LANGUAGE_CODES[code] ?? code;
+
+/**
+ * Inline script for the document head: sets `<html lang>` to the saved language before the first paint. The static
+ * `lang="en"` of the HTML shell would otherwise make a browser treat the page as English at load time and offer to
+ * translate (or silently translate) already-localised text, e.g. the Polish month "sty" into "chlew".
+ */
+export const LANGUAGE_PRELOAD_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringify(LANGUAGE_STORAGE_KEY)});l=${JSON.stringify(LEGACY_LANGUAGE_CODES)}[l]||l;if(${JSON.stringify(SUPPORTED_LANGUAGES.map((language) => language.value))}.indexOf(l)>-1)document.documentElement.lang=l}catch(e){}`;
