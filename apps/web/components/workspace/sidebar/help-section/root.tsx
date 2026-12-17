@@ -20,12 +20,13 @@ import { useContactableAdmins } from "@/components/workspace/contact-admins/use-
 import { AppSidebarItem } from "@/components/sidebar/sidebar-item";
 // hooks
 import { usePowerK } from "@/hooks/store/use-power-k";
-import { PlaneVersionNumber } from "@/components/global";
+import { useInstanceVersionLabel } from "@/hooks/use-instance-version";
 
 export const HelpMenuRoot = observer(function HelpMenuRoot() {
   // store hooks
   const { t } = useTranslation();
   const { toggleShortcutsListModal } = usePowerK();
+  const versionLabel = useInstanceVersionLabel();
   // somebody to write to: a workspace whose only admin is the person asking has nobody else to contact
   const { admins } = useContactableAdmins();
   // states
@@ -56,11 +57,7 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
         <MenuContent
           side="bottom"
           align="end"
-          footer={
-            <div className="text-11 text-secondary">
-              <PlaneVersionNumber />
-            </div>
-          }
+          footer={versionLabel ? <div className="text-11 text-secondary">{versionLabel}</div> : undefined}
         >
           <MenuItem
             icon={<Icon icon={PagesOutline} tint="secondary" />}
