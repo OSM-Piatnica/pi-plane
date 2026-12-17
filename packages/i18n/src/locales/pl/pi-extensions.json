@@ -340,6 +340,8 @@
     "none": "Bez szablonu"
   },
   "work_item_types": {
+    "acceptance_option": "Akceptacja",
+    "acceptance_unavailable": "Akceptacje wymagają typów elementów pracy, które nie są włączone w tym projekcie.",
     "loading": "Ładowanie typów…",
     "milestone_after_due": "Po terminie",
     "property_values_save_failed": "Zadanie zostało utworzone, ale dodatkowe właściwości nie zostały zapisane. Uzupełnij je w szczegółach zadania.",
@@ -1698,7 +1700,8 @@
       "no_version": "Ta akceptacja nie ma jeszcze wersji.",
       "unavailable_title": "Akceptacja jest niedostępna",
       "unavailable_description": "Nie udało się wczytać akceptacji."
-    }
+    },
+    "new": "Nowa akceptacja"
   },
   "wiki_app": {
     "title": "Wiki",

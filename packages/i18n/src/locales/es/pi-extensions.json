@@ -334,6 +334,8 @@
     "none": "Sin plantilla"
   },
   "work_item_types": {
+    "acceptance_option": "Aceptación",
+    "acceptance_unavailable": "Las aceptaciones requieren tipos de elemento de trabajo, que no están activados en este proyecto.",
     "loading": "Cargando tipos…",
     "milestone_after_due": "Después de su fecha de vencimiento",
     "property_values_save_failed": "El elemento de trabajo se creó, pero no se pudieron guardar las propiedades adicionales. Complétalas desde los detalles del elemento de trabajo.",
@@ -1684,7 +1686,8 @@
       "no_version": "Esta aceptación aún no tiene versión.",
       "unavailable_title": "La aceptación no está disponible",
       "unavailable_description": "No se pudo cargar la aceptación."
-    }
+    },
+    "new": "Nueva aceptación"
   },
   "wiki_app": {
     "title": "Wiki",

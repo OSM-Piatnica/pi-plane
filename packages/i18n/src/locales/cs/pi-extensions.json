@@ -334,6 +334,8 @@
     "none": "Bez šablony"
   },
   "work_item_types": {
+    "acceptance_option": "Akceptace",
+    "acceptance_unavailable": "Akceptace vyžadují typy pracovních položek, které nejsou v tomto projektu zapnuté.",
     "loading": "Načítání typů…",
     "milestone_after_due": "Po termínu",
     "property_values_save_failed": "Pracovní položka byla vytvořena, ale další vlastnosti se nepodařilo uložit. Vyplňte je v detailu pracovní položky.",
@@ -1684,7 +1686,8 @@
       "no_version": "Tato akceptace zatím nemá verzi.",
       "unavailable_title": "Akceptace není dostupná",
       "unavailable_description": "Akceptaci se nepodařilo načíst."
-    }
+    },
+    "new": "Nová akceptace"
   },
   "wiki_app": {
     "title": "Wiki",

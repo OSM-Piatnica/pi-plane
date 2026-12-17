@@ -120,6 +120,15 @@ export class IssueTypeService extends APIService {
       });
   }
 
+  /** Make a project ready for acceptances (links the workspace's Approval type) and return that type. */
+  async ensureProjectApprovalType(workspaceSlug: string, projectId: string): Promise<TIssueType> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/approval/`)
+      .then((res) => res?.data as TIssueType)
+      .catch((e) => {
+        throw e?.response;
+      });
+  }
+
   /** Turn Epics off for a project. Existing Epics and their children stay as they are. */
   async disableProjectEpics(workspaceSlug: string, projectId: string): Promise<void> {
     return this.delete(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/epics/`)

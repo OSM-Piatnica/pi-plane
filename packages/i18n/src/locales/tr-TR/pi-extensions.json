@@ -334,6 +334,8 @@
     "none": "Şablon yok"
   },
   "work_item_types": {
+    "acceptance_option": "Kabul",
+    "acceptance_unavailable": "Kabuller için bu projede etkinleştirilmemiş iş öğesi türleri gerekir.",
     "loading": "Türler yükleniyor…",
     "milestone_after_due": "Son tarihinden sonra",
     "property_values_save_failed": "İş öğesi oluşturuldu, ancak ek özellikler kaydedilemedi. Bunları iş öğesi ayrıntılarından doldurun.",
@@ -1684,7 +1686,8 @@
       "no_version": "Bu kabulün henüz sürümü yok.",
       "unavailable_title": "Kabul kullanılamıyor",
       "unavailable_description": "Kabul yüklenemedi."
-    }
+    },
+    "new": "Yeni kabul"
   },
   "wiki_app": {
     "title": "Wiki",

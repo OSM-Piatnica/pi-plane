@@ -33,6 +33,8 @@ export interface IssuesModalProps {
   templateId?: string;
   allowedProjectIds?: string[];
   showActionItemsOnUpdate?: boolean;
+  /** A new work item starts as an acceptance (the project's approval type is selected, linked when missing) */
+  startAsAcceptance?: boolean;
 }
 
 export const CreateUpdateIssueModal = observer(function CreateUpdateIssueModal(props: IssuesModalProps) {

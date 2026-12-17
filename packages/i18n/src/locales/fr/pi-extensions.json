@@ -334,6 +334,8 @@
     "none": "Aucun modèle"
   },
   "work_item_types": {
+    "acceptance_option": "Acceptation",
+    "acceptance_unavailable": "Les acceptations nécessitent des types d'élément de travail, qui ne sont pas activés pour ce projet.",
     "loading": "Chargement des types…",
     "milestone_after_due": "Après sa date d’échéance",
     "property_values_save_failed": "L'élément de travail a été créé, mais les propriétés supplémentaires n'ont pas pu être enregistrées. Renseignez-les depuis les détails de l'élément de travail.",
@@ -1684,7 +1686,8 @@
       "no_version": "Cette acceptation n’a pas encore de version.",
       "unavailable_title": "L’acceptation n’est pas disponible",
       "unavailable_description": "Impossible de charger l’acceptation."
-    }
+    },
+    "new": "Nouvelle acceptation"
   },
   "wiki_app": {
     "title": "Wiki",
