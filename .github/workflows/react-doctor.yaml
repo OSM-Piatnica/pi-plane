@@ -18,7 +18,7 @@ on:
   pull_request:
     branches:
       - "preview"
-    types: [opened, synchronize, reopened, ready_for_review, edited]
+    types: [opened, synchronize, reopened, ready_for_review]
   # Scans `preview` on every push so there is a health-score trend on the default
   # branch. PR-specific steps (the sticky summary comment) are skipped automatically
   # on `push` events.
@@ -26,34 +26,34 @@ on:
     branches: [preview]
 
 permissions:
-  # `actions/checkout` needs this to read the repo source.
   contents: read
-  # Reads the PR's changed-file list (the scan only checks what the PR touched) and
-  # posts/updates the sticky React Doctor summary comment. Downgrade to `read` to keep
-  # the changed-file scan but disable comment posting.
-  pull-requests: write
-  # The sticky-comment step uses GitHub's `issues.createComment` / `issues.updateComment`
-  # endpoints (PRs are issues under the hood). Not exercised on `push` events.
-  issues: write
-  # Publishes a commit status with the score and error/warning counts. This is how a
-  # `push` to `preview` surfaces its result, since the PR comment is skipped off pull
-  # requests.
-  statuses: write
 
 # Cancels any in-flight scan for the same PR (or branch, on push) as soon as a new
 # commit arrives, so reviewers only ever see the latest run.
 concurrency:
   group: react-doctor-${{ github.event.pull_request.number || github.ref }}
-  # a skipped `edited` run (title/description edit) must not cancel the real run of the latest push
-  cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
+  cancel-in-progress: true
 
 jobs:
   react-doctor:
     name: react-doctor
-    # `edited` fires when a PR is retargeted to preview; skip it for plain title/description edits
-    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Write access only for this job, which is the one that runs the third-party action.
+    permissions:
+      # `actions/checkout` needs this to read the repo source.
+      contents: read
+      # Reads the PR's changed-file list (the scan only checks what the PR touched) and
+      # posts/updates the sticky React Doctor summary comment. Downgrade to `read` to keep
+      # the changed-file scan but disable comment posting.
+      pull-requests: write
+      # The sticky-comment step uses GitHub's `issues.createComment` / `issues.updateComment`
+      # endpoints (PRs are issues under the hood). Not exercised on `push` events.
+      issues: write
+      # Publishes a commit status with the score and error/warning counts. This is how a
+      # `push` to `preview` surfaces its result, since the PR comment is skipped off pull
+      # requests.
+      statuses: write
     steps:
       - uses: actions/checkout@v6
         with:

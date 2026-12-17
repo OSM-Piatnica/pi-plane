@@ -129,7 +129,7 @@ helm lint deployments/helm/pi-plane --strict -f deployments/helm/pi-plane/ci/def
 helm template pi-plane deployments/helm/pi-plane -f deployments/helm/pi-plane/ci/gateway-values.yaml | kubeconform -strict -ignore-missing-schemas -summary
 ```
 
-CI (`.github/workflows/helm.yaml`) lints and renders the chart with every file under `ci/`, validates the output against
+CI (the `helm` job in `.github/workflows/pr-checks.yaml`) lints and renders the chart with every file under `ci/`, validates the output against
 the Kubernetes schemas and checks that invalid values are rejected by `values.schema.json`. CI does not install the chart on a cluster. The
 default install (bundled stores, Ingress) was run by hand on k3s with Traefik (`ingress.className=traefik`, plain
 `http://` `publicUrl`): migrations, routing and the first God Mode sign-in worked. The Gateway API and external-store

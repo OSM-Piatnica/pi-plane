@@ -60,3 +60,7 @@ Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the
 ## Pull requests
 
 Open PRs against `preview`. New `.py`, `.ts` and `.tsx` files need the `COPYRIGHT.txt` header (checked in CI, see `COPYRIGHT_CHECK.md`).
+
+CI for PRs lives in `.github/workflows/pr-checks.yaml`: it runs only the checks for the areas a PR touches and reports one verdict, `CI passed`. Branch protection requires `CI passed` and `check:hardcoded`. To add a check, follow the header of that file.
+
+After changing a PR's base branch, close and reopen the PR (or push a commit). The checks then run against the new base. Re-running a job does not help: it replays the event with the old base.
