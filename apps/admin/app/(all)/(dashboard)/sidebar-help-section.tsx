@@ -136,6 +136,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
               })}
             </div>
             <div className="px-2 pt-2 pb-1 text-10">
+              {/* i18n-ignore: God Mode (apps/admin) is English only; the neighbouring "Latest:" label is too */}
               {instance?.current_version && <div>Version: {formatInstanceVersion(instance.current_version)}</div>}
               {instance?.latest_version && (
                 <div className="flex items-center gap-1.5">
