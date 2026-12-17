@@ -1687,7 +1687,8 @@
       "unavailable_title": "De acceptatie is niet beschikbaar",
       "unavailable_description": "De acceptatie kon niet worden geladen."
     },
-    "new": "Nieuwe acceptatie"
+    "new": "Nieuwe acceptatie",
+    "new_unavailable": "Geen van je projecten gebruikt werkitemtypen, die acceptaties nodig hebben. Schakel ze eerst in bij de projectinstellingen."
   },
   "wiki_app": {
     "title": "Wiki",

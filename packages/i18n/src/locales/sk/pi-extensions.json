@@ -1687,7 +1687,8 @@
       "unavailable_title": "Akceptácia nie je dostupná",
       "unavailable_description": "Akceptáciu sa nepodarilo načítať."
     },
-    "new": "Nová akceptácia"
+    "new": "Nová akceptácia",
+    "new_unavailable": "Žiadny z vašich projektov nepoužíva typy pracovných položiek, ktoré akceptácie vyžadujú. Najprv ich zapnite v nastaveniach projektu."
   },
   "wiki_app": {
     "title": "Wiki",

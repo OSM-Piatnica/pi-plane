@@ -1687,7 +1687,8 @@
       "unavailable_title": "The approval is not available",
       "unavailable_description": "The approval could not be loaded."
     },
-    "new": "New acceptance"
+    "new": "New acceptance",
+    "new_unavailable": "None of your projects uses work item types, which acceptances need. Turn them on in a project's settings first."
   },
   "wiki_app": {
     "title": "Wiki",

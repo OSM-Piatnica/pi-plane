@@ -1687,7 +1687,8 @@
       "unavailable_title": "Kabul kullanılamıyor",
       "unavailable_description": "Kabul yüklenemedi."
     },
-    "new": "Yeni kabul"
+    "new": "Yeni kabul",
+    "new_unavailable": "Projelerinizin hiçbiri kabullerin gerektirdiği iş öğesi türlerini kullanmıyor. Önce bir projenin ayarlarından etkinleştirin."
   },
   "wiki_app": {
     "title": "Wiki",

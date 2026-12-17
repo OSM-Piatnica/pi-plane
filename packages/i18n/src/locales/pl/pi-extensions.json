@@ -1701,7 +1701,8 @@
       "unavailable_title": "Akceptacja jest niedostępna",
       "unavailable_description": "Nie udało się wczytać akceptacji."
     },
-    "new": "Nowa akceptacja"
+    "new": "Nowa akceptacja",
+    "new_unavailable": "Żaden z Twoich projektów nie używa typów elementów pracy, których wymagają akceptacje. Najpierw włącz je w ustawieniach projektu."
   },
   "wiki_app": {
     "title": "Wiki",

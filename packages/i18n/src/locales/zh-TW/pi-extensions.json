@@ -1687,7 +1687,8 @@
       "unavailable_title": "驗收無法使用",
       "unavailable_description": "無法載入該驗收。"
     },
-    "new": "新增驗收"
+    "new": "新增驗收",
+    "new_unavailable": "您的專案都沒有使用驗收所需的工作項目類型。請先在專案設定中啟用。"
   },
   "wiki_app": {
     "title": "Wiki",

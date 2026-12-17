@@ -1687,7 +1687,8 @@
       "unavailable_title": "Akseptasi tidak tersedia",
       "unavailable_description": "Akseptasi tidak dapat dimuat."
     },
-    "new": "Akseptasi baru"
+    "new": "Akseptasi baru",
+    "new_unavailable": "Tidak ada proyek Anda yang menggunakan tipe item kerja, yang dibutuhkan akseptasi. Aktifkan lebih dulu di pengaturan proyek."
   },
   "wiki_app": {
     "title": "Wiki",

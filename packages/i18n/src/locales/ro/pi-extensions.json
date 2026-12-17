@@ -1687,7 +1687,8 @@
       "unavailable_title": "Acceptarea nu este disponibilă",
       "unavailable_description": "Acceptarea nu a putut fi încărcată."
     },
-    "new": "Acceptare nouă"
+    "new": "Acceptare nouă",
+    "new_unavailable": "Niciunul dintre proiectele tale nu folosește tipuri de elemente de lucru, de care au nevoie acceptările. Activează-le mai întâi în setările unui proiect."
   },
   "wiki_app": {
     "title": "Wiki",

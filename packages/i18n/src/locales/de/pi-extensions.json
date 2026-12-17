@@ -1687,7 +1687,8 @@
       "unavailable_title": "Die Abnahme ist nicht verfügbar",
       "unavailable_description": "Die Abnahme konnte nicht geladen werden."
     },
-    "new": "Neue Abnahme"
+    "new": "Neue Abnahme",
+    "new_unavailable": "Keines Ihrer Projekte verwendet Arbeitselementtypen, die Abnahmen voraussetzen. Aktivieren Sie sie zuerst in den Projekteinstellungen."
   },
   "wiki_app": {
     "title": "Wiki",

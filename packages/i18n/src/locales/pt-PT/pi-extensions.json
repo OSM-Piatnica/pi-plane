@@ -1687,7 +1687,8 @@
       "unavailable_title": "A aceitação não está disponível",
       "unavailable_description": "Não foi possível carregar a aceitação."
     },
-    "new": "Nova aceitação"
+    "new": "Nova aceitação",
+    "new_unavailable": "Nenhum dos seus projetos usa tipos de item de trabalho, de que as aceitações precisam. Ative-os primeiro nas configurações de um projeto."
   },
   "wiki_app": {
     "title": "Wiki",

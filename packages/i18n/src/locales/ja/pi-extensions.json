@@ -1687,7 +1687,8 @@
       "unavailable_title": "承認は利用できません",
       "unavailable_description": "承認を読み込めませんでした。"
     },
-    "new": "新しい承認"
+    "new": "新しい承認",
+    "new_unavailable": "承認に必要な作業項目タイプを使用しているプロジェクトがありません。先にプロジェクトの設定で有効にしてください。"
   },
   "wiki_app": {
     "title": "Wiki",

@@ -1687,7 +1687,8 @@
       "unavailable_title": "Hồ sơ nghiệm thu không khả dụng",
       "unavailable_description": "Không thể tải hồ sơ nghiệm thu."
     },
-    "new": "Nghiệm thu mới"
+    "new": "Nghiệm thu mới",
+    "new_unavailable": "Không dự án nào của bạn dùng các loại mục công việc mà nghiệm thu cần. Hãy bật chúng trong phần cài đặt của một dự án trước."
   },
   "wiki_app": {
     "title": "Wiki",

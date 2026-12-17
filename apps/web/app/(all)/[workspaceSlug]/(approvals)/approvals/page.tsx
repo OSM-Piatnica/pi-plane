@@ -8,12 +8,15 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@makeplane/propel/components/button";
+import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
 import { ApprovalsHome } from "@/components/approvals/approvals-home";
 import { ApprovalsPageHeader } from "@/components/approvals/page-header";
 import { useApprovalsHome } from "@/components/approvals/use-approvals-home";
 import { getApprovalDetailPath, getApprovalsPath } from "@/helpers/approvals";
+import { useProject } from "@/hooks/store/use-project";
+import { useUser } from "@/hooks/store/user/user-user";
 
 /** The Approvals app: cards, board and list of the acceptances the person approves or owns (`docs/approvals-app.md`) */
 function ApprovalsPage() {
@@ -22,6 +25,19 @@ function ApprovalsPage() {
   const router = useRouter();
   const slug = workspaceSlug?.toString() ?? "";
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const { getProjectById } = useProject();
+  const { projectsWithCreatePermissions } = useUser();
+  // An acceptance is a work item of the approval type, so only projects that use work item types can have one
+  const acceptanceProjectIds = Object.keys(projectsWithCreatePermissions ?? {}).filter(
+    (projectId) => getProjectById(projectId)?.is_issue_type_enabled
+  );
+  const handleNewAcceptance = () => {
+    if (acceptanceProjectIds.length > 0) {
+      setIsCreateOpen(true);
+      return;
+    }
+    setToast({ type: "info", title: t("approvals_app.new"), message: t("approvals_app.new_unavailable") });
+  };
   const { section, isRefreshing, refresh, exportCsv, isExporting } = useApprovalsHome(slug);
 
   return (
@@ -46,7 +62,7 @@ function ApprovalsPage() {
               size="md"
               stretch="auto"
               label={t("approvals_app.new")}
-              onClick={() => setIsCreateOpen(true)}
+              onClick={handleNewAcceptance}
             />
           </>
         }
@@ -56,6 +72,7 @@ function ApprovalsPage() {
         isOpen={isCreateOpen}
         onClose={() => setIsCreateOpen(false)}
         startAsAcceptance
+        allowedProjectIds={acceptanceProjectIds}
         withDraftIssueWrapper={false}
         modalTitle={t("approvals_app.new")}
         onSubmit={async (issue) => {

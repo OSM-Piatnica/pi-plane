@@ -1687,7 +1687,8 @@
       "unavailable_title": "验收不可用",
       "unavailable_description": "无法加载该验收。"
     },
-    "new": "新建验收"
+    "new": "新建验收",
+    "new_unavailable": "您的项目都没有使用验收所需的工作项类型。请先在项目设置中启用。"
   },
   "wiki_app": {
     "title": "Wiki",
