@@ -12,7 +12,7 @@ import { PI_PLANE_DOCS_URL, PI_PLANE_NEW_ISSUE_URL, WEB_BASE_URL } from "@plane/
 // plane internal packages
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { ArrowNarrowLeftOutline, Github, HelpOutline, NewTabOutline, PagesOutline } from "@makeplane/propel/icons";
-import { cn, isNewerVersion } from "@plane/utils";
+import { cn, formatInstanceVersion, isNewerVersion } from "@plane/utils";
 // hooks
 import { useInstance, useTheme } from "@/hooks/store";
 // assets
@@ -136,7 +136,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
               })}
             </div>
             <div className="px-2 pt-2 pb-1 text-10">
-              <div>Version: v{instance?.current_version}</div>
+              {instance?.current_version && <div>Version: {formatInstanceVersion(instance.current_version)}</div>}
               {instance?.latest_version && (
                 <div className="flex items-center gap-1.5">
                   <span>Latest: v{instance.latest_version.replace(/^v/, "")}</span>

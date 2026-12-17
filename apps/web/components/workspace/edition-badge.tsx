@@ -13,8 +13,8 @@ import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 // hooks
+import { useInstanceVersionLabel } from "@/hooks/use-instance-version";
 import { usePlatformOS } from "@/hooks/use-platform-os";
-import packageJson from "package.json";
 
 const PI_PLANE_REPO_URL = "https://github.com/OSM-Piatnica/pi-plane";
 
@@ -23,9 +23,13 @@ export const WorkspaceEditionBadge = observer(function WorkspaceEditionBadge() {
   const { t } = useTranslation();
   // platform
   const { isMobile } = usePlatformOS();
+  const versionLabel = useInstanceVersionLabel();
 
   return (
-    <Tooltip label={`Version: v${packageJson.version} · ${t("home.star_us_on_github")}`} disabled={isMobile}>
+    <Tooltip
+      label={versionLabel ? `${versionLabel} · ${t("home.star_us_on_github")}` : t("home.star_us_on_github")}
+      disabled={isMobile}
+    >
       <Button
         variant="tertiary"
         size="lg"
