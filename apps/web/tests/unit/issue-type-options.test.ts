@@ -9,6 +9,7 @@ import type { TIssueType, TIssueTypeKind, TProjectIssueType } from "@plane/types
 import {
   getAssignableIssueTypes,
   getBulkAssignDefaultTypeId,
+  findApprovalProjectIssueType,
   getDefaultProjectIssueTypeId,
   getLockedProjectIssueType,
   getSelectableProjectIssueTypes,
@@ -72,6 +73,16 @@ describe("getSelectableProjectIssueTypes", () => {
     expect(ids(getSelectableProjectIssueTypes(allLinks, { includeSystemManaged: true }))).toHaveLength(6);
   });
 
+  it("offers the approval kind, and not the review kind, to a caller that starts an acceptance", () => {
+    expect(ids(getSelectableProjectIssueTypes(allLinks, { includeApproval: true }))).toEqual([
+      "approval",
+      "task",
+      "epic",
+      "milestone",
+      "bug",
+    ]);
+  });
+
   it("drops links that came without the details of their type", () => {
     expect(getSelectableProjectIssueTypes([link(undefined, "gone")])).toEqual([]);
   });
@@ -79,6 +90,13 @@ describe("getSelectableProjectIssueTypes", () => {
   it("keeps types cached without a kind, read through is_epic", () => {
     const cached = [link(type("old"), "old"), link(type("old-epic", undefined, { is_epic: true }), "old-epic")];
     expect(ids(getSelectableProjectIssueTypes(cached))).toEqual(["old", "old-epic"]);
+  });
+});
+
+describe("findApprovalProjectIssueType", () => {
+  it("finds the link of the approval type, or nothing while the project has none", () => {
+    expect(findApprovalProjectIssueType(allLinks)?.issue_type_id).toBe("approval");
+    expect(findApprovalProjectIssueType([link(task, "task")])).toBeNull();
   });
 });
 

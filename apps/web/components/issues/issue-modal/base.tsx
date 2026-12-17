@@ -51,6 +51,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     modalTitle,
     primaryButtonText,
     isProjectSelectionDisabled = false,
+    startAsAcceptance = false,
     showActionItemsOnUpdate = false,
   } = props;
   const issueStoreType = useIssueStoreType();
@@ -472,6 +473,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     isDuplicateModalOpen: isDuplicateModalOpen,
     handleDuplicateIssueModal: handleDuplicateIssueModal,
     isProjectSelectionDisabled: isProjectSelectionDisabled,
+    startAsAcceptance: startAsAcceptance,
   };
 
   return (

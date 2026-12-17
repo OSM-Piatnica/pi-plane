@@ -334,6 +334,8 @@
     "none": "Niciun șablon"
   },
   "work_item_types": {
+    "acceptance_option": "Acceptare",
+    "acceptance_unavailable": "Acceptările necesită tipuri de elemente de lucru, care nu sunt activate pentru acest proiect.",
     "loading": "Se încarcă tipurile…",
     "milestone_after_due": "După termenul limită",
     "property_values_save_failed": "Activitatea a fost creată, dar proprietățile suplimentare nu au putut fi salvate. Completează-le din detaliile activității.",
@@ -1684,7 +1686,9 @@
       "no_version": "Această acceptare nu are încă nicio versiune.",
       "unavailable_title": "Acceptarea nu este disponibilă",
       "unavailable_description": "Acceptarea nu a putut fi încărcată."
-    }
+    },
+    "new": "Acceptare nouă",
+    "new_unavailable": "Niciunul dintre proiectele tale nu folosește tipuri de elemente de lucru, de care au nevoie acceptările. Activează-le mai întâi în setările unui proiect."
   },
   "wiki_app": {
     "title": "Wiki",

@@ -334,6 +334,8 @@
     "none": "Tidak ada template"
   },
   "work_item_types": {
+    "acceptance_option": "Akseptasi",
+    "acceptance_unavailable": "Akseptasi memerlukan tipe item kerja, yang belum diaktifkan untuk proyek ini.",
     "loading": "Memuat tipe…",
     "milestone_after_due": "Setelah tanggal jatuh tempo",
     "property_values_save_failed": "Item kerja berhasil dibuat, tetapi properti tambahan tidak dapat disimpan. Isi properti tersebut dari detail item kerja.",
@@ -1684,7 +1686,9 @@
       "no_version": "Akseptasi ini belum memiliki versi.",
       "unavailable_title": "Akseptasi tidak tersedia",
       "unavailable_description": "Akseptasi tidak dapat dimuat."
-    }
+    },
+    "new": "Akseptasi baru",
+    "new_unavailable": "Tidak ada proyek Anda yang menggunakan tipe item kerja, yang dibutuhkan akseptasi. Aktifkan lebih dulu di pengaturan proyek."
   },
   "wiki_app": {
     "title": "Wiki",

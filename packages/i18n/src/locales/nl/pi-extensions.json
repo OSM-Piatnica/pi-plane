@@ -334,6 +334,8 @@
     "none": "Geen sjabloon"
   },
   "work_item_types": {
+    "acceptance_option": "Acceptatie",
+    "acceptance_unavailable": "Voor acceptaties zijn werkitemtypen nodig, die niet zijn ingeschakeld voor dit project.",
     "loading": "Typen laden…",
     "milestone_after_due": "Na de vervaldatum",
     "property_values_save_failed": "Het werkitem is aangemaakt, maar extra eigenschappen konden niet worden opgeslagen. Vul ze in via de details van het werkitem.",
@@ -1684,7 +1686,9 @@
       "no_version": "Deze acceptatie heeft nog geen versie.",
       "unavailable_title": "De acceptatie is niet beschikbaar",
       "unavailable_description": "De acceptatie kon niet worden geladen."
-    }
+    },
+    "new": "Nieuwe acceptatie",
+    "new_unavailable": "Geen van je projecten gebruikt werkitemtypen, die acceptaties nodig hebben. Schakel ze eerst in bij de projectinstellingen."
   },
   "wiki_app": {
     "title": "Wiki",

@@ -83,6 +83,8 @@ export interface IssueFormProps {
   handleDuplicateIssueModal: (isOpen: boolean) => void;
   handleDraftAndClose?: () => void;
   isProjectSelectionDisabled?: boolean;
+  /** A new work item starts as an acceptance */
+  startAsAcceptance?: boolean;
   showActionButtons?: boolean;
   dataResetProperties?: any[];
 }
@@ -111,6 +113,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     handleDuplicateIssueModal,
     handleDraftAndClose,
     isProjectSelectionDisabled = false,
+    startAsAcceptance = false,
     showActionButtons = true,
     dataResetProperties = [],
   } = props;
@@ -459,6 +462,8 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                       editorRef={editorRef}
                       disabled={!!data?.sourceIssueId}
                       handleFormChange={handleFormChange}
+                      allowApproval={!data?.id && !data?.sourceIssueId}
+                      startAsApproval={startAsAcceptance && !data?.id && !data?.sourceIssueId}
                       renderChevron
                     />
                   )}

@@ -26,6 +26,7 @@ from plane.app.views import (
     WorkspaceProjectTemplateGroupsEndpoint,
     ProjectIssueTypeViewSet,
     ProjectEpicsEndpoint,
+    ProjectApprovalTypeEndpoint,
     ProjectIssueTypeBulkAssignEndpoint,
     ProjectIssueTypePropertiesEndpoint,
     ProjectProcedureReferencesEndpoint,
@@ -216,6 +217,11 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/epics/",
         ProjectEpicsEndpoint.as_view(),
         name="project-epics",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/approval/",
+        ProjectApprovalTypeEndpoint.as_view(),
+        name="project-approval-type",
     ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/bulk/",

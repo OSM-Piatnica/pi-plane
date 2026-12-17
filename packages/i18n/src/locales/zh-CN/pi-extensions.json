@@ -334,6 +334,8 @@
     "none": "无模板"
   },
   "work_item_types": {
+    "acceptance_option": "验收",
+    "acceptance_unavailable": "验收需要工作项类型，但此项目尚未启用。",
     "loading": "正在加载类型…",
     "milestone_after_due": "晚于截止日期",
     "property_values_save_failed": "工作项已创建，但无法保存附加属性。请从工作项详情中填写。",
@@ -1684,7 +1686,9 @@
       "no_version": "此验收暂无版本。",
       "unavailable_title": "验收不可用",
       "unavailable_description": "无法加载该验收。"
-    }
+    },
+    "new": "新建验收",
+    "new_unavailable": "您的项目都没有使用验收所需的工作项类型。请先在项目设置中启用。"
   },
   "wiki_app": {
     "title": "Wiki",

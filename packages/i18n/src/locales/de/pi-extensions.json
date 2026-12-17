@@ -334,6 +334,8 @@
     "none": "Keine Vorlage"
   },
   "work_item_types": {
+    "acceptance_option": "Abnahme",
+    "acceptance_unavailable": "Abnahmen setzen Arbeitselementtypen voraus, die für dieses Projekt nicht aktiviert sind.",
     "loading": "Typen werden geladen…",
     "milestone_after_due": "Nach dem Fälligkeitsdatum",
     "property_values_save_failed": "Das Arbeitselement wurde erstellt, aber die zusätzlichen Eigenschaften konnten nicht gespeichert werden. Füllen Sie sie in den Arbeitselementdetails aus.",
@@ -1684,7 +1686,9 @@
       "no_version": "Diese Abnahme hat noch keine Version.",
       "unavailable_title": "Die Abnahme ist nicht verfügbar",
       "unavailable_description": "Die Abnahme konnte nicht geladen werden."
-    }
+    },
+    "new": "Neue Abnahme",
+    "new_unavailable": "Keines Ihrer Projekte verwendet Arbeitselementtypen, die Abnahmen voraussetzen. Aktivieren Sie sie zuerst in den Projekteinstellungen."
   },
   "wiki_app": {
     "title": "Wiki",

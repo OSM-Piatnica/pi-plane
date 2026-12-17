@@ -334,6 +334,8 @@
     "none": "Không có mẫu"
   },
   "work_item_types": {
+    "acceptance_option": "Nghiệm thu",
+    "acceptance_unavailable": "Nghiệm thu cần có các loại mục công việc, nhưng dự án này chưa bật.",
     "loading": "Đang tải loại…",
     "milestone_after_due": "Sau ngày đến hạn",
     "property_values_save_failed": "Mục công việc đã được tạo, nhưng không thể lưu các thuộc tính bổ sung. Hãy điền chúng từ trang chi tiết mục công việc.",
@@ -1684,7 +1686,9 @@
       "no_version": "Hồ sơ nghiệm thu này chưa có phiên bản.",
       "unavailable_title": "Hồ sơ nghiệm thu không khả dụng",
       "unavailable_description": "Không thể tải hồ sơ nghiệm thu."
-    }
+    },
+    "new": "Nghiệm thu mới",
+    "new_unavailable": "Không dự án nào của bạn dùng các loại mục công việc mà nghiệm thu cần. Hãy bật chúng trong phần cài đặt của một dự án trước."
   },
   "wiki_app": {
     "title": "Wiki",

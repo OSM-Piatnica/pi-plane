@@ -334,6 +334,8 @@
     "none": "No template"
   },
   "work_item_types": {
+    "acceptance_option": "Acceptance",
+    "acceptance_unavailable": "Acceptances need work item types, which are not turned on for this project.",
     "loading": "Loading types…",
     "milestone_after_due": "After its due date",
     "property_values_save_failed": "The work item was created, but additional properties could not be saved. Fill them in from the work item details.",
@@ -1684,7 +1686,9 @@
       "no_version": "This approval has no version yet.",
       "unavailable_title": "The approval is not available",
       "unavailable_description": "The approval could not be loaded."
-    }
+    },
+    "new": "New acceptance",
+    "new_unavailable": "None of your projects uses work item types, which acceptances need. Turn them on in a project's settings first."
   },
   "wiki_app": {
     "title": "Wiki",

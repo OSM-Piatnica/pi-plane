@@ -5,16 +5,20 @@
  */
 
 import type { TIssueType, TProjectIssueType } from "@plane/types";
-import { isEpicKind, isSystemManagedType } from "@plane/utils";
+import { getIssueTypeKind, isEpicKind, isSystemManagedType } from "@plane/utils";
 
 type TSelectableOptions = {
   /** Offer the system-managed kinds (approval, review) as well. Off unless a caller has a reason to ask. */
   includeSystemManaged?: boolean;
+  /** Offer the approval kind only: a new work item of that type starts an acceptance. Review stays out. */
+  includeApproval?: boolean;
 };
 
 /**
  * The types of a project that a person can pick for a work item. Types of a system-managed kind are left out:
- * the system creates those work items, and the server refuses a switch into or out of the kind.
+ * the system creates those work items, and the server refuses a switch into or out of the kind. The exception is
+ * the approval kind (`includeApproval`), which a person picks for a new work item to start an acceptance; a review
+ * work item exists only as a step of one.
  * Epic types are offered like any other type: choosing the Epic type is how an Epic is made.
  */
 export const getSelectableProjectIssueTypes = (
@@ -22,8 +26,20 @@ export const getSelectableProjectIssueTypes = (
   options: TSelectableOptions = {}
 ): TProjectIssueType[] =>
   rows.filter(
-    (row) => !!row.issue_type_detail && (options.includeSystemManaged || !isSystemManagedType(row.issue_type_detail))
+    (row) =>
+      !!row.issue_type_detail &&
+      (options.includeSystemManaged ||
+        !isSystemManagedType(row.issue_type_detail) ||
+        (options.includeApproval && isApprovalType(row.issue_type_detail)))
   );
+
+/** True for a type of the approval kind: its work items are acceptances. */
+export const isApprovalType = (type: Partial<TIssueType> | null | undefined): boolean =>
+  getIssueTypeKind(type) === "approval";
+
+/** The link of the project's approval type, when the project has one yet. */
+export const findApprovalProjectIssueType = (rows: TProjectIssueType[]): TProjectIssueType | null =>
+  rows.find((row) => isApprovalType(row.issue_type_detail)) ?? null;
 
 /** The type a new work item starts with: the project default, else the first one a person can pick. */
 export const getDefaultProjectIssueTypeId = (rows: TProjectIssueType[]): string | null => {

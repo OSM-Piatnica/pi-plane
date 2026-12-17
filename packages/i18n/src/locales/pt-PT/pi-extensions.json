@@ -334,6 +334,8 @@
     "none": "Nenhum modelo"
   },
   "work_item_types": {
+    "acceptance_option": "Aceitação",
+    "acceptance_unavailable": "As aceitações exigem tipos de item de trabalho, que não estão ativados neste projeto.",
     "loading": "A carregar tipos…",
     "milestone_after_due": "Depois da data limite",
     "property_values_save_failed": "O item de trabalho foi criado, mas não foi possível guardar as propriedades adicionais. Preencha-as a partir dos detalhes do item de trabalho.",
@@ -1684,7 +1686,9 @@
       "no_version": "Esta aceitação ainda não tem versão.",
       "unavailable_title": "A aceitação não está disponível",
       "unavailable_description": "Não foi possível carregar a aceitação."
-    }
+    },
+    "new": "Nova aceitação",
+    "new_unavailable": "Nenhum dos seus projetos usa tipos de item de trabalho, de que as aceitações precisam. Ative-os primeiro nas configurações de um projeto."
   },
   "wiki_app": {
     "title": "Wiki",

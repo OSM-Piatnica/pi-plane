@@ -277,3 +277,55 @@ class TestProjectTemplate:
         assert IssueType.objects.filter(workspace=workspace).count() == types_before + 2
         assert _linked(other_project, IssueType.objects.get(workspace=workspace, name="Change request")).exists()
         assert _linked(other_project, IssueType.objects.get(workspace=workspace, name="Task")).exists()
+
+
+APPROVAL_TYPE_URL = "/api/workspaces/{slug}/projects/{project_id}/issue-types/approval/"
+ISSUES_URL = "/api/workspaces/{slug}/projects/{project_id}/issues/"
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestStartingAnAcceptance:
+    """A person starts an acceptance by creating a work item of the Approval type; the type is linked on first use."""
+
+    def test_the_first_call_links_the_approval_type(self, session_client, workspace, project):
+        assert not ProjectIssueType.objects.filter(project=project, issue_type__kind=IssueTypeKind.APPROVAL).exists()
+
+        response = session_client.post(APPROVAL_TYPE_URL.format(slug=workspace.slug, project_id=project.id))
+
+        assert response.status_code == status.HTTP_200_OK, response.data
+        assert response.data["kind"] == IssueTypeKind.APPROVAL
+        assert _linked(project, IssueType.objects.get(pk=response.data["id"])).exists()
+
+    def test_a_second_call_answers_the_same_type(self, session_client, workspace, project):
+        url = APPROVAL_TYPE_URL.format(slug=workspace.slug, project_id=project.id)
+        first = session_client.post(url)
+        second = session_client.post(url)
+
+        assert second.status_code == status.HTTP_200_OK
+        assert second.data["id"] == first.data["id"]
+        assert ProjectIssueType.objects.filter(project=project, issue_type_id=first.data["id"]).count() == 1
+
+    def test_a_project_without_work_item_types_is_refused(self, session_client, workspace, project):
+        Project.objects.filter(pk=project.pk).update(is_issue_type_enabled=False)
+
+        response = session_client.post(APPROVAL_TYPE_URL.format(slug=workspace.slug, project_id=project.id))
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+    def test_a_work_item_created_with_that_type_gets_its_acceptance(self, session_client, workspace, project):
+        from plane.db.models import Approval, State
+
+        State.objects.create(
+            name="Todo", group="unstarted", color="#fff", project=project, workspace=workspace, default=True
+        )
+        approval_type = session_client.post(APPROVAL_TYPE_URL.format(slug=workspace.slug, project_id=project.id)).data
+
+        response = session_client.post(
+            ISSUES_URL.format(slug=workspace.slug, project_id=project.id),
+            {"name": "Label artwork", "type_id": approval_type["id"]},
+            format="json",
+        )
+
+        assert response.status_code == status.HTTP_201_CREATED, response.data
+        assert Approval.objects.filter(issue_id=response.data["id"]).exists()

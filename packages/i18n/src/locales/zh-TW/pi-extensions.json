@@ -334,6 +334,8 @@
     "none": "無範本"
   },
   "work_item_types": {
+    "acceptance_option": "驗收",
+    "acceptance_unavailable": "驗收需要工作項目類型，但此專案尚未啟用。",
     "loading": "正在載入類型…",
     "milestone_after_due": "晚於到期日",
     "property_values_save_failed": "工作項目已建立，但無法儲存額外的屬性。請至工作項目詳細資料中填寫。",
@@ -1684,7 +1686,9 @@
       "no_version": "此驗收尚無版本。",
       "unavailable_title": "驗收無法使用",
       "unavailable_description": "無法載入該驗收。"
-    }
+    },
+    "new": "新增驗收",
+    "new_unavailable": "您的專案都沒有使用驗收所需的工作項目類型。請先在專案設定中啟用。"
   },
   "wiki_app": {
     "title": "Wiki",

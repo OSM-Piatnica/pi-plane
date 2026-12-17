@@ -17,7 +17,9 @@ from plane.utils.project_issue_types import (
     SYSTEM_MANAGED_TYPE_MAKE_DEFAULT,
     SYSTEM_MANAGED_TYPE_UNLINK,
     EpicsNotAvailableError,
+    WorkItemTypesNotEnabledError,
     ensure_project_epic_type,
+    ensure_project_kind_type,
     refuse_system_managed_type,
     remove_project_epic_types,
 )
@@ -265,3 +267,26 @@ class ProjectEpicsEndpoint(BaseAPIView):
             return Response({"error": "Project not found"}, status=status.HTTP_404_NOT_FOUND)
         remove_project_epic_types(project)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ProjectApprovalTypeEndpoint(BaseAPIView):
+    """Make a project ready for acceptances: links the workspace's Approval type, creating it when needed.
+
+    The type is system-managed, so a person never links it by hand; the screens that start an acceptance (the
+    new work item form, the Approvals app) call this the first time one is wanted. Idempotent.
+    """
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="PROJECT")
+    def post(self, request, slug, project_id):
+        project = Project.objects.filter(id=project_id, workspace__slug=slug, deleted_at__isnull=True).first()
+        if not project:
+            return Response({"error": "Project not found"}, status=status.HTTP_404_NOT_FOUND)
+        try:
+            with transaction.atomic():
+                approval_type = ensure_project_kind_type(project, IssueTypeKind.APPROVAL, created_by_id=request.user.id)
+        except WorkItemTypesNotEnabledError:
+            # A fixed message: nothing of the exception itself goes into the response
+            return Response(
+                {"error": "Work item types are not enabled for this project"}, status=status.HTTP_400_BAD_REQUEST
+            )
+        return Response(IssueTypeSerializer(approval_type, context={"slug": slug}).data, status=status.HTTP_200_OK)
