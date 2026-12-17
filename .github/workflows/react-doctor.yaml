@@ -55,7 +55,7 @@ jobs:
       # requests.
       statuses: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # React Doctor diffs the changed files against the merge base so it only
           # reports what the PR introduces. A shallow checkout has no merge base and
