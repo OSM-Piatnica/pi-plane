@@ -14,15 +14,10 @@ on:
       # job on purpose: a job skipped by a condition reports success and would hide an earlier failure.
       - "labeled"
       - "unlabeled"
-    # Not safe as a required status check: a PR outside these paths never starts the workflow, so the
-    # check never reports and the PR waits forever. Before making it required, drop paths and skip the
-    # steps inside the job instead (a skipped step reports success).
-    paths:
-      - "apps/web/**"
-      - "apps/admin/**"
-      - "apps/space/**"
-      - "packages/**"
-      - ".github/workflows/i18n-hardcoded-check.yml"
+  # A required check (#514), so it runs on every PR and in the merge queue: a path filter would leave a PR
+  # that touches none of the paths waiting for a check that never reports. The scan only looks at the
+  # files the PR changes, so a PR without frontend changes passes in seconds.
+  merge_group:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,7 +31,7 @@ jobs:
     name: check:hardcoded
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
+    if: github.event.pull_request.draft != true
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -60,6 +55,7 @@ jobs:
         run: pnpm --filter=@plane/i18n test:hardcoded
 
       # A maintainer can add the i18n-hardcoded-ok label to let a PR through: new strings are listed as a warning.
+      # Not repeated in the merge queue: combining PRs adds no strings, and the queue has no PR labels to read.
       - name: Run hardcoded string check
         if: github.event_name == 'pull_request'
         run: pnpm --filter=@plane/i18n check:hardcoded --base HEAD^1 ${{ contains(github.event.pull_request.labels.*.name, 'i18n-hardcoded-ok') && '--allow-new' || '' }}

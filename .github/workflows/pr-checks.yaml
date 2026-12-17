@@ -1,0 +1,680 @@
+# Copyright (c) 2026-present Okręgowa Spółdzielnia Mleczarska w Piątnicy
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+name: PR checks
+
+# Every check a pull request into `preview` must pass, in one workflow (#514).
+#
+# The workflow always starts, so it always reports. The `changes` job decides which areas the PR touches,
+# each check runs only for its area, and the `CI passed` gate at the end turns all of it into one verdict.
+# Branch protection requires `CI passed` (and check:hardcoded, a workflow of its own because a label re-runs
+# it), never the individual jobs.
+#
+# DO NOT RENAME the `CI passed` job: branch protection finds it by that name, and a renamed gate is simply
+# no longer required, without any error.
+#
+# To add a check: add the job, list it in the gate's `needs`, and give it an area in the gate's AREAS.
+# The gate fails if those two lists disagree.
+#
+# There is no `edited` trigger: after a PR's base branch changes, close and reopen the PR (see AGENTS.md).
+# Re-running a job does not help, it replays the event with the old base.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - "preview"
+    types:
+      - "opened"
+      - "synchronize"
+      - "reopened"
+      - "ready_for_review"
+  # The merge queue tests the PR merged with `preview` and every PR ahead of it in the queue.
+  merge_group:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # What is compared: the base branch tip with the commit under test (on a PR the PR merged into the base,
+  # in the merge queue the queue entry). Turbo's --affected reads these too.
+  TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+  TURBO_SCM_HEAD: ${{ github.sha }}
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Drafts run nothing; marking the PR ready for review starts the checks.
+    if: github.event.pull_request.draft != true
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      web: ${{ steps.filter.outputs.web }}
+      helm: ${{ steps.filter.outputs.helm }}
+      compose: ${{ steps.filter.outputs.compose }}
+    steps:
+      # Full history without file contents: enough for git to find the merge base and list changed paths.
+      # (The PR files API is not used: it does not exist for merge queue runs and stops at 3000 files.)
+      - name: Checkout history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Match changed files
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          areas="api web helm compose"
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            for area in $areas; do echo "$area=true" >> "$GITHUB_OUTPUT"; done
+            exit 0
+          fi
+          # Three dots: only what the PR itself changes since it left the base branch.
+          # --no-renames lists both the old and the new path of a moved file.
+          files="$(git diff --name-only --no-renames "$TURBO_SCM_BASE...$TURBO_SCM_HEAD")"
+          echo "$files"
+          match() { echo "$files" | grep -E "$1" | grep -Ev "${2:-^$}" > /dev/null; }
+          everything=false
+          match '^\.github/workflows/pr-checks\.yaml$' && everything=true
+          area_api=false; area_web=false; area_helm=false; area_compose=false
+          match '^(apps/api/|compose-test\.yaml$)' && area_api=true
+          # The web checks use turbo --affected, which narrows them down further. Only paths no Node package
+          # can depend on are left out: the API, deployment files, docs, other workflows and top-level markdown.
+          match '.' '^(apps/api/|deployments/|docs/|\.github/|[^/]+\.md$)' && area_web=true
+          match '^deployments/helm/' && area_helm=true
+          match '^(deployments/cli/community/(compose\.yaml|variables\.env)$|deployments/swarm/)' && area_compose=true
+          for area in $areas; do
+            var="area_$area"
+            value="${!var}"
+            [ "$everything" = true ] && value=true
+            echo "$area=$value" | tee -a "$GITHUB_OUTPUT"
+          done
+
+  copyright:
+    name: Copyright headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.22"
+
+      - name: Install addlicense
+        run: |
+          go install github.com/google/addlicense@v1.2.0
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Check Copyright For Python Files
+        run: |
+          set -e
+          echo "Running copyright check..."
+          addlicense -check -ignore "**/migrations/**" $(git ls-files '*.py')
+          echo "Copyright check passed."
+
+      - name: Check Copyright For TypeScript Files
+        run: |
+          set -e
+          echo "Running copyright check..."
+          addlicense -check -ignore "**/*.config.ts" -ignore "**/*.d.ts" $(git ls-files '*.ts' '*.tsx')
+          echo "Copyright check passed."
+
+  lint-api:
+    name: Lint API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          # uv version comes from [tool.uv] required-version.
+          version-file: "apps/api/pyproject.toml"
+          # Same patch release as the production image (python:3.12.12-alpine).
+          python-version: "3.12.12"
+          enable-cache: true
+          cache-dependency-glob: "apps/api/uv.lock"
+      # Only the dev group (ruff) is needed to lint. --locked still fails the
+      # job if uv.lock is out of date with pyproject.toml.
+      - name: Install API Dependencies
+        working-directory: apps/api
+        run: uv sync --locked --only-group dev
+      # No --fix: fixable violations must fail the job, not be rewritten on the runner.
+      - name: Lint apps/api
+        working-directory: apps/api
+        run: uv run --no-sync ruff check .
+      - name: Check formatting apps/api
+        working-directory: apps/api
+        run: uv run --no-sync ruff format --check .
+
+  migration-check:
+    name: Migration check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    env:
+      DJANGO_SETTINGS_MODULE: plane.settings.production
+      # No database or redis is contacted: `check` and `makemigrations --check`
+      # read the migration graph off disk. These only need to parse.
+      SECRET_KEY: ci-migration-check
+      REDIS_URL: redis://127.0.0.1:6379/0
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+    steps:
+      # On pull_request this checks out refs/pull/N/merge — the PR already
+      # merged into the base branch — so the checks below run against the
+      # post-merge migration graph, not the branch in isolation. In the merge
+      # queue it is the PR merged with every PR ahead of it.
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          # uv version comes from [tool.uv] required-version.
+          version-file: "apps/api/pyproject.toml"
+          # Same patch release as the production image (python:3.12.12-alpine);
+          # uv fetches a managed build instead of the runner's older system 3.12.
+          python-version: "3.12.12"
+          enable-cache: true
+          cache-dependency-glob: "apps/api/uv.lock"
+
+      # Same dependency set as the production image (Dockerfile.api).
+      - name: Install API dependencies
+        working-directory: apps/api
+        run: uv sync --locked --no-default-groups --group production
+
+      - name: Django system checks
+        working-directory: apps/api
+        run: uv run --no-sync python manage.py check
+
+      # Fails on two leaf nodes in one app (the PR and the base branch both
+      # numbered a migration off the same parent), on a dependency pointing at
+      # a migration that does not exist, and on models whose changes were never
+      # written to a migration at all.
+      - name: Migration graph and model/migration drift
+        working-directory: apps/api
+        run: uv run --no-sync python manage.py makemigrations --check --dry-run
+
+      # HEAD^1 is the base branch tip, HEAD^2 the PR head, so this is exactly
+      # what the PR does to files that already exist on the base branch.
+      # Renumbering or rewriting a merged migration leaves every already-migrated
+      # environment with a django_migrations row that no longer resolves.
+      # Not repeated in the merge queue: the PR's own run has already decided it.
+      - name: Guard already-merged migrations
+        if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'migration-history-override')
+        run: |
+          TOUCHED=$(git diff --name-status --diff-filter=MDR HEAD^1 HEAD -- 'apps/api/*/migrations/*.py')
+          if [ -n "$TOUCHED" ]; then
+            echo "::error::This PR edits, deletes or renames migrations that are already on ${{ github.base_ref }}:"
+            echo "$TOUCHED"
+            echo "Add a new migration instead. If the rewrite is deliberate and no"
+            echo "environment has applied the old file, label the PR 'migration-history-override'."
+            exit 1
+          fi
+
+  test-api:
+    name: Test API
+    runs-on: ubuntu-latest
+    # The suite takes 4-5 min with 4 pytest-xdist workers; 20 leaves room for a slow runner.
+    timeout-minutes: 20
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # compose-test.yaml loads apps/api/.env; the example values are enough because the
+      # compose file overrides every service host and sets EMAIL_HOST for the magic-link tests.
+      # (openssl rather than `tr | head`: GitHub runs bash with pipefail, so SIGPIPE would fail it.)
+      - name: Prepare API environment
+        run: |
+          cp apps/api/.env.example apps/api/.env
+          echo "SECRET_KEY=\"$(openssl rand -hex 25)\"" >> apps/api/.env
+
+      # Boots Postgres, Valkey, RabbitMQ and object storage, runs pytest and exits with its status.
+      # 4 pytest-xdist workers (the runner has 4 vCPUs): each has its own Postgres and Redis database.
+      - name: Run API tests
+        env:
+          PYTEST_WORKERS: 4
+        run: >
+          docker compose -f compose-test.yaml up --build
+          --abort-on-container-exit --exit-code-from api-tests
+
+      - name: Tear down test stack
+        if: always()
+        run: docker compose -f compose-test.yaml down -v
+
+  # Format check has no build dependencies - run immediately in parallel
+  check-format:
+    name: check:format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          filter: blob:none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm turbo run check:format --affected
+
+  # Lint check - no build dependency, OxLint is a standalone Rust binary
+  check-lint:
+    name: check:lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          filter: blob:none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run check:lint
+        run: pnpm turbo run check:lint --affected
+
+  # Build packages - required for type checks
+  build:
+    name: Build packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          filter: blob:none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Restore Turbo cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ env.TURBO_SCM_BASE }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-${{ env.TURBO_SCM_BASE }}-
+            turbo-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm turbo run build --affected
+
+      - name: Save Turbo cache
+        uses: actions/cache/save@v5
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ env.TURBO_SCM_BASE }}-${{ github.sha }}
+
+  # Type check depends on build artifacts
+  check-types:
+    name: check:types
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [changes, build]
+    if: needs.changes.outputs.web == 'true'
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          filter: blob:none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Restore Turbo cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ env.TURBO_SCM_BASE }}-${{ github.sha }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run check:types
+        run: pnpm turbo run check:types --affected
+
+  test-web-apps:
+    name: test:web-apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          filter: blob:none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The turbo `test` task depends on ^build, so the workspace packages are built first.
+      - name: Run tests
+        run: pnpm turbo run test --affected
+
+  helm:
+    name: Helm chart
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.helm == 'true'
+    env:
+      CHART: deployments/helm/pi-plane
+      HELM_VERSION: v4.2.3
+      KUBECONFORM_VERSION: v0.6.7
+      KUBECONFORM_SHA256: 95f14e87aa28c09d5941f11bd024c1d02fdc0303ccaa23f61cef67bc92619d73
+      KUBERNETES_VERSION: 1.30.0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" -o kubeconform.tar.gz
+          echo "${KUBECONFORM_SHA256}  kubeconform.tar.gz" | sha256sum --check
+          tar -xzf kubeconform.tar.gz kubeconform
+          sudo install kubeconform /usr/local/bin/kubeconform
+
+      - name: Lint and render with every values file under ci/
+        run: |
+          set -euo pipefail
+          for values in "$CHART"/ci/*.yaml "$CHART"/examples/*.yaml; do
+            echo "::group::$values"
+            helm lint "$CHART" --strict -f "$values"
+            # Gateway API CRDs have no schema in the default catalog, so HTTPRoute is skipped, not failed
+            helm template pi-plane "$CHART" --namespace plane -f "$values" \
+              | kubeconform -strict -summary -kubernetes-version "$KUBERNETES_VERSION" -ignore-missing-schemas
+            echo "::endgroup::"
+          done
+
+      - name: Integers render as plain numbers
+        run: |
+          set -euo pipefail
+          # A float-typed value would render as 5.24288e+06, which the API cannot parse
+          rendered=$(helm template pi-plane "$CHART" --set publicUrl=https://plane.example.com)
+          for key in FILE_SIZE_LIMIT GUNICORN_WORKERS; do
+            echo "$rendered" | grep -E "^\s+$key: \"[0-9]+\"$"
+          done
+
+      - name: Invalid values are rejected
+        run: |
+          set -uo pipefail
+          fail=0
+          while IFS= read -r setting; do
+            if helm template pi-plane "$CHART" --set publicUrl=https://plane.example.com --set "$setting" >/dev/null 2>&1; then
+              echo "::error::accepted invalid value: $setting"
+              fail=1
+            fi
+          done <<'CASES'
+          app.fileSizeLimit=0
+          app.authenticationRateLimit=lots
+          web.replicas=-1
+          gateway.enabled=true
+          postgresql.storage.size=big
+          objectStorage.bucket=Not_A_Bucket
+          CASES
+          for url in plane.example.com https://plane.example.com/ ""; do
+            if helm template pi-plane "$CHART" --set "publicUrl=$url" >/dev/null 2>&1; then
+              echo "::error::accepted invalid publicUrl: '$url'"
+              fail=1
+            fi
+          done
+          exit "$fail"
+
+      - name: Package
+        run: helm package "$CHART" --destination "$RUNNER_TEMP"
+
+  # One file, deployments/cli/community/compose.yaml, is deployed by two tools: `docker compose` (the Docker guide) and
+  # `docker stack deploy` (the Swarm guide downloads the same file). They do not read every default alike: Swarm ends a
+  # default at the first "}", so a default that holds another ${...} reaches the container as literal text. 2.3.0 shipped
+  # with exactly that in DATABASE_URL (#491, fixed in #504) and no check saw it, because only a Swarm install does.
+  # `docker stack config` resolves the file the way Swarm does, without a swarm, so it can be run here.
+  compose:
+    name: Compose file
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.compose == 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Resolve compose.yaml with both tools
+        working-directory: deployments/cli/community
+        run: |
+          set -euo pipefail
+          # the values a fresh install starts from, as setup.sh and swarm.sh load plane.env
+          set -a
+          . ./variables.env
+          set +a
+
+          docker compose -f compose.yaml config -q
+
+          docker stack config -c compose.yaml > "$RUNNER_TEMP/stack-config.yaml"
+          # every ${...} must be resolved; a leftover is a default that Swarm could not read
+          if grep -n '\${' "$RUNNER_TEMP/stack-config.yaml"; then
+            echo "::error file=deployments/cli/community/compose.yaml::docker stack config left a \${...} unresolved (lines above). Swarm cannot read a default that contains another \${...}; use a plain default and let plane.env override it."
+            exit 1
+          fi
+
+          # and the two tools must agree on the values the services get
+          docker compose -f compose.yaml config > "$RUNNER_TEMP/compose-config.yaml"
+          for key in DATABASE_URL AMQP_URL REDIS_URL; do
+            from_compose=$(grep -m1 "  $key:" "$RUNNER_TEMP/compose-config.yaml" | sed 's/^ *//' || true)
+            from_stack=$(grep -m1 "  $key:" "$RUNNER_TEMP/stack-config.yaml" | sed 's/^ *//' || true)
+            if [ "$from_compose" != "$from_stack" ]; then
+              echo "::error file=deployments/cli/community/compose.yaml::$key differs: compose says '$from_compose', stack says '$from_stack'"
+              exit 1
+            fi
+          done
+          echo "compose.yaml resolves the same with docker compose and docker stack"
+
+  # The one required check. A skipped job counts as passed for branch protection, so the gate cannot
+  # simply depend on the checks: it runs always and requires, job by job, success where the job's
+  # area changed and a skip where it did not. Anything else fails it, including a failed `changes` job
+  # (no area is then known, and every check would have been skipped).
+  gate:
+    name: CI passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs:
+      - changes
+      - copyright
+      - lint-api
+      - migration-check
+      - test-api
+      - check-format
+      - check-lint
+      - build
+      - check-types
+      - test-web-apps
+      - helm
+      - compose
+    # Drafts cannot be merged, so the gate is skipped with everything else.
+    if: always() && github.event.pull_request.draft != true
+    steps:
+      - name: Verify results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          # The area each check belongs to; "always" for a check that runs on every PR.
+          AREAS: |
+            {
+              "copyright": "always",
+              "lint-api": "api",
+              "migration-check": "api",
+              "test-api": "api",
+              "check-format": "web",
+              "check-lint": "web",
+              "build": "web",
+              "check-types": "web",
+              "test-web-apps": "web",
+              "helm": "helm",
+              "compose": "compose"
+            }
+        shell: python
+        run: |
+          import json, os, sys
+
+          needs = json.loads(os.environ["NEEDS"])
+          areas = json.loads(os.environ["AREAS"])
+          changes = needs.pop("changes")
+          if changes["result"] != "success":
+              print(f"::error::Detect changed areas ended with '{changes['result']}', "
+                    "so it is not known which checks had to run.")
+              sys.exit(1)
+          # needs and AREAS must list the same jobs, so a check cannot be added to one and forgotten in the other.
+          mismatch = sorted(set(needs) ^ set(areas))
+          if mismatch:
+              print(f"::error::The gate's needs and AREAS disagree on: {', '.join(mismatch)}")
+              sys.exit(1)
+          failed = False
+          for job, area in areas.items():
+              ran = "true" if area == "always" else changes["outputs"].get(area)
+              want = {"true": "success", "false": "skipped"}.get(ran, f"(unknown area '{area}')")
+              result = needs[job]["result"]
+              if result == want:
+                  print(f"ok    {job}: {result}")
+              else:
+                  print(f"::error::{job}: {result}, expected {want}")
+                  failed = True
+          sys.exit(1 if failed else 0)

@@ -10,7 +10,6 @@ on:
       - "synchronize"
       - "reopened"
       - "ready_for_review"
-      - "edited"
     paths:
       - "packages/i18n/**"
       - ".github/workflows/i18n-sync-check.yaml"
@@ -22,8 +21,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # a skipped `edited` run (title/description edit) must not cancel the real run of the latest push
-  cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -33,7 +31,7 @@ jobs:
     name: check:sync
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: github.event_name == 'push' || (github.event.pull_request.draft == false && (github.event.action != 'edited' || github.event.changes.base != null))
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
