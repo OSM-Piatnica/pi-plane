@@ -6,31 +6,25 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useController, type Control, type Path } from "react-hook-form";
 import { observer } from "mobx-react";
 import { Layers } from "lucide-react";
 import type { EditorRefApi } from "@plane/editor";
 import { Select } from "@plane/blocks/select";
-import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
-import type { TBulkIssueProperties, TIssue, TIssueType, TProjectIssueType } from "@plane/types";
+import type { TBulkIssueProperties, TIssue, TProjectIssueType } from "@plane/types";
 import { SwitcherIcon } from "@/components/common/switcher-label";
 import { IssueTypeLockedLabel } from "@/components/issues/issue-details/issue-type-locked-label";
-import {
-  findApprovalProjectIssueType,
-  getLockedProjectIssueType,
-  getSelectableProjectIssueTypes,
-} from "@/helpers/issue-type-options";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectIssueTypes } from "@/hooks/use-project-issue-types";
-import { IssueTypeService } from "@/services/issue-type.service";
-
-const issueTypeService = new IssueTypeService();
-
-/** Stands for the approval type until a project has it: choosing it links the type, then the real one is selected. */
-const PENDING_APPROVAL_TYPE_ID = "pending-approval-type";
+import {
+  PENDING_APPROVAL_TYPE_ID,
+  getFormLockedType,
+  getFormTypeOptions,
+  useApprovalTypeLink,
+} from "./use-approval-type-link";
 
 export type TIssueFields = TIssue & TBulkIssueProperties;
 
@@ -108,6 +102,23 @@ function IssueTypeOptions(props: TIssueTypeOptionsProps) {
   );
 }
 
+type TChangeTypeProps = {
+  value: string | null;
+  onChange: (value: string | null) => void;
+  linkAndSelect: () => Promise<boolean>;
+  handleFormChange?: () => void;
+};
+
+/** A chosen type is set at once; the acceptance of a project without the approval type is linked first. */
+const changeType = ({ value, onChange, linkAndSelect, handleFormChange }: TChangeTypeProps) => {
+  if (value !== PENDING_APPROVAL_TYPE_ID) {
+    onChange(value);
+    handleFormChange?.();
+    return;
+  }
+  void linkAndSelect().then((linked) => linked && handleFormChange?.());
+};
+
 export const IssueTypeSelect = observer(function IssueTypeSelect<T extends Partial<TIssueFields>>(
   props: TIssueTypeSelectProps<T>
 ) {
@@ -135,53 +146,39 @@ export const IssueTypeSelect = observer(function IssueTypeSelect<T extends Parti
   });
 
   const { types, defaultTypeId, isLoading, mutate } = useProjectIssueTypes(slug, issueTypesEnabled ? projectId : null);
-  const [isLinkingApproval, setIsLinkingApproval] = useState(false);
-  const startedForProjectRef = useRef<string | null>(null);
+  const selectType = useCallback(
+    (typeId: string) => {
+      field.onChange(typeId);
+    },
+    [field]
+  );
+  const {
+    isLinking: isLinkingApproval,
+    linkAndSelect,
+    startAsApprovalOnce,
+  } = useApprovalTypeLink({
+    workspaceSlug: slug,
+    projectId: issueTypesEnabled ? projectId : null,
+    types,
+    reload: mutate,
+    onLinked: selectType,
+  });
 
-  // The project gets the approval type the first time an acceptance is wanted; resolves to the type's id
-  const linkApprovalType = useCallback(async (): Promise<string | null> => {
-    if (!slug || !projectId) return null;
-    setIsLinkingApproval(true);
-    try {
-      const approvalType = await issueTypeService.ensureProjectApprovalType(slug, projectId);
-      await mutate();
-      return approvalType.id;
-    } catch {
-      setToast({ type: "error", title: t("error"), message: t("work_item_types.acceptance_unavailable") });
-      return null;
-    } finally {
-      setIsLinkingApproval(false);
-    }
-  }, [slug, projectId, mutate, t]);
+  useEffect(() => {
+    if (startAsApproval && issueTypesEnabled && !isLoading) startAsApprovalOnce();
+  }, [startAsApproval, issueTypesEnabled, isLoading, startAsApprovalOnce]);
 
   useEffect(() => {
     if (!issueTypesEnabled || !projectId || field.value || !defaultTypeId) return;
     field.onChange(defaultTypeId);
   }, [issueTypesEnabled, projectId, field.value, defaultTypeId, field]);
 
-  useEffect(() => {
-    if (!startAsApproval || !issueTypesEnabled || !projectId || isLoading) return;
-    if (startedForProjectRef.current === projectId) return;
-    startedForProjectRef.current = projectId;
-    const approvalRow = findApprovalProjectIssueType(types);
-    if (approvalRow) {
-      field.onChange(approvalRow.issue_type_id);
-      return;
-    }
-    const selectLinkedType = async () => {
-      const typeId = await linkApprovalType();
-      if (typeId) field.onChange(typeId);
-    };
-    void selectLinkedType();
-  }, [startAsApproval, issueTypesEnabled, projectId, isLoading, types, field, linkApprovalType]);
-
   if (!projectId || !slug || !issueTypesEnabled || (types.length === 0 && !allowApproval)) {
     return null;
   }
 
   // A work item that already has a system-managed type shows it read-only: the server refuses the switch
-  const lockedType =
-    includeSystemManaged || allowApproval ? undefined : getLockedProjectIssueType(types, field.value as string | null);
+  const lockedType = getFormLockedType(types, field.value as string | null, includeSystemManaged || allowApproval);
   if (lockedType?.issue_type_detail) {
     return (
       <div className="min-w-0 sm:max-w-[12rem]">
@@ -190,41 +187,19 @@ export const IssueTypeSelect = observer(function IssueTypeSelect<T extends Parti
     );
   }
 
-  const options = getSelectableProjectIssueTypes(types, { includeSystemManaged, includeApproval: allowApproval });
-  // A project that has no approval type yet still offers the acceptance: choosing it links the type
-  if (allowApproval && !isLoading && !findApprovalProjectIssueType(types)) {
-    options.push({
-      id: PENDING_APPROVAL_TYPE_ID,
-      issue_type_id: PENDING_APPROVAL_TYPE_ID,
-      issue_type_detail: {
-        id: PENDING_APPROVAL_TYPE_ID,
-        name: t("work_item_types.acceptance_option"),
-        kind: "approval",
-        logo_props: { in_use: "icon" },
-      } as TIssueType,
-      level: 0,
-      is_default: false,
-    });
-  }
+  const options = getFormTypeOptions({
+    types,
+    isLoading,
+    includeSystemManaged,
+    allowApproval,
+    approvalName: t("work_item_types.acceptance_option"),
+  });
 
   return (
     <IssueTypeOptions
       options={options}
       value={field.value as string | null}
-      onChange={(value) => {
-        if (value === PENDING_APPROVAL_TYPE_ID) {
-          const selectLinkedType = async () => {
-            const typeId = await linkApprovalType();
-            if (!typeId) return;
-            field.onChange(typeId);
-            handleFormChange?.();
-          };
-          void selectLinkedType();
-          return;
-        }
-        field.onChange(value);
-        handleFormChange?.();
-      }}
+      onChange={(value) => changeType({ value, onChange: field.onChange, linkAndSelect, handleFormChange })}
       disabled={disabled || isLoading || isLinkingApproval}
       label={isLoading ? t("work_item_types.loading") : (placeholder ?? t("work_item_types.select_placeholder"))}
       renderChevron={renderChevron}
