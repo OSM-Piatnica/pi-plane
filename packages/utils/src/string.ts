@@ -451,3 +451,11 @@ export const joinUrlPath = (...segments: string[]): string => {
     return pathParts.length > 0 ? `/${pathParts.join("/")}` : "";
   }
 };
+
+/**
+ * Formats the instance version as the Docker tag it came from. register_instance stores a release tag
+ * "v1.5.3" as "1.5.3" and keeps other tags ("latest", "preview") as they are.
+ * @example formatInstanceVersion("1.5.3") // "v1.5.3"
+ * @example formatInstanceVersion("preview") // "preview"
+ */
+export const formatInstanceVersion = (version: string): string => (/^\d/.test(version) ? `v${version}` : version);
