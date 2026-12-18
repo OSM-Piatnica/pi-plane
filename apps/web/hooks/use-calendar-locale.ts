@@ -4,34 +4,10 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback, useMemo } from "react";
-import type { Locale } from "date-fns";
-import {
-  be,
-  bg,
-  cs,
-  de,
-  enUS,
-  es,
-  fr,
-  id,
-  it,
-  ja,
-  ka,
-  ko,
-  nl,
-  pl,
-  pt,
-  ptBR,
-  ro,
-  ru,
-  sk,
-  tr,
-  uk,
-  vi,
-  zhCN,
-  zhTW,
-} from "date-fns/locale";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import { enUS } from "date-fns/locale/en-US";
+// hooks
+import { getLoadedDateFnsLocale, loadDateFnsLocale, subscribeToDateFnsLocales } from "./date-fns-locale-store";
 // plane imports
 import type { TLanguage } from "@plane/i18n";
 import { useTranslation } from "@plane/i18n";
@@ -66,35 +42,6 @@ const INTL_LOCALES: Record<TLanguage, string> = {
   be: "be",
 };
 
-// date-fns locales, used by the date pickers (react-day-picker)
-const DATE_FNS_LOCALES: Record<TLanguage, Locale> = {
-  en: enUS,
-  fr,
-  es,
-  ja,
-  "zh-CN": zhCN,
-  "zh-TW": zhTW,
-  ru,
-  it,
-  cs,
-  sk,
-  de,
-  uk,
-  pl,
-  "pl-x-podlaski": pl,
-  ko,
-  "pt-BR": ptBR,
-  "pt-PT": pt,
-  id,
-  ro,
-  "vi-VN": vi,
-  "tr-TR": tr,
-  "ka-ge": ka,
-  nl,
-  bg,
-  be,
-};
-
 const capitalize = (value: string, locale: string) => value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);
 
 /**
@@ -103,7 +50,15 @@ const capitalize = (value: string, locale: string) => value.charAt(0).toLocaleUp
 export const useCalendarLocale = () => {
   const { currentLocale } = useTranslation();
   const intlLocale = INTL_LOCALES[currentLocale] ?? INTL_LOCALES.en;
-  const dateFnsLocale = DATE_FNS_LOCALES[currentLocale] ?? enUS;
+  const dateFnsLocale = useSyncExternalStore(
+    subscribeToDateFnsLocales,
+    () => getLoadedDateFnsLocale(currentLocale) ?? enUS,
+    () => enUS
+  );
+
+  useEffect(() => {
+    void loadDateFnsLocale(currentLocale);
+  }, [currentLocale]);
 
   const getMonthName = useCallback(
     (monthNumber: number, style: "long" | "short" = "long") =>
