@@ -60,7 +60,7 @@ export function ProjectCreateIssueTypesAssign(props: TProps) {
   return (
     <div className="space-y-2">
       <p className="text-12 text-tertiary">{t("project_create.features.work_item_types.assign_hint")}</p>
-      <ul className="max-h-40 space-y-1 overflow-y-auto rounded-md border border-subtle bg-surface-2 p-2">
+      <ul className="vertical-scrollbar scrollbar-sm max-h-40 space-y-1 overflow-y-auto rounded-md border border-subtle bg-surface-2 p-2">
         {rows.map((row) => (
           <li key={row.id}>
             <label className="flex cursor-pointer items-center gap-2 rounded px-1 py-1.5 hover:bg-surface-1">
