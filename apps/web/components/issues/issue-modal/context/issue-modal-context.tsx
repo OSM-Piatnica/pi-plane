@@ -44,6 +44,8 @@ export type THandleTemplateChangeProps = {
   workspaceSlug: string;
   projectId: string;
   templateId: string | null;
+  /** The type the form has now: kept when the template has none */
+  currentTypeId?: string | null;
   reset: UseFormReset<TIssue>;
   editorRef: React.MutableRefObject<EditorRefApi | null>;
 };
