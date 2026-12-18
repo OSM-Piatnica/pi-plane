@@ -1673,7 +1673,10 @@
       "filtered_description": "더 보려면 필터를 변경하거나 지우세요."
     },
     "export": {
-      "button": "CSV 내보내기",
+      "button": "승인 내보내기",
+      "more_formats": "다른 내보내기 형식",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "내보내기 불완전",
       "capped": "파일에는 처음 {limit}개의 승인만 포함되어 있습니다.",
       "failed": "내보내기에 실패했습니다. 다시 시도하세요."

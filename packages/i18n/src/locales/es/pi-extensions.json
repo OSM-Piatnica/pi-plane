@@ -1673,7 +1673,10 @@
       "filtered_description": "Cambie o borre los filtros para ver más."
     },
     "export": {
-      "button": "Exportar CSV",
+      "button": "Exportar aceptaciones",
+      "more_formats": "Otros formatos de exportación",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Exportación incompleta",
       "capped": "El archivo contiene solo las primeras {limit} aceptaciones.",
       "failed": "La exportación falló. Inténtelo de nuevo."

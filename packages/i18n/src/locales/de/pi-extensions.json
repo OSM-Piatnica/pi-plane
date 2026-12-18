@@ -1673,7 +1673,10 @@
       "filtered_description": "Ändern oder löschen Sie die Filter, um mehr zu sehen."
     },
     "export": {
-      "button": "CSV exportieren",
+      "button": "Abnahmen exportieren",
+      "more_formats": "Weitere Exportformate",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Export unvollständig",
       "capped": "Die Datei enthält nur die ersten {limit} Abnahmen.",
       "failed": "Der Export ist fehlgeschlagen. Versuchen Sie es erneut."

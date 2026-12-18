@@ -705,6 +705,9 @@ importers:
       export-to-csv:
         specifier: ^1.4.0
         version: 1.4.0
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
       isbot:
         specifier: ^5.1.31
         version: 5.1.31

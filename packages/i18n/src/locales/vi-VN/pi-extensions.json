@@ -1673,7 +1673,10 @@
       "filtered_description": "Thay đổi hoặc xóa bộ lọc để xem thêm."
     },
     "export": {
-      "button": "Xuất CSV",
+      "button": "Xuất nghiệm thu",
+      "more_formats": "Định dạng xuất khác",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Xuất chưa đầy đủ",
       "capped": "Tệp chỉ chứa {limit} hồ sơ nghiệm thu đầu tiên.",
       "failed": "Xuất thất bại. Hãy thử lại."

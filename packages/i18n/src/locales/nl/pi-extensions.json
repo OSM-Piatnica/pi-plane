@@ -1673,7 +1673,10 @@
       "filtered_description": "Wijzig of wis de filters om meer te zien."
     },
     "export": {
-      "button": "CSV exporteren",
+      "button": "Acceptaties exporteren",
+      "more_formats": "Andere exportindelingen",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Export onvolledig",
       "capped": "Het bestand bevat alleen de eerste {limit} acceptaties.",
       "failed": "De export is mislukt. Probeer het opnieuw."

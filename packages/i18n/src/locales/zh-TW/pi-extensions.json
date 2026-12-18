@@ -1673,7 +1673,10 @@
       "filtered_description": "變更或清除篩選條件以查看更多。"
     },
     "export": {
-      "button": "匯出 CSV",
+      "button": "匯出驗收",
+      "more_formats": "其他匯出格式",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "匯出不完整",
       "capped": "檔案僅包含前 {limit} 個驗收。",
       "failed": "匯出失敗。請再試一次。"

@@ -1673,7 +1673,10 @@
       "filtered_description": "Change or clear the filters to see more."
     },
     "export": {
-      "button": "Export CSV",
+      "button": "Export approvals",
+      "more_formats": "Other export formats",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Export incomplete",
       "capped": "The file holds the first {limit} approvals only.",
       "failed": "The export failed. Try again."

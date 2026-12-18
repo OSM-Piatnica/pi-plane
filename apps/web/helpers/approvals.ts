@@ -21,12 +21,15 @@ export const getApprovalDetailPath = (workspaceSlug: string, projectId: string, 
 
 export const APPROVAL_LIST_VIEWS: readonly TApprovalListView[] = ["cards", "board", "list"];
 
-/** The file name of the CSV export, with the day: `approvals-2027-06-09.csv` */
-export const getApprovalsCsvFileName = (today: string): string => `approvals-${today || "list"}.csv`;
+export type TApprovalsExportFormat = "xlsx" | "csv";
 
-/** Saves text as a file in the browser */
-export const downloadTextFile = (text: string, fileName: string, mimeType = "text/csv;charset=utf-8"): void => {
-  const url = URL.createObjectURL(new Blob([text], { type: mimeType }));
+/** The file name of the export, with the day: `approvals-2027-06-09.xlsx` */
+export const getApprovalsExportFileName = (today: string, format: TApprovalsExportFormat): string =>
+  `approvals-${today || "list"}.${format}`;
+
+/** Saves a file in the browser */
+export const downloadBlobFile = (content: BlobPart, fileName: string, mimeType: string): void => {
+  const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
   const link = document.createElement("a");
   link.href = url;
   link.download = fileName;

@@ -8,6 +8,8 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@makeplane/propel/components/button";
+import { Menu, MenuContent, MenuItem } from "@makeplane/propel/components/menu";
+import { SplitButton } from "@makeplane/propel/components/split-button";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
@@ -38,7 +40,7 @@ function ApprovalsPage() {
     }
     setToast({ type: "info", title: t("approvals_app.new"), message: t("approvals_app.new_unavailable") });
   };
-  const { section, isRefreshing, refresh, exportCsv, isExporting } = useApprovalsHome(slug);
+  const { section, isRefreshing, refresh, exportApprovals, isExporting } = useApprovalsHome(slug);
 
   return (
     <>
@@ -49,14 +51,21 @@ function ApprovalsPage() {
         onRefresh={refresh}
         actions={
           <>
-            <Button
-              variant="secondary"
-              size="md"
-              stretch="auto"
-              label={t("approvals_app.export.button")}
-              loading={isExporting}
-              onClick={() => void exportCsv()}
-            />
+            {/* Excel by default; the arrow offers the CSV file as well */}
+            <Menu>
+              <SplitButton
+                variant="secondary"
+                size="md"
+                label={t("approvals_app.export.button")}
+                menuLabel={t("approvals_app.export.more_formats")}
+                loading={isExporting}
+                onClick={() => void exportApprovals("xlsx")}
+              />
+              <MenuContent>
+                <MenuItem label={t("approvals_app.export.xlsx")} onClick={() => void exportApprovals("xlsx")} />
+                <MenuItem label={t("approvals_app.export.csv")} onClick={() => void exportApprovals("csv")} />
+              </MenuContent>
+            </Menu>
             <Button
               variant="primary"
               size="md"
