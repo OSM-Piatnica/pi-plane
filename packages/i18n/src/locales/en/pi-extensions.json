@@ -524,6 +524,7 @@
           "default_work_item_name_placeholder": "e.g. [Bug] …",
           "modal_intro": "Name the template and add a short note for the team. Then set default work item values—the same kind of title, description, assignees, and priority you use when creating a work item.",
           "name_required": "Template name is required",
+          "project_required_for_scoped_fields": "Choose a project to set the type, state, labels, cycle and modules.",
           "scope_hint": "Leave project empty to make this template available in every project. Project-specific fields (state, labels, cycle, modules) can only be saved when a project is selected.",
           "scope_hint_short": "Optional. If empty, the template is available in all projects. When set, assignee suggestions are limited to that project; otherwise, workspace members are used.",
           "scope_project": "Limit to one project (optional)",

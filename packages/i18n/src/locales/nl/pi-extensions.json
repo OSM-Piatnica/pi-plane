@@ -524,6 +524,7 @@
           "default_work_item_name_placeholder": "bijv. [Bug] …",
           "modal_intro": "Geef het sjabloon een naam en voeg een korte notitie voor het team toe. Stel daarna standaardwaarden voor werkitems in—dezelfde soort titel, beschrijving, toegewezenen en prioriteit die je gebruikt bij het aanmaken van een werkitem.",
           "name_required": "Sjabloonnaam is verplicht",
+          "project_required_for_scoped_fields": "Selecteer een project om het type, de status, labels, de cyclus en modules in te stellen.",
           "scope_hint": "Laat project leeg om dit sjabloon in elk project beschikbaar te maken. Projectspecifieke velden (status, labels, cyclus, modules) kunnen alleen worden opgeslagen als een project is geselecteerd.",
           "scope_hint_short": "Optioneel. Indien leeg is het sjabloon beschikbaar in alle projecten. Indien ingesteld zijn suggesties voor toegewezenen beperkt tot dat project; anders worden leden van de werkruimte gebruikt.",
           "scope_project": "Beperken tot één project (optioneel)",
