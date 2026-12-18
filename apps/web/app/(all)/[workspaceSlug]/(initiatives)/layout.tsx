@@ -10,6 +10,7 @@ import { Outlet } from "react-router";
 import useSWR from "swr";
 import { AppRailAppGuard } from "@/components/app-rail/app-guard";
 import { AppRailAppSidebar } from "@/components/app-rail/app-sidebar";
+import { StickyActionBarHost } from "@/components/stickies/action-bar-host";
 import { ProjectsAppPowerKProvider } from "@/components/power-k/projects-app-provider";
 import { useInitiative } from "@/hooks/store/use-initiative";
 
@@ -37,6 +38,7 @@ export default function InitiativesLayout() {
             <Outlet />
           </main>
         </div>
+        <StickyActionBarHost />
       </div>
     </AppRailAppGuard>
   );

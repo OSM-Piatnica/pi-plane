@@ -7,6 +7,7 @@
 import { Outlet } from "react-router";
 import { AppRailAppGuard } from "@/components/app-rail/app-guard";
 import { AppRailAppSidebar } from "@/components/app-rail/app-sidebar";
+import { StickyActionBarHost } from "@/components/stickies/action-bar-host";
 import { ProjectsAppPowerKProvider } from "@/components/power-k/projects-app-provider";
 
 /** The Approvals app: the acceptances the person approves or owns (`docs/approvals-app.md`) */
@@ -21,6 +22,7 @@ export default function ApprovalsLayout() {
             <Outlet />
           </main>
         </div>
+        <StickyActionBarHost />
       </div>
     </AppRailAppGuard>
   );

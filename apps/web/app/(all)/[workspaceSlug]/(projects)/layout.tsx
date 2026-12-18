@@ -5,21 +5,16 @@
  * See the LICENSE file for details.
  */
 
-import { lazy, Suspense } from "react";
 import { observer } from "mobx-react";
 import { Outlet } from "react-router";
 import { AppRailAppSidebar } from "@/components/app-rail/app-sidebar";
 import { ModuleSubIssuesConfirmModal } from "@/components/issues/module-sub-issues-confirm-modal";
+import { StickyActionBarHost } from "@/components/stickies/action-bar-host";
 import { ProjectsAppPowerKProvider } from "@/components/power-k/projects-app-provider";
 import { DuplicateCancelConfirmModal } from "@/components/workflow/duplicate-cancel-confirm-modal";
 import { ParentReopenConfirmModal } from "@/components/workflow/parent-reopen-confirm-modal";
 import { RescheduleConfirmModal } from "@/components/workflow/reschedule-confirm-modal";
 import { ExtendedProjectSidebar } from "./extended-project-sidebar";
-
-// the sticky notes carry the rich text editor: fetched after the first paint, not with the page
-const StickyActionBar = lazy(() =>
-  import("@/components/stickies/action-bar").then((module) => ({ default: module.StickyActionBar }))
-);
 
 function WorkspaceLayout() {
   return (
@@ -38,11 +33,7 @@ function WorkspaceLayout() {
             <Outlet />
           </main>
         </div>
-        <div className="absolute bottom-0.5 left-3 z-20">
-          <Suspense fallback={null}>
-            <StickyActionBar />
-          </Suspense>
-        </div>
+        <StickyActionBarHost />
       </div>
     </>
   );
