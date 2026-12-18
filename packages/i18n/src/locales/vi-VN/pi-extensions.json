@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Không thể áp dụng mẫu mục công việc.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Chọn một người",
+    "approvers_required": "Hãy chọn người phê duyệt cho từng bước.",
+    "approvers_title": "Người phê duyệt",
     "dropdown_placeholder": "Mẫu",
     "loading": "Đang tải mẫu…",
-    "none": "Không có mẫu"
+    "none": "Không có mẫu",
+    "workflow_unresolved": "Không có thành viên đang hoạt động nào của nhóm “{group}” thuộc dự án này, nên không thể phê duyệt bước “{step}”. Mẫu chưa được áp dụng."
   },
   "work_item_types": {
     "acceptance_option": "Nghiệm thu",
@@ -703,7 +708,15 @@
           "template_name_label": "Tên mẫu",
           "template_name_placeholder": "ví dụ: Báo cáo lỗi",
           "template_note_label": "Mô tả (dành cho nhóm của bạn)",
-          "template_note_placeholder": "Mẫu này dùng để làm gì (không bắt buộc; đây không phải là mô tả mục công việc)."
+          "template_note_placeholder": "Mẫu này dùng để làm gì (không bắt buộc; đây không phải là mô tả mục công việc).",
+          "workflow_add_step": "Thêm bước",
+          "workflow_enable": "Biến mẫu này thành nghiệm thu",
+          "workflow_hint": "Các bước khiến mẫu này bắt đầu một đợt nghiệm thu. Mỗi bước do một người trong nhóm bạn chọn phê duyệt; người đó được chọn khi tạo đợt nghiệm thu.",
+          "workflow_step_due": "Hạn, số ngày sau khi tạo",
+          "workflow_step_group": "Nhóm phê duyệt",
+          "workflow_step_name": "Tên bước",
+          "workflow_step_remove": "Xóa bước",
+          "workflow_title": "Quy trình nghiệm thu"
         },
         "heading": "Mẫu mục công việc",
         "table": {

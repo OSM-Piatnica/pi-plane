@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Impossible d'appliquer le modèle d'élément de travail.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Choisir une personne",
+    "approvers_required": "Choisissez un validateur pour chaque étape.",
+    "approvers_title": "Validateurs",
     "dropdown_placeholder": "Modèle",
     "loading": "Chargement des modèles…",
-    "none": "Aucun modèle"
+    "none": "Aucun modèle",
+    "workflow_unresolved": "Aucun membre actif du groupe « {group} » n'appartient à ce projet ; l'étape « {step} » ne peut donc pas être validée. Le modèle n'a pas été appliqué."
   },
   "work_item_types": {
     "acceptance_option": "Acceptation",
@@ -703,7 +708,15 @@
           "template_name_label": "Nom du modèle",
           "template_name_placeholder": "par ex. Rapport de bug",
           "template_note_label": "Description (pour votre équipe)",
-          "template_note_placeholder": "À quoi sert ce modèle (facultatif ; ce n'est pas la description de l'élément de travail)."
+          "template_note_placeholder": "À quoi sert ce modèle (facultatif ; ce n'est pas la description de l'élément de travail).",
+          "workflow_add_step": "Ajouter une étape",
+          "workflow_enable": "Faire de ce modèle une acceptation",
+          "workflow_hint": "Les étapes font démarrer une acceptation à partir de ce modèle. Chaque étape est validée par une personne du groupe choisi ; la personne est choisie à la création de l'acceptation.",
+          "workflow_step_due": "Échéance, jours après la création",
+          "workflow_step_group": "Groupe validateur",
+          "workflow_step_name": "Nom de l'étape",
+          "workflow_step_remove": "Supprimer l'étape",
+          "workflow_title": "Circuit d'acceptation"
         },
         "heading": "Modèles d'éléments de travail",
         "table": {

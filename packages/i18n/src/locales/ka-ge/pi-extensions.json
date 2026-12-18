@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "სამუშაო ელემენტის შაბლონის გამოყენება ვერ მოხერხდა.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "აირჩიეთ ადამიანი",
+    "approvers_required": "აირჩიეთ დამამტკიცებელი თითოეული ნაბიჯისთვის.",
+    "approvers_title": "დამამტკიცებლები",
     "dropdown_placeholder": "შაბლონი",
     "loading": "შაბლონების ჩატვირთვა…",
-    "none": "შაბლონის გარეშე"
+    "none": "შაბლონის გარეშე",
+    "workflow_unresolved": "ჯგუფ „{group}“-ის არც ერთი აქტიური წევრი არ არის ამ პროექტში, ამიტომ ნაბიჯი „{step}“ ვერ დამტკიცდება. შაბლონი არ გამოყენებულა."
   },
   "work_item_types": {
     "acceptance_option": "მიღება",
@@ -703,7 +708,15 @@
           "template_name_label": "შაბლონის სახელი",
           "template_name_placeholder": "მაგ. ხარვეზის ანგარიში",
           "template_note_label": "აღწერა (თქვენი გუნდისთვის)",
-          "template_note_placeholder": "რისთვისაა ეს შაბლონი (არასავალდებულო; ეს არ არის სამუშაო ელემენტის აღწერა)."
+          "template_note_placeholder": "რისთვისაა ეს შაბლონი (არასავალდებულო; ეს არ არის სამუშაო ელემენტის აღწერა).",
+          "workflow_add_step": "ნაბიჯის დამატება",
+          "workflow_enable": "ამ შაბლონის მიღებად გადაქცევა",
+          "workflow_hint": "ნაბიჯები ამ შაბლონს მიღების დაწყებას აიძულებს. თითოეულ ნაბიჯს ამტკიცებს ერთი ადამიანი არჩეული ჯგუფიდან; ადამიანი მიღების შექმნისას შეირჩევა.",
+          "workflow_step_due": "ვადა, დღეები შექმნის შემდეგ",
+          "workflow_step_group": "დამამტკიცებელი ჯგუფი",
+          "workflow_step_name": "ნაბიჯის სახელი",
+          "workflow_step_remove": "ნაბიჯის წაშლა",
+          "workflow_title": "მიღების პროცესი"
         },
         "heading": "სამუშაო ელემენტის შაბლონები",
         "table": {

@@ -442,6 +442,7 @@ class IssueViewSet(BaseViewSet):
         logged_data = {**logged_request, **resolve_for_logging(None, logged_request, project.weekend_days)}
         logged_data.pop("initialize_paired_date", None)
         logged_data.pop("paired_date_defaulted", None)
+        logged_data.pop("approval_workflow", None)
 
         serializer = IssueCreateSerializer(
             data=request.data,

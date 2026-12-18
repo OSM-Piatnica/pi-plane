@@ -56,6 +56,7 @@ import { DeDupeButtonRoot } from "@/components/de-dupe/de-dupe-button";
 import { DuplicateModalRoot } from "@/components/de-dupe/duplicate-modal";
 import { IssueTypeSelect, WorkItemTemplateSelect } from "@/components/issues/issue-modal";
 import { WorkItemModalAdditionalProperties } from "@/components/issues/issue-modal/modal-additional-properties";
+import { TemplateApprovers } from "@/components/issues/issue-modal/template-approvers";
 import { useTypeDescriptionTemplate } from "@/components/issues/issue-modal/use-type-description-template";
 import { isSubmitShortcut } from "@/components/issues/issue-modal/submit-shortcut";
 import { useDebouncedDuplicateIssues } from "@/hooks/use-debounced-duplicate-issues";
@@ -143,6 +144,8 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     handlePropertyValuesValidation,
     handleCreateUpdatePropertyValues,
     handleTemplateChange,
+    approvalWorkflow,
+    approvalApprovers,
   } = useIssueModal();
   const { isMobile } = usePlatformOS();
   const { moveIssue } = useWorkspaceDraftIssues();
@@ -280,6 +283,30 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
 
     // this condition helps to move the issues from draft to project issues
     if (formData.hasOwnProperty("is_draft")) submitData.is_draft = formData.is_draft;
+
+    // the acceptance a template starts: every step needs the person who approves it
+    if (!data?.id && approvalWorkflow.length > 0) {
+      if (approvalWorkflow.some((step) => !approvalApprovers[step.key])) {
+        setToast({
+          type: "error",
+          title: t("error"),
+          message: t("work_item_templates.approvers_required"),
+        });
+        return;
+      }
+      Object.assign(submitData, {
+        approval_workflow: approvalWorkflow.map((step) => ({
+          key: step.key,
+          name: step.name,
+          approver_id: approvalApprovers[step.key],
+          approver_group_id: step.approver_group_id,
+          due_offset_days: step.due_offset_days ?? null,
+          unlock_mode: step.unlock_mode ?? "sequential",
+          depends_on: step.depends_on ?? [],
+          restart_on_new_version: step.restart_on_new_version ?? true,
+        })),
+      });
+    }
 
     await onSubmit(submitData, is_draft_issue)
       .then(() => {
@@ -485,6 +512,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                     />
                   )}
                 </div>
+                <TemplateApprovers />
                 {duplicateIssues.length > 0 && (
                   <DeDupeButtonRoot
                     workspaceSlug={workspaceSlug?.toString()}

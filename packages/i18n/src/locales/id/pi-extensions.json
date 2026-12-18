@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Tidak dapat menerapkan template item kerja.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Pilih seseorang",
+    "approvers_required": "Pilih penyetuju untuk setiap langkah.",
+    "approvers_title": "Penyetuju",
     "dropdown_placeholder": "Templat",
     "loading": "Memuat template…",
-    "none": "Tidak ada template"
+    "none": "Tidak ada template",
+    "workflow_unresolved": "Tidak ada anggota aktif grup \"{group}\" yang tergabung dalam proyek ini, sehingga langkah \"{step}\" tidak dapat disetujui. Templat tidak diterapkan."
   },
   "work_item_types": {
     "acceptance_option": "Akseptasi",
@@ -703,7 +708,15 @@
           "template_name_label": "Nama template",
           "template_name_placeholder": "mis. Laporan bug",
           "template_note_label": "Deskripsi (untuk tim Anda)",
-          "template_note_placeholder": "Kegunaan template ini (opsional; ini bukan deskripsi item kerja)."
+          "template_note_placeholder": "Kegunaan template ini (opsional; ini bukan deskripsi item kerja).",
+          "workflow_add_step": "Tambah langkah",
+          "workflow_enable": "Jadikan templat ini akseptasi",
+          "workflow_hint": "Langkah membuat templat ini memulai akseptasi. Setiap langkah disetujui oleh satu orang dari grup yang Anda pilih; orangnya dipilih saat akseptasi dibuat.",
+          "workflow_step_due": "Tenggat, hari setelah dibuat",
+          "workflow_step_group": "Grup penyetuju",
+          "workflow_step_name": "Nama langkah",
+          "workflow_step_remove": "Hapus langkah",
+          "workflow_title": "Alur akseptasi"
         },
         "heading": "Template item kerja",
         "table": {

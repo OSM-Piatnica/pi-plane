@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Kon het werkitemsjabloon niet toepassen.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Kies een persoon",
+    "approvers_required": "Kies voor elke stap een goedkeurder.",
+    "approvers_title": "Goedkeurders",
     "dropdown_placeholder": "Sjabloon",
     "loading": "Sjablonen laden…",
-    "none": "Geen sjabloon"
+    "none": "Geen sjabloon",
+    "workflow_unresolved": "Geen enkel actief lid van de groep “{group}” hoort bij dit project, dus de stap “{step}” kan niet worden goedgekeurd. Het sjabloon is niet toegepast."
   },
   "work_item_types": {
     "acceptance_option": "Acceptatie",
@@ -703,7 +708,15 @@
           "template_name_label": "Sjabloonnaam",
           "template_name_placeholder": "bijv. Bugrapport",
           "template_note_label": "Beschrijving (voor je team)",
-          "template_note_placeholder": "Waar dit sjabloon voor dient (optioneel; dit is niet de beschrijving van het werkitem)."
+          "template_note_placeholder": "Waar dit sjabloon voor dient (optioneel; dit is niet de beschrijving van het werkitem).",
+          "workflow_add_step": "Stap toevoegen",
+          "workflow_enable": "Van dit sjabloon een acceptatie maken",
+          "workflow_hint": "Met stappen start dit sjabloon een acceptatie. Elke stap wordt goedgekeurd door één persoon uit de gekozen groep; die persoon wordt gekozen bij het aanmaken van de acceptatie.",
+          "workflow_step_due": "Deadline, dagen na aanmaken",
+          "workflow_step_group": "Goedkeurende groep",
+          "workflow_step_name": "Naam van de stap",
+          "workflow_step_remove": "Stap verwijderen",
+          "workflow_title": "Acceptatieverloop"
         },
         "heading": "Werkitemsjablonen",
         "table": {

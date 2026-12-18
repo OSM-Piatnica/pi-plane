@@ -336,9 +336,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Nie udało się zastosować szablonu elementu pracy.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Wybierz osobę",
+    "approvers_required": "Wybierz akceptującego dla każdego kroku.",
+    "approvers_title": "Akceptujący",
     "dropdown_placeholder": "Szablon",
     "loading": "Ładowanie szablonów…",
-    "none": "Bez szablonu"
+    "none": "Bez szablonu",
+    "workflow_unresolved": "Żaden aktywny członek grupy „{group}” nie należy do tego projektu, więc krok „{step}” nie może zostać zaakceptowany. Szablon nie został zastosowany."
   },
   "work_item_types": {
     "acceptance_option": "Akceptacja",
@@ -717,7 +722,15 @@
           "template_name_label": "Nazwa szablonu",
           "template_name_placeholder": "np. Zgłoszenie błędu",
           "template_note_label": "Opis (dla zespołu)",
-          "template_note_placeholder": "Do czego służy ten szablon (opcjonalnie; to nie jest opis zadania)."
+          "template_note_placeholder": "Do czego służy ten szablon (opcjonalnie; to nie jest opis zadania).",
+          "workflow_add_step": "Dodaj krok",
+          "workflow_enable": "Zrób z tego szablonu akceptację",
+          "workflow_hint": "Kroki sprawiają, że ten szablon rozpoczyna akceptację. Każdy krok zatwierdza jedna osoba z wybranej grupy; osobę wybiera się przy tworzeniu akceptacji.",
+          "workflow_step_due": "Termin, dni od utworzenia",
+          "workflow_step_group": "Grupa akceptująca",
+          "workflow_step_name": "Nazwa kroku",
+          "workflow_step_remove": "Usuń krok",
+          "workflow_title": "Przebieg akceptacji"
         },
         "heading": "Szablony elementów pracy",
         "table": {

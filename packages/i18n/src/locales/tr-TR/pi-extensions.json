@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "İş öğesi şablonu uygulanamadı.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Bir kişi seçin",
+    "approvers_required": "Her adım için bir onaylayan seçin.",
+    "approvers_title": "Onaylayanlar",
     "dropdown_placeholder": "Şablon",
     "loading": "Şablonlar yükleniyor…",
-    "none": "Şablon yok"
+    "none": "Şablon yok",
+    "workflow_unresolved": "“{group}” grubunun hiçbir etkin üyesi bu projede yer almıyor; bu nedenle “{step}” adımı onaylanamaz. Şablon uygulanmadı."
   },
   "work_item_types": {
     "acceptance_option": "Kabul",
@@ -703,7 +708,15 @@
           "template_name_label": "Şablon adı",
           "template_name_placeholder": "örn. Hata bildirimi",
           "template_note_label": "Açıklama (ekibiniz için)",
-          "template_note_placeholder": "Bu şablonun ne için olduğu (isteğe bağlı; bu iş öğesi açıklaması değildir)."
+          "template_note_placeholder": "Bu şablonun ne için olduğu (isteğe bağlı; bu iş öğesi açıklaması değildir).",
+          "workflow_add_step": "Adım ekle",
+          "workflow_enable": "Bu şablonu bir kabul yap",
+          "workflow_hint": "Adımlar, bu şablonun bir kabul başlatmasını sağlar. Her adımı seçtiğiniz gruptan bir kişi onaylar; kişi, kabul oluşturulurken seçilir.",
+          "workflow_step_due": "Son tarih, oluşturmadan sonraki gün",
+          "workflow_step_group": "Onaylayan grup",
+          "workflow_step_name": "Adım adı",
+          "workflow_step_remove": "Adımı kaldır",
+          "workflow_title": "Kabul akışı"
         },
         "heading": "İş öğesi şablonları",
         "table": {

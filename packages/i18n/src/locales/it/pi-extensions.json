@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Impossibile applicare il modello di elemento di lavoro.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Scegli una persona",
+    "approvers_required": "Scegli un approvatore per ogni passaggio.",
+    "approvers_title": "Approvatori",
     "dropdown_placeholder": "Modello",
     "loading": "Caricamento modelli…",
-    "none": "Nessun modello"
+    "none": "Nessun modello",
+    "workflow_unresolved": "Nessun membro attivo del gruppo «{group}» fa parte di questo progetto, quindi il passaggio «{step}» non può essere approvato. Il modello non è stato applicato."
   },
   "work_item_types": {
     "acceptance_option": "Accettazione",
@@ -703,7 +708,15 @@
           "template_name_label": "Nome del modello",
           "template_name_placeholder": "es. Segnalazione bug",
           "template_note_label": "Descrizione (per il tuo team)",
-          "template_note_placeholder": "A cosa serve questo modello (opzionale; non è la descrizione dell'elemento di lavoro)."
+          "template_note_placeholder": "A cosa serve questo modello (opzionale; non è la descrizione dell'elemento di lavoro).",
+          "workflow_add_step": "Aggiungi passaggio",
+          "workflow_enable": "Trasforma questo modello in un'accettazione",
+          "workflow_hint": "I passaggi fanno avviare un'accettazione da questo modello. Ogni passaggio è approvato da una persona del gruppo scelto; la persona viene scelta alla creazione dell'accettazione.",
+          "workflow_step_due": "Scadenza, giorni dalla creazione",
+          "workflow_step_group": "Gruppo approvatore",
+          "workflow_step_name": "Nome del passaggio",
+          "workflow_step_remove": "Rimuovi passaggio",
+          "workflow_title": "Flusso di accettazione"
         },
         "heading": "Modelli di elementi di lavoro",
         "table": {

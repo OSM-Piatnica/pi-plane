@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "作業項目テンプレートを適用できませんでした。",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "担当者を選択",
+    "approvers_required": "すべてのステップに承認者を選択してください。",
+    "approvers_title": "承認者",
     "dropdown_placeholder": "テンプレート",
     "loading": "テンプレートを読み込み中…",
-    "none": "テンプレートなし"
+    "none": "テンプレートなし",
+    "workflow_unresolved": "グループ「{group}」の有効なメンバーがこのプロジェクトにいないため、ステップ「{step}」は承認できません。テンプレートは適用されませんでした。"
   },
   "work_item_types": {
     "acceptance_option": "承認",
@@ -703,7 +708,15 @@
           "template_name_label": "テンプレート名",
           "template_name_placeholder": "例：Bug report",
           "template_note_label": "説明（チーム向け）",
-          "template_note_placeholder": "このテンプレートの用途（任意。作業項目の説明ではありません）。"
+          "template_note_placeholder": "このテンプレートの用途（任意。作業項目の説明ではありません）。",
+          "workflow_add_step": "ステップを追加",
+          "workflow_enable": "このテンプレートを承認にする",
+          "workflow_hint": "ステップを設定すると、このテンプレートから承認が開始されます。各ステップは選択したグループの1人が承認し、その担当者は承認の作成時に選びます。",
+          "workflow_step_due": "期限（作成後の日数）",
+          "workflow_step_group": "承認するグループ",
+          "workflow_step_name": "ステップ名",
+          "workflow_step_remove": "ステップを削除",
+          "workflow_title": "承認フロー"
         },
         "heading": "作業項目テンプレート",
         "table": {

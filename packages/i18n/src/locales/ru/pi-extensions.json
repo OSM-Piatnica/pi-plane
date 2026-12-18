@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Не удалось применить шаблон рабочего элемента.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Выберите человека",
+    "approvers_required": "Выберите утверждающего для каждого шага.",
+    "approvers_title": "Утверждающие",
     "dropdown_placeholder": "Шаблон",
     "loading": "Загрузка шаблонов…",
-    "none": "Без шаблона"
+    "none": "Без шаблона",
+    "workflow_unresolved": "Ни один активный участник группы «{group}» не входит в этот проект, поэтому шаг «{step}» нельзя утвердить. Шаблон не применён."
   },
   "work_item_types": {
     "acceptance_option": "Акцептование",
@@ -703,7 +708,15 @@
           "template_name_label": "Название шаблона",
           "template_name_placeholder": "напр. Отчёт об ошибке",
           "template_note_label": "Описание (для вашей команды)",
-          "template_note_placeholder": "Для чего предназначен этот шаблон (необязательно; это не описание рабочего элемента)."
+          "template_note_placeholder": "Для чего предназначен этот шаблон (необязательно; это не описание рабочего элемента).",
+          "workflow_add_step": "Добавить шаг",
+          "workflow_enable": "Сделать этот шаблон акцептованием",
+          "workflow_hint": "Шаги заставляют этот шаблон запускать акцептование. Каждый шаг утверждает один человек из выбранной группы; человека выбирают при создании акцептования.",
+          "workflow_step_due": "Срок, дней после создания",
+          "workflow_step_group": "Утверждающая группа",
+          "workflow_step_name": "Название шага",
+          "workflow_step_remove": "Удалить шаг",
+          "workflow_title": "Процесс акцептования"
         },
         "heading": "Шаблоны рабочих элементов",
         "table": {

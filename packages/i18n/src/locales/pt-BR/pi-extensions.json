@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Não foi possível aplicar o modelo de item de trabalho.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Escolher uma pessoa",
+    "approvers_required": "Escolha um aprovador para cada etapa.",
+    "approvers_title": "Aprovadores",
     "dropdown_placeholder": "Modelo",
     "loading": "Carregando modelos…",
-    "none": "Nenhum modelo"
+    "none": "Nenhum modelo",
+    "workflow_unresolved": "Nenhum membro ativo do grupo \"{group}\" pertence a este projeto, então a etapa \"{step}\" não pode ser aprovada. O modelo não foi aplicado."
   },
   "work_item_types": {
     "acceptance_option": "Aceitação",
@@ -703,7 +708,15 @@
           "template_name_label": "Nome do modelo",
           "template_name_placeholder": "ex.: Relatório de bug",
           "template_note_label": "Descrição (para sua equipe)",
-          "template_note_placeholder": "Para que serve este modelo (opcional; não é a descrição do item de trabalho)."
+          "template_note_placeholder": "Para que serve este modelo (opcional; não é a descrição do item de trabalho).",
+          "workflow_add_step": "Adicionar etapa",
+          "workflow_enable": "Transformar este modelo em uma aceitação",
+          "workflow_hint": "As etapas fazem este modelo iniciar uma aceitação. Cada etapa é aprovada por uma pessoa do grupo escolhido; a pessoa é escolhida ao criar a aceitação.",
+          "workflow_step_due": "Prazo, dias após a criação",
+          "workflow_step_group": "Grupo aprovador",
+          "workflow_step_name": "Nome da etapa",
+          "workflow_step_remove": "Remover etapa",
+          "workflow_title": "Fluxo de aceitação"
         },
         "heading": "Modelos de item de trabalho",
         "table": {

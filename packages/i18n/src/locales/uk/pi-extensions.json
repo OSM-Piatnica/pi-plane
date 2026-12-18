@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Не вдалося застосувати шаблон робочої одиниці.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Виберіть особу",
+    "approvers_required": "Виберіть затверджувача для кожного кроку.",
+    "approvers_title": "Затверджувачі",
     "dropdown_placeholder": "Шаблон",
     "loading": "Завантаження шаблонів…",
-    "none": "Без шаблону"
+    "none": "Без шаблону",
+    "workflow_unresolved": "Жоден активний учасник групи «{group}» не входить до цього проєкту, тому крок «{step}» не можна затвердити. Шаблон не застосовано."
   },
   "work_item_types": {
     "acceptance_option": "Акцептація",
@@ -703,7 +708,15 @@
           "template_name_label": "Назва шаблону",
           "template_name_placeholder": "напр. Звіт про баг",
           "template_note_label": "Опис (для вашої команди)",
-          "template_note_placeholder": "Для чого призначений цей шаблон (необов'язково; це не опис робочої одиниці)."
+          "template_note_placeholder": "Для чого призначений цей шаблон (необов'язково; це не опис робочої одиниці).",
+          "workflow_add_step": "Додати крок",
+          "workflow_enable": "Зробити цей шаблон акцептацією",
+          "workflow_hint": "Кроки змушують цей шаблон запускати акцептацію. Кожен крок затверджує одна особа з вибраної групи; особу обирають під час створення акцептації.",
+          "workflow_step_due": "Термін, днів після створення",
+          "workflow_step_group": "Група, що затверджує",
+          "workflow_step_name": "Назва кроку",
+          "workflow_step_remove": "Видалити крок",
+          "workflow_title": "Процес акцептації"
         },
         "heading": "Шаблони робочих одиниць",
         "table": {

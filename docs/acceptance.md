@@ -162,6 +162,25 @@ Roadmap step C8a. The approver of a step, an owner of the acceptance or a projec
 
 `GET /steps/<step_id>/delegates/` lists who the caller may choose; `POST /steps/<step_id>/delegate/` takes `{"approver_id"}` and answers the acceptance. Errors: `delegate_not_allowed`, `no_department`, `other_department` (`403`), `step_decided` (`409`), `same_approver`, `invalid_approver`, `approver_required` (`400`).
 
+## Templates that start an acceptance
+
+A work item template can carry a `workflow` in its payload (`utils/approval/template_workflow.py`): steps with a name,
+the **group** that approves, and an optional due offset in days. Such a template makes an acceptance, so it has no
+`type_id`; applying it selects the approval type of the project (linking it first).
+
+A step has one approver and a group has many people, so the person is **chosen when the acceptance is created**:
+
+- applying the template lists, for each step, the people who may approve it in that project: members of the group
+  (and of the groups below it) who are active members of the project. When a step has nobody, the template is
+  refused and nothing is applied;
+- the create request carries the chosen people as `approval_workflow` (`key`, `name`, `approver_id`,
+  `approver_group_id`, `due_offset_days`, `unlock_mode`, `depends_on`, `restart_on_new_version`). The server checks
+  that each approver belongs to the group of the step and to the project, and replaces the default step with
+  these steps (`service.replace_workflow`);
+- a due offset counts calendar days from the day the acceptance is created.
+
+The editor of templates offers sequential steps only; the API also takes `custom` and `always` with `depends_on`.
+
 ## API
 
 All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_id>/approval/`. A work item that is not an acceptance answers `404` with `not_an_approval`.

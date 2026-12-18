@@ -60,6 +60,7 @@ const TEMPLATE_FORM_DEFAULTS: TWorkItemTemplateFormFields = {
   projectId: null,
   workItemName: "",
   workItemDescriptionPlain: "",
+  workflow: [],
   type_id: null,
   state_id: "",
   priority: "none",

@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Не ўдалося ўжыць шаблон працоўнага элемента.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Выберыце чалавека",
+    "approvers_required": "Выберыце зацвярджальніка для кожнага кроку.",
+    "approvers_title": "Зацвярджальнікі",
     "dropdown_placeholder": "Шаблон",
     "loading": "Загрузка шаблонаў…",
-    "none": "Без шаблона"
+    "none": "Без шаблона",
+    "workflow_unresolved": "Ніводзін актыўны ўдзельнік групы «{group}» не ўваходзіць у гэты праект, таму крок «{step}» нельга зацвердзіць. Шаблон не ўжыты."
   },
   "work_item_types": {
     "acceptance_option": "Акцэптаванне",
@@ -703,7 +708,15 @@
           "template_name_label": "Назва шаблона",
           "template_name_placeholder": "напр., Справаздача пра памылку",
           "template_note_label": "Апісанне (для вашай каманды)",
-          "template_note_placeholder": "Для чаго гэты шаблон (неабавязкова; гэта не апісанне працоўнага элемента)."
+          "template_note_placeholder": "Для чаго гэты шаблон (неабавязкова; гэта не апісанне працоўнага элемента).",
+          "workflow_add_step": "Дадаць крок",
+          "workflow_enable": "Зрабіць гэты шаблон акцэптаваннем",
+          "workflow_hint": "Крокі прымушаюць гэты шаблон запускаць акцэптаванне. Кожны крок зацвярджае адзін чалавек з абранай групы; чалавека выбіраюць пры стварэнні акцэптавання.",
+          "workflow_step_due": "Тэрмін, дзён пасля стварэння",
+          "workflow_step_group": "Група, якая зацвярджае",
+          "workflow_step_name": "Назва кроку",
+          "workflow_step_remove": "Выдаліць крок",
+          "workflow_title": "Працэс акцэптавання"
         },
         "heading": "Шаблоны працоўных элементаў",
         "table": {

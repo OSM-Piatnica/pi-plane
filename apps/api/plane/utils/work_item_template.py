@@ -22,6 +22,8 @@ PAYLOAD_KEYS_ALLOWED_GLOBAL = frozenset(
         "name",
         "description_html",
         "type_id",
+        # The steps of an acceptance: a template with one makes an acceptance (see utils/approval/template_workflow.py)
+        "workflow",
         "priority",
         "assignee_ids",
         "estimate_point",
@@ -71,6 +73,13 @@ def resolve_payload_for_project(*, workspace_id, project_id: uuid.UUID, raw: dic
         return {}
 
     resolved: dict = {}
+
+    if raw.get("workflow"):
+        from plane.utils.approval.template_workflow import resolve_template_workflow
+
+        resolved["workflow"] = resolve_template_workflow(
+            workspace_id=workspace_id, project_id=project_id, steps=raw["workflow"]
+        )
 
     if "name" in raw and raw["name"] is not None:
         resolved["name"] = str(raw["name"])[:500]
@@ -179,6 +188,13 @@ def validate_payload(*, workspace_id, project: Project | None, data: dict, stric
                 f"Field '{k}' is only allowed when the template is scoped to a project. "
                 "Omit it or set a project for this template."
             )
+
+    if data.get("workflow") is not None:
+        from plane.utils.approval.template_workflow import validate_template_workflow
+
+        if data.get("type_id"):
+            raise ValueError("A template with a workflow makes an acceptance and has no type of its own")
+        data = {**data, "workflow": validate_template_workflow(workspace_id=workspace_id, data=data["workflow"])}
 
     if "type_id" in data and data["type_id"] is not None:
         tid = _parse_uuid(data["type_id"])

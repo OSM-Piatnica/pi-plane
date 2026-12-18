@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Die Arbeitselement-Vorlage konnte nicht angewendet werden.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Person wählen",
+    "approvers_required": "Wählen Sie für jeden Schritt eine freigebende Person.",
+    "approvers_title": "Freigebende",
     "dropdown_placeholder": "Vorlage",
     "loading": "Vorlagen werden geladen…",
-    "none": "Keine Vorlage"
+    "none": "Keine Vorlage",
+    "workflow_unresolved": "Kein aktives Mitglied der Gruppe „{group}“ gehört zu diesem Projekt, daher kann der Schritt „{step}“ nicht freigegeben werden. Die Vorlage wurde nicht angewendet."
   },
   "work_item_types": {
     "acceptance_option": "Abnahme",
@@ -703,7 +708,15 @@
           "template_name_label": "Vorlagenname",
           "template_name_placeholder": "z.B. Fehlerbericht",
           "template_note_label": "Beschreibung (für Ihr Team)",
-          "template_note_placeholder": "Wofür diese Vorlage gedacht ist (optional; dies ist nicht die Beschreibung des Arbeitselements)."
+          "template_note_placeholder": "Wofür diese Vorlage gedacht ist (optional; dies ist nicht die Beschreibung des Arbeitselements).",
+          "workflow_add_step": "Schritt hinzufügen",
+          "workflow_enable": "Diese Vorlage zu einer Abnahme machen",
+          "workflow_hint": "Mit Schritten startet diese Vorlage eine Abnahme. Jeder Schritt wird von einer Person aus der gewählten Gruppe freigegeben; die Person wird beim Erstellen der Abnahme gewählt.",
+          "workflow_step_due": "Frist, Tage nach dem Erstellen",
+          "workflow_step_group": "Freigebende Gruppe",
+          "workflow_step_name": "Name des Schritts",
+          "workflow_step_remove": "Schritt entfernen",
+          "workflow_title": "Abnahme-Ablauf"
         },
         "heading": "Arbeitselement-Vorlagen",
         "table": {

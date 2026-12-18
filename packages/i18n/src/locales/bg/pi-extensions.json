@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Шаблонът за работен елемент не можа да бъде приложен.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Изберете човек",
+    "approvers_required": "Изберете одобряващ за всяка стъпка.",
+    "approvers_title": "Одобряващи",
     "dropdown_placeholder": "Шаблон",
     "loading": "Зареждане на шаблони…",
-    "none": "Без шаблон"
+    "none": "Без шаблон",
+    "workflow_unresolved": "Нито един активен член на групата „{group}“ не е в този проект, затова стъпката „{step}“ не може да бъде одобрена. Шаблонът не е приложен."
   },
   "work_item_types": {
     "acceptance_option": "Приемане",
@@ -703,7 +708,15 @@
           "template_name_label": "Име на шаблона",
           "template_name_placeholder": "напр. Съобщение за грешка",
           "template_note_label": "Описание (за екипа ви)",
-          "template_note_placeholder": "За какво служи този шаблон (по избор; това не е описанието на работния елемент)."
+          "template_note_placeholder": "За какво служи този шаблон (по избор; това не е описанието на работния елемент).",
+          "workflow_add_step": "Добавяне на стъпка",
+          "workflow_enable": "Направете този шаблон приемане",
+          "workflow_hint": "Стъпките карат този шаблон да започва приемане. Всяка стъпка се одобрява от един човек от избраната група; човекът се избира при създаването на приемането.",
+          "workflow_step_due": "Срок, дни след създаването",
+          "workflow_step_group": "Одобряваща група",
+          "workflow_step_name": "Име на стъпката",
+          "workflow_step_remove": "Премахване на стъпката",
+          "workflow_title": "Процес на приемане"
         },
         "heading": "Шаблони за работни елементи",
         "table": {
