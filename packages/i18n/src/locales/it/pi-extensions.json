@@ -696,7 +696,7 @@
           "default_work_item_name_placeholder": "es. [Bug] …",
           "modal_intro": "Assegna un nome al modello e aggiungi una breve nota per il team. Poi imposta i valori predefiniti dell'elemento di lavoro: lo stesso tipo di titolo, descrizione, assegnatari e priorità che usi quando crei un elemento di lavoro.",
           "name_required": "Il nome del modello è obbligatorio",
-          "project_required_for_scoped_fields": "Seleziona un progetto per impostare tipo, stato, etichette, ciclo e moduli.",
+          "project_required_for_scoped_fields": "Seleziona un progetto per impostare stato, etichette, ciclo e moduli.",
           "scope_hint": "Lascia vuoto il progetto per rendere questo modello disponibile in ogni progetto. I campi specifici del progetto (stato, etichette, ciclo, moduli) possono essere salvati solo quando è selezionato un progetto.",
           "scope_hint_short": "Opzionale. Se vuoto, il modello è disponibile in tutti i progetti. Se impostato, i suggerimenti per gli assegnatari sono limitati a quel progetto; altrimenti vengono usati i membri dello spazio di lavoro.",
           "scope_project": "Limita a un progetto (opzionale)",

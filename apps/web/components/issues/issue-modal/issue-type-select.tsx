@@ -61,7 +61,7 @@ type TIssueTypeOptionsProps = {
 };
 
 /** The types a person may pick, as a select; nothing when there are none. */
-function IssueTypeOptions(props: TIssueTypeOptionsProps) {
+export function IssueTypeOptions(props: TIssueTypeOptionsProps) {
   const { options, value, onChange, disabled, label, renderChevron } = props;
   if (options.length === 0) return null;
   const selectedOption = options.find((row) => row.issue_type_id === value) ?? null;

@@ -696,7 +696,7 @@
           "default_work_item_name_placeholder": "ví dụ: [Bug] …",
           "modal_intro": "Đặt tên cho mẫu và thêm một ghi chú ngắn cho nhóm. Sau đó thiết lập các giá trị mặc định cho mục công việc—cùng loại tiêu đề, mô tả, người phụ trách và độ ưu tiên bạn sử dụng khi tạo một mục công việc.",
           "name_required": "Tên mẫu là bắt buộc",
-          "project_required_for_scoped_fields": "Chọn một dự án để đặt loại, trạng thái, nhãn, chu kỳ và mô-đun.",
+          "project_required_for_scoped_fields": "Chọn một dự án để đặt trạng thái, nhãn, chu kỳ và mô-đun.",
           "scope_hint": "Để trống dự án để mẫu này khả dụng trong mọi dự án. Các trường riêng của dự án (trạng thái, nhãn, chu kỳ, mô-đun) chỉ có thể được lưu khi đã chọn một dự án.",
           "scope_hint_short": "Không bắt buộc. Nếu để trống, mẫu sẽ khả dụng trong tất cả dự án. Khi được thiết lập, gợi ý người phụ trách sẽ giới hạn trong dự án đó; nếu không, thành viên không gian làm việc sẽ được sử dụng.",
           "scope_project": "Giới hạn trong một dự án (không bắt buộc)",

@@ -696,7 +696,7 @@
           "default_work_item_name_placeholder": "例如 [Bug] …",
           "modal_intro": "为模板命名，并为团队添加简短说明。然后设置默认工作项值——与创建工作项时使用的标题、描述、负责人和优先级相同。",
           "name_required": "模板名称为必填项",
-          "project_required_for_scoped_fields": "选择项目后，才能设置类型、状态、标签、周期和模块。",
+          "project_required_for_scoped_fields": "选择项目后，才能设置状态、标签、周期和模块。",
           "scope_hint": "将项目留空可使此模板适用于所有项目。仅当选择了项目后，才能保存特定于项目的字段（状态、标签、周期、模块）。",
           "scope_hint_short": "可选。留空时，模板适用于所有项目。设置后，负责人建议将仅限于该项目；否则将使用工作区成员。",
           "scope_project": "限定为单个项目（可选）",
