@@ -7,6 +7,7 @@
 import { Outlet } from "react-router";
 import { AppRailAppGuard } from "@/components/app-rail/app-guard";
 import { AppRailAppSidebar } from "@/components/app-rail/app-sidebar";
+import { StickyActionBarHost } from "@/components/stickies/action-bar-host";
 import { ProjectsAppPowerKProvider } from "@/components/power-k/projects-app-provider";
 import { DuplicateCancelConfirmModal } from "@/components/workflow/duplicate-cancel-confirm-modal";
 import { ParentReopenConfirmModal } from "@/components/workflow/parent-reopen-confirm-modal";
@@ -28,6 +29,7 @@ export default function LiteLayout() {
             <Outlet />
           </main>
         </div>
+        <StickyActionBarHost />
       </div>
     </AppRailAppGuard>
   );

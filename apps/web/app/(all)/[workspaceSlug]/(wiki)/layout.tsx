@@ -11,6 +11,7 @@ import useSWR from "swr";
 import { AppRailAppGuard } from "@/components/app-rail/app-guard";
 import { AppRailAppSidebar } from "@/components/app-rail/app-sidebar";
 import { useWikiPages } from "@/components/wiki/hooks";
+import { StickyActionBarHost } from "@/components/stickies/action-bar-host";
 import { ProjectsAppPowerKProvider } from "@/components/power-k/projects-app-provider";
 
 /** Loads the workspace pages and the project pages once, for the sidebar and the pages of the app */
@@ -38,6 +39,7 @@ export default function WikiLayout() {
             <Outlet />
           </main>
         </div>
+        <StickyActionBarHost />
       </div>
     </AppRailAppGuard>
   );
