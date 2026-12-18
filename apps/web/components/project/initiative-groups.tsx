@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ContentWrapper } from "@plane/blocks/layout";
+import { ScrollArea } from "@makeplane/propel/components/scroll-area";
 import { useTranslation } from "@plane/i18n";
 import type { TProject } from "@plane/types";
 import { PROJECT_NO_INITIATIVE, groupProjectsByInitiative } from "@plane/utils";
@@ -60,21 +61,23 @@ export const ProjectInitiativeGroups = observer(function ProjectInitiativeGroups
   const groups = groupProjectsByInitiative(projects, getInitiativeOrder(tree));
 
   return (
-    <ContentWrapper>
-      <div className="flex flex-col gap-8">
-        {groups.map((group) => (
-          <section key={group.key} className="flex flex-col gap-3">
-            <GroupHeading initiativeId={group.key} count={group.projectIds.length} />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {group.projectIds.map((projectId) => {
-                const project = getProjectById(projectId);
-                if (!project) return null;
-                return <ProjectCard key={project.id} project={project} />;
-              })}
-            </div>
-          </section>
-        ))}
-      </div>
-    </ContentWrapper>
+    <ScrollArea orientation="vertical" visibility="always">
+      <ContentWrapper className="h-auto overflow-visible">
+        <div className="flex flex-col gap-8">
+          {groups.map((group) => (
+            <section key={group.key} className="flex flex-col gap-3">
+              <GroupHeading initiativeId={group.key} count={group.projectIds.length} />
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {group.projectIds.map((projectId) => {
+                  const project = getProjectById(projectId);
+                  if (!project) return null;
+                  return <ProjectCard key={project.id} project={project} />;
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      </ContentWrapper>
+    </ScrollArea>
   );
 });
