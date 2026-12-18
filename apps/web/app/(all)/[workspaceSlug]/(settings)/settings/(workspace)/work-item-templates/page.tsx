@@ -145,7 +145,8 @@ function WorkItemTemplatesPage({ params }: Route.ComponentProps) {
       setValue("cycle_id", null, { shouldDirty: true });
       setValue("module_ids", null, { shouldDirty: true });
       setValue("estimate_point", null, { shouldDirty: true });
-      setValue("type_id", null, { shouldDirty: true });
+      // Types belong to the workspace: a template for every project keeps its type, which each project resolves
+      if (projectId) setValue("type_id", null, { shouldDirty: true });
     }
     lastProjectInModal.current = projectId;
   }, [modalOpen, projectId, setValue]);

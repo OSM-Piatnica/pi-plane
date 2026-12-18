@@ -524,7 +524,7 @@
           "default_work_item_name_placeholder": "mis. [Bug] …",
           "modal_intro": "Beri nama template dan tambahkan catatan singkat untuk tim. Kemudian atur nilai default item kerja—jenis judul, deskripsi, penugas, dan prioritas yang sama seperti saat Anda membuat item kerja.",
           "name_required": "Nama template diperlukan",
-          "project_required_for_scoped_fields": "Pilih proyek untuk mengatur tipe, status, label, siklus, dan modul.",
+          "project_required_for_scoped_fields": "Pilih proyek untuk mengatur status, label, siklus, dan modul.",
           "scope_hint": "Biarkan proyek kosong agar template ini tersedia di semua proyek. Bidang khusus proyek (status, label, siklus, modul) hanya dapat disimpan ketika proyek dipilih.",
           "scope_hint_short": "Opsional. Jika kosong, template tersedia di semua proyek. Jika diatur, saran penugas dibatasi pada proyek tersebut; jika tidak, anggota ruang kerja akan digunakan.",
           "scope_project": "Batasi ke satu proyek (opsional)",

@@ -28,6 +28,7 @@ import { useStartOfTheWeek } from "@/hooks/use-start-of-the-week";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { IssueTypeSelect } from "@/components/issues/issue-modal";
 import type { TWorkItemTemplateFormFields } from "./work-item-template-form.types";
+import { WorkspaceTypeSelect } from "./workspace-type-select";
 
 export type { TWorkItemTemplateFormFields } from "./work-item-template-form.types";
 
@@ -75,11 +76,13 @@ export const WorkItemTemplateDefaultValueFields = observer(function WorkItemTemp
         </p>
       ) : null}
 
-      {projectId ? (
-        <div className="h-7 max-w-xs">
+      <div className="h-7 max-w-xs">
+        {projectId ? (
           <IssueTypeSelect control={issueControl} projectId={projectId} handleFormChange={() => {}} renderChevron />
-        </div>
-      ) : null}
+        ) : (
+          <WorkspaceTypeSelect control={issueControl} workspaceSlug={workspaceSlug} />
+        )}
+      </div>
 
       <div>
         <label className="text-12 text-tertiary" htmlFor="work-item-payload-name">

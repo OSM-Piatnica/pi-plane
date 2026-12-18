@@ -524,7 +524,7 @@
           "default_work_item_name_placeholder": "např. [Chyba] …",
           "modal_intro": "Pojmenujte šablonu a přidejte krátkou poznámku pro tým. Poté nastavte výchozí hodnoty pracovní položky — stejný druh názvu, popisu, přiřazení a priority, jaký používáte při vytváření pracovní položky.",
           "name_required": "Název šablony je povinný",
-          "project_required_for_scoped_fields": "Vyberte projekt, abyste mohli nastavit typ, stav, štítky, cyklus a moduly.",
+          "project_required_for_scoped_fields": "Vyberte projekt, abyste mohli nastavit stav, štítky, cyklus a moduly.",
           "scope_hint": "Ponechte pole projekt prázdné, aby byla šablona dostupná ve všech projektech. Pole specifická pro projekt (stav, štítky, cyklus, moduly) lze uložit pouze tehdy, je-li vybrán projekt.",
           "scope_hint_short": "Volitelné. Pokud je pole prázdné, je šablona dostupná ve všech projektech. Je-li nastaveno, návrhy přiřazených osob se omezí na daný projekt; jinak se použijí členové pracovního prostoru.",
           "scope_project": "Omezit na jeden projekt (volitelné)",

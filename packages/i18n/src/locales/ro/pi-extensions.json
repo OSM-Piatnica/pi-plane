@@ -524,7 +524,7 @@
           "default_work_item_name_placeholder": "de ex. [Eroare] …",
           "modal_intro": "Denumește șablonul și adaugă o notă scurtă pentru echipă. Apoi setează valorile implicite ale activității — același gen de titlu, descriere, responsabili și prioritate pe care le folosești la crearea unei activități.",
           "name_required": "Numele șablonului este obligatoriu",
-          "project_required_for_scoped_fields": "Selectează un proiect pentru a seta tipul, starea, etichetele, ciclul și modulele.",
+          "project_required_for_scoped_fields": "Selectează un proiect pentru a seta starea, etichetele, ciclul și modulele.",
           "scope_hint": "Lasă proiectul necompletat pentru a face acest șablon disponibil în toate proiectele. Câmpurile specifice proiectului (stare, etichete, ciclu, module) pot fi salvate doar când este selectat un proiect.",
           "scope_hint_short": "Opțional. Dacă este necompletat, șablonul este disponibil în toate proiectele. Când este setat, sugestiile de responsabili sunt limitate la acel proiect; altfel, sunt folosiți membrii spațiului de lucru.",
           "scope_project": "Limitează la un proiect (opțional)",

@@ -524,7 +524,7 @@
           "default_work_item_name_placeholder": "p. ej. [Error] …",
           "modal_intro": "Nombra la plantilla y añade una breve nota para el equipo. Luego establece los valores predeterminados del elemento de trabajo: el mismo tipo de título, descripción, asignados y prioridad que usas al crear un elemento de trabajo.",
           "name_required": "El nombre de la plantilla es obligatorio",
-          "project_required_for_scoped_fields": "Selecciona un proyecto para definir el tipo, el estado, las etiquetas, el ciclo y los módulos.",
+          "project_required_for_scoped_fields": "Selecciona un proyecto para definir el estado, las etiquetas, el ciclo y los módulos.",
           "scope_hint": "Deja el proyecto vacío para que esta plantilla esté disponible en todos los proyectos. Los campos específicos del proyecto (estado, etiquetas, ciclo, módulos) solo se pueden guardar cuando hay un proyecto seleccionado.",
           "scope_hint_short": "Opcional. Si está vacío, la plantilla está disponible en todos los proyectos. Cuando se define, las sugerencias de asignados se limitan a ese proyecto; de lo contrario, se usan los miembros del espacio de trabajo.",
           "scope_project": "Limitar a un proyecto (opcional)",
