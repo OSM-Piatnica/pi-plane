@@ -22,6 +22,8 @@ import { setToast } from "@plane/blocks/toast";
 import { copyTextToClipboard } from "@plane/utils";
 // components
 import { ConfirmWorkspaceMemberRemove } from "@/components/workspace/confirm-workspace-member-remove";
+// helpers
+import { getInviteErrorMessage } from "@/helpers/invite-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -160,11 +162,10 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
                 updateMemberInvitation(workspaceSlug.toString(), invitationDetails.id, {
                   role: value,
                 }).catch((err: unknown) => {
-                  const error = err as { error?: string };
                   setToast({
                     type: "error",
                     title: t("toast.error"),
-                    message: error?.error || "An error occurred while updating member role. Please try again.",
+                    message: getInviteErrorMessage(err, t) || t("something_went_wrong_please_try_again"),
                   });
                 });
               }}

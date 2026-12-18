@@ -45,6 +45,11 @@
         "pending_invites": "Openstaande uitnodigingen",
         "invitations_sent_successfully": "Uitnodigingen succesvol verzonden",
         "invite_already_members": "Al lid van deze werkruimte: {members}",
+        "invite_error_emails_required": "Voer minstens één e-mailadres in",
+        "invite_error_invalid_payload": "De uitnodiging kon niet worden verwerkt. Controleer de e-mailadressen en rollen en probeer het opnieuw.",
+        "invite_error_role_too_high": "Je kunt geen hogere rol toewijzen dan je eigen rol",
+        "invite_error_invalid_email": "{email} is geen geldig e-mailadres",
+        "invite_error_only_role_updatable": "Alleen de rol van een uitnodiging kan worden gewijzigd",
         "leave_confirmation": "Weet je zeker dat je de werkruimte wilt verlaten? Je hebt dan geen toegang meer tot deze werkruimte. Deze actie kan niet ongedaan worden gemaakt.",
         "details": {
           "full_name": "Volledige naam",

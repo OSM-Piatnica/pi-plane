@@ -45,6 +45,11 @@
         "pending_invites": "待处理邀请",
         "invitations_sent_successfully": "邀请发送成功",
         "invite_already_members": "已是此工作区的成员：{members}",
+        "invite_error_emails_required": "请至少输入一个电子邮件地址",
+        "invite_error_invalid_payload": "无法处理邀请。请检查电子邮件和角色后重试。",
+        "invite_error_role_too_high": "您无法分配高于自己的角色",
+        "invite_error_invalid_email": "{email} 不是有效的电子邮件地址",
+        "invite_error_only_role_updatable": "只能更改邀请的角色",
         "leave_confirmation": "您确定要离开工作区吗？您将无法再访问此工作区。此操作无法撤消。",
         "details": {
           "full_name": "全名",

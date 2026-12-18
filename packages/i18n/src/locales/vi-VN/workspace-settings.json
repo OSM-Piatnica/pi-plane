@@ -45,6 +45,11 @@
         "pending_invites": "Lời mời đang chờ xử lý",
         "invitations_sent_successfully": "Đã gửi lời mời thành công",
         "invite_already_members": "Đã là thành viên của không gian làm việc này: {members}",
+        "invite_error_emails_required": "Vui lòng nhập ít nhất một địa chỉ email",
+        "invite_error_invalid_payload": "Không thể xử lý lời mời. Hãy kiểm tra email và vai trò rồi thử lại.",
+        "invite_error_role_too_high": "Bạn không thể gán vai trò cao hơn vai trò của mình",
+        "invite_error_invalid_email": "{email} không phải là địa chỉ email hợp lệ",
+        "invite_error_only_role_updatable": "Chỉ có thể thay đổi vai trò của lời mời",
         "leave_confirmation": "Bạn có chắc chắn muốn rời khỏi không gian làm việc này không? Bạn sẽ không thể truy cập không gian làm việc này nữa. Hành động này không thể hoàn tác.",
         "details": {
           "full_name": "Tên đầy đủ",

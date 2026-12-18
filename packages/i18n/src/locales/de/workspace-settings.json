@@ -45,6 +45,11 @@
         "pending_invites": "Ausstehende Einladungen",
         "invitations_sent_successfully": "Einladungen erfolgreich versendet",
         "invite_already_members": "Bereits Mitglied dieses Arbeitsbereichs: {members}",
+        "invite_error_emails_required": "Geben Sie mindestens eine E-Mail-Adresse ein",
+        "invite_error_invalid_payload": "Die Einladung konnte nicht verarbeitet werden. Prüfen Sie E-Mail-Adressen und Rollen und versuchen Sie es erneut.",
+        "invite_error_role_too_high": "Sie können keine höhere Rolle als Ihre eigene vergeben",
+        "invite_error_invalid_email": "{email} ist keine gültige E-Mail-Adresse",
+        "invite_error_only_role_updatable": "Nur die Rolle einer Einladung kann geändert werden",
         "leave_confirmation": "Möchten Sie diesen Arbeitsbereich wirklich verlassen? Sie verlieren den Zugriff. Diese Aktion ist nicht umkehrbar.",
         "details": {
           "full_name": "Vollständiger Name",

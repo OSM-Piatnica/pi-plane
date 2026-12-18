@@ -45,6 +45,11 @@
         "pending_invites": "보류 중인 초대",
         "invitations_sent_successfully": "초대가 성공적으로 전송되었습니다",
         "invite_already_members": "이미 이 작업 공간의 멤버입니다: {members}",
+        "invite_error_emails_required": "이메일 주소를 하나 이상 입력하세요",
+        "invite_error_invalid_payload": "초대를 처리할 수 없습니다. 이메일과 역할을 확인한 후 다시 시도하세요.",
+        "invite_error_role_too_high": "본인보다 높은 역할은 지정할 수 없습니다",
+        "invite_error_invalid_email": "{email}은(는) 올바른 이메일 주소가 아닙니다",
+        "invite_error_only_role_updatable": "초대의 역할만 변경할 수 있습니다",
         "leave_confirmation": "작업 공간을 떠나시겠습니까? 더 이상 이 작업 공간에 접근할 수 없습니다. 이 작업은 되돌릴 수 없습니다.",
         "details": {
           "full_name": "전체 이름",
