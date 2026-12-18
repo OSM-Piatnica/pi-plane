@@ -128,8 +128,8 @@
         "assign_failed": "Projekt utworzono, ale nie udało się przypisać typów elementów roboczych.",
         "assign_hint": "Wybierz typy z workspace, które mają być dostępne w tym projekcie.",
         "assign_label": "Przypisz typy elementów roboczych",
-        "description": "Używaj niestandardowych typów z własnymi właściwościami na elementach roboczych.",
-        "label": "Typy elementów roboczych",
+        "description": "Używaj dodatkowych typów z własnymi właściwościami na elementach pracy.",
+        "label": "Dodatkowe typy elementów pracy",
         "no_types_hint": "Brak aktywnych typów w workspace. Najpierw utwórz je w ustawieniach workspace → Typy elementów roboczych."
       }
     }
@@ -397,7 +397,7 @@
             },
             "work_item_types": {
               "description": "Różne rodzaje pracy z właściwościami niestandardowymi.",
-              "label": "Typy elementów roboczych"
+              "label": "Dodatkowe typy elementów pracy"
             }
           },
           "group_missing": "Grupa już nie istnieje",
@@ -427,7 +427,7 @@
             "backlog": "Backlog",
             "cancelled": "Anulowane",
             "completed": "Ukończone",
-            "started": "W toku",
+            "started": "W trakcie",
             "unstarted": "Nierozpoczęte"
           },
           "state_name_placeholder": "Nazwa stanu",
@@ -444,7 +444,7 @@
               "title": "Dodatkowe typy"
             },
             "default_badge": "Domyślny",
-            "disabled_hint": "Włącz typy elementów roboczych w sekcji Funkcje powyżej, aby je skonfigurować.",
+            "disabled_hint": "Włącz dodatkowe typy elementów pracy w sekcji Funkcje powyżej, aby je skonfigurować.",
             "epic": {
               "description": "Duży zakres pracy, który można podzielić na zadania.",
               "disabled": "Epiki są wyłączone w tym szablonie.",

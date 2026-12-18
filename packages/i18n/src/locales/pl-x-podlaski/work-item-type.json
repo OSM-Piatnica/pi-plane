@@ -247,8 +247,8 @@
             "import_from_workspace": "Importuj z przestrzeni roboczej"
           },
           "banner": {
-            "with_access": "Włącz typy elementów pracy, aby importować typy z poziomu przestrzeni roboczej",
-            "without_access": "Typy elementów pracy są wyłączone. Skontaktuj się z administratorem przestrzeni roboczej, aby je włączyć w ustawieniach przestrzeni roboczej."
+            "with_access": "Włącz dodatkowe typy elementów pracy, aby importować typy z poziomu przestrzeni roboczej",
+            "without_access": "Dodatkowe typy elementów pracy są wyłączone. Skontaktuj się z administratorem przestrzeni roboczej, aby je włączyć w ustawieniach przestrzeni roboczej."
           }
         }
       },
@@ -360,13 +360,13 @@
     },
     "empty_state": {
       "enable": {
-        "title": "Włącz Typy Elementów Pracy",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Włącz dodatkowe typy elementów pracy",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Włącz"
         },
         "confirmation": {
-          "title": "Po włączeniu Typów Elementów Pracy nie można ich wyłączyć.",
+          "title": "Po włączeniu dodatkowych typów elementów pracy nie można ich wyłączyć.",
           "description": "Element pracy Pi-Plane stanie się domyślnym typem elementu pracy dla tego projektu i pojawi się ze swoją ikoną i tłem w tym projekcie.",
           "button": {
             "default": "Włącz",
@@ -375,15 +375,15 @@
         }
       },
       "get_pro": {
-        "title": "Zdobądź Pro, aby włączyć Typy elementów pracy.",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Zdobądź Pro, aby włączyć dodatkowe typy elementów pracy.",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Zdobądź Pro"
         }
       },
       "upgrade": {
-        "title": "Aktualizuj, aby włączyć Typy elementów pracy.",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Aktualizuj, aby włączyć dodatkowe typy elementów pracy.",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Aktualizuj"
         }
