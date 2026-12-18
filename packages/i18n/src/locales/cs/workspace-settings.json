@@ -44,6 +44,7 @@
         "add_member": "Přidat člena",
         "pending_invites": "Čekající pozvánky",
         "invitations_sent_successfully": "Pozvánky úspěšně odeslány",
+        "invite_already_members": "Již jsou členy tohoto prostoru: {members}",
         "leave_confirmation": "Opravdu chcete opustit prostor? Ztratíte přístup. Akce je nevratná.",
         "details": {
           "full_name": "Celé jméno",

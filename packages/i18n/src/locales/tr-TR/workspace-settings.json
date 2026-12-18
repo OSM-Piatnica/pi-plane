@@ -44,6 +44,7 @@
         "add_member": "Üye ekle",
         "pending_invites": "Bekleyen davetler",
         "invitations_sent_successfully": "Davetler başarıyla gönderildi",
+        "invite_already_members": "Zaten bu çalışma alanının üyesi: {members}",
         "leave_confirmation": "Çalışma alanından ayrılmak istediğinizden emin misiniz? Artık bu çalışma alanına erişiminiz olmayacak. Bu işlem geri alınamaz.",
         "details": {
           "full_name": "Tam ad",

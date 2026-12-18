@@ -44,6 +44,7 @@
         "add_member": "Tambah anggota",
         "pending_invites": "Undangan yang tertunda",
         "invitations_sent_successfully": "Undangan berhasil dikirim",
+        "invite_already_members": "Sudah menjadi anggota ruang kerja ini: {members}",
         "leave_confirmation": "Apakah Anda yakin ingin meninggalkan ruang kerja? Anda tidak akan lagi memiliki akses ke ruang kerja ini. Tindakan ini tidak dapat dibatalkan.",
         "details": {
           "full_name": "Nama lengkap",

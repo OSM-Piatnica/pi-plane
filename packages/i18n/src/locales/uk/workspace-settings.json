@@ -44,6 +44,7 @@
         "add_member": "Додати учасника",
         "pending_invites": "Очікувані запрошення",
         "invitations_sent_successfully": "Запрошення успішно надіслано",
+        "invite_already_members": "Уже є учасниками цього простору: {members}",
         "leave_confirmation": "Справді вийти з цього простору? Ви втратите доступ. Дія незворотна.",
         "details": {
           "full_name": "Повне ім'я",
