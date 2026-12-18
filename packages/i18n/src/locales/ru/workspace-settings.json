@@ -45,6 +45,11 @@
         "pending_invites": "Ожидающие приглашения",
         "invitations_sent_successfully": "Приглашения отправлены",
         "invite_already_members": "Уже состоят в этом пространстве: {members}",
+        "invite_error_emails_required": "Укажите хотя бы один адрес электронной почты",
+        "invite_error_invalid_payload": "Не удалось обработать приглашение. Проверьте адреса и роли и повторите попытку.",
+        "invite_error_role_too_high": "Нельзя назначить роль выше вашей",
+        "invite_error_invalid_email": "{email} — недопустимый адрес электронной почты",
+        "invite_error_only_role_updatable": "Можно изменить только роль в приглашении",
         "leave_confirmation": "Подтвердите выход из пространства. Доступ будет утрачен. Это действие нельзя отменить.",
         "details": {
           "full_name": "Полное имя",

@@ -45,6 +45,11 @@
         "pending_invites": "მომლოდინე მოწვევები",
         "invitations_sent_successfully": "მოწვევები წარმატებით გაიგზავნა",
         "invite_already_members": "უკვე არიან ამ სამუშაო სივრცის წევრები: {members}",
+        "invite_error_emails_required": "შეიყვანეთ მინიმუმ ერთი ელფოსტის მისამართი",
+        "invite_error_invalid_payload": "მოწვევის დამუშავება ვერ მოხერხდა. შეამოწმეთ ელფოსტები და როლები და სცადეთ ხელახლა.",
+        "invite_error_role_too_high": "თქვენ ვერ მიანიჭებთ თქვენზე მაღალ როლს",
+        "invite_error_invalid_email": "{email} არ არის ელფოსტის სწორი მისამართი",
+        "invite_error_only_role_updatable": "შესაძლებელია მხოლოდ მოწვევის როლის შეცვლა",
         "leave_confirmation": "დარწმუნებული ხართ, რომ გსურთ სამუშაო სივრცის დატოვება? თქვენ აღარ გექნებათ წვდომა ამ სამუშაო სივრცეზე. ეს მოქმედება ვერ გაუქმდება.",
         "details": {
           "full_name": "სრული სახელი",

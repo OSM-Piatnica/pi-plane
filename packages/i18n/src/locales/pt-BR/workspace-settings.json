@@ -45,6 +45,11 @@
         "pending_invites": "Convites pendentes",
         "invitations_sent_successfully": "Convites enviados com sucesso",
         "invite_already_members": "Já são membros deste espaço de trabalho: {members}",
+        "invite_error_emails_required": "Informe pelo menos um endereço de e-mail",
+        "invite_error_invalid_payload": "Não foi possível processar o convite. Verifique os e-mails e as funções e tente novamente.",
+        "invite_error_role_too_high": "Você não pode atribuir uma função superior à sua",
+        "invite_error_invalid_email": "{email} não é um endereço de e-mail válido",
+        "invite_error_only_role_updatable": "Somente a função de um convite pode ser alterada",
         "leave_confirmation": "Tem certeza de que deseja sair do espaço de trabalho? Você não terá mais acesso a este espaço de trabalho. Esta ação não pode ser desfeita.",
         "details": {
           "full_name": "Nome completo",

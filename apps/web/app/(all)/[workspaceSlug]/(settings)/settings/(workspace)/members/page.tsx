@@ -22,6 +22,7 @@ import { PageHead } from "@/components/core/page-title";
 import { MemberListFiltersDropdown } from "@/components/project/dropdowns/filters/member-list";
 import { WorkspaceMembersList } from "@/components/workspace/settings/members-list";
 // hooks
+import { getInviteErrorMessage } from "@/helpers/invite-error.helper";
 import { useMember } from "@/hooks/store/use-member";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -64,13 +65,7 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
         message: t("workspace_settings.settings.members.invitations_sent_successfully"),
       });
     } catch (error: unknown) {
-      // the service rejects with the API response body (a plain object), not an Error instance
-      const err = (error ?? {}) as { error?: string; workspace_users?: { member?: { display_name?: string } }[] };
-      const existingMembers = (err.workspace_users ?? []).map((user) => user.member?.display_name).filter(Boolean);
-      const message =
-        existingMembers.length > 0
-          ? t("workspace_settings.settings.members.invite_already_members", { members: existingMembers.join(", ") })
-          : err.error;
+      const message = getInviteErrorMessage(error, t);
       setToast({
         type: "error",
         title: t("toast.error"),

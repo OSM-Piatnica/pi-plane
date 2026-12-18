@@ -45,6 +45,11 @@
         "pending_invites": "Pending invites",
         "invitations_sent_successfully": "Invitations sent successfully",
         "invite_already_members": "Already a member of this workspace: {members}",
+        "invite_error_emails_required": "Enter at least one email address",
+        "invite_error_invalid_payload": "The invitation could not be processed. Check the emails and roles and try again.",
+        "invite_error_role_too_high": "You cannot assign a role higher than your own",
+        "invite_error_invalid_email": "{email} is not a valid email address",
+        "invite_error_only_role_updatable": "Only the role of an invitation can be changed",
         "leave_confirmation": "Are you sure you want to leave the workspace? You will no longer have access to this workspace. This action cannot be undone.",
         "details": {
           "full_name": "Full name",

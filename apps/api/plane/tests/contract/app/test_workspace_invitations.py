@@ -29,6 +29,7 @@ class TestWorkspaceInvitationsExistingMember:
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert "already member" in response.data["error"]
+        assert response.data["error_code"] == "ALREADY_MEMBERS"
         assert WorkspaceMemberInvite.objects.count() == 0
         mock_send.assert_not_called()
 

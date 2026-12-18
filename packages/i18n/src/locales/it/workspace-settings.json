@@ -45,6 +45,11 @@
         "pending_invites": "Inviti in sospeso",
         "invitations_sent_successfully": "Inviti inviati con successo",
         "invite_already_members": "Già membri di questo spazio di lavoro: {members}",
+        "invite_error_emails_required": "Inserisci almeno un indirizzo email",
+        "invite_error_invalid_payload": "Impossibile elaborare l’invito. Controlla le email e i ruoli e riprova.",
+        "invite_error_role_too_high": "Non puoi assegnare un ruolo superiore al tuo",
+        "invite_error_invalid_email": "{email} non è un indirizzo email valido",
+        "invite_error_only_role_updatable": "Solo il ruolo di un invito può essere modificato",
         "leave_confirmation": "Sei sicuro di voler lasciare lo spazio di lavoro? Non avrai più accesso a questo spazio. Questa azione non può essere annullata.",
         "details": {
           "full_name": "Nome completo",
