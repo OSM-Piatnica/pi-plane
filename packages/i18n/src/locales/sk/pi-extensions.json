@@ -1673,7 +1673,10 @@
       "filtered_description": "Zmeňte alebo vymažte filtre, aby ste videli viac."
     },
     "export": {
-      "button": "Exportovať CSV",
+      "button": "Exportovať akceptácie",
+      "more_formats": "Ďalšie formáty exportu",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Export je neúplný",
       "capped": "Súbor obsahuje iba prvých {limit} akceptácií.",
       "failed": "Export zlyhal. Skúste to znova."

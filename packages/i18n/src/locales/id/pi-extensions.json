@@ -1673,7 +1673,10 @@
       "filtered_description": "Ubah atau hapus filter untuk melihat lebih banyak."
     },
     "export": {
-      "button": "Ekspor CSV",
+      "button": "Ekspor akseptasi",
+      "more_formats": "Format ekspor lainnya",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Ekspor tidak lengkap",
       "capped": "Berkas hanya berisi {limit} akseptasi pertama.",
       "failed": "Ekspor gagal. Coba lagi."

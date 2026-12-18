@@ -149,12 +149,18 @@ export type TApprovalCsvLabels = {
   person: (id: string) => string;
 };
 
+/** A cell of the export table: text, or a number (the version) */
+export type TApprovalExportCell = string | number;
+
+/** Index of the due date column in the rows of {@link buildApprovalsRows}, an ISO day (`2027-06-09`) or empty */
+export const APPROVAL_EXPORT_DUE_DATE_COLUMN = 5;
+
 /**
- * The list as a CSV file: `;` as the separator and a byte order mark, as Excel in Polish expects, `\r\n` between the
- * rows. The columns: key, name, stage, version, steps approved, due date, owners, who can approve now.
+ * The rows of the export, the same for the CSV and the Excel file: key, name, stage, version, steps approved, due
+ * date, owners, who can approve now.
  */
-export const buildApprovalsCsv = (items: TApprovalListItem[], labels: TApprovalCsvLabels): string => {
-  const rows = items.map((item) => [
+export const buildApprovalsRows = (items: TApprovalListItem[], labels: TApprovalCsvLabels): TApprovalExportCell[][] =>
+  items.map((item) => [
     getApprovalItemKey(item),
     item.name,
     labels.stage(item.status),
@@ -167,5 +173,10 @@ export const buildApprovalsCsv = (items: TApprovalListItem[], labels: TApprovalC
       .map((step) => labels.person(step.approver_id as string))
       .join(", "),
   ]);
-  return `﻿${[labels.headers, ...rows].map((row) => row.map(toCsvCell).join(";")).join("\r\n")}`;
-};
+
+/**
+ * The list as a CSV file: `;` as the separator and a byte order mark, as Excel in Polish expects, `\r\n` between the
+ * rows.
+ */
+export const buildApprovalsCsv = (items: TApprovalListItem[], labels: TApprovalCsvLabels): string =>
+  `\uFEFF${[labels.headers, ...buildApprovalsRows(items, labels)].map((row) => row.map(toCsvCell).join(";")).join("\r\n")}`;

@@ -1673,7 +1673,10 @@
       "filtered_description": "Daha fazlasını görmek için filtreleri değiştirin veya temizleyin."
     },
     "export": {
-      "button": "CSV olarak dışa aktar",
+      "button": "Kabulleri dışa aktar",
+      "more_formats": "Diğer dışa aktarma biçimleri",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Dışa aktarma eksik",
       "capped": "Dosya yalnızca ilk {limit} kabulü içerir.",
       "failed": "Dışa aktarma başarısız oldu. Tekrar deneyin."

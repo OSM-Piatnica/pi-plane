@@ -9,9 +9,10 @@ import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
-import type { TApprovalListSection } from "@plane/types";
-import { buildApprovalsCsv } from "@plane/utils";
-import { downloadTextFile, getApprovalsCsvFileName, parseApprovalSection } from "@/helpers/approvals";
+import type { TApprovalListSection, TApprovalStatus } from "@plane/types";
+import { APPROVAL_EXPORT_DUE_DATE_COLUMN, buildApprovalsCsv, buildApprovalsRows } from "@plane/utils";
+import type { TApprovalsExportFormat } from "@/helpers/approvals";
+import { downloadBlobFile, getApprovalsExportFileName, parseApprovalSection } from "@/helpers/approvals";
 import { useApprovalList } from "@/hooks/store/use-approval-list";
 import { useMember } from "@/hooks/store/use-member";
 import { APPROVAL_CSV_LIMIT } from "@/store/approval-list.store";
@@ -42,16 +43,28 @@ export const useApprovalsHome = (workspaceSlug: string) => {
     { revalidateOnFocus: true, keepPreviousData: true }
   );
 
-  const exportCsv = async () => {
+  /** Saves what matches the section, the search and the filters as an Excel (default) or a CSV file */
+  const exportApprovals = async (format: TApprovalsExportFormat = "xlsx") => {
     setIsExporting(true);
     try {
       const items = await store.fetchAllForExport(workspaceSlug);
-      const text = buildApprovalsCsv(items, {
+      const labels = {
         headers: CSV_COLUMNS.map((column) => t(`approvals_app.csv.${column}`)),
-        stage: (stage) => t(`approvals_app.stages.${stage}`),
-        person: (id) => getUserDetails(id)?.display_name ?? id,
-      });
-      downloadTextFile(text, getApprovalsCsvFileName(store.today));
+        stage: (stage: TApprovalStatus) => t(`approvals_app.stages.${stage}`),
+        person: (id: string) => getUserDetails(id)?.display_name ?? id,
+      };
+      const fileName = getApprovalsExportFileName(store.today, format);
+      if (format === "csv") {
+        downloadBlobFile(buildApprovalsCsv(items, labels), fileName, "text/csv;charset=utf-8");
+      } else {
+        // the writer of the Excel file loads when the first export is asked for, not with the page
+        const { buildXlsx, XLSX_MIME_TYPE } = await import("@/helpers/approvals-xlsx");
+        const content = buildXlsx(labels.headers, buildApprovalsRows(items, labels), {
+          sheetName: t(`approvals_app.sections.${section}`),
+          dateColumn: APPROVAL_EXPORT_DUE_DATE_COLUMN,
+        });
+        downloadBlobFile(content, fileName, XLSX_MIME_TYPE);
+      }
       if (items.length >= APPROVAL_CSV_LIMIT)
         setToast({
           type: "info",
@@ -65,5 +78,5 @@ export const useApprovalsHome = (workspaceSlug: string) => {
     }
   };
 
-  return { section, isRefreshing: isValidating, refresh: () => void mutate(), exportCsv, isExporting };
+  return { section, isRefreshing: isValidating, refresh: () => void mutate(), exportApprovals, isExporting };
 };

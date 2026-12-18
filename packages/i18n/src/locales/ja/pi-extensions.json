@@ -1673,7 +1673,10 @@
       "filtered_description": "フィルターを変更またはクリアして、さらに表示します。"
     },
     "export": {
-      "button": "CSVをエクスポート",
+      "button": "承認をエクスポート",
+      "more_formats": "その他のエクスポート形式",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "エクスポートが不完全です",
       "capped": "ファイルには最初の{limit}件の承認のみが含まれています。",
       "failed": "エクスポートに失敗しました。もう一度お試しください。"

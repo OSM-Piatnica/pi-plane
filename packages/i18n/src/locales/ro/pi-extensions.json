@@ -1673,7 +1673,10 @@
       "filtered_description": "Modifică sau șterge filtrele pentru a vedea mai multe."
     },
     "export": {
-      "button": "Exportă CSV",
+      "button": "Exportă acceptările",
+      "more_formats": "Alte formate de export",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
       "title": "Export incomplet",
       "capped": "Fișierul conține doar primele {limit} acceptări.",
       "failed": "Exportul a eșuat. Încearcă din nou."
