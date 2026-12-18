@@ -156,6 +156,7 @@
       "description": "Reguły i typy relacji. Możesz je później zmienić w ustawieniach przepływów pracy projektu.",
       "title": "Opcje zaawansowane"
     },
+    "created": "Projekt {name} został utworzony.",
     "features": {
       "cycles": {
         "description": "Grupuj pracę w powtarzalnych okresach czasu.",

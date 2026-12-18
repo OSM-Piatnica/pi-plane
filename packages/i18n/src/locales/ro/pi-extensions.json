@@ -150,6 +150,7 @@
       "description": "Reguli și tipuri de relații. Le poți schimba mai târziu în setările fluxurilor de lucru ale proiectului.",
       "title": "Opțiuni avansate"
     },
+    "created": "Proiectul {name} a fost creat.",
     "features": {
       "cycles": {
         "description": "Planifică activitatea în perioade recurente delimitate în timp.",

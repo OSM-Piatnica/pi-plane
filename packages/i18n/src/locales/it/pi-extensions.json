@@ -150,6 +150,7 @@
       "description": "Regole e tipi di relazione. Puoi modificarli in seguito nelle impostazioni dei flussi di lavoro del progetto.",
       "title": "Opzioni avanzate"
     },
+    "created": "Il progetto {name} è stato creato.",
     "features": {
       "cycles": {
         "description": "Suddividi il lavoro in periodi di tempo ricorrenti.",

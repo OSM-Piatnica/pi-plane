@@ -150,6 +150,7 @@
       "description": "Regeln und Beziehungstypen. Sie können sie später in den Workflow-Einstellungen des Projekts ändern.",
       "title": "Erweiterte Optionen"
     },
+    "created": "Projekt {name} wurde erstellt.",
     "features": {
       "cycles": {
         "description": "Arbeit in wiederkehrenden Zeiträumen zeitlich begrenzen.",
