@@ -11,6 +11,7 @@ import { observer } from "mobx-react";
 import { FormProvider, useForm } from "react-hook-form";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import { Switch } from "@makeplane/propel/components/switch";
 import { setToast } from "@plane/blocks/toast";
 import { EFileAssetType } from "@plane/types";
 import type { TProjectTemplate, TProjectTemplatePayload, TProject } from "@plane/types";
@@ -63,13 +64,14 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(templateId ?? null);
   const [isTemplateApplying, setIsTemplateApplying] = useState(false);
   const [selectedIssueTypeIds, setSelectedIssueTypeIds] = useState<string[]>([]);
+  const [isEpicsEnabled, setIsEpicsEnabled] = useState(false);
   const methods = useForm<TProject>({
     defaultValues: { ...getProjectFormValues(), ...data },
     reValidateMode: "onChange",
   });
   const { handleSubmit, reset, setValue, watch } = methods;
   const { isDirty } = methods.formState;
-  useReportFormInput(isDirty || selectedIssueTypeIds.length > 0, onInputChange);
+  useReportFormInput(isDirty || selectedIssueTypeIds.length > 0 || isEpicsEnabled, onInputChange);
   const { isMobile } = usePlatformOS();
   const isIssueTypeEnabled = Boolean(watch("is_issue_type_enabled"));
   const applyProjectTemplatePayload = useCallback(
@@ -318,6 +320,19 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
           });
         }
       }
+      // Epics have a switch of their own: the type list leaves Epic types out, as in the project's feature settings
+      if (!selectedTemplateId && formData.is_issue_type_enabled && isEpicsEnabled) {
+        try {
+          await issueTypeService.enableProjectEpics(workspaceSlug.toString(), res.id);
+        } catch (epicsError) {
+          console.error(epicsError);
+          setToast({
+            type: "warning",
+            title: t("warning"),
+            message: t("project_components.features.update_error"),
+          });
+        }
+      }
       handleNextStep(res.id);
     } catch (err) {
       try {
@@ -412,7 +427,22 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
                 workspaceSlug={workspaceSlug.toString()}
                 value={selectedIssueTypeIds}
                 onChange={setSelectedIssueTypeIds}
+                hideEpics
               />
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-subtle pt-3">
+                <div className="min-w-0">
+                  <p className="text-13 font-medium text-primary">
+                    {t("project_settings.features.epics.toggle_title")}
+                  </p>
+                  <p className="text-12 text-tertiary">{t("project_settings.features.epics.toggle_description")}</p>
+                </div>
+                <Switch
+                  size="sm"
+                  checked={isEpicsEnabled}
+                  onCheckedChange={setIsEpicsEnabled}
+                  aria-label={t("project_settings.features.epics.toggle_title")}
+                />
+              </div>
             </div>
           ) : null}
         </div>
