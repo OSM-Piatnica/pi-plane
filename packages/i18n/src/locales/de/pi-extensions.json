@@ -696,6 +696,7 @@
           "default_work_item_name_placeholder": "z.B. [Bug] …",
           "modal_intro": "Benennen Sie die Vorlage und fügen Sie eine kurze Notiz für das Team hinzu. Legen Sie anschließend Standardwerte für Arbeitselemente fest – dieselben Angaben zu Titel, Beschreibung, Zugewiesenen und Priorität, die Sie beim Erstellen eines Arbeitselements verwenden.",
           "name_required": "Der Vorlagenname ist erforderlich",
+          "project_required_for_scoped_fields": "Wählen Sie ein Projekt aus, um Status, Labels, Zyklus und Module festzulegen.",
           "scope_hint": "Lassen Sie das Projekt leer, damit diese Vorlage in jedem Projekt verfügbar ist. Projektspezifische Felder (Status, Labels, Zyklus, Module) können nur gespeichert werden, wenn ein Projekt ausgewählt ist.",
           "scope_hint_short": "Optional. Wenn leer, ist die Vorlage in allen Projekten verfügbar. Wenn festgelegt, werden Vorschläge für Zugewiesene auf dieses Projekt beschränkt; andernfalls werden Mitglieder des Arbeitsbereichs verwendet.",
           "scope_project": "Auf ein Projekt beschränken (optional)",

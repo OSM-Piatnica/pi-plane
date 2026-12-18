@@ -696,6 +696,7 @@
           "default_work_item_name_placeholder": "örn. [Hata] …",
           "modal_intro": "Şablonu adlandırın ve takım için kısa bir not ekleyin. Ardından varsayılan iş öğesi değerlerini belirleyin—bir iş öğesi oluştururken kullandığınız türden başlık, açıklama, atananlar ve öncelik.",
           "name_required": "Şablon adı gereklidir",
+          "project_required_for_scoped_fields": "Durum, etiketler, döngü ve modülleri ayarlamak için bir proje seçin.",
           "scope_hint": "Bu şablonu her projede kullanılabilir yapmak için projeyi boş bırakın. Projeye özel alanlar (durum, etiketler, döngü, modüller) yalnızca bir proje seçildiğinde kaydedilebilir.",
           "scope_hint_short": "İsteğe bağlı. Boşsa, şablon tüm projelerde kullanılabilir. Ayarlandığında, atanan önerileri o projeyle sınırlıdır; aksi takdirde çalışma alanı üyeleri kullanılır.",
           "scope_project": "Bir projeyle sınırla (isteğe bağlı)",
