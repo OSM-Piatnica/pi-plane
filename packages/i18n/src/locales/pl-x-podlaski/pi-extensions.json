@@ -710,6 +710,7 @@
           "default_work_item_name_placeholder": "np. [Błąd] …",
           "modal_intro": "Nadaj szablonowi nazwę i krótką notatkę dla zespołu. Poniżej ustaw domyślne wartości zadania — taki tytuł, opis, przypisania i priorytet, jak przy zwykłym tworzeniu zadania.",
           "name_required": "Nazwa szablonu jest wymagana",
+          "project_required_for_scoped_fields": "Wybierz projekt, aby ustawić typ, stan, etykiety, cykl i moduły.",
           "scope_hint": "Pozostaw projekt pusty, aby szablon był dostępny w każdym projekcie. Pola zależne od projektu (stan, etykiety, cykl, moduły) zapiszesz tylko po wybraniu projektu.",
           "scope_hint_short": "Opcjonalnie. Pusty = szablon we wszystkich projektach. Gdy wybierzesz projekt, sugestie osób do przypisania ograniczają się do niego; bez projektu — do członków przestrzeni roboczej.",
           "scope_project": "Ogranicz do jednego projektu (opcjonalnie)",
