@@ -195,7 +195,7 @@
           "validation_success_with_refs": "Formuła jest prawidłowa! Zwraca {resultType} ({count} pól odwołanych)",
           "error": {
             "empty": "Wprowadź formułę",
-            "missing_context": "Brak kontekstu przestrzeni roboczej, projektu lub typu elementu roboczego",
+            "missing_context": "Brak kontekstu przestrzeni roboczej, projektu lub typu elementu pracy",
             "validation_failed": "Weryfikacja nie powiodła się"
           },
           "picker": {
@@ -398,17 +398,17 @@
       "sidebar_label": "Hierarchia",
       "enable_control": {
         "title": "Włącz hierarchię",
-        "description": "Twórz relacje nadrzędny-podrzędny między różnymi typami elementów roboczych.",
+        "description": "Twórz relacje nadrzędny-podrzędny między różnymi typami elementów pracy.",
         "tooltip": "Nie można wyłączyć hierarchii po jej włączeniu."
       },
       "workspace_work_item_types_disabled_banner": {
-        "content": "Najpierw zdefiniuj typy elementów roboczych, aby utworzyć nową hierarchię.",
-        "cta": "Ustawienia typów elementów roboczych"
+        "content": "Najpierw zdefiniuj typy elementów pracy, aby utworzyć nową hierarchię.",
+        "cta": "Ustawienia typów elementów pracy"
       }
     },
     "levels": {
       "max_level_placeholder": "Przeciągnij i upuść typ, aby dodać nowy poziom hierarchii",
-      "empty_level_placeholder": "Przeciągnij i upuść typ elementu roboczego na poziom {level}",
+      "empty_level_placeholder": "Przeciągnij i upuść typ elementu pracy na poziom {level}",
       "drag_tooltip": "Przeciągnij, aby zmienić poziom",
       "quick_actions": {
         "set_as_default": {
@@ -437,11 +437,11 @@
     "break_hierarchy_modal": {
       "title": "Zapisanie usunie istniejące powiązania",
       "content": {
-        "intro": "Typ elementu roboczego {workItemTypeName} obejmuje:",
+        "intro": "Typ elementu pracy {workItemTypeName} obejmuje:",
         "parent_items": "{count, plural, one {Zostanie usunięte # powiązanie nadrzędne} few {Zostaną usunięte # powiązania nadrzędne} other {Zostanie usuniętych # powiązań nadrzędnych}}.",
         "child_items": "{count, plural, one {podelement} few {podelementy} other {podelementów}}",
         "parent_line_suffix_when_also_children": ", oraz ",
-        "footer": "Ta zmiana usunie relacje nadrzędne i podrzędne z istniejących elementów roboczych typu {workItemTypeName}."
+        "footer": "Ta zmiana usunie relacje nadrzędne i podrzędne z istniejących elementów pracy typu {workItemTypeName}."
       },
       "confirm_input": {
         "label": "Wpisz „potwierdź”, aby kontynuować.",
@@ -459,11 +459,11 @@
     "work_item_modal": {
       "invalid_work_item_type_create_toast": {
         "title": "Błąd!",
-        "message": "Wybrany typ elementu roboczego nie może być użyty do utworzenia nowego elementu roboczego, ponieważ narusza zasady hierarchii."
+        "message": "Wybrany typ elementu pracy nie może być użyty do utworzenia nowego elementu pracy, ponieważ narusza zasady hierarchii."
       },
       "invalid_work_item_type_update_toast": {
         "title": "Błąd!",
-        "message": "Typ elementu roboczego nie może być zaktualizowany, ponieważ narusza zasady hierarchii."
+        "message": "Typ elementu pracy nie może być zaktualizowany, ponieważ narusza zasady hierarchii."
       }
     },
     "work_item_type_modal": {

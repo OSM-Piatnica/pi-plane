@@ -2,7 +2,7 @@
   "common_empty_state": {
     "progress": {
       "title": "Nie ma jeszcze metryk postępu do wyświetlenia.",
-      "description": "Zacznij ustawiać wartości właściwości w elementach roboczych, aby zobaczyć tutaj metryki postępu."
+      "description": "Zacznij ustawiać wartości właściwości w elementach pracy, aby zobaczyć tutaj metryki postępu."
     },
     "updates": {
       "title": "Jeszcze brak aktualizacji.",
@@ -41,9 +41,9 @@
       "description": "Projekt, którego szukasz, nie istnieje."
     },
     "work_items": {
-      "title": "Zacznij od swojego pierwszego elementu roboczego.",
-      "description": "Elementy robocze są podstawowymi elementami Twojego projektu — przypisuj właścicieli, ustalaj priorytety i łatwo śledź postęp.",
-      "cta_primary": "Utwórz swój pierwszy element roboczy"
+      "title": "Zacznij od swojego pierwszego elementu pracy.",
+      "description": "Elementy pracy są podstawowymi elementami Twojego projektu — przypisuj właścicieli, ustalaj priorytety i łatwo śledź postęp.",
+      "cta_primary": "Utwórz swój pierwszy element pracy"
     },
     "cycles": {
       "title": "Grupuj i ograniczaj czasowo swoją pracę w Cyklach.",
@@ -51,21 +51,21 @@
       "cta_primary": "Ustaw swój pierwszy cykl"
     },
     "cycle_work_items": {
-      "title": "Brak elementów roboczych do wyświetlenia w tym cyklu",
-      "description": "Utwórz elementy robocze, aby rozpocząć monitorowanie postępów Twojego zespołu w tym cyklu i osiągnąć swoje cele na czas.",
-      "cta_primary": "Utwórz element roboczy",
-      "cta_secondary": "Dodaj istniejący element roboczy"
+      "title": "Brak elementów pracy do wyświetlenia w tym cyklu",
+      "description": "Utwórz elementy pracy, aby rozpocząć monitorowanie postępów Twojego zespołu w tym cyklu i osiągnąć swoje cele na czas.",
+      "cta_primary": "Utwórz element pracy",
+      "cta_secondary": "Dodaj istniejący element pracy"
     },
     "modules": {
       "title": "Mapuj cele swojego projektu na Moduły i łatwo śledź.",
-      "description": "Moduły składają się z połączonych elementów roboczych. Pomagają one monitorować postęp przez fazy projektu, każda z konkretnymi terminami i analityką, aby wskazać, jak blisko jesteś osiągnięcia tych faz.",
+      "description": "Moduły składają się z połączonych elementów pracy. Pomagają one monitorować postęp przez fazy projektu, każda z konkretnymi terminami i analityką, aby wskazać, jak blisko jesteś osiągnięcia tych faz.",
       "cta_primary": "Ustaw swój pierwszy moduł"
     },
     "module_work_items": {
-      "title": "Brak elementów roboczych do wyświetlenia w tym Module",
-      "description": "Utwórz elementy robocze, aby rozpocząć monitorowanie tego modułu.",
-      "cta_primary": "Utwórz element roboczy",
-      "cta_secondary": "Dodaj istniejący element roboczy"
+      "title": "Brak elementów pracy do wyświetlenia w tym Module",
+      "description": "Utwórz elementy pracy, aby rozpocząć monitorowanie tego modułu.",
+      "cta_primary": "Utwórz element pracy",
+      "cta_secondary": "Dodaj istniejący element pracy"
     },
     "views": {
       "title": "Zapisz niestandardowe widoki dla swojego projektu",
@@ -73,18 +73,18 @@
       "cta_primary": "Utwórz widok"
     },
     "no_work_items_in_project": {
-      "title": "Brak elementów roboczych w projekcie jeszcze",
-      "description": "Dodaj elementy robocze do swojego projektu i podziel swoją pracę na śledzone części za pomocą widoków.",
-      "cta_primary": "Dodaj element roboczy"
+      "title": "Brak elementów pracy w projekcie jeszcze",
+      "description": "Dodaj elementy pracy do swojego projektu i podziel swoją pracę na śledzone części za pomocą widoków.",
+      "cta_primary": "Dodaj element pracy"
     },
     "work_item_filter": {
-      "title": "Nie znaleziono elementów roboczych",
+      "title": "Nie znaleziono elementów pracy",
       "description": "Twój aktualny filtr nie zwrócił żadnych wyników. Spróbuj zmienić filtry.",
-      "cta_primary": "Dodaj element roboczy"
+      "cta_primary": "Dodaj element pracy"
     },
     "pages": {
       "title": "Dokumentuj wszystko — od notatek po PRD",
-      "description": "Strony pozwalają przechwytywać i organizować informacje w jednym miejscu. Pisz notatki ze spotkań, dokumentację projektu i PRD, osadzaj elementy robocze i strukturyzuj je za pomocą gotowych komponentów.",
+      "description": "Strony pozwalają przechwytywać i organizować informacje w jednym miejscu. Pisz notatki ze spotkań, dokumentację projektu i PRD, osadzaj elementy pracy i strukturyzuj je za pomocą gotowych komponentów.",
       "cta_primary": "Utwórz swoją pierwszą Stronę"
     },
     "archive_pages": {
@@ -97,7 +97,7 @@
       "cta_primary": "Utwórz zgłoszenie przyjmowane"
     },
     "intake_main": {
-      "title": "Wybierz element roboczy Intake, aby wyświetlić jego szczegóły"
+      "title": "Wybierz element pracy Intake, aby wyświetlić jego szczegóły"
     },
     "epics": {
       "title": "Przekształć złożone projekty w uporządkowane epiki.",
@@ -106,9 +106,9 @@
       "cta_secondary": "Dokumentacja"
     },
     "epic_work_items": {
-      "title": "Nie dodałeś jeszcze elementów roboczych do tego epiku.",
-      "description": "Zacznij od dodania elementów roboczych do tego epiku i śledź je tutaj.",
-      "cta_secondary": "Dodaj elementy robocze"
+      "title": "Nie dodałeś jeszcze elementów pracy do tego epiku.",
+      "description": "Zacznij od dodania elementów pracy do tego epiku i śledź je tutaj.",
+      "cta_secondary": "Dodaj elementy pracy"
     }
   },
   "workspace_empty_state": {
@@ -117,8 +117,8 @@
       "description": "Możesz archiwizować ukończone lub anulowane epiki. Znajdziesz je tutaj po zarchiwizowaniu."
     },
     "archive_work_items": {
-      "title": "Jeszcze brak zarchiwizowanych elementów roboczych",
-      "description": "Ręcznie lub za pomocą automatyzacji możesz archiwizować ukończone lub anulowane elementy robocze. Znajdź je tutaj po zarchiwizowaniu.",
+      "title": "Jeszcze brak zarchiwizowanych elementów pracy",
+      "description": "Ręcznie lub za pomocą automatyzacji możesz archiwizować ukończone lub anulowane elementy pracy. Znajdź je tutaj po zarchiwizowaniu.",
       "cta_primary": "Ustaw automatyzację"
     },
     "archive_cycles": {
@@ -133,26 +133,26 @@
       "title": "Miej pod ręką ważne odniesienia, zasoby lub dokumenty do swojej pracy"
     },
     "inbox_sidebar_all": {
-      "title": "Aktualizacje dla Twoich subskrybowanych elementów roboczych pojawią się tutaj"
+      "title": "Aktualizacje dla Twoich subskrybowanych elementów pracy pojawią się tutaj"
     },
     "inbox_sidebar_mentions": {
-      "title": "Wzmianki dotyczące Twoich elementów roboczych pojawią się tutaj"
+      "title": "Wzmianki dotyczące Twoich elementów pracy pojawią się tutaj"
     },
     "your_work_by_priority": {
-      "title": "Jeszcze nie przypisano elementu roboczego"
+      "title": "Jeszcze nie przypisano elementu pracy"
     },
     "your_work_by_state": {
-      "title": "Jeszcze nie przypisano elementu roboczego"
+      "title": "Jeszcze nie przypisano elementu pracy"
     },
     "views": {
       "title": "Jeszcze brak Widoków",
-      "description": "Dodaj elementy robocze do swojego projektu i używaj widoków do filtrowania, sortowania i monitorowania postępów bez wysiłku.",
-      "cta_primary": "Dodaj element roboczy"
+      "description": "Dodaj elementy pracy do swojego projektu i używaj widoków do filtrowania, sortowania i monitorowania postępów bez wysiłku.",
+      "cta_primary": "Dodaj element pracy"
     },
     "drafts": {
-      "title": "Półnapisane elementy robocze",
-      "description": "Aby to wypróbować, zacznij dodawać element roboczy i zostaw go w połowie lub utwórz swój pierwszy szkic poniżej. 😉",
-      "cta_primary": "Utwórz szkic elementu roboczego"
+      "title": "Półnapisane elementy pracy",
+      "description": "Aby to wypróbować, zacznij dodawać element pracy i zostaw go w połowie lub utwórz swój pierwszy szkic poniżej. 😉",
+      "cta_primary": "Utwórz szkic elementu pracy"
     },
     "projects_archived": {
       "title": "Brak zarchiwizowanych projektów",
@@ -162,7 +162,7 @@
       "title": "Utwórz projekty, aby wizualizować metryki projektu tutaj."
     },
     "analytics_work_items": {
-      "title": "Utwórz projekty z elementami roboczymi i osobami przypisanymi, aby rozpocząć śledzenie wydajności, postępów i wpływu zespołu tutaj."
+      "title": "Utwórz projekty z elementami pracy i osobami przypisanymi, aby rozpocząć śledzenie wydajności, postępów i wpływu zespołu tutaj."
     },
     "analytics_no_cycle": {
       "title": "Utwórz cykle, aby organizować pracę w fazy czasowe i śledzić postępy przez sprinty."
@@ -193,7 +193,7 @@
     },
     "wiki": {
       "title": "Napisz notatkę, dokument lub pełną bazę wiedzy.",
-      "description": "Strony to przestrzeń do wychwytywania myśli w Pi-Plane. Zapisuj notatki ze spotkań, łatwo je formatuj, osadzaj elementy robocze, układaj je za pomocą biblioteki komponentów i zachowuj wszystkie w kontekście projektu.",
+      "description": "Strony to przestrzeń do wychwytywania myśli w Pi-Plane. Zapisuj notatki ze spotkań, łatwo je formatuj, osadzaj elementy pracy, układaj je za pomocą biblioteki komponentów i zachowuj wszystkie w kontekście projektu.",
       "cta_primary": "Utwórz swoją stronę"
     },
     "project_overview_state_sidebar": {
@@ -204,12 +204,12 @@
   "settings_empty_state": {
     "estimates": {
       "title": "Jeszcze brak szacunków",
-      "description": "Zdefiniuj, jak Twój zespół mierzy wysiłek i śledź to konsekwentnie we wszystkich elementach roboczych.",
+      "description": "Zdefiniuj, jak Twój zespół mierzy wysiłek i śledź to konsekwentnie we wszystkich elementach pracy.",
       "cta_primary": "Dodaj system szacowania"
     },
     "labels": {
       "title": "Jeszcze brak etykiet",
-      "description": "Twórz spersonalizowane etykiety, aby skutecznie kategoryzować i zarządzać swoimi elementami roboczymi.",
+      "description": "Twórz spersonalizowane etykiety, aby skutecznie kategoryzować i zarządzać swoimi elementami pracy.",
       "cta_primary": "Utwórz swoją pierwszą etykietę"
     },
     "exports": {
@@ -232,34 +232,34 @@
       "cta_primary": "Dodaj webhook"
     },
     "work_item_types": {
-      "title": "Twórz i dostosowuj typy elementów roboczych",
-      "description": "Zdefiniuj unikalne typy elementów roboczych dla swojego projektu. Każdy typ może mieć własne właściwości, przepływy pracy i pola - dostosowane do potrzeb Twojego projektu i zespołu.",
+      "title": "Twórz i dostosowuj typy elementów pracy",
+      "description": "Zdefiniuj unikalne typy elementów pracy dla swojego projektu. Każdy typ może mieć własne właściwości, przepływy pracy i pola - dostosowane do potrzeb Twojego projektu i zespołu.",
       "cta_primary": "Włącz"
     },
     "work_item_type_properties": {
-      "title": "Zdefiniuj właściwości i szczegóły, które chcesz przechwycić dla tego typu elementu roboczego. Dostosuj go do przepływu pracy Twojego projektu.",
+      "title": "Zdefiniuj właściwości i szczegóły, które chcesz przechwycić dla tego typu elementu pracy. Dostosuj go do przepływu pracy Twojego projektu.",
       "cta_secondary": "Dodaj właściwość"
     },
     "templates": {
       "title": "Brak szablonów",
-      "description": "Skróć czas konfiguracji, tworząc szablony dla elementów roboczych i stron — i rozpocznij nową pracę w ciągu kilku sekund.",
+      "description": "Skróć czas konfiguracji, tworząc szablony dla elementów pracy i stron — i rozpocznij nową pracę w ciągu kilku sekund.",
       "cta_primary": "Utwórz swój pierwszy szablon"
     },
     "recurring_work_items": {
-      "title": "Brak powtarzających się elementów roboczych",
-      "description": "Skonfiguruj powtarzające się elementy robocze, aby zautomatyzować powtarzające się zadania i bez wysiłku dotrzymywać harmonogramu.",
-      "cta_primary": "Utwórz powtarzający się element roboczy"
+      "title": "Brak powtarzających się elementów pracy",
+      "description": "Skonfiguruj powtarzające się elementy pracy, aby zautomatyzować powtarzające się zadania i bez wysiłku dotrzymywać harmonogramu.",
+      "cta_primary": "Utwórz powtarzający się element pracy"
     },
     "worklogs": {
       "title": "Śledź karty czasu pracy dla wszystkich członków",
-      "description": "Rejestruj czas w elementach roboczych, aby wyświetlać szczegółowe karty czasu pracy dla każdego członka zespołu w projektach."
+      "description": "Rejestruj czas w elementach pracy, aby wyświetlać szczegółowe karty czasu pracy dla każdego członka zespołu w projektach."
     },
     "group_syncing": {
       "title": "Brak mapowań grup"
     },
     "template_setting": {
       "title": "Brak szablonów",
-      "description": "Skróć czas konfiguracji, tworząc szablony dla projektów, elementów roboczych i stron — i rozpocznij nową pracę w ciągu kilku sekund.",
+      "description": "Skróć czas konfiguracji, tworząc szablony dla projektów, elementów pracy i stron — i rozpocznij nową pracę w ciągu kilku sekund.",
       "cta_primary": "Utwórz szablon"
     },
     "workflows": {
