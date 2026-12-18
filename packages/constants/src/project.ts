@@ -129,8 +129,8 @@ export const PROJECT_ERROR_MESSAGES = {
   },
 };
 
-/** Longest project identifier (the "PROJ" in PROJ-12) the project forms accept; the API column (`Project.identifier`) holds 12. */
-export const PROJECT_IDENTIFIER_MAX_LENGTH = 12;
+/** Longest project identifier (the "PROJ" in PROJ-12) the project forms accept; mirrors `PROJECT_IDENTIFIER_MAX_LENGTH` in `plane.db.models.project`, which sizes the API column (`Project.identifier`). */
+export const PROJECT_IDENTIFIER_MAX_LENGTH = 16;
 
 export enum EProjectFeatureKey {
   WORK_ITEMS = "work_items",

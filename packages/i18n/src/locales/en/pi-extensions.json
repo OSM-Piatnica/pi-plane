@@ -560,7 +560,6 @@
           "group_missing": "Group no longer exists",
           "groups_empty": "No groups yet.",
           "identifier_invalid": "Use only letters and numbers",
-          "identifier_max_char": "Identifier must be 5 characters or fewer",
           "label_name_placeholder": "Label name",
           "labels_empty": "No labels yet.",
           "mark_default_state": "Mark as default state",

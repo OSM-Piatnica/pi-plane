@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
+import { ScrollArea } from "@makeplane/propel/components/scroll-area";
 import { getAssetIdFromUrl, checkURLValidity } from "@plane/utils";
 // plane ui
 // helpers
@@ -77,8 +78,9 @@ export function CreateProjectModal(props: Props) {
       <DialogContent size="lg">
         {currentStep === EProjectCreationSteps.CREATE_PROJECT && (
           // CreateProjectForm has no DialogBody scroller of its own yet, so this wrapper keeps the
-          // whole form (including the submit footer) reachable on short viewports.
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          // whole form (including the submit footer) reachable on short viewports. The bar stays visible,
+          // as the app hides native scrollbars and the form would otherwise scroll with no cue.
+          <ScrollArea orientation="vertical" visibility="always">
             <CreateProjectForm
               setToFavorite={setToFavorite}
               workspaceSlug={workspaceSlug}
@@ -89,7 +91,7 @@ export function CreateProjectModal(props: Props) {
               templateId={templateId}
               onInputChange={setHasFormInput}
             />
-          </div>
+          </ScrollArea>
         )}
         {currentStep === EProjectCreationSteps.FEATURE_SELECTION && (
           <ProjectFeatureUpdate projectId={createdProjectId} workspaceSlug={workspaceSlug} onClose={onClose} />

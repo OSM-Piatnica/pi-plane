@@ -12,7 +12,7 @@ from rest_framework import serializers
 
 # Module imports
 from plane.db.models import Project, ProjectCopyJob
-from plane.db.models.project import ProjectNetwork
+from plane.db.models.project import PROJECT_IDENTIFIER_MAX_LENGTH, ProjectNetwork
 from plane.utils.project_copy_work_items import InvalidWorkItemProperties, resolve_work_item_properties
 from plane.utils.project_duplicate import COPY_OPTIONS
 
@@ -56,7 +56,7 @@ class ProjectDuplicateSerializer(serializers.Serializer):
     """
 
     name = serializers.CharField(required=False, allow_blank=False, max_length=255)
-    identifier = serializers.CharField(required=False, allow_blank=False, max_length=12)
+    identifier = serializers.CharField(required=False, allow_blank=False, max_length=PROJECT_IDENTIFIER_MAX_LENGTH)
     network = serializers.ChoiceField(required=False, choices=ProjectNetwork.choices())
     include = ProjectCopyOptionsSerializer(required=False)
     # Which parts of the work items to carry; only used when `include.work_items` is on

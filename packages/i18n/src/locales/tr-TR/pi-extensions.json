@@ -560,7 +560,6 @@
           "group_missing": "Grup artık mevcut değil",
           "groups_empty": "Henüz grup yok.",
           "identifier_invalid": "Yalnızca harf ve rakam kullanın",
-          "identifier_max_char": "Tanımlayıcı en fazla 5 karakter olmalıdır",
           "label_name_placeholder": "Etiket adı",
           "labels_empty": "Henüz etiket yok.",
           "mark_default_state": "Varsayılan durum olarak işaretle",

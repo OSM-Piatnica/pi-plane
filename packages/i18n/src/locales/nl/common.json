@@ -191,7 +191,7 @@
   "project_id_must_be_at_least_1_character": "Project-ID moet uit minimaal 1 teken bestaan",
   "project_id_must_be_at_most_5_characters": "Project-ID mag uit maximaal 5 tekens bestaan",
   "project_id": "Project-ID",
-  "project_id_tooltip_content": "Helpt je werkitems in het project uniek te identificeren. Maximaal 50 tekens.",
+  "project_id_tooltip_content": "Helpt je werkitems in het project uniek te identificeren. Maximaal {max} tekens.",
   "description_placeholder": "Beschrijving",
   "only_alphanumeric_non_latin_characters_allowed": "Alleen alfanumerieke en niet-Latijnse tekens zijn toegestaan.",
   "project_id_is_required": "Project-ID is verplicht",

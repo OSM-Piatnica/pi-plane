@@ -8,7 +8,12 @@ import { useEffect, useRef, useState } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { observer } from "mobx-react";
 import useSWR, { useSWRConfig } from "swr";
-import { EUserPermissions, EUserPermissionsLevel, NETWORK_CHOICES } from "@plane/constants";
+import {
+  EUserPermissions,
+  EUserPermissionsLevel,
+  NETWORK_CHOICES,
+  PROJECT_IDENTIFIER_MAX_LENGTH,
+} from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import {
@@ -562,8 +567,8 @@ function ProjectTemplatesPage({ params }: Route.ComponentProps) {
                           control={control}
                           rules={{
                             maxLength: {
-                              value: 10,
-                              message: t("workspace_settings.settings.project_templates.form.identifier_max_char"),
+                              value: PROJECT_IDENTIFIER_MAX_LENGTH,
+                              message: t("project_id_max_char", { max: PROJECT_IDENTIFIER_MAX_LENGTH }),
                             },
                             validate: (value) =>
                               !value ||

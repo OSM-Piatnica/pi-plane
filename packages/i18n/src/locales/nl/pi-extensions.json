@@ -560,7 +560,6 @@
           "group_missing": "Groep bestaat niet meer",
           "groups_empty": "Er zijn nog geen groepen.",
           "identifier_invalid": "Gebruik alleen letters en cijfers",
-          "identifier_max_char": "De identificatie mag maximaal 5 tekens bevatten",
           "label_name_placeholder": "Labelnaam",
           "labels_empty": "Nog geen labels.",
           "mark_default_state": "Als standaardstatus markeren",

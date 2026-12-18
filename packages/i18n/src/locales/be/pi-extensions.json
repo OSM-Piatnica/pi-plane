@@ -560,7 +560,6 @@
           "group_missing": "Групы больш не існуе",
           "groups_empty": "Пакуль няма груп.",
           "identifier_invalid": "Выкарыстоўвайце толькі літары і лічбы",
-          "identifier_max_char": "Ідэнтыфікатар павінен мець не больш за 5 сімвалаў",
           "label_name_placeholder": "Назва меткі",
           "labels_empty": "Пакуль няма метак.",
           "mark_default_state": "Пазначыць як стан па змаўчанні",

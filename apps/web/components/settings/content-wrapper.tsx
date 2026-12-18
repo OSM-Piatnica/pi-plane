@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -14,10 +15,12 @@ type Props = {
   children: React.ReactNode;
   header?: React.ReactNode;
   hugging?: boolean;
+  /** `always` keeps the scrollbar visible; the default reveals it only on hover and scroll. */
+  scrollbarVisibility?: "auto" | "always";
 };
 
 export function SettingsContentWrapper(props: Props) {
-  const { children, header, hugging = false } = props;
+  const { children, header, hugging = false, scrollbarVisibility = "auto" } = props;
 
   return (
     <div className="@container flex size-full grow flex-col overflow-hidden">
@@ -26,7 +29,7 @@ export function SettingsContentWrapper(props: Props) {
           <AppHeader header={header} />
         </div>
       )}
-      <ScrollArea orientation="vertical">
+      <ScrollArea orientation="vertical" visibility={scrollbarVisibility}>
         <div
           className={cn("py-9", {
             "w-full px-page-x lg:px-12": hugging,

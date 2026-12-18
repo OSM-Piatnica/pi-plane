@@ -560,7 +560,6 @@
           "group_missing": "用户组已不存在",
           "groups_empty": "暂无用户组。",
           "identifier_invalid": "仅可使用字母和数字",
-          "identifier_max_char": "标识符不能超过 5 个字符",
           "label_name_placeholder": "标签名称",
           "labels_empty": "暂无标签。",
           "mark_default_state": "标记为默认状态",

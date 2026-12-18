@@ -560,7 +560,6 @@
           "group_missing": "Групата вече не съществува",
           "groups_empty": "Все още няма групи.",
           "identifier_invalid": "Използвайте само букви и цифри",
-          "identifier_max_char": "Идентификаторът трябва да е най-много 5 знака",
           "label_name_placeholder": "Име на етикета",
           "labels_empty": "Все още няма етикети.",
           "mark_default_state": "Отбележи като състояние по подразбиране",

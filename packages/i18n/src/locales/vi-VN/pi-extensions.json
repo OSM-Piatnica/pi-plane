@@ -560,7 +560,6 @@
           "group_missing": "Nhóm không còn tồn tại",
           "groups_empty": "Chưa có nhóm nào.",
           "identifier_invalid": "Chỉ sử dụng chữ cái và số",
-          "identifier_max_char": "Mã định danh phải có tối đa 5 ký tự",
           "label_name_placeholder": "Tên nhãn",
           "labels_empty": "Chưa có nhãn nào.",
           "mark_default_state": "Đánh dấu là trạng thái mặc định",

@@ -12,7 +12,11 @@ import { Controller, useForm } from "react-hook-form";
 import useSWR from "swr";
 import { CopyPlus } from "lucide-react";
 // plane imports
-import { PROJECT_COPY_MAX_WORK_ITEMS, PROJECT_COPY_WORK_ITEM_PROPERTY_GROUPS } from "@plane/constants";
+import {
+  PROJECT_COPY_MAX_WORK_ITEMS,
+  PROJECT_COPY_WORK_ITEM_PROPERTY_GROUPS,
+  PROJECT_IDENTIFIER_MAX_LENGTH,
+} from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Checkbox } from "@makeplane/propel/components/checkbox";
@@ -276,7 +280,7 @@ export function DuplicateProjectModal(props: TDuplicateProjectModalProps) {
                     <Controller
                       control={control}
                       name="identifier"
-                      rules={{ maxLength: 12 }}
+                      rules={{ maxLength: PROJECT_IDENTIFIER_MAX_LENGTH }}
                       render={({ field: { value, onChange, ref } }) => (
                         <Field name="identifier" invalid={Boolean(errors.identifier)}>
                           <InputGroup size="2xl">
@@ -288,7 +292,12 @@ export function DuplicateProjectModal(props: TDuplicateProjectModalProps) {
                               value={value ?? ""}
                               // Mirrors the create form: uppercase, no separators, capped.
                               onChange={(event) =>
-                                onChange(projectIdentifierSanitizer(event.target.value.toUpperCase()).slice(0, 12))
+                                onChange(
+                                  projectIdentifierSanitizer(event.target.value.toUpperCase()).slice(
+                                    0,
+                                    PROJECT_IDENTIFIER_MAX_LENGTH
+                                  )
+                                )
                               }
                               ref={ref}
                               placeholder={t("project_components.duplicate_modal.identifier_placeholder")}

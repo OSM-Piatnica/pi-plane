@@ -574,7 +574,6 @@
           "group_missing": "Grupa już nie istnieje",
           "groups_empty": "Nie ma jeszcze grup.",
           "identifier_invalid": "Używaj tylko liter i cyfr",
-          "identifier_max_char": "Identyfikator może mieć maksymalnie 5 znaków",
           "label_name_placeholder": "Nazwa etykiety",
           "labels_empty": "Brak etykiet.",
           "mark_default_state": "Oznacz jako domyślny stan",

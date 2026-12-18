@@ -53,7 +53,7 @@ function ProjectCommonAttributes(props: Props) {
 
   const handleIdentifierChange = (onChange: (value: string) => void) => (e: ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
-    const alphanumericValue = projectIdentifierSanitizer(value);
+    const alphanumericValue = projectIdentifierSanitizer(value).toUpperCase();
     setShouldAutoSyncIdentifier(false);
     onChange(alphanumericValue);
     handleFormOnChange?.();
@@ -126,7 +126,7 @@ function ProjectCommonAttributes(props: Props) {
           )}
         />
         <Tooltip
-          label={t("project_id_tooltip_content")}
+          label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
           layout="stacked"
           side="right"
           align="start"

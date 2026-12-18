@@ -560,7 +560,6 @@
           "group_missing": "Групи більше не існує",
           "groups_empty": "Груп ще немає.",
           "identifier_invalid": "Використовуйте лише літери та цифри",
-          "identifier_max_char": "Ідентифікатор має містити не більше 5 символів",
           "label_name_placeholder": "Назва мітки",
           "labels_empty": "Міток поки немає.",
           "mark_default_state": "Позначити як типовий стан",
