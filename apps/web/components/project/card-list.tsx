@@ -10,6 +10,7 @@ import { EUserPermissionsLevel, EUserPermissions } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 import { ContentWrapper } from "@plane/blocks/layout";
+import { ScrollArea } from "@makeplane/propel/components/scroll-area";
 // components
 import { calculateTotalFilters } from "@plane/utils";
 import { ProjectsLoader } from "@/components/ui/loader/projects-loader";
@@ -101,14 +102,17 @@ export const ProjectCardList = observer(function ProjectCardList(props: TProject
     );
 
   return (
-    <ContentWrapper>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProjectIds.map((projectId) => {
-          const projectDetails = getProjectById(projectId);
-          if (!projectDetails) return;
-          return <ProjectCard key={projectDetails.id} project={projectDetails} />;
-        })}
-      </div>
-    </ContentWrapper>
+    // The app hides native scrollbars, so the list scrolls inside a ScrollArea whose bar stays visible.
+    <ScrollArea orientation="vertical" visibility="always">
+      <ContentWrapper className="h-auto overflow-visible">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjectIds.map((projectId) => {
+            const projectDetails = getProjectById(projectId);
+            if (!projectDetails) return;
+            return <ProjectCard key={projectDetails.id} project={projectDetails} />;
+          })}
+        </div>
+      </ContentWrapper>
+    </ScrollArea>
   );
 });
