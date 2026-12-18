@@ -187,8 +187,8 @@
         "assign_failed": "Projekt utworzono, ale nie udało się przypisać typów elementów pracy.",
         "assign_hint": "Wybierz typy z workspace, które mają być dostępne w tym projekcie.",
         "assign_label": "Przypisz typy elementów pracy",
-        "description": "Używaj niestandardowych typów z własnymi właściwościami na elementach pracy.",
-        "label": "Typy elementów pracy",
+        "description": "Używaj dodatkowych typów z własnymi właściwościami na elementach pracy.",
+        "label": "Dodatkowe typy elementów pracy",
         "no_types_hint": "Brak aktywnych typów w workspace. Najpierw utwórz je w ustawieniach workspace → Typy elementów pracy."
       }
     }
@@ -341,7 +341,7 @@
   },
   "work_item_types": {
     "acceptance_option": "Akceptacja",
-    "acceptance_unavailable": "Akceptacje wymagają typów elementów pracy, które nie są włączone w tym projekcie.",
+    "acceptance_unavailable": "Akceptacje wymagają dodatkowych typów elementów pracy, które nie są włączone w tym projekcie.",
     "loading": "Ładowanie typów…",
     "milestone_after_due": "Po terminie",
     "property_values_save_failed": "Zadanie zostało utworzone, ale dodatkowe właściwości nie zostały zapisane. Uzupełnij je w szczegółach zadania.",
@@ -568,7 +568,7 @@
             },
             "work_item_types": {
               "description": "Różne rodzaje pracy z właściwościami niestandardowymi.",
-              "label": "Typy elementów pracy"
+              "label": "Dodatkowe typy elementów pracy"
             }
           },
           "group_missing": "Grupa już nie istnieje",
@@ -597,7 +597,7 @@
             "backlog": "Backlog",
             "cancelled": "Anulowane",
             "completed": "Ukończone",
-            "started": "W toku",
+            "started": "W trakcie",
             "unstarted": "Nierozpoczęte"
           },
           "state_name_placeholder": "Nazwa stanu",
@@ -614,7 +614,7 @@
               "title": "Dodatkowe typy"
             },
             "default_badge": "Domyślny",
-            "disabled_hint": "Włącz typy elementów pracy w sekcji Funkcje powyżej, aby je skonfigurować.",
+            "disabled_hint": "Włącz dodatkowe typy elementów pracy w sekcji Funkcje powyżej, aby je skonfigurować.",
             "epic": {
               "description": "Duży zakres pracy, który można podzielić na zadania.",
               "disabled": "Epiki są wyłączone w tym szablonie.",
@@ -1297,7 +1297,7 @@
       "title": "Tablica",
       "columns": {
         "todo": "Do zrobienia",
-        "in_progress": "W toku",
+        "in_progress": "W trakcie",
         "done": "Gotowe"
       },
       "empty_column": "Nic tu nie ma",
@@ -1310,7 +1310,7 @@
       "move_error": "Nie udało się przenieść elementu pracy.",
       "empty": {
         "title": "Twoja tablica jest pusta",
-        "description": "Tablica układa przypisane Ci elementy pracy w kolumnach: Do zrobienia, W toku i Gotowe. Pracy do podjęcia szukaj w Projektach."
+        "description": "Tablica układa przypisane Ci elementy pracy w kolumnach: Do zrobienia, W trakcie i Gotowe. Pracy do podjęcia szukaj w Projektach."
       }
     },
     "quick_add": {
@@ -1701,7 +1701,7 @@
       "unavailable_description": "Nie udało się wczytać akceptacji."
     },
     "new": "Nowa akceptacja",
-    "new_unavailable": "Żaden z Twoich projektów nie używa typów elementów pracy, których wymagają akceptacje. Najpierw włącz je w ustawieniach projektu."
+    "new_unavailable": "Żaden z Twoich projektów nie używa dodatkowych typów elementów pracy, których wymagają akceptacje. Najpierw włącz je w ustawieniach projektu."
   },
   "wiki_app": {
     "title": "Wiki",
