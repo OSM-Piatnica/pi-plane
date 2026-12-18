@@ -524,6 +524,7 @@
           "default_work_item_name_placeholder": "ex.: [Bug] …",
           "modal_intro": "Dê um nome ao modelo e adicione uma breve observação para a equipa. Em seguida, defina os valores padrão do item de trabalho—o mesmo tipo de título, descrição, responsáveis e prioridade que usa ao criar um item de trabalho.",
           "name_required": "O nome do modelo é obrigatório",
+          "project_required_for_scoped_fields": "Selecione um projeto para definir o estado, as etiquetas, o ciclo e os módulos.",
           "scope_hint": "Deixe o projeto em branco para disponibilizar este modelo em todos os projetos. Os campos específicos do projeto (estado, etiquetas, ciclo, módulos) só podem ser guardados quando um projeto é selecionado.",
           "scope_hint_short": "Opcional. Se vazio, o modelo fica disponível em todos os projetos. Quando definido, as sugestões de responsável ficam limitadas a esse projeto; caso contrário, são usados os membros do espaço de trabalho.",
           "scope_project": "Limitar a um projeto (opcional)",

@@ -44,6 +44,12 @@
         "add_member": "Додати учасника",
         "pending_invites": "Очікувані запрошення",
         "invitations_sent_successfully": "Запрошення успішно надіслано",
+        "invite_already_members": "Уже є учасниками цього простору: {members}",
+        "invite_error_emails_required": "Вкажіть принаймні одну адресу електронної пошти",
+        "invite_error_invalid_payload": "Не вдалося обробити запрошення. Перевірте адреси та ролі й повторіть спробу.",
+        "invite_error_role_too_high": "Не можна призначити роль вищу за вашу",
+        "invite_error_invalid_email": "{email} — недійсна адреса електронної пошти",
+        "invite_error_only_role_updatable": "Можна змінити лише роль у запрошенні",
         "leave_confirmation": "Справді вийти з цього простору? Ви втратите доступ. Дія незворотна.",
         "details": {
           "full_name": "Повне ім'я",

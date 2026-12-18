@@ -524,6 +524,7 @@
           "default_work_item_name_placeholder": "napr. [Chyba] …",
           "modal_intro": "Pomenujte šablónu a pridajte krátku poznámku pre tím. Potom nastavte predvolené hodnoty pracovnej položky — rovnaký druh názvu, popisu, priradených a priority, aké používate pri vytváraní pracovnej položky.",
           "name_required": "Názov šablóny je povinný",
+          "project_required_for_scoped_fields": "Vyberte projekt, aby ste mohli nastaviť stav, štítky, cyklus a moduly.",
           "scope_hint": "Ak chcete, aby bola táto šablóna dostupná vo všetkých projektoch, nechajte pole projektu prázdne. Polia špecifické pre projekt (stav, štítky, cyklus, moduly) je možné uložiť iba vtedy, keď je vybraný projekt.",
           "scope_hint_short": "Voliteľné. Ak je prázdne, šablóna je dostupná vo všetkých projektoch. Ak je nastavené, návrhy priradených sú obmedzené na daný projekt; inak sa použijú členovia pracovného priestoru.",
           "scope_project": "Obmedziť na jeden projekt (voliteľné)",

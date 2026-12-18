@@ -222,6 +222,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
         workspaceSlug: workspaceSlug?.toString() ?? "",
         projectId,
         templateId: workItemTemplateId,
+        currentTypeId: getValues("type_id"),
         reset,
         editorRef,
       });
@@ -271,6 +272,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
             workspaceSlug: workspaceSlug?.toString() ?? "",
             projectId,
             templateId: workItemTemplateId,
+            currentTypeId: getValues("type_id"),
             reset,
             editorRef,
           });

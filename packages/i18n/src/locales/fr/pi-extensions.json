@@ -524,6 +524,7 @@
           "default_work_item_name_placeholder": "par ex. [Bug] …",
           "modal_intro": "Nommez le modèle et ajoutez une courte note pour l'équipe. Définissez ensuite les valeurs par défaut de l'élément de travail — le même type de titre, description, acteurs et priorité que vous utilisez lors de la création d'un élément de travail.",
           "name_required": "Le nom du modèle est requis",
+          "project_required_for_scoped_fields": "Sélectionnez un projet pour définir l'état, les étiquettes, le cycle et les modules.",
           "scope_hint": "Laissez le projet vide pour rendre ce modèle disponible dans tous les projets. Les champs spécifiques au projet (état, étiquettes, cycle, modules) ne peuvent être enregistrés que lorsqu'un projet est sélectionné.",
           "scope_hint_short": "Facultatif. S'il est vide, le modèle est disponible dans tous les projets. Lorsqu'il est défini, les suggestions d'acteurs sont limitées à ce projet ; sinon, les membres de l'espace de travail sont utilisés.",
           "scope_project": "Limiter à un seul projet (facultatif)",

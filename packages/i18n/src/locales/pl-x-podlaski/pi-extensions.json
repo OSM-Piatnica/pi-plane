@@ -116,7 +116,7 @@
         "label": "Strony"
       },
       "time_tracking": {
-        "description": "Rejestruj czas spędzony na elementach roboczych.",
+        "description": "Rejestruj czas spędzony na elementach pracy.",
         "label": "Śledzenie czasu"
       },
       "title": "Funkcje projektu",
@@ -125,12 +125,12 @@
         "label": "Widoki"
       },
       "work_item_types": {
-        "assign_failed": "Projekt utworzono, ale nie udało się przypisać typów elementów roboczych.",
+        "assign_failed": "Projekt utworzono, ale nie udało się przypisać typów elementów pracy.",
         "assign_hint": "Wybierz typy z workspace, które mają być dostępne w tym projekcie.",
-        "assign_label": "Przypisz typy elementów roboczych",
-        "description": "Używaj niestandardowych typów z własnymi właściwościami na elementach roboczych.",
-        "label": "Typy elementów roboczych",
-        "no_types_hint": "Brak aktywnych typów w workspace. Najpierw utwórz je w ustawieniach workspace → Typy elementów roboczych."
+        "assign_label": "Przypisz typy elementów pracy",
+        "description": "Używaj dodatkowych typów z własnymi właściwościami na elementach pracy.",
+        "label": "Dodatkowe typy elementów pracy",
+        "no_types_hint": "Brak aktywnych typów w workspace. Najpierw utwórz je w ustawieniach workspace → Typy elementów pracy."
       }
     }
   },
@@ -138,7 +138,7 @@
     "workflows": {
       "add_approval": "Dodaj bramkę akceptacji",
       "add_transition": "Dodaj przejście",
-      "allow_creation": "Zezwalaj na nowe elementy robocze w tym stanie",
+      "allow_creation": "Zezwalaj na nowe elementy pracy w tym stanie",
       "approval": "Akceptacja",
       "approval_error": "Nie udało się przetworzyć akceptacji.",
       "approved_success": "Przejście zaakceptowane.",
@@ -146,7 +146,7 @@
       "builder_description": "Rozwiń stan, aby skonfigurować dozwolone przejścia i bramki akceptacji.",
       "builder_title": "Konstruktor workflow",
       "disabled_success": "Workflow wyłączony dla tego projektu.",
-      "enable_description": "Po włączeniu elementy robocze podlegają skonfigurowanym przejściom i regułom akceptacji.",
+      "enable_description": "Po włączeniu elementy pracy podlegają skonfigurowanym przejściom i regułom akceptacji.",
       "enable_title": "Włącz workflow",
       "enabled_success": "Workflow włączony dla tego projektu.",
       "enabling": "Aktualizowanie ustawień workflow…",
@@ -225,7 +225,7 @@
     }
   },
   "work_item_templates": {
-    "apply_failed_toast": "Nie udało się zastosować szablonu elementu roboczego.",
+    "apply_failed_toast": "Nie udało się zastosować szablonu elementu pracy.",
     "dropdown_placeholder": "Szablon",
     "loading": "Ładowanie szablonów…",
     "none": "Bez szablonu"
@@ -267,8 +267,8 @@
           "import": "Import"
         },
         "work_items_export": {
-          "description": "Eksportuj elementy robocze z wybranych projektów do CSV, Excel lub JSON.",
-          "heading": "Eksport elementów roboczych"
+          "description": "Eksportuj elementy pracy z wybranych projektów do CSV, Excel lub JSON.",
+          "heading": "Eksport elementów pracy"
         }
       },
       "imports": {
@@ -284,9 +284,9 @@
         },
         "previous_imports": "Poprzednie importy",
         "work_items": {
-          "description": "Wczytaj plik z „Eksportu elementów roboczych” (CSV, Excel lub JSON) do istniejącego projektu.",
-          "heading": "Import elementów roboczych",
-          "import_button": "Importuj elementy robocze",
+          "description": "Wczytaj plik z „Eksportu elementów pracy” (CSV, Excel lub JSON) do istniejącego projektu.",
+          "heading": "Import elementów pracy",
+          "import_button": "Importuj elementy pracy",
           "invalid_file_type": "Prześlij plik CSV, Excel (.xlsx) lub JSON.",
           "no_projects": "Brak dostępnych projektów",
           "open_project": "Otwórz projekt",
@@ -304,17 +304,17 @@
             "select_all": "Zaznacz wszystko",
             "subscribers": "Obserwujący"
           },
-          "result_summary": "Zaimportowano {count, plural, one {# element roboczy} few {# elementy robocze} other {# elementów roboczych}} do „{name}”.",
+          "result_summary": "Zaimportowano {count, plural, one {# element pracy} few {# elementy pracy} other {# elementów pracy}} do „{name}”.",
           "select_file": "Wybierz plik",
           "select_file_label": "Plik eksportu",
           "select_project": "Projekt docelowy",
           "select_project_placeholder": "Wybierz projekt",
           "toasts": {
             "error": {
-              "message": "Import elementów roboczych nie powiódł się. Użyj pliku z „Eksportu elementów roboczych” i spróbuj ponownie."
+              "message": "Import elementów pracy nie powiódł się. Użyj pliku z „Eksportu elementów pracy” i spróbuj ponownie."
             },
             "success": {
-              "message": "Zaimportowano {count} elementów roboczych do „{name}”."
+              "message": "Zaimportowano {count} elementów pracy do „{name}”."
             }
           },
           "warnings_heading": "{count, plural, one {# ostrzeżenie} few {# ostrzeżenia} other {# ostrzeżeń}} podczas importu",
@@ -324,7 +324,7 @@
       "project_templates": {
         "add_template": "Dodaj szablon",
         "delete_confirm": "Usunąć ten szablon projektu? Istniejące projekty pozostaną bez zmian.",
-        "description": "Twórz wielokrotnego użycia konfiguracje projektów z domyślnymi właściwościami, funkcjami, stanami, etykietami i typami elementów roboczych.",
+        "description": "Twórz wielokrotnego użycia konfiguracje projektów z domyślnymi właściwościami, funkcjami, stanami, etykietami i typami elementów pracy.",
         "edit_template": "Edytuj szablon",
         "form": {
           "add_group": "Dodaj grupę",
@@ -339,7 +339,7 @@
             "dropdown_options_heading": "Opcje listy rozwijanej",
             "inactive": "Nieaktywne",
             "mandatory": "Wymagane",
-            "mandatory_checkbox": "Wymagane przy tworzeniu elementów roboczych",
+            "mandatory_checkbox": "Wymagane przy tworzeniu elementów pracy",
             "no_default": "Bez domyślnej",
             "option_placeholder": "Nazwa opcji",
             "select_mode_label": "Tryb wyboru",
@@ -376,7 +376,7 @@
               "label": "Cykle"
             },
             "intake": {
-              "description": "Sortuj zgłoszenia przed utworzeniem elementów roboczych.",
+              "description": "Sortuj zgłoszenia przed utworzeniem elementów pracy.",
               "label": "Zgłoszenia"
             },
             "modules": {
@@ -388,7 +388,7 @@
               "label": "Strony"
             },
             "time_tracking": {
-              "description": "Loguj czas spędzony na elementach roboczych.",
+              "description": "Loguj czas spędzony na elementach pracy.",
               "label": "Rejestrowanie czasu"
             },
             "views": {
@@ -397,7 +397,7 @@
             },
             "work_item_types": {
               "description": "Różne rodzaje pracy z właściwościami niestandardowymi.",
-              "label": "Typy elementów roboczych"
+              "label": "Dodatkowe typy elementów pracy"
             }
           },
           "group_missing": "Grupa już nie istnieje",
@@ -420,14 +420,14 @@
           "section_states": "Stany",
           "section_states_hint": "Zdefiniuj domyślne stany workflow dla nowych projektów.",
           "section_template": "Szablon",
-          "section_work_item_types": "Typy elementów roboczych",
-          "section_work_item_types_hint": "Skonfiguruj domyślne typy elementów roboczych i właściwości niestandardowe dla projektów utworzonych z tego szablonu.",
+          "section_work_item_types": "Typy elementów pracy",
+          "section_work_item_types_hint": "Skonfiguruj domyślne typy elementów pracy i właściwości niestandardowe dla projektów utworzonych z tego szablonu.",
           "select_group": "Wybierz grupę",
           "state_groups": {
             "backlog": "Backlog",
             "cancelled": "Anulowane",
             "completed": "Ukończone",
-            "started": "W toku",
+            "started": "W trakcie",
             "unstarted": "Nierozpoczęte"
           },
           "state_name_placeholder": "Nazwa stanu",
@@ -438,13 +438,13 @@
           "template_note_placeholder": "Do czego służy ten szablon (opcjonalnie).",
           "work_item_types": {
             "additional_section": {
-              "add_type": "Dodaj typ elementu roboczego",
-              "description": "Dodaj więcej typów elementów roboczych dostępnych w projektach z tego szablonu.",
+              "add_type": "Dodaj typ elementu pracy",
+              "description": "Dodaj więcej typów elementów pracy dostępnych w projektach z tego szablonu.",
               "empty": "Brak dodatkowych typów.",
               "title": "Dodatkowe typy"
             },
             "default_badge": "Domyślny",
-            "disabled_hint": "Włącz typy elementów roboczych w sekcji Funkcje powyżej, aby je skonfigurować.",
+            "disabled_hint": "Włącz dodatkowe typy elementów pracy w sekcji Funkcje powyżej, aby je skonfigurować.",
             "epic": {
               "description": "Duży zakres pracy, który można podzielić na zadania.",
               "disabled": "Epiki są wyłączone w tym szablonie.",
@@ -453,7 +453,7 @@
             "optional_badge": "Opcjonalny",
             "properties_empty": "Brak właściwości niestandardowych dla tego typu.",
             "task": {
-              "description": "Standardowy typ elementu roboczego na co dzień.",
+              "description": "Standardowy typ elementu pracy na co dzień.",
               "title": "Zadanie"
             },
             "type_description_placeholder": "Krótki opis (opcjonalnie)",
@@ -525,7 +525,7 @@
       },
       "work_item_templates": {
         "add_template": "Dodaj szablon",
-        "delete_confirm": "Czy na pewno chcesz usunąć ten szablon elementu roboczego?",
+        "delete_confirm": "Czy na pewno chcesz usunąć ten szablon elementu pracy?",
         "description": "Twórz wielokrotnego użycia konfiguracje nowych elementów (tytuł, opis, osoby przypisane, priorytet itd.). Szablon może obowiązywać w całej przestrzeni roboczej albo tylko w jednym projekcie.",
         "edit_template": "Edytuj szablon",
         "form": {
@@ -538,6 +538,7 @@
           "default_work_item_name_placeholder": "np. [Błąd] …",
           "modal_intro": "Nadaj szablonowi nazwę i krótką notatkę dla zespołu. Poniżej ustaw domyślne wartości zadania — taki tytuł, opis, przypisania i priorytet, jak przy zwykłym tworzeniu zadania.",
           "name_required": "Nazwa szablonu jest wymagana",
+          "project_required_for_scoped_fields": "Wybierz projekt, aby ustawić stan, etykiety, cykl i moduły.",
           "scope_hint": "Pozostaw projekt pusty, aby szablon był dostępny w każdym projekcie. Pola zależne od projektu (stan, etykiety, cykl, moduły) zapiszesz tylko po wybraniu projektu.",
           "scope_hint_short": "Opcjonalnie. Pusty = szablon we wszystkich projektach. Gdy wybierzesz projekt, sugestie osób do przypisania ograniczają się do niego; bez projektu — do członków przestrzeni roboczej.",
           "scope_project": "Ogranicz do jednego projektu (opcjonalnie)",
@@ -546,21 +547,21 @@
           "template_note_label": "Opis (dla zespołu)",
           "template_note_placeholder": "Do czego służy ten szablon (opcjonalnie; to nie jest opis zadania)."
         },
-        "heading": "Szablony elementów roboczych",
+        "heading": "Szablony elementów pracy",
         "table": {
           "name": "Szablon",
           "project": "Projekt",
           "scope": "Zakres",
           "workspace_wide": "Wszystkie projekty"
         },
-        "title": "Szablony elementów roboczych",
+        "title": "Szablony elementów pracy",
         "toasts": {
           "create_failed": {
             "message": "Sprawdź formularz i spróbuj ponownie.",
             "title": "Nie udało się utworzyć"
           },
           "created": {
-            "message": "Zapisano szablon elementu roboczego.",
+            "message": "Zapisano szablon elementu pracy.",
             "title": "Szablon utworzony"
           },
           "delete_failed": {
@@ -576,15 +577,15 @@
             "title": "Nie udało się zapisać"
           },
           "saved": {
-            "message": "Zaktualizowano szablon elementu roboczego.",
+            "message": "Zaktualizowano szablon elementu pracy.",
             "title": "Szablon zapisany"
           }
         }
       },
       "work_item_types": {
         "add_type": "Dodaj typ",
-        "delete_confirm": "Usunąć ten typ elementu roboczego? Istniejące elementy zachowają swoje dane.",
-        "description": "Definiuj typy elementów roboczych z własną tożsamością, właściwościami niestandardowymi i zakresem projektów. Włączaj i wyłączaj typy bez wpływu na istniejące elementy.",
+        "delete_confirm": "Usunąć ten typ elementu pracy? Istniejące elementy zachowają swoje dane.",
+        "description": "Definiuj typy elementów pracy z własną tożsamością, właściwościami niestandardowymi i zakresem projektów. Włączaj i wyłączaj typy bez wpływu na istniejące elementy.",
         "edit_type": "Edytuj typ",
         "epic_badge": "Epik",
         "form": {
@@ -624,14 +625,14 @@
           "properties": "Właściwości",
           "status": "Aktywny"
         },
-        "title": "Typy elementów roboczych",
+        "title": "Typy elementów pracy",
         "toasts": {
           "delete_failed": {
             "message": "Spróbuj ponownie.",
             "title": "Nie udało się usunąć"
           },
           "deleted": {
-            "message": "Typ elementu roboczego został usunięty.",
+            "message": "Typ elementu pracy został usunięty.",
             "title": "Typ usunięty"
           },
           "save_failed": {
@@ -639,7 +640,7 @@
             "title": "Nie udało się zapisać typu"
           },
           "saved": {
-            "message": "Typ elementu roboczego został zapisany.",
+            "message": "Typ elementu pracy został zapisany.",
             "title": "Typ zapisany"
           }
         }

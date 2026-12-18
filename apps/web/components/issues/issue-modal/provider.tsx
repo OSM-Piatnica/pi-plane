@@ -19,6 +19,7 @@ import type { TIssueFields } from "@/components/issues/issue-modal/issue-type-se
 import { useUser } from "@/hooks/store/user/user-user";
 import { WorkItemTemplateService } from "@/services/work-item-template.service";
 import { IssueTypeService } from "@/services/issue-type.service";
+import { resolveTemplateTypeId } from "@/helpers/template-type";
 
 const workItemTemplateService = new WorkItemTemplateService();
 const issueTypeService = new IssueTypeService();
@@ -53,10 +54,11 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
       workspaceSlug: string;
       projectId: string;
       templateId: string | null;
+      currentTypeId?: string | null;
       reset: (values: Partial<TIssue>) => void;
       editorRef: React.MutableRefObject<import("@plane/editor").EditorRefApi | null>;
     }) => {
-      const { workspaceSlug: slug, projectId, templateId, reset, editorRef } = propsArg;
+      const { workspaceSlug: slug, projectId, templateId, currentTypeId, reset, editorRef } = propsArg;
       if (!templateId || !projectId) return;
       setIsApplyingTemplate(true);
       try {
@@ -69,7 +71,8 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
           project_id: projectId,
           name: payload.name != null && String(payload.name) !== "" ? String(payload.name) : "",
           description_html: descriptionHtml,
-          type_id: payload.type_id ?? null,
+          // A template without a type leaves the type the person already chose
+          type_id: resolveTemplateTypeId(payload.type_id, currentTypeId),
           state_id: payload.state_id ?? "",
           priority: payload.priority ?? "none",
           label_ids: Array.isArray(payload.label_ids) ? payload.label_ids : [],

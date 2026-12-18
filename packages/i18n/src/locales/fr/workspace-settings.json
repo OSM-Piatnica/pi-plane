@@ -44,6 +44,12 @@
         "add_member": "Ajouter un membre",
         "pending_invites": "Invitations en attente",
         "invitations_sent_successfully": "Invitations envoyées avec succès",
+        "invite_already_members": "Déjà membres de cet espace de travail : {members}",
+        "invite_error_emails_required": "Saisissez au moins une adresse e-mail",
+        "invite_error_invalid_payload": "L’invitation n’a pas pu être traitée. Vérifiez les adresses e-mail et les rôles, puis réessayez.",
+        "invite_error_role_too_high": "Vous ne pouvez pas attribuer un rôle supérieur au vôtre",
+        "invite_error_invalid_email": "{email} n’est pas une adresse e-mail valide",
+        "invite_error_only_role_updatable": "Seul le rôle d’une invitation peut être modifié",
         "leave_confirmation": "Êtes-vous sûr de vouloir quitter l’espace de travail ? Vous n’aurez plus accès à cet espace de travail. Cette action ne peut pas être annulée.",
         "details": {
           "full_name": "Nom complet",

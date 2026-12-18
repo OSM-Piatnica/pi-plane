@@ -44,6 +44,12 @@
         "add_member": "Dodaj członka",
         "pending_invites": "Oczekujące zaproszenia",
         "invitations_sent_successfully": "Zaproszenia wysłano pomyślnie",
+        "invite_already_members": "Już należą do tej przestrzeni: {members}",
+        "invite_error_emails_required": "Wpisz co najmniej jeden adres e-mail",
+        "invite_error_invalid_payload": "Nie udało się przetworzyć zaproszenia. Sprawdź adresy e-mail i role, a następnie spróbuj ponownie.",
+        "invite_error_role_too_high": "Nie można nadać roli wyższej niż własna",
+        "invite_error_invalid_email": "{email} nie jest prawidłowym adresem e-mail",
+        "invite_error_only_role_updatable": "Można zmienić tylko rolę w zaproszeniu",
         "leave_confirmation": "Czy na pewno chcesz opuścić przestrzeń? Stracisz dostęp. Ta akcja jest nieodwracalna.",
         "details": {
           "full_name": "Imię i nazwisko",
@@ -121,7 +127,7 @@
         "export_separate_files": "Eksportuj dane do oddzielnych plików",
         "exporting_projects": "Eksportowane projekty",
         "format": "Format",
-        "filters_info": "Zastosuj filtry, aby wyeksportować określone elementy robocze według Twoich kryteriów.",
+        "filters_info": "Zastosuj filtry, aby wyeksportować określone elementy pracy według Twoich kryteriów.",
         "modal": {
           "title": "Eksport do",
           "toasts": {

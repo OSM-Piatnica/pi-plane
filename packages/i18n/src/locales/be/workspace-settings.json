@@ -44,6 +44,12 @@
         "add_member": "Дадаць удзельніка",
         "pending_invites": "Чакаючыя запрашэнні",
         "invitations_sent_successfully": "Запрашэнні паспяхова адпраўлены",
+        "invite_already_members": "Ужо ўдзельнічаюць у гэтай працоўнай прасторы: {members}",
+        "invite_error_emails_required": "Увядзіце хаця б адзін адрас электроннай пошты",
+        "invite_error_invalid_payload": "Не ўдалося апрацаваць запрашэнне. Праверце адрасы і ролі і паспрабуйце яшчэ раз.",
+        "invite_error_role_too_high": "Вы не можаце прызначыць ролю вышэйшую за вашу",
+        "invite_error_invalid_email": "{email} — недапушчальны адрас электроннай пошты",
+        "invite_error_only_role_updatable": "Можна змяніць толькі ролю запрашэння",
         "leave_confirmation": "Вы ўпэўнены, што хочаце пакінуць працоўную прастору? У вас больш не будзе доступу да яе. Гэта дзеянне нельга адмяніць.",
         "details": {
           "full_name": "Поўнае імя",
