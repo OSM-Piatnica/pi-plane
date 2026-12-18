@@ -560,7 +560,6 @@
           "group_missing": "Skupina už neexistuje",
           "groups_empty": "Zatiaľ žiadne skupiny.",
           "identifier_invalid": "Používajte iba písmená a čísla",
-          "identifier_max_char": "Identifikátor musí mať najviac 5 znakov",
           "label_name_placeholder": "Názov štítku",
           "labels_empty": "Zatiaľ žiadne štítky.",
           "mark_default_state": "Označiť ako predvolený stav",

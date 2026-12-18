@@ -560,7 +560,6 @@
           "group_missing": "그룹이 더 이상 존재하지 않습니다",
           "groups_empty": "아직 그룹이 없습니다.",
           "identifier_invalid": "영문자와 숫자만 사용하세요",
-          "identifier_max_char": "식별자는 5자 이하여야 합니다",
           "label_name_placeholder": "레이블 이름",
           "labels_empty": "아직 레이블이 없습니다.",
           "mark_default_state": "기본 상태로 지정",

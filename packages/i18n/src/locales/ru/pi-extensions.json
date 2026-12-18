@@ -560,7 +560,6 @@
           "group_missing": "Группа больше не существует",
           "groups_empty": "Групп пока нет.",
           "identifier_invalid": "Используйте только буквы и цифры",
-          "identifier_max_char": "Идентификатор должен содержать не более 5 символов",
           "label_name_placeholder": "Название метки",
           "labels_empty": "Меток пока нет.",
           "mark_default_state": "Отметить как состояние по умолчанию",

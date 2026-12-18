@@ -560,7 +560,6 @@
           "group_missing": "El grupo ya no existe",
           "groups_empty": "Aún no hay grupos.",
           "identifier_invalid": "Usa solo letras y números",
-          "identifier_max_char": "El identificador debe tener 5 caracteres o menos",
           "label_name_placeholder": "Nombre de la etiqueta",
           "labels_empty": "Aún no hay etiquetas.",
           "mark_default_state": "Marcar como estado predeterminado",

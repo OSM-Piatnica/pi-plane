@@ -560,7 +560,6 @@
           "group_missing": "グループは存在しなくなりました",
           "groups_empty": "グループはまだありません。",
           "identifier_invalid": "英字と数字のみを使用してください",
-          "identifier_max_char": "識別子は5文字以内にしてください",
           "label_name_placeholder": "ラベル名",
           "labels_empty": "ラベルはまだありません。",
           "mark_default_state": "デフォルトの状態としてマークする",

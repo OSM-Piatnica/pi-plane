@@ -379,7 +379,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                 )}
               />
               <Tooltip
-                label={t("project_id_tooltip_content")}
+                label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
                 layout="stacked"
                 side="right"
                 align="start"

@@ -190,7 +190,7 @@
   "project_id_must_be_at_least_1_character": "ID на проекта трябва да е поне 1 знак",
   "project_id_must_be_at_most_5_characters": "ID на проекта трябва да е най-много 5 знака",
   "project_id": "ID на проекта",
-  "project_id_tooltip_content": "Помага ви да идентифицирате еднозначно работните елементи в проекта. Максимум 50 знака.",
+  "project_id_tooltip_content": "Помага ви да идентифицирате еднозначно работните елементи в проекта. Максимум {max} знака.",
   "description_placeholder": "Описание",
   "only_alphanumeric_non_latin_characters_allowed": "Разрешени са само буквено-цифрови и нелатински знаци.",
   "project_id_is_required": "ID на проекта е задължително",

@@ -191,7 +191,7 @@
   "project_id_must_be_at_least_1_character": "პროექტის ID უნდა იყოს მინიმუმ 1 სიმბოლო",
   "project_id_must_be_at_most_5_characters": "პროექტის ID უნდა იყოს მაქსიმუმ 5 სიმბოლო",
   "project_id": "პროექტის ID",
-  "project_id_tooltip_content": "ეხმარება თქვენ პროექტში სამუშაო ელემენტების უნიკალურად იდენტიფიცირებაში. მაქსიმუმ 5 სიმბოლო.",
+  "project_id_tooltip_content": "ეხმარება თქვენ პროექტში სამუშაო ელემენტების უნიკალურად იდენტიფიცირებაში. მაქსიმუმ {max} სიმბოლო.",
   "description_placeholder": "აღწერა",
   "only_alphanumeric_non_latin_characters_allowed": "დაშვებულია მხოლოდ ალფანუმერული და არა-ლათინური სიმბოლოები.",
   "project_id_is_required": "პროექტის ID სავალდებულოა",

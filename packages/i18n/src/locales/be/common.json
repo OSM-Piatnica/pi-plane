@@ -191,7 +191,7 @@
   "project_id_must_be_at_least_1_character": "ID праекта павінен мець не менш за 1 сімвал",
   "project_id_must_be_at_most_5_characters": "ID праекта павінен мець не болей за 5 сімвалаў",
   "project_id": "ID праекта",
-  "project_id_tooltip_content": "Дапамагае аднозначна ідэнтыфікаваць працоўныя элементы ў праекце. Максімум 50 сімвалаў.",
+  "project_id_tooltip_content": "Дапамагае аднозначна ідэнтыфікаваць працоўныя элементы ў праекце. Максімум {max} сімвалаў.",
   "description_placeholder": "Апісанне",
   "only_alphanumeric_non_latin_characters_allowed": "Дапускаюцца толькі літарна-лічбавыя сімвалы, у тым ліку не лацінскія.",
   "project_id_is_required": "ID праекта абавязковы",

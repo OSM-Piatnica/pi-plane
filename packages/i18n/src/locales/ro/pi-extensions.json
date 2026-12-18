@@ -560,7 +560,6 @@
           "group_missing": "Grupul nu mai există",
           "groups_empty": "Încă nu există grupuri.",
           "identifier_invalid": "Folosește doar litere și cifre",
-          "identifier_max_char": "Identificatorul trebuie să aibă cel mult 5 caractere",
           "label_name_placeholder": "Numele etichetei",
           "labels_empty": "Nicio etichetă încă.",
           "mark_default_state": "Marchează ca stare implicită",

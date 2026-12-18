@@ -560,7 +560,6 @@
           "group_missing": "Gruppe existiert nicht mehr",
           "groups_empty": "Noch keine Gruppen.",
           "identifier_invalid": "Verwenden Sie nur Buchstaben und Zahlen",
-          "identifier_max_char": "Die Kennung darf höchstens 5 Zeichen lang sein",
           "label_name_placeholder": "Labelname",
           "labels_empty": "Noch keine Labels.",
           "mark_default_state": "Als Standardstatus markieren",

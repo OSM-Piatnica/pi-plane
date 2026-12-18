@@ -191,7 +191,7 @@
   "project_id_must_be_at_least_1_character": "O ID do projeto deve ter pelo menos 1 caractere",
   "project_id_must_be_at_most_5_characters": "O ID do projeto deve ter no máximo 5 caracteres",
   "project_id": "ID do projeto",
-  "project_id_tooltip_content": "Ajuda você a identificar itens de trabalho no projeto de forma exclusiva. Máximo de 50 caracteres.",
+  "project_id_tooltip_content": "Ajuda você a identificar itens de trabalho no projeto de forma exclusiva. Máximo de {max} caracteres.",
   "description_placeholder": "Descrição",
   "only_alphanumeric_non_latin_characters_allowed": "Apenas caracteres alfanuméricos e não latinos são permitidos.",
   "project_id_is_required": "O ID do projeto é obrigatório",

@@ -560,7 +560,6 @@
           "group_missing": "Grup tidak ada lagi",
           "groups_empty": "Belum ada grup.",
           "identifier_invalid": "Hanya gunakan huruf dan angka",
-          "identifier_max_char": "Pengidentifikasi harus 5 karakter atau kurang",
           "label_name_placeholder": "Nama label",
           "labels_empty": "Belum ada label.",
           "mark_default_state": "Tandai sebagai status default",

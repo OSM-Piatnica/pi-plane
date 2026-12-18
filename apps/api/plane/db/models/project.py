@@ -21,6 +21,10 @@ from .base import BaseModel
 from .workspace import MONDAY, START_OF_THE_WEEK_CHOICES
 from plane.utils.weekend_days import default_weekend_days, validate_weekend_days
 
+# Longest project identifier (the "PROJ" in PROJ-12); the web constant PROJECT_IDENTIFIER_MAX_LENGTH in
+# packages/constants/src/project.ts must match.
+PROJECT_IDENTIFIER_MAX_LENGTH = 16
+
 ROLE_CHOICES = ((20, "Admin"), (15, "Member"), (5, "Guest"))
 
 
@@ -86,7 +90,9 @@ class Project(ChangeTrackerMixin, BaseModel):
     description_html = models.JSONField(verbose_name="Project Description HTML", blank=True, null=True)
     network = models.PositiveSmallIntegerField(default=2, choices=NETWORK_CHOICES)
     workspace = models.ForeignKey("db.WorkSpace", on_delete=models.CASCADE, related_name="workspace_project")
-    identifier = models.CharField(max_length=12, verbose_name="Project Identifier", db_index=True)
+    identifier = models.CharField(
+        max_length=PROJECT_IDENTIFIER_MAX_LENGTH, verbose_name="Project Identifier", db_index=True
+    )
     default_assignee = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -432,7 +438,7 @@ class ProjectMember(ProjectBaseModel):
 class ProjectIdentifier(AuditModel):
     workspace = models.ForeignKey("db.Workspace", models.CASCADE, related_name="project_identifiers", null=True)
     project = models.OneToOneField(Project, on_delete=models.CASCADE, related_name="project_identifier")
-    name = models.CharField(max_length=12, db_index=True)
+    name = models.CharField(max_length=PROJECT_IDENTIFIER_MAX_LENGTH, db_index=True)
 
     class Meta:
         unique_together = ["name", "workspace", "deleted_at"]
