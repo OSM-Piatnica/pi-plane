@@ -7,8 +7,9 @@
 import { useState } from "react";
 import { useTranslation } from "@plane/i18n";
 import type { TDocumentAnnotation } from "@plane/types";
-import { cn, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import { cn } from "@plane/utils";
 import { TextButton } from "@makeplane/propel/components/text-button";
+import { useLocalizedDates } from "@/hooks/use-localized-dates";
 import { AnnotationEditor } from "./annotation-editor";
 import { isResolved } from "./helpers";
 
@@ -25,13 +26,13 @@ type TAnnotationCardProps = {
   onReply: (body: string) => Promise<void>;
 };
 
-const when = (value: string) => `${renderFormattedDate(value)} ${renderFormattedTime(value)}`;
-
 /** One remark with its replies and the actions the person may take on it. */
 export function AnnotationCard(props: TAnnotationCardProps) {
   const { remark, replies, selected, currentUserId, readOnly, onSelect, onEdit, onToggleResolved, onRemove, onReply } =
     props;
   const { t } = useTranslation();
+  const { formatDate, formatTime } = useLocalizedDates();
+  const when = (value: string) => `${formatDate(value)} ${formatTime(value)}`;
   const [replying, setReplying] = useState(false);
   const resolved = isResolved(remark);
   const own = (annotation: TDocumentAnnotation) => annotation.author !== null && annotation.author === currentUserId;
