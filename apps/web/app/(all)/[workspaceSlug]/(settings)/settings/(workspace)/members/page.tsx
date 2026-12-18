@@ -64,11 +64,13 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
         message: t("workspace_settings.settings.members.invitations_sent_successfully"),
       });
     } catch (error: unknown) {
-      let message = undefined;
-      if (error instanceof Error) {
-        const err = error as Error & { error?: string };
-        message = err.error;
-      }
+      // the service rejects with the API response body (a plain object), not an Error instance
+      const err = (error ?? {}) as { error?: string; workspace_users?: { member?: { display_name?: string } }[] };
+      const existingMembers = (err.workspace_users ?? []).map((user) => user.member?.display_name).filter(Boolean);
+      const message =
+        existingMembers.length > 0
+          ? t("workspace_settings.settings.members.invite_already_members", { members: existingMembers.join(", ") })
+          : err.error;
       setToast({
         type: "error",
         title: t("toast.error"),

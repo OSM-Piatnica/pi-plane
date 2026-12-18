@@ -44,6 +44,7 @@
         "add_member": "Добавить участника",
         "pending_invites": "Ожидающие приглашения",
         "invitations_sent_successfully": "Приглашения отправлены",
+        "invite_already_members": "Уже состоят в этом пространстве: {members}",
         "leave_confirmation": "Подтвердите выход из пространства. Доступ будет утрачен. Это действие нельзя отменить.",
         "details": {
           "full_name": "Полное имя",

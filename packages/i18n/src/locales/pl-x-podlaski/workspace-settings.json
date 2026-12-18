@@ -44,6 +44,7 @@
         "add_member": "Dodaj członka",
         "pending_invites": "Oczekujące zaproszenia",
         "invitations_sent_successfully": "Zaproszenia wysłano pomyślnie",
+        "invite_already_members": "Już należą do tej przestrzeni: {members}",
         "leave_confirmation": "Czy na pewno chcesz opuścić przestrzeń? Stracisz dostęp. Ta akcja jest nieodwracalna.",
         "details": {
           "full_name": "Imię i nazwisko",

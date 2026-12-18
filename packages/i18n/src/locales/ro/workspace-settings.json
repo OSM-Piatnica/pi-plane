@@ -44,6 +44,7 @@
         "add_member": "Adaugă membru",
         "pending_invites": "Invitații în așteptare",
         "invitations_sent_successfully": "Invitațiile au fost trimise cu succes",
+        "invite_already_members": "Sunt deja membri ai acestui spațiu de lucru: {members}",
         "leave_confirmation": "Ești sigur că vrei să părăsești spațiul de lucru? Nu vei mai avea acces la acest spațiu. Această acțiune este ireversibilă.",
         "details": {
           "full_name": "Nume complet",
