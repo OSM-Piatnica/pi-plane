@@ -44,6 +44,12 @@
         "add_member": "メンバーを追加",
         "pending_invites": "保留中の招待",
         "invitations_sent_successfully": "招待が正常に送信されました",
+        "invite_already_members": "すでにこのワークスペースのメンバーです：{members}",
+        "invite_error_emails_required": "メールアドレスを1つ以上入力してください",
+        "invite_error_invalid_payload": "招待を処理できませんでした。メールアドレスとロールを確認して、もう一度お試しください。",
+        "invite_error_role_too_high": "ご自身より上位のロールは割り当てできません",
+        "invite_error_invalid_email": "{email} は有効なメールアドレスではありません",
+        "invite_error_only_role_updatable": "変更できるのは招待のロールのみです",
         "leave_confirmation": "ワークスペースから退出してもよろしいですか？このワークスペースにアクセスできなくなります。この操作は取り消せません。",
         "details": {
           "full_name": "フルネーム",

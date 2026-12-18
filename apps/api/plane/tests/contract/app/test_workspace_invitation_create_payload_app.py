@@ -40,7 +40,23 @@ class TestWorkspaceInvitationCreatePayload:
         response = session_client.post(_url(workspace.slug), {"emails": emails, "role": 5}, format="json")
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data["error_code"] == "INVALID_EMAILS_PAYLOAD"
         assert not WorkspaceMemberInvite.objects.filter(workspace=workspace).exists()
+
+    def test_empty_emails_are_refused_with_a_code(self, session_client, workspace):
+        response = session_client.post(_url(workspace.slug), {"emails": []}, format="json")
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data["error_code"] == "EMAILS_REQUIRED"
+
+    def test_invalid_email_is_refused_with_a_code(self, session_client, workspace):
+        response = session_client.post(
+            _url(workspace.slug), {"emails": [{"email": "not-an-email", "role": 5}]}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data["error_code"] == "INVALID_EMAIL"
+        assert response.data["email"] == "not-an-email"
 
     def test_list_of_objects_is_accepted(self, session_client, workspace):
         with patch("plane.app.views.workspace.invite.workspace_invitation.delay") as send:

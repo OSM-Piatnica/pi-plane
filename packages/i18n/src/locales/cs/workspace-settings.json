@@ -44,6 +44,12 @@
         "add_member": "Přidat člena",
         "pending_invites": "Čekající pozvánky",
         "invitations_sent_successfully": "Pozvánky úspěšně odeslány",
+        "invite_already_members": "Již jsou členy tohoto prostoru: {members}",
+        "invite_error_emails_required": "Zadejte alespoň jednu e-mailovou adresu",
+        "invite_error_invalid_payload": "Pozvánku se nepodařilo zpracovat. Zkontrolujte e-maily a role a zkuste to znovu.",
+        "invite_error_role_too_high": "Nemůžete přiřadit vyšší roli, než máte vy",
+        "invite_error_invalid_email": "{email} není platná e-mailová adresa",
+        "invite_error_only_role_updatable": "Lze změnit pouze roli v pozvánce",
         "leave_confirmation": "Opravdu chcete opustit prostor? Ztratíte přístup. Akce je nevratná.",
         "details": {
           "full_name": "Celé jméno",

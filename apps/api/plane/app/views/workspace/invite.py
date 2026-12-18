@@ -63,7 +63,9 @@ class WorkspaceInvitationsViewset(BaseViewSet):
         emails = request.data.get("emails", [])
         # Check if email is provided
         if not emails:
-            return Response({"error": "Emails are required"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                {"error": "Emails are required", "error_code": "EMAILS_REQUIRED"}, status=status.HTTP_400_BAD_REQUEST
+            )
 
         # Each entry is an object with an email and, optionally, an integer role
         if not isinstance(emails, list) or not all(
@@ -71,7 +73,10 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             for email in emails
         ):
             return Response(
-                {"error": "Emails must be a list of objects with an email and a role"},
+                {
+                    "error": "Emails must be a list of objects with an email and a role",
+                    "error_code": "INVALID_EMAILS_PAYLOAD",
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -81,7 +86,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
         # Check if any invited user has an higher role
         if len([email for email in emails if int(email.get("role", 5)) > requesting_user.role]):
             return Response(
-                {"error": "You cannot invite a user with higher role"},
+                {"error": "You cannot invite a user with higher role", "error_code": "ROLE_TOO_HIGH"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -103,6 +108,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             return Response(
                 {
                     "error": "Some users are already member of workspace",
+                    "error_code": "ALREADY_MEMBERS",
                     "workspace_users": WorkSpaceMemberSerializer(workspace_members, many=True).data,
                 },
                 status=status.HTTP_400_BAD_REQUEST,
@@ -129,7 +135,9 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             except ValidationError:
                 return Response(
                     {
-                        "error": f"Invalid email - {email} provided a valid email address is required to send the invite"  # noqa: E501
+                        "error": f"Invalid email - {email} provided a valid email address is required to send the invite",  # noqa: E501
+                        "error_code": "INVALID_EMAIL",
+                        "email": email["email"],
                     },
                     status=status.HTTP_400_BAD_REQUEST,
                 )
@@ -156,7 +164,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
         # SECURITY: only ``role`` is writable; both the current and the new role are capped at the requester's own role.
         if not isinstance(request.data, dict) or set(request.data) != {"role"}:
             return Response(
-                {"error": "Only the role of an invitation can be updated"},
+                {"error": "Only the role of an invitation can be updated", "error_code": "ONLY_ROLE_UPDATABLE"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -168,7 +176,7 @@ class WorkspaceInvitationsViewset(BaseViewSet):
         requesting_user = WorkspaceMember.objects.get(workspace__slug=slug, member=request.user, is_active=True)
         if max(serializer.validated_data["role"], workspace_member_invite.role) > requesting_user.role:
             return Response(
-                {"error": "You cannot invite a user with higher role"},
+                {"error": "You cannot invite a user with higher role", "error_code": "ROLE_TOO_HIGH"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
