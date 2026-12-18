@@ -150,6 +150,7 @@
       "description": "Pravidla a typy vztahů. Později je můžete změnit v nastavení pracovních postupů projektu.",
       "title": "Pokročilé možnosti"
     },
+    "created": "Projekt {name} byl vytvořen.",
     "features": {
       "cycles": {
         "description": "Rozdělte práci do opakujících se časových úseků.",

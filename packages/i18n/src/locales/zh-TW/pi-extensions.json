@@ -150,6 +150,7 @@
       "description": "規則與關係類型。之後可在專案的工作流程設定中變更。",
       "title": "進階選項"
     },
+    "created": "專案 {name} 已建立。",
     "features": {
       "cycles": {
         "description": "在週期性的時間段內安排工作。",

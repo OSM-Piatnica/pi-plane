@@ -150,6 +150,7 @@
       "description": "规则和关系类型。之后可在项目的工作流设置中更改。",
       "title": "高级选项"
     },
+    "created": "项目 {name} 已创建。",
     "features": {
       "cycles": {
         "description": "以循环周期对工作进行限时管理。",

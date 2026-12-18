@@ -150,6 +150,7 @@
       "description": "Règles et types de relation. Vous pourrez les modifier plus tard dans les paramètres de workflow du projet.",
       "title": "Options avancées"
     },
+    "created": "Le projet {name} a été créé.",
     "features": {
       "cycles": {
         "description": "Découpez le travail en périodes récurrentes.",

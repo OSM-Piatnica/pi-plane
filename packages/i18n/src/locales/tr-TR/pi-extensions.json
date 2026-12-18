@@ -150,6 +150,7 @@
       "description": "Kurallar ve ilişki türleri. Bunları daha sonra projenin iş akışı ayarlarından değiştirebilirsiniz.",
       "title": "Gelişmiş seçenekler"
     },
+    "created": "{name} projesi oluşturuldu.",
     "features": {
       "cycles": {
         "description": "Çalışmayı tekrarlayan dönemlerde zamana bağlayın.",

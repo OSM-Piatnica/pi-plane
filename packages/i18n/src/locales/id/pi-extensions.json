@@ -150,6 +150,7 @@
       "description": "Aturan dan jenis relasi. Anda dapat mengubahnya nanti di pengaturan alur kerja proyek.",
       "title": "Opsi lanjutan"
     },
+    "created": "Proyek {name} telah dibuat.",
     "features": {
       "cycles": {
         "description": "Batasi waktu pekerjaan dalam periode berulang.",

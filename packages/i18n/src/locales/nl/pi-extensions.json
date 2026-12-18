@@ -150,6 +150,7 @@
       "description": "Regels en relatietypen. Je kunt ze later wijzigen in de workflowinstellingen van het project.",
       "title": "Geavanceerde opties"
     },
+    "created": "Project {name} is aangemaakt.",
     "features": {
       "cycles": {
         "description": "Timebox werk in terugkerende periodes.",

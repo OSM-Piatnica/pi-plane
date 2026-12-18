@@ -150,6 +150,7 @@
       "description": "Quy tắc và loại quan hệ. Bạn có thể thay đổi sau trong cài đặt quy trình làm việc của dự án.",
       "title": "Tùy chọn nâng cao"
     },
+    "created": "Dự án {name} đã được tạo.",
     "features": {
       "cycles": {
         "description": "Đóng khung thời gian công việc theo các chu kỳ lặp lại.",

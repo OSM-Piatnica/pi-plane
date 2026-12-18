@@ -150,6 +150,7 @@
       "description": "Rules and relation types. You can change them later in the project's Workflows settings.",
       "title": "Advanced options"
     },
+    "created": "Project {name} was created.",
     "features": {
       "cycles": {
         "description": "Timebox work in recurring periods.",
