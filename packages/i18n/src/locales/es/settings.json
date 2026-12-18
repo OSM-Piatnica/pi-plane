@@ -129,6 +129,24 @@
         "title": "Aún no hay elementos de trabajo",
         "description": "Suscríbete a los elementos de trabajo que te interesen, rastréalos todos aquí."
       }
+    },
+    "microsoft_todo": {
+      "description": "Reciba sus elementos de trabajo en Microsoft To Do, una lista por proyecto. Marcar allí una tarea como completada la marca como terminada en Pi-Plane.",
+      "connect": "Conectar Microsoft To Do",
+      "disconnect": "Desconectar",
+      "reconnect": "Volver a conectar",
+      "connected_as": "Conectado como {email}",
+      "last_synced": "Última sincronización: {time}",
+      "first_sync": "La primera sincronización puede tardar unos minutos.",
+      "needs_sign_in": "Microsoft ya no acepta esta conexión. Vuelva a conectar para seguir sincronizando sus elementos de trabajo.",
+      "disconnect_note": "Al desconectar se detiene la sincronización. Las listas que ya están en Microsoft To Do se conservan.",
+      "disconnected": "Microsoft To Do está desconectado.",
+      "result": {
+        "connected": "Microsoft To Do está conectado. Sus elementos de trabajo aparecerán allí en unos minutos.",
+        "denied": "La conexión se canceló en Microsoft.",
+        "failed": "No se pudo conectar Microsoft To Do. Inténtelo de nuevo.",
+        "unavailable": "Microsoft To Do no está disponible en este Pi-Plane."
+      }
     }
   },
   "themes": {

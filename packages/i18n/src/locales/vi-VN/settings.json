@@ -129,6 +129,24 @@
         "title": "Chưa có mục công việc",
         "description": "Đăng ký mục công việc bạn quan tâm, theo dõi tất cả chúng tại đây."
       }
+    },
+    "microsoft_todo": {
+      "description": "Nhận các mục công việc của bạn trong Microsoft To Do, mỗi dự án một danh sách. Đánh dấu hoàn thành một tác vụ ở đó sẽ đánh dấu mục công việc là đã xong trong Pi-Plane.",
+      "connect": "Kết nối Microsoft To Do",
+      "disconnect": "Ngắt kết nối",
+      "reconnect": "Kết nối lại",
+      "connected_as": "Đã kết nối với {email}",
+      "last_synced": "Đồng bộ lần cuối: {time}",
+      "first_sync": "Lần đồng bộ đầu tiên có thể mất vài phút.",
+      "needs_sign_in": "Microsoft không còn chấp nhận kết nối này. Hãy kết nối lại để tiếp tục đồng bộ các mục công việc.",
+      "disconnect_note": "Ngắt kết nối sẽ dừng đồng bộ. Các danh sách đã có trong Microsoft To Do vẫn được giữ lại.",
+      "disconnected": "Đã ngắt kết nối Microsoft To Do.",
+      "result": {
+        "connected": "Đã kết nối Microsoft To Do. Các mục công việc của bạn sẽ xuất hiện ở đó trong vài phút.",
+        "denied": "Việc kết nối đã bị hủy trong Microsoft.",
+        "failed": "Không thể kết nối Microsoft To Do. Vui lòng thử lại.",
+        "unavailable": "Microsoft To Do không khả dụng trên Pi-Plane này."
+      }
     }
   },
   "themes": {

@@ -11,6 +11,7 @@ import type {
   TInstanceEmailConfigurationKeys,
   TInstanceImageConfigurationKeys,
   TInstanceAuthenticationKeys,
+  TInstanceMicrosoftTodoConfigurationKeys,
   TInstanceSharePointConfigurationKeys,
   TInstanceUploadConfigurationKeys,
   TInstanceWorkspaceConfigurationKeys,
@@ -109,6 +110,7 @@ export type TInstanceConfigurationKeys =
   | TInstanceEmailConfigurationKeys
   | TInstanceImageConfigurationKeys
   | TInstanceAuthenticationKeys
+  | TInstanceMicrosoftTodoConfigurationKeys
   | TInstanceSharePointConfigurationKeys
   | TInstanceUploadConfigurationKeys
   | TInstanceWorkspaceConfigurationKeys;

@@ -129,6 +129,24 @@
         "title": "Nicio activitate urmărită",
         "description": "Abonează-te la activitățile care te interesează și urmărește-le pe toate aici."
       }
+    },
+    "microsoft_todo": {
+      "description": "Primiți elementele de lucru în Microsoft To Do, câte o listă pentru fiecare proiect. Bifarea unei sarcini acolo marchează elementul de lucru ca finalizat în Pi-Plane.",
+      "connect": "Conectați Microsoft To Do",
+      "disconnect": "Deconectați",
+      "reconnect": "Conectați din nou",
+      "connected_as": "Conectat ca {email}",
+      "last_synced": "Ultima sincronizare: {time}",
+      "first_sync": "Prima sincronizare poate dura câteva minute.",
+      "needs_sign_in": "Microsoft nu mai acceptă această conexiune. Conectați-vă din nou pentru a păstra elementele de lucru sincronizate.",
+      "disconnect_note": "Deconectarea oprește sincronizarea. Listele existente deja în Microsoft To Do rămân acolo.",
+      "disconnected": "Microsoft To Do a fost deconectat.",
+      "result": {
+        "connected": "Microsoft To Do este conectat. Elementele de lucru vor apărea acolo în câteva minute.",
+        "denied": "Conectarea a fost anulată în Microsoft.",
+        "failed": "Microsoft To Do nu a putut fi conectat. Încercați din nou.",
+        "unavailable": "Microsoft To Do nu este disponibil în acest Pi-Plane."
+      }
     }
   },
   "themes": {

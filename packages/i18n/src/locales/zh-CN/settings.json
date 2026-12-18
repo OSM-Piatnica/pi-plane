@@ -129,6 +129,24 @@
         "title": "尚无工作项",
         "description": "订阅您感兴趣的工作项，在这里跟踪所有这些工作项。"
       }
+    },
+    "microsoft_todo": {
+      "description": "在 Microsoft To Do 中查看您的工作项，每个项目一个列表。在那里勾选任务即可在 Pi-Plane 中将工作项标记为完成。",
+      "connect": "连接 Microsoft To Do",
+      "disconnect": "断开连接",
+      "reconnect": "重新连接",
+      "connected_as": "已连接为 {email}",
+      "last_synced": "上次同步：{time}",
+      "first_sync": "首次同步可能需要几分钟。",
+      "needs_sign_in": "Microsoft 不再接受此连接。请重新连接，以继续同步您的工作项。",
+      "disconnect_note": "断开连接将停止同步。Microsoft To Do 中已有的列表会保留。",
+      "disconnected": "已断开 Microsoft To Do 的连接。",
+      "result": {
+        "connected": "已连接 Microsoft To Do。您的工作项将在几分钟内显示在那里。",
+        "denied": "已在 Microsoft 中取消连接。",
+        "failed": "无法连接 Microsoft To Do，请重试。",
+        "unavailable": "此 Pi-Plane 不支持 Microsoft To Do。"
+      }
     }
   },
   "themes": {

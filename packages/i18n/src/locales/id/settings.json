@@ -129,6 +129,24 @@
         "title": "Belum ada item kerja",
         "description": "Langganan item kerja yang Anda minati, lacak semuanya di sini."
       }
+    },
+    "microsoft_todo": {
+      "description": "Dapatkan item kerja Anda di Microsoft To Do, satu daftar per proyek. Mencentang tugas di sana menandai item kerja sebagai selesai di Pi-Plane.",
+      "connect": "Hubungkan Microsoft To Do",
+      "disconnect": "Putuskan",
+      "reconnect": "Hubungkan lagi",
+      "connected_as": "Terhubung sebagai {email}",
+      "last_synced": "Sinkronisasi terakhir: {time}",
+      "first_sync": "Sinkronisasi pertama dapat memakan waktu beberapa menit.",
+      "needs_sign_in": "Microsoft tidak lagi menerima koneksi ini. Hubungkan lagi agar item kerja Anda tetap tersinkron.",
+      "disconnect_note": "Memutuskan koneksi menghentikan sinkronisasi. Daftar yang sudah ada di Microsoft To Do tetap ada.",
+      "disconnected": "Microsoft To Do telah diputuskan.",
+      "result": {
+        "connected": "Microsoft To Do terhubung. Item kerja Anda akan muncul di sana dalam beberapa menit.",
+        "denied": "Penghubungan dibatalkan di Microsoft.",
+        "failed": "Microsoft To Do tidak dapat dihubungkan. Coba lagi.",
+        "unavailable": "Microsoft To Do tidak tersedia di Pi-Plane ini."
+      }
     }
   },
   "themes": {

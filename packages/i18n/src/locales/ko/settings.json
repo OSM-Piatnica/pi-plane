@@ -129,6 +129,24 @@
         "title": "작업 항목 없음",
         "description": "관심 있는 작업 항목을 구독하고 여기에서 모두 추적하세요."
       }
+    },
+    "microsoft_todo": {
+      "description": "작업 항목을 Microsoft To Do에서 프로젝트별 목록으로 확인합니다. 그곳에서 작업을 완료로 표시하면 Pi-Plane의 작업 항목도 완료됩니다.",
+      "connect": "Microsoft To Do 연결",
+      "disconnect": "연결 해제",
+      "reconnect": "다시 연결",
+      "connected_as": "{email}(으)로 연결됨",
+      "last_synced": "마지막 동기화: {time}",
+      "first_sync": "첫 동기화에는 몇 분이 걸릴 수 있습니다.",
+      "needs_sign_in": "Microsoft에서 더 이상 이 연결을 허용하지 않습니다. 작업 항목을 계속 동기화하려면 다시 연결하십시오.",
+      "disconnect_note": "연결을 해제하면 동기화가 중지됩니다. Microsoft To Do에 이미 있는 목록은 그대로 유지됩니다.",
+      "disconnected": "Microsoft To Do 연결이 해제되었습니다.",
+      "result": {
+        "connected": "Microsoft To Do가 연결되었습니다. 몇 분 안에 작업 항목이 표시됩니다.",
+        "denied": "Microsoft에서 연결이 취소되었습니다.",
+        "failed": "Microsoft To Do를 연결할 수 없습니다. 다시 시도하십시오.",
+        "unavailable": "이 Pi-Plane에서는 Microsoft To Do를 사용할 수 없습니다."
+      }
     }
   },
   "themes": {

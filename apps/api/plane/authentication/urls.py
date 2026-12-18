@@ -6,6 +6,8 @@
 from django.urls import path
 
 from .views import (
+    MicrosoftTodoCallbackEndpoint,
+    MicrosoftTodoConnectEndpoint,
     CSRFTokenEndpoint,
     ForgotPasswordEndpoint,
     SetUserPasswordEndpoint,
@@ -131,6 +133,9 @@ urlpatterns = [
     ),
     path("change-password/", ChangePasswordEndpoint.as_view(), name="forgot-password"),
     path("set-password/", SetUserPasswordEndpoint.as_view(), name="set-password"),
+    ## Connect Microsoft To Do (profile settings → Integrations), see views/microsoft_todo.py
+    path("microsoft-todo/", MicrosoftTodoConnectEndpoint.as_view(), name="microsoft-todo-connect"),
+    path("microsoft-todo/callback/", MicrosoftTodoCallbackEndpoint.as_view(), name="microsoft-todo-callback"),
     ## OpenID Connect single sign-on (Microsoft Entra, any OIDC provider), see provider/oidc/registry.py
     path("oidc/<slug:provider>/", OidcInitiateEndpoint.as_view(), name="oidc-initiate"),
     path("oidc/<slug:provider>/callback/", OidcCallbackEndpoint.as_view(), name="oidc-callback"),

@@ -129,6 +129,24 @@
         "title": "Keine abonnierten Arbeitselemente",
         "description": "Abonnieren Sie die Arbeitselemente, die Sie interessieren, und verfolgen Sie sie hier."
       }
+    },
+    "microsoft_todo": {
+      "description": "Ihre Arbeitselemente in Microsoft To Do, eine Liste pro Projekt. Eine dort abgehakte Aufgabe wird in Pi-Plane als erledigt markiert.",
+      "connect": "Microsoft To Do verbinden",
+      "disconnect": "Trennen",
+      "reconnect": "Erneut verbinden",
+      "connected_as": "Verbunden als {email}",
+      "last_synced": "Zuletzt synchronisiert: {time}",
+      "first_sync": "Die erste Synchronisierung kann einige Minuten dauern.",
+      "needs_sign_in": "Microsoft akzeptiert diese Verbindung nicht mehr. Verbinden Sie erneut, damit Ihre Arbeitselemente synchron bleiben.",
+      "disconnect_note": "Das Trennen beendet die Synchronisierung. Listen in Microsoft To Do bleiben erhalten.",
+      "disconnected": "Microsoft To Do ist getrennt.",
+      "result": {
+        "connected": "Microsoft To Do ist verbunden. Ihre Arbeitselemente erscheinen dort in wenigen Minuten.",
+        "denied": "Das Verbinden wurde bei Microsoft abgebrochen.",
+        "failed": "Microsoft To Do konnte nicht verbunden werden. Bitte erneut versuchen.",
+        "unavailable": "Microsoft To Do ist in diesem Pi-Plane nicht verfügbar."
+      }
     }
   },
   "themes": {

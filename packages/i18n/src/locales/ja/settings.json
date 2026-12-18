@@ -129,6 +129,24 @@
         "title": "作業項目がまだありません",
         "description": "興味のある作業項目を購読して、ここですべてを追跡できます。"
       }
+    },
+    "microsoft_todo": {
+      "description": "作業項目を Microsoft To Do に表示します（プロジェクトごとに 1 つのリスト）。そこでタスクを完了にすると、Pi-Plane の作業項目も完了になります。",
+      "connect": "Microsoft To Do に接続",
+      "disconnect": "接続を解除",
+      "reconnect": "再接続",
+      "connected_as": "{email} として接続済み",
+      "last_synced": "最終同期：{time}",
+      "first_sync": "最初の同期には数分かかる場合があります。",
+      "needs_sign_in": "Microsoft はこの接続を受け付けなくなりました。作業項目の同期を続けるには再接続してください。",
+      "disconnect_note": "接続を解除すると同期が停止します。Microsoft To Do にあるリストはそのまま残ります。",
+      "disconnected": "Microsoft To Do の接続を解除しました。",
+      "result": {
+        "connected": "Microsoft To Do に接続しました。数分以内に作業項目が表示されます。",
+        "denied": "Microsoft で接続がキャンセルされました。",
+        "failed": "Microsoft To Do に接続できませんでした。もう一度お試しください。",
+        "unavailable": "この Pi-Plane では Microsoft To Do を利用できません。"
+      }
     }
   },
   "themes": {
