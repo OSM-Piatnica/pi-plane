@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Použitie šablóny pracovnej položky zlyhalo.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Vyberte osobu",
+    "approvers_required": "Vyberte schvaľovateľa pre každý krok.",
+    "approvers_title": "Schvaľovatelia",
     "dropdown_placeholder": "Šablóna",
     "loading": "Načítavanie šablón…",
-    "none": "Žiadna šablóna"
+    "none": "Žiadna šablóna",
+    "workflow_unresolved": "Žiadny aktívny člen skupiny „{group}“ nepatrí do tohto projektu, takže krok „{step}“ nemožno schváliť. Šablóna nebola použitá."
   },
   "work_item_types": {
     "acceptance_option": "Akceptácia",
@@ -703,7 +708,15 @@
           "template_name_label": "Názov šablóny",
           "template_name_placeholder": "napr. Hlásenie chyby",
           "template_note_label": "Popis (pre váš tím)",
-          "template_note_placeholder": "Na čo je táto šablóna určená (voliteľné; nejde o popis pracovnej položky)."
+          "template_note_placeholder": "Na čo je táto šablóna určená (voliteľné; nejde o popis pracovnej položky).",
+          "workflow_add_step": "Pridať krok",
+          "workflow_enable": "Urobiť z tejto šablóny akceptáciu",
+          "workflow_hint": "Kroky spôsobia, že táto šablóna spustí akceptáciu. Každý krok schvaľuje jedna osoba z vybranej skupiny; osoba sa vyberá pri vytvorení akceptácie.",
+          "workflow_step_due": "Termín, dni od vytvorenia",
+          "workflow_step_group": "Schvaľujúca skupina",
+          "workflow_step_name": "Názov kroku",
+          "workflow_step_remove": "Odstrániť krok",
+          "workflow_title": "Priebeh akceptácie"
         },
         "heading": "Šablóny pracovných položiek",
         "table": {

@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Nu s-a putut aplica șablonul de activitate.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Alege o persoană",
+    "approvers_required": "Alege un aprobator pentru fiecare pas.",
+    "approvers_title": "Aprobatori",
     "dropdown_placeholder": "Șablon",
     "loading": "Se încarcă șabloanele…",
-    "none": "Niciun șablon"
+    "none": "Niciun șablon",
+    "workflow_unresolved": "Niciun membru activ al grupului „{group}” nu face parte din acest proiect, deci pasul „{step}” nu poate fi aprobat. Șablonul nu a fost aplicat."
   },
   "work_item_types": {
     "acceptance_option": "Acceptare",
@@ -703,7 +708,15 @@
           "template_name_label": "Numele șablonului",
           "template_name_placeholder": "de ex. Raport de eroare",
           "template_note_label": "Descriere (pentru echipa ta)",
-          "template_note_placeholder": "Pentru ce este acest șablon (opțional; aceasta nu este descrierea activității)."
+          "template_note_placeholder": "Pentru ce este acest șablon (opțional; aceasta nu este descrierea activității).",
+          "workflow_add_step": "Adaugă pas",
+          "workflow_enable": "Transformă acest șablon într-o acceptare",
+          "workflow_hint": "Pașii fac ca acest șablon să pornească o acceptare. Fiecare pas este aprobat de o persoană din grupul ales; persoana se alege la crearea acceptării.",
+          "workflow_step_due": "Termen, zile de la creare",
+          "workflow_step_group": "Grup aprobator",
+          "workflow_step_name": "Numele pasului",
+          "workflow_step_remove": "Elimină pasul",
+          "workflow_title": "Fluxul de acceptare"
         },
         "heading": "Șabloane de activitate",
         "table": {

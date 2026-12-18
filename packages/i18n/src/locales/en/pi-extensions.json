@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Could not apply the work item template.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Choose a person",
+    "approvers_required": "Choose an approver for every step.",
+    "approvers_title": "Approvers",
     "dropdown_placeholder": "Template",
     "loading": "Loading templates…",
-    "none": "No template"
+    "none": "No template",
+    "workflow_unresolved": "No active member of the group “{group}” belongs to this project, so the step “{step}” cannot be approved. The template was not applied."
   },
   "work_item_types": {
     "acceptance_option": "Acceptance",
@@ -703,7 +708,15 @@
           "template_name_label": "Template name",
           "template_name_placeholder": "e.g. Bug report",
           "template_note_label": "Description (for your team)",
-          "template_note_placeholder": "What this template is for (optional; this is not the work item description)."
+          "template_note_placeholder": "What this template is for (optional; this is not the work item description).",
+          "workflow_add_step": "Add step",
+          "workflow_enable": "Make this template an acceptance",
+          "workflow_hint": "Steps make this template start an acceptance. Each step is approved by one person from the group you choose; the person is picked when the acceptance is created.",
+          "workflow_step_due": "Due, days after creation",
+          "workflow_step_group": "Approving group",
+          "workflow_step_name": "Step name",
+          "workflow_step_remove": "Remove step",
+          "workflow_title": "Acceptance workflow"
         },
         "heading": "Work item templates",
         "table": {

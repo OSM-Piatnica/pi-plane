@@ -11,7 +11,13 @@ import { normalizeIssuePropertyValuesForApi } from "@/helpers/issue-type-propert
 import { observer } from "mobx-react";
 import type { UseFormWatch } from "react-hook-form";
 import { DEFAULT_WORK_ITEM_FORM_VALUES } from "@plane/constants";
-import type { ISearchIssueResponse, TIssue, TIssuePropertyValueErrors, TIssuePropertyValues } from "@plane/types";
+import type {
+  ISearchIssueResponse,
+  TIssue,
+  TIssuePropertyValueErrors,
+  TIssuePropertyValues,
+  TWorkItemTemplateResolvedStep,
+} from "@plane/types";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import { IssueModalContext } from "@/components/issues/issue-modal/context";
@@ -37,6 +43,8 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
   const { t } = useTranslation();
   const [workItemTemplateId, setWorkItemTemplateId] = useState<string | null>(null);
   const [isApplyingTemplate, setIsApplyingTemplate] = useState(false);
+  const [approvalWorkflow, setApprovalWorkflow] = useState<TWorkItemTemplateResolvedStep[]>([]);
+  const [approvalApprovers, setApprovalApprovers] = useState<Record<string, string>>({});
   const [selectedParentIssue, setSelectedParentIssue] = useState<ISearchIssueResponse | null>(null);
   const [issuePropertyValues, setIssuePropertyValues] = useState<TIssuePropertyValues>({});
   const [issuePropertyValueErrors, setIssuePropertyValueErrors] = useState<TIssuePropertyValueErrors>({});
@@ -65,6 +73,29 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
       try {
         const data = await workItemTemplateService.retrieve(slug, templateId, projectId);
         const payload = data.resolved_payload ?? data.payload ?? {};
+        // A template with a workflow starts an acceptance: each step is approved by a person of its group
+        const workflow = data.resolved_payload?.workflow ?? [];
+        const unresolved = workflow.find((step) => step.unresolved);
+        if (unresolved) {
+          setToast({
+            type: "error",
+            title: t("error"),
+            message: t("work_item_templates.workflow_unresolved", {
+              group: unresolved.approver_group_name,
+              step: unresolved.name,
+            }),
+          });
+          setWorkItemTemplateId(null);
+          return;
+        }
+        const approvalType =
+          workflow.length > 0 ? await issueTypeService.ensureProjectApprovalType(slug, projectId) : null;
+        setApprovalWorkflow(workflow);
+        setApprovalApprovers(
+          Object.fromEntries(
+            workflow.filter((step) => step.candidates.length === 1).map((step) => [step.key, step.candidates[0].id])
+          )
+        );
         const descriptionHtml =
           payload.description_html && payload.description_html !== "" ? String(payload.description_html) : "<p></p>";
         reset({
@@ -73,7 +104,7 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
           name: payload.name != null && String(payload.name) !== "" ? String(payload.name) : "",
           description_html: descriptionHtml,
           // A template without a type leaves the type the person already chose
-          type_id: resolveTemplateTypeId(payload.type_id, currentTypeId),
+          type_id: approvalType?.id ?? resolveTemplateTypeId(payload.type_id, currentTypeId),
           state_id: payload.state_id ?? "",
           priority: payload.priority ?? "none",
           label_ids: Array.isArray(payload.label_ids) ? payload.label_ids : [],
@@ -176,8 +207,23 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
     []
   );
 
+  const setApprovalApprover = useCallback((stepKey: string, userId: string) => {
+    setApprovalApprovers((current) => ({ ...current, [stepKey]: userId }));
+  }, []);
+
+  // Without a template there is no workflow to approve
+  useEffect(() => {
+    if (workItemTemplateId === null) {
+      setApprovalWorkflow([]);
+      setApprovalApprovers({});
+    }
+  }, [workItemTemplateId]);
+
   const contextValue = useMemo(
     () => ({
+      approvalWorkflow,
+      approvalApprovers,
+      setApprovalApprover,
       allowedProjectIds: allowedProjectIds ?? projectIdsWithCreatePermissions,
       workItemTemplateId,
       setWorkItemTemplateId,
@@ -215,6 +261,9 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
       handleCreateUpdatePropertyValues,
       handleProjectEntitiesFetch,
       handleTemplateChange,
+      approvalWorkflow,
+      approvalApprovers,
+      setApprovalApprover,
     ]
   );
 

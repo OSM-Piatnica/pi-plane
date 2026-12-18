@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "작업 항목 템플릿을 적용할 수 없습니다.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "사람 선택",
+    "approvers_required": "모든 단계에 승인자를 선택하세요.",
+    "approvers_title": "승인자",
     "dropdown_placeholder": "템플릿",
     "loading": "템플릿 로딩 중…",
-    "none": "템플릿 없음"
+    "none": "템플릿 없음",
+    "workflow_unresolved": "그룹 \"{group}\"의 활성 구성원이 이 프로젝트에 없어 \"{step}\" 단계를 승인할 수 없습니다. 템플릿이 적용되지 않았습니다."
   },
   "work_item_types": {
     "acceptance_option": "승인",
@@ -703,7 +708,15 @@
           "template_name_label": "템플릿 이름",
           "template_name_placeholder": "예: 버그 신고",
           "template_note_label": "설명(팀을 위한)",
-          "template_note_placeholder": "이 템플릿의 용도(선택 사항이며 작업 항목 설명이 아닙니다)."
+          "template_note_placeholder": "이 템플릿의 용도(선택 사항이며 작업 항목 설명이 아닙니다).",
+          "workflow_add_step": "단계 추가",
+          "workflow_enable": "이 템플릿을 승인으로 만들기",
+          "workflow_hint": "단계를 추가하면 이 템플릿으로 승인이 시작됩니다. 각 단계는 선택한 그룹의 한 사람이 승인하며, 그 사람은 승인을 만들 때 선택합니다.",
+          "workflow_step_due": "기한(생성 후 일수)",
+          "workflow_step_group": "승인 그룹",
+          "workflow_step_name": "단계 이름",
+          "workflow_step_remove": "단계 삭제",
+          "workflow_title": "승인 흐름"
         },
         "heading": "작업 항목 템플릿",
         "table": {

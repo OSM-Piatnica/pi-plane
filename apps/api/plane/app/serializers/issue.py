@@ -132,6 +132,9 @@ class IssueCreateSerializer(BaseSerializer):
         choices=["finish_date", "target_date"], write_only=True, required=False
     )
     group_assignee_ids = serializers.ListField(child=serializers.UUIDField(), write_only=True, required=False)
+    # The workflow of a new acceptance, with the approvers chosen from a template's groups (see
+    # utils/approval/template_workflow.py); only a new work item of kind approval takes it
+    approval_workflow = serializers.ListField(child=serializers.DictField(), write_only=True, required=False)
     project_id = serializers.UUIDField(source="project.id", read_only=True)
     workspace_id = serializers.UUIDField(source="workspace.id", read_only=True)
 
@@ -261,6 +264,9 @@ class IssueCreateSerializer(BaseSerializer):
         refuse_system_managed_state(getattr(self, "instance", None), attrs.get("state"))
         if getattr(self, "instance", None) is None and "type" in attrs:
             refuse_review_creation(attrs.get("type"))
+        self._creation_workflow = None
+        if attrs.get("approval_workflow") is not None:
+            self._creation_workflow = self._check_approval_workflow(attrs.pop("approval_workflow"), attrs.get("type"))
 
         from crum import get_current_user
         from plane.utils.workflow import (
@@ -377,6 +383,25 @@ class IssueCreateSerializer(BaseSerializer):
 
         return attrs
 
+    def _check_approval_workflow(self, entries, issue_type):
+        """The chosen workflow of a new acceptance, as the request of the workflow, or a 400."""
+        from django.utils import timezone
+
+        from plane.utils.approval.service import ApprovalRequestError
+        from plane.utils.approval.template_workflow import validate_creation_workflow
+
+        if getattr(self, "instance", None) is not None or issue_type is None or issue_type.kind != "approval":
+            raise serializers.ValidationError({"approval_workflow": "Only a new acceptance takes a workflow."})
+        try:
+            return validate_creation_workflow(
+                workspace_id=self.context["workspace_id"],
+                project_id=self.context["project_id"],
+                entries=entries,
+                today=timezone.localdate(),
+            )
+        except ApprovalRequestError as error:
+            raise serializers.ValidationError({"approval_workflow": error.message, "error_code": error.code})
+
     def create(self, validated_data):
         assignees = validated_data.pop("assignee_ids", None)
         group_assignees = validated_data.pop("group_assignee_ids", None)
@@ -473,7 +498,12 @@ class IssueCreateSerializer(BaseSerializer):
 
         # A new work item of kind approval gets its acceptance with one step (C1)
         request = self.context.get("request")
-        after_work_item_created(issue, getattr(request, "user", None) if request else None)
+        actor = getattr(request, "user", None) if request else None
+        after_work_item_created(issue, actor)
+        if getattr(self, "_creation_workflow", None):
+            from plane.utils.approval.template_workflow import apply_creation_workflow
+
+            apply_creation_workflow(issue, self._creation_workflow, actor)
 
         return issue
 

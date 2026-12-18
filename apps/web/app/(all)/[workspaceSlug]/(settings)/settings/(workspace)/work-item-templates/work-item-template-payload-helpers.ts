@@ -43,6 +43,7 @@ export function mapWorkItemTemplateToFormValues(template: TWorkItemTemplate): TW
     projectId: template.project_id,
     workItemName: payload.name ?? "",
     workItemDescriptionPlain: descriptionHtmlToPlain(payload.description_html),
+    workflow: payload.workflow ?? [],
     type_id: payload.type_id ?? null,
     state_id: payload.state_id ?? "",
     priority: payload.priority ?? "none",
@@ -72,12 +73,15 @@ export function buildWorkItemTemplatePayloadFromFormValues(
     description_html: plainTextToDescriptionHtml(values.workItemDescriptionPlain),
     priority: values.priority ?? "none",
     assignee_ids: values.assignee_ids?.length ? values.assignee_ids : [],
-    type_id: values.type_id ?? null,
+    // a template with a workflow makes an acceptance and has no type of its own
+    type_id: values.workflow.length > 0 ? null : (values.type_id ?? null),
     estimate_point: values.estimate_point ?? null,
     start_date: values.start_date ?? null,
     finish_date: values.finish_date ?? null,
     target_date: values.target_date ?? null,
   };
+
+  if (values.workflow.length > 0) payload.workflow = values.workflow;
 
   if (hasProject) {
     if (values.state_id) payload.state_id = values.state_id;

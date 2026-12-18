@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "No se pudo aplicar la plantilla del elemento de trabajo.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Elige una persona",
+    "approvers_required": "Elige un aprobador para cada paso.",
+    "approvers_title": "Aprobadores",
     "dropdown_placeholder": "Plantilla",
     "loading": "Cargando plantillas…",
-    "none": "Sin plantilla"
+    "none": "Sin plantilla",
+    "workflow_unresolved": "Ningún miembro activo del grupo «{group}» pertenece a este proyecto, así que el paso «{step}» no se puede aprobar. No se aplicó la plantilla."
   },
   "work_item_types": {
     "acceptance_option": "Aceptación",
@@ -703,7 +708,15 @@
           "template_name_label": "Nombre de la plantilla",
           "template_name_placeholder": "p. ej. Reporte de error",
           "template_note_label": "Descripción (para tu equipo)",
-          "template_note_placeholder": "Para qué sirve esta plantilla (opcional; esta no es la descripción del elemento de trabajo)."
+          "template_note_placeholder": "Para qué sirve esta plantilla (opcional; esta no es la descripción del elemento de trabajo).",
+          "workflow_add_step": "Añadir paso",
+          "workflow_enable": "Convertir esta plantilla en una aceptación",
+          "workflow_hint": "Los pasos hacen que esta plantilla inicie una aceptación. Cada paso lo aprueba una persona del grupo elegido; la persona se elige al crear la aceptación.",
+          "workflow_step_due": "Plazo, días tras la creación",
+          "workflow_step_group": "Grupo que aprueba",
+          "workflow_step_name": "Nombre del paso",
+          "workflow_step_remove": "Quitar paso",
+          "workflow_title": "Flujo de aceptación"
         },
         "heading": "Plantillas de elementos de trabajo",
         "table": {

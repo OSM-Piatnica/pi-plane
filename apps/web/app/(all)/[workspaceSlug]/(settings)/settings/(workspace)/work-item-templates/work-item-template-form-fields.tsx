@@ -28,6 +28,7 @@ import { useStartOfTheWeek } from "@/hooks/use-start-of-the-week";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { IssueTypeSelect } from "@/components/issues/issue-modal";
 import type { TWorkItemTemplateFormFields } from "./work-item-template-form.types";
+import { WorkItemTemplateWorkflowFields } from "./work-item-template-workflow-fields";
 import { WorkspaceTypeSelect } from "./workspace-type-select";
 
 export type { TWorkItemTemplateFormFields } from "./work-item-template-form.types";
@@ -48,6 +49,7 @@ export const WorkItemTemplateDefaultValueFields = observer(function WorkItemTemp
   const { isMobile } = usePlatformOS();
   const startOfTheWeek = useStartOfTheWeek();
 
+  const workflowSteps = useWatch({ control, name: "workflow" });
   const startDate = useWatch({ control, name: "start_date" });
   const targetDate = useWatch({ control, name: "target_date" });
 
@@ -76,13 +78,17 @@ export const WorkItemTemplateDefaultValueFields = observer(function WorkItemTemp
         </p>
       ) : null}
 
-      <div className="h-7 max-w-xs">
-        {projectId ? (
-          <IssueTypeSelect control={issueControl} projectId={projectId} handleFormChange={() => {}} renderChevron />
-        ) : (
-          <WorkspaceTypeSelect control={issueControl} workspaceSlug={workspaceSlug} />
-        )}
-      </div>
+      <WorkItemTemplateWorkflowFields control={control} workspaceSlug={workspaceSlug} />
+
+      {workflowSteps.length === 0 ? (
+        <div className="h-7 max-w-xs">
+          {projectId ? (
+            <IssueTypeSelect control={issueControl} projectId={projectId} handleFormChange={() => {}} renderChevron />
+          ) : (
+            <WorkspaceTypeSelect control={issueControl} workspaceSlug={workspaceSlug} />
+          )}
+        </div>
+      ) : null}
 
       <div>
         <label className="text-12 text-tertiary" htmlFor="work-item-payload-name">

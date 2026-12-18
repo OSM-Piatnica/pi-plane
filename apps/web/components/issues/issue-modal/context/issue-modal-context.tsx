@@ -10,7 +10,13 @@ import { createContext } from "react";
 import type { UseFormReset, UseFormWatch } from "react-hook-form";
 // plane imports
 import type { EditorRefApi } from "@plane/editor";
-import type { ISearchIssueResponse, TIssue, TIssuePropertyValues, TIssuePropertyValueErrors } from "@plane/types";
+import type {
+  ISearchIssueResponse,
+  TIssue,
+  TIssuePropertyValues,
+  TIssuePropertyValueErrors,
+  TWorkItemTemplateResolvedStep,
+} from "@plane/types";
 import type { TIssueFields } from "@/components/issues/issue-modal";
 
 export type TPropertyValuesValidationProps = {
@@ -83,6 +89,11 @@ export type TIssueModalContext = {
   handleCreateUpdatePropertyValues: (props: TCreateUpdatePropertyValuesProps) => Promise<void>;
   handleProjectEntitiesFetch: (props: THandleProjectEntitiesFetchProps) => Promise<void>;
   handleTemplateChange: (props: THandleTemplateChangeProps) => Promise<void>;
+  /** The steps of the acceptance the applied template starts, with the people who may approve each */
+  approvalWorkflow: TWorkItemTemplateResolvedStep[];
+  /** The approver chosen for each step, by step key */
+  approvalApprovers: Record<string, string>;
+  setApprovalApprover: (stepKey: string, userId: string) => void;
   handleConvert: (workspaceSlug: string, data: Partial<TIssue>) => Promise<void>;
   handleCreateSubWorkItem: (props: TCreateSubWorkItemProps) => Promise<void>;
 };

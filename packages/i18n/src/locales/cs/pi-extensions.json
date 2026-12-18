@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "Šablonu pracovní položky se nepodařilo použít.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Vyberte osobu",
+    "approvers_required": "Vyberte schvalovatele pro každý krok.",
+    "approvers_title": "Schvalovatelé",
     "dropdown_placeholder": "Šablona",
     "loading": "Načítání šablon…",
-    "none": "Bez šablony"
+    "none": "Bez šablony",
+    "workflow_unresolved": "Žádný aktivní člen skupiny „{group}“ nepatří do tohoto projektu, takže krok „{step}“ nelze schválit. Šablona nebyla použita."
   },
   "work_item_types": {
     "acceptance_option": "Akceptace",
@@ -703,7 +708,15 @@
           "template_name_label": "Název šablony",
           "template_name_placeholder": "např. Hlášení chyby",
           "template_note_label": "Popis (pro váš tým)",
-          "template_note_placeholder": "K čemu tato šablona slouží (volitelné; nejedná se o popis pracovní položky)."
+          "template_note_placeholder": "K čemu tato šablona slouží (volitelné; nejedná se o popis pracovní položky).",
+          "workflow_add_step": "Přidat krok",
+          "workflow_enable": "Udělat z této šablony akceptaci",
+          "workflow_hint": "Kroky způsobí, že tato šablona zahájí akceptaci. Každý krok schvaluje jedna osoba z vybrané skupiny; osoba se vybírá při vytvoření akceptace.",
+          "workflow_step_due": "Termín, dny od vytvoření",
+          "workflow_step_group": "Schvalující skupina",
+          "workflow_step_name": "Název kroku",
+          "workflow_step_remove": "Odebrat krok",
+          "workflow_title": "Průběh akceptace"
         },
         "heading": "Šablony pracovních položek",
         "table": {

@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "無法套用工作項目範本。",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "選擇人員",
+    "approvers_required": "請為每個步驟選擇核准人。",
+    "approvers_title": "核准人",
     "dropdown_placeholder": "範本",
     "loading": "正在載入範本…",
-    "none": "無範本"
+    "none": "無範本",
+    "workflow_unresolved": "群組「{group}」中沒有活躍成員屬於此專案，因此無法核准步驟「{step}」。範本未套用。"
   },
   "work_item_types": {
     "acceptance_option": "驗收",
@@ -703,7 +708,15 @@
           "template_name_label": "模板名稱",
           "template_name_placeholder": "例如 錯誤回報",
           "template_note_label": "描述（給您的團隊）",
-          "template_note_placeholder": "此模板的用途（選填；並非工作項目描述）。"
+          "template_note_placeholder": "此模板的用途（選填；並非工作項目描述）。",
+          "workflow_add_step": "新增步驟",
+          "workflow_enable": "將此範本設為驗收",
+          "workflow_hint": "新增步驟後，此範本將發起一次驗收。每個步驟由所選群組中的一人核准；核准人於建立驗收時選擇。",
+          "workflow_step_due": "期限（建立後的天數）",
+          "workflow_step_group": "核准群組",
+          "workflow_step_name": "步驟名稱",
+          "workflow_step_remove": "刪除步驟",
+          "workflow_title": "驗收流程"
         },
         "heading": "工作項目模板",
         "table": {

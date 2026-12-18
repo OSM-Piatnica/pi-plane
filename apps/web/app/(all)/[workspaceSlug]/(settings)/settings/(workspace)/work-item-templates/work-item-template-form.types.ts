@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import type { TIssue } from "@plane/types";
+import type { TIssue, TWorkItemTemplateWorkflowStep } from "@plane/types";
 
 export type TWorkItemTemplateFormFields = {
   templateName: string;
@@ -12,6 +12,8 @@ export type TWorkItemTemplateFormFields = {
   projectId: string | null;
   workItemName: string;
   workItemDescriptionPlain: string;
+  /** The steps of the acceptance the template starts; none: an ordinary template */
+  workflow: TWorkItemTemplateWorkflowStep[];
 } & Pick<
   TIssue,
   | "type_id"

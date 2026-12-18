@@ -330,9 +330,14 @@
   },
   "work_item_templates": {
     "apply_failed_toast": "无法应用工作项模板。",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "选择人员",
+    "approvers_required": "请为每个步骤选择审批人。",
+    "approvers_title": "审批人",
     "dropdown_placeholder": "模板",
     "loading": "正在加载模板…",
-    "none": "无模板"
+    "none": "无模板",
+    "workflow_unresolved": "群组“{group}”中没有活跃成员属于此项目，因此无法审批步骤“{step}”。模板未被应用。"
   },
   "work_item_types": {
     "acceptance_option": "验收",
@@ -703,7 +708,15 @@
           "template_name_label": "模板名称",
           "template_name_placeholder": "例如 缺陷报告",
           "template_note_label": "描述（供团队参考）",
-          "template_note_placeholder": "此模板的用途说明（可选；这不是工作项描述）。"
+          "template_note_placeholder": "此模板的用途说明（可选；这不是工作项描述）。",
+          "workflow_add_step": "添加步骤",
+          "workflow_enable": "将此模板设为验收",
+          "workflow_hint": "添加步骤后，此模板将发起一次验收。每个步骤由所选群组中的一人审批；审批人在创建验收时选择。",
+          "workflow_step_due": "期限（创建后的天数）",
+          "workflow_step_group": "审批群组",
+          "workflow_step_name": "步骤名称",
+          "workflow_step_remove": "删除步骤",
+          "workflow_title": "验收流程"
         },
         "heading": "工作项模板",
         "table": {
