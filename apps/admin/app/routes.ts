@@ -25,6 +25,7 @@ export default [
     route("themes", "./(all)/(dashboard)/themes/page.tsx"),
     route("integrations", "./(all)/(dashboard)/integrations/page.tsx"),
     route("integrations/sharepoint", "./(all)/(dashboard)/integrations/sharepoint/page.tsx"),
+    route("bot-tokens", "./(all)/(dashboard)/bot-tokens/page.tsx"),
   ]),
   // Catch-all route for 404 handling - must be last
   route("*", "./components/404.tsx"),
