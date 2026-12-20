@@ -23,7 +23,7 @@ def issue(workspace, create_user):
 
 def _post(client, workspace, issue, content_type):
     url = f"/api/assets/v2/workspaces/{workspace.slug}/projects/{issue.project_id}/issues/{issue.id}/attachments/"
-    with patch("plane.app.views.issue.attachment.S3Storage") as storage:
+    with patch("plane.app.views.issue.attachment.get_storage") as storage:
         storage.return_value.generate_presigned_post.return_value = {}
         return client.post(url, {"name": "f", "type": content_type, "size": 10}, format="json")
 
