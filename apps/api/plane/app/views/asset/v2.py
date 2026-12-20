@@ -34,10 +34,11 @@ from plane.db.models import (
 )
 from plane.settings.storage import get_storage
 from plane.app.permissions import allow_permission, ROLE
+from plane.app.permissions.base import issue_hidden_from_guest_user
 from plane.utils.cache import invalidate_cache_directly
 from plane.utils.path_validator import sanitize_filename
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
-from plane.throttles.asset import AssetRateThrottle
+from plane.throttles.asset import AssetRateThrottle, AssetUserRateThrottle
 from plane.utils.file_size_limit import get_file_size_limit
 from plane.utils.wiki import can_use_wiki_page
 
@@ -133,7 +134,17 @@ def can_bind_asset(user, workspace_id, entity_id_field, project_id=None):
     )
     if field == "page_id":
         scope["project_pages__deleted_at__isnull"] = True
-    return model.objects.filter(pk=entity_id, workspace_id=workspace_id, **scope).exists()
+    if not model.objects.filter(pk=entity_id, workspace_id=workspace_id, **scope).exists():
+        return False
+    # A restricted guest may only bind to issues they created, as on the attachment endpoints
+    if field in ("issue_id", "comment_id"):
+        issue_ref = "id" if field == "issue_id" else "issue_id"
+        row = model.objects.filter(pk=entity_id).values_list(issue_ref, "project_id").first()
+        if row is None:
+            # removed between the two lookups
+            return False
+        return not issue_hidden_from_guest_user(user.id, row[1], row[0])
+    return True
 
 
 def get_entity_project_id(user, entity_id_field):
@@ -164,6 +175,8 @@ def get_entity_project_id(user, entity_id_field):
 
 class UserAssetsV2Endpoint(BaseAPIView):
     """This endpoint is used to upload user profile images."""
+
+    throttle_classes = [AssetUserRateThrottle]
 
     def asset_delete(self, asset_id, user_id):
         # Only delete an asset owned by the user it is unlinked from
@@ -337,6 +350,8 @@ class UserAssetsV2Endpoint(BaseAPIView):
 
 class WorkspaceFileAssetEndpoint(BaseAPIView):
     """This endpoint is used to upload cover images/logos etc for workspace, projects and users."""
+
+    throttle_classes = [AssetUserRateThrottle]
 
     def get_entity_id_field(self, entity_type, entity_id):
         # A workspace logo has no entity field: its workspace is always the URL workspace
@@ -701,6 +716,8 @@ class AssetRestoreEndpoint(BaseAPIView):
 class ProjectAssetEndpoint(BaseAPIView):
     """This endpoint is used to upload cover images/logos etc for workspace, projects and users."""
 
+    throttle_classes = [AssetUserRateThrottle]
+
     def get_entity_id_field(self, entity_type, entity_id):
         # A workspace logo has no entity field: its workspace is always the URL workspace
         if entity_type == FileAsset.EntityTypeContext.PROJECT_COVER:
@@ -980,7 +997,7 @@ class AssetCheckEndpoint(BaseAPIView):
 
 
 class DuplicateAssetEndpoint(BaseAPIView):
-    throttle_classes = [AssetRateThrottle]
+    throttle_classes = [AssetRateThrottle, AssetUserRateThrottle]
 
     def get_entity_id_field(self, entity_type, entity_id):
         # A workspace logo has no entity field: its workspace is always the URL workspace

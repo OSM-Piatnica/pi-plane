@@ -143,6 +143,8 @@ REST_FRAMEWORK = {
         "anon": os.environ.get("ANON_RATE_LIMIT", "180/minute"),
         # Per-asset-ID cap on duplicating an asset (editor paste/copy). Counted across all users.
         "asset_id": os.environ.get("ASSET_DUPLICATE_RATE_LIMIT", "60/minute"),
+        # Presign and duplicate are also capped per signed-in user, whatever asset they touch.
+        "asset_user": os.environ.get("ASSET_USER_RATE_LIMIT", "60/minute"),
         # Duplicating a project locks the workspace row while it runs, so it is capped per user and per workspace.
         "project_duplicate_user": os.environ.get("PROJECT_DUPLICATE_USER_RATE", "10/hour"),
         # Exporting the members of a project reads them all, so it is capped per user.
@@ -587,7 +589,6 @@ ATTACHMENT_MIME_TYPES = [
     "image/jpeg",
     "image/png",
     "image/gif",
-    "image/svg+xml",
     "image/webp",
     "image/tiff",
     "image/bmp",
@@ -658,12 +659,8 @@ ATTACHMENT_MIME_TYPES = [
     "font/woff",
     "font/woff2",
     # Other
-    "text/css",
-    "text/javascript",
     "application/json",
-    "text/xml",
     "text/csv",
-    "application/xml",
     # SQL
     "application/x-sql",
     # Gzip

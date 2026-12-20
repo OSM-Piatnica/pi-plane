@@ -5,6 +5,7 @@
 """The anon and per-asset duplicate throttles are configurable, defaulting to 180 and 60 per minute."""
 
 import os
+from types import SimpleNamespace
 
 import pytest
 from django.conf import settings
@@ -26,11 +27,20 @@ def test_default_throttle_allows_60_requests_per_minute():
 
 
 @pytest.mark.unit
-def test_throttle_is_keyed_per_asset_not_per_user():
+def test_throttle_is_keyed_per_user_and_asset():
+    """One caller cannot use up the quota of everyone else on the same asset (SECU-282)."""
+
     class View:
         kwargs = {"asset_id": "abc"}
 
-    assert AssetRateThrottle().get_cache_key(request=None, view=View()) == "throttle_asset_abc"
+    def request(pk):
+        return SimpleNamespace(user=SimpleNamespace(is_authenticated=True, pk=pk))
+
+    throttle = AssetRateThrottle()
+    assert throttle.get_cache_key(request(7), View()) == "throttle_asset_7_abc"
+    assert throttle.get_cache_key(request(8), View()) == "throttle_asset_8_abc"
+    anonymous = SimpleNamespace(user=SimpleNamespace(is_authenticated=False, pk=None))
+    assert throttle.get_cache_key(anonymous, View()) is None
 
 
 @pytest.mark.unit

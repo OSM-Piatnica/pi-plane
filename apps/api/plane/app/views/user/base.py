@@ -64,6 +64,9 @@ logger = logging.getLogger("plane")
 # Email-change codes issued per target address, across all accounts, per window.
 EMAIL_UPDATE_CODES_PER_TARGET = 5
 EMAIL_UPDATE_CODES_WINDOW = 3600
+# Code guesses per target address, across all accounts and codes; issuing a new code does not reset it.
+EMAIL_UPDATE_GUESSES_PER_TARGET = 20
+EMAIL_UPDATE_GUESSES_WINDOW = 86400
 
 
 class UserEndpoint(BaseViewSet):
@@ -231,6 +234,16 @@ class UserEndpoint(BaseViewSet):
                 return Response(
                     {"error": "Verification code has expired or is invalid"},
                     status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            # Only a comparison against a live code spends the per-target budget, so requests
+            # made without a code cannot use up the budget of the account that has one.
+            guesses_key = f"email_update_guesses:{new_email}"
+            cache.add(guesses_key, 0, timeout=EMAIL_UPDATE_GUESSES_WINDOW)
+            if cache.incr(guesses_key) > EMAIL_UPDATE_GUESSES_PER_TARGET:
+                return Response(
+                    {"error": "Too many verification attempts. Please try again later."},
+                    status=status.HTTP_429_TOO_MANY_REQUESTS,
                 )
 
             data = json.loads(cached_data)

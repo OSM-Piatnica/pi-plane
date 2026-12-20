@@ -180,7 +180,6 @@ class WorkSpaceMemberInvitePublicSerializer(BaseSerializer):
             "email",
             "workspace",
             "role",
-            "message",
             "accepted",
             "responded_at",
             "created_at",
