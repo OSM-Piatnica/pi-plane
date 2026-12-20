@@ -39,7 +39,7 @@ catalog:
   tsx: 4.20.6
   typescript: 5.8.3
   uuid: 14.0.0
-  vite: 8.3.4
+  vite: 8.3.7
 
 overrides:
   # @tiptap/y-tiptap 3.0.10 added position tracking, which throws "Position tracking requires
@@ -114,8 +114,9 @@ overrides:
   "ws@8": 8.23.0
   "ws@7": 7.5.14
   "linkify-it": 5.0.2
-  # node-semver ReDoS in range parsing (CVE-2026-137201): fixed in 5.7.3 and 7.8.6; 6.x is not affected.
+  # node-semver ReDoS in range parsing (CVE-2026-137201): fixed in 5.7.3, 6.3.2 and 7.8.6.
   "semver@5": 5.7.3
+  "semver@6": 6.3.2
   "semver@7": 7.8.6
   # cross-spawn 7.0.6 has a CRITICAL advisory fixed in 7.1.0 and a Windows command injection fixed in 7.1.1.
   cross-spawn: 7.1.1
