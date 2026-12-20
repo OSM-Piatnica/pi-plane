@@ -22,7 +22,7 @@ function LargeButton() {
   return (
     <Button variant="secondary" size="sm" stretch="auto" render={<span />}>
       <FilterOutline className="size-3" />
-      <span>{t("common.filters")}</span>
+      <span className="sr-only @min-[21rem]:not-sr-only">{t("common.filters")}</span>
       <ChevronDownOutline className="size-3" />
     </Button>
   );
@@ -34,8 +34,8 @@ export function FiltersRoot() {
   const windowSize = useSize();
 
   return (
-    <div className="relative flex items-center gap-2">
-      <div>
+    <div className="relative flex min-w-0 items-center gap-2">
+      <div className="shrink-0">
         <FiltersDropdown
           menuButton={windowSize[0] > 1280 ? <LargeButton /> : smallButton}
           title=""
@@ -44,7 +44,7 @@ export function FiltersRoot() {
           <InboxIssueFilterSelection />
         </FiltersDropdown>
       </div>
-      <div>
+      <div className="flex min-w-10">
         <InboxIssueOrderByDropdown />
       </div>
     </div>
