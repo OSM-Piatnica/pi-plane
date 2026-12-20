@@ -44,6 +44,12 @@
         "add_member": "Добави член",
         "pending_invites": "Чакащи покани",
         "invitations_sent_successfully": "Поканите са изпратени успешно",
+        "invite_already_members": "Вече са членове на това работно пространство: {members}",
+        "invite_error_emails_required": "Въведете поне един имейл адрес",
+        "invite_error_invalid_payload": "Поканата не можа да бъде обработена. Проверете имейлите и ролите и опитайте отново.",
+        "invite_error_role_too_high": "Не можете да зададете роля, по-висока от вашата",
+        "invite_error_invalid_email": "{email} не е валиден имейл адрес",
+        "invite_error_only_role_updatable": "Може да се променя само ролята в поканата",
         "leave_confirmation": "Сигурни ли сте, че искате да напуснете работното пространство? Вече няма да имате достъп до него. Това действие не може да бъде отменено.",
         "details": {
           "full_name": "Пълно име",

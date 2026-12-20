@@ -44,6 +44,12 @@
         "add_member": "Üye ekle",
         "pending_invites": "Bekleyen davetler",
         "invitations_sent_successfully": "Davetler başarıyla gönderildi",
+        "invite_already_members": "Zaten bu çalışma alanının üyesi: {members}",
+        "invite_error_emails_required": "En az bir e-posta adresi girin",
+        "invite_error_invalid_payload": "Davet işlenemedi. E-postaları ve rolleri kontrol edip tekrar deneyin.",
+        "invite_error_role_too_high": "Kendi rolünüzden daha yüksek bir rol atayamazsınız",
+        "invite_error_invalid_email": "{email} geçerli bir e-posta adresi değil",
+        "invite_error_only_role_updatable": "Yalnızca davetin rolü değiştirilebilir",
         "leave_confirmation": "Çalışma alanından ayrılmak istediğinizden emin misiniz? Artık bu çalışma alanına erişiminiz olmayacak. Bu işlem geri alınamaz.",
         "details": {
           "full_name": "Tam ad",

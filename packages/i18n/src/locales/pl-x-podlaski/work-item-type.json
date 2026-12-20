@@ -195,7 +195,7 @@
           "validation_success_with_refs": "Formuła jest prawidłowa! Zwraca {resultType} ({count} pól odwołanych)",
           "error": {
             "empty": "Wprowadź formułę",
-            "missing_context": "Brak kontekstu przestrzeni roboczej, projektu lub typu elementu roboczego",
+            "missing_context": "Brak kontekstu przestrzeni roboczej, projektu lub typu elementu pracy",
             "validation_failed": "Weryfikacja nie powiodła się"
           },
           "picker": {
@@ -247,8 +247,8 @@
             "import_from_workspace": "Importuj z przestrzeni roboczej"
           },
           "banner": {
-            "with_access": "Włącz typy elementów pracy, aby importować typy z poziomu przestrzeni roboczej",
-            "without_access": "Typy elementów pracy są wyłączone. Skontaktuj się z administratorem przestrzeni roboczej, aby je włączyć w ustawieniach przestrzeni roboczej."
+            "with_access": "Włącz dodatkowe typy elementów pracy, aby importować typy z poziomu przestrzeni roboczej",
+            "without_access": "Dodatkowe typy elementów pracy są wyłączone. Skontaktuj się z administratorem przestrzeni roboczej, aby je włączyć w ustawieniach przestrzeni roboczej."
           }
         }
       },
@@ -360,13 +360,13 @@
     },
     "empty_state": {
       "enable": {
-        "title": "Włącz Typy Elementów Pracy",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Włącz dodatkowe typy elementów pracy",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Włącz"
         },
         "confirmation": {
-          "title": "Po włączeniu Typów Elementów Pracy nie można ich wyłączyć.",
+          "title": "Po włączeniu dodatkowych typów elementów pracy nie można ich wyłączyć.",
           "description": "Element pracy Pi-Plane stanie się domyślnym typem elementu pracy dla tego projektu i pojawi się ze swoją ikoną i tłem w tym projekcie.",
           "button": {
             "default": "Włącz",
@@ -375,15 +375,15 @@
         }
       },
       "get_pro": {
-        "title": "Zdobądź Pro, aby włączyć Typy elementów pracy.",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Zdobądź Pro, aby włączyć dodatkowe typy elementów pracy.",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Zdobądź Pro"
         }
       },
       "upgrade": {
-        "title": "Aktualizuj, aby włączyć Typy elementów pracy.",
-        "description": "Kształtuj elementy pracy według swojej pracy za pomocą Typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
+        "title": "Aktualizuj, aby włączyć dodatkowe typy elementów pracy.",
+        "description": "Kształtuj elementy pracy według swojej pracy za pomocą dodatkowych typów elementów pracy. Dostosuj je za pomocą ikon, teł i właściwości oraz skonfiguruj je dla tego projektu.",
         "primary_button": {
           "text": "Aktualizuj"
         }
@@ -398,17 +398,17 @@
       "sidebar_label": "Hierarchia",
       "enable_control": {
         "title": "Włącz hierarchię",
-        "description": "Twórz relacje nadrzędny-podrzędny między różnymi typami elementów roboczych.",
+        "description": "Twórz relacje nadrzędny-podrzędny między różnymi typami elementów pracy.",
         "tooltip": "Nie można wyłączyć hierarchii po jej włączeniu."
       },
       "workspace_work_item_types_disabled_banner": {
-        "content": "Najpierw zdefiniuj typy elementów roboczych, aby utworzyć nową hierarchię.",
-        "cta": "Ustawienia typów elementów roboczych"
+        "content": "Najpierw zdefiniuj typy elementów pracy, aby utworzyć nową hierarchię.",
+        "cta": "Ustawienia typów elementów pracy"
       }
     },
     "levels": {
       "max_level_placeholder": "Przeciągnij i upuść typ, aby dodać nowy poziom hierarchii",
-      "empty_level_placeholder": "Przeciągnij i upuść typ elementu roboczego na poziom {level}",
+      "empty_level_placeholder": "Przeciągnij i upuść typ elementu pracy na poziom {level}",
       "drag_tooltip": "Przeciągnij, aby zmienić poziom",
       "quick_actions": {
         "set_as_default": {
@@ -437,11 +437,11 @@
     "break_hierarchy_modal": {
       "title": "Zapisanie usunie istniejące powiązania",
       "content": {
-        "intro": "Typ elementu roboczego {workItemTypeName} obejmuje:",
+        "intro": "Typ elementu pracy {workItemTypeName} obejmuje:",
         "parent_items": "{count, plural, one {Zostanie usunięte # powiązanie nadrzędne} few {Zostaną usunięte # powiązania nadrzędne} other {Zostanie usuniętych # powiązań nadrzędnych}}.",
         "child_items": "{count, plural, one {podelement} few {podelementy} other {podelementów}}",
         "parent_line_suffix_when_also_children": ", oraz ",
-        "footer": "Ta zmiana usunie relacje nadrzędne i podrzędne z istniejących elementów roboczych typu {workItemTypeName}."
+        "footer": "Ta zmiana usunie relacje nadrzędne i podrzędne z istniejących elementów pracy typu {workItemTypeName}."
       },
       "confirm_input": {
         "label": "Wpisz „potwierdź”, aby kontynuować.",
@@ -459,11 +459,11 @@
     "work_item_modal": {
       "invalid_work_item_type_create_toast": {
         "title": "Błąd!",
-        "message": "Wybrany typ elementu roboczego nie może być użyty do utworzenia nowego elementu roboczego, ponieważ narusza zasady hierarchii."
+        "message": "Wybrany typ elementu pracy nie może być użyty do utworzenia nowego elementu pracy, ponieważ narusza zasady hierarchii."
       },
       "invalid_work_item_type_update_toast": {
         "title": "Błąd!",
-        "message": "Typ elementu roboczego nie może być zaktualizowany, ponieważ narusza zasady hierarchii."
+        "message": "Typ elementu pracy nie może być zaktualizowany, ponieważ narusza zasady hierarchii."
       }
     },
     "work_item_type_modal": {

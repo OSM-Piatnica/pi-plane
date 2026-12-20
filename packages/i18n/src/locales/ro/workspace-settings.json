@@ -44,6 +44,12 @@
         "add_member": "Adaugă membru",
         "pending_invites": "Invitații în așteptare",
         "invitations_sent_successfully": "Invitațiile au fost trimise cu succes",
+        "invite_already_members": "Sunt deja membri ai acestui spațiu de lucru: {members}",
+        "invite_error_emails_required": "Introdu cel puțin o adresă de e-mail",
+        "invite_error_invalid_payload": "Invitația nu a putut fi procesată. Verifică adresele de e-mail și rolurile și încearcă din nou.",
+        "invite_error_role_too_high": "Nu poți atribui un rol mai înalt decât al tău",
+        "invite_error_invalid_email": "{email} nu este o adresă de e-mail validă",
+        "invite_error_only_role_updatable": "Poate fi modificat doar rolul unei invitații",
         "leave_confirmation": "Ești sigur că vrei să părăsești spațiul de lucru? Nu vei mai avea acces la acest spațiu. Această acțiune este ireversibilă.",
         "details": {
           "full_name": "Nume complet",

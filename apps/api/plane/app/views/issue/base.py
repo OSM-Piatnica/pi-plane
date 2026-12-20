@@ -670,7 +670,12 @@ class IssueViewSet(BaseViewSet):
         queryset = self.apply_annotations(queryset)
 
         skip_activity = request.data.pop("skip_activity", False)
-        is_description_update = request.data.get("description_html") is not None
+        # skip_activity only covers the editor's description migration, so it is ignored when any other field is sent
+        is_description_update = request.data.get("description_html") is not None and set(request.data) <= {
+            "description_html",
+            "description_json",
+            "description_binary",
+        }
 
         issue = (
             queryset.annotate(
@@ -1153,6 +1158,9 @@ class IssueDetailEndpoint(BaseAPIView):
         )
 
 
+MAX_BULK_DATE_UPDATES = 500
+
+
 class IssueBulkUpdateDateEndpoint(BaseAPIView):
     def validate_dates(self, current_start, current_finish, update):
         """
@@ -1185,7 +1193,16 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
         weekend_days = get_project_weekend_days(project_id)
         updates = request.data.get("updates", [])
 
-        issue_ids = [update["id"] for update in updates if update.get("id")]
+        if not isinstance(updates, list) or len(updates) > MAX_BULK_DATE_UPDATES:
+            return Response(
+                {"error": f"updates must be a list of at most {MAX_BULK_DATE_UPDATES} items"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # One update per work item (the last one wins) so a repeated id cannot multiply the work
+        # (entries without an id are skipped, as before)
+        updates = list({update["id"]: update for update in updates if update.get("id")}.values())
+        issue_ids = [update["id"] for update in updates]
         epoch = int(timezone.now().timestamp())
 
         # Fetch all relevant issues in a single query
@@ -1315,6 +1332,7 @@ class IssueBulkUpdateDateEndpoint(BaseAPIView):
                     "finish_date_origin",
                     "target_date_origin",
                 ],
+                batch_size=100,
             )
             if reschedule_plan:
                 apply_shifts(reschedule_plan, request.user.id)

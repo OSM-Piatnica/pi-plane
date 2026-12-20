@@ -5,8 +5,9 @@
 """Query parameters of the public boards."""
 
 # Filters only the app offers. `epic` walks up the parent chain of the work items, which a public request must not
-# be able to start, and a public board has no Epic grouping to load more of.
-APP_ONLY_FILTER_PARAMS = ("epic",)
+# be able to start, and a public board has no Epic grouping to load more of. Subscriber, mention and intake relations
+# are not public data, so they are not filterable on a board either.
+APP_ONLY_FILTER_PARAMS = ("epic", "subscriber", "mentions", "intake_status", "inbox_status")
 
 
 def public_filter_params(query_params):
