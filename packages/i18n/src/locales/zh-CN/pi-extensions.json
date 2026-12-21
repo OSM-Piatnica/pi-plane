@@ -1586,7 +1586,7 @@
     "reasons": {
       "title": "版本 {number} 的修改意见",
       "reason": "原因",
-      "remark": "批注，第 {page} 页",
+      "remark": "备注，第 {page} 页",
       "fixed": "已修改",
       "explained": "已说明",
       "waiting": "尚无回复",
