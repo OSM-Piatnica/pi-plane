@@ -22,6 +22,8 @@ from plane.license.api.views import (
     InstanceThemeEndpoint,
     InstanceThemeDetailEndpoint,
     SharePointConnectionTestEndpoint,
+    InstanceServiceTokenEndpoint,
+    InstanceServiceTokenDetailEndpoint,
 )
 
 urlpatterns = [
@@ -81,5 +83,11 @@ urlpatterns = [
         "sharepoint/test-connection/",
         SharePointConnectionTestEndpoint.as_view(),
         name="instance-sharepoint-test-connection",
+    ),
+    path("service-tokens/", InstanceServiceTokenEndpoint.as_view(), name="instance-service-tokens"),
+    path(
+        "service-tokens/<uuid:pk>/",
+        InstanceServiceTokenDetailEndpoint.as_view(),
+        name="instance-service-token-detail",
     ),
 ]
