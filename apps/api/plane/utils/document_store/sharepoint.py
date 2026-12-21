@@ -277,8 +277,8 @@ class SharePointStore(DocumentStore):
         Remove this version from SharePoint. Graph does not delete the current version of a file, so: a version that
         is not the current one is deleted as a version; the current one goes with the whole file, which is done only
         when no other version of the document is kept and Pi-Plane made the file (`owns_file`; a file that was linked
-        from the library is not Pi-Plane's to delete). Otherwise nothing is removed and False says so. Whatever is deleted
-        lands in the SharePoint recycle bin, which only a SharePoint admin empties.
+        from the library is not Pi-Plane's to delete). Otherwise nothing is removed and False says so.
+        Whatever is deleted lands in the SharePoint recycle bin, which only a SharePoint admin empties.
         """
         if not document.external_item_id or not document.external_drive_id:
             return True

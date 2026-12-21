@@ -855,7 +855,7 @@ class SharePointClient:
         return [DriveItemVersion.from_graph(entry) for entry in entries if entry.get("id")]
 
     def delete_version(self, drive_id, item_id, version_id) -> None:
-        """Delete one version of a file (not the current one: Graph refuses). A version that is gone counts as deleted."""
+        """Delete one version of a file (not the current one: Graph refuses). One already gone counts as deleted."""
         try:
             self.request(
                 "DELETE",

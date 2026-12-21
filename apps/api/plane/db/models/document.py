@@ -160,8 +160,9 @@ class DocumentVersion(ProjectBaseModel):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="document_versions"
     )
     uploaded_at = models.DateTimeField()
-    # Set when the file was removed on purpose (a file that must not be kept, see ``document_store.service.purge_version``):
-    # the row stays so that the number is never reused, but the bytes, their keys and checksums are gone.
+    # Set when the file was removed on purpose (a file that must not be kept, see
+    # ``document_store.service.purge_version``): the row stays so that the number is never reused, but the
+    # bytes, their keys and checksums are gone.
     purged_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

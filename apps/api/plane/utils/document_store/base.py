@@ -234,9 +234,9 @@ class DocumentStore(ABC):
         """
         Remove the bytes of exactly this version from the storage. `others_remain` says whether the document has other
         versions that are kept, and `owns_file` whether Pi-Plane made the file (a file linked from a
-        library is not Pi-Plane's to delete). Returns whether the bytes are gone from the storage; False means the storage could not
-        remove them (SharePoint keeps the current version of a file that still has other versions), and the caller
-        says so. Raises DocumentStoreError when the storage failed.
+        library is not Pi-Plane's to delete). Returns whether the bytes are gone from the storage; False means the
+        storage could not remove them (SharePoint keeps the current version of a file that still has other
+        versions), and the caller says so. Raises DocumentStoreError when the storage failed.
         """
         raise DocumentStoreError("This store cannot delete files.", code="delete_unsupported", http_status=409)
 
