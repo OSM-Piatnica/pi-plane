@@ -139,9 +139,7 @@ class TestRemovalWithoutDecisions:
         verbs = [event["verb"] for event in _history(acceptance, people["bystander"])]
         assert verbs[0] == "file_removed"
 
-    def test_the_latest_of_two_versions_goes_and_the_acceptance_is_back_on_the_first(
-        self, storage, acceptance, people
-    ):
+    def test_the_latest_of_two_versions_goes_and_the_acceptance_is_back_on_the_first(self, storage, acceptance, people):
         _set_worked_example(acceptance, people)
         _add_version(acceptance, people, 1)
         _add_version(acceptance, people, 2)
