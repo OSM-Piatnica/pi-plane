@@ -47,6 +47,10 @@ const TRANSLATED_CODES = new Set([
   "request_not_current",
   "explanation_required",
   "answer_too_long",
+  // removing the file of a version (C8d)
+  "file_removed",
+  "reason_required",
+  "reason_too_long",
   // uploading a version
   "invalid_type",
   "invalid_size",

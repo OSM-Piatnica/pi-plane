@@ -1395,7 +1395,8 @@
       "corrections": "Düzeltme istendi",
       "in_approval": "Onayda",
       "older": "Eski sürüm",
-      "withdrawn": "Geri çekildi"
+      "withdrawn": "Geri çekildi",
+      "removed": "Dosya silindi"
     },
     "status": {
       "preparation": "Hazırlık",
@@ -1496,7 +1497,8 @@
       "escalated": "{step} adımı: son tarih geçti, üst makama iletildi.",
       "version_withdrawn": "{actor} {number} sürümünü geri çekti.",
       "corrections_answered": "{actor} önceki sürümün düzeltmelerini yanıtladı ({count} yanıt), {number} sürümüne bakın.",
-      "delegated": "{actor}, {step} adımını {from} kişisinden {to} kişisine devretti."
+      "delegated": "{actor}, {step} adımını {from} kişisinden {to} kişisine devretti.",
+      "file_removed": "{actor}, {number} sürümünün dosyasını sildi."
     },
     "toasts": {
       "approved": "Onaylandı.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Yanıtlar gönderildi.",
       "answers_failed": "Yanıtlar gönderilemedi.",
       "delegated": "Adım devredildi.",
-      "delegate_failed": "Adım devredilemedi."
+      "delegate_failed": "Adım devredilemedi.",
+      "file_removed": "Dosya silindi.",
+      "file_remove_failed": "Dosya silinemedi.",
+      "file_removed_remote": "Dosya artık Pi-Plane içinde yok, ancak SharePoint güncel sürümünü saklıyor. Dosyayı SharePoint içinde silin."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} onaylandı",
@@ -1567,7 +1572,10 @@
       "no_department": "Onaylayan hiçbir departmana ait değil; bu adımı yalnızca bir proje yöneticisi devredebilir.",
       "other_department": "Bir adım yalnızca onaylayanıyla aynı departmandaki birine devredilebilir.",
       "step_decided": "Bu adım için karar zaten verilmiş, bu yüzden artık devredilemez.",
-      "same_approver": "Bu kişi adımı zaten onaylıyor."
+      "same_approver": "Bu kişi adımı zaten onaylıyor.",
+      "file_removed": "Bu sürümün dosyası zaten silindi.",
+      "reason_required": "Dosyanın silinme gerekçesini girin.",
+      "reason_too_long": "Gerekçe çok uzun."
     },
     "withdraw": {
       "action": "Geri çek",
@@ -1597,6 +1605,21 @@
       "placeholder": "Bir kişi seçin",
       "none": "Bu adımı devredecek kimse yok. Bir adım, onaylayanın departmanındaki kişilere devredilebilir; proje yöneticisi projedeki herkesi seçebilir.",
       "submit": "Devret"
+    },
+    "delete": {
+      "action": "Dosyayı sil",
+      "title": "{number} sürümünün dosyası silinsin mi?",
+      "description": "Dosya, üzerindeki notlarla birlikte kalıcı olarak silinir. Sürüm, geçmişte adsız ve küçük resimsiz olarak \"Dosya silindi\" şeklinde kalır. En son sürümse onay bir önceki sürüme döner ve daha önce bilgilendirilen onaylayıcılara haber verilir.",
+      "description_decided": "Bu sürüm hakkında biri zaten karar verdi. Dosya, üzerindeki notlarla birlikte kalıcı olarak silinir. Sürüm, kararları ve gerekçesiyle birlikte geçmişte kalır. En son sürümse onay bir önceki sürüme döner.",
+      "reason_label": "Gerekçe (isteğe bağlı)",
+      "reason_label_required": "Gerekçe",
+      "reason_placeholder": "ör. başka bir müşterinin dosyası",
+      "reason_hint": "Onayı görebilen herkes gerekçeyi okuyabilir. Gerekçede dosyadan alıntı yapmayın.",
+      "confirm": "Dosyayı sil"
+    },
+    "file_removed": {
+      "note": "Dosyayı silen: {name}, {date}.",
+      "reason": "Gerekçe: {reason}"
     }
   },
   "document_upload": {

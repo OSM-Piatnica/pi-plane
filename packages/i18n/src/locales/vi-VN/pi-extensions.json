@@ -1395,7 +1395,8 @@
       "corrections": "Đã yêu cầu chỉnh sửa",
       "in_approval": "Đang phê duyệt",
       "older": "Phiên bản cũ hơn",
-      "withdrawn": "Đã rút lại"
+      "withdrawn": "Đã rút lại",
+      "removed": "Tệp đã xóa"
     },
     "status": {
       "preparation": "Chuẩn bị",
@@ -1496,7 +1497,8 @@
       "escalated": "Bước {step}: đã quá hạn, đã báo cấp trên.",
       "version_withdrawn": "{actor} đã rút lại phiên bản {number}.",
       "corrections_answered": "{actor} đã phản hồi các chỉnh sửa của phiên bản trước ({count} phản hồi), xem phiên bản {number}.",
-      "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}."
+      "delegated": "{actor} đã ủy quyền {step} từ {from} cho {to}.",
+      "file_removed": "{actor} đã xóa tệp của phiên bản {number}."
     },
     "toasts": {
       "approved": "Đã duyệt.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Đã gửi phản hồi.",
       "answers_failed": "Không thể gửi phản hồi.",
       "delegated": "Đã ủy quyền bước.",
-      "delegate_failed": "Không thể ủy quyền bước này."
+      "delegate_failed": "Không thể ủy quyền bước này.",
+      "file_removed": "Đã xóa tệp.",
+      "file_remove_failed": "Không thể xóa tệp.",
+      "file_removed_remote": "Tệp không còn trong Pi-Plane, nhưng SharePoint vẫn giữ phiên bản hiện tại của tệp. Hãy xóa tệp trong SharePoint."
     },
     "bar": {
       "progress": "v{version} · đã duyệt {approved}/{total}",
@@ -1567,7 +1572,10 @@
       "no_department": "Người phê duyệt không thuộc phòng ban nào, nên chỉ quản trị viên dự án mới có thể ủy quyền bước này.",
       "other_department": "Một bước chỉ có thể được ủy quyền cho người cùng phòng ban với người phê duyệt của nó.",
       "step_decided": "Bước này đã có quyết định nên không thể ủy quyền nữa.",
-      "same_approver": "Người này đã phê duyệt bước này."
+      "same_approver": "Người này đã phê duyệt bước này.",
+      "file_removed": "Tệp của phiên bản này đã được xóa.",
+      "reason_required": "Hãy nêu lý do xóa tệp.",
+      "reason_too_long": "Lý do quá dài."
     },
     "withdraw": {
       "action": "Rút lại",
@@ -1597,6 +1605,21 @@
       "placeholder": "Chọn một người",
       "none": "Không có ai để chuyển bước này. Một bước có thể chuyển cho người trong phòng ban của người phê duyệt; quản trị viên dự án có thể chọn bất kỳ ai trong dự án.",
       "submit": "Ủy quyền"
+    },
+    "delete": {
+      "action": "Xóa tệp",
+      "title": "Xóa tệp của phiên bản {number}?",
+      "description": "Tệp sẽ bị xóa vĩnh viễn, cùng với các nhận xét trên tệp. Phiên bản vẫn nằm trong lịch sử với nhãn \"Tệp đã xóa\", không có tên và hình thu nhỏ. Nếu đây là phiên bản mới nhất, quy trình phê duyệt quay về phiên bản trước đó và những người phê duyệt đã được yêu cầu sẽ được thông báo.",
+      "description_decided": "Đã có người quyết định về phiên bản này. Tệp sẽ bị xóa vĩnh viễn, cùng với các nhận xét trên tệp. Phiên bản vẫn nằm trong lịch sử cùng các quyết định và lý do. Nếu đây là phiên bản mới nhất, quy trình phê duyệt quay về phiên bản trước đó.",
+      "reason_label": "Lý do (không bắt buộc)",
+      "reason_label_required": "Lý do",
+      "reason_placeholder": "vd. tệp của khách hàng khác",
+      "reason_hint": "Mọi người xem được quy trình phê duyệt đều đọc được lý do. Đừng trích nội dung tệp trong đó.",
+      "confirm": "Xóa tệp"
+    },
+    "file_removed": {
+      "note": "Tệp được xóa bởi {name}, {date}.",
+      "reason": "Lý do: {reason}"
     }
   },
   "document_upload": {

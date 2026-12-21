@@ -44,6 +44,7 @@ const makeStore = () => {
     delegates: vi.fn(async () => ({ candidates: [{ id: "u2", department_id: "d1" }] })),
     delegateStep: vi.fn(async () => approval({ delegable_step_ids: ["s1"] })),
     withdrawVersion: vi.fn(async () => approval({ status: "preparation", current_version: null })),
+    deleteVersion: vi.fn(async () => ({ ...approval({ status: "in_approval" }), remote_file_remains: true })),
     answerCorrections: vi.fn(async () => ({ id: "r1" }) as TApprovalCorrectionRequest),
   };
   return { store: new ApprovalStore(service), service };
@@ -148,6 +149,21 @@ describe("ApprovalStore", () => {
     expect(store.getApproval("i1")?.status).toBe("preparation");
     expect(store.getApproval("i1")?.current_version).toBeNull();
     expect(store.getVersions("i1")).toBeUndefined();
+  });
+
+  it("reads the versions and the history again after a file was removed, as neither status nor version moved", async () => {
+    const { store, service } = makeStore();
+    await store.fetchApproval("w", "p", "i1");
+
+    const result = await store.deleteVersion("w", "p", "i1", 1, "Another client's artwork");
+
+    expect(service.deleteVersion).toHaveBeenCalledWith("w", "p", "i1", 1, "Another client's artwork");
+    expect(result.remoteFileRemains).toBe(true);
+    expect(store.getApproval("i1")).not.toHaveProperty("remote_file_remains");
+    expect(service.listVersions).toHaveBeenCalledTimes(1);
+    expect(service.listEvents).toHaveBeenCalledTimes(1);
+    expect(store.getVersions("i1")).toEqual([]);
+    expect(store.getEvents("i1")).toEqual([]);
   });
 
   it("drops the versions and the history after answers, so they are read again", async () => {

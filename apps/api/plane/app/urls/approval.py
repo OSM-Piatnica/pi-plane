@@ -14,6 +14,7 @@ from plane.app.views import (
     ApprovalStepDelegateEndpoint,
     ApprovalStepDelegatesEndpoint,
     ApprovalVersionEndpoint,
+    ApprovalVersionDeleteEndpoint,
     ApprovalVersionWithdrawEndpoint,
     ApprovalWorkflowEndpoint,
     WorkspaceApprovalListEndpoint,
@@ -64,6 +65,12 @@ urlpatterns = [
         f"{APPROVAL}/versions/<int:number>/withdraw/",
         ApprovalVersionWithdrawEndpoint.as_view(),
         name="issue-approval-version-withdraw",
+    ),
+    # C8d: removal of the file of a version
+    path(
+        f"{APPROVAL}/versions/<int:number>/delete/",
+        ApprovalVersionDeleteEndpoint.as_view(),
+        name="issue-approval-version-delete",
     ),
     path(
         f"{APPROVAL}/corrections/<uuid:correction_id>/answers/",

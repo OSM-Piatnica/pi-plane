@@ -239,6 +239,11 @@ describe("steps of a version", () => {
     decision_count: 1,
     withdrawn_at: null,
     withdrawn_by: null,
+    file_removed_at: null,
+    file_removed_by: null,
+    file_removal_reason: "",
+    can_delete: false,
+    delete_needs_reason: false,
     previous_corrections: null,
     workflow: [
       { id: "a", name: "A", approver: "anna", due: "2027-01-05", restart: true, mode: "sequential", depends_on: [] },
@@ -319,6 +324,11 @@ const summary = (number: number, extra: Partial<TApprovalVersionSummary> = {}): 
   decision_count: 2,
   withdrawn_at: null,
   withdrawn_by: null,
+  file_removed_at: null,
+  file_removed_by: null,
+  file_removal_reason: "",
+  can_delete: false,
+  delete_needs_reason: false,
   ...extra,
 });
 
@@ -331,6 +341,41 @@ describe("buildVersionRows", () => {
     expect(rows.map((row) => [row.number, row.state, row.isLatest])).toEqual([
       [2, "withdrawn", false],
       [1, "in_approval", true],
+    ]);
+  });
+
+  it("shows a version whose file was removed as removed, whether or not it was withdrawn with it", () => {
+    const rows = buildVersionRows([
+      summary(1, {
+        file_removed_at: "2027-01-04T10:00:00Z",
+        file_removed_by: "admin",
+        file_removal_reason: "Wrong client",
+      }),
+      summary(2, {
+        is_latest: true,
+        withdrawn_at: "2027-01-05T10:00:00Z",
+        file_removed_at: "2027-01-05T10:00:00Z",
+      }),
+      summary(3, { is_latest: true }),
+    ]);
+    expect(rows.map((row) => [row.number, row.state])).toEqual([
+      [3, "in_approval"],
+      [2, "removed"],
+      [1, "removed"],
+    ]);
+    const removed = rows.find((row) => row.number === 1)!;
+    expect(removed).toMatchObject({
+      fileRemovedAt: "2027-01-04T10:00:00Z",
+      fileRemovedBy: "admin",
+      fileRemovalReason: "Wrong client",
+    });
+  });
+
+  it("carries what the person may do with the file of each version", () => {
+    const rows = buildVersionRows([summary(1, { can_delete: true, delete_needs_reason: true }), summary(2)]);
+    expect(rows.map((row) => [row.number, row.canDelete, row.deleteNeedsReason])).toEqual([
+      [2, false, false],
+      [1, true, true],
     ]);
   });
 
@@ -433,7 +478,7 @@ describe("getApprovalEventParams", () => {
   it("reads the version, step and comment out of the payload", () => {
     expect(
       getApprovalEventParams({ version: 2, payload: { step_name: "Prawne", comment: "Fix the barcode" } })
-    ).toEqual({ number: 2, step: "Prawne", comment: "Fix the barcode", kept: 0, steps: 0, count: 0 });
+    ).toEqual({ number: 2, step: "Prawne", comment: "Fix the barcode", kept: 0, steps: 0, count: 0, reason: "" });
   });
 
   it("counts the decisions a new version kept", () => {
@@ -453,6 +498,13 @@ describe("getApprovalEventParams", () => {
       kept: 0,
       steps: 0,
       count: 0,
+      reason: "",
     });
+  });
+
+  it("reads the reason a file was removed for", () => {
+    expect(getApprovalEventParams({ version: 2, payload: { reason: "Another client's artwork" } }).reason).toBe(
+      "Another client's artwork"
+    );
   });
 });

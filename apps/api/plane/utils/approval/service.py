@@ -609,6 +609,8 @@ def add_version(approval, document_version, actor) -> ApprovalVersion:
         raise ApprovalRequestError(
             "other_document", "Every version of an acceptance must be a version of the same document."
         )
+    if document_version.purged_at is not None:
+        raise ApprovalRequestError("file_removed", "The file of this document version was removed.", 409)
     if document_version.checksum_status == ChecksumStatus.MISMATCH:
         raise ApprovalRequestError(
             "checksum_mismatch", "The stored bytes of this document version do not match what was uploaded."

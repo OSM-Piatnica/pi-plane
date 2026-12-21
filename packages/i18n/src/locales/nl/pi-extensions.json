@@ -1395,7 +1395,8 @@
       "corrections": "Correcties aangevraagd",
       "in_approval": "In goedkeuring",
       "older": "Oudere versie",
-      "withdrawn": "Ingetrokken"
+      "withdrawn": "Ingetrokken",
+      "removed": "Bestand verwijderd"
     },
     "status": {
       "preparation": "Voorbereiding",
@@ -1496,7 +1497,8 @@
       "escalated": "Stap {step}: deadline verstreken, geëscaleerd.",
       "version_withdrawn": "{actor} heeft versie {number} ingetrokken.",
       "corrections_answered": "{actor} heeft de correcties op de vorige versie beantwoord ({count} beantwoord), zie versie {number}.",
-      "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}."
+      "delegated": "{actor} heeft {step} gedelegeerd van {from} naar {to}.",
+      "file_removed": "{actor} heeft het bestand van versie {number} verwijderd."
     },
     "toasts": {
       "approved": "Goedgekeurd.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Antwoorden verstuurd.",
       "answers_failed": "De antwoorden konden niet worden verstuurd.",
       "delegated": "Stap gedelegeerd.",
-      "delegate_failed": "De stap kon niet worden gedelegeerd."
+      "delegate_failed": "De stap kon niet worden gedelegeerd.",
+      "file_removed": "Bestand verwijderd.",
+      "file_remove_failed": "Het bestand kon niet worden verwijderd.",
+      "file_removed_remote": "Het bestand is niet meer beschikbaar in Pi-Plane, maar SharePoint bewaart de huidige versie ervan. Verwijder het in SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} goedgekeurd",
@@ -1567,7 +1572,10 @@
       "no_department": "De goedkeurder hoort bij geen enkele afdeling, dus alleen een projectbeheerder kan deze stap delegeren.",
       "other_department": "Een stap kan alleen worden gedelegeerd aan iemand uit dezelfde afdeling als de goedkeurder.",
       "step_decided": "Deze stap is al beslist en kan niet meer worden gedelegeerd.",
-      "same_approver": "Deze persoon keurt de stap al goed."
+      "same_approver": "Deze persoon keurt de stap al goed.",
+      "file_removed": "Het bestand van deze versie is al verwijderd.",
+      "reason_required": "Geef de reden voor het verwijderen van het bestand op.",
+      "reason_too_long": "De reden is te lang."
     },
     "withdraw": {
       "action": "Intrekken",
@@ -1597,6 +1605,21 @@
       "placeholder": "Kies een persoon",
       "none": "Er is niemand aan wie deze stap kan worden overgedragen. Een stap kan naar mensen van de afdeling van de goedkeurder; een projectbeheerder kan iedereen in het project kiezen.",
       "submit": "Delegeren"
+    },
+    "delete": {
+      "action": "Bestand verwijderen",
+      "title": "Het bestand van versie {number} verwijderen?",
+      "description": "Het bestand wordt definitief verwijderd, samen met de opmerkingen erbij. De versie blijft in de geschiedenis staan als “Bestand verwijderd”, zonder naam of miniatuur. Als het de nieuwste versie is, gaat de goedkeuring terug naar de vorige versie en worden de goedkeurders die gevraagd waren op de hoogte gebracht.",
+      "description_decided": "Iemand heeft al een besluit genomen over deze versie. Het bestand wordt definitief verwijderd, samen met de opmerkingen erbij. De versie blijft met haar besluiten en de reden in de geschiedenis staan. Als het de nieuwste versie is, gaat de goedkeuring terug naar de vorige versie.",
+      "reason_label": "Reden (optioneel)",
+      "reason_label_required": "Reden",
+      "reason_placeholder": "bijv. een bestand van een andere klant",
+      "reason_hint": "Iedereen die de goedkeuring kan zien, kan de reden lezen. Citeer het bestand er niet in.",
+      "confirm": "Bestand verwijderen"
+    },
+    "file_removed": {
+      "note": "Bestand verwijderd door {name}, {date}.",
+      "reason": "Reden: {reason}"
     }
   },
   "document_upload": {

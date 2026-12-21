@@ -1395,7 +1395,8 @@
       "corrections": "Correzioni richieste",
       "in_approval": "In approvazione",
       "older": "Versione precedente",
-      "withdrawn": "Ritirata"
+      "withdrawn": "Ritirata",
+      "removed": "File eliminato"
     },
     "status": {
       "preparation": "Preparazione",
@@ -1496,7 +1497,8 @@
       "escalated": "Passaggio {step}: scadenza trascorsa, escalation effettuata.",
       "version_withdrawn": "{actor} ha ritirato la versione {number}.",
       "corrections_answered": "{actor} ha risposto alle correzioni della versione precedente ({count} risposte), vedere la versione {number}.",
-      "delegated": "{actor} ha delegato {step} da {from} a {to}."
+      "delegated": "{actor} ha delegato {step} da {from} a {to}.",
+      "file_removed": "{actor} ha eliminato il file della versione {number}."
     },
     "toasts": {
       "approved": "Approvato.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Risposte inviate.",
       "answers_failed": "Non è stato possibile inviare le risposte.",
       "delegated": "Passaggio delegato.",
-      "delegate_failed": "Non è stato possibile delegare il passaggio."
+      "delegate_failed": "Non è stato possibile delegare il passaggio.",
+      "file_removed": "File eliminato.",
+      "file_remove_failed": "Non è stato possibile eliminare il file.",
+      "file_removed_remote": "Il file non è più disponibile in Pi-Plane, ma SharePoint conserva la sua versione attuale. Eliminalo in SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approvati",
@@ -1567,7 +1572,10 @@
       "no_department": "L’approvatore non appartiene ad alcun reparto, quindi solo un amministratore del progetto può delegare questo passaggio.",
       "other_department": "Un passaggio può essere delegato solo a una persona dello stesso reparto del suo approvatore.",
       "step_decided": "Questo passaggio è già deciso e non può più essere delegato.",
-      "same_approver": "Questa persona approva già il passaggio."
+      "same_approver": "Questa persona approva già il passaggio.",
+      "file_removed": "Il file di questa versione è già stato eliminato.",
+      "reason_required": "Indica il motivo dell’eliminazione del file.",
+      "reason_too_long": "Il motivo è troppo lungo."
     },
     "withdraw": {
       "action": "Ritira",
@@ -1597,6 +1605,21 @@
       "placeholder": "Scegli una persona",
       "none": "Non c’è nessuno a cui passare questo passaggio. Un passaggio può andare alle persone del reparto dell’approvatore; un amministratore del progetto può scegliere chiunque nel progetto.",
       "submit": "Delega"
+    },
+    "delete": {
+      "action": "Elimina file",
+      "title": "Eliminare il file della versione {number}?",
+      "description": "Il file viene eliminato definitivamente, insieme alle osservazioni su di esso. La versione resta nella cronologia come «File eliminato», senza nome né miniatura. Se è l’ultima versione, l’approvazione torna alla versione precedente e gli approvatori che erano stati interpellati vengono avvisati.",
+      "description_decided": "Qualcuno ha già deciso su questa versione. Il file viene eliminato definitivamente, insieme alle osservazioni su di esso. La versione resta nella cronologia con le sue decisioni e il motivo. Se è l’ultima versione, l’approvazione torna alla versione precedente.",
+      "reason_label": "Motivo (facoltativo)",
+      "reason_label_required": "Motivo",
+      "reason_placeholder": "es. un file di un altro cliente",
+      "reason_hint": "Tutti coloro che possono vedere l’approvazione possono leggere il motivo. Non citare il file al suo interno.",
+      "confirm": "Elimina file"
+    },
+    "file_removed": {
+      "note": "File eliminato da {name}, {date}.",
+      "reason": "Motivo: {reason}"
     }
   },
   "document_upload": {

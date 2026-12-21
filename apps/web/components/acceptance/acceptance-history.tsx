@@ -57,6 +57,11 @@ export const AcceptanceHistory = observer(function AcceptanceHistory(props: TPro
         return (
           <li key={event.id} className="rounded-md border border-subtle p-2.5" data-testid="acceptance-event">
             <p className="text-body-xs-regular text-primary">{text === key ? event.verb : text}</p>
+            {event.verb === "file_removed" && params.reason && (
+              <p className="mt-1 text-body-xs-regular whitespace-pre-wrap text-secondary">
+                {t("approval.file_removed.reason", { reason: params.reason })}
+              </p>
+            )}
             {event.verb === "corrections_requested" && params.comment && (
               <p className="mt-1 text-body-xs-regular whitespace-pre-wrap text-secondary">{params.comment}</p>
             )}

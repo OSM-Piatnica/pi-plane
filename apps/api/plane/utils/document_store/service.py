@@ -16,6 +16,7 @@ task) reads the stored bytes and compares.
 """
 
 import re
+from dataclasses import dataclass
 from uuid import uuid4
 
 from django.conf import settings
@@ -24,7 +25,9 @@ from django.db import IntegrityError, transaction
 from django.db.models import Max
 from django.utils import timezone
 
+from plane.db.models import DocumentAnnotation, FileAsset
 from plane.db.models.document import (
+    DOCUMENT_ATTACHMENT_SOURCE,
     ChecksumStatus,
     Document,
     DocumentLibrary,
@@ -379,3 +382,49 @@ def link_existing_file(*, project, issue, user, library, stored, mime_type):
             )
             _schedule_checksum(version)
     return document, version
+
+
+# ---------------------------------------------------------------------- removing a file
+
+
+@dataclass(frozen=True)
+class PurgeResult:
+    """What removing the file of a version did: whether the storage still has bytes, and whether the document went."""
+
+    remote_file_remains: bool
+    document_retired: bool
+
+
+def purge_version(document, version, *, request=None) -> PurgeResult:
+    """
+    Remove the file of a version for good: its bytes from the store, its remarks and replies, and everything that
+    points at the bytes. The row stays (``purged_at``) so that the number is never reused. A document left with no
+    version that is kept is retired: the document and its attachment row go, so no name of it is left to see. Run it
+    inside ``transaction.atomic()``; the bytes are removed first, and removing them again is harmless.
+
+    A store that cannot remove the bytes (SharePoint, the current version of a file that has other versions) leaves
+    them and says so in ``remote_file_remains``; the version is purged in Pi-Plane all the same, so nobody can open it.
+    """
+    if version.purged_at is not None:
+        return PurgeResult(remote_file_remains=False, document_retired=False)
+    others = DocumentVersion.objects.filter(document=document, purged_at__isnull=True).exclude(pk=version.pk)
+    others_remain = others.exists()
+    first = DocumentVersion.all_objects.filter(document=document).order_by("number").first()
+    owns_file = first is None or first.source == DocumentVersionSource.UPLOAD
+    store = store_for_document(document, request=request)
+    gone = store.delete_version(document, version, others_remain=others_remain, owns_file=owns_file)
+
+    # Hard delete: a soft-deleted remark would keep its text in the database
+    DocumentAnnotation.all_objects.filter(document_version=version).delete()
+    now = timezone.now()
+    DocumentVersion.all_objects.filter(pk=version.pk).update(
+        purged_at=now, storage_key="", external_version_id="", etag="", content_tag="", sha256="", updated_at=now
+    )
+    version.purged_at = now
+    retired = not others_remain
+    if retired:
+        Document.objects.filter(pk=document.pk).update(deleted_at=now)
+        FileAsset.objects.filter(
+            external_source=DOCUMENT_ATTACHMENT_SOURCE, external_id=str(document.id), deleted_at__isnull=True
+        ).update(deleted_at=now)
+    return PurgeResult(remote_file_remains=not gone, document_retired=retired)

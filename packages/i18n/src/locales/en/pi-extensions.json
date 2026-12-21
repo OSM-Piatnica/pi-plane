@@ -1395,7 +1395,8 @@
       "corrections": "Corrections requested",
       "in_approval": "In approval",
       "older": "Older version",
-      "withdrawn": "Withdrawn"
+      "withdrawn": "Withdrawn",
+      "removed": "File removed"
     },
     "status": {
       "preparation": "Preparation",
@@ -1496,7 +1497,8 @@
       "escalated": "Step {step}: due date passed, escalated.",
       "version_withdrawn": "{actor} withdrew version {number}.",
       "corrections_answered": "{actor} answered the corrections to the previous version ({count} answered), see version {number}.",
-      "delegated": "{actor} delegated {step} from {from} to {to}."
+      "delegated": "{actor} delegated {step} from {from} to {to}.",
+      "file_removed": "{actor} removed the file of version {number}."
     },
     "toasts": {
       "approved": "Approved.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Answers sent.",
       "answers_failed": "The answers could not be sent.",
       "delegated": "Step delegated.",
-      "delegate_failed": "The step could not be delegated."
+      "delegate_failed": "The step could not be delegated.",
+      "file_removed": "File removed.",
+      "file_remove_failed": "The file could not be removed.",
+      "file_removed_remote": "The file is no longer available in Pi-Plane, but SharePoint keeps its current version. Delete it in SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approved",
@@ -1567,7 +1572,10 @@
       "no_department": "The approver belongs to no department, so only a project admin can delegate this step.",
       "other_department": "A step can only be delegated to someone in the same department as its approver.",
       "step_decided": "This step is already decided, so it can no longer be delegated.",
-      "same_approver": "This person already approves the step."
+      "same_approver": "This person already approves the step.",
+      "file_removed": "The file of this version was already removed.",
+      "reason_required": "Give the reason for removing the file.",
+      "reason_too_long": "The reason is too long."
     },
     "withdraw": {
       "action": "Withdraw",
@@ -1597,6 +1605,21 @@
       "placeholder": "Choose a person",
       "none": "There is nobody to hand this step to. A step can go to people in the approver's department; a project admin can choose anyone in the project.",
       "submit": "Delegate"
+    },
+    "delete": {
+      "action": "Delete file",
+      "title": "Delete the file of version {number}?",
+      "description": "The file is removed for good, together with the remarks on it. The version stays in the history as \"File removed\", without a name or a thumbnail. If it is the latest version, the acceptance goes back to the version before it and the approvers who were asked are told.",
+      "description_decided": "Somebody has already decided on this version. The file is removed for good, together with the remarks on it. The version stays in the history with its decisions and the reason. If it is the latest version, the acceptance goes back to the version before it.",
+      "reason_label": "Reason (optional)",
+      "reason_label_required": "Reason",
+      "reason_placeholder": "e.g. a file of another client",
+      "reason_hint": "Everyone who can see the acceptance can read the reason. Do not quote the file in it.",
+      "confirm": "Delete file"
+    },
+    "file_removed": {
+      "note": "File removed by {name}, {date}.",
+      "reason": "Reason: {reason}"
     }
   },
   "document_upload": {

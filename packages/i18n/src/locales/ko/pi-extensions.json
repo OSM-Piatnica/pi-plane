@@ -1395,7 +1395,8 @@
       "corrections": "수정 요청됨",
       "in_approval": "승인 중",
       "older": "이전 버전",
-      "withdrawn": "철회됨"
+      "withdrawn": "철회됨",
+      "removed": "파일 삭제됨"
     },
     "status": {
       "preparation": "준비 중",
@@ -1496,7 +1497,8 @@
       "escalated": "단계 {step}: 기한 초과, 에스컬레이션되었습니다.",
       "version_withdrawn": "{actor}님이 버전 {number}을(를) 철회했습니다.",
       "corrections_answered": "{actor}님이 이전 버전의 수정 요청에 답변했습니다({count}건). 버전 {number}을(를) 확인하십시오.",
-      "delegated": "{actor}님이 {step} 단계를 {from}님에서 {to}님에게 위임했습니다."
+      "delegated": "{actor}님이 {step} 단계를 {from}님에서 {to}님에게 위임했습니다.",
+      "file_removed": "{actor}님이 버전 {number}의 파일을 삭제했습니다."
     },
     "toasts": {
       "approved": "승인되었습니다.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "답변을 보냈습니다.",
       "answers_failed": "답변을 보낼 수 없습니다.",
       "delegated": "단계를 위임했습니다.",
-      "delegate_failed": "단계를 위임할 수 없습니다."
+      "delegate_failed": "단계를 위임할 수 없습니다.",
+      "file_removed": "파일이 삭제되었습니다.",
+      "file_remove_failed": "파일을 삭제하지 못했습니다.",
+      "file_removed_remote": "이 파일은 Pi-Plane에서 더 이상 사용할 수 없지만, SharePoint에는 현재 버전이 남아 있습니다. SharePoint에서 삭제하세요."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 승인됨",
@@ -1567,7 +1572,10 @@
       "no_department": "승인자가 어느 부서에도 속해 있지 않으므로 프로젝트 관리자만 이 단계를 위임할 수 있습니다.",
       "other_department": "단계는 승인자와 같은 부서의 사람에게만 위임할 수 있습니다.",
       "step_decided": "이 단계는 이미 결정되어 더 이상 위임할 수 없습니다.",
-      "same_approver": "이 사람은 이미 이 단계의 승인자입니다."
+      "same_approver": "이 사람은 이미 이 단계의 승인자입니다.",
+      "file_removed": "이 버전의 파일은 이미 삭제되었습니다.",
+      "reason_required": "파일을 삭제하는 사유를 입력하세요.",
+      "reason_too_long": "사유가 너무 깁니다."
     },
     "withdraw": {
       "action": "철회",
@@ -1597,6 +1605,21 @@
       "placeholder": "사람 선택",
       "none": "이 단계를 넘길 사람이 없습니다. 단계는 승인자의 부서 사람에게 위임할 수 있으며, 프로젝트 관리자는 프로젝트의 누구든 선택할 수 있습니다.",
       "submit": "위임"
+    },
+    "delete": {
+      "action": "파일 삭제",
+      "title": "버전 {number}의 파일을 삭제하시겠습니까?",
+      "description": "파일은 해당 파일의 의견과 함께 영구적으로 삭제됩니다. 이 버전은 이름과 미리보기 이미지 없이 \"파일 삭제됨\"으로 기록에 남습니다. 최신 버전이면 승인은 이전 버전으로 돌아가고, 이미 알림을 받은 승인자에게 알림이 전달됩니다.",
+      "description_decided": "이 버전에 대해 이미 결정이 내려졌습니다. 파일은 해당 파일의 의견과 함께 영구적으로 삭제됩니다. 이 버전은 결정과 사유와 함께 기록에 남습니다. 최신 버전이면 승인은 이전 버전으로 돌아갑니다.",
+      "reason_label": "사유(선택 사항)",
+      "reason_label_required": "사유",
+      "reason_placeholder": "예: 다른 고객사의 파일",
+      "reason_hint": "승인을 볼 수 있는 모든 사람이 사유를 읽을 수 있습니다. 사유에 파일 내용을 인용하지 마세요.",
+      "confirm": "파일 삭제"
+    },
+    "file_removed": {
+      "note": "{name}님이 파일을 삭제함, {date}.",
+      "reason": "사유: {reason}"
     }
   },
   "document_upload": {

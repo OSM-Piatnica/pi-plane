@@ -19,6 +19,7 @@ import type { TDocumentSource } from "@/components/document-viewer";
 import { useMember } from "@/hooks/store/use-member";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
 // local imports
+import { DeleteVersionControl } from "./delete-version-control";
 import { WithdrawVersionControl } from "./withdraw-version-control";
 
 /** Only the newest versions show a thumbnail: each one reads the whole file to draw its first page. */
@@ -30,6 +31,7 @@ const STATE_BADGE: Record<TApprovalVersionRowState, BadgeVariant> = {
   in_approval: "info",
   older: "neutral",
   withdrawn: "warning",
+  removed: "danger",
 };
 
 type TProps = {
@@ -43,11 +45,13 @@ type TProps = {
   /** The version the person may withdraw now (the latest, while nobody has decided on it), if any (C8b). */
   withdrawableNumber?: number;
   onWithdraw?: (number: number) => Promise<void>;
+  /** Removes the file of a version for good (C8d); a row says whether the person may (`canDelete`). */
+  onDelete?: (number: number, reason: string) => Promise<void>;
 };
 
 /** The versions of an acceptance, newest first: thumbnail, author, date, and how far its approval went. */
 export const AcceptanceVersionList = observer(function AcceptanceVersionList(props: TProps) {
-  const { rows, selectedNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
+  const { rows, selectedNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw, onDelete } = props;
   const { t } = useTranslation();
   const { getUserDetails } = useMember();
   const { formatDate, formatTime } = useLocalizedDates();
@@ -58,6 +62,8 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
         const source = getSource(row);
         const selected = row.number === selectedNumber;
         const author = row.createdBy ? getUserDetails(row.createdBy)?.display_name : undefined;
+        const isRemoved = row.state === "removed";
+        const remover = row.fileRemovedBy ? getUserDetails(row.fileRemovedBy)?.display_name : undefined;
         return (
           <li
             key={row.number}
@@ -69,7 +75,10 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
           >
             <div className="flex items-center gap-3">
               <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-layer-1">
-                {source && index < THUMBNAIL_VERSION_LIMIT && isPreviewable(source.mimeType, source.name) ? (
+                {!isRemoved &&
+                source &&
+                index < THUMBNAIL_VERSION_LIMIT &&
+                isPreviewable(source.mimeType, source.name) ? (
                   <DocumentThumbnail source={source} size={56} />
                 ) : (
                   <span className="text-body-xs-medium text-tertiary">v{row.number}</span>
@@ -85,9 +94,26 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
                 <p className="truncate text-body-xs-regular text-secondary">
                   {[author, `${formatDate(row.createdAt)} ${formatTime(row.createdAt)}`].filter(Boolean).join(" · ")}
                 </p>
-                <p className="text-body-xs-regular text-tertiary">
-                  {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}
-                </p>
+                {isRemoved && row.fileRemovedAt ? (
+                  <div className="text-body-xs-regular text-tertiary" data-testid="acceptance-version-removed">
+                    <p>
+                      {t("approval.file_removed.note", {
+                        name: remover ?? "",
+                        date: `${formatDate(row.fileRemovedAt)} ${formatTime(row.fileRemovedAt)}`,
+                      })}
+                    </p>
+                    {row.fileRemovalReason && (
+                      <p className="whitespace-pre-wrap">
+                        {t("approval.file_removed.reason", { reason: row.fileRemovalReason })}
+                      </p>
+                    )}
+                  </div>
+                ) : null}
+                {(!isRemoved || row.approvedCount > 0) && (
+                  <p className="text-body-xs-regular text-tertiary">
+                    {t("approval.approved_count", { approved: row.approvedCount, total: row.stepCount })}
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex flex-wrap gap-1">
@@ -97,19 +123,24 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
                 stretch="auto"
                 label={t("approval.show_steps")}
                 aria-pressed={selected}
-                disabled={selected || row.state === "withdrawn"}
+                disabled={selected || row.state === "withdrawn" || (isRemoved && row.approvedCount === 0)}
                 onClick={() => onSelect(row.number)}
               />
-              <Button
-                variant="tertiary"
-                size="sm"
-                stretch="auto"
-                label={t("approval.open_version")}
-                disabled={!source}
-                onClick={() => onOpen(row.number)}
-              />
+              {!isRemoved && (
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  stretch="auto"
+                  label={t("approval.open_version")}
+                  disabled={!source}
+                  onClick={() => onOpen(row.number)}
+                />
+              )}
               {onWithdraw && row.number === withdrawableNumber && (
                 <WithdrawVersionControl number={row.number} onWithdraw={onWithdraw} />
+              )}
+              {onDelete && row.canDelete && (
+                <DeleteVersionControl number={row.number} needsReason={row.deleteNeedsReason} onDelete={onDelete} />
               )}
             </div>
           </li>

@@ -33,6 +33,7 @@ type TApprovalApi = Pick<
   | "delegates"
   | "delegateStep"
   | "withdrawVersion"
+  | "deleteVersion"
   | "answerCorrections"
 >;
 
@@ -98,6 +99,14 @@ export interface IApprovalStore {
     approverId: string
   ) => Promise<TApproval>;
   withdrawVersion: (workspaceSlug: string, projectId: string, issueId: string, number: number) => Promise<TApproval>;
+  /** C8d: remove the file of a version for good; `remoteFileRemains` when SharePoint kept the bytes. */
+  deleteVersion: (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    number: number,
+    reason: string
+  ) => Promise<{ approval: TApproval; remoteFileRemains: boolean }>;
   answerCorrections: (
     workspaceSlug: string,
     projectId: string,
@@ -139,6 +148,7 @@ export class ApprovalStore implements IApprovalStore {
       addVersion: action,
       delegateStep: action,
       withdrawVersion: action,
+      deleteVersion: action,
       answerCorrections: action,
     });
   }
@@ -256,6 +266,24 @@ export class ApprovalStore implements IApprovalStore {
     const approval = await this.service.withdrawVersion(workspaceSlug, projectId, issueId, number);
     runInAction(() => this.setApproval(issueId, approval));
     return approval;
+  };
+
+  deleteVersion = async (workspaceSlug: string, projectId: string, issueId: string, number: number, reason: string) => {
+    const { remote_file_remains: remoteFileRemains, ...approval } = await this.service.deleteVersion(
+      workspaceSlug,
+      projectId,
+      issueId,
+      number,
+      reason
+    );
+    runInAction(() => this.setApproval(issueId, approval));
+    // removing an older version changes neither the status nor the current version, so what the panel keys its
+    // fetches on stays the same: read the list and the history again here
+    await Promise.allSettled([
+      this.fetchVersions(workspaceSlug, projectId, issueId),
+      this.fetchEvents(workspaceSlug, projectId, issueId),
+    ]);
+    return { approval, remoteFileRemains };
   };
 
   answerCorrections = async (

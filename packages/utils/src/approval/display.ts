@@ -98,7 +98,7 @@ export const getTodayISO = (now: Date = new Date()): string => {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };
 
-export type TApprovalVersionRowState = "approved" | "corrections" | "in_approval" | "older" | "withdrawn";
+export type TApprovalVersionRowState = "approved" | "corrections" | "in_approval" | "older" | "withdrawn" | "removed";
 
 export type TApprovalVersionRow = {
   number: number;
@@ -110,6 +110,13 @@ export type TApprovalVersionRow = {
   documentVersionNumber: number | null;
   createdAt: string;
   createdBy: string | null;
+  /** The file was removed (C8d): only the marker is left, with who removed it, when and why. */
+  fileRemovedAt: string | null;
+  fileRemovedBy: string | null;
+  fileRemovalReason: string;
+  /** The person may remove the file now, and must give a reason when somebody has decided on the version. */
+  canDelete: boolean;
+  deleteNeedsReason: boolean;
 };
 
 /**
@@ -124,7 +131,8 @@ export const buildVersionRows = (
     .toSorted((a, b) => b.number - a.number)
     .map((version) => {
       let state: TApprovalVersionRowState = version.withdrawn_at ? "withdrawn" : "older";
-      if (version.is_latest && !version.withdrawn_at) {
+      if (version.file_removed_at) state = "removed";
+      else if (version.is_latest && !version.withdrawn_at) {
         if (version.approved_at) state = "approved";
         else if (version.review_blocked) state = "corrections";
         else state = "in_approval";
@@ -140,6 +148,11 @@ export const buildVersionRows = (
         documentVersionNumber: version.document_version_number,
         createdAt: version.created_at,
         createdBy: version.created_by,
+        fileRemovedAt: version.file_removed_at ?? null,
+        fileRemovedBy: version.file_removed_by ?? null,
+        fileRemovalReason: version.file_removal_reason ?? "",
+        canDelete: !!version.can_delete,
+        deleteNeedsReason: !!version.delete_needs_reason,
       };
     });
 
@@ -181,6 +194,8 @@ export type TApprovalEventParams = {
   steps: number;
   /** The items a `corrections_answered` event answered. */
   count: number;
+  /** Why the file of a version was removed (a `file_removed` event). */
+  reason: string;
 };
 
 const textOf = (value: unknown): string => (typeof value === "string" ? value : "");
@@ -201,5 +216,6 @@ export const getApprovalEventParams = (event: Pick<TApprovalEvent, "version" | "
     kept: countOf(payload.kept),
     steps: countOf(payload.steps),
     count: countOf(payload.count),
+    reason: textOf(payload.reason),
   };
 };

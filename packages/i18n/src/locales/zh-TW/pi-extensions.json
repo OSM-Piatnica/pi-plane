@@ -1395,7 +1395,8 @@
       "corrections": "已要求修改",
       "in_approval": "核准中",
       "older": "舊版本",
-      "withdrawn": "已撤回"
+      "withdrawn": "已撤回",
+      "removed": "檔案已刪除"
     },
     "status": {
       "preparation": "準備中",
@@ -1496,7 +1497,8 @@
       "escalated": "步驟 {step}:已超過截止日期,已升級處理。",
       "version_withdrawn": "{actor} 撤回了版本 {number}。",
       "corrections_answered": "{actor} 回覆了上一版本的修改意見（{count} 則），請查看版本 {number}。",
-      "delegated": "{actor} 將 {step} 從 {from} 委派給了 {to}。"
+      "delegated": "{actor} 將 {step} 從 {from} 委派給了 {to}。",
+      "file_removed": "{actor} 刪除了版本 {number} 的檔案。"
     },
     "toasts": {
       "approved": "已核准。",
@@ -1513,7 +1515,10 @@
       "answers_saved": "回覆已傳送。",
       "answers_failed": "無法傳送回覆。",
       "delegated": "步驟已委派。",
-      "delegate_failed": "無法委派該步驟。"
+      "delegate_failed": "無法委派該步驟。",
+      "file_removed": "檔案已刪除。",
+      "file_remove_failed": "無法刪除該檔案。",
+      "file_removed_remote": "該檔案在 Pi-Plane 中已無法使用，但 SharePoint 仍保留其目前版本。請在 SharePoint 中刪除。"
     },
     "bar": {
       "progress": "v{version} · 已核准 {approved}/{total}",
@@ -1567,7 +1572,10 @@
       "no_department": "核准人不屬於任何部門，因此只有專案管理員可以委派此步驟。",
       "other_department": "步驟只能委派給與其核准人同部門的人。",
       "step_decided": "該步驟已有決定，無法再委派。",
-      "same_approver": "此人已是該步驟的核准人。"
+      "same_approver": "此人已是該步驟的核准人。",
+      "file_removed": "此版本的檔案已被刪除。",
+      "reason_required": "請填寫刪除檔案的原因。",
+      "reason_too_long": "原因過長。"
     },
     "withdraw": {
       "action": "撤回",
@@ -1597,6 +1605,21 @@
       "placeholder": "選擇一個人",
       "none": "沒有人可以接手此步驟。步驟可以轉交給核准人所在部門的人員；專案管理員可以選擇專案中的任何人。",
       "submit": "委派"
+    },
+    "delete": {
+      "action": "刪除檔案",
+      "title": "刪除版本 {number} 的檔案？",
+      "description": "檔案將被永久刪除，其上的備註也會一併刪除。該版本會在歷史記錄中保留為「檔案已刪除」，不顯示名稱和縮圖。如果這是最新版本，核准會回到上一個版本，已收到通知的核准者會被告知。",
+      "description_decided": "此版本已有人做出決定。檔案將被永久刪除，其上的備註也會一併刪除。該版本會連同其決定和原因保留在歷史記錄中。如果這是最新版本，核准會回到上一個版本。",
+      "reason_label": "原因（選填）",
+      "reason_label_required": "原因",
+      "reason_placeholder": "例如：其他客戶的檔案",
+      "reason_hint": "所有能看到該核准的人都可以閱讀原因。請勿在其中引用檔案內容。",
+      "confirm": "刪除檔案"
+    },
+    "file_removed": {
+      "note": "{name} 於 {date} 刪除了檔案。",
+      "reason": "原因：{reason}"
     }
   },
   "document_upload": {
