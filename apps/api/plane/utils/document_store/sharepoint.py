@@ -272,6 +272,32 @@ class SharePointStore(DocumentStore):
             web_url=item.web_url,
         )
 
+    def delete_version(self, document, version, *, others_remain: bool, owns_file: bool = True) -> bool:
+        """
+        Remove this version from SharePoint. Graph does not delete the current version of a file, so: a version that
+        is not the current one is deleted as a version; the current one goes with the whole file, which is done only
+        when no other version of the document is kept and Pi-Plane made the file (`owns_file`; a file that was linked
+        from the library is not Pi-Plane's to delete). Otherwise nothing is removed and False says so.
+        Whatever is deleted lands in the SharePoint recycle bin, which only a SharePoint admin empties.
+        """
+        if not document.external_item_id or not document.external_drive_id:
+            return True
+        drive_id, item_id = document.external_drive_id, document.external_item_id
+        with self._client() as client:
+            try:
+                remote = client.list_versions(drive_id, item_id)
+            except SharePointNotFoundError:
+                return True
+            current_id = remote[0].id if remote else ""
+            if version.external_version_id and version.external_version_id != current_id:
+                if any(entry.id == version.external_version_id for entry in remote):
+                    client.delete_version(drive_id, item_id, version.external_version_id)
+                return True
+            if others_remain or not owns_file:
+                return False
+            client.delete_item(drive_id, item_id)
+        return True
+
     # ------------------------------------------------------------------ the library's own folders (B5)
     # Both look inside the library's root folder only: `path` is relative to it, and `root` is put in front here.
 

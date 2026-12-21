@@ -1395,7 +1395,8 @@
       "corrections": "已请求修改",
       "in_approval": "审批中",
       "older": "旧版本",
-      "withdrawn": "已撤回"
+      "withdrawn": "已撤回",
+      "removed": "文件已删除"
     },
     "status": {
       "preparation": "准备中",
@@ -1496,7 +1497,8 @@
       "escalated": "步骤 {step}:已超过截止日期,已升级处理。",
       "version_withdrawn": "{actor} 撤回了版本 {number}。",
       "corrections_answered": "{actor} 回复了上一版本的修改意见（{count} 条），请查看版本 {number}。",
-      "delegated": "{actor} 将 {step} 从 {from} 委派给了 {to}。"
+      "delegated": "{actor} 将 {step} 从 {from} 委派给了 {to}。",
+      "file_removed": "{actor} 删除了版本 {number} 的文件。"
     },
     "toasts": {
       "approved": "已批准。",
@@ -1513,7 +1515,10 @@
       "answers_saved": "回复已发送。",
       "answers_failed": "无法发送回复。",
       "delegated": "步骤已委派。",
-      "delegate_failed": "无法委派该步骤。"
+      "delegate_failed": "无法委派该步骤。",
+      "file_removed": "文件已删除。",
+      "file_remove_failed": "无法删除该文件。",
+      "file_removed_remote": "该文件在 Pi-Plane 中已不可用，但 SharePoint 仍保留其当前版本。请在 SharePoint 中删除。"
     },
     "bar": {
       "progress": "v{version} · 已批准 {approved}/{total}",
@@ -1567,7 +1572,10 @@
       "no_department": "审批人不属于任何部门，因此只有项目管理员可以委派此步骤。",
       "other_department": "步骤只能委派给与其审批人同部门的人。",
       "step_decided": "该步骤已有决定，无法再委派。",
-      "same_approver": "此人已是该步骤的审批人。"
+      "same_approver": "此人已是该步骤的审批人。",
+      "file_removed": "此版本的文件已被删除。",
+      "reason_required": "请填写删除文件的原因。",
+      "reason_too_long": "原因过长。"
     },
     "withdraw": {
       "action": "撤回",
@@ -1578,7 +1586,7 @@
     "reasons": {
       "title": "版本 {number} 的修改意见",
       "reason": "原因",
-      "remark": "批注，第 {page} 页",
+      "remark": "备注，第 {page} 页",
       "fixed": "已修改",
       "explained": "已说明",
       "waiting": "尚无回复",
@@ -1597,6 +1605,21 @@
       "placeholder": "选择一个人",
       "none": "没有人可以接手此步骤。步骤可以转交给审批人所在部门的人员；项目管理员可以选择项目中的任何人。",
       "submit": "委派"
+    },
+    "delete": {
+      "action": "删除文件",
+      "title": "删除版本 {number} 的文件？",
+      "description": "文件将被永久删除，其上的备注也会一并删除。该版本将在历史记录中保留为“文件已删除”，不显示名称和缩略图。如果这是最新版本，审批会回到上一个版本，已收到通知的审批人会被告知。",
+      "description_decided": "此版本已有人做出决定。文件将被永久删除，其上的备注也会一并删除。该版本将连同其决定和原因保留在历史记录中。如果这是最新版本，审批会回到上一个版本。",
+      "reason_label": "原因（选填）",
+      "reason_label_required": "原因",
+      "reason_placeholder": "例如：其他客户的文件",
+      "reason_hint": "所有能看到该审批的人都可以阅读原因。请勿在其中引用文件内容。",
+      "confirm": "删除文件"
+    },
+    "file_removed": {
+      "note": "{name} 于 {date} 删除了文件。",
+      "reason": "原因：{reason}"
     }
   },
   "document_upload": {

@@ -854,6 +854,24 @@ class SharePointClient:
         )
         return [DriveItemVersion.from_graph(entry) for entry in entries if entry.get("id")]
 
+    def delete_version(self, drive_id, item_id, version_id) -> None:
+        """Delete one version of a file (not the current one: Graph refuses). One already gone counts as deleted."""
+        try:
+            self.request(
+                "DELETE",
+                f"/drives/{_drive_id_path(drive_id)}/items/{_item_id_path(item_id)}/versions/"
+                f"{_version_id_path(version_id)}",
+            )
+        except SharePointNotFoundError:
+            pass
+
+    def delete_item(self, drive_id, item_id) -> None:
+        """Delete a file (to the recycle bin of the library). A file that is gone counts as deleted."""
+        try:
+            self.request("DELETE", f"/drives/{_drive_id_path(drive_id)}/items/{_item_id_path(item_id)}")
+        except SharePointNotFoundError:
+            pass
+
     def get_version_download_url(self, drive_id, item_id, version_id) -> str:
         """A short-lived, pre-authenticated address of the bytes of one version of a file."""
         return self.request_redirect(

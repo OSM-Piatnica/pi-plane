@@ -12,6 +12,7 @@ from plane.bgtasks.document_checksum_task import compute_sha256
 from plane.db.models.document import Document, DocumentVersion
 from plane.tests.document_storage_fake import FakeObjectStorage
 from plane.utils.document_store.base import (
+    DocumentStoreError,
     FileTooLargeError,
     LiveState,
     UploadIncompleteError,
@@ -107,6 +108,25 @@ class TestReading:
     def test_versions_are_listed_from_the_records_newest_first(self, store):
         versions = [DocumentVersion(number=n, storage_key=f"k{n}", size=n) for n in (1, 3, 2)]
         assert [remote.id for remote in store.list_versions(Document(), versions)] == ["k3", "k2", "k1"]
+
+
+class TestDeleting:
+    def test_the_object_of_the_version_is_removed_and_the_others_stay(self, store, storage):
+        storage.put("k1", b"one")
+        storage.put("k2", b"two")
+
+        assert store.delete_version(Document(), DocumentVersion(number=2, storage_key="k2"), others_remain=True) is True
+
+        assert storage.deleted == ["k2"] and "k1" in storage.objects and "k2" not in storage.objects
+
+    def test_a_version_without_an_object_has_nothing_to_remove(self, store, storage):
+        assert store.delete_version(Document(), DocumentVersion(number=1), others_remain=False) is True
+        assert storage.deleted == []
+
+    def test_a_storage_that_fails_is_reported(self, store, storage):
+        storage.delete_files = lambda names: False
+        with pytest.raises(DocumentStoreError):
+            store.delete_version(Document(), DocumentVersion(number=1, storage_key="k"), others_remain=False)
 
 
 class TestChangedSince:

@@ -1395,7 +1395,8 @@
       "corrections": "Perbaikan diminta",
       "in_approval": "Dalam persetujuan",
       "older": "Versi lama",
-      "withdrawn": "Ditarik"
+      "withdrawn": "Ditarik",
+      "removed": "File dihapus"
     },
     "status": {
       "preparation": "Persiapan",
@@ -1496,7 +1497,8 @@
       "escalated": "Langkah {step}: tenggat lewat, dieskalasi.",
       "version_withdrawn": "{actor} menarik versi {number}.",
       "corrections_answered": "{actor} menjawab perbaikan versi sebelumnya ({count} jawaban), lihat versi {number}.",
-      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}."
+      "delegated": "{actor} mendelegasikan {step} dari {from} kepada {to}.",
+      "file_removed": "{actor} menghapus file versi {number}."
     },
     "toasts": {
       "approved": "Disetujui.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Jawaban terkirim.",
       "answers_failed": "Jawaban tidak dapat dikirim.",
       "delegated": "Langkah didelegasikan.",
-      "delegate_failed": "Langkah tidak dapat didelegasikan."
+      "delegate_failed": "Langkah tidak dapat didelegasikan.",
+      "file_removed": "File dihapus.",
+      "file_remove_failed": "File tidak dapat dihapus.",
+      "file_removed_remote": "File tidak lagi tersedia di Pi-Plane, tetapi SharePoint tetap menyimpan versinya saat ini. Hapus file itu di SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} disetujui",
@@ -1567,7 +1572,10 @@
       "no_department": "Penyetuju tidak termasuk departemen mana pun, sehingga hanya admin proyek yang dapat mendelegasikan langkah ini.",
       "other_department": "Langkah hanya dapat didelegasikan kepada seseorang dari departemen yang sama dengan penyetujunya.",
       "step_decided": "Langkah ini sudah diputuskan sehingga tidak dapat lagi didelegasikan.",
-      "same_approver": "Orang ini sudah menyetujui langkah tersebut."
+      "same_approver": "Orang ini sudah menyetujui langkah tersebut.",
+      "file_removed": "File versi ini sudah dihapus.",
+      "reason_required": "Berikan alasan penghapusan file.",
+      "reason_too_long": "Alasan terlalu panjang."
     },
     "withdraw": {
       "action": "Tarik",
@@ -1597,6 +1605,21 @@
       "placeholder": "Pilih seseorang",
       "none": "Tidak ada orang yang dapat menerima langkah ini. Langkah dapat diserahkan kepada orang di departemen penyetuju; admin proyek dapat memilih siapa pun di proyek.",
       "submit": "Delegasikan"
+    },
+    "delete": {
+      "action": "Hapus file",
+      "title": "Hapus file versi {number}?",
+      "description": "File dihapus secara permanen, beserta catatan pada file itu. Versi tetap ada di riwayat sebagai \"File dihapus\", tanpa nama dan gambar mini. Jika ini versi terbaru, persetujuan kembali ke versi sebelumnya dan penyetuju yang sudah diminta akan diberi tahu.",
+      "description_decided": "Seseorang sudah memutuskan pada versi ini. File dihapus secara permanen, beserta catatan pada file itu. Versi tetap ada di riwayat beserta keputusan dan alasannya. Jika ini versi terbaru, persetujuan kembali ke versi sebelumnya.",
+      "reason_label": "Alasan (opsional)",
+      "reason_label_required": "Alasan",
+      "reason_placeholder": "mis. file milik klien lain",
+      "reason_hint": "Semua orang yang dapat melihat persetujuan dapat membaca alasan ini. Jangan mengutip isi file di dalamnya.",
+      "confirm": "Hapus file"
+    },
+    "file_removed": {
+      "note": "File dihapus oleh {name}, {date}.",
+      "reason": "Alasan: {reason}"
     }
   },
   "document_upload": {

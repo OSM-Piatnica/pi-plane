@@ -145,6 +145,24 @@ export class ApprovalService extends APIService {
       });
   }
 
+  /**
+   * C8d: remove the file of a version for good. Answers the acceptance and `remote_file_remains` (SharePoint kept the
+   * bytes of the current version of a file that has other versions).
+   */
+  async deleteVersion(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    number: number,
+    reason: string
+  ): Promise<TApproval & { remote_file_remains: boolean }> {
+    return this.post(this.url(workspaceSlug, projectId, issueId, `versions/${number}/delete/`), { reason })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   /** C8a: who the caller may hand a step to. */
   async delegates(
     workspaceSlug: string,

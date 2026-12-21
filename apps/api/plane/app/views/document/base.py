@@ -77,7 +77,7 @@ def _documents(request, slug, project_id):
     queryset = Document.objects.filter(workspace__slug=slug, project_id=project_id).prefetch_related(
         Prefetch(
             "versions",
-            queryset=DocumentVersion.objects.order_by("-number"),
+            queryset=DocumentVersion.objects.filter(purged_at__isnull=True).order_by("-number"),
             to_attr="recorded_versions",
         )
     )

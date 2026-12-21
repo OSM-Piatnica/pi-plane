@@ -197,7 +197,11 @@ from .issue.approval_delegation import (
     ApprovalStepDelegateEndpoint,
     ApprovalStepDelegatesEndpoint,
 )
-from .issue.approval_reasons import ApprovalCorrectionAnswersEndpoint, ApprovalVersionWithdrawEndpoint
+from .issue.approval_reasons import (
+    ApprovalCorrectionAnswersEndpoint,
+    ApprovalVersionDeleteEndpoint,
+    ApprovalVersionWithdrawEndpoint,
+)
 from .document.base import (
     DocumentAdoptEndpoint,
     DocumentEndpoint,

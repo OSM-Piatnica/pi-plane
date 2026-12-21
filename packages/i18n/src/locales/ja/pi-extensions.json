@@ -1395,7 +1395,8 @@
       "corrections": "修正依頼あり",
       "in_approval": "承認中",
       "older": "古いバージョン",
-      "withdrawn": "取り下げ済み"
+      "withdrawn": "取り下げ済み",
+      "removed": "ファイル削除済み"
     },
     "status": {
       "preparation": "準備中",
@@ -1496,7 +1497,8 @@
       "escalated": "ステップ {step}:期限切れ、エスカレーションしました。",
       "version_withdrawn": "{actor} がバージョン {number} を取り下げました。",
       "corrections_answered": "{actor} が前のバージョンの修正依頼に回答しました（{count} 件）。バージョン {number} をご覧ください。",
-      "delegated": "{actor}が{step}を{from}から{to}に委任しました。"
+      "delegated": "{actor}が{step}を{from}から{to}に委任しました。",
+      "file_removed": "{actor} がバージョン {number} のファイルを削除しました。"
     },
     "toasts": {
       "approved": "承認しました。",
@@ -1513,7 +1515,10 @@
       "answers_saved": "回答を送信しました。",
       "answers_failed": "回答を送信できませんでした。",
       "delegated": "ステップを委任しました。",
-      "delegate_failed": "ステップを委任できませんでした。"
+      "delegate_failed": "ステップを委任できませんでした。",
+      "file_removed": "ファイルを削除しました。",
+      "file_remove_failed": "ファイルを削除できませんでした。",
+      "file_removed_remote": "このファイルは Pi-Plane では利用できなくなりましたが、SharePoint には現在のバージョンが残っています。SharePoint で削除してください。"
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} 承認済み",
@@ -1567,7 +1572,10 @@
       "no_department": "承認者がどの部署にも属していないため、このステップを委任できるのはプロジェクト管理者のみです。",
       "other_department": "ステップは、承認者と同じ部署の人にのみ委任できます。",
       "step_decided": "このステップはすでに判断済みのため、委任できません。",
-      "same_approver": "この人はすでにこのステップの承認者です。"
+      "same_approver": "この人はすでにこのステップの承認者です。",
+      "file_removed": "このバージョンのファイルはすでに削除されています。",
+      "reason_required": "ファイルを削除する理由を入力してください。",
+      "reason_too_long": "理由が長すぎます。"
     },
     "withdraw": {
       "action": "取り下げる",
@@ -1597,6 +1605,21 @@
       "placeholder": "担当者を選択",
       "none": "このステップを引き継げる人がいません。ステップは承認者の部署の人に委任できます。プロジェクト管理者はプロジェクト内の誰でも選べます。",
       "submit": "委任"
+    },
+    "delete": {
+      "action": "ファイルを削除",
+      "title": "バージョン {number} のファイルを削除しますか？",
+      "description": "ファイルは、そのファイルへの指摘とともに完全に削除されます。バージョンは「ファイル削除済み」として、名前とサムネイルなしで履歴に残ります。最新のバージョンの場合、承認は一つ前のバージョンに戻り、通知を受けた承認者にはその旨が通知されます。",
+      "description_decided": "このバージョンにはすでに判断が出されています。ファイルは、そのファイルへの指摘とともに完全に削除されます。バージョンは判断と理由とともに履歴に残ります。最新のバージョンの場合、承認は一つ前のバージョンに戻ります。",
+      "reason_label": "理由（任意）",
+      "reason_label_required": "理由",
+      "reason_placeholder": "例：別のクライアントのファイル",
+      "reason_hint": "理由は、この承認を閲覧できる全員が読めます。ファイルの内容は引用しないでください。",
+      "confirm": "ファイルを削除"
+    },
+    "file_removed": {
+      "note": "{name} がファイルを削除しました（{date}）。",
+      "reason": "理由：{reason}"
     }
   },
   "document_upload": {

@@ -89,16 +89,18 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
     olderDetail,
     setViewedNumber,
   } = useAcceptanceVersions(workspaceSlug, projectId, issueId, approval);
-  const { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, saveWorkflow } = useAcceptanceActions({
-    workspaceSlug,
-    projectId,
-    issueId,
-    currentVersion: approval?.current_version,
-    refresh,
-    onApproved: () => setIsChoosing(false),
-    onVersionAdded: () => setViewedNumber(undefined),
-    onVersionWithdrawn: () => setViewedNumber(undefined),
-  });
+  const { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, deleteVersion, saveWorkflow } =
+    useAcceptanceActions({
+      workspaceSlug,
+      projectId,
+      issueId,
+      currentVersion: approval?.current_version,
+      refresh,
+      onApproved: () => setIsChoosing(false),
+      onVersionAdded: () => setViewedNumber(undefined),
+      onVersionWithdrawn: () => setViewedNumber(undefined),
+      onFileRemoved: () => setViewedNumber(undefined),
+    });
   const sourceOf = useVersionSource(workspaceSlug, projectId, documentDetail);
 
   if (!approval) {
@@ -190,6 +192,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
               onOpen={setOpenNumber}
               withdrawableNumber={approval.can_withdraw_version && !disabled ? latestNumber : undefined}
               onWithdraw={withdrawVersion}
+              onDelete={disabled ? undefined : deleteVersion}
             />
             <CorrectionAnswersSection
               workspaceSlug={workspaceSlug}

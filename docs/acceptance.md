@@ -45,6 +45,18 @@ Each version keeps its own copy of the workflow. Changing the workflow changes t
 
 The answer to a workflow change says `reset` (decisions were cleared) and `changed`.
 
+## Removing the file of a version (C8d)
+
+For a file that must not be kept at all (another client's, something that must not be seen). `POST /versions/<n>/delete/` with `{"reason"?}` answers the acceptance with `remote_file_remains`. Any version can be removed, not only the latest.
+
+- **Nobody has decided on the version** (no approval of its own, no request for corrections; remarks and replies do not count): whoever added the version, a project admin or a workspace admin. The reason is optional.
+- **Somebody has decided on it**: a project admin or a workspace admin only, and `reason` is required (`reason_required`; at most 1,000 characters, `reason_too_long`). Anyone else gets `403` `not_allowed`.
+- **What goes**: the bytes in the store, the remarks and replies on that version (hard-deleted), and the checksums and keys of the document version (`purged_at`; the number is never reused). A document left with no kept version is retired together with its attachment row, so no file name is left. The version can no longer be opened, downloaded or sent for approval (`file_removed`).
+- **What stays, for everyone**: the version as a marker "File removed" with its number, who removed the file, when and why, and (if there were any) its decisions and requests for corrections; a `file_removed` event in the history. The reason is public to everyone who sees the acceptance.
+- **State**: a version that was still the latest is withdrawn with it, so the acceptance goes back to the version before it (`preparation` when it was the only one); the approvers who were asked are told as for a withdrawal. Removing the file of an older version does not move the acceptance.
+- **SharePoint**: an older version is deleted as a SharePoint version; the only version of a file Pi-Plane made goes with the file. Graph does not delete the current version of a file that has other versions, and a file that was linked from the library is not Pi-Plane's to delete: then the version is purged in Pi-Plane, `remote_file_remains` is true and the person is told to delete it in SharePoint. What is deleted lands in the SharePoint recycle bin, which only a SharePoint admin empties. Not verified on a real tenant (B1).
+- **Not cleaned**: the name of a document that keeps other versions (every version shares it), mails already sent, and storage backups or bucket versioning.
+
 ## Versions
 
 A version is a [document](document-store.md) version of the work item sent for approval. Every version of an acceptance is a version of the same document, newer than the one before, and its stored bytes must match what was uploaded.
@@ -81,7 +93,7 @@ From SPEC-05 ("wycofanie rundy ... zostaje w historii"). The owner or a project 
 
 - The version stays in the history, marked withdrawn (`withdrawn_at`, `withdrawn_by`), and keeps its number: the next version sent is numbered after every version there is, so a gap shows where one was withdrawn.
 - The acceptance goes back to the state before it. The engine reads the latest version that was not withdrawn, so the previous version is the latest again with its own decisions and its own copy of the workflow (a change of the workflow made while the withdrawn version was latest is not applied to it), or the acceptance is back in `preparation` when it was the first version. The work item and the steps move with it: steps the version had made available lock again, and a request for corrections on the previous version is in force again.
-- The document and its versions stay in the store (nothing is deleted).
+- The document and its versions stay in the store (nothing is deleted); a file that must not be kept is removed with _Delete file_ (C8d, below).
 - The approvers of the steps that were asked for approval on it (a step that kept its approval was not asked) are told (`version_withdrawn`); the person who withdrew it is not. Departments are not told by RACI role. The history has a `version_withdrawn` event.
 
 ## Notifications
@@ -199,6 +211,7 @@ All paths are under `/api/workspaces/<slug>/projects/<project_id>/issues/<issue_
 | `GET /steps/<step_id>/delegates/` | C8a: who the caller may hand the step to                                                                                                                                                                                                                                      |
 | `POST /steps/<step_id>/delegate/` | C8a: `{"approver_id"}`: hands the step over                                                                                                                                                                                                                                   |
 | `POST /versions/<n>/withdraw/`    | withdraws the latest version while nobody has decided on it (C8b, below)                                                                                                                                                                                                      |
+| `POST /versions/<n>/delete/`      | removes the file of a version for good: `{"reason"?}` (C8d, below)                                                                                                                                                                                                            |
 | `GET /events/`                    | the history, newest first: created, workflow changed, approvals reset, version added, step approved, approved, corrections requested, step delegated, corrections answered, version withdrawn, escalated                                                                      |
 
 Errors are `{"error": message, "error_code": code}`. A step that cannot be approved now answers `409` (`step_not_available`, `review_blocked`); a person who may not act answers `403` (`not_allowed`, `not_approver`); an invalid workflow answers `400` with the rule it breaks (`empty_workflow`, `duplicate_step`, `invalid_unlock_mode`, `missing_dependency`, `self_dependency`, `cycle`, `invalid_approver`).
@@ -214,6 +227,7 @@ A work item of the _approval_ kind shows an **Acceptance** panel in the work ite
 - **Add version** (owners and project admins who are members, not guests) picks a file and uploads it to the [document store](document-store.md), then sends it for approval. The first file makes a new document of the work item, later ones new versions of it.
 - **Configure workflow**: add, reorder and remove steps; name, approver (members and guests of the project), due date, unlock rule with a prerequisite picker, restart switch per step and for all. Cycles, missing prerequisites, empty names and a removal that other steps depend on are shown at the step before saving, and a change that resets the approvals of the latest version asks first (the same rule as the server: order, names, approvers, unlock conditions, added or removed steps).
 - **Withdraw** (C8b) on the latest version, with a confirmation, for owners and project admins while nobody has decided on it; a withdrawn version shows a "Withdrawn" badge and no steps. **Corrections to version n** (C8b) above the steps of a version that follows a request for corrections: each item with the owner's answer, and **Answer corrections** for owners and project admins on the latest version.
+- **Delete file** (C8d) on a version whose file must not be kept, with a confirmation and a reason (required once somebody has decided); the row stays as a "File removed" marker, with its decisions. On the work item and on the full-screen page.
 - **History** tab: the events of the acceptance.
 - **Timeline bar**: "v2 · 3/5 approved", or "corrections requested". It reads the acceptance once per bar in view.
 - **State**: the manual state control of approval and review work items is disabled in the properties; a refused change shows a translated message.

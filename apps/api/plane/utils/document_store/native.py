@@ -120,6 +120,13 @@ class NativeStore(DocumentStore):
     def live_state(self, document):
         return None
 
+    def delete_version(self, document, version, *, others_remain: bool, owns_file: bool = True) -> bool:
+        if not version.storage_key:
+            return True
+        if not self.storage.delete_files([version.storage_key]):
+            raise DocumentStoreError("The storage could not delete the file.", code="storage_error")
+        return True
+
     def open_stream(self, document, version):
         if not version.storage_key:
             raise FileMissingError("This version has no stored file.")

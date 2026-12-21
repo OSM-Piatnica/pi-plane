@@ -29,12 +29,23 @@ type TParams = {
   onVersionAdded: () => void;
   /** The latest version was withdrawn: the one shown may be gone. */
   onVersionWithdrawn: () => void;
+  /** The file of a version was removed: the one shown may be that one. */
+  onFileRemoved: () => void;
 };
 
 /** What a person does on an acceptance: approve a step, request corrections, add a version, change the workflow. */
 export const useAcceptanceActions = (params: TParams) => {
-  const { workspaceSlug, projectId, issueId, currentVersion, refresh, onApproved, onVersionAdded, onVersionWithdrawn } =
-    params;
+  const {
+    workspaceSlug,
+    projectId,
+    issueId,
+    currentVersion,
+    refresh,
+    onApproved,
+    onVersionAdded,
+    onVersionWithdrawn,
+    onFileRemoved,
+  } = params;
   const { t } = useTranslation();
   const store = useApproval();
   const { fetchIssue, fetchActivities } = useIssueDetail();
@@ -108,6 +119,28 @@ export const useAcceptanceActions = (params: TParams) => {
     }
   };
 
+  /**
+   * C8d: remove the file of a version for good. A refusal is shown and thrown, so the dialog stays open. When the
+   * storage kept the bytes (SharePoint, the current version of a file that has other versions) the person is told to
+   * delete them there.
+   */
+  const deleteVersion = async (number: number, reason: string) => {
+    try {
+      const { remoteFileRemains } = await store.deleteVersion(workspaceSlug, projectId, issueId, number, reason);
+      onFileRemoved();
+      setToast(
+        remoteFileRemains
+          ? { type: "warning", title: t("warning"), message: t("approval.toasts.file_removed_remote") }
+          : { type: "success", title: t("toast.success"), message: t("approval.toasts.file_removed") }
+      );
+      void afterChange();
+    } catch (error) {
+      fail(error, "approval.toasts.file_remove_failed");
+      void refresh();
+      throw error;
+    }
+  };
+
   const saveWorkflow = async (draft: TWorkflowDraftStep[]) => {
     const result = await store.replaceWorkflow(workspaceSlug, projectId, issueId, draftToPayload(draft));
     setToast({
@@ -120,5 +153,5 @@ export const useAcceptanceActions = (params: TParams) => {
     void afterChange();
   };
 
-  return { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, saveWorkflow };
+  return { busyStepId, approve, requestCorrections, addVersion, withdrawVersion, deleteVersion, saveWorkflow };
 };

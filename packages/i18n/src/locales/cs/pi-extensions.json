@@ -1395,7 +1395,8 @@
       "corrections": "Vyžádány úpravy",
       "in_approval": "Ve schvalování",
       "older": "Starší verze",
-      "withdrawn": "Stažená"
+      "withdrawn": "Stažená",
+      "removed": "Soubor smazán"
     },
     "status": {
       "preparation": "Příprava",
@@ -1496,7 +1497,8 @@
       "escalated": "Krok {step}: termín uplynul, eskalováno.",
       "version_withdrawn": "{actor} stáhl(a) verzi {number}.",
       "corrections_answered": "{actor} odpověděl(a) na opravy předchozí verze (odpovědí: {count}), viz verze {number}.",
-      "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}."
+      "delegated": "{actor} delegoval(a) krok {step} z {from} na {to}.",
+      "file_removed": "{actor} smazal(a) soubor verze {number}."
     },
     "toasts": {
       "approved": "Schváleno.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Odpovědi byly odeslány.",
       "answers_failed": "Odpovědi se nepodařilo odeslat.",
       "delegated": "Krok byl delegován.",
-      "delegate_failed": "Krok se nepodařilo delegovat."
+      "delegate_failed": "Krok se nepodařilo delegovat.",
+      "file_removed": "Soubor byl smazán.",
+      "file_remove_failed": "Soubor se nepodařilo smazat.",
+      "file_removed_remote": "Soubor už není v Pi-Plane k dispozici, ale SharePoint si ponechává jeho aktuální verzi. Smažte ho v SharePointu."
     },
     "bar": {
       "progress": "v{version} · schváleno {approved}/{total}",
@@ -1567,7 +1572,10 @@
       "no_department": "Schvalovatel nepatří do žádného oddělení, takže krok může delegovat jen správce projektu.",
       "other_department": "Krok lze delegovat jen někomu ze stejného oddělení jako jeho schvalovatel.",
       "step_decided": "O tomto kroku je již rozhodnuto, takže jej nelze delegovat.",
-      "same_approver": "Tato osoba už krok schvaluje."
+      "same_approver": "Tato osoba už krok schvaluje.",
+      "file_removed": "Soubor této verze už byl smazán.",
+      "reason_required": "Uveďte důvod smazání souboru.",
+      "reason_too_long": "Důvod je příliš dlouhý."
     },
     "withdraw": {
       "action": "Stáhnout",
@@ -1597,6 +1605,21 @@
       "placeholder": "Vyberte osobu",
       "none": "Není komu tento krok předat. Krok lze předat lidem z oddělení schvalovatele; správce projektu může vybrat kohokoli z projektu.",
       "submit": "Delegovat"
+    },
+    "delete": {
+      "action": "Smazat soubor",
+      "title": "Smazat soubor verze {number}?",
+      "description": "Soubor bude nenávratně smazán, včetně připomínek k němu. Verze zůstane v historii jako „Soubor smazán“, bez názvu a náhledu. Pokud jde o nejnovější verzi, schválení se vrátí k předchozí verzi a schvalovatelé, kteří byli osloveni, budou informováni.",
+      "description_decided": "O této verzi už někdo rozhodl. Soubor bude nenávratně smazán, včetně připomínek k němu. Verze zůstane v historii se svými rozhodnutími a důvodem. Pokud jde o nejnovější verzi, schválení se vrátí k předchozí verzi.",
+      "reason_label": "Důvod (nepovinné)",
+      "reason_label_required": "Důvod",
+      "reason_placeholder": "např. soubor jiného klienta",
+      "reason_hint": "Důvod si může přečíst každý, kdo vidí schválení. Nevkládejte do něj obsah souboru.",
+      "confirm": "Smazat soubor"
+    },
+    "file_removed": {
+      "note": "Soubor smazal(a) {name}, {date}.",
+      "reason": "Důvod: {reason}"
     }
   },
   "document_upload": {

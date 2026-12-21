@@ -19,6 +19,7 @@ from .approval import ALL_ROLES, _ApprovalView, _request_error, approval_json
 from plane.app.permissions import allow_permission
 from plane.utils.approval.reasons import answer_corrections, correction_json
 from plane.utils.approval.service import ApprovalRequestError
+from plane.utils.approval.removal import remove_version_file
 from plane.utils.approval.withdrawal import withdraw_version
 
 
@@ -59,3 +60,25 @@ class ApprovalVersionWithdrawEndpoint(_ApprovalView):
             return _request_error(error)
         approval.refresh_from_db()
         return Response(approval_json(approval, request.user))
+
+
+class ApprovalVersionDeleteEndpoint(_ApprovalView):
+    """
+    POST ``{"reason"?}``: remove the file of a version for good (C8d). Whoever added the version, a project admin or a
+    workspace admin may while nobody has decided on it; after that only the admins, with a ``reason``. Answers the
+    acceptance with ``remote_file_remains`` (SharePoint kept the bytes of the current version of a file).
+    """
+
+    @allow_permission(ALL_ROLES)
+    def post(self, request, slug, project_id, issue_id, number):
+        approval, error = self._load(request, slug, project_id, issue_id)
+        if error:
+            return error
+        data = request.data if isinstance(request.data, dict) else {}
+        try:
+            with transaction.atomic():
+                _version, remote_remains = remove_version_file(approval, request.user, number, data.get("reason"))
+        except ApprovalRequestError as error:
+            return _request_error(error)
+        approval.refresh_from_db()
+        return Response({**approval_json(approval, request.user), "remote_file_remains": remote_remains})

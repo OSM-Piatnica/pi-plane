@@ -1409,7 +1409,8 @@
       "corrections": "Zgłoszono poprawki",
       "in_approval": "W akceptacji",
       "older": "Starsza wersja",
-      "withdrawn": "Wycofana"
+      "withdrawn": "Wycofana",
+      "removed": "Plik usunięty"
     },
     "status": {
       "preparation": "Przygotowanie",
@@ -1510,7 +1511,8 @@
       "escalated": "Krok {step}: termin minął, eskalowano.",
       "version_withdrawn": "{actor} wycofał(a) wersję {number}.",
       "corrections_answered": "{actor} odpowiedział(a) na poprawki do poprzedniej wersji (odpowiedzi: {count}), zobacz wersję {number}.",
-      "delegated": "{actor} przekazał(a) krok {step} od {from} do {to}."
+      "delegated": "{actor} przekazał(a) krok {step} od {from} do {to}.",
+      "file_removed": "Plik wersji {number} został usunięty przez {actor}."
     },
     "toasts": {
       "approved": "Zatwierdzono.",
@@ -1527,7 +1529,10 @@
       "answers_saved": "Odpowiedzi zostały wysłane.",
       "answers_failed": "Nie udało się wysłać odpowiedzi.",
       "delegated": "Krok został przekazany.",
-      "delegate_failed": "Nie udało się przekazać kroku."
+      "delegate_failed": "Nie udało się przekazać kroku.",
+      "file_removed": "Plik został usunięty.",
+      "file_remove_failed": "Nie udało się usunąć pliku.",
+      "file_removed_remote": "Plik nie jest już dostępny w Pi-Plane, ale SharePoint zachowuje jego bieżącą wersję. Usuń go w SharePoint."
     },
     "bar": {
       "progress": "w{version} · zatwierdzono {approved}/{total}",
@@ -1581,7 +1586,10 @@
       "no_department": "Zatwierdzający nie należy do żadnego działu, więc krok może przekazać tylko administrator projektu.",
       "other_department": "Krok można przekazać tylko osobie z tego samego działu co jego zatwierdzający.",
       "step_decided": "Ten krok jest już rozstrzygnięty, więc nie można go już przekazać.",
-      "same_approver": "Ta osoba już zatwierdza ten krok."
+      "same_approver": "Ta osoba już zatwierdza ten krok.",
+      "file_removed": "Plik tej wersji został już usunięty.",
+      "reason_required": "Podaj uzasadnienie usunięcia pliku.",
+      "reason_too_long": "Uzasadnienie jest zbyt długie."
     },
     "withdraw": {
       "action": "Wycofaj",
@@ -1611,6 +1619,21 @@
       "placeholder": "Wybierz osobę",
       "none": "Nie ma komu przekazać tego kroku. Krok można przekazać osobom z działu zatwierdzającego; administrator projektu może wybrać dowolną osobę z projektu.",
       "submit": "Deleguj"
+    },
+    "delete": {
+      "action": "Usuń plik",
+      "title": "Usunąć plik wersji {number}?",
+      "description": "Plik zostanie usunięty bezpowrotnie wraz z uwagami do niego. Wersja pozostanie w historii jako „Plik usunięty”, bez nazwy i miniatury. Jeśli to najnowsza wersja, akceptacja wróci do poprzedniej wersji, a osoby akceptujące, które o niej wiedziały, zostaną powiadomione.",
+      "description_decided": "Ktoś już podjął decyzję w sprawie tej wersji. Plik zostanie usunięty bezpowrotnie wraz z uwagami do niego. Wersja pozostanie w historii wraz z decyzjami i uzasadnieniem. Jeśli to najnowsza wersja, akceptacja wróci do poprzedniej wersji.",
+      "reason_label": "Uzasadnienie (opcjonalnie)",
+      "reason_label_required": "Uzasadnienie",
+      "reason_placeholder": "np. plik innego klienta",
+      "reason_hint": "Uzasadnienie widzą wszyscy, którzy widzą akceptację. Nie cytuj w nim treści pliku.",
+      "confirm": "Usuń plik"
+    },
+    "file_removed": {
+      "note": "Plik usunięty przez {name}, {date}.",
+      "reason": "Uzasadnienie: {reason}"
     }
   },
   "document_upload": {

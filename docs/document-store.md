@@ -107,7 +107,7 @@ SharePoint client.
   change. Guests do not upload documents (unlike attachments).
 - Access goes through Pi-Plane's permissions. SharePoint's own permissions are not applied to access through
   Pi-Plane (the app signs in as itself; see [SharePoint](sharepoint.md)).
-- Nothing deletes a document or a version yet.
+- The only thing that deletes is removing the file of a version of an acceptance (`purge_version`, see [Acceptance](acceptance.md), C8d): the bytes go, the row stays with `purged_at`.
 
 ## SharePoint files as attachments
 

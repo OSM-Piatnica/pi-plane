@@ -245,7 +245,9 @@ def attached_documents(assets) -> dict:
         return {}
     documents = {str(document.id): document for document in Document.objects.filter(pk__in=ids)}
     latest = {}
-    for version in DocumentVersion.objects.filter(document_id__in=list(documents)).order_by("document_id", "-number"):
+    for version in DocumentVersion.objects.filter(document_id__in=list(documents), purged_at__isnull=True).order_by(
+        "document_id", "-number"
+    ):
         latest.setdefault(str(version.document_id), version)
     return {key: (document, latest.get(key)) for key, document in documents.items()}
 

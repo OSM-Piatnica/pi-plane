@@ -152,6 +152,15 @@ class FakeLibrary:
         if item_id not in self.items:
             return httpx.Response(404, json={"error": {"code": "itemNotFound", "message": "nope"}})
         rest = parts[3:]
+        if request.method == "DELETE":
+            if not rest:
+                self.items.pop(item_id)
+            else:
+                assert rest[0] == "versions" and len(rest) == 2, rest
+                number = int(rest[1].split(".")[0])
+                assert number != len(self.items[item_id]["versions"]), "Graph refuses the current version"
+                self.items[item_id].setdefault("deleted", set()).add(number)
+            return httpx.Response(204)
         if not rest:
             select = request.url.params.get("$select", "")
             return httpx.Response(200, json=self._item_json(item_id, download="downloadUrl" in select))
@@ -163,6 +172,7 @@ class FakeLibrary:
             value = [
                 {"id": f"{n}.0", "size": len(self.items[item_id]["versions"][n - 1]), "lastModifiedDateTime": "x"}
                 for n in range(count, 0, -1)
+                if n not in self.items[item_id].get("deleted", set())
             ]
             return httpx.Response(200, json={"value": value})
         if rest[0] == "versions" and rest[2:] == ["content"]:
@@ -395,6 +405,61 @@ class TestReading:
         library.items.clear()
         with pytest.raises(FileMissingError):
             store.live_state(_document(stored))
+
+
+class TestDeleting:
+    def _two_versions(self, store, library):
+        first = _upload_new(store, library)
+        planned = store.begin_upload(
+            UploadRequest(
+                workspace_id="w",
+                name=first.name,
+                mime_type="application/pdf",
+                size=6,
+                drive_id=first.external_drive_id,
+                item_id=first.external_item_id,
+                base_content_tag=first.content_tag,
+            )
+        )
+        library.upload(planned.target.url, b"v2-pdf")
+        return first, store.finish_upload(planned.state, size=6)
+
+    def test_an_older_version_is_deleted_as_a_version_and_the_file_stays(self, store, library):
+        first, second = self._two_versions(store, library)
+
+        assert store.delete_version(_document(first), _version(first), others_remain=True) is True
+
+        assert first.external_item_id in library.items
+        assert [entry.id for entry in store.list_versions(_document(first))] == ["2.0"]
+
+    def test_the_current_version_of_a_file_with_other_versions_is_left_and_the_caller_is_told(self, store, library):
+        first, second = self._two_versions(store, library)
+
+        assert store.delete_version(_document(second), _version(second, 2), others_remain=True) is False
+
+        assert [entry.id for entry in store.list_versions(_document(first))] == ["2.0", "1.0"]
+        assert not any(request.method == "DELETE" for request in library.requests)
+
+    def test_the_only_version_of_a_file_pi_plane_made_goes_with_the_file(self, store, library):
+        first = _upload_new(store, library)
+
+        assert store.delete_version(_document(first), _version(first), others_remain=False) is True
+
+        assert library.items == {}
+
+    def test_a_file_that_was_linked_from_the_library_is_never_deleted(self, store, library):
+        first = _upload_new(store, library)
+
+        assert store.delete_version(_document(first), _version(first), others_remain=False, owns_file=False) is False
+
+        assert first.external_item_id in library.items
+
+    def test_a_file_that_is_already_gone_counts_as_deleted(self, store, library):
+        first = _upload_new(store, library)
+        document, version = _document(first), _version(first)
+        library.items.clear()
+
+        assert store.delete_version(document, version, others_remain=False) is True
 
 
 class TestErrors:

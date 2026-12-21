@@ -1395,7 +1395,8 @@
       "corrections": "Corrections demandées",
       "in_approval": "En approbation",
       "older": "Version antérieure",
-      "withdrawn": "Retirée"
+      "withdrawn": "Retirée",
+      "removed": "Fichier supprimé"
     },
     "status": {
       "preparation": "Préparation",
@@ -1496,7 +1497,8 @@
       "escalated": "Étape {step} : échéance dépassée, escalade déclenchée.",
       "version_withdrawn": "{actor} a retiré la version {number}.",
       "corrections_answered": "{actor} a répondu aux corrections de la version précédente ({count} réponses), voir la version {number}.",
-      "delegated": "{actor} a délégué {step} de {from} à {to}."
+      "delegated": "{actor} a délégué {step} de {from} à {to}.",
+      "file_removed": "{actor} a supprimé le fichier de la version {number}."
     },
     "toasts": {
       "approved": "Approuvé.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Réponses envoyées.",
       "answers_failed": "Les réponses n’ont pas pu être envoyées.",
       "delegated": "Étape déléguée.",
-      "delegate_failed": "L’étape n’a pas pu être déléguée."
+      "delegate_failed": "L’étape n’a pas pu être déléguée.",
+      "file_removed": "Fichier supprimé.",
+      "file_remove_failed": "Le fichier n’a pas pu être supprimé.",
+      "file_removed_remote": "Le fichier n’est plus disponible dans Pi-Plane, mais SharePoint conserve sa version actuelle. Supprimez-le dans SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} approuvées",
@@ -1567,7 +1572,10 @@
       "no_department": "L’approbateur n’appartient à aucun service : seul un administrateur du projet peut déléguer cette étape.",
       "other_department": "Une étape ne peut être déléguée qu’à une personne du même service que son approbateur.",
       "step_decided": "Cette étape est déjà décidée ; elle ne peut plus être déléguée.",
-      "same_approver": "Cette personne approuve déjà l’étape."
+      "same_approver": "Cette personne approuve déjà l’étape.",
+      "file_removed": "Le fichier de cette version a déjà été supprimé.",
+      "reason_required": "Indiquez le motif de la suppression du fichier.",
+      "reason_too_long": "Le motif est trop long."
     },
     "withdraw": {
       "action": "Retirer",
@@ -1597,6 +1605,21 @@
       "placeholder": "Choisir une personne",
       "none": "Personne ne peut reprendre cette étape. Une étape peut être confiée aux personnes du service de l’approbateur ; un administrateur du projet peut choisir n’importe quelle personne du projet.",
       "submit": "Déléguer"
+    },
+    "delete": {
+      "action": "Supprimer le fichier",
+      "title": "Supprimer le fichier de la version {number} ?",
+      "description": "Le fichier est supprimé définitivement, avec les remarques qui s’y rapportent. La version reste dans l’historique sous la mention « Fichier supprimé », sans nom ni miniature. S’il s’agit de la dernière version, l’approbation revient à la version précédente et les approbateurs qui avaient été sollicités sont prévenus.",
+      "description_decided": "Une décision a déjà été prise sur cette version. Le fichier est supprimé définitivement, avec les remarques qui s’y rapportent. La version reste dans l’historique avec ses décisions et le motif. S’il s’agit de la dernière version, l’approbation revient à la version précédente.",
+      "reason_label": "Motif (facultatif)",
+      "reason_label_required": "Motif",
+      "reason_placeholder": "p. ex. un fichier d’un autre client",
+      "reason_hint": "Toutes les personnes qui peuvent voir l’approbation peuvent lire le motif. N’y citez pas le fichier.",
+      "confirm": "Supprimer le fichier"
+    },
+    "file_removed": {
+      "note": "Fichier supprimé par {name}, {date}.",
+      "reason": "Motif : {reason}"
     }
   },
   "document_upload": {

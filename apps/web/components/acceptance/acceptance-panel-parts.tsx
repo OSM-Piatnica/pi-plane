@@ -152,10 +152,13 @@ type TVersionsSectionProps = {
   onOpen: (number: number) => void;
   withdrawableNumber?: number;
   onWithdraw?: (number: number) => Promise<void>;
+  /** Removes the file of a version for good (C8d); the rows say who may. */
+  onDelete?: (number: number, reason: string) => Promise<void>;
 };
 
 export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
-  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw } = props;
+  const { rows, shownNumber, latestNumber, getSource, onSelect, onOpen, withdrawableNumber, onWithdraw, onDelete } =
+    props;
   const { t } = useTranslation();
   if (rows.length === 0) return null;
   return (
@@ -169,6 +172,7 @@ export const AcceptanceVersionsSection = (props: TVersionsSectionProps) => {
         onOpen={onOpen}
         withdrawableNumber={withdrawableNumber}
         onWithdraw={onWithdraw}
+        onDelete={onDelete}
       />
     </div>
   );

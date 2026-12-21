@@ -131,8 +131,9 @@ class DocumentVersion(ProjectBaseModel):
     """
     One immutable version of a document, numbered 1, 2, ... per document.
 
-    People never change or remove a row; only the checksum check writes ``checksum_status``, ``sha256`` (for an
-    adopted version) and ``checksum_checked_at``. For the native store ``storage_key`` names the object (one object
+    People never change a row; only the checksum check writes ``checksum_status``, ``sha256`` (for an
+    adopted version) and ``checksum_checked_at``, and removing the file of a version (``purged_at``) clears what
+    points at its bytes. For the native store ``storage_key`` names the object (one object
     per version); for SharePoint ``external_version_id`` names the SharePoint version of the document's file.
     ``etag`` and ``content_tag`` are what the store said about the file when the version was recorded; comparing
     them with the live values tells whether the file was changed outside Pi-Plane.
@@ -159,6 +160,10 @@ class DocumentVersion(ProjectBaseModel):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="document_versions"
     )
     uploaded_at = models.DateTimeField()
+    # Set when the file was removed on purpose (a file that must not be kept, see
+    # ``document_store.service.purge_version``): the row stays so that the number is never reused, but the
+    # bytes, their keys and checksums are gone.
+    purged_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = "Document Version"

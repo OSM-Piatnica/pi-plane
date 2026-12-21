@@ -112,6 +112,14 @@ class ApprovalVersion(ProjectBaseModel):
     withdrawn_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
+    # A file that must not be kept (the wrong client's, something compromising) is removed from the store; the version
+    # stays in the history as a marker with its number, who removed it and why, and (when it was decided on) the
+    # decisions. A removed version is also withdrawn, so the acceptance is back to the version before it.
+    file_removed_at = models.DateTimeField(null=True, blank=True)
+    file_removed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    file_removal_reason = models.TextField(blank=True, default="")
 
     class Meta:
         verbose_name = "Approval Version"
@@ -240,6 +248,7 @@ class ApprovalEventVerb(models.TextChoices):
     CORRECTIONS_ANSWERED = "corrections_answered", "Corrections answered"
     VERSION_WITHDRAWN = "version_withdrawn", "Version withdrawn"
     ESCALATED = "escalated", "Escalated"
+    FILE_REMOVED = "file_removed", "File removed"
 
 
 class ApprovalEvent(ProjectBaseModel):

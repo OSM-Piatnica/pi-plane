@@ -84,6 +84,7 @@ export const useApprovalScreen = (workspaceSlug: string, projectId: string, issu
     onApproved: () => setIsChoosing(false),
     onVersionAdded: () => versions.setViewedNumber(undefined),
     onVersionWithdrawn: () => versions.setViewedNumber(undefined),
+    onFileRemoved: () => versions.setViewedNumber(undefined),
   });
   const sourceOf = useVersionSource(workspaceSlug, projectId, versions.documentDetail);
 

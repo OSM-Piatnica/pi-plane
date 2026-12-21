@@ -48,6 +48,20 @@ def can_withdraw(approval, user, latest=None) -> bool:
     return latest is not None and can_configure(approval, user) and not decided_on(latest)
 
 
+def mark_withdrawn(approval, version, actor):
+    """
+    Mark the latest version withdrawn and point the acceptance at the version before it (None when there is none).
+    Returns that version. The caller records the event and calls ``sync_states``.
+    """
+    version.withdrawn_at = timezone.now()
+    version.withdrawn_by = actor
+    version.save(update_fields=["withdrawn_at", "withdrawn_by", "updated_at"])
+    restored = latest_version(approval)
+    approval.current_version = restored
+    approval.save(update_fields=["current_version", "updated_at"])
+    return restored
+
+
 def withdraw_version(approval, actor, number=None):
     """
     Withdraw the latest version. ``number``, when given, must be that version. Returns the withdrawn version. Run
@@ -72,12 +86,7 @@ def withdraw_version(approval, actor, number=None):
         version.workflow_snapshot, version.decisions.filter(carried=True).values_list("step_id", flat=True)
     )
 
-    version.withdrawn_at = timezone.now()
-    version.withdrawn_by = actor
-    version.save(update_fields=["withdrawn_at", "withdrawn_by", "updated_at"])
-    restored = latest_version(approval)
-    approval.current_version = restored
-    approval.save(update_fields=["current_version", "updated_at"])
+    restored = mark_withdrawn(approval, version, actor)
     record(
         approval,
         ApprovalEventVerb.VERSION_WITHDRAWN,

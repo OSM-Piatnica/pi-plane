@@ -62,7 +62,7 @@ def check_version(version, store=None) -> str:
 @shared_task(bind=True, max_retries=len(RETRY_DELAYS))
 def verify_document_version_checksum(self, version_id):
     version = DocumentVersion.objects.select_related("document").filter(pk=version_id).first()
-    if version is None:
+    if version is None or version.purged_at is not None:
         return None
     try:
         return check_version(version)

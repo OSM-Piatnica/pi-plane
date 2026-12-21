@@ -58,6 +58,13 @@ export type TApprovalVersionSummary = {
   /** A version sent by mistake and withdrawn (C8b); it keeps its number and stays in the history. */
   withdrawn_at: string | null;
   withdrawn_by: string | null;
+  /** The file was removed for good (C8d); the version stays as a marker with its number, decisions and the reason. */
+  file_removed_at: string | null;
+  file_removed_by: string | null;
+  file_removal_reason: string;
+  /** This person may remove the file of the version now; `delete_needs_reason` when somebody has decided on it. */
+  can_delete: boolean;
+  delete_needs_reason: boolean;
 };
 
 /** A step of a version's own copy of the workflow (the engine's shape: the approver and due date by `approver`, `due`). */
@@ -168,7 +175,8 @@ export type TApprovalEventVerb =
   | "delegated"
   | "corrections_answered"
   | "version_withdrawn"
-  | "escalated";
+  | "escalated"
+  | "file_removed";
 
 export type TApprovalEvent = {
   id: string;

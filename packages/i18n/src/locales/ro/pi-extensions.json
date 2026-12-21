@@ -1395,7 +1395,8 @@
       "corrections": "Corecturi solicitate",
       "in_approval": "În aprobare",
       "older": "Versiune mai veche",
-      "withdrawn": "Retrasă"
+      "withdrawn": "Retrasă",
+      "removed": "Fișier șters"
     },
     "status": {
       "preparation": "Pregătire",
@@ -1496,7 +1497,8 @@
       "escalated": "Pasul {step}: termen expirat, escaladat.",
       "version_withdrawn": "{actor} a retras versiunea {number}.",
       "corrections_answered": "{actor} a răspuns la corecturile versiunii anterioare ({count} răspunsuri), vedeți versiunea {number}.",
-      "delegated": "{actor} a delegat {step} de la {from} la {to}."
+      "delegated": "{actor} a delegat {step} de la {from} la {to}.",
+      "file_removed": "{actor} a șters fișierul versiunii {number}."
     },
     "toasts": {
       "approved": "Aprobat.",
@@ -1513,7 +1515,10 @@
       "answers_saved": "Răspunsuri trimise.",
       "answers_failed": "Răspunsurile nu au putut fi trimise.",
       "delegated": "Pas delegat.",
-      "delegate_failed": "Pasul nu a putut fi delegat."
+      "delegate_failed": "Pasul nu a putut fi delegat.",
+      "file_removed": "Fișierul a fost șters.",
+      "file_remove_failed": "Fișierul nu a putut fi șters.",
+      "file_removed_remote": "Fișierul nu mai este disponibil în Pi-Plane, dar SharePoint păstrează versiunea sa curentă. Ștergeți-l în SharePoint."
     },
     "bar": {
       "progress": "v{version} · {approved}/{total} aprobate",
@@ -1567,7 +1572,10 @@
       "no_department": "Aprobatorul nu aparține niciunui departament, deci doar un administrator al proiectului poate delega acest pas.",
       "other_department": "Un pas poate fi delegat doar unei persoane din același departament cu aprobatorul său.",
       "step_decided": "Acest pas este deja decis, deci nu mai poate fi delegat.",
-      "same_approver": "Această persoană aprobă deja pasul."
+      "same_approver": "Această persoană aprobă deja pasul.",
+      "file_removed": "Fișierul acestei versiuni a fost deja șters.",
+      "reason_required": "Indicați motivul ștergerii fișierului.",
+      "reason_too_long": "Motivul este prea lung."
     },
     "withdraw": {
       "action": "Retrage",
@@ -1597,6 +1605,21 @@
       "placeholder": "Alegeți o persoană",
       "none": "Nu există nimeni căruia să i se poată preda acest pas. Un pas poate merge la persoane din departamentul aprobatorului; un administrator al proiectului poate alege orice persoană din proiect.",
       "submit": "Deleagă"
+    },
+    "delete": {
+      "action": "Șterge fișierul",
+      "title": "Ștergeți fișierul versiunii {number}?",
+      "description": "Fișierul este șters definitiv, împreună cu observațiile de pe el. Versiunea rămâne în istoric ca „Fișier șters”, fără nume și fără miniatură. Dacă este ultima versiune, aprobarea revine la versiunea anterioară, iar aprobatorii care fuseseră solicitați sunt înștiințați.",
+      "description_decided": "Cineva a decis deja asupra acestei versiuni. Fișierul este șters definitiv, împreună cu observațiile de pe el. Versiunea rămâne în istoric cu deciziile ei și cu motivul. Dacă este ultima versiune, aprobarea revine la versiunea anterioară.",
+      "reason_label": "Motiv (opțional)",
+      "reason_label_required": "Motiv",
+      "reason_placeholder": "de ex. un fișier al altui client",
+      "reason_hint": "Motivul poate fi citit de oricine vede aprobarea. Nu citați fișierul în el.",
+      "confirm": "Șterge fișierul"
+    },
+    "file_removed": {
+      "note": "Fișier șters de {name}, {date}.",
+      "reason": "Motiv: {reason}"
     }
   },
   "document_upload": {

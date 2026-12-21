@@ -35,7 +35,8 @@ from plane.db.models import (
 from plane.utils.approval import engine
 from plane.utils.approval.delegation import delegable_step_ids
 from plane.utils.approval.reasons import correction_json, previous_corrections
-from plane.utils.approval.withdrawal import can_withdraw
+from plane.utils.approval.removal import removal_rule
+from plane.utils.approval.withdrawal import can_withdraw, decided_on
 from plane.utils.approval.service import (
     ApprovalRequestError,
     add_version,
@@ -77,8 +78,18 @@ def decision_json(decision) -> dict:
     }
 
 
-def version_json(version, latest_number, detail=False) -> dict:
+def version_json(version, latest_number, detail=False, approval=None, user=None) -> dict:
+    """
+    One version. With `approval` and `user` it also says whether the person may remove the file of the version
+    (``can_delete``) and whether they must give a reason (``delete_needs_reason``: somebody has decided on it).
+    """
     document_version = version.document_version
+    removed = version.file_removed_at is not None
+    can_delete, needs_reason = False, False
+    if approval is not None and user is not None and not removed:
+        decided = decided_on(version)
+        can_delete = removal_rule(approval, user, version, decided) is not None
+        needs_reason = decided
     data = {
         "number": version.number,
         "is_latest": version.number == latest_number,
@@ -94,6 +105,11 @@ def version_json(version, latest_number, detail=False) -> dict:
         "decision_count": version.decisions.count(),
         "withdrawn_at": version.withdrawn_at,
         "withdrawn_by": _id(version.withdrawn_by_id),
+        "file_removed_at": version.file_removed_at,
+        "file_removed_by": _id(version.file_removed_by_id),
+        "file_removal_reason": version.file_removal_reason,
+        "can_delete": can_delete,
+        "delete_needs_reason": needs_reason,
     }
     if detail:
         data["workflow"] = engine.snapshot(version.workflow_snapshot or [])
@@ -123,7 +139,7 @@ def approval_json(approval, user) -> dict:
         "status": approval.status,
         "document_id": _id(approval.document_id),
         "current_version": latest.number if latest else None,
-        "latest_version": version_json(latest, latest.number) if latest else None,
+        "latest_version": version_json(latest, latest.number, approval=approval, user=user) if latest else None,
         "steps": [
             {
                 "id": str(step.id),
@@ -248,11 +264,16 @@ class ApprovalVersionEndpoint(_ApprovalView):
         latest = versions.filter(withdrawn_at__isnull=True).order_by("-number").first()
         latest_number = latest.number if latest else None
         if number is None:
-            return Response([version_json(version, latest_number) for version in versions.order_by("number")])
+            return Response(
+                [
+                    version_json(version, latest_number, approval=approval, user=request.user)
+                    for version in versions.order_by("number")
+                ]
+            )
         version = versions.filter(number=number).first()
         if version is None:
             return _error("Version not found.", "not_found", status.HTTP_404_NOT_FOUND)
-        return Response(version_json(version, latest_number, detail=True))
+        return Response(version_json(version, latest_number, detail=True, approval=approval, user=request.user))
 
     @allow_permission(ALL_ROLES)
     def post(self, request, slug, project_id, issue_id, number=None):
