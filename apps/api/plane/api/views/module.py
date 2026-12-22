@@ -91,6 +91,10 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
     use_read_replica = True
 
     def get_queryset(self):
+        # A guest without guest_view_all_features only counts the work items they created
+        visible = Q()
+        if is_restricted_guest(self.request.user.id, self.kwargs.get("project_id"), self.kwargs.get("slug")):
+            visible = Q(issue_module__issue__created_by=self.request.user)
         return (
             Module.objects.filter(project_id=self.kwargs.get("project_id"))
             .filter(workspace__slug=self.kwargs.get("slug"))
@@ -108,6 +112,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 total_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
                         issue_module__deleted_at__isnull=True,
@@ -120,6 +125,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 completed_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="completed",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -133,6 +139,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 cancelled_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="cancelled",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -146,6 +153,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 started_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="started",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -159,6 +167,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 unstarted_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="unstarted",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -172,6 +181,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                 backlog_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="backlog",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -350,6 +360,10 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
     use_read_replica = True
 
     def get_queryset(self):
+        # A guest without guest_view_all_features only counts the work items they created
+        visible = Q()
+        if is_restricted_guest(self.request.user.id, self.kwargs.get("project_id"), self.kwargs.get("slug")):
+            visible = Q(issue_module__issue__created_by=self.request.user)
         return (
             Module.objects.filter(project_id=self.kwargs.get("project_id"))
             .filter(workspace__slug=self.kwargs.get("slug"))
@@ -367,6 +381,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 total_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
                         issue_module__deleted_at__isnull=True,
@@ -379,6 +394,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 completed_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="completed",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -392,6 +408,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 cancelled_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="cancelled",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -405,6 +422,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 started_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="started",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -418,6 +436,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 unstarted_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="unstarted",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -431,6 +450,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                 backlog_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="backlog",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -1007,6 +1027,10 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
     use_read_replica = True
 
     def get_queryset(self):
+        # A guest without guest_view_all_features only counts the work items they created
+        visible = Q()
+        if is_restricted_guest(self.request.user.id, self.kwargs.get("project_id"), self.kwargs.get("slug")):
+            visible = Q(issue_module__issue__created_by=self.request.user)
         return (
             Module.objects.filter(project_id=self.kwargs.get("project_id"))
             .filter(workspace__slug=self.kwargs.get("slug"))
@@ -1025,6 +1049,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 total_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
                         issue_module__deleted_at__isnull=True,
@@ -1037,6 +1062,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 completed_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="completed",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -1050,6 +1076,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 cancelled_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="cancelled",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -1063,6 +1090,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 started_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="started",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -1076,6 +1104,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 unstarted_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="unstarted",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -1089,6 +1118,7 @@ class ModuleArchiveUnarchiveAPIEndpoint(BaseAPIView):
                 backlog_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="backlog",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,

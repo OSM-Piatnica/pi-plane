@@ -40,6 +40,7 @@ from plane.app.permissions import (
     ProjectEntityPermission,
     ProjectLitePermission,
     allow_permission,
+    is_restricted_guest,
     ROLE,
 )
 
@@ -87,8 +88,13 @@ class ModuleViewSet(BaseViewSet):
             project_id=self.kwargs.get("project_id"),
             workspace__slug=self.kwargs.get("slug"),
         )
+        # A guest without guest_view_all_features only counts the work items they created
+        visible = Q()
+        if is_restricted_guest(self.request.user.id, self.kwargs.get("project_id"), self.kwargs.get("slug")):
+            visible = Q(created_by=self.request.user)
         cancelled_issues = (
             Issue.progress_objects.filter(
+                visible,
                 state__group="cancelled",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -99,6 +105,7 @@ class ModuleViewSet(BaseViewSet):
         )
         completed_issues = (
             Issue.progress_objects.filter(
+                visible,
                 state__group="completed",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -109,6 +116,7 @@ class ModuleViewSet(BaseViewSet):
         )
         started_issues = (
             Issue.progress_objects.filter(
+                visible,
                 state__group="started",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -119,6 +127,7 @@ class ModuleViewSet(BaseViewSet):
         )
         unstarted_issues = (
             Issue.progress_objects.filter(
+                visible,
                 state__group="unstarted",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -129,6 +138,7 @@ class ModuleViewSet(BaseViewSet):
         )
         backlog_issues = (
             Issue.progress_objects.filter(
+                visible,
                 state__group="backlog",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -139,6 +149,7 @@ class ModuleViewSet(BaseViewSet):
         )
         total_issues = (
             Issue.progress_objects.filter(
+                visible,
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
             )
@@ -148,6 +159,7 @@ class ModuleViewSet(BaseViewSet):
         )
         completed_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 state__group="completed",
                 issue_module__module_id=OuterRef("pk"),
@@ -160,6 +172,7 @@ class ModuleViewSet(BaseViewSet):
 
         total_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 issue_module__module_id=OuterRef("pk"),
                 issue_module__deleted_at__isnull=True,
@@ -170,6 +183,7 @@ class ModuleViewSet(BaseViewSet):
         )
         backlog_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 state__group="backlog",
                 issue_module__module_id=OuterRef("pk"),
@@ -181,6 +195,7 @@ class ModuleViewSet(BaseViewSet):
         )
         unstarted_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 state__group="unstarted",
                 issue_module__module_id=OuterRef("pk"),
@@ -192,6 +207,7 @@ class ModuleViewSet(BaseViewSet):
         )
         started_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 state__group="started",
                 issue_module__module_id=OuterRef("pk"),
@@ -203,6 +219,7 @@ class ModuleViewSet(BaseViewSet):
         )
         cancelled_estimate_point = (
             Issue.progress_objects.filter(
+                visible,
                 estimate_point__estimate__type="points",
                 state__group="cancelled",
                 issue_module__module_id=OuterRef("pk"),
@@ -398,12 +415,15 @@ class ModuleViewSet(BaseViewSet):
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def retrieve(self, request, slug, project_id, pk):
+        # A guest without guest_view_all_features only counts the work items they created, as in get_queryset
+        visible = Q(created_by=request.user) if is_restricted_guest(request.user.id, project_id, slug) else Q()
         queryset = (
             self.get_queryset()
             .filter(archived_at__isnull=True)
             .filter(pk=pk)
             .annotate(
                 sub_issues=Issue.progress_objects.filter(
+                    visible,
                     project_id=self.kwargs.get("project_id"),
                     parent__isnull=False,
                     issue_module__module_id=pk,
@@ -433,6 +453,7 @@ class ModuleViewSet(BaseViewSet):
         if estimate_type:
             assignee_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     issue_module__module_id=pk,
                     issue_module__deleted_at__isnull=True,
                     workspace__slug=slug,
@@ -495,6 +516,7 @@ class ModuleViewSet(BaseViewSet):
 
             label_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     issue_module__module_id=pk,
                     issue_module__deleted_at__isnull=True,
                     workspace__slug=slug,
@@ -537,10 +559,12 @@ class ModuleViewSet(BaseViewSet):
                     project_id=project_id,
                     plot_type="points",
                     module_id=pk,
+                    visible=visible,
                 )
 
         assignee_distribution = (
             Issue.progress_objects.filter(
+                visible,
                 issue_module__module_id=pk,
                 issue_module__deleted_at__isnull=True,
                 workspace__slug=slug,
@@ -594,6 +618,7 @@ class ModuleViewSet(BaseViewSet):
 
         label_distribution = (
             Issue.progress_objects.filter(
+                visible,
                 issue_module__module_id=pk,
                 issue_module__deleted_at__isnull=True,
                 workspace__slug=slug,
@@ -640,6 +665,7 @@ class ModuleViewSet(BaseViewSet):
                 project_id=project_id,
                 plot_type="issues",
                 module_id=pk,
+                visible=visible,
             )
 
         recent_visited_task.delay(
