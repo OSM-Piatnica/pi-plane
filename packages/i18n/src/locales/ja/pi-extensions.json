@@ -898,7 +898,7 @@
     "without_goal": "目標なし",
     "no_goal": "目標なし",
     "no_goals_yet": "目標はまだありません",
-    "no_lead": "リードなし",
+    "no_lead": "リーダーなし",
     "new_goal": "新しい目標",
     "new_initiative": "新しいイニシアチブ",
     "create_goal": "目標を作成",
@@ -931,7 +931,7 @@
       "name": "名前",
       "status": "ステータス",
       "health": "健全性",
-      "lead": "リード",
+      "lead": "リーダー",
       "dates": "日付",
       "goal": "目標",
       "created_by": "作成者"

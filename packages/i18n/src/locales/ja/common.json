@@ -200,7 +200,7 @@
   "project_id_max_char": "プロジェクトIDは最大{max}文字までです",
   "project_description_placeholder": "プロジェクトの説明を入力",
   "select_network": "ネットワークを選択",
-  "lead": "リード",
+  "lead": "リーダー",
   "date_range": "日付範囲",
   "private": "自分のみ",
   "public": "共有",
