@@ -5,6 +5,7 @@
  * See the LICENSE file for details.
  */
 
+import { useRef } from "react";
 import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
@@ -24,6 +25,7 @@ import { useAppRouter } from "@/hooks/use-app-router";
 // wrappers
 import { AuthenticationWrapper } from "@/lib/wrappers/authentication-wrapper";
 import { WorkspaceService } from "@/services/workspace.service";
+import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 // services
 
@@ -52,8 +54,21 @@ function WorkspaceInvitationPage() {
       : null
   );
 
+  // One answer at a time: a second click while the request is in flight is ignored
+  const isRespondingRef = useRef(false);
+
+  const showError = (err: unknown) => {
+    const apiMessage = (err as { error?: unknown } | undefined)?.error;
+    setToast({
+      type: "error",
+      title: t("error"),
+      message: typeof apiMessage === "string" && apiMessage ? apiMessage : t("something_went_wrong_please_try_again"),
+    });
+  };
+
   const handleAccept = () => {
-    if (!invitationDetail || !slug || !invitation_id) return;
+    if (!invitationDetail || !slug || !invitation_id || isRespondingRef.current) return;
+    isRespondingRef.current = true;
     workspaceService
       .joinWorkspace(slug, invitation_id, {
         accepted: true,
@@ -67,11 +82,20 @@ function WorkspaceInvitationPage() {
         }
         return;
       })
-      .catch((err: unknown) => console.error(err));
+      .catch((err: unknown) => {
+        isRespondingRef.current = false;
+        console.error(err);
+        showError(err);
+      });
   };
 
   const handleReject = () => {
-    if (!invitationDetail || !token || !slug || !invitation_id) return;
+    if (!invitationDetail || !slug || !invitation_id || isRespondingRef.current) return;
+    if (!token) {
+      showError(undefined);
+      return;
+    }
+    isRespondingRef.current = true;
     void workspaceService
       .joinWorkspace(slug, invitation_id, {
         accepted: false,
@@ -81,7 +105,11 @@ function WorkspaceInvitationPage() {
         router.push("/");
         return;
       })
-      .catch((err: unknown) => console.error(err));
+      .catch((err: unknown) => {
+        isRespondingRef.current = false;
+        console.error(err);
+        showError(err);
+      });
   };
 
   return (
