@@ -113,7 +113,7 @@ def _call(client, item, route):
 
 @pytest.fixture(autouse=True)
 def storage():
-    with mock.patch("plane.api.views.issue.S3Storage") as storage:
+    with mock.patch("plane.api.views.issue.get_storage") as storage:
         storage.return_value.generate_presigned_post.return_value = {}
         storage.return_value.generate_presigned_url.return_value = "https://example.com/file"
         yield storage
