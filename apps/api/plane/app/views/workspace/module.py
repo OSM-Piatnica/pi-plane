@@ -15,8 +15,8 @@ from rest_framework.response import Response
 
 # Module imports
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Module, ModuleLink
-from plane.app.permissions import WorkspaceViewerPermission
+from plane.db.models import Module, ModuleLink, ProjectMember
+from plane.app.permissions import ROLE, WorkspaceViewerPermission
 from plane.app.serializers.module import ModuleSerializer
 from plane.utils.epic_progress import not_epic_q
 
@@ -25,6 +25,11 @@ class WorkspaceModulesEndpoint(BaseAPIView):
     permission_classes = [WorkspaceViewerPermission]
 
     def get(self, request, slug):
+        # In a project where the caller is a guest without guest_view_all_features, count only their own work items
+        restricted_project_ids = ProjectMember.objects.filter(
+            member=request.user, is_active=True, role=ROLE.GUEST.value, project__guest_view_all_features=False
+        ).values_list("project_id", flat=True)
+        visible = ~Q(project_id__in=restricted_project_ids) | Q(issue_module__issue__created_by=request.user)
         modules = (
             Module.objects.filter(
                 workspace__slug=slug,
@@ -47,6 +52,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 total_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
                         issue_module__deleted_at__isnull=True,
@@ -59,6 +65,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 completed_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="completed",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -72,6 +79,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 cancelled_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="cancelled",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -85,6 +93,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 started_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="started",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -98,6 +107,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 unstarted_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="unstarted",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
@@ -111,6 +121,7 @@ class WorkspaceModulesEndpoint(BaseAPIView):
                 backlog_issues=Count(
                     "issue_module",
                     filter=Q(
+                        visible,
                         issue_module__issue__state__group="backlog",
                         issue_module__issue__archived_at__isnull=True,
                         issue_module__issue__is_draft=False,
