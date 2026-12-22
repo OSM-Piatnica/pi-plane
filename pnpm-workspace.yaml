@@ -77,6 +77,9 @@ overrides:
   # >= 22.12 supports (engines: >=22.22). Do NOT also bump css-select to 7: react-pdf-html then
   # throws "Cannot read properties of null (reading 'length')" while rendering.
   css-what: 8.1.0
+  # EXACT pin, bump the number. CVE-2026-133245 (surrogate crash) has no 7.x fix; 8.x is
+  # ESM-only, so jsdom loads it through require(esm), like css-what above.
+  parse5: 8.1.1
   valibot: 1.5.0
   glob: 11.1.0
   "brace-expansion": 5.0.12
