@@ -48,9 +48,11 @@ export const CalendarIssueBlock = observer(
     const { t } = useTranslation();
     // states
     const [isMenuActive, setIsMenuActive] = useState(false);
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
     // refs
     const blockRef = useRef(null);
     const menuActionRef = useRef<HTMLButtonElement | null>(null);
+    const isContextMenuOpenedRef = useRef(false);
     // hooks
     const { workspaceSlug } = useParams();
     const { getProjectStates } = useProjectState();
@@ -80,7 +82,10 @@ export const CalendarIssueBlock = observer(
           isMenuActive ? "bg-layer-1-active text-primary" : "text-secondary"
         }`}
         aria-label={t("aria_labels.common.more_actions")}
-        onClick={() => setIsMenuActive(!isMenuActive)}
+        onClick={() => {
+          setIsMenuActive(!isMenuActive);
+          setIsPreviewOpen(false);
+        }}
       >
         <MoreHorizontalOutline className="h-3.5 w-3.5" />
       </button>
@@ -104,7 +109,16 @@ export const CalendarIssueBlock = observer(
     const layerMarker = useCalendarLayerMarker(issue, date);
 
     return (
-      <Popover>
+      <Popover
+        open={isPreviewOpen}
+        // aria-expanded, not isMenuActive: the flag only resets on an outside click, so it stays true
+        // after the menu closes with Escape.
+        onOpenChange={(open) =>
+          setIsPreviewOpen(
+            open && !isContextMenuOpenedRef.current && menuActionRef.current?.getAttribute("aria-expanded") !== "true"
+          )
+        }
+      >
         <PopoverTrigger
           openOnHover
           delay={100}
@@ -124,6 +138,15 @@ export const CalendarIssueBlock = observer(
 
                 <div
                   ref={blockRef}
+                  // Capture phase: the context menu's own listener stops the event before React's
+                  // bubble handlers run. The flag also blocks a hover open still pending on the delay.
+                  onContextMenuCapture={() => {
+                    isContextMenuOpenedRef.current = true;
+                    setIsPreviewOpen(false);
+                  }}
+                  onMouseLeave={() => {
+                    isContextMenuOpenedRef.current = false;
+                  }}
                   className={cn(
                     "group/calendar-block flex h-10 w-full items-center justify-between gap-1.5 rounded-sm px-4 py-1.5 md:h-8 md:px-1",
                     {
