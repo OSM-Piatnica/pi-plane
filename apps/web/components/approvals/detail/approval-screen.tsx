@@ -6,10 +6,12 @@
 
 import { observer } from "mobx-react";
 import Link from "next/link";
+import { useState } from "react";
 import { useTranslation } from "@plane/i18n";
 import { AcceptanceDialogs } from "@/components/acceptance/acceptance-dialogs";
 import { getApprovalErrorMessage } from "@/helpers/approval-error";
 import { ApprovalsPageHeader } from "../page-header";
+import { EditAcceptance } from "./edit-acceptance";
 import { StepsColumn, VersionsColumn, ViewerColumn } from "./screen-columns";
 import { useApprovalScreen } from "./use-approval-screen";
 
@@ -25,6 +27,7 @@ export const ApprovalScreen = observer(function ApprovalScreen(props: TProps) {
   const { t } = useTranslation();
   const screen = useApprovalScreen(workspaceSlug, projectId, issueId);
   const { approval, issue, projectIdentifier, dialogs, actions } = screen;
+  const [isEditingItem, setIsEditingItem] = useState(false);
   const key = issue && projectIdentifier ? `${projectIdentifier}-${issue.sequence_id}` : "";
   const title = [key, issue?.name].filter(Boolean).join(" ") || t("approvals_app.detail.title");
 
@@ -35,6 +38,17 @@ export const ApprovalScreen = observer(function ApprovalScreen(props: TProps) {
         appHref={appHref}
         isRefreshing={screen.isLoading}
         onRefresh={() => void screen.refresh()}
+        actions={
+          screen.controls?.showConfigure ? (
+            <EditAcceptance
+              issue={issue}
+              isOpen={isEditingItem}
+              onOpen={() => setIsEditingItem(true)}
+              onClose={() => setIsEditingItem(false)}
+              onSaved={() => void screen.refresh()}
+            />
+          ) : undefined
+        }
       />
       {!approval ? (
         <div className="mx-auto flex max-w-xl flex-col gap-2 p-6">
