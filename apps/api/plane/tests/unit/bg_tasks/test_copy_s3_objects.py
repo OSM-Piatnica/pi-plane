@@ -25,7 +25,7 @@ class TestCopyS3Objects:
     def project(self, create_user, workspace):
         project = Project.objects.create(name="Test Project", identifier="test-project", workspace=workspace)
 
-        ProjectMember.objects.create(project=project, member=create_user)
+        ProjectMember.objects.create(project=project, member=create_user, role=20)
         return project
 
     @pytest.fixture
@@ -104,7 +104,7 @@ class TestCopyS3Objects:
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.copy_s3_object.get_storage")
-    def test_copy_assets_successful(self, mock_s3_storage, workspace, project, issue, file_asset):
+    def test_copy_assets_successful(self, mock_s3_storage, create_user, workspace, project, issue, file_asset):
         """Test successful copying of assets"""
         # Arrange
         mock_storage_instance = MagicMock()
@@ -116,7 +116,7 @@ class TestCopyS3Objects:
             entity_identifier=issue.id,
             project_id=project.id,
             asset_ids=[file_asset.id],
-            user_id=issue.created_by_id,
+            user_id=create_user.id,
         )
 
         # Assert
@@ -138,7 +138,7 @@ class TestCopyS3Objects:
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.copy_s3_object.get_storage")
-    def test_copy_assets_empty_asset_ids(self, mock_s3_storage, workspace, project, issue):
+    def test_copy_assets_empty_asset_ids(self, mock_s3_storage, create_user, workspace, project, issue):
         """Test copying with empty asset_ids list"""
         # Arrange
         mock_storage_instance = MagicMock()
@@ -150,7 +150,7 @@ class TestCopyS3Objects:
             entity_identifier=issue.id,
             project_id=project.id,
             asset_ids=[],
-            user_id=issue.created_by_id,
+            user_id=create_user.id,
         )
 
         # Assert
@@ -159,7 +159,7 @@ class TestCopyS3Objects:
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.copy_s3_object.get_storage")
-    def test_copy_assets_nonexistent_asset(self, mock_s3_storage, workspace, project, issue):
+    def test_copy_assets_nonexistent_asset(self, mock_s3_storage, create_user, workspace, project, issue):
         """Test copying with non-existent asset ID"""
         # Arrange
         mock_storage_instance = MagicMock()
@@ -172,7 +172,7 @@ class TestCopyS3Objects:
             entity_identifier=issue.id,
             project_id=project.id,
             asset_ids=[non_existent_id],
-            user_id=issue.created_by_id,
+            user_id=create_user.id,
         )
 
         # Assert
