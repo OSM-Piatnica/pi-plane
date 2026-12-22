@@ -574,8 +574,10 @@
       "description": "Vous pouvez enregistrer cet élément de travail dans les brouillons pour y revenir plus tard."
     },
     "delete_confirm": {
-      "work_item": "Voulez-vous vraiment supprimer l'élément de travail {identifier} ? Toutes les données associées à cet élément de travail seront définitivement supprimées. Cette action est irréversible.",
-      "epic": "Voulez-vous vraiment supprimer l'epic {identifier} ? Toutes les données associées à cet epic seront définitivement supprimées. Cette action est irréversible."
+      "work_item": "Voulez-vous vraiment supprimer l’élément de travail {identifier} ?",
+      "epic": "Voulez-vous vraiment supprimer l’Epic {identifier} ?",
+      "removes_all": "Ses commentaires, pièces jointes et sous-éléments de travail seront également supprimés définitivement. Cette action est irréversible.",
+      "removes_own": "Ses commentaires, pièces jointes et les sous-éléments de travail que vous avez créés seront également supprimés définitivement. Les sous-éléments de travail créés par d’autres, ainsi que tout ce qui se trouve en dessous, sont conservés. Cette action est irréversible."
     },
     "work_item_deleted": "Cet élément de travail a été supprimé",
     "epics_link_copied": "Lien des epics copié dans le presse-papiers.",

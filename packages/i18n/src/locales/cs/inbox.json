@@ -30,7 +30,8 @@
       "delete": {
         "title": "Smazat pracovní položku",
         "content": "Opravdu chcete smazat pracovní položku {value}?",
-        "success": "Pracovní položka úspěšně smazána"
+        "success": "Pracovní položka úspěšně smazána",
+        "removed_from_intake": "Pracovní položka odebrána z Intake"
       }
     },
     "errors": {

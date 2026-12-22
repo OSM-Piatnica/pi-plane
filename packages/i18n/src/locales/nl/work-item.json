@@ -574,8 +574,10 @@
       "description": "Je kunt dit werkitem opslaan in Concepten zodat je er later op terug kunt komen."
     },
     "delete_confirm": {
-      "work_item": "Weet je zeker dat je werkitem {identifier} wilt verwijderen? Alle gegevens van het werkitem worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
-      "epic": "Weet je zeker dat je epic {identifier} wilt verwijderen? Alle gegevens van de epic worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt."
+      "work_item": "Weet u zeker dat u werkitem {identifier} wilt verwijderen?",
+      "epic": "Weet u zeker dat u epic {identifier} wilt verwijderen?",
+      "removes_all": "Ook de opmerkingen, bijlagen en subwerkitems worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "removes_own": "Ook de opmerkingen, bijlagen en de subwerkitems die u hebt gemaakt, worden definitief verwijderd. Subwerkitems die door anderen zijn gemaakt, en alles daaronder, blijven behouden. Dit kan niet ongedaan worden gemaakt."
     },
     "work_item_deleted": "Dit werkitem is verwijderd",
     "epics_link_copied": "Link naar epics gekopieerd naar klembord.",

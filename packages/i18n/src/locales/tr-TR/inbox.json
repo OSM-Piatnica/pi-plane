@@ -30,7 +30,8 @@
       "delete": {
         "title": "İş öğesini sil",
         "content": "{value} iş öğesini silmek istediğinizden emin misiniz?",
-        "success": "İş öğesi başarıyla silindi"
+        "success": "İş öğesi başarıyla silindi",
+        "removed_from_intake": "İş öğesi Intake'ten kaldırıldı"
       }
     },
     "errors": {

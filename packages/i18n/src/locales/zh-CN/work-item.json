@@ -574,8 +574,10 @@
       "description": "您可以将此工作项保存到草稿，以便稍后继续处理。"
     },
     "delete_confirm": {
-      "work_item": "确定要删除工作项 {identifier} 吗？与该工作项相关的所有数据将被永久删除。此操作无法撤销。",
-      "epic": "确定要删除史诗 {identifier} 吗？与该史诗相关的所有数据将被永久删除。此操作无法撤销。"
+      "work_item": "确定要删除工作项 {identifier} 吗？",
+      "epic": "确定要删除史诗 {identifier} 吗？",
+      "removes_all": "其评论、附件和子工作项也将被永久删除。此操作无法撤销。",
+      "removes_own": "其评论、附件以及您创建的子工作项也将被永久删除。他人创建的子工作项及其下的所有内容将保留。此操作无法撤销。"
     },
     "work_item_deleted": "此工作项已被删除",
     "epics_link_copied": "史诗链接已复制到剪贴板。",

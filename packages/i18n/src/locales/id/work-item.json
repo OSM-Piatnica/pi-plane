@@ -574,8 +574,10 @@
       "description": "Anda dapat menyimpan item kerja ini ke Draf agar dapat kembali ke sana nanti."
     },
     "delete_confirm": {
-      "work_item": "Apakah Anda yakin ingin menghapus item kerja {identifier}? Semua data yang terkait dengan item kerja akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
-      "epic": "Apakah Anda yakin ingin menghapus epik {identifier}? Semua data yang terkait dengan epik akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+      "work_item": "Apakah Anda yakin ingin menghapus item kerja {identifier}?",
+      "epic": "Apakah Anda yakin ingin menghapus Epik {identifier}?",
+      "removes_all": "Komentar, lampiran, dan sub-item kerjanya juga akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "removes_own": "Komentar dan lampiran juga akan dihapus secara permanen, begitu pula sub-item kerja yang Anda buat. Sub-item kerja yang dibuat oleh orang lain, beserta semua yang ada di bawahnya, tetap disimpan. Tindakan ini tidak dapat dibatalkan."
     },
     "work_item_deleted": "Item kerja ini telah dihapus",
     "epics_link_copied": "Tautan epik disalin ke papan klip.",

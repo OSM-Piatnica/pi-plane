@@ -1307,7 +1307,8 @@
       "status": "状态",
       "created_by": "创建者",
       "decline_confirmation": "确定要拒绝工作项 <id/> 吗？此操作无法撤销。",
-      "delete_confirmation": "确定要删除工作项 <id/> 吗？该工作项仅会从 Intake 中删除，此操作无法撤销。"
+      "delete_confirmation": "确定要删除工作项 <id/> 吗？该工作项将被永久删除。此操作无法撤销。",
+      "delete_confirmation_accepted": "确定要删除工作项 <id/> 吗？它将从 Intake 中移除，但仍保留在项目中。此操作无法撤销。"
     },
     "instance": {
       "contact_support": "联系支持",

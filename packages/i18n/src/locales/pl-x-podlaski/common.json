@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Utworzone przez",
       "decline_confirmation": "Czy na pewno chcesz odrzucić element pracy <id/>? Tej czynności nie można cofnąć.",
-      "delete_confirmation": "Czy na pewno chcesz usunąć element pracy <id/>? Element zostanie usunięty tylko z Intake, a tej czynności nie można cofnąć."
+      "delete_confirmation": "Czy na pewno usunąć element pracy <id/>? Element pracy zostanie trwale usunięty. Tej akcji nie można cofnąć.",
+      "delete_confirmation_accepted": "Czy na pewno usunąć element pracy <id/>? Zostanie usunięty z Intake, ale pozostanie w projekcie. Tej akcji nie można cofnąć."
     },
     "instance": {
       "contact_support": "Skontaktuj się z pomocą techniczną",

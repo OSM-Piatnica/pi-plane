@@ -574,8 +574,10 @@
       "description": "您可以將此工作事項儲存為草稿，以便稍後繼續處理。"
     },
     "delete_confirm": {
-      "work_item": "確定要刪除工作事項 {identifier} 嗎？與該工作事項相關的所有資料將被永久刪除。此操作無法復原。",
-      "epic": "確定要刪除 Epic {identifier} 嗎？與該 Epic 相關的所有資料將被永久刪除。此操作無法復原。"
+      "work_item": "確定要刪除工作事項 {identifier} 嗎？",
+      "epic": "確定要刪除史詩 {identifier} 嗎？",
+      "removes_all": "其留言、附件和子工作事項也將被永久刪除。此操作無法復原。",
+      "removes_own": "其留言、附件以及您建立的子工作事項也將被永久刪除。他人建立的子工作事項及其下的所有內容將會保留。此操作無法復原。"
     },
     "work_item_deleted": "此工作事項已被刪除",
     "epics_link_copied": "Epic 連結已複製到剪貼簿。",

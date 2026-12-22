@@ -574,8 +574,10 @@
       "description": "Bu iş öğesini daha sonra dönebilmek için Taslaklara kaydedebilirsiniz."
     },
     "delete_confirm": {
-      "work_item": "{identifier} iş öğesini silmek istediğinizden emin misiniz? İş öğesiyle ilgili tüm veriler kalıcı olarak silinecektir. Bu işlem geri alınamaz.",
-      "epic": "{identifier} epiğini silmek istediğinizden emin misiniz? Epikle ilgili tüm veriler kalıcı olarak silinecektir. Bu işlem geri alınamaz."
+      "work_item": "İş öğesi {identifier} silinsin mi?",
+      "epic": "Epik {identifier} silinsin mi?",
+      "removes_all": "Yorumları, ekleri ve alt iş öğeleri de kalıcı olarak silinecektir. Bu işlem geri alınamaz.",
+      "removes_own": "Yorumları, ekleri ve oluşturduğunuz alt iş öğeleri de kalıcı olarak silinecektir. Başkalarının oluşturduğu alt iş öğeleri ve bunların altındaki her şey korunur. Bu işlem geri alınamaz."
     },
     "work_item_deleted": "Bu iş öğesi silindi",
     "epics_link_copied": "Epik bağlantısı panoya kopyalandı.",

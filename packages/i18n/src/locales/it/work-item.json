@@ -574,8 +574,10 @@
       "description": "Puoi salvare questo elemento di lavoro nelle bozze per tornarci più tardi."
     },
     "delete_confirm": {
-      "work_item": "Sei sicuro di voler eliminare l'elemento di lavoro {identifier}? Tutti i dati relativi all'elemento di lavoro verranno rimossi definitivamente. Questa azione non può essere annullata.",
-      "epic": "Sei sicuro di voler eliminare l'epic {identifier}? Tutti i dati relativi all'epic verranno rimossi definitivamente. Questa azione non può essere annullata."
+      "work_item": "Vuole davvero eliminare l'elemento di lavoro {identifier}?",
+      "epic": "Vuole davvero eliminare l'Epic {identifier}?",
+      "removes_all": "Anche i commenti, gli allegati e i sotto-elementi di lavoro verranno eliminati definitivamente. Questa azione non può essere annullata.",
+      "removes_own": "Anche i commenti e gli allegati verranno eliminati definitivamente, così come i sotto-elementi di lavoro che ha creato. I sotto-elementi di lavoro creati da altri, e tutto ciò che si trova sotto di essi, vengono mantenuti. Questa azione non può essere annullata."
     },
     "work_item_deleted": "Questo elemento di lavoro è stato eliminato",
     "epics_link_copied": "Link degli epic copiato negli appunti.",
