@@ -113,6 +113,7 @@ from plane.utils.relation_type_toggles import relation_type_disabled_error
 from plane.utils.issue_relation_types import ALL_RELATION_NAMES, FORWARD_RELATIONS, SYMMETRIC_RELATIONS, is_mirrored
 from plane.bgtasks.webhook_task import model_activity
 from plane.app.permissions import ROLE
+from plane.utils.external_id import external_pair_conflict
 from plane.utils.openapi import (
     work_item_docs,
     work_item_relation_docs,
@@ -861,20 +862,14 @@ class IssueDetailAPIEndpoint(BaseAPIView):
             partial=True,
         )
         if serializer.is_valid():
-            if (
-                request.data.get("external_id")
-                and (issue.external_id != str(request.data.get("external_id")))
-                and Issue.objects.filter(
-                    project_id=project_id,
-                    workspace__slug=slug,
-                    external_source=request.data.get("external_source", issue.external_source),
-                    external_id=request.data.get("external_id"),
-                ).exists()
-            ):
+            conflict = external_pair_conflict(
+                Issue.objects.filter(project_id=project_id, workspace__slug=slug), issue, serializer.validated_data
+            )
+            if conflict:
                 return Response(
                     {
                         "error": "Issue with the same external id and external source already exists",
-                        "id": str(issue.id),
+                        "id": str(conflict.id),
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
@@ -1157,22 +1152,14 @@ class LabelDetailAPIEndpoint(LabelListCreateAPIEndpoint):
         label = self.get_queryset().get(pk=pk)
         serializer = LabelCreateUpdateSerializer(label, data=request.data, partial=True)
         if serializer.is_valid():
-            if (
-                request.data.get("external_id")
-                and request.data.get("external_source")
-                and Label.objects.filter(
-                    project_id=project_id,
-                    workspace__slug=slug,
-                    external_source=request.data.get("external_source"),
-                    external_id=request.data.get("external_id"),
-                )
-                .exclude(id=pk)
-                .exists()
-            ):
+            conflict = external_pair_conflict(
+                Label.objects.filter(project_id=project_id, workspace__slug=slug), label, serializer.validated_data
+            )
+            if conflict:
                 return Response(
                     {
                         "error": "Label with the same external id and external source already exists",
-                        "id": str(label.id),
+                        "id": str(conflict.id),
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
