@@ -132,7 +132,7 @@ export const DeleteWorkspaceForm = observer(function DeleteWorkspaceForm(props: 
                         value={value}
                         onChange={onChange}
                         ref={ref}
-                        placeholder={data?.name}
+                        placeholder=""
                         autoComplete="off"
                       />
                     </InputGroup>
