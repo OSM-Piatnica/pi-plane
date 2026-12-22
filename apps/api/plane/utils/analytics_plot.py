@@ -9,7 +9,7 @@ from itertools import groupby
 
 # Django import
 from django.db import models
-from django.db.models import Case, CharField, Count, F, Sum, Value, When
+from django.db.models import Case, CharField, Count, F, Q, Sum, Value, When
 from django.db.models.functions import (
     Coalesce,
     Concat,
@@ -123,7 +123,8 @@ def build_graph_plot(queryset, x_axis, y_axis, segment=None):
     return sort_data(grouped_data, temp_axis)
 
 
-def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_id=None):
+def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_id=None, visible=Q()):
+    # `visible` narrows the work items, e.g. to a restricted guest's own; queryset.total_issues must match it
     # Total Issues in Cycle or Module
     total_issues = queryset.total_issues
     # check whether the estimate is a point or not
@@ -135,6 +136,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
     ).exists()
     if estimate_type and plot_type == "points" and cycle_id:
         issue_estimates = Issue.progress_objects.filter(
+            visible,
             workspace__slug=slug,
             project_id=project_id,
             issue_cycle__cycle_id=cycle_id,
@@ -147,6 +149,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
 
     if estimate_type and plot_type == "points" and module_id:
         issue_estimates = Issue.progress_objects.filter(
+            visible,
             workspace__slug=slug,
             project_id=project_id,
             issue_module__module_id=module_id,
@@ -174,6 +177,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
         if plot_type == "points":
             completed_issues_estimate_point_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     workspace__slug=slug,
                     project_id=project_id,
                     issue_cycle__cycle_id=cycle_id,
@@ -188,6 +192,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
         else:
             completed_issues_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     workspace__slug=slug,
                     project_id=project_id,
                     issue_cycle__cycle_id=cycle_id,
@@ -212,6 +217,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
         if plot_type == "points":
             completed_issues_estimate_point_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     workspace__slug=slug,
                     project_id=project_id,
                     issue_module__module_id=module_id,
@@ -226,6 +232,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
         else:
             completed_issues_distribution = (
                 Issue.progress_objects.filter(
+                    visible,
                     workspace__slug=slug,
                     project_id=project_id,
                     issue_module__module_id=module_id,
