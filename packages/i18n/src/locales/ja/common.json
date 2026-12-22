@@ -1307,7 +1307,8 @@
       "status": "ステータス",
       "created_by": "作成者",
       "decline_confirmation": "作業項目 <id/> を却下してもよろしいですか？この操作は元に戻せません。",
-      "delete_confirmation": "作業項目 <id/> を削除してもよろしいですか？この作業項目は Intake からのみ削除され、この操作は元に戻せません。"
+      "delete_confirmation": "作業項目 <id/> を削除してもよろしいですか？作業項目は完全に削除されます。この操作は元に戻せません。",
+      "delete_confirmation_accepted": "作業項目 <id/> を削除してもよろしいですか？Intake からは削除されますが、プロジェクトには残ります。この操作は元に戻せません。"
     },
     "instance": {
       "contact_support": "サポートに問い合わせる",

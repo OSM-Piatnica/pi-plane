@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Criado por",
       "decline_confirmation": "Tem certeza de que deseja recusar o item de trabalho <id/>? Esta ação não pode ser desfeita.",
-      "delete_confirmation": "Tem certeza de que deseja excluir o item de trabalho <id/>? O item será excluído apenas do Intake e esta ação não pode ser desfeita."
+      "delete_confirmation": "Tem certeza de que deseja excluir o item de trabalho <id/>? O item de trabalho será excluído permanentemente. Esta ação não pode ser desfeita.",
+      "delete_confirmation_accepted": "Tem certeza de que deseja excluir o item de trabalho <id/>? Ele será removido do Intake, mas continuará no projeto. Esta ação não pode ser desfeita."
     },
     "instance": {
       "contact_support": "Falar com o suporte",

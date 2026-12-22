@@ -1307,7 +1307,8 @@
       "status": "Stav",
       "created_by": "Vytvoril",
       "decline_confirmation": "Naozaj chcete zamietnuť pracovnú položku <id/>? Túto akciu nie je možné vrátiť späť.",
-      "delete_confirmation": "Naozaj chcete odstrániť pracovnú položku <id/>? Položka bude odstránená iba z Intake a túto akciu nie je možné vrátiť späť."
+      "delete_confirmation": "Naozaj chcete zmazať pracovnú položku <id/>? Pracovná položka bude natrvalo zmazaná. Túto akciu nie je možné vrátiť späť.",
+      "delete_confirmation_accepted": "Naozaj chcete zmazať pracovnú položku <id/>? Bude odstránená z Intake, ale zostane v projekte. Túto akciu nie je možné vrátiť späť."
     },
     "instance": {
       "contact_support": "Kontaktovať podporu",

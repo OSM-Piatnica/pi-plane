@@ -1307,7 +1307,8 @@
       "status": "Stav",
       "created_by": "Vytvořil",
       "decline_confirmation": "Opravdu chcete zamítnout pracovní položku <id/>? Tuto akci nelze vrátit zpět.",
-      "delete_confirmation": "Opravdu chcete odstranit pracovní položku <id/>? Položka bude odstraněna pouze z Intake a tuto akci nelze vrátit zpět."
+      "delete_confirmation": "Opravdu chcete smazat pracovní položku <id/>? Pracovní položka bude trvale smazána. Tuto akci nelze vrátit zpět.",
+      "delete_confirmation_accepted": "Opravdu chcete smazat pracovní položku <id/>? Bude odebrána z Intake, ale zůstane v projektu. Tuto akci nelze vrátit zpět."
     },
     "instance": {
       "contact_support": "Kontaktovat podporu",

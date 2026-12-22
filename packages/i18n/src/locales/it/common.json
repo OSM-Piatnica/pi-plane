@@ -1307,7 +1307,8 @@
       "status": "Stato",
       "created_by": "Creato da",
       "decline_confirmation": "Vuole davvero rifiutare l’elemento di lavoro <id/>? Questa azione non può essere annullata.",
-      "delete_confirmation": "Vuole davvero eliminare l’elemento di lavoro <id/>? L’elemento verrà eliminato solo da Intake e questa azione non può essere annullata."
+      "delete_confirmation": "Vuole davvero eliminare l'elemento di lavoro <id/>? L'elemento di lavoro verrà eliminato definitivamente. Questa azione non può essere annullata.",
+      "delete_confirmation_accepted": "Vuole davvero eliminare l'elemento di lavoro <id/>? Verrà rimosso da Intake ma resterà nel progetto. Questa azione non può essere annullata."
     },
     "instance": {
       "contact_support": "Contatta il supporto",

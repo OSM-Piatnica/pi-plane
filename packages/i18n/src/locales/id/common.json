@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Dibuat oleh",
       "decline_confirmation": "Anda yakin ingin menolak item kerja <id/>? Tindakan ini tidak dapat dibatalkan.",
-      "delete_confirmation": "Anda yakin ingin menghapus item kerja <id/>? Item kerja hanya akan dihapus dari Intake dan tindakan ini tidak dapat dibatalkan."
+      "delete_confirmation": "Apakah Anda yakin ingin menghapus item kerja <id/>? Item kerja akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "delete_confirmation_accepted": "Apakah Anda yakin ingin menghapus item kerja <id/>? Item kerja akan dihapus dari Intake tetapi tetap ada di proyek. Tindakan ini tidak dapat dibatalkan."
     },
     "instance": {
       "contact_support": "Hubungi dukungan",

@@ -574,8 +574,10 @@
       "description": "Você pode salvar este item de trabalho em rascunhos para voltar a ele mais tarde."
     },
     "delete_confirm": {
-      "work_item": "Tem certeza de que deseja excluir o item de trabalho {identifier}? Todos os dados relacionados ao item de trabalho serão removidos permanentemente. Esta ação não pode ser desfeita.",
-      "epic": "Tem certeza de que deseja excluir o épico {identifier}? Todos os dados relacionados ao épico serão removidos permanentemente. Esta ação não pode ser desfeita."
+      "work_item": "Tem certeza de que deseja excluir o item de trabalho {identifier}?",
+      "epic": "Tem certeza de que deseja excluir a Epic {identifier}?",
+      "removes_all": "Os comentários, anexos e sub-itens de trabalho também serão excluídos permanentemente. Esta ação não pode ser desfeita.",
+      "removes_own": "Os comentários, anexos e os sub-itens de trabalho que você criou também serão excluídos permanentemente. Os sub-itens de trabalho criados por outras pessoas, e tudo o que estiver abaixo deles, serão mantidos. Esta ação não pode ser desfeita."
     },
     "work_item_deleted": "Este item de trabalho foi excluído",
     "epics_link_copied": "Link dos épicos copiado para a área de transferência.",

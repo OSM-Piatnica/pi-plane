@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Erstellt von",
       "decline_confirmation": "Möchten Sie das Arbeitselement <id/> wirklich ablehnen? Diese Aktion kann nicht rückgängig gemacht werden.",
-      "delete_confirmation": "Möchten Sie das Arbeitselement <id/> wirklich löschen? Das Arbeitselement wird nur aus dem Intake gelöscht, und diese Aktion kann nicht rückgängig gemacht werden."
+      "delete_confirmation": "Möchten Sie das Arbeitselement <id/> wirklich löschen? Das Arbeitselement wird endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
+      "delete_confirmation_accepted": "Möchten Sie das Arbeitselement <id/> wirklich löschen? Es wird aus Intake entfernt, bleibt aber im Projekt. Dies kann nicht rückgängig gemacht werden."
     },
     "instance": {
       "contact_support": "Support kontaktieren",

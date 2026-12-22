@@ -1307,7 +1307,8 @@
       "status": "Statut",
       "created_by": "Créé par",
       "decline_confirmation": "Voulez-vous vraiment refuser l’élément de travail <id/> ? Cette action est irréversible.",
-      "delete_confirmation": "Voulez-vous vraiment supprimer l’élément de travail <id/> ? L’élément sera supprimé uniquement d’Intake et cette action est irréversible."
+      "delete_confirmation": "Voulez-vous vraiment supprimer l’élément de travail <id/> ? L’élément de travail sera définitivement supprimé. Cette action est irréversible.",
+      "delete_confirmation_accepted": "Voulez-vous vraiment supprimer l’élément de travail <id/> ? Il sera retiré d’Intake mais restera dans le projet. Cette action est irréversible."
     },
     "instance": {
       "contact_support": "Contacter le support",

@@ -1307,7 +1307,8 @@
       "status": "Estado",
       "created_by": "Creado por",
       "decline_confirmation": "¿Está seguro de que desea rechazar el elemento de trabajo <id/>? Esta acción no se puede deshacer.",
-      "delete_confirmation": "¿Está seguro de que desea eliminar el elemento de trabajo <id/>? El elemento solo se eliminará de Intake y esta acción no se puede deshacer."
+      "delete_confirmation": "¿Está seguro de que desea eliminar el elemento de trabajo <id/>? El elemento de trabajo se eliminará de forma permanente. Esta acción no se puede deshacer.",
+      "delete_confirmation_accepted": "¿Está seguro de que desea eliminar el elemento de trabajo <id/>? Se quitará de Intake, pero permanecerá en el proyecto. Esta acción no se puede deshacer."
     },
     "instance": {
       "contact_support": "Contactar con soporte",

@@ -30,7 +30,8 @@
       "delete": {
         "title": "Hapus item kerja",
         "content": "Apakah Anda yakin ingin menghapus item kerja {value}?",
-        "success": "Item kerja berhasil dihapus"
+        "success": "Item kerja berhasil dihapus",
+        "removed_from_intake": "Item kerja dihapus dari Intake"
       }
     },
     "errors": {
