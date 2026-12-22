@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Aangemaakt door",
       "decline_confirmation": "Weet u zeker dat u werkitem <id/> wilt afwijzen? Deze actie kan niet ongedaan worden gemaakt.",
-      "delete_confirmation": "Weet u zeker dat u werkitem <id/> wilt verwijderen? Het werkitem wordt alleen uit Intake verwijderd en deze actie kan niet ongedaan worden gemaakt."
+      "delete_confirmation": "Weet u zeker dat u werkitem <id/> wilt verwijderen? Het werkitem wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "delete_confirmation_accepted": "Weet u zeker dat u werkitem <id/> wilt verwijderen? Het wordt uit Intake verwijderd, maar blijft in het project. Dit kan niet ongedaan worden gemaakt."
     },
     "instance": {
       "contact_support": "Contact opnemen met support",

@@ -1307,7 +1307,8 @@
       "status": "Status",
       "created_by": "Criado por",
       "decline_confirmation": "Tem a certeza de que pretende recusar o item de trabalho <id/>? Esta ação não pode ser anulada.",
-      "delete_confirmation": "Tem a certeza de que pretende eliminar o item de trabalho <id/>? O item será eliminado apenas do Intake e esta ação não pode ser anulada."
+      "delete_confirmation": "Tem a certeza de que pretende eliminar o item de trabalho <id/>? O item de trabalho será eliminado permanentemente. Esta ação não pode ser anulada.",
+      "delete_confirmation_accepted": "Tem a certeza de que pretende eliminar o item de trabalho <id/>? Será removido do Intake, mas continuará no projeto. Esta ação não pode ser anulada."
     },
     "instance": {
       "contact_support": "Contactar o suporte",

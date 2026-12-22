@@ -574,8 +574,10 @@
       "description": "Bạn có thể lưu mục công việc này vào bản nháp để quay lại sau."
     },
     "delete_confirm": {
-      "work_item": "Bạn có chắc chắn muốn xóa mục công việc {identifier}? Tất cả dữ liệu liên quan đến mục công việc sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
-      "epic": "Bạn có chắc chắn muốn xóa sử thi {identifier}? Tất cả dữ liệu liên quan đến sử thi sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
+      "work_item": "Bạn có chắc chắn muốn xóa mục công việc {identifier} không?",
+      "epic": "Bạn có chắc chắn muốn xóa Epic {identifier} không?",
+      "removes_all": "Bình luận, tệp đính kèm và các mục công việc con cũng sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
+      "removes_own": "Bình luận và tệp đính kèm cũng sẽ bị xóa vĩnh viễn, cùng với các mục công việc con do bạn tạo. Các mục công việc con do người khác tạo, cùng mọi thứ bên dưới chúng, sẽ được giữ lại. Hành động này không thể hoàn tác."
     },
     "work_item_deleted": "Mục công việc này đã bị xóa",
     "epics_link_copied": "Đã sao chép liên kết sử thi vào bộ nhớ tạm.",

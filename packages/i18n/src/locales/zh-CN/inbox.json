@@ -30,7 +30,8 @@
       "delete": {
         "title": "删除工作项",
         "content": "您确定要删除工作项 {value} 吗？",
-        "success": "工作项删除成功"
+        "success": "工作项删除成功",
+        "removed_from_intake": "工作项已从 Intake 中移除"
       }
     },
     "errors": {

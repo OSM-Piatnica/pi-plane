@@ -30,7 +30,8 @@
       "delete": {
         "title": "Werkitem verwijderen",
         "content": "Weet je zeker dat je werkitem {value} wilt verwijderen?",
-        "success": "Werkitem verwijderd"
+        "success": "Werkitem verwijderd",
+        "removed_from_intake": "Werkitem uit Intake verwijderd"
       }
     },
     "errors": {

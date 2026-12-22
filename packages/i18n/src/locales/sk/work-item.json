@@ -574,8 +574,10 @@
       "description": "Túto pracovnú položku môžete uložiť do konceptov a vrátiť sa k nej neskôr."
     },
     "delete_confirm": {
-      "work_item": "Naozaj chcete odstrániť pracovnú položku {identifier}? Všetky údaje súvisiace s touto pracovnou položkou budú natrvalo odstránené. Túto akciu nemožno vrátiť späť.",
-      "epic": "Naozaj chcete odstrániť epik {identifier}? Všetky údaje súvisiace s týmto epikom budú natrvalo odstránené. Túto akciu nemožno vrátiť späť."
+      "work_item": "Naozaj chcete zmazať pracovnú položku {identifier}?",
+      "epic": "Naozaj chcete zmazať epik {identifier}?",
+      "removes_all": "Komentáre, prílohy a podriadené pracovné položky budú tiež natrvalo zmazané. Túto akciu nie je možné vrátiť späť.",
+      "removes_own": "Komentáre a prílohy budú tiež natrvalo zmazané, rovnako ako podriadené pracovné položky, ktoré ste vytvorili. Podriadené pracovné položky vytvorené ostatnými zostanú zachované aj so všetkým, čo je pod nimi. Túto akciu nie je možné vrátiť späť."
     },
     "work_item_deleted": "Táto pracovná položka bola odstránená",
     "epics_link_copied": "Odkaz na epiky bol skopírovaný do schránky.",

@@ -289,6 +289,7 @@ export const InboxIssueActionsHeader = observer(function InboxIssueActionsHeader
         />
         <DeleteInboxIssueModal
           data={inboxIssue?.issue}
+          isAccepted={inboxIssue?.status === EInboxIssueStatus.ACCEPTED}
           isOpen={deleteIssueModal}
           onClose={() => setDeleteIssueModal(false)}
           onSubmit={handleInboxIssueDelete}

@@ -574,8 +574,10 @@
       "description": "Sie können dieses Arbeitselement als Entwurf speichern, um später darauf zurückzukommen."
     },
     "delete_confirm": {
-      "work_item": "Sind Sie sicher, dass Sie das Arbeitselement {identifier} löschen möchten? Alle Daten zu diesem Arbeitselement werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
-      "epic": "Sind Sie sicher, dass Sie das Epic {identifier} löschen möchten? Alle Daten zu diesem Epic werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+      "work_item": "Möchten Sie das Arbeitselement {identifier} wirklich löschen?",
+      "epic": "Möchten Sie das Epic {identifier} wirklich löschen?",
+      "removes_all": "Kommentare, Anhänge und untergeordnete Arbeitselemente werden ebenfalls dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+      "removes_own": "Kommentare, Anhänge und die von Ihnen erstellten untergeordneten Arbeitselemente werden ebenfalls dauerhaft gelöscht. Von anderen erstellte untergeordnete Arbeitselemente bleiben samt allem, was darunter liegt, erhalten. Dieser Vorgang kann nicht rückgängig gemacht werden."
     },
     "work_item_deleted": "Dieses Arbeitselement wurde gelöscht",
     "epics_link_copied": "Link zu Epics in die Zwischenablage kopiert.",

@@ -24,6 +24,8 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: () => Promise<void>;
+  // An accepted item is only removed from Intake; the work item stays in the project
+  isAccepted: boolean;
 };
 
 export const DeleteInboxIssueModal = observer(function DeleteInboxIssueModal({
@@ -31,6 +33,7 @@ export const DeleteInboxIssueModal = observer(function DeleteInboxIssueModal({
   onClose,
   onSubmit,
   data,
+  isAccepted,
 }: Props) {
   // states
   const [isDeleting, setIsDeleting] = useState(false);
@@ -52,7 +55,9 @@ export const DeleteInboxIssueModal = observer(function DeleteInboxIssueModal({
         setToast({
           type: "success",
           title: `${t("success")}`,
-          message: `${t("inbox_issue.modals.delete.success")}`,
+          message: t(
+            isAccepted ? "inbox_issue.modals.delete.removed_from_intake" : "inbox_issue.modals.delete.success"
+          ),
         });
         return;
       })
@@ -79,13 +84,16 @@ export const DeleteInboxIssueModal = observer(function DeleteInboxIssueModal({
       title={t("inbox_issue.modals.delete.title")}
       content={
         <>
-          {renderTaggedText(t("app_text.inbox.delete_confirmation"), {
-            id: () => (
-              <span className="font-medium break-words text-primary">
-                {projectDetails?.identifier}-{data?.sequence_id}
-              </span>
-            ),
-          })}
+          {renderTaggedText(
+            t(isAccepted ? "app_text.inbox.delete_confirmation_accepted" : "app_text.inbox.delete_confirmation"),
+            {
+              id: () => (
+                <span className="font-medium break-words text-primary">
+                  {projectDetails?.identifier}-{data?.sequence_id}
+                </span>
+              ),
+            }
+          )}
         </>
       }
     />

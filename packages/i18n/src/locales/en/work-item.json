@@ -574,8 +574,10 @@
       "description": "You can save this work item to Drafts so you can come back to it later."
     },
     "delete_confirm": {
-      "work_item": "Are you sure you want to delete work item {identifier}? All of the data related to the work item will be permanently removed. This action cannot be undone.",
-      "epic": "Are you sure you want to delete epic {identifier}? All of the data related to the epic will be permanently removed. This action cannot be undone."
+      "work_item": "Are you sure you want to delete work item {identifier}?",
+      "epic": "Are you sure you want to delete epic {identifier}?",
+      "removes_all": "Its comments, attachments and sub-work items will be permanently deleted too. This can't be undone.",
+      "removes_own": "Its comments, attachments and the sub-work items you created will be permanently deleted too. Sub-work items created by others, and everything under them, are kept. This can't be undone."
     },
     "work_item_deleted": "This work item has been deleted",
     "epics_link_copied": "Epics link copied to clipboard.",

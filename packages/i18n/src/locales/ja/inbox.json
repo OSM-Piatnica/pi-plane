@@ -30,7 +30,8 @@
       "delete": {
         "title": "作業項目を削除",
         "content": "作業項目{value}を削除してもよろしいですか？",
-        "success": "作業項目を削除しました"
+        "success": "作業項目を削除しました",
+        "removed_from_intake": "作業項目を Intake から削除しました"
       }
     },
     "errors": {
