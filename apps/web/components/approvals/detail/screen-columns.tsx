@@ -25,7 +25,7 @@ type TIds = { workspaceSlug: string; projectId: string; issueId: string };
 
 /** The left column: the versions, newest first, with thumbnails; the one picked is shown in the middle. */
 export function VersionsColumn(props: { screen: TScreen }) {
-  const { versionRows, versions, sourceOf, actions } = props.screen;
+  const { approval, versionRows, versions, sourceOf, actions } = props.screen;
   return (
     <aside className="min-h-0 overflow-y-auto border-b border-subtle p-3 lg:border-r lg:border-b-0">
       <AcceptanceVersionsSection
@@ -35,6 +35,8 @@ export function VersionsColumn(props: { screen: TScreen }) {
         getSource={sourceOf}
         onSelect={versions.setViewedNumber}
         onOpen={versions.setViewedNumber}
+        withdrawableNumber={approval?.can_withdraw_version ? versions.latestNumber : undefined}
+        onWithdraw={actions.withdrawVersion}
         onDelete={actions.deleteVersion}
       />
     </aside>
