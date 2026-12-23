@@ -1194,7 +1194,9 @@
     "page_comment": "Komentář ke stránce",
     "toolbar": "Nástroje připomínek",
     "export_xfdf": "Exportovat XFDF",
+    "export_xfdf_tip": "Stáhněte připomínky jako soubor XFDF a naimportujte je do jiných nástrojů pro PDF.",
     "export_pdf": "PDF s připomínkami",
+    "export_pdf_tip": "Stáhněte PDF se všemi vloženými připomínkami.",
     "export_error": "Export se nepodařilo vytvořit.",
     "file_suffix": "připomínky",
     "hint_pin": "Klikněte na místo na stránce a napište připomínku.",
@@ -1427,6 +1429,7 @@
     "carried_from": "převzato z verze {version}",
     "restart_on": "↻ Restart po nové verzi",
     "restart_off": "Schválení zůstává",
+    "unlock_line": "Odemknutí: {rule}",
     "approve_step": "Schválit: {name}",
     "corrections": {
       "title": "Úpravy verze {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Soubor smazal(a) {name}, {date}.",
       "reason": "Důvod: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Tento krok lze schválit, až když je splněna podmínka odemknutí.",
+      "restart_on": "Po přidání nové verze se schválení tohoto kroku zruší a je třeba ho udělit znovu.",
+      "restart_off": "Po přidání nové verze si tento krok schválení ponechá.",
+      "state_available": "Podmínka odemknutí je splněna. Schvalovatel se může rozhodnout.",
+      "state_waiting": "Tento krok zatím nelze schválit. Otevře se, jakmile budou schváleny zde uvedené kroky.",
+      "state_paused": "Byly vyžádány úpravy. Pro pokračování schvalování přidejte novou verzi.",
+      "state_incomplete": "Tento krok nebyl v této verzi schválen.",
+      "approve": "Schválit tuto verzi v tomto kroku.",
+      "delegate": "Předat tento krok někomu jinému.",
+      "show_steps": "Zobrazit kroky schvalování a rozhodnutí k této verzi.",
+      "open_version": "Otevřít soubor této verze, přečíst si ho a přidat připomínky.",
+      "open_unavailable": "Soubor této verze nelze otevřít.",
+      "withdraw": "Stáhnout tuto verzi zpět. V historii zůstane jako stažená.",
+      "delete_file": "Trvale smazat soubor této verze spolu s jeho připomínkami.",
+      "configure_workflow": "Změnit kroky, schvalovatele a podmínky odemknutí.",
+      "choose_approval": "Vybrat schvalování, kterým tato pracovní položka prochází.",
+      "request_corrections": "Vrátit tuto verzi s důvodem. Schvalování se pozastaví, dokud nebude přidána nová verze."
     }
   },
   "document_upload": {

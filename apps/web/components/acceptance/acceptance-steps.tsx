@@ -21,6 +21,8 @@ import type { TApprovalStepRow } from "@plane/utils";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
+// local imports
+import { Tip } from "./tip";
 
 type TProps = {
   rows: TApprovalStepRow[];
@@ -68,6 +70,13 @@ export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) 
             .join(" + "),
         });
     }
+  };
+
+  const stateTip = (row: TApprovalStepRow) => {
+    if (row.status === "available") return t("approval.tooltips.state_available");
+    if (row.status === "incomplete") return t("approval.tooltips.state_incomplete");
+    if (row.status === "paused") return t("approval.tooltips.state_paused");
+    return t("approval.tooltips.state_waiting");
   };
 
   const stateText = (row: TApprovalStepRow) => {
@@ -119,42 +128,62 @@ export const AcceptanceSteps = observer(function AcceptanceSteps(props: TProps) 
                   </>
                 )}
               </p>
-              <p className="text-body-xs-regular text-tertiary">{unlockText(row)}</p>
+              <Tip label={t("approval.tooltips.unlock")}>
+                <p className="text-body-xs-regular text-tertiary">
+                  {t("approval.unlock_line", { rule: unlockText(row) })}
+                </p>
+              </Tip>
+              <Tip label={row.restart ? t("approval.tooltips.restart_on") : t("approval.tooltips.restart_off")}>
+                <p className="text-body-xs-regular text-tertiary">
+                  {row.restart ? t("approval.restart_on") : t("approval.restart_off")}
+                </p>
+              </Tip>
               {decision ? (
                 <p className="text-body-xs-regular text-tertiary" data-testid="acceptance-decision">
                   {t("approval.decided_by", { name: nameOf(decision.decided_by), date: when(decision.decided_at) })}
                   {decision.carried && ` · ${t("approval.carried_from", { version: decision.source_version ?? "" })}`}
                 </p>
               ) : (
-                <p className="text-body-xs-regular text-tertiary">{stateText(row)}</p>
+                <Tip label={stateTip(row)}>
+                  <p
+                    className={cn(
+                      "text-body-xs-medium text-tertiary",
+                      row.status === "available" && "text-accent-primary",
+                      row.status === "paused" && "text-danger-primary"
+                    )}
+                  >
+                    {stateText(row)}
+                  </p>
+                </Tip>
               )}
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
-              <span className="text-body-xs-regular text-tertiary">
-                {row.restart ? t("approval.restart_on") : t("approval.restart_off")}
-              </span>
               {canApprove && (
-                <Button
-                  variant="primary"
-                  size="sm"
-                  stretch="auto"
-                  label={t("approve")}
-                  aria-label={t("approval.approve_step", { name: row.name })}
-                  loading={busyStepId === row.id}
-                  disabled={!!busyStepId}
-                  onClick={() => onApprove(row.id)}
-                />
+                <Tip label={t("approval.tooltips.approve")}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("approve")}
+                    aria-label={t("approval.approve_step", { name: row.name })}
+                    loading={busyStepId === row.id}
+                    disabled={!!busyStepId}
+                    onClick={() => onApprove(row.id)}
+                  />
+                </Tip>
               )}
               {onDelegate && !approved && canDelegateStep(delegableIds, row.id, isCurrent) && (
-                <Button
-                  variant="tertiary"
-                  size="sm"
-                  stretch="auto"
-                  label={t("approval.delegate.action")}
-                  aria-label={t("approval.delegate.action_aria", { name: row.name })}
-                  disabled={!!busyStepId}
-                  onClick={() => onDelegate(row.id)}
-                />
+                <Tip label={t("approval.tooltips.delegate")}>
+                  <Button
+                    variant="tertiary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("approval.delegate.action")}
+                    aria-label={t("approval.delegate.action_aria", { name: row.name })}
+                    disabled={!!busyStepId}
+                    onClick={() => onDelegate(row.id)}
+                  />
+                </Tip>
               )}
             </div>
           </li>

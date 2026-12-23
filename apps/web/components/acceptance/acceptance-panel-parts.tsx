@@ -19,6 +19,7 @@ import type { TAnnotatedVersion } from "@/components/document-annotations";
 import type { TDocumentSource } from "@/components/document-viewer";
 // local imports
 import { AcceptanceSteps } from "./acceptance-steps";
+import { Tip } from "./tip";
 import { AcceptanceVersionList } from "./version-list";
 
 const STATUS_BADGE: Record<TApprovalStatus, BadgeVariant> = {
@@ -58,13 +59,15 @@ export const AcceptanceHeader = (props: THeaderProps) => {
         )}
       </div>
       {controls.showConfigure && (
-        <Button
-          variant="secondary"
-          size="sm"
-          stretch="auto"
-          label={t("approval.configure_workflow")}
-          onClick={onConfigure}
-        />
+        <Tip label={t("approval.tooltips.configure_workflow")}>
+          <Button
+            variant="secondary"
+            size="sm"
+            stretch="auto"
+            label={t("approval.configure_workflow")}
+            onClick={onConfigure}
+          />
+        </Tip>
       )}
     </div>
   );
@@ -122,22 +125,26 @@ export const AcceptanceActionBar = (props: TActionBarProps) => {
         />
       )}
       {controls.showApprove && (
-        <Button
-          variant="secondary"
-          size="md"
-          stretch="auto"
-          label={t("approval.choose_approval")}
-          onClick={onChooseApproval}
-        />
+        <Tip label={t("approval.tooltips.choose_approval")}>
+          <Button
+            variant="secondary"
+            size="md"
+            stretch="auto"
+            label={t("approval.choose_approval")}
+            onClick={onChooseApproval}
+          />
+        </Tip>
       )}
       {controls.showRequestCorrections && (
-        <Button
-          variant="danger-outline"
-          size="md"
-          stretch="auto"
-          label={t("approval.request_corrections")}
-          onClick={onRequestCorrections}
-        />
+        <Tip label={t("approval.tooltips.request_corrections")}>
+          <Button
+            variant="danger-outline"
+            size="md"
+            stretch="auto"
+            label={t("approval.request_corrections")}
+            onClick={onRequestCorrections}
+          />
+        </Tip>
       )}
     </div>
   );

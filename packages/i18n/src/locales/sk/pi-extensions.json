@@ -1194,7 +1194,9 @@
     "page_comment": "Komentár k strane",
     "toolbar": "Nástroje pripomienok",
     "export_xfdf": "Exportovať XFDF",
+    "export_xfdf_tip": "Vyexportovať pripomienky ako súbor XFDF na import do iných nástrojov PDF.",
     "export_pdf": "PDF s pripomienkami",
+    "export_pdf_tip": "Stiahnuť PDF so všetkými pripomienkami vloženými do súboru.",
     "export_error": "Export sa nepodarilo vytvoriť.",
     "file_suffix": "pripomienky",
     "hint_pin": "Kliknite na miesto na strane a napíšte pripomienku.",
@@ -1427,6 +1429,7 @@
     "carried_from": "prevzaté z verzie {version}",
     "restart_on": "↻ Reštart po novej verzii",
     "restart_off": "Schválenie zostáva",
+    "unlock_line": "Odomknutie: {rule}",
     "approve_step": "Schváliť: {name}",
     "corrections": {
       "title": "Úpravy verzie {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Súbor odstránil(a) {name}, {date}.",
       "reason": "Dôvod: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Tento krok možno schváliť až po splnení podmienky odomknutia.",
+      "restart_on": "Ak sa pridá nová verzia, schválenie tohto kroku sa zruší a treba ho udeliť znova.",
+      "restart_off": "Ak sa pridá nová verzia, tento krok si schválenie ponechá.",
+      "state_available": "Podmienka odomknutia je splnená. Schvaľovateľ sa môže rozhodnúť.",
+      "state_waiting": "Tento krok sa zatiaľ nedá schváliť. Otvorí sa, keď budú schválené tu uvedené kroky.",
+      "state_paused": "Boli vyžiadané úpravy. Ak chcete pokračovať v schvaľovaní, pridajte novú verziu.",
+      "state_incomplete": "Tento krok nebol pre túto verziu schválený.",
+      "approve": "Schváliť túto verziu v tomto kroku.",
+      "delegate": "Odovzdať tento krok niekomu inému.",
+      "show_steps": "Zobraziť kroky schvaľovania a rozhodnutia tejto verzie.",
+      "open_version": "Otvoriť súbor tejto verzie, prečítať si ho a pridať pripomienky.",
+      "open_unavailable": "Súbor tejto verzie sa nedá otvoriť.",
+      "withdraw": "Stiahnuť túto verziu. V histórii zostane ako stiahnutá.",
+      "delete_file": "Natrvalo odstrániť súbor tejto verzie spolu s jeho pripomienkami.",
+      "configure_workflow": "Zmeniť kroky, schvaľovateľov a podmienky odomknutia.",
+      "choose_approval": "Vybrať akceptáciu, ktorou táto pracovná položka prechádza.",
+      "request_corrections": "Vrátiť túto verziu s dôvodom. Schvaľovanie sa pozastaví, kým sa nepridá nová verzia."
     }
   },
   "document_upload": {

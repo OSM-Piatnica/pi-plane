@@ -1194,7 +1194,9 @@
     "page_comment": "Page comment",
     "toolbar": "Remark tools",
     "export_xfdf": "Export XFDF",
+    "export_xfdf_tip": "Download the remarks as an XFDF file, to import into other PDF tools.",
     "export_pdf": "PDF with comments",
+    "export_pdf_tip": "Download the PDF with all remarks embedded in it.",
     "export_error": "The export could not be made.",
     "file_suffix": "comments",
     "hint_pin": "Click a place on the page, then write the remark.",
@@ -1427,6 +1429,7 @@
     "carried_from": "kept from version {version}",
     "restart_on": "↻ Restarts after a new version",
     "restart_off": "Keeps its approval",
+    "unlock_line": "Unlock: {rule}",
     "approve_step": "Approve: {name}",
     "corrections": {
       "title": "Corrections to version {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "File removed by {name}, {date}.",
       "reason": "Reason: {reason}"
+    },
+    "tooltips": {
+      "unlock": "This step can only be approved once its unlock condition is met.",
+      "restart_on": "If a new version is added, the approval of this step is cleared and must be given again.",
+      "restart_off": "If a new version is added, this step keeps its approval.",
+      "state_available": "The unlock condition is met. The approver can decide now.",
+      "state_waiting": "This step cannot be approved yet. It opens once the steps listed here are approved.",
+      "state_paused": "Corrections were requested. Add a new version to continue the approval.",
+      "state_incomplete": "This step was not approved on this version.",
+      "approve": "Approve this version in this step.",
+      "delegate": "Hand this step over to someone else.",
+      "show_steps": "Show the approval steps and decisions of this version.",
+      "open_version": "Open the file of this version to read it and add remarks.",
+      "open_unavailable": "The file of this version cannot be opened.",
+      "withdraw": "Pull this version back. It stays in the history as withdrawn.",
+      "delete_file": "Remove the file of this version for good, together with its remarks.",
+      "configure_workflow": "Change the steps, approvers and unlock conditions.",
+      "choose_approval": "Pick the approval this work item goes through.",
+      "request_corrections": "Send this version back with a reason. The approval pauses until a new version is added."
     }
   },
   "document_upload": {

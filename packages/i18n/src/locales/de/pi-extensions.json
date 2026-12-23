@@ -1194,7 +1194,9 @@
     "page_comment": "Kommentar zur Seite",
     "toolbar": "Anmerkungswerkzeuge",
     "export_xfdf": "XFDF exportieren",
+    "export_xfdf_tip": "Laden Sie die Anmerkungen als XFDF-Datei herunter, um sie in andere PDF-Werkzeuge zu importieren.",
     "export_pdf": "PDF mit Anmerkungen",
+    "export_pdf_tip": "Laden Sie das PDF mit allen eingebetteten Anmerkungen herunter.",
     "export_error": "Der Export konnte nicht erstellt werden.",
     "file_suffix": "anmerkungen",
     "hint_pin": "Klicken Sie auf eine Stelle der Seite und schreiben Sie dann die Anmerkung.",
@@ -1427,6 +1429,7 @@
     "carried_from": "übernommen aus Version {version}",
     "restart_on": "↻ Startet nach einer neuen Version neu",
     "restart_off": "Behält ihre Genehmigung",
+    "unlock_line": "Freischaltung: {rule}",
     "approve_step": "Genehmigen: {name}",
     "corrections": {
       "title": "Korrekturen an Version {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Datei gelöscht von {name}, {date}.",
       "reason": "Begründung: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Dieser Schritt kann erst genehmigt werden, wenn seine Freischaltbedingung erfüllt ist.",
+      "restart_on": "Wird eine neue Version hinzugefügt, wird die Genehmigung dieses Schritts zurückgesetzt und muss erneut erteilt werden.",
+      "restart_off": "Wird eine neue Version hinzugefügt, behält dieser Schritt seine Genehmigung.",
+      "state_available": "Die Freischaltbedingung ist erfüllt. Die genehmigende Person kann jetzt entscheiden.",
+      "state_waiting": "Dieser Schritt kann noch nicht genehmigt werden. Er öffnet sich, sobald die hier aufgeführten Schritte genehmigt sind.",
+      "state_paused": "Es wurden Korrekturen angefordert. Fügen Sie eine neue Version hinzu, um die Genehmigung fortzusetzen.",
+      "state_incomplete": "Dieser Schritt wurde für diese Version nicht genehmigt.",
+      "approve": "Diese Version in diesem Schritt genehmigen.",
+      "delegate": "Diesen Schritt an eine andere Person übergeben.",
+      "show_steps": "Die Genehmigungsschritte und Entscheidungen dieser Version anzeigen.",
+      "open_version": "Die Datei dieser Version öffnen, um sie zu lesen und Anmerkungen hinzuzufügen.",
+      "open_unavailable": "Die Datei dieser Version kann nicht geöffnet werden.",
+      "withdraw": "Diese Version zurückziehen. Sie bleibt als zurückgezogen im Verlauf.",
+      "delete_file": "Die Datei dieser Version samt ihren Anmerkungen endgültig löschen.",
+      "configure_workflow": "Schritte, genehmigende Personen und Freischaltbedingungen ändern.",
+      "choose_approval": "Die Genehmigung auswählen, die dieses Arbeitselement durchläuft.",
+      "request_corrections": "Diese Version mit einer Begründung zurückgeben. Die Genehmigung pausiert, bis eine neue Version hinzugefügt wird."
     }
   },
   "document_upload": {

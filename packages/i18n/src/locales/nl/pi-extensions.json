@@ -1194,7 +1194,9 @@
     "page_comment": "Paginacommentaar",
     "toolbar": "Hulpmiddelen voor opmerkingen",
     "export_xfdf": "XFDF exporteren",
+    "export_xfdf_tip": "Download de opmerkingen als XFDF-bestand, om in andere PDF-hulpmiddelen te importeren.",
     "export_pdf": "PDF met opmerkingen",
+    "export_pdf_tip": "Download de PDF met alle opmerkingen erin.",
     "export_error": "De export kon niet worden gemaakt.",
     "file_suffix": "opmerkingen",
     "hint_pin": "Klik op een plek op de pagina en schrijf daarna de opmerking.",
@@ -1427,6 +1429,7 @@
     "carried_from": "behouden uit versie {version}",
     "restart_on": "↻ Start opnieuw na een nieuwe versie",
     "restart_off": "Behoudt zijn goedkeuring",
+    "unlock_line": "Ontgrendeling: {rule}",
     "approve_step": "Goedkeuren: {name}",
     "corrections": {
       "title": "Correcties op versie {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Bestand verwijderd door {name}, {date}.",
       "reason": "Reden: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Deze stap kan pas worden goedgekeurd als aan de ontgrendelvoorwaarde is voldaan.",
+      "restart_on": "Als er een nieuwe versie wordt toegevoegd, vervalt de goedkeuring van deze stap en moet die opnieuw worden gegeven.",
+      "restart_off": "Als er een nieuwe versie wordt toegevoegd, behoudt deze stap zijn goedkeuring.",
+      "state_available": "Aan de ontgrendelvoorwaarde is voldaan. De goedkeurder kan nu beslissen.",
+      "state_waiting": "Deze stap kan nog niet worden goedgekeurd. Hij opent zodra de hier genoemde stappen zijn goedgekeurd.",
+      "state_paused": "Er zijn correcties gevraagd. Voeg een nieuwe versie toe om de goedkeuring voort te zetten.",
+      "state_incomplete": "Deze stap is niet goedgekeurd op deze versie.",
+      "approve": "Keur deze versie goed in deze stap.",
+      "delegate": "Draag deze stap over aan iemand anders.",
+      "show_steps": "Toon de goedkeuringsstappen en beslissingen van deze versie.",
+      "open_version": "Open het bestand van deze versie om het te lezen en opmerkingen toe te voegen.",
+      "open_unavailable": "Het bestand van deze versie kan niet worden geopend.",
+      "withdraw": "Trek deze versie in. Ze blijft als ingetrokken in de geschiedenis staan.",
+      "delete_file": "Verwijder het bestand van deze versie definitief, samen met de opmerkingen erbij.",
+      "configure_workflow": "Wijzig de stappen, goedkeurders en ontgrendelvoorwaarden.",
+      "choose_approval": "Kies de goedkeuring die dit werkitem doorloopt.",
+      "request_corrections": "Stuur deze versie terug met een reden. De goedkeuring wordt gepauzeerd tot er een nieuwe versie is toegevoegd."
     }
   },
   "document_upload": {

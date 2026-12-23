@@ -1208,7 +1208,9 @@
     "page_comment": "Komentarz do strony",
     "toolbar": "Narzędzia uwag",
     "export_xfdf": "Eksport XFDF",
+    "export_xfdf_tip": "Pobierz uwagi jako plik XFDF, aby zaimportować go do innych narzędzi PDF.",
     "export_pdf": "PDF z uwagami",
+    "export_pdf_tip": "Pobierz plik PDF ze wszystkimi uwagami osadzonymi w nim.",
     "export_error": "Nie udało się przygotować eksportu.",
     "file_suffix": "uwagi",
     "hint_pin": "Kliknij miejsce na stronie i wpisz uwagę.",
@@ -1441,6 +1443,7 @@
     "carried_from": "zachowano z wersji {version}",
     "restart_on": "↻ Restart po nowej wersji",
     "restart_off": "Zachowuje akceptację",
+    "unlock_line": "Odblokowanie: {rule}",
     "approve_step": "Zatwierdź: {name}",
     "corrections": {
       "title": "Poprawki do wersji {number}",
@@ -1634,6 +1637,25 @@
     "file_removed": {
       "note": "Plik usunięty przez {name}, {date}.",
       "reason": "Uzasadnienie: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Ten krok można zatwierdzić dopiero po spełnieniu warunku odblokowania.",
+      "restart_on": "Po dodaniu nowej wersji akceptacja tego kroku jest czyszczona i trzeba ją wydać ponownie.",
+      "restart_off": "Po dodaniu nowej wersji ten krok zachowuje swoją akceptację.",
+      "state_available": "Warunek odblokowania jest spełniony. Osoba zatwierdzająca może już zdecydować.",
+      "state_waiting": "Tego kroku nie można jeszcze zatwierdzić. Otworzy się po zatwierdzeniu wymienionych tu kroków.",
+      "state_paused": "Zgłoszono poprawki. Dodaj nową wersję, aby kontynuować akceptację.",
+      "state_incomplete": "Ten krok nie został zatwierdzony w tej wersji.",
+      "approve": "Zatwierdź tę wersję w tym kroku.",
+      "delegate": "Przekaż ten krok komuś innemu.",
+      "show_steps": "Pokaż kroki akceptacji i decyzje dla tej wersji.",
+      "open_version": "Otwórz plik tej wersji, aby go przeczytać i dodać uwagi.",
+      "open_unavailable": "Nie można otworzyć pliku tej wersji.",
+      "withdraw": "Wycofaj tę wersję. Pozostanie w historii jako wycofana.",
+      "delete_file": "Usuń plik tej wersji bezpowrotnie wraz z uwagami do niego.",
+      "configure_workflow": "Zmień kroki, osoby zatwierdzające i warunki odblokowania.",
+      "choose_approval": "Wybierz akceptację, przez którą przechodzi ten element pracy.",
+      "request_corrections": "Odeślij tę wersję z uzasadnieniem. Akceptacja zostanie wstrzymana do czasu dodania nowej wersji."
     }
   },
   "document_upload": {

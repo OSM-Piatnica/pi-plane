@@ -1194,7 +1194,9 @@
     "page_comment": "页面评论",
     "toolbar": "注释工具",
     "export_xfdf": "导出 XFDF",
+    "export_xfdf_tip": "将注释下载为 XFDF 文件，以便导入其他 PDF 工具。",
     "export_pdf": "带注释的 PDF",
+    "export_pdf_tip": "下载嵌入了所有注释的 PDF。",
     "export_error": "无法完成导出。",
     "file_suffix": "注释",
     "hint_pin": "点击页面上的位置，然后填写注释。",
@@ -1427,6 +1429,7 @@
     "carried_from": "沿用自版本 {version}",
     "restart_on": "↻ 新版本后重新开始",
     "restart_off": "保留其审批",
+    "unlock_line": "解锁：{rule}",
     "approve_step": "批准：{name}",
     "corrections": {
       "title": "对版本 {number} 的修改",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "{name} 于 {date} 删除了文件。",
       "reason": "原因：{reason}"
+    },
+    "tooltips": {
+      "unlock": "只有满足解锁条件后，才能批准此步骤。",
+      "restart_on": "如果添加了新版本，此步骤的审批将被清除，需要重新批准。",
+      "restart_off": "如果添加了新版本，此步骤会保留其审批。",
+      "state_available": "已满足解锁条件，审批人现在可以做出决定。",
+      "state_waiting": "此步骤暂时无法批准。此处列出的步骤获得批准后，它才会开放。",
+      "state_paused": "已请求修改。请添加新版本以继续审批。",
+      "state_incomplete": "此步骤未在该版本上获得批准。",
+      "approve": "在此步骤中批准该版本。",
+      "delegate": "将此步骤转交给其他人。",
+      "show_steps": "显示该版本的审批步骤和决定。",
+      "open_version": "打开该版本的文件，阅读并添加注释。",
+      "open_unavailable": "无法打开该版本的文件。",
+      "withdraw": "撤回该版本。它会作为已撤回保留在历史记录中。",
+      "delete_file": "永久删除该版本的文件及其注释。",
+      "configure_workflow": "更改步骤、审批人和解锁条件。",
+      "choose_approval": "选择此工作项所经过的审批。",
+      "request_corrections": "附上原因退回该版本。在添加新版本之前，审批会暂停。"
     }
   },
   "document_upload": {

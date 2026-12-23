@@ -1194,7 +1194,9 @@
     "page_comment": "Sayfa yorumu",
     "toolbar": "Not araçları",
     "export_xfdf": "XFDF olarak dışa aktar",
+    "export_xfdf_tip": "Notları, diğer PDF araçlarına aktarmak üzere XFDF dosyası olarak indirin.",
     "export_pdf": "Notlu PDF",
+    "export_pdf_tip": "Tüm notların gömülü olduğu PDF'yi indirin.",
     "export_error": "Dışa aktarma yapılamadı.",
     "file_suffix": "notlar",
     "hint_pin": "Sayfada bir yere tıklayın, ardından notu yazın.",
@@ -1427,6 +1429,7 @@
     "carried_from": "{version}. sürümden korundu",
     "restart_on": "↻ Yeni sürümden sonra yeniden başlar",
     "restart_off": "Onayını korur",
+    "unlock_line": "Kilit açma: {rule}",
     "approve_step": "Onayla: {name}",
     "corrections": {
       "title": "{number}. sürüm için düzeltmeler",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Dosyayı silen: {name}, {date}.",
       "reason": "Gerekçe: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Bu adım, ancak kilit açma koşulu karşılandığında onaylanabilir.",
+      "restart_on": "Yeni bir sürüm eklenirse bu adımın onayı kaldırılır ve yeniden verilmesi gerekir.",
+      "restart_off": "Yeni bir sürüm eklenirse bu adım onayını korur.",
+      "state_available": "Kilit açma koşulu karşılandı. Onaylayan şimdi karar verebilir.",
+      "state_waiting": "Bu adım henüz onaylanamaz. Burada listelenen adımlar onaylandığında açılır.",
+      "state_paused": "Düzeltme istendi. Onaya devam etmek için yeni bir sürüm ekleyin.",
+      "state_incomplete": "Bu adım, bu sürümde onaylanmadı.",
+      "approve": "Bu sürümü bu adımda onayla.",
+      "delegate": "Bu adımı başka birine devret.",
+      "show_steps": "Bu sürümün onay adımlarını ve kararlarını göster.",
+      "open_version": "Bu sürümün dosyasını okumak ve not eklemek için aç.",
+      "open_unavailable": "Bu sürümün dosyası açılamıyor.",
+      "withdraw": "Bu sürümü geri çek. Geçmişte geri çekilmiş olarak kalır.",
+      "delete_file": "Bu sürümün dosyasını notlarıyla birlikte kalıcı olarak sil.",
+      "configure_workflow": "Adımları, onaylayanları ve kilit açma koşullarını değiştir.",
+      "choose_approval": "Bu iş öğesinin geçeceği onayı seç.",
+      "request_corrections": "Bu sürümü gerekçeyle geri gönder. Yeni bir sürüm eklenene kadar onay duraklar."
     }
   },
   "document_upload": {

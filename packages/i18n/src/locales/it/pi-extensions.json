@@ -1194,7 +1194,9 @@
     "page_comment": "Commento alla pagina",
     "toolbar": "Strumenti per le osservazioni",
     "export_xfdf": "Esporta XFDF",
+    "export_xfdf_tip": "Scarica le osservazioni come file XFDF, da importare in altri strumenti PDF.",
     "export_pdf": "PDF con osservazioni",
+    "export_pdf_tip": "Scarica il PDF con tutte le osservazioni incorporate.",
     "export_error": "Impossibile eseguire l’esportazione.",
     "file_suffix": "osservazioni",
     "hint_pin": "Faccia clic su un punto della pagina, quindi scriva l’osservazione.",
@@ -1427,6 +1429,7 @@
     "carried_from": "mantenuta dalla versione {version}",
     "restart_on": "↻ Riparte dopo una nuova versione",
     "restart_off": "Mantiene la sua approvazione",
+    "unlock_line": "Sblocco: {rule}",
     "approve_step": "Approva: {name}",
     "corrections": {
       "title": "Correzioni alla versione {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "File eliminato da {name}, {date}.",
       "reason": "Motivo: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Questo passaggio può essere approvato solo quando la sua condizione di sblocco è soddisfatta.",
+      "restart_on": "Se viene aggiunta una nuova versione, l’approvazione di questo passaggio viene azzerata e va data di nuovo.",
+      "restart_off": "Se viene aggiunta una nuova versione, questo passaggio mantiene la sua approvazione.",
+      "state_available": "La condizione di sblocco è soddisfatta. L’approvatore può decidere ora.",
+      "state_waiting": "Questo passaggio non può ancora essere approvato. Si apre quando i passaggi indicati qui sono approvati.",
+      "state_paused": "Sono state richieste correzioni. Aggiunga una nuova versione per proseguire l’approvazione.",
+      "state_incomplete": "Questo passaggio non è stato approvato su questa versione.",
+      "approve": "Approva questa versione in questo passaggio.",
+      "delegate": "Passa questo passaggio a un’altra persona.",
+      "show_steps": "Mostra i passaggi di approvazione e le decisioni di questa versione.",
+      "open_version": "Apre il file di questa versione per leggerlo e aggiungere osservazioni.",
+      "open_unavailable": "Il file di questa versione non può essere aperto.",
+      "withdraw": "Ritira questa versione. Resta nella cronologia come ritirata.",
+      "delete_file": "Elimina definitivamente il file di questa versione, insieme alle sue osservazioni.",
+      "configure_workflow": "Modifica i passaggi, gli approvatori e le condizioni di sblocco.",
+      "choose_approval": "Scegli l’approvazione che questo elemento di lavoro attraversa.",
+      "request_corrections": "Rimanda indietro questa versione con un motivo. L’approvazione si sospende finché non viene aggiunta una nuova versione."
     }
   },
   "document_upload": {

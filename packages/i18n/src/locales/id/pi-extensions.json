@@ -1194,7 +1194,9 @@
     "page_comment": "Komentar halaman",
     "toolbar": "Alat catatan",
     "export_xfdf": "Ekspor XFDF",
+    "export_xfdf_tip": "Ekspor file XFDF dari catatan ini untuk diimpor ke alat PDF lain.",
     "export_pdf": "PDF dengan catatan",
+    "export_pdf_tip": "Unduh PDF dengan semua catatan yang tertanam di dalamnya.",
     "export_error": "Ekspor tidak dapat dibuat.",
     "file_suffix": "catatan",
     "hint_pin": "Klik suatu tempat di halaman, lalu tulis catatan.",
@@ -1427,6 +1429,7 @@
     "carried_from": "dipertahankan dari versi {version}",
     "restart_on": "↻ Dimulai ulang setelah versi baru",
     "restart_off": "Mempertahankan persetujuannya",
+    "unlock_line": "Syarat buka: {rule}",
     "approve_step": "Setujui: {name}",
     "corrections": {
       "title": "Perbaikan untuk versi {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "File dihapus oleh {name}, {date}.",
       "reason": "Alasan: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Langkah ini baru dapat disetujui setelah syarat bukanya terpenuhi.",
+      "restart_on": "Jika versi baru ditambahkan, persetujuan langkah ini dihapus dan harus diberikan lagi.",
+      "restart_off": "Jika versi baru ditambahkan, langkah ini tetap mempertahankan persetujuannya.",
+      "state_available": "Syarat buka terpenuhi. Penyetuju dapat memutuskan sekarang.",
+      "state_waiting": "Langkah ini belum dapat disetujui. Langkah ini terbuka setelah langkah yang tercantum di sini disetujui.",
+      "state_paused": "Perbaikan diminta. Tambahkan versi baru untuk melanjutkan persetujuan.",
+      "state_incomplete": "Langkah ini tidak disetujui pada versi ini.",
+      "approve": "Setujui versi ini pada langkah ini.",
+      "delegate": "Serahkan langkah ini kepada orang lain.",
+      "show_steps": "Tampilkan langkah persetujuan dan keputusan untuk versi ini.",
+      "open_version": "Buka file versi ini untuk membacanya dan menambahkan catatan.",
+      "open_unavailable": "File versi ini tidak dapat dibuka.",
+      "withdraw": "Tarik versi ini. Versi tetap ada di riwayat sebagai versi yang ditarik.",
+      "delete_file": "Hapus file versi ini secara permanen, beserta catatannya.",
+      "configure_workflow": "Ubah langkah, penyetuju, dan syarat buka.",
+      "choose_approval": "Pilih persetujuan yang dilalui item kerja ini.",
+      "request_corrections": "Kembalikan versi ini beserta alasannya. Persetujuan dijeda sampai versi baru ditambahkan."
     }
   },
   "document_upload": {

@@ -19,6 +19,8 @@ import {
 } from "@makeplane/propel/components/dialog";
 import { TextArea, TextAreaGroup } from "@makeplane/propel/components/text-area";
 import { useTranslation } from "@plane/i18n";
+// local imports
+import { Tip } from "./tip";
 
 /** Mirrors `MAX_REASON_LENGTH` of `plane/utils/approval/removal.py`. */
 export const MAX_REMOVAL_REASON_LENGTH = 1000;
@@ -66,14 +68,16 @@ export function DeleteVersionControl(props: TProps) {
 
   return (
     <>
-      <Button
-        variant="tertiary"
-        size="sm"
-        stretch="auto"
-        label={t("approval.delete.action")}
-        onClick={() => setIsOpen(true)}
-        data-testid="acceptance-delete-file"
-      />
+      <Tip label={t("approval.tooltips.delete_file")}>
+        <Button
+          variant="tertiary"
+          size="sm"
+          stretch="auto"
+          label={t("approval.delete.action")}
+          onClick={() => setIsOpen(true)}
+          data-testid="acceptance-delete-file"
+        />
+      </Tip>
       {isOpen && (
         <Dialog
           open

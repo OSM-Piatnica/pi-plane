@@ -1194,7 +1194,9 @@
     "page_comment": "ページへのコメント",
     "toolbar": "注釈ツール",
     "export_xfdf": "XFDF をエクスポート",
+    "export_xfdf_tip": "注釈を XFDF ファイルとしてダウンロードします。他の PDF ツールに取り込めます。",
     "export_pdf": "注釈付き PDF",
+    "export_pdf_tip": "すべての注釈を埋め込んだ PDF をダウンロードします。",
     "export_error": "エクスポートできませんでした。",
     "file_suffix": "注釈",
     "hint_pin": "ページ上の位置をクリックして、注釈を入力してください。",
@@ -1427,6 +1429,7 @@
     "carried_from": "バージョン{version}から引き継ぎ",
     "restart_on": "↻ 新しいバージョンの後に再開",
     "restart_off": "承認を維持",
+    "unlock_line": "解除条件: {rule}",
     "approve_step": "承認: {name}",
     "corrections": {
       "title": "バージョン{number}への修正",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "{name} がファイルを削除しました（{date}）。",
       "reason": "理由：{reason}"
+    },
+    "tooltips": {
+      "unlock": "このステップは、解除条件を満たして初めて承認できます。",
+      "restart_on": "新しいバージョンが追加されると、このステップの承認は取り消され、もう一度承認が必要になります。",
+      "restart_off": "新しいバージョンが追加されても、このステップの承認は維持されます。",
+      "state_available": "解除条件を満たしています。承認者は今すぐ判断できます。",
+      "state_waiting": "このステップはまだ承認できません。ここに表示されたステップが承認されると開きます。",
+      "state_paused": "修正が依頼されました。承認を続けるには、新しいバージョンを追加してください。",
+      "state_incomplete": "このステップは、このバージョンでは承認されませんでした。",
+      "approve": "このステップで、このバージョンを承認します。",
+      "delegate": "このステップを別の人に引き継ぎます。",
+      "show_steps": "このバージョンの承認ステップと判断を表示します。",
+      "open_version": "このバージョンのファイルを開き、内容を読んで注釈を追加します。",
+      "open_unavailable": "このバージョンのファイルは開けません。",
+      "withdraw": "このバージョンを取り下げます。取り下げ済みとして履歴に残ります。",
+      "delete_file": "このバージョンのファイルを、注釈とともに完全に削除します。",
+      "configure_workflow": "ステップ、承認者、解除条件を変更します。",
+      "choose_approval": "この作業項目が通す承認を選択します。",
+      "request_corrections": "理由を添えてこのバージョンを差し戻します。新しいバージョンが追加されるまで承認は一時停止します。"
     }
   },
   "document_upload": {
