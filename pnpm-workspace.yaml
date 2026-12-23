@@ -68,11 +68,14 @@ overrides:
   express: "catalog:"
   "mdast-util-to-hast": 13.2.1
   # css-what < 8.1.0: three advisories (selector injection, parser and serializer stack overflow).
-  # Only node-html-parser (react-pdf-html, the PDF export) reaches it, through css-select 5.
-  # css-select 5 is CommonJS and loads the ESM-only css-what 8 with require(esm), which Node
-  # >= 22.12 supports (engines: >=22.22). Do NOT also bump css-select to 7: react-pdf-html then
-  # throws "Cannot read properties of null (reading 'length')" while rendering.
+  # Only node-html-parser (react-pdf-html, the PDF export) reaches it, through css-select.
   css-what: 8.1.0
+  # react-pdf-html asks for node-html-parser ^6, whose css-select 5 reaches domutils 3.x, which has no
+  # fix for the six domutils advisories (first patched: 4.1.0, ESM-only). node-html-parser 9 brings
+  # css-select 7 and domutils 4. Bump node-html-parser alone: css-select 7 with node-html-parser 6
+  # makes react-pdf-html throw "Cannot read properties of null (reading 'length')" while rendering.
+  # apps/web/tests/unit/editor-pdf-html.test.tsx renders a page and fails on that combination.
+  "node-html-parser@6": 9.0.22
   # EXACT pin, bump the number. CVE-2026-133245 (surrogate crash) has no 7.x fix; 8.x is
   # ESM-only, so jsdom loads it through require(esm), like css-what above.
   parse5: 8.1.1
