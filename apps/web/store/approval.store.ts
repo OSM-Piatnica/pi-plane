@@ -46,6 +46,8 @@ export interface IApprovalStore {
   versionDetails: Record<string, TApprovalVersionDetail | undefined>;
   /** The history of an acceptance, newest first. */
   eventsByIssue: Record<string, TApprovalEvent[] | undefined>;
+  /** Counts the times an acceptance was replaced or read again, so what is derived from it elsewhere can be read again. */
+  revision: number;
   getApproval: (issueId: string) => TApproval | undefined;
   getVersions: (issueId: string) => TApprovalVersionSummary[] | undefined;
   getVersionDetail: (issueId: string, number: number) => TApprovalVersionDetail | undefined;
@@ -128,6 +130,7 @@ export class ApprovalStore implements IApprovalStore {
   versionsByIssue: Record<string, TApprovalVersionSummary[] | undefined> = {};
   versionDetails: Record<string, TApprovalVersionDetail | undefined> = {};
   eventsByIssue: Record<string, TApprovalEvent[] | undefined> = {};
+  revision = 0;
 
   service: TApprovalApi;
 
@@ -138,6 +141,7 @@ export class ApprovalStore implements IApprovalStore {
       versionsByIssue: observable,
       versionDetails: observable,
       eventsByIssue: observable,
+      revision: observable,
       fetchApproval: action,
       fetchVersions: action,
       fetchVersionDetail: action,
@@ -168,6 +172,7 @@ export class ApprovalStore implements IApprovalStore {
 
   private setApproval(issueId: string, approval: TApproval) {
     this.approvalByIssue[issueId] = approval;
+    this.revision += 1;
     this.invalidate(issueId);
   }
 
@@ -176,6 +181,8 @@ export class ApprovalStore implements IApprovalStore {
     runInAction(() => {
       const before = this.approvalByIssue[issueId];
       this.approvalByIssue[issueId] = approval;
+      // read anew: an edit of the work item (its owners) may have been what asked for it
+      if (before) this.revision += 1;
       // a version was added or decided elsewhere: what was fetched about it is out of date
       if (before && (before.current_version !== approval.current_version || before.status !== approval.status)) {
         this.invalidate(issueId);

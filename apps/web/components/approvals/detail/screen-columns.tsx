@@ -17,6 +17,7 @@ import {
   AcceptanceVersionsSection,
   ApprovalBanner,
 } from "@/components/acceptance/acceptance-panel-parts";
+import { CorrectionAnswersSection } from "@/components/acceptance/correction-answers-section";
 import { DocumentVersionPane } from "@/components/document-annotations";
 import type { useApprovalScreen } from "./use-approval-screen";
 
@@ -106,6 +107,14 @@ export function StepsColumn(props: TSideProps) {
               onUploaded={actions.addVersion}
               onChooseApproval={() => dialogs.setIsChoosing(true)}
               onRequestCorrections={screen.startRequestingCorrections}
+            />
+            <CorrectionAnswersSection
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              shownNumber={versions.shownNumber}
+              revision={versions.revision}
+              canAnswer={approval.can_configure && !versions.isViewingOlder}
             />
             <AcceptanceStepsSection
               rows={screen.stepRows}

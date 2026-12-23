@@ -11,8 +11,8 @@ import { useTranslation } from "@plane/i18n";
 import { APPROVAL_LIST_SECTIONS } from "@plane/utils";
 import { SidebarNavItem } from "@/components/sidebar/sidebar-navigation";
 import { getApprovalsPath, parseApprovalSection } from "@/helpers/approvals";
-import { useApprovalList } from "@/hooks/store/use-approval-list";
 import { useAppTheme } from "@/hooks/store/use-app-theme";
+import { useSectionCounts } from "./use-section-counts";
 
 /** The sections of the Approvals app in its sidebar: waiting for my approval, owned by me, all */
 export const ApprovalsSidebarNavigation = observer(function ApprovalsSidebarNavigation() {
@@ -21,10 +21,10 @@ export const ApprovalsSidebarNavigation = observer(function ApprovalsSidebarNavi
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { toggleSidebar } = useAppTheme();
-  const { sectionCounts } = useApprovalList();
   const slug = workspaceSlug?.toString() ?? "";
   const isList = pathname.replace(/\/$/, "") === `/${slug}/approvals`;
   const current = parseApprovalSection(searchParams.get("section"));
+  const sectionCounts = useSectionCounts(slug, pathname, isList);
 
   return (
     <nav className="flex flex-col gap-0.5" aria-label={t("app_rail.apps.approvals")}>

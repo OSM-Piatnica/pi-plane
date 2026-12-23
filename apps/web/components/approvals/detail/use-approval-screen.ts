@@ -6,7 +6,6 @@
 
 import { useState } from "react";
 import useSWR from "swr";
-import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import {
   buildVersionRows,
   draftFromSteps,
@@ -20,6 +19,7 @@ import { openRemarkCount } from "@/components/document-annotations";
 import { useAcceptance } from "@/components/acceptance/use-acceptance";
 import { useAcceptanceActions } from "@/components/acceptance/use-acceptance-actions";
 import { useAcceptanceVersions, useVersionSource } from "@/components/acceptance/use-acceptance-versions";
+import { useCanUploadVersion } from "@/components/acceptance/use-can-upload-version";
 import { useDocumentAnnotation } from "@/hooks/store/use-document-annotation";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -67,7 +67,7 @@ const useAcceptanceWorkItem = (workspaceSlug: string, projectId: string, issueId
  */
 export const useApprovalScreen = (workspaceSlug: string, projectId: string, issueId: string) => {
   const annotations = useDocumentAnnotation();
-  const { allowPermissions } = useUserPermissions();
+  const canUpload = useCanUploadVersion(workspaceSlug, projectId);
   const workItem = useAcceptanceWorkItem(workspaceSlug, projectId, issueId);
   const { approval, isLoading, error, refresh } = useAcceptance(workspaceSlug, projectId, issueId, true);
   const [isEditing, setIsEditing] = useState(false);
@@ -88,12 +88,6 @@ export const useApprovalScreen = (workspaceSlug: string, projectId: string, issu
   });
   const sourceOf = useVersionSource(workspaceSlug, projectId, versions.documentDetail);
 
-  const canUpload = allowPermissions(
-    [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
-    EUserPermissionsLevel.PROJECT,
-    workspaceSlug,
-    projectId
-  );
   const myAvailable = approval ? getMyAvailableSteps(approval) : [];
   const controls = approval
     ? getAcceptanceControls({ approval, disabled: false, canUpload, availableStepCount: myAvailable.length })
