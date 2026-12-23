@@ -131,16 +131,16 @@ overrides:
   terser: 5.51.3
   "body-parser": 1.20.9
   "js-yaml@4": 4.3.2
-  "sanitize-html": 2.18.1
+  "sanitize-html": 2.18.2
   compression: 1.8.2
   "proxy-addr": 2.0.8
   "source-map-js": 1.2.2
   "@babel/core": 7.29.7
   browserslist: 4.29.3
   "baseline-browser-mapping": 2.11.28
-  # No 6.x fix for the postcss-selector-parser advisory (fixed in 7.1.6). @tailwindcss/typography
+  # No 6.x fix for the postcss-selector-parser advisory (fixed in 7.1.8). @tailwindcss/typography
   # (space app) pins 6.0.10 but only uses parser()/selector(); 7.x is compatible with that use.
-  postcss-selector-parser: 7.1.6
+  postcss-selector-parser: 7.1.8
   tinypool: 2.2.0
   "webpack-dev-middleware@6": 7.4.6
   "webpack-dev-middleware@7": 7.4.6
@@ -198,7 +198,6 @@ minimumReleaseAgeExclude:
   - "@storybook/icons@2.2.0"
   - "chromatic@18.12.2"
   - "rolldown@1.2.14"
-  - "sanitize-html@2.18.1"
 
 peerDependencyRules:
   allowedVersions:
