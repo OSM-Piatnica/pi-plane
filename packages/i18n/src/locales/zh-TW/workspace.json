@@ -293,8 +293,8 @@
   "workspace_pages": {
     "empty_state": {
       "general": {
-        "title": "寫一個筆記、文檔或完整的知識庫。讓 Galileo，Pi-Plane 的 AI 助手，幫助您開始",
-        "description": "頁面是 Pi-Plane 中的思想沉澱空間。記下會議筆記，輕鬆格式化，嵌入工作項目，使用組件庫佈局，並將它們全部保存在您的專案上下文中。要快速完成任何文檔，使用快捷方式或點擊按鈕來調用 Galileo，Pi-Plane 的 AI。",
+        "title": "寫一個筆記、文件或完整的知識庫。讓 Galileo，Pi-Plane 的 AI 助手，幫助您開始",
+        "description": "頁面是 Pi-Plane 中的思想沉澱空間。記下會議筆記，輕鬆格式化，嵌入工作項目，使用組件庫佈局，並將它們全部保存在您的專案上下文中。要快速完成任何文件，使用快捷方式或點擊按鈕來調用 Galileo，Pi-Plane 的 AI。",
         "primary_button": {
           "text": "建立您的第一個頁面"
         }
