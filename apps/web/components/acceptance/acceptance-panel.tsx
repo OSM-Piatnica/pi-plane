@@ -8,7 +8,6 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { Tab, Tabs, TabsList, TabsPanel } from "@makeplane/propel/components/tabs";
-import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import {
   buildVersionRows,
@@ -27,7 +26,6 @@ import { openRemarkCount } from "@/components/document-annotations";
 import { getApprovalErrorMessage } from "@/helpers/approval-error";
 // hooks
 import { useDocumentAnnotation } from "@/hooks/store/use-document-annotation";
-import { useUserPermissions } from "@/hooks/store/user";
 // local imports
 import { AcceptanceHistory } from "./acceptance-history";
 import {
@@ -40,6 +38,7 @@ import {
 } from "./acceptance-panel-parts";
 import { AcceptanceDialogs } from "./acceptance-dialogs";
 import { CorrectionAnswersSection } from "./correction-answers-section";
+import { useCanUploadVersion } from "./use-can-upload-version";
 import { useAcceptance, useIsApprovalWorkItem } from "./use-acceptance";
 import { useAcceptanceActions } from "./use-acceptance-actions";
 import { useAcceptanceVersions, useVersionSource } from "./use-acceptance-versions";
@@ -68,7 +67,7 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
   const { workspaceSlug, projectId, issueId, disabled = false } = props;
   const { t } = useTranslation();
   const annotations = useDocumentAnnotation();
-  const { allowPermissions } = useUserPermissions();
+  const canUpload = useCanUploadVersion(workspaceSlug, projectId);
   const { approval, isLoading, error: loadError, refresh } = useAcceptance(workspaceSlug, projectId, issueId, true);
   // states
   const [openNumber, setOpenNumber] = useState<number | undefined>(undefined);
@@ -118,7 +117,6 @@ const AcceptancePanelContent = observer(function AcceptancePanelContent(props: T
   }
 
   // derived values
-  const canUpload = allowPermissions([EUserPermissions.ADMIN, EUserPermissions.MEMBER], EUserPermissionsLevel.PROJECT);
   const isPaused = approval.status === "corrections_requested";
   const approvedCount = getApprovedStepCount(approval);
   const myAvailable = getMyAvailableSteps(approval);

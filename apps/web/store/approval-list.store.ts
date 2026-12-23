@@ -53,6 +53,8 @@ export interface IApprovalListStore {
   setFilters: (filters: Partial<TApprovalListFilters>) => void;
   clearFilters: () => void;
   fetchList: (workspaceSlug: string) => Promise<void>;
+  /** The numbers next to the sections alone, for a page that does not load the list */
+  fetchSectionCounts: (workspaceSlug: string) => Promise<void>;
   loadMore: (workspaceSlug: string) => Promise<void>;
   /** Every acceptance that matches, page by page, up to `APPROVAL_CSV_LIMIT`; nothing is kept */
   fetchAllForExport: (workspaceSlug: string) => Promise<TApprovalListItem[]>;
@@ -97,6 +99,7 @@ export class ApprovalListStore implements IApprovalListStore {
       setFilters: action,
       clearFilters: action,
       fetchList: action,
+      fetchSectionCounts: action,
       loadMore: action,
     });
     this.api = api;
@@ -158,6 +161,15 @@ export class ApprovalListStore implements IApprovalListStore {
         if (generation === this.generation) this.isLoading = false;
       });
     }
+  };
+
+  fetchSectionCounts = async (workspaceSlug: string): Promise<void> => {
+    // the counts ignore the filters, and the smallest page is enough; a failure keeps the numbers there are
+    const query = buildApprovalListQuery("all", EMPTY_APPROVAL_FILTERS, { limit: 1, offset: 0 });
+    const response = await this.api.listWorkspace(workspaceSlug, query);
+    runInAction(() => {
+      this.sectionCounts = response.section_counts;
+    });
   };
 
   loadMore = async (workspaceSlug: string): Promise<void> => {

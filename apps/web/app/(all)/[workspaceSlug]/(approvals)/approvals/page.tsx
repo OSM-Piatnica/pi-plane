@@ -15,10 +15,9 @@ import { useTranslation } from "@plane/i18n";
 import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
 import { ApprovalsHome } from "@/components/approvals/approvals-home";
 import { ApprovalsPageHeader } from "@/components/approvals/page-header";
+import { useAcceptanceProjects } from "@/components/approvals/use-acceptance-projects";
 import { useApprovalsHome } from "@/components/approvals/use-approvals-home";
 import { getApprovalDetailPath, getApprovalsPath } from "@/helpers/approvals";
-import { useProject } from "@/hooks/store/use-project";
-import { useUser } from "@/hooks/store/user/user-user";
 
 /** The Approvals app: cards, board and list of the acceptances the person approves or owns (`docs/approvals-app.md`) */
 function ApprovalsPage() {
@@ -27,12 +26,7 @@ function ApprovalsPage() {
   const router = useRouter();
   const slug = workspaceSlug?.toString() ?? "";
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const { getProjectById } = useProject();
-  const { projectsWithCreatePermissions } = useUser();
-  // An acceptance is a work item of the approval type, so only projects that use work item types can have one
-  const acceptanceProjectIds = Object.keys(projectsWithCreatePermissions ?? {}).filter(
-    (projectId) => getProjectById(projectId)?.is_issue_type_enabled
-  );
+  const { projectIds: acceptanceProjectIds, isLoading: areProjectsLoading } = useAcceptanceProjects(slug);
   const handleNewAcceptance = () => {
     if (acceptanceProjectIds.length > 0) {
       setIsCreateOpen(true);
@@ -71,6 +65,7 @@ function ApprovalsPage() {
               size="md"
               stretch="auto"
               label={t("approvals_app.new")}
+              loading={areProjectsLoading}
               onClick={handleNewAcceptance}
             />
           </>
