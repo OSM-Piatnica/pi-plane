@@ -113,6 +113,7 @@ from plane.utils.relation_type_toggles import relation_type_disabled_error
 from plane.utils.issue_relation_types import ALL_RELATION_NAMES, FORWARD_RELATIONS, SYMMETRIC_RELATIONS, is_mirrored
 from plane.bgtasks.webhook_task import model_activity
 from plane.app.permissions import ROLE
+from plane.utils.external_id import external_pair_conflict
 from plane.utils.openapi import (
     work_item_docs,
     work_item_relation_docs,
@@ -861,20 +862,14 @@ class IssueDetailAPIEndpoint(BaseAPIView):
             partial=True,
         )
         if serializer.is_valid():
-            if (
-                request.data.get("external_id")
-                and (issue.external_id != str(request.data.get("external_id")))
-                and Issue.objects.filter(
-                    project_id=project_id,
-                    workspace__slug=slug,
-                    external_source=request.data.get("external_source", issue.external_source),
-                    external_id=request.data.get("external_id"),
-                ).exists()
-            ):
+            conflict = external_pair_conflict(
+                Issue.objects.filter(project_id=project_id, workspace__slug=slug), issue, serializer.validated_data
+            )
+            if conflict:
                 return Response(
                     {
                         "error": "Issue with the same external id and external source already exists",
-                        "id": str(issue.id),
+                        "id": str(conflict.id),
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
@@ -1157,22 +1152,14 @@ class LabelDetailAPIEndpoint(LabelListCreateAPIEndpoint):
         label = self.get_queryset().get(pk=pk)
         serializer = LabelCreateUpdateSerializer(label, data=request.data, partial=True)
         if serializer.is_valid():
-            if (
-                request.data.get("external_id")
-                and request.data.get("external_source")
-                and Label.objects.filter(
-                    project_id=project_id,
-                    workspace__slug=slug,
-                    external_source=request.data.get("external_source"),
-                    external_id=request.data.get("external_id"),
-                )
-                .exclude(id=pk)
-                .exists()
-            ):
+            conflict = external_pair_conflict(
+                Label.objects.filter(project_id=project_id, workspace__slug=slug), label, serializer.validated_data
+            )
+            if conflict:
                 return Response(
                     {
                         "error": "Label with the same external id and external source already exists",
-                        "id": str(label.id),
+                        "id": str(conflict.id),
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
@@ -1597,13 +1584,14 @@ class IssueCommentListCreateAPIEndpoint(BaseAPIView):
         if guest_cannot_view_issue(request.user.id, issue, slug):
             raise Issue.DoesNotExist()
 
-        # Validation check if the issue already exists
+        # Validation check if the comment already exists on this work item
         if (
             request.data.get("external_id")
             and request.data.get("external_source")
             and IssueComment.objects.filter(
                 project_id=project_id,
                 workspace__slug=slug,
+                issue_id=issue_id,
                 external_source=request.data.get("external_source"),
                 external_id=request.data.get("external_id"),
             ).exists()
@@ -1611,6 +1599,7 @@ class IssueCommentListCreateAPIEndpoint(BaseAPIView):
             issue_comment = IssueComment.objects.filter(
                 workspace__slug=slug,
                 project_id=project_id,
+                issue_id=issue_id,
                 external_id=request.data.get("external_id"),
                 external_source=request.data.get("external_source"),
             ).first()
@@ -1769,24 +1758,33 @@ class IssueCommentDetailAPIEndpoint(BaseAPIView):
             )
         current_instance = json.dumps(IssueCommentSerializer(issue_comment).data, cls=DjangoJSONEncoder)
 
-        # Validation check if the issue already exists
-        if (
-            request.data.get("external_id")
-            and (issue_comment.external_id != str(request.data.get("external_id")))
-            and IssueComment.objects.filter(
-                project_id=project_id,
-                workspace__slug=slug,
-                external_source=request.data.get("external_source", issue_comment.external_source),
-                external_id=request.data.get("external_id"),
-            ).exists()
-        ):
-            return Response(
-                {
-                    "error": "Work item comment with the same external id and external source already exists",
-                    "id": str(issue_comment.id),
-                },
-                status=status.HTTP_409_CONFLICT,
+        # Validation check if another comment on this work item already has the
+        # resulting external source/id pair (either field may change on its own).
+        # Like create, only a complete pair is checked.
+        if "external_id" in request.data or "external_source" in request.data:
+            external_id = request.data.get("external_id", issue_comment.external_id)
+            external_source = request.data.get("external_source", issue_comment.external_source)
+            existing_comment = (
+                IssueComment.objects.filter(
+                    project_id=project_id,
+                    workspace__slug=slug,
+                    issue_id=issue_id,
+                    external_source=external_source,
+                    external_id=external_id,
+                )
+                .exclude(pk=issue_comment.pk)
+                .first()
+                if external_id and external_source
+                else None
             )
+            if existing_comment:
+                return Response(
+                    {
+                        "error": "Work item comment with the same external id and external source already exists",
+                        "id": str(existing_comment.id),
+                    },
+                    status=status.HTTP_409_CONFLICT,
+                )
 
         serializer = IssueCommentCreateSerializer(issue_comment, data=request.data, partial=True)
         if serializer.is_valid():
