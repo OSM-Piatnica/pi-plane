@@ -41,7 +41,7 @@
     "rehype-remark": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-stringify": "^11.0.0",
-    "sanitize-html": "2.18.1",
+    "sanitize-html": "2.18.2",
     "tailwind-merge": "3.4.0",
     "unified": "^11.0.5",
     "uuid": "catalog:"
@@ -54,7 +54,7 @@
     "@types/mdast": "^4.0.4",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@types/sanitize-html": "2.16.0",
+    "@types/sanitize-html": "2.16.2",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "^4.1.12"
