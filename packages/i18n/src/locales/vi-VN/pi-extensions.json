@@ -1194,7 +1194,9 @@
     "page_comment": "Bình luận trang",
     "toolbar": "Công cụ góp ý",
     "export_xfdf": "Xuất XFDF",
+    "export_xfdf_tip": "Tải góp ý xuống dưới dạng tệp XFDF để nhập vào các công cụ PDF khác.",
     "export_pdf": "PDF kèm góp ý",
+    "export_pdf_tip": "Tải xuống tệp PDF có kèm tất cả góp ý.",
     "export_error": "Không thể thực hiện xuất.",
     "file_suffix": "góp-ý",
     "hint_pin": "Nhấp vào một vị trí trên trang, rồi viết góp ý.",
@@ -1427,6 +1429,7 @@
     "carried_from": "giữ lại từ phiên bản {version}",
     "restart_on": "↻ Bắt đầu lại sau phiên bản mới",
     "restart_off": "Giữ nguyên phê duyệt",
+    "unlock_line": "Mở khóa: {rule}",
     "approve_step": "Phê duyệt: {name}",
     "corrections": {
       "title": "Chỉnh sửa cho phiên bản {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Tệp được xóa bởi {name}, {date}.",
       "reason": "Lý do: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Bước này chỉ có thể được phê duyệt khi điều kiện mở khóa được đáp ứng.",
+      "restart_on": "Nếu thêm phiên bản mới, phê duyệt của bước này sẽ bị xóa và phải thực hiện lại.",
+      "restart_off": "Nếu thêm phiên bản mới, bước này vẫn giữ nguyên phê duyệt.",
+      "state_available": "Điều kiện mở khóa đã được đáp ứng. Người phê duyệt có thể quyết định ngay.",
+      "state_waiting": "Chưa thể phê duyệt bước này. Bước sẽ mở khi các bước được liệt kê ở đây đã được phê duyệt.",
+      "state_paused": "Đã có yêu cầu chỉnh sửa. Hãy thêm phiên bản mới để tiếp tục phê duyệt.",
+      "state_incomplete": "Bước này không được phê duyệt trên phiên bản này.",
+      "approve": "Phê duyệt phiên bản này ở bước này.",
+      "delegate": "Chuyển bước này cho người khác.",
+      "show_steps": "Hiện các bước phê duyệt và quyết định của phiên bản này.",
+      "open_version": "Mở tệp của phiên bản này để đọc và thêm góp ý.",
+      "open_unavailable": "Không thể mở tệp của phiên bản này.",
+      "withdraw": "Rút lại phiên bản này. Phiên bản vẫn nằm trong lịch sử với trạng thái đã rút lại.",
+      "delete_file": "Xóa vĩnh viễn tệp của phiên bản này cùng các góp ý của nó.",
+      "configure_workflow": "Thay đổi các bước, người phê duyệt và điều kiện mở khóa.",
+      "choose_approval": "Chọn quy trình phê duyệt mà mục công việc này đi qua.",
+      "request_corrections": "Gửi trả phiên bản này kèm lý do. Phê duyệt tạm dừng cho đến khi có phiên bản mới."
     }
   },
   "document_upload": {

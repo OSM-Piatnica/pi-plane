@@ -1194,7 +1194,9 @@
     "page_comment": "Comentário na página",
     "toolbar": "Ferramentas de observações",
     "export_xfdf": "Exportar XFDF",
+    "export_xfdf_tip": "Transferir as observações como ficheiro XFDF, para importar noutras ferramentas de PDF.",
     "export_pdf": "PDF com observações",
+    "export_pdf_tip": "Transferir o PDF com todas as observações incorporadas.",
     "export_error": "Não foi possível efetuar a exportação.",
     "file_suffix": "observações",
     "hint_pin": "Clique num local da página e escreva a observação.",
@@ -1427,6 +1429,7 @@
     "carried_from": "mantida da versão {version}",
     "restart_on": "↻ Reinicia após uma nova versão",
     "restart_off": "Mantém a sua aprovação",
+    "unlock_line": "Desbloqueio: {rule}",
     "approve_step": "Aprovar: {name}",
     "corrections": {
       "title": "Correções à versão {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Ficheiro eliminado por {name}, {date}.",
       "reason": "Motivo: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Este passo só pode ser aprovado depois de cumprida a condição de desbloqueio.",
+      "restart_on": "Se for adicionada uma nova versão, a aprovação deste passo é apagada e tem de ser dada de novo.",
+      "restart_off": "Se for adicionada uma nova versão, este passo mantém a sua aprovação.",
+      "state_available": "A condição de desbloqueio foi cumprida. O aprovador já pode decidir.",
+      "state_waiting": "Este passo ainda não pode ser aprovado. Abre quando os passos aqui listados forem aprovados.",
+      "state_paused": "Foram pedidas correções. Adicione uma nova versão para continuar a aprovação.",
+      "state_incomplete": "Este passo não foi aprovado nesta versão.",
+      "approve": "Aprovar esta versão neste passo.",
+      "delegate": "Passar este passo a outra pessoa.",
+      "show_steps": "Mostrar os passos de aprovação e as decisões desta versão.",
+      "open_version": "Abrir o ficheiro desta versão para o ler e adicionar observações.",
+      "open_unavailable": "Não é possível abrir o ficheiro desta versão.",
+      "withdraw": "Retirar esta versão. Permanece no histórico como retirada.",
+      "delete_file": "Eliminar de forma definitiva o ficheiro desta versão, juntamente com as observações sobre o mesmo.",
+      "configure_workflow": "Alterar os passos, os aprovadores e as condições de desbloqueio.",
+      "choose_approval": "Escolher a aprovação pela qual passa este item de trabalho.",
+      "request_corrections": "Devolver esta versão com um motivo. A aprovação fica em pausa até ser adicionada uma nova versão."
     }
   },
   "document_upload": {

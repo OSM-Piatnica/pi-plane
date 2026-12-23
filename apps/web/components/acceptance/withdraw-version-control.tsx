@@ -18,6 +18,8 @@ import {
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
 import { useTranslation } from "@plane/i18n";
+// local imports
+import { Tip } from "./tip";
 
 type TProps = {
   number: number;
@@ -46,14 +48,16 @@ export function WithdrawVersionControl(props: TProps) {
 
   return (
     <>
-      <Button
-        variant="tertiary"
-        size="sm"
-        stretch="auto"
-        label={t("approval.withdraw.action")}
-        onClick={() => setIsOpen(true)}
-        data-testid="acceptance-withdraw"
-      />
+      <Tip label={t("approval.tooltips.withdraw")}>
+        <Button
+          variant="tertiary"
+          size="sm"
+          stretch="auto"
+          label={t("approval.withdraw.action")}
+          onClick={() => setIsOpen(true)}
+          data-testid="acceptance-withdraw"
+        />
+      </Tip>
       {isOpen && (
         <Dialog
           open

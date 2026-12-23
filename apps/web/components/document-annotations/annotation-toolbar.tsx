@@ -7,6 +7,7 @@
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
+import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { ChatOutline, Cursor, DownloadOutline, PinOutline, PlusSquareOutline } from "@makeplane/propel/icons";
 import type { TAnnotationExportFormat } from "./export";
 import type { TAnnotationTool } from "./types";
@@ -57,26 +58,34 @@ export function AnnotationToolbar(props: TAnnotationToolbarProps) {
         </>
       )}
       <span className="flex-1" />
-      <Button
-        variant="ghost"
-        size="sm"
-        stretch="auto"
-        icon={<Icon icon={DownloadOutline} />}
-        label={t("document_annotations.export_xfdf")}
-        loading={exporting === "xfdf"}
-        disabled={exporting !== undefined}
-        onClick={() => onExport("xfdf")}
-      />
-      <Button
-        variant="ghost"
-        size="sm"
-        stretch="auto"
-        icon={<Icon icon={DownloadOutline} />}
-        label={t("document_annotations.export_pdf")}
-        loading={exporting === "pdf"}
-        disabled={exporting !== undefined}
-        onClick={() => onExport("pdf")}
-      />
+      <Tooltip label={t("document_annotations.export_xfdf_tip")} side="top">
+        <span className="inline-flex">
+          <Button
+            variant="ghost"
+            size="sm"
+            stretch="auto"
+            icon={<Icon icon={DownloadOutline} />}
+            label={t("document_annotations.export_xfdf")}
+            loading={exporting === "xfdf"}
+            disabled={exporting !== undefined}
+            onClick={() => onExport("xfdf")}
+          />
+        </span>
+      </Tooltip>
+      <Tooltip label={t("document_annotations.export_pdf_tip")} side="top">
+        <span className="inline-flex">
+          <Button
+            variant="ghost"
+            size="sm"
+            stretch="auto"
+            icon={<Icon icon={DownloadOutline} />}
+            label={t("document_annotations.export_pdf")}
+            loading={exporting === "pdf"}
+            disabled={exporting !== undefined}
+            onClick={() => onExport("pdf")}
+          />
+        </span>
+      </Tooltip>
     </div>
   );
 }

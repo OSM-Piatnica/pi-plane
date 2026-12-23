@@ -1194,7 +1194,9 @@
     "page_comment": "頁面留言",
     "toolbar": "註解工具",
     "export_xfdf": "匯出 XFDF",
+    "export_xfdf_tip": "將註解下載為 XFDF 檔案，以便匯入其他 PDF 工具。",
     "export_pdf": "含註解的 PDF",
+    "export_pdf_tip": "下載內嵌所有註解的 PDF。",
     "export_error": "無法完成匯出。",
     "file_suffix": "註解",
     "hint_pin": "按一下頁面上的位置，然後輸入註解。",
@@ -1427,6 +1429,7 @@
     "carried_from": "沿用自版本 {version}",
     "restart_on": "↻ 新版本後重新開始",
     "restart_off": "保留其核准",
+    "unlock_line": "解鎖：{rule}",
     "approve_step": "核准：{name}",
     "corrections": {
       "title": "對版本 {number} 的修改",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "{name} 於 {date} 刪除了檔案。",
       "reason": "原因：{reason}"
+    },
+    "tooltips": {
+      "unlock": "必須滿足解鎖條件後，才能核准此步驟。",
+      "restart_on": "如果新增了新版本，此步驟的核准會被清除，必須重新核准。",
+      "restart_off": "如果新增了新版本，此步驟會保留其核准。",
+      "state_available": "已滿足解鎖條件，核准者現在可以做出決定。",
+      "state_waiting": "此步驟目前無法核准。此處列出的步驟獲得核准後，它才會開放。",
+      "state_paused": "已要求修改。請新增新版本以繼續核准。",
+      "state_incomplete": "此步驟未在該版本上獲得核准。",
+      "approve": "在此步驟中核准該版本。",
+      "delegate": "將此步驟轉交給其他人。",
+      "show_steps": "顯示該版本的核准步驟與決定。",
+      "open_version": "開啟該版本的檔案，閱讀並新增註解。",
+      "open_unavailable": "無法開啟該版本的檔案。",
+      "withdraw": "撤回該版本。它會以已撤回的狀態保留在歷史記錄中。",
+      "delete_file": "永久刪除該版本的檔案及其註解。",
+      "configure_workflow": "變更步驟、核准者與解鎖條件。",
+      "choose_approval": "選擇此工作事項所經過的核准。",
+      "request_corrections": "附上原因退回該版本。在新增新版本之前，核准會暫停。"
     }
   },
   "document_upload": {

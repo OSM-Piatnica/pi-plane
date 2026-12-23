@@ -20,6 +20,7 @@ import { useMember } from "@/hooks/store/use-member";
 import { useLocalizedDates } from "@/hooks/use-localized-dates";
 // local imports
 import { DeleteVersionControl } from "./delete-version-control";
+import { Tip } from "./tip";
 import { WithdrawVersionControl } from "./withdraw-version-control";
 
 /** Only the newest versions show a thumbnail: each one reads the whole file to draw its first page. */
@@ -117,24 +118,28 @@ export const AcceptanceVersionList = observer(function AcceptanceVersionList(pro
               </div>
             </div>
             <div className="flex flex-wrap gap-1">
-              <Button
-                variant={selected ? "secondary" : "tertiary"}
-                size="sm"
-                stretch="auto"
-                label={t("approval.show_steps")}
-                aria-pressed={selected}
-                disabled={selected || row.state === "withdrawn" || (isRemoved && row.approvedCount === 0)}
-                onClick={() => onSelect(row.number)}
-              />
-              {!isRemoved && (
+              <Tip label={t("approval.tooltips.show_steps")}>
                 <Button
-                  variant="tertiary"
+                  variant={selected ? "secondary" : "tertiary"}
                   size="sm"
                   stretch="auto"
-                  label={t("approval.open_version")}
-                  disabled={!source}
-                  onClick={() => onOpen(row.number)}
+                  label={t("approval.show_steps")}
+                  aria-pressed={selected}
+                  disabled={selected || row.state === "withdrawn" || (isRemoved && row.approvedCount === 0)}
+                  onClick={() => onSelect(row.number)}
                 />
+              </Tip>
+              {!isRemoved && (
+                <Tip label={source ? t("approval.tooltips.open_version") : t("approval.tooltips.open_unavailable")}>
+                  <Button
+                    variant="tertiary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("approval.open_version")}
+                    disabled={!source}
+                    onClick={() => onOpen(row.number)}
+                  />
+                </Tip>
               )}
               {onWithdraw && row.number === withdrawableNumber && (
                 <WithdrawVersionControl number={row.number} onWithdraw={onWithdraw} />

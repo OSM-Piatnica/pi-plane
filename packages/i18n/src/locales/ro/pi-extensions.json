@@ -1194,7 +1194,9 @@
     "page_comment": "Comentariu la pagină",
     "toolbar": "Instrumente pentru observații",
     "export_xfdf": "Exportați XFDF",
+    "export_xfdf_tip": "Descarcă observațiile ca fișier XFDF, pentru a le importa în alte instrumente PDF.",
     "export_pdf": "PDF cu observații",
+    "export_pdf_tip": "Descarcă PDF-ul cu toate observațiile încorporate în el.",
     "export_error": "Exportul nu a putut fi realizat.",
     "file_suffix": "observații",
     "hint_pin": "Faceți clic pe un loc din pagină, apoi scrieți observația.",
@@ -1427,6 +1429,7 @@
     "carried_from": "păstrată din versiunea {version}",
     "restart_on": "↻ Reîncepe după o versiune nouă",
     "restart_off": "Își păstrează aprobarea",
+    "unlock_line": "Deblocare: {rule}",
     "approve_step": "Aprobă: {name}",
     "corrections": {
       "title": "Corecturi pentru versiunea {number}",
@@ -1620,6 +1623,25 @@
     "file_removed": {
       "note": "Fișier șters de {name}, {date}.",
       "reason": "Motiv: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Acest pas poate fi aprobat abia după ce condiția de deblocare este îndeplinită.",
+      "restart_on": "Dacă se adaugă o versiune nouă, aprobarea acestui pas este ștearsă și trebuie dată din nou.",
+      "restart_off": "Dacă se adaugă o versiune nouă, acest pas își păstrează aprobarea.",
+      "state_available": "Condiția de deblocare este îndeplinită. Aprobatorul poate decide acum.",
+      "state_waiting": "Acest pas nu poate fi aprobat încă. Se deschide după ce pașii enumerați aici sunt aprobați.",
+      "state_paused": "Au fost solicitate corecturi. Adăugați o versiune nouă pentru a continua aprobarea.",
+      "state_incomplete": "Acest pas nu a fost aprobat în această versiune.",
+      "approve": "Aprobă această versiune în acest pas.",
+      "delegate": "Predă acest pas altei persoane.",
+      "show_steps": "Arată pașii aprobării și deciziile pentru această versiune.",
+      "open_version": "Deschide fișierul acestei versiuni pentru a-l citi și a adăuga observații.",
+      "open_unavailable": "Fișierul acestei versiuni nu poate fi deschis.",
+      "withdraw": "Retrage această versiune. Rămâne în istoric ca retrasă.",
+      "delete_file": "Șterge definitiv fișierul acestei versiuni, împreună cu observațiile de pe el.",
+      "configure_workflow": "Modifică pașii, aprobatorii și condițiile de deblocare.",
+      "choose_approval": "Alege aprobarea prin care trece acest element de lucru.",
+      "request_corrections": "Trimite această versiune înapoi, cu un motiv. Aprobarea este suspendată până se adaugă o versiune nouă."
     }
   },
   "document_upload": {
