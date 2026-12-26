@@ -37,6 +37,14 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
   { label: "Беларуская", value: "be" },
 ];
 
+// i18next canonicalizes tags (ka-GE), but profiles and locale directories use Plane's codes (ka-ge).
+export const LANGUAGE_BY_TAG = new Map(
+  SUPPORTED_LANGUAGES.map(({ value }) => [Intl.getCanonicalLocales(value)[0], value])
+);
+
+/** Plane's code for the language i18next reports, which may be the canonical tag (`ka-GE` gives `ka-ge`). */
+export const toLanguageCode = (tag: string): string => LANGUAGE_BY_TAG.get(tag) ?? tag;
+
 export const LANGUAGE_STORAGE_KEY = "userLanguage";
 
 // Codes a language had before; they may still come in (a choice saved in the browser, an old API client).

@@ -9,12 +9,7 @@ import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import ICU from "i18next-icu";
 import resourcesToBackend from "i18next-resources-to-backend";
-import {
-  SUPPORTED_LANGUAGES,
-  FALLBACK_LANGUAGE,
-  LANGUAGE_STORAGE_KEY,
-  normalizeLanguageCode,
-} from "../constants/language";
+import { LANGUAGE_BY_TAG, FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY, normalizeLanguageCode } from "../constants/language";
 import { getSystemLanguage } from "./detect-language";
 import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
 
@@ -25,7 +20,12 @@ export const i18nInstance: I18nInstance = createInstance();
 i18nInstance
   .use(ICU)
   .use(initReactI18next)
-  .use(resourcesToBackend((language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`)));
+  .use(
+    resourcesToBackend(
+      (language: string, namespace: string) =>
+        import(`../locales/${LANGUAGE_BY_TAG.get(language) ?? language}/${namespace}.json`)
+    )
+  );
 
 // A saved choice wins (a legacy code such as `ua` is read as its current one); a browser that has none follows the
 // system language.
@@ -39,7 +39,7 @@ export const initPromise = i18nInstance
   .init({
     lng: initialLng,
     fallbackLng: FALLBACK_LANGUAGE,
-    supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.value),
+    supportedLngs: [...LANGUAGE_BY_TAG.keys()],
     ns: NAMESPACES,
     defaultNS: DEFAULT_NAMESPACE,
     // fallbackNS ensures all namespaces are searched for any key, so components
