@@ -7,7 +7,12 @@
 
 import { useCallback } from "react";
 import { useTranslation as useI18nextTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY, normalizeLanguageCode } from "../constants/language";
+import {
+  SUPPORTED_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  normalizeLanguageCode,
+  toLanguageCode,
+} from "../constants/language";
 import type { TLanguage, ILanguageOption } from "../types";
 
 export type TTranslationStore = {
@@ -63,7 +68,7 @@ export function useTranslation(): TTranslationStore {
   return {
     t: (key: string, params?: Record<string, unknown>) =>
       coerceToString(key, params === undefined ? t(key) : t(key, params)),
-    currentLocale: i18n.language as TLanguage,
+    currentLocale: toLanguageCode(i18n.language) as TLanguage,
     changeLanguage,
     languages: SUPPORTED_LANGUAGES,
   };
