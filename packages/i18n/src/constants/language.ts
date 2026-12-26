@@ -35,6 +35,7 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
   { label: "Nederlands", value: "nl" },
   { label: "Български", value: "bg" },
   { label: "Беларуская", value: "be" },
+  { label: "Svenska", value: "sv" },
 ];
 
 // i18next canonicalizes tags (ka-GE), but profiles and locale directories use Plane's codes (ka-ge).

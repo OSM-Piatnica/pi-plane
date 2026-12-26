@@ -1,0 +1,513 @@
+{
+  "project_settings": {
+    "label": "Projektinställningar",
+    "general": {
+      "enter_project_id": "Ange projekt-ID",
+      "please_select_a_timezone": "Välj en tidszon",
+      "archive_project": {
+        "title": "Arkivera projekt",
+        "description": "Om du arkiverar ett projekt tas det bort från sidonavigeringen, men du kan fortfarande komma åt det från projektsidan. Du kan återställa projektet eller ta bort det när du vill.",
+        "button": "Arkivera projekt"
+      },
+      "delete_project": {
+        "title": "Ta bort projekt",
+        "description": "När du tar bort ett projekt tas alla data och resurser i projektet bort permanent och kan inte återställas.",
+        "button": "Ta bort mitt projekt"
+      },
+      "toast": {
+        "success": "Projektet har uppdaterats",
+        "error": "Det gick inte att uppdatera projektet. Försök igen."
+      }
+    },
+    "members": {
+      "label": "Medlemmar",
+      "project_lead": "Projektansvarig",
+      "project_lead_description": "Välj projektansvarig för projektet.",
+      "default_assignee": "Standardtilldelad",
+      "default_assignee_description": "Välj standardtilldelad för projektet.",
+      "project_subscribers": "Projektprenumeranter",
+      "project_subscribers_description": "Välj medlemmar som ska få aviseringar för det här projektet.",
+      "guest_super_permissions": {
+        "title": "Ge gästanvändare läsbehörighet till alla arbetsuppgifter:",
+        "sub_heading": "Detta ger gäster läsbehörighet till alla projektets arbetsuppgifter."
+      },
+      "invite_members": {
+        "title": "Bjud in medlemmar",
+        "sub_heading": "Bjud in medlemmar att arbeta i ditt projekt.",
+        "select_co_worker": "Välj kollega"
+      }
+    },
+    "states": {
+      "heading": "Statusar",
+      "description": "Definiera och anpassa arbetsflödesstatusar för att följa förloppet för dina arbetsuppgifter.",
+      "describe_this_state_for_your_members": "Beskriv den här statusen för dina medlemmar.",
+      "empty_state": {
+        "title": "Inga statusar tillgängliga för gruppen {groupKey}",
+        "description": "Skapa en ny status"
+      }
+    },
+    "labels": {
+      "heading": "Etiketter",
+      "description": "Skapa anpassade etiketter för att kategorisera och organisera dina arbetsuppgifter",
+      "label_title": "Etikettnamn",
+      "label_title_is_required": "Etikettnamn krävs",
+      "label_max_char": "Etikettnamnet får inte överstiga 255 tecken",
+      "toast": {
+        "error": "Ett fel uppstod vid uppdatering av etiketten"
+      }
+    },
+    "estimates": {
+      "heading": "Estimat",
+      "description": "Konfigurera estimeringssystem för att spåra och kommunicera den arbetsinsats som krävs för varje arbetsuppgift.",
+      "label": "Estimat",
+      "title": "Aktivera estimat för mitt projekt",
+      "enable_description": "De hjälper dig att kommunicera komplexitet och arbetsbelastning i teamet.",
+      "no_estimate": "Inget estimat",
+      "new": "Nytt estimeringssystem",
+      "create": {
+        "custom": "Anpassat",
+        "start_from_scratch": "Börja från grunden",
+        "choose_template": "Välj en mall",
+        "choose_estimate_system": "Välj ett estimeringssystem",
+        "enter_estimate_point": "Ange estimat",
+        "step": "Steg {step} av {total}",
+        "label": "Skapa estimat"
+      },
+      "toasts": {
+        "created": {
+          "success": {
+            "title": "Estimat skapat",
+            "message": "Estimatet har skapats"
+          },
+          "error": {
+            "title": "Det gick inte att skapa estimat",
+            "message": "Vi kunde inte skapa det nya estimatet. Försök igen."
+          }
+        },
+        "updated": {
+          "success": {
+            "title": "Estimat uppdaterat",
+            "message": "Estimatet har uppdaterats i ditt projekt."
+          },
+          "error": {
+            "title": "Det gick inte att ändra estimatet",
+            "message": "Vi kunde inte ändra estimatet. Försök igen"
+          }
+        },
+        "enabled": {
+          "success": {
+            "title": "Klart",
+            "message": "Estimat har aktiverats."
+          }
+        },
+        "disabled": {
+          "success": {
+            "title": "Klart",
+            "message": "Estimat har inaktiverats."
+          },
+          "error": {
+            "title": "Fel",
+            "message": "Det gick inte att inaktivera estimat. Försök igen"
+          }
+        },
+        "reorder": {
+          "success": {
+            "title": "Estimaten har sorterats om",
+            "message": "Estimaten i ditt projekt har sorterats om."
+          },
+          "error": {
+            "title": "Det gick inte att sortera om estimaten",
+            "message": "Vi kunde inte sortera om estimaten, försök igen"
+          }
+        },
+        "switch": {
+          "success": {
+            "title": "Estimatsystemet har skapats",
+            "message": "Skapat och aktiverat"
+          },
+          "error": {
+            "title": "Fel",
+            "message": "Något gick fel"
+          }
+        }
+      },
+      "validation": {
+        "min_length": "Estimatet måste vara större än 0.",
+        "unable_to_process": "Vi kan inte behandla din begäran just nu. Försök igen.",
+        "numeric": "Estimatet måste vara ett numeriskt värde.",
+        "character": "Estimatet måste vara ett textvärde.",
+        "empty": "Estimatvärdet får inte vara tomt.",
+        "already_exists": "Estimatvärdet finns redan.",
+        "unsaved_changes": "Du har osparade ändringar. Spara dem innan du klickar på Klar",
+        "remove_empty": "Estimatet får inte vara tomt. Ange ett värde i varje fält eller ta bort de fält som saknar värde.",
+        "fill": "Fyll i det här estimatfältet",
+        "repeat": "Estimatvärdet får inte upprepas"
+      },
+      "systems": {
+        "points": {
+          "label": "Poäng",
+          "fibonacci": "Fibonacci",
+          "linear": "Linjär",
+          "squares": "Kvadrater",
+          "custom": "Anpassat"
+        },
+        "categories": {
+          "label": "Kategorier",
+          "t_shirt_sizes": "T-shirtstorlekar",
+          "easy_to_hard": "Lätt till svår",
+          "custom": "Anpassat"
+        },
+        "time": {
+          "label": "Tid",
+          "hours": "Timmar"
+        }
+      },
+      "edit": {
+        "title": "Redigera estimatsystem",
+        "add_or_update": {
+          "title": "Lägg till, uppdatera eller ta bort estimat",
+          "description": "Hantera det aktuella systemet genom att lägga till, uppdatera eller ta bort poäng eller kategorier."
+        },
+        "switch": {
+          "title": "Ändra estimattyp",
+          "description": "Konvertera ditt poängsystem till ett kategorisystem och vice versa."
+        }
+      },
+      "switch": "Byt estimatsystem",
+      "current": "Aktuellt estimatsystem",
+      "select": "Välj ett estimatsystem"
+    },
+    "automations": {
+      "label": "Automatiseringar",
+      "heading": "Automatiseringar",
+      "description": "Konfigurera automatiserade åtgärder för att effektivisera ditt projektarbetsflöde och minska manuellt arbete.",
+      "auto-archive": {
+        "title": "Arkivera stängda arbetsuppgifter automatiskt",
+        "description": "Pi-Plane arkiverar automatiskt arbetsuppgifter som har slutförts eller avbrutits.",
+        "duration": "Arkivera automatiskt arbetsuppgifter som har varit stängda i"
+      },
+      "auto-close": {
+        "title": "Stäng arbetsuppgifter automatiskt",
+        "description": "Pi-Plane stänger automatiskt arbetsuppgifter som inte har slutförts eller avbrutits.",
+        "duration": "Stäng automatiskt arbetsuppgifter som har varit inaktiva i",
+        "auto_close_status": "Status för automatisk stängning"
+      },
+      "auto-remind": {
+        "title": "Automatiska påminnelser",
+        "description": "Pi-Plane skickar automatiskt påminnelser via e-post och aviseringar i appen så att ditt team håller sina förfallodatum.",
+        "duration": "Skicka påminnelse före"
+      }
+    },
+    "empty_state": {
+      "labels": {
+        "title": "Inga etiketter än",
+        "description": "Skapa etiketter för att organisera och filtrera arbetsuppgifter i ditt projekt."
+      },
+      "estimates": {
+        "title": "Inga estimatsystem än",
+        "description": "Skapa en uppsättning estimat för att förmedla mängden arbete per arbetsuppgift.",
+        "primary_button": "Lägg till estimeringssystem"
+      },
+      "integrations": {
+        "title": "Inga integrationer konfigurerade",
+        "description": "Konfigurera GitHub och andra integrationer för att synkronisera projektets arbetsuppgifter."
+      }
+    },
+    "workflows": {
+      "toggle": {
+        "title": "Aktivera arbetsflöden",
+        "description": "Ställ in arbetsflöden för att styra hur arbetsuppgifter flyttas",
+        "no_states_tooltip": "Inga statusar har lagts till i arbetsflödet.",
+        "no_work_item_types_tooltip": "Inga arbetsuppgiftstyper har lagts till i arbetsflödet.",
+        "no_states_or_work_item_types_tooltip": "Inga statusar eller arbetsuppgiftstyper har lagts till i arbetsflödet.",
+        "toast": {
+          "loading": {
+            "enabling": "Aktiverar arbetsflöden",
+            "disabling": "Inaktiverar arbetsflöden"
+          },
+          "success": {
+            "title": "Klart",
+            "message": "Arbetsflöden har aktiverats."
+          },
+          "error": {
+            "title": "Fel",
+            "message": "Det gick inte att aktivera arbetsflöden. Försök igen."
+          }
+        }
+      },
+      "heading": "Arbetsflöden",
+      "description": "Automatisera övergångar för arbetsuppgifter och ställ in regler för hur uppgifter rör sig genom projektets flöde.",
+      "add_button": "Lägg till nytt arbetsflöde",
+      "search": "Sök arbetsflöden",
+      "detail": {
+        "define": "Definiera arbetsflöde",
+        "add_states": "Lägg till statusar",
+        "unmapped_states": {
+          "title": "Omappade statusar upptäcktes",
+          "description": "Vissa arbetsuppgifter av de valda typerna har just nu statusar som inte finns i det här arbetsflödet.",
+          "note": "Om du aktiverar det här arbetsflödet flyttas de automatiskt till arbetsflödets startstatus.",
+          "label": "Saknade statusar",
+          "tooltip": "Vissa arbetsuppgifter har statusar som inte är mappade till det här arbetsflödet. Öppna arbetsflödet för att granska."
+        }
+      },
+      "select_states": {
+        "empty_state": {
+          "title": "Alla statusar används",
+          "description": "Alla definierade statusar för projektet finns redan i ditt nuvarande arbetsflöde."
+        }
+      },
+      "default_footer": {
+        "fallback_message": "Det här arbetsflödet gäller alla arbetsuppgiftstyper som inte har tilldelats ett arbetsflöde."
+      },
+      "create": {
+        "heading": "Skapa nytt arbetsflöde",
+        "name": {
+          "placeholder": "Lägg till ett unikt namn",
+          "validation": {
+            "max_length": "Namnet måste vara kortare än 255 tecken",
+            "required": "Namn är obligatoriskt",
+            "invalid": "Namnet får bara innehålla bokstäver, siffror, mellanslag, bindestreck och apostrofer"
+          }
+        },
+        "description": {
+          "placeholder": "Lägg till en kort beskrivning",
+          "validation": {
+            "invalid": "Beskrivningen får bara innehålla bokstäver, siffror, mellanslag, bindestreck och apostrofer"
+          }
+        },
+        "work_item_type": {
+          "label": "Arbetsuppgiftstyp"
+        },
+        "success": {
+          "title": "Klart",
+          "message": "Arbetsflödet har skapats."
+        },
+        "error": {
+          "title": "Fel",
+          "message": "Det gick inte att skapa arbetsflödet. Försök igen."
+        }
+      },
+      "update": {
+        "success": {
+          "title": "Klart",
+          "message": "Arbetsflödet har uppdaterats."
+        },
+        "error": {
+          "title": "Fel",
+          "message": "Det gick inte att uppdatera arbetsflödet. Försök igen."
+        }
+      },
+      "delete": {
+        "loading": "Tar bort arbetsflöde",
+        "success": {
+          "title": "Klart",
+          "message": "Arbetsflödet har tagits bort."
+        },
+        "error": {
+          "title": "Fel",
+          "message": "Det gick inte att ta bort arbetsflödet. Försök igen."
+        }
+      },
+      "add_states": {
+        "success": {
+          "title": "Klart",
+          "message": "Statusarna har lagts till."
+        },
+        "error": {
+          "title": "Fel",
+          "message": "Det gick inte att lägga till statusar. Försök igen."
+        }
+      }
+    },
+    "work_item_types": {
+      "heading": "Arbetsuppgiftstyper",
+      "description": "Skapa och anpassa olika typer av arbetsuppgifter med unika egenskaper"
+    },
+    "features": {
+      "cycles": {
+        "toggle_title": "Aktivera cykler",
+        "toggle_description": "Planera arbetet i fokuserade tidsramar."
+      },
+      "modules": {
+        "toggle_title": "Aktivera moduler",
+        "toggle_description": "Projektmedlemmar kan skapa och redigera moduler."
+      },
+      "views": {
+        "toggle_title": "Aktivera vyer",
+        "toggle_description": "Projektmedlemmar kan skapa och redigera vyer."
+      },
+      "pages": {
+        "toggle_title": "Aktivera sidor",
+        "toggle_description": "Projektmedlemmar kan skapa och redigera sidor."
+      },
+      "intake": {
+        "intake_responsibility": "Ansvar för Intake",
+        "intake_sources": "Källor för Intake",
+        "toggle_title": "Aktivera Intake",
+        "toggle_description": "Låt projektmedlemmar skapa Intake-förfrågningar i appen.",
+        "toggle_tooltip_on": "Be din projektadministratör att aktivera detta.",
+        "toggle_tooltip_off": "Be din projektadministratör att inaktivera detta.",
+        "notify_assignee": {
+          "title": "Meddela tilldelade",
+          "description": "Vid en ny förfrågan till Intake får standardtilldelade en avisering"
+        },
+        "in_app": {
+          "title": "I appen",
+          "description": "Ta emot nya arbetsuppgifter från medlemmar och gäster i din arbetsyta utan att störa dina befintliga arbetsuppgifter."
+        },
+        "email": {
+          "title": "E-post",
+          "description": "Samla in nya arbetsuppgifter från alla som skickar e-post till en e-postadress hos Pi-Plane.",
+          "fieldName": "E-post-ID"
+        },
+        "form": {
+          "title": "Formulär",
+          "description": "Låt personer utanför din arbetsyta skapa möjliga nya arbetsuppgifter åt dig via ett särskilt och säkert formulär.",
+          "fieldName": "Standard-URL för formulär",
+          "create_forms": "Skapa formulär med arbetsuppgiftstyper",
+          "manage_forms": "Hantera formulär",
+          "manage_forms_tooltip": "Be administratören för arbetsytan att hantera detta.",
+          "create_form": "Skapa formulär",
+          "edit_form": "Redigera formulärets uppgifter",
+          "form_title": "Formulärets titel",
+          "form_title_required": "Formulärets titel är obligatorisk",
+          "work_item_type": "Arbetsuppgiftstyp",
+          "remove_property": "Ta bort egenskap",
+          "select_properties": "Välj egenskaper",
+          "search_placeholder": "Sök efter egenskaper",
+          "toasts": {
+            "success_create": "Intake-formuläret har skapats",
+            "success_update": "Intake-formuläret har uppdaterats",
+            "error_create": "Det gick inte att skapa Intake-formuläret",
+            "error_update": "Det gick inte att uppdatera Intake-formuläret"
+          }
+        },
+        "toasts": {
+          "set": {
+            "loading": "Ställer in tilldelade...",
+            "success": {
+              "title": "Klart",
+              "message": "Tilldelade har ställts in."
+            },
+            "error": {
+              "title": "Fel",
+              "message": "Något gick fel när tilldelade skulle ställas in. Försök igen."
+            }
+          }
+        }
+      },
+      "time_tracking": {
+        "toggle_title": "Aktivera tidrapportering",
+        "toggle_description": "Projektmedlemmar kan logga arbetad tid."
+      },
+      "epics": {
+        "toggle_title": "Aktivera Epics",
+        "toggle_description": "Medlemmar kan skapa Epics, arbetsuppgifter som grupperar andra arbetsuppgifter. Om du stänger av detta behålls befintliga Epics."
+      },
+      "milestones": {
+        "title": "Milstolpar",
+        "short_title": "Milstolpar",
+        "description": "Milstolpar ger ett lager för att samla arbetsuppgifter mot gemensamma slutdatum.",
+        "toggle_title": "Aktivera milstolpar",
+        "toggle_description": "Organisera arbetsuppgifter efter milstolparnas förfallodatum."
+      },
+      "toasts": {
+        "loading": "Uppdaterar projektfunktion...",
+        "success": "Projektfunktionen har uppdaterats.",
+        "error": "Något gick fel när projektfunktionen skulle uppdateras. Försök igen."
+      }
+    },
+    "project_updates": {
+      "heading": "Projektuppdateringar",
+      "description": "Samlad uppföljning och övervakning av framsteg för det här projektet"
+    },
+    "templates": {
+      "heading": "Mallar",
+      "description": "Spara 80 % av tiden för att skapa projekt, arbetsuppgifter och sidor när du använder mallar."
+    },
+    "cycles": {
+      "auto_schedule": {
+        "heading": "Schemalägg cykler automatiskt",
+        "description": "Håll cyklerna igång utan manuell konfiguration.",
+        "tooltip": "Skapa automatiskt nya cykler enligt det schema du valt.",
+        "edit_button": "Redigera",
+        "form": {
+          "cycle_title": {
+            "label": "Cykelns titel",
+            "placeholder": "Titel",
+            "tooltip": "Titeln får ett nummer tillagt för efterföljande cykler. T.ex.: Design - 1/2/3",
+            "validation": {
+              "required": "Cykelns titel är obligatorisk",
+              "max_length": "Titeln får inte vara längre än 255 tecken"
+            }
+          },
+          "cycle_duration": {
+            "label": "Cykelns längd",
+            "unit": "Veckor",
+            "validation": {
+              "required": "Cykelns längd är obligatorisk",
+              "min": "Cykeln måste vara minst 1 vecka lång",
+              "max": "Cykeln får inte vara längre än 30 veckor",
+              "positive": "Cykelns längd måste vara positiv"
+            }
+          },
+          "cooldown_period": {
+            "label": "Vilotid",
+            "unit": "dagar",
+            "tooltip": "Paus mellan cykler innan nästa börjar.",
+            "validation": {
+              "required": "Vilotid är obligatorisk",
+              "negative": "Vilotiden kan inte vara negativ"
+            }
+          },
+          "start_date": {
+            "label": "Cykelns startdag",
+            "validation": {
+              "required": "Startdatum är obligatoriskt",
+              "past": "Startdatumet kan inte ligga bakåt i tiden"
+            }
+          },
+          "number_of_cycles": {
+            "label": "Antal framtida cykler",
+            "validation": {
+              "required": "Antal cykler är obligatoriskt",
+              "min": "Minst 1 cykel krävs",
+              "max": "Det går inte att schemalägga fler än 3 cykler"
+            }
+          },
+          "auto_rollover": {
+            "label": "Flytta över arbetsuppgifter automatiskt",
+            "tooltip": "Den dag en cykel avslutas flyttas alla oavslutade arbetsuppgifter till nästa cykel."
+          }
+        },
+        "toast": {
+          "toggle": {
+            "loading_enable": "Aktiverar automatisk schemaläggning av cykler",
+            "loading_disable": "Inaktiverar automatisk schemaläggning av cykler",
+            "success": {
+              "title": "Klart",
+              "message": "Automatisk schemaläggning av cykler har växlats."
+            },
+            "error": {
+              "title": "Fel",
+              "message": "Det gick inte att växla automatisk schemaläggning av cykler."
+            }
+          },
+          "save": {
+            "loading": "Sparar konfigurationen för automatisk schemaläggning av cykler",
+            "success": {
+              "title": "Klart",
+              "message_create": "Konfigurationen för automatisk schemaläggning av cykler har sparats.",
+              "message_update": "Konfigurationen för automatisk schemaläggning av cykler har uppdaterats."
+            },
+            "error": {
+              "title": "Fel",
+              "message_create": "Det gick inte att spara konfigurationen för automatisk schemaläggning av cykler.",
+              "message_update": "Det gick inte att uppdatera konfigurationen för automatisk schemaläggning av cykler."
+            }
+          }
+        }
+      }
+    }
+  }
+}

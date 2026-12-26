@@ -1,0 +1,69 @@
+{
+  "updates": {
+    "progress": {
+      "title": "Förlopp",
+      "since_last_update": "Sedan senaste uppdateringen",
+      "comments": "{count, plural, one{# kommentar} other{# kommentarer}}"
+    },
+    "add_update": "Lägg till uppdatering",
+    "add_update_placeholder": "Skriv din uppdatering här",
+    "empty": {
+      "title": "Inga uppdateringar ännu",
+      "description": "Här kan du se uppdateringarna."
+    },
+    "reaction": {
+      "create": {
+        "success": {
+          "title": "Reaktion skapad",
+          "message": "Reaktionen har skapats"
+        },
+        "error": {
+          "title": "Reaktionen skapades inte",
+          "message": "Reaktionen kunde inte skapas"
+        }
+      },
+      "remove": {
+        "success": {
+          "title": "Reaktion borttagen",
+          "message": "Reaktionen har tagits bort"
+        },
+        "error": {
+          "title": "Reaktionen togs inte bort",
+          "message": "Reaktionen kunde inte tas bort"
+        }
+      }
+    },
+    "create": {
+      "success": {
+        "title": "Uppdatering skapad",
+        "message": "Uppdateringen har skapats"
+      },
+      "error": {
+        "title": "Uppdateringen skapades inte",
+        "message": "Uppdateringen kunde inte skapas"
+      }
+    },
+    "delete": {
+      "title": "Ta bort uppdatering",
+      "confirmation": "Vill du verkligen ta bort den här uppdateringen? Åtgärden kan inte ångras.",
+      "success": {
+        "title": "Uppdatering borttagen",
+        "message": "Uppdateringen har tagits bort"
+      },
+      "error": {
+        "title": "Uppdateringen togs inte bort",
+        "message": "Uppdateringen kunde inte tas bort"
+      }
+    },
+    "update": {
+      "success": {
+        "title": "Uppdaterad",
+        "message": "Uppdateringen har ändrats"
+      },
+      "error": {
+        "title": "Uppdateringen ändrades inte",
+        "message": "Uppdateringen kunde inte ändras"
+      }
+    }
+  }
+}

@@ -51,6 +51,7 @@ CATALOGUE_LANGUAGES = (
     "ro",
     "ru",
     "sk",
+    "sv",
     "tr-TR",
     "uk",
     "vi-VN",

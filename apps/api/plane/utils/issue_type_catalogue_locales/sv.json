@@ -1,0 +1,53 @@
+{
+  "task": {
+    "name": "Uppgift",
+    "description": "Ett arbete som ska utföras.",
+    "template": "<h3>Mål</h3><p></p><h3>Klart när</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "bug": {
+    "name": "Bugg",
+    "description": "Något som inte fungerar som det ska.",
+    "template": "<h3>Förväntat resultat</h3><p></p><h3>Faktiskt resultat</h3><p></p>",
+    "properties": [
+      {
+        "title": "Allvarlighetsgrad",
+        "options": ["Kritisk", "Allvarlig", "Mindre", "Obetydlig"]
+      },
+      {
+        "title": "Miljö",
+        "description": "Var det händer: system, version, webbläsare"
+      },
+      {
+        "title": "Steg för att återskapa"
+      }
+    ]
+  },
+  "story": {
+    "name": "Användarberättelse",
+    "description": "Ett behov hos en användare, berättat ur användarens perspektiv.",
+    "template": "<p>Som … vill jag …, så att ….</p><h3>Acceptanskriterier</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  },
+  "change_request": {
+    "name": "Ändringsbegäran",
+    "description": "En begäran om att ändra något som är överenskommet eller redan levererat.",
+    "template": "<h3>Föreslagen ändring</h3><p></p><h3>Övervägda alternativ</h3><p></p>",
+    "properties": [
+      {
+        "title": "Skäl",
+        "description": "Varför ändringen behövs"
+      },
+      {
+        "title": "Påverkan",
+        "description": "Vad ändringen påverkar: omfattning, tidsplan, kostnad"
+      }
+    ]
+  },
+  "milestone": {
+    "name": "Milstolpe",
+    "description": "En punkt i tidsplanen. Start och slut är samma dag; förfallodatumet är dess tidsfrist.",
+    "template": "<h3>Vad som måste vara uppfyllt senast detta datum</h3><ul><li><p></p></li></ul>",
+    "properties": []
+  }
+}
