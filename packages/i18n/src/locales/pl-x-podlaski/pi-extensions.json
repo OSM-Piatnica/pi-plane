@@ -188,7 +188,7 @@
         "assign_failed": "Projekt utworzono, ale nie udało się przypisać typów elementów pracy.",
         "assign_hint": "Wybierz typy z workspace, które mają być dostępne w tym projekcie.",
         "assign_label": "Przypisz typy elementów pracy",
-        "description": "Używaj dodatkowych typów z własnymi właściwościami na elementach pracy.",
+        "description": "Dziel pracę na rodzaje, np. Zadanie lub Błąd, każdy z własnymi polami. Wymagane dla Epików i Akceptacji. Po wyłączeniu wszystkie elementy pracy są takie same.",
         "label": "Dodatkowe typy elementów pracy",
         "no_types_hint": "Brak aktywnych typów w workspace. Najpierw utwórz je w ustawieniach workspace → Typy elementów pracy."
       }
@@ -573,7 +573,7 @@
               "label": "Widoki"
             },
             "work_item_types": {
-              "description": "Różne rodzaje pracy z właściwościami niestandardowymi.",
+              "description": "Dziel pracę na rodzaje, np. Zadanie lub Błąd, każdy z własnymi polami. Wymagane dla Epików i Akceptacji. Po wyłączeniu wszystkie elementy pracy są takie same.",
               "label": "Dodatkowe typy elementów pracy"
             }
           },

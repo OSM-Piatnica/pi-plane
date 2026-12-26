@@ -37,6 +37,10 @@
             "required": "Ukuran perusahaan diperlukan",
             "select_a_range": "Pilih ukuran organisasi"
           }
+        },
+        "project_defaults": {
+          "title": "Bawaan proyek baru",
+          "description": "Fitur yang aktif saat proyek dibuat. Pembuat proyek tetap dapat mengubahnya."
         }
       },
       "members": {

@@ -37,6 +37,10 @@
             "required": "公司規模為必填",
             "select_a_range": "選擇組織規模"
           }
+        },
+        "project_defaults": {
+          "title": "新專案預設值",
+          "description": "建立專案時開啟的功能。建立者仍可變更。"
         }
       },
       "members": {

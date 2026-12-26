@@ -6,12 +6,31 @@
  */
 
 import { RANDOM_EMOJI_CODES } from "@plane/constants";
-import type { IProject } from "@plane/types";
+import type { IProject, TProjectFeatureDefaults } from "@plane/types";
 import { getRandomCoverImage } from "@/helpers/cover-image.helper";
 import { RELATION_TOGGLE_DEFAULTS } from "@/helpers/relation-type-toggles";
 import { RESCHEDULE_OFFER_DEFAULT } from "@/helpers/reschedule";
 
-export const getProjectFormValues = (): Partial<IProject> => ({
+/** For a workspace that has not loaded yet; keep in step with apps/api/plane/utils/project_feature_defaults.py. */
+export const PROJECT_FEATURE_DEFAULTS: TProjectFeatureDefaults = {
+  cycle_view: false,
+  module_view: true,
+  issue_views_view: true,
+  page_view: false,
+  intake_view: false,
+  is_time_tracking_enabled: false,
+  is_issue_type_enabled: false,
+};
+
+/** The form's name for each switch: the project calls intake "inbox_view" there. */
+const toFormFeatures = ({ intake_view, ...features }: TProjectFeatureDefaults) => ({
+  ...features,
+  inbox_view: intake_view,
+});
+
+export const getProjectFormValues = (
+  featureDefaults: TProjectFeatureDefaults = PROJECT_FEATURE_DEFAULTS
+): Partial<IProject> => ({
   cover_image_url: getRandomCoverImage(),
   description: "",
   logo_props: {
@@ -24,13 +43,7 @@ export const getProjectFormValues = (): Partial<IProject> => ({
   name: "",
   network: 2,
   project_lead: null,
-  cycle_view: false,
-  module_view: true,
-  issue_views_view: true,
-  page_view: false,
-  inbox_view: false,
-  is_time_tracking_enabled: false,
-  is_issue_type_enabled: false,
+  ...toFormFeatures(featureDefaults),
   is_parent_completion_rule_enabled: false,
   is_blocked_status_rule_enabled: false,
   is_assignee_edit_rule_enabled: false,

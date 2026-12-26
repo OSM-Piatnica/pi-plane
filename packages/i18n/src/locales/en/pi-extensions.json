@@ -182,8 +182,8 @@
         "assign_failed": "Project was created, but work item types could not be assigned.",
         "assign_hint": "Select which workspace types should be available in this project.",
         "assign_label": "Assign work item types",
-        "description": "Use custom types with their own properties on work items.",
-        "label": "Work item types",
+        "description": "Sort work into kinds such as Task or Bug, each with its own fields. Needed for Epics and Acceptances. When off, all work items are alike.",
+        "label": "Additional work item types",
         "no_types_hint": "No active work item types in this workspace. Create them in workspace settings first."
       }
     }
@@ -559,8 +559,8 @@
               "label": "Views"
             },
             "work_item_types": {
-              "description": "Different types of work with custom properties.",
-              "label": "Work item types"
+              "description": "Sort work into kinds such as Task or Bug, each with its own fields. Needed for Epics and Acceptances. When off, all work items are alike.",
+              "label": "Additional work item types"
             }
           },
           "group_missing": "Group no longer exists",

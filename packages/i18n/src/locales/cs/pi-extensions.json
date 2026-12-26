@@ -182,8 +182,8 @@
         "assign_failed": "Projekt byl vytvořen, ale typy pracovních položek se nepodařilo přiřadit.",
         "assign_hint": "Vyberte, které typy z pracovního prostoru budou v tomto projektu dostupné.",
         "assign_label": "Přiřadit typy pracovních položek",
-        "description": "Používejte vlastní typy s vlastními vlastnostmi pro pracovní položky.",
-        "label": "Typy pracovních položek",
+        "description": "Rozdělte práci na druhy, například Úkol nebo Chyba, každý s vlastními poli. Jsou potřeba pro Epiky a Akceptace. Když jsou vypnuté, jsou všechny pracovní položky stejné.",
+        "label": "Další typy pracovních položek",
         "no_types_hint": "V tomto pracovním prostoru nejsou žádné aktivní typy pracovních položek. Nejprve je vytvořte v nastavení pracovního prostoru."
       }
     }
@@ -559,8 +559,8 @@
               "label": "Zobrazení"
             },
             "work_item_types": {
-              "description": "Různé typy práce s vlastními vlastnostmi.",
-              "label": "Typy pracovních položek"
+              "description": "Rozdělte práci na druhy, například Úkol nebo Chyba, každý s vlastními poli. Jsou potřeba pro Epiky a Akceptace. Když jsou vypnuté, jsou všechny pracovní položky stejné.",
+              "label": "Další typy pracovních položek"
             }
           },
           "group_missing": "Skupina již neexistuje",

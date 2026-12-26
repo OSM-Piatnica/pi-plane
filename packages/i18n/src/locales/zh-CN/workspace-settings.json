@@ -37,6 +37,10 @@
             "required": "公司规模为必填项",
             "select_a_range": "选择组织规模"
           }
+        },
+        "project_defaults": {
+          "title": "新项目默认设置",
+          "description": "创建项目时开启的功能。创建者仍可更改。"
         }
       },
       "members": {

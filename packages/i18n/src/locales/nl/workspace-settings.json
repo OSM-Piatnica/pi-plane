@@ -37,6 +37,10 @@
             "required": "Bedrijfsgrootte is verplicht",
             "select_a_range": "Selecteer organisatiegrootte"
           }
+        },
+        "project_defaults": {
+          "title": "Standaardinstellingen voor nieuwe projecten",
+          "description": "Functies die aan staan wanneer een project wordt aangemaakt. Wie het project aanmaakt, kan ze nog wijzigen."
         }
       },
       "members": {

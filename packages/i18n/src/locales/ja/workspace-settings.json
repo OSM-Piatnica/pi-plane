@@ -37,6 +37,10 @@
             "required": "会社の規模は必須です",
             "select_a_range": "組織の規模を選択"
           }
+        },
+        "project_defaults": {
+          "title": "新規プロジェクトの初期設定",
+          "description": "プロジェクト作成時に有効になる機能です。作成者はあとから変更できます。"
         }
       },
       "members": {

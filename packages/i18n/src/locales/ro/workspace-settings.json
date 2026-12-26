@@ -37,6 +37,10 @@
             "required": "Dimensiunea companiei este obligatorie",
             "select_a_range": "Selectează dimensiunea companiei"
           }
+        },
+        "project_defaults": {
+          "title": "Setări implicite pentru proiecte noi",
+          "description": "Funcții activate la crearea unui proiect. Persoana care creează proiectul le poate modifica."
         }
       },
       "members": {

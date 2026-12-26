@@ -37,6 +37,10 @@
             "required": "El tamaño de la empresa es obligatorio",
             "select_a_range": "Seleccionar tamaño de la organización"
           }
+        },
+        "project_defaults": {
+          "title": "Valores predeterminados de proyectos nuevos",
+          "description": "Funciones activadas al crear un proyecto. Quien crea el proyecto puede cambiarlas."
         }
       },
       "members": {

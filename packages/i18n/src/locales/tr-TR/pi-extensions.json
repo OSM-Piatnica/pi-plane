@@ -182,8 +182,8 @@
         "assign_failed": "Proje oluşturuldu, ancak iş öğesi türleri atanamadı.",
         "assign_hint": "Bu projede hangi çalışma alanı türlerinin kullanılabilir olacağını seçin.",
         "assign_label": "İş öğesi türlerini ata",
-        "description": "İş öğelerinde kendi özelliklerine sahip özel türler kullanın.",
-        "label": "İş öğesi türleri",
+        "description": "İşleri Görev veya Hata gibi, her biri kendi alanlarına sahip türlere ayırın. Epikler ve Kabuller için gereklidir. Kapalıyken tüm iş öğeleri aynıdır.",
+        "label": "Ek iş öğesi türleri",
         "no_types_hint": "Bu çalışma alanında aktif iş öğesi türü yok. Önce çalışma alanı ayarlarından oluşturun."
       }
     }
@@ -559,8 +559,8 @@
               "label": "Görünümler"
             },
             "work_item_types": {
-              "description": "Özel özelliklere sahip farklı iş türleri.",
-              "label": "İş öğesi türleri"
+              "description": "İşleri Görev veya Hata gibi, her biri kendi alanlarına sahip türlere ayırın. Epikler ve Kabuller için gereklidir. Kapalıyken tüm iş öğeleri aynıdır.",
+              "label": "Ek iş öğesi türleri"
             }
           },
           "group_missing": "Grup artık mevcut değil",

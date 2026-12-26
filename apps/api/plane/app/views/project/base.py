@@ -44,6 +44,7 @@ from plane.db.models import (
     WorkspaceMember,
 )
 from plane.db.models.intake import IntakeIssueStatus
+from plane.utils.project_feature_defaults import with_project_feature_defaults
 from plane.utils.group_filters import add_group_info, filter_by_groups_param
 from plane.utils.host import base_host
 from plane.utils.initiatives import add_initiative_ids
@@ -291,7 +292,13 @@ class ProjectViewSet(BaseViewSet):
     def create(self, request, slug):
         workspace = Workspace.objects.get(slug=slug)
 
-        serializer = ProjectSerializer(data={**request.data}, context={"workspace_id": workspace.id})
+        data = {**request.data}
+        # The web app names the intake switch "inbox_view"
+        if "inbox_view" in data:
+            data.setdefault("intake_view", data["inbox_view"])
+        serializer = ProjectSerializer(
+            data=with_project_feature_defaults(data, workspace), context={"workspace_id": workspace.id}
+        )
         if serializer.is_valid():
             serializer.save()
 
@@ -336,6 +343,14 @@ class ProjectViewSet(BaseViewSet):
                     for state in DEFAULT_STATES
                 ]
             )
+
+            # Same as PATCH: intake work items need the project's default intake to exist.
+            if serializer.instance.intake_view:
+                Intake.objects.create(
+                    name=f"{serializer.instance.name} Intake",
+                    project=serializer.instance,
+                    is_default=True,
+                )
 
             project = self.get_queryset().filter(pk=serializer.data["id"]).first()
 

@@ -182,8 +182,8 @@
         "assign_failed": "Dự án đã được tạo, nhưng không thể gán loại mục công việc.",
         "assign_hint": "Chọn những loại nào trong không gian làm việc sẽ khả dụng trong dự án này.",
         "assign_label": "Gán loại mục công việc",
-        "description": "Sử dụng các loại tùy chỉnh với thuộc tính riêng cho mục công việc.",
-        "label": "Loại mục công việc",
+        "description": "Phân công việc thành các loại như Nhiệm vụ hoặc Lỗi, mỗi loại có trường riêng. Cần cho Epic và nghiệm thu. Khi tắt, mọi mục công việc đều như nhau.",
+        "label": "Loại mục công việc bổ sung",
         "no_types_hint": "Không có loại mục công việc nào đang hoạt động trong không gian làm việc này. Hãy tạo chúng trong cài đặt không gian làm việc trước."
       }
     }
@@ -559,8 +559,8 @@
               "label": "Chế độ xem"
             },
             "work_item_types": {
-              "description": "Các loại công việc khác nhau với thuộc tính tùy chỉnh.",
-              "label": "Loại mục công việc"
+              "description": "Phân công việc thành các loại như Nhiệm vụ hoặc Lỗi, mỗi loại có trường riêng. Cần cho Epic và nghiệm thu. Khi tắt, mọi mục công việc đều như nhau.",
+              "label": "Loại mục công việc bổ sung"
             }
           },
           "group_missing": "Nhóm không còn tồn tại",

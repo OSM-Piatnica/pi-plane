@@ -37,6 +37,10 @@
             "required": "La taille de l’entreprise est requise",
             "select_a_range": "Sélectionner la taille de l’organisation"
           }
+        },
+        "project_defaults": {
+          "title": "Valeurs par défaut des nouveaux projets",
+          "description": "Fonctionnalités activées à la création d’un projet. La personne qui crée le projet peut encore les modifier."
         }
       },
       "members": {

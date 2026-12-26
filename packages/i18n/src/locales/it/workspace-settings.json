@@ -37,6 +37,10 @@
             "required": "La dimensione aziendale è obbligatoria",
             "select_a_range": "Seleziona la dimensione dell'organizzazione"
           }
+        },
+        "project_defaults": {
+          "title": "Impostazioni predefinite dei nuovi progetti",
+          "description": "Funzionalità attive alla creazione di un progetto. Chi crea il progetto può comunque modificarle."
         }
       },
       "members": {
