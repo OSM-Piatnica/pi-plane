@@ -183,7 +183,7 @@
         "assign_hint": "Selecteer welke typen uit de werkruimte beschikbaar moeten zijn in dit project.",
         "assign_label": "Werkitemtypen toewijzen",
         "description": "Deel werk in soorten in, zoals Taak of Bug, elk met eigen velden. Nodig voor Epics en acceptaties. Als dit uit staat, zijn alle werkitems gelijk.",
-        "label": "Werkitemtypen",
+        "label": "Extra werkitemtypen",
         "no_types_hint": "Geen actieve werkitemtypen in deze werkruimte. Maak ze eerst aan in de werkruimte-instellingen."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Deel werk in soorten in, zoals Taak of Bug, elk met eigen velden. Nodig voor Epics en acceptaties. Als dit uit staat, zijn alle werkitems gelijk.",
-              "label": "Werkitemtypen"
+              "label": "Extra werkitemtypen"
             }
           },
           "group_missing": "Groep bestaat niet meer",

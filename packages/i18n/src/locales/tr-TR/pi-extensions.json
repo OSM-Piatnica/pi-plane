@@ -183,7 +183,7 @@
         "assign_hint": "Bu projede hangi çalışma alanı türlerinin kullanılabilir olacağını seçin.",
         "assign_label": "İş öğesi türlerini ata",
         "description": "İşleri Görev veya Hata gibi, her biri kendi alanlarına sahip türlere ayırın. Epikler ve Kabuller için gereklidir. Kapalıyken tüm iş öğeleri aynıdır.",
-        "label": "İş öğesi türleri",
+        "label": "Ek iş öğesi türleri",
         "no_types_hint": "Bu çalışma alanında aktif iş öğesi türü yok. Önce çalışma alanı ayarlarından oluşturun."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "İşleri Görev veya Hata gibi, her biri kendi alanlarına sahip türlere ayırın. Epikler ve Kabuller için gereklidir. Kapalıyken tüm iş öğeleri aynıdır.",
-              "label": "İş öğesi türleri"
+              "label": "Ek iş öğesi türleri"
             }
           },
           "group_missing": "Grup artık mevcut değil",

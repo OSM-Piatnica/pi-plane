@@ -183,7 +183,7 @@
         "assign_hint": "Selectează ce tipuri din spațiul de lucru vor fi disponibile în acest proiect.",
         "assign_label": "Asignează tipuri de activități",
         "description": "Împarte munca în categorii precum Sarcină sau Bug, fiecare cu propriile câmpuri. Necesar pentru Epice și acceptări. Când este dezactivat, toate activitățile sunt la fel.",
-        "label": "Tipuri de activități",
+        "label": "Tipuri de activități suplimentare",
         "no_types_hint": "Nu există tipuri de activități active în acest spațiu de lucru. Creează-le mai întâi în setările spațiului de lucru."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Împarte munca în categorii precum Sarcină sau Bug, fiecare cu propriile câmpuri. Necesar pentru Epice și acceptări. Când este dezactivat, toate activitățile sunt la fel.",
-              "label": "Tipuri de activități"
+              "label": "Tipuri de activități suplimentare"
             }
           },
           "group_missing": "Grupul nu mai există",

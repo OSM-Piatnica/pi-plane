@@ -183,7 +183,7 @@
         "assign_hint": "Seleziona quali tipi dello spazio di lavoro devono essere disponibili in questo progetto.",
         "assign_label": "Assegna tipi di elemento di lavoro",
         "description": "Suddividi il lavoro in categorie come Attività o Bug, ognuna con i propri campi. Necessario per gli Epic e le accettazioni. Se disattivato, tutti gli elementi di lavoro sono uguali.",
-        "label": "Tipi di elemento di lavoro",
+        "label": "Tipi di elemento di lavoro aggiuntivi",
         "no_types_hint": "Nessun tipo di elemento di lavoro attivo in questo spazio di lavoro. Creali prima nelle impostazioni dello spazio di lavoro."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Suddividi il lavoro in categorie come Attività o Bug, ognuna con i propri campi. Necessario per gli Epic e le accettazioni. Se disattivato, tutti gli elementi di lavoro sono uguali.",
-              "label": "Tipi di elemento di lavoro"
+              "label": "Tipi di elemento di lavoro aggiuntivi"
             }
           },
           "group_missing": "Il gruppo non esiste più",

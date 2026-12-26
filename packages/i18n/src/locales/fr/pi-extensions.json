@@ -183,7 +183,7 @@
         "assign_hint": "Sélectionnez les types de l'espace de travail qui doivent être disponibles dans ce projet.",
         "assign_label": "Assigner des types d'éléments de travail",
         "description": "Classez le travail en catégories, comme Tâche ou Bug, chacune avec ses propres champs. Nécessaire pour les Epics et les acceptations. Désactivé, tous les éléments de travail sont identiques.",
-        "label": "Types d'éléments de travail",
+        "label": "Types d'éléments de travail supplémentaires",
         "no_types_hint": "Aucun type d'élément de travail actif dans cet espace de travail. Créez-les d'abord dans les paramètres de l'espace de travail."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Classez le travail en catégories, comme Tâche ou Bug, chacune avec ses propres champs. Nécessaire pour les Epics et les acceptations. Désactivé, tous les éléments de travail sont identiques.",
-              "label": "Types d'éléments de travail"
+              "label": "Types d'éléments de travail supplémentaires"
             }
           },
           "group_missing": "Le groupe n’existe plus",

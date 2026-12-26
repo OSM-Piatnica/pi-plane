@@ -183,7 +183,7 @@
         "assign_hint": "Vyberte, ktoré typy z pracovného priestoru budú dostupné v tomto projekte.",
         "assign_label": "Priradiť typy pracovných položiek",
         "description": "Rozdeľte prácu na druhy, napríklad Úloha alebo Chyba, každý s vlastnými poliami. Sú potrebné pre Epiky a Akceptácie. Keď sú vypnuté, všetky pracovné položky sú rovnaké.",
-        "label": "Typy pracovných položiek",
+        "label": "Ďalšie typy pracovných položiek",
         "no_types_hint": "V tomto pracovnom priestore nie sú žiadne aktívne typy pracovných položiek. Najprv ich vytvorte v nastaveniach pracovného priestoru."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Rozdeľte prácu na druhy, napríklad Úloha alebo Chyba, každý s vlastnými poliami. Sú potrebné pre Epiky a Akceptácie. Keď sú vypnuté, všetky pracovné položky sú rovnaké.",
-              "label": "Typy pracovných položiek"
+              "label": "Ďalšie typy pracovných položiek"
             }
           },
           "group_missing": "Skupina už neexistuje",

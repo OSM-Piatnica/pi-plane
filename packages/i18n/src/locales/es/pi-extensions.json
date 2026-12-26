@@ -183,7 +183,7 @@
         "assign_hint": "Selecciona qué tipos del espacio de trabajo deben estar disponibles en este proyecto.",
         "assign_label": "Asignar tipos de elementos de trabajo",
         "description": "Clasifica el trabajo en clases como Tarea o Error, cada una con sus propios campos. Necesario para los Epics y las aceptaciones. Si está desactivado, todos los elementos de trabajo son iguales.",
-        "label": "Tipos de elementos de trabajo",
+        "label": "Tipos de elementos de trabajo adicionales",
         "no_types_hint": "No hay tipos de elementos de trabajo activos en este espacio de trabajo. Créalos primero en la configuración del espacio de trabajo."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Clasifica el trabajo en clases como Tarea o Error, cada una con sus propios campos. Necesario para los Epics y las aceptaciones. Si está desactivado, todos los elementos de trabajo son iguales.",
-              "label": "Tipos de elementos de trabajo"
+              "label": "Tipos de elementos de trabajo adicionales"
             }
           },
           "group_missing": "El grupo ya no existe",

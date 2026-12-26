@@ -183,7 +183,7 @@
         "assign_hint": "Pilih tipe ruang kerja mana yang harus tersedia di proyek ini.",
         "assign_label": "Tetapkan tipe item kerja",
         "description": "Kelompokkan pekerjaan menjadi jenis seperti Tugas atau Bug, masing-masing dengan bidangnya sendiri. Diperlukan untuk Epik dan akseptasi. Jika nonaktif, semua item kerja sama.",
-        "label": "Tipe item kerja",
+        "label": "Tipe item kerja tambahan",
         "no_types_hint": "Tidak ada tipe item kerja aktif di ruang kerja ini. Buat terlebih dahulu di pengaturan ruang kerja."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Kelompokkan pekerjaan menjadi jenis seperti Tugas atau Bug, masing-masing dengan bidangnya sendiri. Diperlukan untuk Epik dan akseptasi. Jika nonaktif, semua item kerja sama.",
-              "label": "Tipe item kerja"
+              "label": "Tipe item kerja tambahan"
             }
           },
           "group_missing": "Grup tidak ada lagi",

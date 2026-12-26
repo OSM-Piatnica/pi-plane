@@ -183,7 +183,7 @@
         "assign_hint": "Wählen Sie aus, welche Arbeitsbereichstypen in diesem Projekt verfügbar sein sollen.",
         "assign_label": "Arbeitselementtypen zuweisen",
         "description": "Teilen Sie Arbeit in Arten wie Aufgabe oder Fehler ein, jede mit eigenen Feldern. Erforderlich für Epics und Abnahmen. Wenn deaktiviert, sind alle Arbeitselemente gleich.",
-        "label": "Arbeitselementtypen",
+        "label": "Zusätzliche Arbeitselementtypen",
         "no_types_hint": "Keine aktiven Arbeitselementtypen in diesem Arbeitsbereich. Erstellen Sie sie zuerst in den Arbeitsbereichseinstellungen."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Teilen Sie Arbeit in Arten wie Aufgabe oder Fehler ein, jede mit eigenen Feldern. Erforderlich für Epics und Abnahmen. Wenn deaktiviert, sind alle Arbeitselemente gleich.",
-              "label": "Arbeitselementtypen"
+              "label": "Zusätzliche Arbeitselementtypen"
             }
           },
           "group_missing": "Gruppe existiert nicht mehr",

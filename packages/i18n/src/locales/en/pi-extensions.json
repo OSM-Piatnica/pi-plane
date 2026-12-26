@@ -183,7 +183,7 @@
         "assign_hint": "Select which workspace types should be available in this project.",
         "assign_label": "Assign work item types",
         "description": "Sort work into kinds such as Task or Bug, each with its own fields. Needed for Epics and Acceptances. When off, all work items are alike.",
-        "label": "Work item types",
+        "label": "Additional work item types",
         "no_types_hint": "No active work item types in this workspace. Create them in workspace settings first."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Sort work into kinds such as Task or Bug, each with its own fields. Needed for Epics and Acceptances. When off, all work items are alike.",
-              "label": "Work item types"
+              "label": "Additional work item types"
             }
           },
           "group_missing": "Group no longer exists",

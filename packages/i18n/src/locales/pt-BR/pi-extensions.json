@@ -183,7 +183,7 @@
         "assign_hint": "Selecione quais tipos do espaço de trabalho devem estar disponíveis neste projeto.",
         "assign_label": "Atribuir tipos de item de trabalho",
         "description": "Separe o trabalho em categorias como Tarefa ou Bug, cada uma com seus próprios campos. Necessário para Épicos e aceitações. Quando desativado, todos os itens de trabalho são iguais.",
-        "label": "Tipos de item de trabalho",
+        "label": "Tipos de item de trabalho adicionais",
         "no_types_hint": "Nenhum tipo de item de trabalho ativo neste espaço de trabalho. Crie-os primeiro nas configurações do espaço de trabalho."
       }
     }
@@ -560,7 +560,7 @@
             },
             "work_item_types": {
               "description": "Separe o trabalho em categorias como Tarefa ou Bug, cada uma com seus próprios campos. Necessário para Épicos e aceitações. Quando desativado, todos os itens de trabalho são iguais.",
-              "label": "Tipos de item de trabalho"
+              "label": "Tipos de item de trabalho adicionais"
             }
           },
           "group_missing": "O grupo não existe mais",
