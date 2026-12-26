@@ -88,6 +88,7 @@ export const FeatureTogglesEditor = ({ value, onChange }: TProps) => {
                 checked={value[feature.key]}
                 onCheckedChange={(next) => onChange({ ...value, [feature.key]: next })}
                 size="sm"
+                aria-label={t(feature.labelKey)}
               />
             </li>
           );

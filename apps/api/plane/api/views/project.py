@@ -40,6 +40,7 @@ from plane.db.models import (
     ProjectPage,
 )
 from plane.bgtasks.webhook_task import model_activity, webhook_activity
+from plane.utils.project_feature_defaults import with_project_feature_defaults
 from plane.utils.exception_logger import log_exception
 from .base import BaseAPIView
 from plane.utils.host import base_host
@@ -246,7 +247,10 @@ class ProjectListCreateAPIEndpoint(BaseAPIView):
         try:
             workspace = Workspace.objects.get(slug=slug)
 
-            serializer = ProjectCreateSerializer(data={**request.data}, context={"workspace_id": workspace.id})
+            serializer = ProjectCreateSerializer(
+                data=with_project_feature_defaults({**request.data}, workspace),
+                context={"workspace_id": workspace.id},
+            )
 
             if serializer.is_valid():
                 with transaction.atomic():

@@ -37,6 +37,10 @@
             "required": "Die Unternehmensgröße ist erforderlich",
             "select_a_range": "Organisationsgröße auswählen"
           }
+        },
+        "project_defaults": {
+          "title": "Standardwerte für neue Projekte",
+          "description": "Funktionen, die beim Erstellen eines Projekts eingeschaltet sind. Wer das Projekt erstellt, kann sie noch ändern."
         }
       },
       "members": {

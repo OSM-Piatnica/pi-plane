@@ -182,7 +182,7 @@
         "assign_failed": "Projekt bol vytvorený, ale typy pracovných položiek sa nepodarilo priradiť.",
         "assign_hint": "Vyberte, ktoré typy z pracovného priestoru budú dostupné v tomto projekte.",
         "assign_label": "Priradiť typy pracovných položiek",
-        "description": "Používajte vlastné typy s vlastnými vlastnosťami pre pracovné položky.",
+        "description": "Rozdeľte prácu na druhy, napríklad Úloha alebo Chyba, každý s vlastnými poliami. Sú potrebné pre Epiky a Akceptácie. Keď sú vypnuté, všetky pracovné položky sú rovnaké.",
         "label": "Typy pracovných položiek",
         "no_types_hint": "V tomto pracovnom priestore nie sú žiadne aktívne typy pracovných položiek. Najprv ich vytvorte v nastaveniach pracovného priestoru."
       }
@@ -559,7 +559,7 @@
               "label": "Zobrazenia"
             },
             "work_item_types": {
-              "description": "Rôzne typy práce s vlastnými vlastnosťami.",
+              "description": "Rozdeľte prácu na druhy, napríklad Úloha alebo Chyba, každý s vlastnými poliami. Sú potrebné pre Epiky a Akceptácie. Keď sú vypnuté, všetky pracovné položky sú rovnaké.",
               "label": "Typy pracovných položiek"
             }
           },

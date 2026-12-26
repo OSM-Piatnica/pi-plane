@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { getProjectFormValues } from "@/components/projects/create/utils";
+import { getProjectFormValues, PROJECT_FEATURE_DEFAULTS } from "@/components/projects/create/utils";
 
 describe("getProjectFormValues", () => {
   it("starts a new project with modules and views on and pages off", () => {
@@ -21,5 +21,12 @@ describe("getProjectFormValues", () => {
     expect(values.inbox_view).toBe(false);
     expect(values.is_time_tracking_enabled).toBe(false);
     expect(values.is_issue_type_enabled).toBe(false);
+  });
+
+  it("takes the workspace's defaults, with intake under the form's name", () => {
+    const values = getProjectFormValues({ ...PROJECT_FEATURE_DEFAULTS, cycle_view: true, intake_view: true });
+    expect(values.cycle_view).toBe(true);
+    expect(values.inbox_view).toBe(true);
+    expect(values).not.toHaveProperty("intake_view");
   });
 });

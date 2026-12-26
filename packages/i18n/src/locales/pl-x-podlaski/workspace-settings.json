@@ -37,6 +37,10 @@
             "required": "Rozmiar firmy jest wymagany",
             "select_a_range": "Wybierz rozmiar organizacji"
           }
+        },
+        "project_defaults": {
+          "title": "Domyślne ustawienia nowych projektów",
+          "description": "Funkcje włączone przy tworzeniu projektu. Osoba tworząca projekt nadal może je zmienić."
         }
       },
       "members": {

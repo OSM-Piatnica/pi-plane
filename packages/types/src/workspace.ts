@@ -19,6 +19,17 @@ export enum EUserWorkspaceRoles {
   GUEST = 5,
 }
 
+/** The feature switches a new project starts with. */
+export type TProjectFeatureDefaults = {
+  cycle_view: boolean;
+  module_view: boolean;
+  issue_views_view: boolean;
+  page_view: boolean;
+  intake_view: boolean;
+  is_time_tracking_enabled: boolean;
+  is_issue_type_enabled: boolean;
+};
+
 export interface IWorkspace {
   readonly id: string;
   readonly owner: IUser;
@@ -38,6 +49,7 @@ export interface IWorkspace {
   start_of_the_week?: EStartOfTheWeek;
   /** Days that count as non-working time, 0 = Sunday ... 6 = Saturday. */
   weekend_days?: number[];
+  project_feature_defaults?: TProjectFeatureDefaults;
   /** Keys of the feature switches that are on for the workspace (see `TWorkspaceFeatureKey`). */
   readonly enabled_features?: string[];
 }

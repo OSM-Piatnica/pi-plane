@@ -37,6 +37,10 @@
             "required": "회사 규모가 필요합니다",
             "select_a_range": "조직 규모 선택"
           }
+        },
+        "project_defaults": {
+          "title": "새 프로젝트 기본값",
+          "description": "프로젝트를 만들 때 켜져 있는 기능입니다. 프로젝트를 만드는 사람이 변경할 수 있습니다."
         }
       },
       "members": {

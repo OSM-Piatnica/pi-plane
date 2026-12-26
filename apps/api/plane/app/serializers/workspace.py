@@ -31,6 +31,10 @@ from plane.db.models import (
 )
 from plane.utils.app_rail import is_valid_default_app
 from plane.utils.constants import RESTRICTED_WORKSPACE_SLUGS
+from plane.utils.project_feature_defaults import (
+    PROJECT_FEATURE_DEFAULTS,
+    effective_project_feature_defaults,
+)
 from plane.utils.workspace_features import enabled_workspace_feature_keys
 from plane.utils.url import contains_url
 from plane.utils.content_validator import (
@@ -55,6 +59,21 @@ class WorkSpaceSerializer(DynamicBaseSerializer):
 
     def get_enabled_features(self, obj):
         return enabled_workspace_feature_keys(obj)
+
+    def validate_project_feature_defaults(self, value):
+        if not isinstance(value, dict) or any(
+            key not in PROJECT_FEATURE_DEFAULTS or not isinstance(enabled, bool) for key, enabled in value.items()
+        ):
+            raise serializers.ValidationError("Expected an object of known project features set to true or false.")
+        # A request may carry only the switches it changes
+        stored = self.instance.project_feature_defaults if self.instance else {}
+        return {**stored, **value}
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if "project_feature_defaults" in data:
+            data["project_feature_defaults"] = effective_project_feature_defaults(instance)
+        return data
 
     def validate_name(self, value):
         # Check if the name contains a URL

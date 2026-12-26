@@ -15,6 +15,7 @@ import { WorkspaceDetails } from "@/components/workspace/settings/workspace-deta
 import { useWorkspace } from "@/hooks/store/use-workspace";
 // local imports
 import { GeneralWorkspaceSettingsHeader } from "./header";
+import { NewProjectDefaults } from "./new-project-defaults";
 
 function GeneralWorkspaceSettingsPage() {
   // store hooks
@@ -29,6 +30,7 @@ function GeneralWorkspaceSettingsPage() {
     <SettingsContentWrapper header={<GeneralWorkspaceSettingsHeader />}>
       <PageHead title={pageTitle} />
       <WorkspaceDetails />
+      <NewProjectDefaults />
     </SettingsContentWrapper>
   );
 }

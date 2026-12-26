@@ -37,6 +37,10 @@
             "required": "Şirket büyüklüğü gereklidir",
             "select_a_range": "Kuruluş büyüklüğünü seçin"
           }
+        },
+        "project_defaults": {
+          "title": "Yeni proje varsayılanları",
+          "description": "Proje oluşturulurken açık olan özellikler. Projeyi oluşturan kişi bunları değiştirebilir."
         }
       },
       "members": {

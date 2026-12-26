@@ -37,6 +37,10 @@
             "required": "Velikost společnosti je povinná",
             "select_a_range": "Vyberte velikost organizace"
           }
+        },
+        "project_defaults": {
+          "title": "Výchozí nastavení nových projektů",
+          "description": "Funkce zapnuté při vytvoření projektu. Kdo projekt vytváří, je může změnit."
         }
       },
       "members": {

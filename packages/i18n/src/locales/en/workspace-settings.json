@@ -37,6 +37,10 @@
             "required": "Company size is required",
             "select_a_range": "Select organization size"
           }
+        },
+        "project_defaults": {
+          "title": "New project defaults",
+          "description": "Features that are switched on when a project is created. Whoever creates the project can still change them."
         }
       },
       "members": {

@@ -37,6 +37,10 @@
             "required": "Quy mô công ty là bắt buộc",
             "select_a_range": "Chọn quy mô tổ chức"
           }
+        },
+        "project_defaults": {
+          "title": "Mặc định cho dự án mới",
+          "description": "Các tính năng được bật khi tạo dự án. Người tạo dự án vẫn có thể thay đổi."
         }
       },
       "members": {

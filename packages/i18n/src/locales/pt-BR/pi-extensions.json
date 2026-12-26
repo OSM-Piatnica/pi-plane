@@ -182,7 +182,7 @@
         "assign_failed": "O projeto foi criado, mas não foi possível atribuir os tipos de item de trabalho.",
         "assign_hint": "Selecione quais tipos do espaço de trabalho devem estar disponíveis neste projeto.",
         "assign_label": "Atribuir tipos de item de trabalho",
-        "description": "Use tipos personalizados com propriedades próprias nos itens de trabalho.",
+        "description": "Separe o trabalho em categorias como Tarefa ou Bug, cada uma com seus próprios campos. Necessário para Épicos e aceitações. Quando desativado, todos os itens de trabalho são iguais.",
         "label": "Tipos de item de trabalho",
         "no_types_hint": "Nenhum tipo de item de trabalho ativo neste espaço de trabalho. Crie-os primeiro nas configurações do espaço de trabalho."
       }
@@ -559,7 +559,7 @@
               "label": "Visualizações"
             },
             "work_item_types": {
-              "description": "Diferentes tipos de trabalho com propriedades personalizadas.",
+              "description": "Separe o trabalho em categorias como Tarefa ou Bug, cada uma com seus próprios campos. Necessário para Épicos e aceitações. Quando desativado, todos os itens de trabalho são iguais.",
               "label": "Tipos de item de trabalho"
             }
           },

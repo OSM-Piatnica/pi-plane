@@ -182,7 +182,7 @@
         "assign_failed": "Das Projekt wurde erstellt, aber die Arbeitselementtypen konnten nicht zugewiesen werden.",
         "assign_hint": "Wählen Sie aus, welche Arbeitsbereichstypen in diesem Projekt verfügbar sein sollen.",
         "assign_label": "Arbeitselementtypen zuweisen",
-        "description": "Verwenden Sie benutzerdefinierte Typen mit eigenen Eigenschaften für Arbeitselemente.",
+        "description": "Teilen Sie Arbeit in Arten wie Aufgabe oder Fehler ein, jede mit eigenen Feldern. Erforderlich für Epics und Abnahmen. Wenn deaktiviert, sind alle Arbeitselemente gleich.",
         "label": "Arbeitselementtypen",
         "no_types_hint": "Keine aktiven Arbeitselementtypen in diesem Arbeitsbereich. Erstellen Sie sie zuerst in den Arbeitsbereichseinstellungen."
       }
@@ -559,7 +559,7 @@
               "label": "Ansichten"
             },
             "work_item_types": {
-              "description": "Unterschiedliche Arbeitstypen mit benutzerdefinierten Eigenschaften.",
+              "description": "Teilen Sie Arbeit in Arten wie Aufgabe oder Fehler ein, jede mit eigenen Feldern. Erforderlich für Epics und Abnahmen. Wenn deaktiviert, sind alle Arbeitselemente gleich.",
               "label": "Arbeitselementtypen"
             }
           },

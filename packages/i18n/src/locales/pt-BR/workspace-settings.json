@@ -37,6 +37,10 @@
             "required": "O tamanho da empresa é obrigatório",
             "select_a_range": "Selecione o tamanho da organização"
           }
+        },
+        "project_defaults": {
+          "title": "Padrões de novos projetos",
+          "description": "Recursos ativados quando um projeto é criado. Quem cria o projeto ainda pode alterá-los."
         }
       },
       "members": {

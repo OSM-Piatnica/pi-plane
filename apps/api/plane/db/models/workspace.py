@@ -156,6 +156,8 @@ class Workspace(BaseModel):
     # Days that count as non-working time (0 = Sunday ... 6 = Saturday); a new project copies them
     weekend_days = models.JSONField(default=default_weekend_days, validators=[validate_weekend_days])
     background_color = models.CharField(max_length=255, default=get_random_color)
+    # Feature switches a new project starts with; only the changed ones (plane.utils.project_feature_defaults)
+    project_feature_defaults = models.JSONField(default=dict, blank=True)
 
     def __str__(self):
         """Return name of the Workspace"""

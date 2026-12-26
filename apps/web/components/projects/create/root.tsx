@@ -22,6 +22,7 @@ import ProjectCreateButtons from "@/components/project/create/project-create-but
 // hooks
 import { getCoverImageType, uploadCoverImage } from "@/helpers/cover-image.helper";
 import { useProject } from "@/hooks/store/use-project";
+import { useWorkspace } from "@/hooks/store/use-workspace";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useReportFormInput } from "@/hooks/use-report-form-input";
 import { ProjectTemplateService } from "@/services/project-template.service";
@@ -60,13 +61,15 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
   } = props;
   const { t } = useTranslation();
   const { addProjectToFavorites, createProject, updateProject } = useProject();
+  const { getWorkspaceBySlug } = useWorkspace();
+  const featureDefaults = getWorkspaceBySlug(workspaceSlug.toString())?.project_feature_defaults;
   const [shouldAutoSyncIdentifier, setShouldAutoSyncIdentifier] = useState(true);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(templateId ?? null);
   const [isTemplateApplying, setIsTemplateApplying] = useState(false);
   const [selectedIssueTypeIds, setSelectedIssueTypeIds] = useState<string[]>([]);
   const [isEpicsEnabled, setIsEpicsEnabled] = useState(false);
   const methods = useForm<TProject>({
-    defaultValues: { ...getProjectFormValues(), ...data },
+    defaultValues: { ...getProjectFormValues(featureDefaults), ...data },
     reValidateMode: "onChange",
   });
   const { handleSubmit, reset, setValue, watch } = methods;
