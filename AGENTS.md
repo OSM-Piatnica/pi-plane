@@ -44,3 +44,7 @@ Prereq (once): `./setup.sh` — generates `apps/api/.env` from `.env.example`.
 - Teardown: `docker compose -f compose-test.yaml down -v`
 
 See `apps/api/tests/RUNNING_TESTS.md` for the full walkthrough and troubleshooting; see `apps/api/plane/tests/TESTING_GUIDE.md` for test conventions and fixtures.
+
+CI for PRs lives in `.github/workflows/pr-checks.yaml`: it runs only the checks for the areas a PR touches and reports one verdict, `CI passed`. To add a check, follow the header of that file.
+
+After changing a PR's base branch, close and reopen the PR (or push a commit). The checks then run against the new base. Re-running a job does not help: it replays the event with the old base.
