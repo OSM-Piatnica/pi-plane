@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -26,6 +27,8 @@ const getRedisClient = () => {
 export class Redis extends HocuspocusRedis {
   private adminHandlers = new Map<AdminCommand, AdminCommandHandler>();
   private readonly ADMIN_CHANNEL = "hocuspocus:admin";
+  // Admin commands are JSON. The base extension decodes everything `this.sub` receives as a document message.
+  private adminSub!: ReturnType<typeof getRedisClient>;
 
   constructor() {
     super({ redis: getRedisClient() });
@@ -36,12 +39,15 @@ export class Redis extends HocuspocusRedis {
     // The v3 lock library otherwise SELECTs DB 0 even on a non-zero Redis connection.
     this.redlock = new Redlock([this.pub], { ...this.redlock.settings, db: getRedisClient().options.db ?? 0 });
 
+    this.adminSub = getRedisClient().duplicate();
+    this.adminSub.on("error", (error) => logger.error("[Redis] Admin subscriber error:", error));
+
     // Subscribe only after ioredis has completed its initial ready check.
-    await waitForRedisReady(this.sub);
+    await Promise.all([waitForRedisReady(this.sub), waitForRedisReady(this.adminSub)]);
 
     // Subscribe to admin channel
     try {
-      await this.sub.subscribe(this.ADMIN_CHANNEL);
+      await this.adminSub.subscribe(this.ADMIN_CHANNEL);
       logger.info(`[Redis] Subscribed to admin channel: ${this.ADMIN_CHANNEL}`);
     } catch (error) {
       logger.error(`[Redis] Failed to subscribe to admin channel:`, error);
@@ -49,7 +55,7 @@ export class Redis extends HocuspocusRedis {
     }
 
     // Listen for admin messages
-    this.sub.on("message", this.handleAdminMessage);
+    this.adminSub.on("message", this.handleAdminMessage);
     logger.info(`[Redis] Attached admin message listener`);
   }
 
@@ -107,13 +113,14 @@ export class Redis extends HocuspocusRedis {
   async onDestroy() {
     // Unsubscribe from admin channel
     try {
-      await this.sub.unsubscribe(this.ADMIN_CHANNEL);
+      await this.adminSub.unsubscribe(this.ADMIN_CHANNEL);
     } catch (error) {
       logger.error(`[Redis] Error unsubscribing from admin channel:`, error);
     }
 
     // Remove the message listener to prevent memory leaks
-    this.sub.removeListener("message", this.handleAdminMessage);
+    this.adminSub.removeListener("message", this.handleAdminMessage);
+    this.adminSub.disconnect(false);
     logger.info(`[Redis] Removed admin message listener`);
 
     await super.onDestroy();
