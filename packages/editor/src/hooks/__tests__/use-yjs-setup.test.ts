@@ -114,7 +114,7 @@ describe("collaboration forced disconnection", () => {
     }
   );
 
-  it("stops at once when an edit is over the server's size limit, and tries again when back online", async () => {
+  it("stops at once when an edit is over the server's size limit, and stays stopped", async () => {
     const provider = testState.providers[0];
     const { websocketProvider } = provider.configuration;
     await act(() => {
@@ -126,10 +126,14 @@ describe("collaboration forced disconnection", () => {
     expect(session?.state.stage).toMatchObject({ kind: "disconnected", error: { type: "message-too-large" } });
     expect(websocketProvider.shouldConnect).toBe(false);
 
-    await act(() => window.dispatchEvent(new Event("online")));
+    // the edit is still in the document, so neither of these may send it again
+    await act(() => {
+      window.dispatchEvent(new Event("online"));
+      window.dispatchEvent(new Event("focus"));
+    });
 
-    expect(websocketProvider.shouldConnect).toBe(true);
-    expect(websocketProvider.connect).toHaveBeenCalledOnce();
+    expect(websocketProvider.shouldConnect).toBe(false);
+    expect(websocketProvider.connect).not.toHaveBeenCalled();
   });
 
   it("removes the listener and clears a pending forced-close signal when switching documents", async () => {

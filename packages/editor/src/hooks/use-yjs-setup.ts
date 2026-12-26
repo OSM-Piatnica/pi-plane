@@ -146,12 +146,13 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
       }
     };
 
-    // An edit over the limit is sent again on every reconnect and refused every time, so stop here.
+    // An edit over the limit is sent again on every reconnect and refused every time, so stop here for good. Undo does
+    // not help: the undo history keeps the removed content in the document until the page is reloaded.
     // This has to run on "disconnect": by the time "close" is emitted the provider has already scheduled a reconnect.
     const handleDisconnect = ({ event }: { event?: { code?: number } }) => {
       if (isDisposedRef.current || event?.code !== MESSAGE_TOO_BIG_CLOSE_CODE) return;
 
-      // Only the flag: the socket is closed already, and coming back to the tab or online tries once more.
+      // Only the flag: the socket is closed already.
       provider.configuration.websocketProvider.shouldConnect = false;
       retryCountRef.current = 0;
 
@@ -224,9 +225,12 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
 
     setYjsSession({ provider, ydoc: provider.document });
 
+    const needsReload = () =>
+      stageRef.current.kind === "disconnected" && stageRef.current.error.type === "message-too-large";
+
     // Handle page visibility changes (sleep/wake, tab switching)
     const handleVisibilityChange = (event?: Event) => {
-      if (isDisposedRef.current) return;
+      if (isDisposedRef.current || needsReload()) return;
 
       const isVisible = document.visibilityState === "visible";
       const isFocus = event?.type === "focus";
@@ -267,7 +271,7 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
 
     // Handle online/offline events
     const handleOnline = () => {
-      if (isDisposedRef.current) return;
+      if (isDisposedRef.current || needsReload()) return;
 
       const wsProvider = provider.configuration.websocketProvider;
       if (wsProvider) {

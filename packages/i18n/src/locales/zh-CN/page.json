@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "已达到内容上限，实时同步已关闭。请创建新页面或使用嵌套页面以继续同步。"
   },
+  "page_edit_too_large_banner": {
+    "message": "此更改过大，无法保存。请撤销更改或删除大段内容，然后重新加载页面。在重新加载之前，任何内容都不会保存。"
+  },
   "page_ui": {
     "add_page": "添加页面",
     "ai": {
