@@ -16,6 +16,7 @@ import { Database } from "@/extensions/database";
 import { Redis } from "@/extensions/redis";
 import { TitleSyncExtension } from "@/extensions/title-sync";
 import { drainCollaborationServer } from "@/lib/drain-server";
+import { AdminCommand, CloseCode, ForceCloseReason } from "@/types/admin-commands";
 
 // Pages written by the v2 (Tiptap 2 / y-prosemirror) editor: a body + title page, and a body-only page from
 // before titles moved into the Yjs document.
@@ -179,6 +180,21 @@ describe.skipIf(!REDIS_URL)("Hocuspocus v3 with Plane's Redis extension and v2 d
     } finally {
       restored.destroy();
     }
+  });
+
+  it("carries an admin command to another server", async () => {
+    const received = vi.fn();
+    extensions[1].onAdminCommand(AdminCommand.FORCE_CLOSE, received);
+
+    await extensions[0].publishAdminCommand({
+      command: AdminCommand.FORCE_CLOSE,
+      docId: "v2-page",
+      reason: ForceCloseReason.ADMIN_REQUEST,
+      code: CloseCode.FORCE_CLOSE,
+      originServer: "test",
+    });
+
+    await vi.waitFor(() => expect(received).toHaveBeenCalledOnce());
   });
 
   it("adds the stored title to a v2 page that has none", async () => {
