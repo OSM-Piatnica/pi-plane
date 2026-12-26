@@ -30,7 +30,8 @@ export type TLanguage =
   | "ka-ge"
   | "nl"
   | "bg"
-  | "be";
+  | "be"
+  | "sv";
 
 export interface ILanguageOption {
   label: string;

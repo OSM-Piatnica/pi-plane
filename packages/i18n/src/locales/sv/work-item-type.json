@@ -1,0 +1,477 @@
+{
+  "work_item_types": {
+    "label": "Arbetsuppgiftstyper",
+    "label_lowercase": "arbetsuppgiftstyper",
+    "settings": {
+      "description": "Anpassa och lägg till egna egenskaper så att den passar teamets behov.",
+      "cant_delete_default_message": "Den här arbetsuppgiftstypen kan inte tas bort eftersom den är standard för projektet",
+      "set_as_default": "Ange som standard",
+      "cant_set_default_inactive_message": "Aktivera typen innan du anger den som standard",
+      "set_default_confirmation": {
+        "title": "Ange som standardtyp för arbetsuppgifter",
+        "description": "Om du anger {name} som standard importeras den till alla projekt i arbetsytan. Alla nya arbetsuppgifter får den här typen som standard.",
+        "confirm_button": "Ange som standard"
+      },
+      "properties": {
+        "title": "Egenskaper",
+        "description": "Skapa och anpassa egenskaper.",
+        "tooltip": "Varje arbetsuppgiftstyp har en standarduppsättning egenskaper som Titel, Beskrivning, Tilldelad, Status, Prioritet, Startdatum, Förfallodatum, Modul, Cykel med flera. Du kan också anpassa och lägga till egna egenskaper så att den passar teamets behov.",
+        "add_button": "Lägg till ny egenskap",
+        "project": {
+          "add_button": {
+            "import_from_workspace": "Importera från arbetsytan"
+          }
+        },
+        "dropdown": {
+          "label": "Egenskapstyp",
+          "placeholder": "Välj typ"
+        },
+        "property_type": {
+          "text": {
+            "label": "Text"
+          },
+          "number": {
+            "label": "Nummer"
+          },
+          "dropdown": {
+            "label": "Rullgardinsmeny"
+          },
+          "boolean": {
+            "label": "Boolesk"
+          },
+          "date": {
+            "label": "Datum"
+          },
+          "member_picker": {
+            "label": "Medlemsväljare"
+          },
+          "formula": {
+            "label": "Formel"
+          }
+        },
+        "attributes": {
+          "label": "Attribut",
+          "text": {
+            "single_line": {
+              "label": "En rad"
+            },
+            "multi_line": {
+              "label": "Stycke"
+            },
+            "readonly": {
+              "label": "Skrivskyddad",
+              "header": "Skrivskyddade data"
+            },
+            "invalid_text_format": {
+              "label": "Ogiltigt textformat"
+            }
+          },
+          "number": {
+            "default": {
+              "placeholder": "Lägg till tal"
+            }
+          },
+          "relation": {
+            "single_select": {
+              "label": "Enkelval"
+            },
+            "multi_select": {
+              "label": "Flerval"
+            },
+            "no_default_value": {
+              "label": "Inget standardvärde"
+            }
+          },
+          "boolean": {
+            "label": "Sant | Falskt",
+            "no_default": "Inget standardvärde"
+          },
+          "option": {
+            "create_update": {
+              "label": "Alternativ",
+              "form": {
+                "placeholder": "Lägg till alternativ",
+                "errors": {
+                  "name": {
+                    "required": "Alternativets namn krävs.",
+                    "integrity": "Det finns redan ett alternativ med samma namn."
+                  }
+                }
+              }
+            },
+            "select": {
+              "placeholder": {
+                "single": "Välj alternativ",
+                "multi": {
+                  "default": "Välj alternativ",
+                  "variable": "{count} alternativ valda"
+                }
+              }
+            }
+          }
+        },
+        "toast": {
+          "create": {
+            "success": {
+              "title": "Klart!",
+              "message": "Egenskapen {name} har skapats."
+            },
+            "error": {
+              "title": "Fel!",
+              "message": "Det gick inte att skapa egenskapen. Försök igen!"
+            }
+          },
+          "update": {
+            "success": {
+              "title": "Klart!",
+              "message": "Egenskapen {name} har uppdaterats."
+            },
+            "error": {
+              "title": "Fel!",
+              "message": "Det gick inte att uppdatera egenskapen. Försök igen!"
+            }
+          },
+          "delete": {
+            "success": {
+              "title": "Klart!",
+              "message": "Egenskapen {name} har tagits bort."
+            },
+            "error": {
+              "title": "Fel!",
+              "message": "Det gick inte att ta bort egenskapen. Försök igen!"
+            }
+          },
+          "enable_disable": {
+            "loading": "{action} egenskapen {name}",
+            "success": {
+              "title": "Klart!",
+              "message": "Egenskapen {name} har {action}."
+            },
+            "error": {
+              "title": "Fel!",
+              "message": "Det gick inte att {action} egenskapen. Försök igen!"
+            }
+          }
+        },
+        "create_update": {
+          "title": {
+            "create": "Skapa ny anpassad egenskap",
+            "update": "Uppdatera anpassad egenskap"
+          },
+          "form": {
+            "display_name": {
+              "placeholder": "Titel"
+            },
+            "description": {
+              "placeholder": "Beskrivning"
+            }
+          },
+          "errors": {
+            "name": {
+              "required": "Du måste namnge egenskapen.",
+              "max_length": "Egenskapens namn får inte överstiga 255 tecken."
+            },
+            "property_type": {
+              "required": "Du måste välja en egenskapstyp."
+            },
+            "options": {
+              "required": "Du måste lägga till minst ett alternativ."
+            },
+            "formula": {
+              "required": "Ett formeluttryck krävs.",
+              "invalid": "Ogiltig formel: {error}",
+              "circular_reference": "Cirkelreferens upptäckt. En formel kan inte referera till sig själv, varken direkt eller indirekt.",
+              "invalid_reference": "Formeln refererar till en egenskap som inte finns."
+            }
+          }
+        },
+        "formula": {
+          "field_label": "Formelfält",
+          "tooltip": "Ange en formel med syntaxen '{'Fältnamn'}'. Operatorerna +, -, *, / och & stöds.",
+          "placeholder": "Skriv formeln",
+          "test_button": "Testa",
+          "validating": "Validerar",
+          "validation_success": "Formeln är giltig! Returnerar {resultType}",
+          "validation_success_with_refs": "Formeln är giltig! Returnerar {resultType} ({count} refererade fält)",
+          "error": {
+            "empty": "Ange en formel",
+            "missing_context": "Kontext för arbetsyta, projekt eller arbetsuppgiftstyp saknas",
+            "validation_failed": "Valideringen misslyckades"
+          },
+          "picker": {
+            "no_match": "Inga matchande egenskaper",
+            "no_available": "Inga tillgängliga egenskaper"
+          }
+        },
+        "enable_disable": {
+          "label": "Aktiv",
+          "tooltip": {
+            "disabled": "Klicka för att inaktivera",
+            "enabled": "Klicka för att aktivera"
+          }
+        },
+        "delete_confirmation": {
+          "title": "Ta bort den här egenskapen",
+          "description": "Att ta bort egenskaper kan leda till att befintliga data går förlorade.",
+          "secondary_description": "Vill du inaktivera egenskapen i stället?",
+          "primary_button": "{action}, ta bort den",
+          "secondary_button": "Ja, inaktivera den"
+        },
+        "mandate_confirmation": {
+          "label": "Obligatorisk egenskap",
+          "content": "Det verkar finnas ett standardalternativ för den här egenskapen. Om du gör egenskapen obligatorisk tas standardvärdet bort och användarna måste ange ett eget värde.",
+          "tooltip": {
+            "disabled": "Den här egenskapstypen kan inte göras obligatorisk",
+            "enabled": "Avmarkera för att göra fältet valfritt",
+            "checked": "Markera för att göra fältet obligatoriskt"
+          }
+        },
+        "empty_state": {
+          "title": "Lägg till anpassade egenskaper",
+          "description": "Nya egenskaper som du lägger till för den här arbetsuppgiftstypen visas här."
+        }
+      },
+      "types": {
+        "title": "Typer",
+        "description": "Skapa och anpassa arbetsuppgiftstyper med egenskaper.",
+        "sort_options": {
+          "project_count": "Antal projekt den ingår i"
+        },
+        "filter_options": {
+          "show_active": "Visa aktiva",
+          "show_inactive": "Visa inaktiva"
+        },
+        "project": {
+          "add_button": {
+            "create_new": "Skapa ny",
+            "import_from_workspace": "Importera från arbetsytan"
+          },
+          "banner": {
+            "with_access": "Aktivera arbetsuppgiftstyper för att importera typer från arbetsytan",
+            "without_access": "Arbetsuppgiftstyper är inaktiverade. Kontakta arbetsytans administratör för att aktivera dem i arbetsytans inställningar."
+          }
+        }
+      },
+      "linked_properties": {
+        "title": "Anpassade egenskaper",
+        "add_button": "Lägg till egenskaper",
+        "modal": {
+          "title": "Lägg till egenskaper",
+          "empty": {
+            "title": "Inga tillgängliga egenskaper",
+            "description": "Alla egenskaper har redan länkats till den här typen."
+          }
+        },
+        "unlink_confirmation": {
+          "title": "Ta bort länken till egenskapen",
+          "description": "Om du tar bort länken till egenskapen raderas alla dess värden permanent i alla arbetsuppgifter av den här typen. Åtgärden kan inte ångras.",
+          "input_label": "Skriv",
+          "input_label_suffix": "för att fortsätta:",
+          "confirm": "Ta bort länken",
+          "loading": "Tar bort länken"
+        }
+      },
+      "item_delete_confirmation": {
+        "title": "Ta bort den här typen",
+        "description": "Att ta bort typer kan leda till att befintliga data går förlorade.",
+        "can_disable_warning": "Vill du inaktivera typen i stället?",
+        "primary_button": "Ja, ta bort den",
+        "toast": {
+          "success": {
+            "title": "Klart!",
+            "message": "Arbetsuppgiftstypen har tagits bort."
+          },
+          "error": {
+            "title": "Fel!",
+            "message": "Det gick inte att ta bort arbetsuppgiftstypen. Försök igen!"
+          }
+        },
+        "errors": {
+          "cannot_delete_default_work_item_type": "Det går inte att ta bort standardtypen för arbetsuppgifter",
+          "cannot_delete_work_item_type_with_associated_work_items": "Det går inte att ta bort en arbetsuppgiftstyp som har arbetsuppgifter"
+        }
+      }
+    },
+    "create": {
+      "title": "Skapa arbetsuppgiftstyp",
+      "button": "Lägg till arbetsuppgiftstyp",
+      "toast": {
+        "success": {
+          "title": "Klart!",
+          "message": "Arbetsuppgiftstypen har skapats."
+        },
+        "error": {
+          "title": "Fel!",
+          "message": {
+            "default": "Det gick inte att skapa arbetsuppgiftstypen. Försök igen!",
+            "conflict": "Typen {name} finns redan. Välj ett annat namn."
+          }
+        }
+      }
+    },
+    "update": {
+      "title": "Uppdatera arbetsuppgiftstyp",
+      "button": "Uppdatera arbetsuppgiftstyp",
+      "toast": {
+        "success": {
+          "title": "Klart!",
+          "message": "Arbetsuppgiftstypen {name} har uppdaterats."
+        },
+        "error": {
+          "title": "Fel!",
+          "message": {
+            "default": "Det gick inte att uppdatera arbetsuppgiftstypen. Försök igen!",
+            "conflict": "Typen {name} finns redan. Välj ett annat namn."
+          }
+        }
+      }
+    },
+    "create_update": {
+      "form": {
+        "name": {
+          "placeholder": "Ge arbetsuppgiftstypen ett unikt namn"
+        },
+        "description": {
+          "placeholder": "Beskriv vad arbetsuppgiftstypen är avsedd för och när den ska användas."
+        }
+      }
+    },
+    "enable_disable": {
+      "toast": {
+        "loading": "{action} arbetsuppgiftstypen {name}",
+        "success": {
+          "title": "Klart!",
+          "message": "Arbetsuppgiftstypen {name} har {action}."
+        },
+        "error": {
+          "title": "Fel!",
+          "message": "Det gick inte att {action} arbetsuppgiftstypen. Försök igen!"
+        }
+      },
+      "tooltip": "Klicka för att {action}"
+    },
+    "change_confirmation": {
+      "title": "Vill du byta arbetsuppgiftstyp?",
+      "description": "Om du byter arbetsuppgiftstyp kan värden för anpassade egenskaper som hör till den nuvarande typen gå förlorade. Åtgärden kan inte ångras.",
+      "button": {
+        "loading": "Byter",
+        "default": "Byt typ"
+      }
+    },
+    "empty_state": {
+      "enable": {
+        "title": "Aktivera arbetsuppgiftstyper",
+        "description": "Forma arbetsuppgifterna efter ditt arbete med arbetsuppgiftstyper. Anpassa med ikoner, bakgrunder och egenskaper och konfigurera dem för det här projektet.",
+        "primary_button": {
+          "text": "Aktivera"
+        },
+        "confirmation": {
+          "title": "När arbetsuppgiftstyper har aktiverats kan de inte inaktiveras.",
+          "description": "Arbetsuppgiften i Pi-Plane blir standardtyp för arbetsuppgifter i projektet och visas med sin ikon och bakgrund i projektet.",
+          "button": {
+            "default": "Aktivera",
+            "loading": "Konfigurerar"
+          }
+        }
+      },
+      "get_pro": {
+        "title": "Skaffa Pro för att aktivera arbetsuppgiftstyper.",
+        "description": "Forma arbetsuppgifterna efter ditt arbete med arbetsuppgiftstyper. Anpassa med ikoner, bakgrunder och egenskaper och konfigurera dem för det här projektet.",
+        "primary_button": {
+          "text": "Skaffa Pro"
+        }
+      },
+      "upgrade": {
+        "title": "Uppgradera för att aktivera arbetsuppgiftstyper.",
+        "description": "Forma arbetsuppgifterna efter ditt arbete med arbetsuppgiftstyper. Anpassa med ikoner, bakgrunder och egenskaper och konfigurera dem för det här projektet.",
+        "primary_button": {
+          "text": "Uppgradera"
+        }
+      }
+    }
+  },
+  "work_item_type_hierarchy": {
+    "settings": {
+      "title": "Hierarki",
+      "tab_label": "Hierarki",
+      "description": "Ställ in hierarkinivåer för att organisera arbetet. Varje nivå har en överordnad relation till objektet direkt ovanför och en underordnad relation till objektet direkt nedanför. ",
+      "sidebar_label": "Hierarki",
+      "enable_control": {
+        "title": "Aktivera hierarki",
+        "description": "Skapa överordnade och underordnade relationer mellan olika arbetsuppgiftstyper.",
+        "tooltip": "Du kan inte inaktivera hierarkin när den väl har aktiverats."
+      },
+      "workspace_work_item_types_disabled_banner": {
+        "content": "Definiera arbetsuppgiftstyper först för att skapa en ny hierarki.",
+        "cta": "Inställningar för arbetsuppgiftstyper"
+      }
+    },
+    "levels": {
+      "max_level_placeholder": "Dra och släpp en typ för att lägga till en ny hierarkinivå",
+      "empty_level_placeholder": "Dra och släpp en arbetsuppgiftstyp till nivå {level}",
+      "drag_tooltip": "Dra för att ändra nivå",
+      "quick_actions": {
+        "set_as_default": {
+          "label": "Ange som standard",
+          "toast": {
+            "loading": "Anger som standard...",
+            "success": {
+              "title": "Klart!",
+              "message": "Hierarkinivå {level} har angetts som standard."
+            },
+            "error": {
+              "title": "Fel!",
+              "message": "Det gick inte att ange hierarkinivå {level} som standard. Försök igen."
+            }
+          }
+        }
+      },
+      "update_level_toast": {
+        "loading": "Flyttar {workItemTypeName} till nivå {level}...",
+        "success": {
+          "title": "Klart!",
+          "message": "{workItemTypeName} har flyttats till nivå {level}."
+        }
+      }
+    },
+    "break_hierarchy_modal": {
+      "title": "Valideringsfel!",
+      "content": {
+        "intro": "Arbetsuppgiftstypen {workItemTypeName} har:",
+        "parent_items": "{count, plural, one {överordnad arbetsuppgift} other {överordnade arbetsuppgifter}}",
+        "child_items": "{count, plural, one {underuppgift} other {underuppgifter}}",
+        "parent_line_suffix_when_also_children": ", och ",
+        "footer": "Den här ändringen tar bort överordnade och underordnade relationer från befintliga arbetsuppgifter av typen {workItemTypeName}."
+      },
+      "confirm_input": {
+        "label": "Skriv ”Confirm” för att fortsätta.",
+        "placeholder": "Confirm"
+      },
+      "error_toast": {
+        "title": "Fel!",
+        "message": "Det gick inte att bryta hierarkin. Försök igen."
+      },
+      "confirm_button": {
+        "loading": "Tillämpar",
+        "default": "Tillämpa och ta bort länkar"
+      }
+    },
+    "work_item_modal": {
+      "invalid_work_item_type_create_toast": {
+        "title": "Fel!",
+        "message": "Den valda arbetsuppgiftstypen kan inte användas för att skapa en ny arbetsuppgift eftersom den bryter mot hierarkireglerna."
+      },
+      "invalid_work_item_type_update_toast": {
+        "title": "Fel!",
+        "message": "Arbetsuppgiftstypen kan inte uppdateras eftersom den bryter mot hierarkireglerna."
+      }
+    },
+    "work_item_type_modal": {
+      "level": "Hierarkinivå",
+      "invalid_level_toast": {
+        "title": "Fel!",
+        "message": "Arbetsuppgiftstypen kan inte uppdateras eftersom den bryter mot hierarkireglerna."
+      }
+    }
+  }
+}

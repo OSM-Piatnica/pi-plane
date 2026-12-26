@@ -1,0 +1,142 @@
+{
+  "notification": {
+    "label": "Inkorg",
+    "page_label": "{workspace} - Inkorg",
+    "options": {
+      "mark_all_as_read": "Markera alla som lästa",
+      "mark_read": "Markera som läst",
+      "mark_unread": "Markera som oläst",
+      "refresh": "Uppdatera",
+      "filters": "Inkorgsfilter",
+      "show_unread": "Visa olästa",
+      "show_snoozed": "Visa uppskjutna",
+      "show_archived": "Visa arkiverade",
+      "mark_archive": "Arkivera",
+      "mark_unarchive": "Avarkivera",
+      "mark_snooze": "Skjut upp",
+      "mark_unsnooze": "Ångra uppskjutning"
+    },
+    "toasts": {
+      "read": "Aviseringen har markerats som läst",
+      "unread": "Aviseringen har markerats som oläst",
+      "archived": "Aviseringen har arkiverats",
+      "unarchived": "Aviseringen har avarkiverats",
+      "snoozed": "Aviseringen har skjutits upp",
+      "unsnoozed": "Uppskjutningen av aviseringen har ångrats"
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Välj för att visa detaljer."
+      },
+      "all": {
+        "title": "Inga arbetsuppgifter tilldelade",
+        "description": "Uppdateringar för arbetsuppgifter som tilldelats dig visas\n här"
+      },
+      "mentions": {
+        "title": "Inga arbetsuppgifter tilldelade",
+        "description": "Uppdateringar för arbetsuppgifter som tilldelats dig visas\n här"
+      }
+    },
+    "tabs": {
+      "all": "Alla",
+      "mentions": "Omnämnanden"
+    },
+    "filter": {
+      "assigned": "Tilldelade till mig",
+      "created": "Skapade av mig",
+      "subscribed": "Prenumererade av mig"
+    },
+    "snooze": {
+      "1_day": "1 dag",
+      "3_days": "3 dagar",
+      "5_days": "5 dagar",
+      "1_week": "1 vecka",
+      "2_weeks": "2 veckor",
+      "custom": "Anpassad"
+    },
+    "content": {
+      "duplicate_added": "markerade den här arbetsuppgiften som dubblett",
+      "duplicate_removed": "tog bort dubblettmarkeringen från den här arbetsuppgiften",
+      "assignee_added": "lade till tilldelad",
+      "assignee_removed": "tog bort tilldelad",
+      "start_date_set": "angav startdatum",
+      "start_date_removed": "tog bort startdatumet",
+      "finish_date_set": "angav slutdatum",
+      "finish_date_removed": "tog bort slutdatumet",
+      "due_date_set": "angav förfallodatum",
+      "due_date_removed": "tog bort förfallodatumet",
+      "duration_set": "angav varaktighet",
+      "duration_removed": "tog bort varaktigheten",
+      "label_added": "lade till etikett",
+      "label_removed": "tog bort etikett",
+      "parent_added": "lade till överordnad",
+      "parent_removed": "tog bort överordnad",
+      "relates_to": "markerade den här arbetsuppgiften som relaterad till en annan arbetsuppgift",
+      "commented": "kommenterade",
+      "restored": "återställde arbetsuppgiften",
+      "archived": "arkiverade arbetsuppgiften",
+      "created_and_assigned": "skapade arbetsuppgiften och tilldelade den till dig",
+      "mentioned_you": "nämnde dig",
+      "description_updated": "uppdaterade beskrivningen till",
+      "estimate_updated": "ändrade estimatet till",
+      "state_updated": "ändrade statusen till",
+      "priority_updated": "ändrade prioriteten till",
+      "name_updated": "ändrade titeln till",
+      "type_updated": "ändrade arbetsuppgiftstypen till",
+      "cycle_added": "lade till arbetsuppgiften i cykeln",
+      "cycle_updated": "ändrade cykeln till",
+      "cycle_removed": "tog bort arbetsuppgiften från cykeln",
+      "module_added": "lade till arbetsuppgiften i modulen",
+      "module_updated": "ändrade modulen till",
+      "module_removed": "tog bort arbetsuppgiften från modulen",
+      "link_added": "lade till en länk",
+      "link_updated": "uppdaterade en länk",
+      "link_removed": "tog bort en länk",
+      "attachment_added": "lade till en bilaga",
+      "attachment_removed": "tog bort en bilaga",
+      "blocking_added": "markerade den här arbetsuppgiften som blockerande för",
+      "blocking_removed": "tog bort blockeringsrelationen",
+      "blocked_by_added": "markerade den här arbetsuppgiften som blockerad av",
+      "blocked_by_removed": "tog bort relationen blockerad av",
+      "generic_updated": "uppdaterade arbetsuppgiften",
+      "end_punctuation": ".",
+      "approval_version_added": "lade till version <value/> för godkännande",
+      "approval_step_unlocked": "gjorde ditt godkännandesteg <value/> tillgängligt",
+      "approval_step_approved": "godkände steget <value/>",
+      "approval_corrections_requested": "begärde rättelser av version <value/>",
+      "approval_approved": "godkände version <value/>",
+      "approval_escalated": "Förfallodatumet för godkännandesteget <value/> har passerat",
+      "approval_corrections_answered": "besvarade rättelserna, se version <value/>",
+      "approval_version_withdrawn": "drog tillbaka version <value/>",
+      "approval_delegated": "delegerade godkännandesteget <value/> till dig"
+    },
+    "access_request": {
+      "approved": "godkände din begäran om att gå med i <value/>",
+      "rejected": "avslog din begäran om att gå med i <value/>",
+      "requested": "begärde åtkomst till <value/>"
+    },
+    "group_assignment": {
+      "admin": "tilldelade gruppen du administrerar, <value/>, till den här arbetsuppgiften",
+      "member": "tilldelade din grupp <value/> till den här arbetsuppgiften"
+    },
+    "group_membership": {
+      "added": "lade till dig i gruppen <value/>",
+      "added_admin": "lade till dig i gruppen <value/> som administratör",
+      "promoted": "gjorde dig till administratör för gruppen <value/>",
+      "demoted": "ändrade din roll i gruppen <value/> till medlem"
+    }
+  },
+  "notification_ui": {
+    "snooze_modal": {
+      "date_required": "Välj ett datum",
+      "no_time_available": "Ingen ledig tid för det här datumet.",
+      "pick_date": "Välj ett datum",
+      "pick_time": "Välj en tid",
+      "select_date": "Välj datum",
+      "select_time": "Välj en tid",
+      "submitting": "Skickar...",
+      "time_required": "Välj en tid",
+      "title": "Anpassa tid för att skjuta upp"
+    }
+  }
+}

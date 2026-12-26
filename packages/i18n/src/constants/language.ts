@@ -35,6 +35,7 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
   { label: "Nederlands", value: "nl" },
   { label: "Български", value: "bg" },
   { label: "Беларуская", value: "be" },
+  { label: "Svenska", value: "sv" },
 ];
 
 export const LANGUAGE_STORAGE_KEY = "userLanguage";

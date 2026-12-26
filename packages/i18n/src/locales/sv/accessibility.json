@@ -1,0 +1,64 @@
+{
+  "aria_labels": {
+    "projects_sidebar": {
+      "workspace_logo": "Logotyp för arbetsyta",
+      "open_workspace_switcher": "Öppna växlare för arbetsyta",
+      "open_user_menu": "Öppna användarmeny",
+      "open_command_palette": "Öppna kommandopaletten",
+      "open_extended_sidebar": "Öppna utökad sidopanel",
+      "close_extended_sidebar": "Stäng utökad sidopanel",
+      "open_workspace_menu": "Öppna arbetsytans meny",
+      "close_workspace_menu": "Stäng arbetsytans meny",
+      "create_favorites_folder": "Skapa favoritmapp",
+      "open_folder": "Öppna mapp",
+      "close_folder": "Stäng mapp",
+      "open_favorites_menu": "Öppna favoritmenyn",
+      "close_favorites_menu": "Stäng favoritmenyn",
+      "enter_folder_name": "Ange mappnamn",
+      "create_new_project": "Skapa nytt projekt",
+      "open_projects_menu": "Öppna projektmenyn",
+      "close_projects_menu": "Stäng projektmenyn",
+      "toggle_quick_actions_menu": "Växla snabbåtgärdsmeny",
+      "open_project_menu": "Öppna projektmeny",
+      "close_project_menu": "Stäng projektmeny",
+      "collapse_sidebar": "Fäll ihop sidopanelen",
+      "expand_sidebar": "Expandera sidopanelen",
+      "edition_badge": "Öppna dialogrutan för betalplaner"
+    },
+    "auth_forms": {
+      "clear_email": "Rensa e-postadress",
+      "show_password": "Visa lösenord",
+      "hide_password": "Dölj lösenord",
+      "close_alert": "Stäng varningen",
+      "close_popover": "Stäng popover-fönstret"
+    },
+    "breadcrumb": {
+      "trail": "Länkstig",
+      "show_more": "Visa fler delar av länkstigen"
+    },
+    "common": {
+      "more_actions": "Fler åtgärder",
+      "resize_column": "Ändra kolumnbredd",
+      "remove": "Ta bort"
+    },
+    "color_picker": {
+      "open": "Öppna färgväljare",
+      "swatches": "Förinställda färger",
+      "hex_input": "Hexfärg"
+    },
+    "calendar": {
+      "choose_month": "Välj månad",
+      "choose_year": "Välj år",
+      "previous_month": "Föregående månad",
+      "next_month": "Nästa månad",
+      "previous_year": "Föregående år",
+      "next_year": "Nästa år",
+      "previous_year_page": "Föregående 12 år",
+      "next_year_page": "Nästa 12 år",
+      "month_view": "Välj månad för {year}",
+      "year_view": "Välj år från {first_year} till {last_year}",
+      "today_date": "I dag, {date}",
+      "selected_date": "{date}, valt"
+    }
+  }
+}

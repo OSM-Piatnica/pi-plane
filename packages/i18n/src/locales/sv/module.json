@@ -1,0 +1,55 @@
+{
+  "module": {
+    "label": "{count, plural, one {Modul} other {Moduler}}",
+    "no_module": "Ingen modul",
+    "select": "Lägg till moduler",
+    "sub_issues": {
+      "add": {
+        "title": "Lägga till underuppgifterna också?",
+        "content": "De här arbetsuppgifterna har underuppgifter: {names}. Vill du lägga till alla deras underuppgifter i modulen också?",
+        "confirm": "Ja, lägg till dem",
+        "decline": "Nej, utelämna dem"
+      },
+      "remove": {
+        "title": "Ta bort underuppgifterna också?",
+        "content": "De här arbetsuppgifterna har underuppgifter: {names}. Vill du ta bort alla deras underuppgifter från modulen också?",
+        "confirm": "Ja, ta bort dem",
+        "decline": "Nej, behåll dem"
+      }
+    }
+  },
+  "module_ui": {
+    "favorite": "Favorit",
+    "status": "Status",
+    "no_lead": "Ingen ansvarig",
+    "custom": "Anpassad",
+    "archive_success_title": "Arkiveringen lyckades",
+    "archive_success_message": "Dina arkiv finns i projektarkiven.",
+    "archive_error": "Det gick inte att arkivera modulen. Försök igen.",
+    "archive_modal_title": "Arkivera modulen {name}",
+    "archive_modal_description": "Vill du verkligen arkivera modulen? Alla dina arkiv kan återställas senare.",
+    "delete_modal_description": "Vill du verkligen ta bort modulen \"{name}\"? All data som hör till modulen tas bort permanent. Åtgärden går inte att ångra.",
+    "create_success": "Modulen har skapats.",
+    "create_error": "Det gick inte att skapa modulen. Försök igen.",
+    "update_error": "Det gick inte att uppdatera modulen. Försök igen.",
+    "restore_success_message": "Din modul finns bland projektets moduler.",
+    "restore_error": "Det gick inte att återställa modulen. Försök igen.",
+    "no_matching_modules": "Inga matchande moduler",
+    "remove_filters_hint": "Ta bort filtren för att se alla moduler",
+    "remove_search_hint": "Ta bort sökvillkoren för att se alla moduler",
+    "url_placeholder": "Skriv eller klistra in en URL",
+    "link_title_placeholder": "Hur du vill att länken ska visas",
+    "adding_link": "Lägger till länk",
+    "updating_link": "Uppdaterar länk",
+    "adding_to_favorites": "Lägger till modulen i favoriter...",
+    "removing_from_favorites": "Tar bort modulen från favoriter...",
+    "added_to_favorites": "Modulen har lagts till i favoriter.",
+    "removed_from_favorites": "Modulen har tagits bort från favoriter.",
+    "add_favorite_error": "Det gick inte att lägga till modulen i favoriter. Försök igen.",
+    "remove_favorite_error": "Det gick inte att ta bort modulen från favoriter. Försök igen.",
+    "work_items_in_module": "Arbetsuppgifter i den här modulen: {count}",
+    "not_found_title": "Modulen finns inte",
+    "not_found_description": "Modulen du letar efter finns inte eller har tagits bort.",
+    "view_other_modules": "Visa andra moduler"
+  }
+}

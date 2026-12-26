@@ -33,6 +33,7 @@ _APPROVAL_REVIEW_NAMES = {
     "ro": ("Aprobare", "Revizuire"),
     "ru": ("Одобрение", "Проверка"),
     "sk": ("Schválenie", "Revízia"),
+    "sv": ("Godkännande", "Granskning"),
     "tr-TR": ("Onay", "İnceleme"),
     "uk": ("Затвердження", "Перевірка"),
     "vi-VN": ("Phê duyệt", "Xem xét"),

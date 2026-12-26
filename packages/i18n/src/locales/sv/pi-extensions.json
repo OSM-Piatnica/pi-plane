@@ -1,0 +1,1824 @@
+{
+  "account_settings": {
+    "api_tokens": {
+      "heading": "Personliga åtkomsttoken"
+    }
+  },
+  "app_rail": {
+    "preferences": {
+      "default_app": "Standardapp",
+      "default_app_description": "Appen som öppnas när du går in i den här arbetsytan.",
+      "heading": "Appar",
+      "last_used_app": "Senast använda appen",
+      "resume_last_used": "Fortsätt i den senast använda appen",
+      "workspace_default": "Arbetsytans standard: {app}"
+    },
+    "switch_to": {
+      "projects": "Byt till Projekt",
+      "initiatives": "Byt till Initiativ",
+      "lite": "Byt till Mina uppgifter",
+      "wiki": "Byt till Wiki",
+      "approvals": "Byt till Godkännanden"
+    },
+    "apps": {
+      "initiatives": "Initiativ",
+      "lite": "Mina uppgifter",
+      "wiki": "Wiki",
+      "approvals": "Godkännanden"
+    },
+    "open_projects": "Öppna Projekt",
+    "hint": {
+      "title": "Dina appar finns till vänster",
+      "description": "Fältet till vänster växlar mellan apparna i den här arbetsytan: {apps}. Tryck på G och sedan en siffra för att hoppa till en av dem.",
+      "dismiss": "Jag förstår"
+    }
+  },
+  "approve": "Godkänn",
+  "baseline": {
+    "active": "aktiv",
+    "bar_tooltip": "{name}: {start} – {end}",
+    "compare": "Jämför med den här baslinjen",
+    "delete_confirm": "Ta bort baslinjen \"{name}\"? Det går inte att ångra.",
+    "delete_error": "Det gick inte att ta bort baslinjen.",
+    "delete_title": "Ta bort baslinje",
+    "deleted": "Baslinjen har tagits bort.",
+    "end_variance_tooltip": "Planens slut: {variance}.",
+    "label": "Baslinje",
+    "limit_reached": "Ett projekt har högst {count} baslinjer. Ta bort en först.",
+    "load_error": "Det gick inte att läsa in baslinjen.",
+    "none": "Inga baslinjer sparade än",
+    "on_plan": "enligt plan",
+    "rename": "Byt namn",
+    "rename_title": "Byt namn på baslinje",
+    "save": "Spara baslinje",
+    "save_description": "Sparar de aktuella datumen för projektets arbetsuppgifter som en ny baslinje och gör den till den aktiva.",
+    "save_error": "Det gick inte att spara baslinjen.",
+    "saved": "Baslinjen har sparats.",
+    "saved_baselines": "Sparade baslinjer",
+    "saved_deadline": "Förfallodatum i {name}: {date}",
+    "set_active": "Gör aktiv",
+    "show": "Visa baslinje",
+    "tooltip": "Visar den sparade planen som ett grått spår under varje stapel, med skillnaden i arbetsdagar.",
+    "update_error": "Det gick inte att ändra baslinjen.",
+    "variance_days": "{days} d"
+  },
+  "duration": "Varaktighet",
+  "duration_days": "{count, plural, one {# dag} other {# dagar}}",
+  "epic": {
+    "all": "Alla epics"
+  },
+  "exporter": {
+    "csv_comma": {
+      "description": "Exportera till CSV med komma som avgränsare.",
+      "short_description": "CSV med komma",
+      "title": "CSV (komma)"
+    },
+    "csv_semicolon": {
+      "description": "Exportera till CSV med semikolon som avgränsare för Excel.",
+      "short_description": "CSV med semikolon",
+      "title": "CSV (semikolon, Excel)"
+    }
+  },
+  "importer": {
+    "github": {
+      "description": "Importera arbetsuppgifter från kodförråd i GitHub och synkronisera dem.",
+      "title": "Github"
+    },
+    "jira": {
+      "description": "Importera arbetsuppgifter och epics från projekt och epics i Jira.",
+      "title": "Jira"
+    }
+  },
+  "issue": {
+    "add": {
+      "duration": "Lägg till varaktighet"
+    },
+    "relation": {
+      "conflict": {
+        "date": {
+          "blocked_by": "{issue} kan inte börja förrän {related} är klar (relationen blockerad av).",
+          "blocking": "{issue} måste vara klar innan {related} börjar (relationen blockerar).",
+          "finish_after": "{issue} kan inte avslutas före {related} (relationen avslutas efter).",
+          "finish_after_start": "{issue} kan inte avslutas innan {related} börjar (relationen avslutas efter start).",
+          "finish_before": "{issue} måste avslutas senast samtidigt som {related} (relationen avslutas före).",
+          "start_after": "{issue} kan inte börja före {related} (relationen börjar efter).",
+          "start_before": "{issue} måste börja senast samtidigt som {related} (relationen börjar före).",
+          "start_before_finish": "{issue} måste börja senast när {related} avslutas (relationen börjar före avslut)."
+        },
+        "status": {
+          "finish_after": "{issue} kan inte slutföras förrän {related} har slutförts (relationen avslutas efter).",
+          "finish_after_start": "{issue} kan inte slutföras förrän {related} har påbörjats (relationen avslutas efter start).",
+          "start_after": "{issue} kan inte börja förrän {related} har påbörjats (relationen börjar efter)."
+        },
+        "self": "{issue} kan inte relateras till sig själv.",
+        "cycle": "{issue} och {related} skulle hamna i en slinga av relationer. Ta bort den motsatta relationen först.",
+        "lag_suffix": " Relationens fördröjning: {lag} d."
+      },
+      "date_conflict": "De här datumen står i konflikt med befintliga beroenden. Justera relaterade arbetsuppgifter eller ta bort beroendet först.",
+      "dependency_create_failed": "Det gick inte att skapa beroendet. Försök igen.",
+      "dependency_created": "Beroendet mellan arbetsuppgifterna har skapats.",
+      "lag": {
+        "hint": "Dagar mellan de två datumen; ett negativt tal låter dem överlappa.",
+        "invalid": "Ange ett helt antal dagar mellan -{max} och {max}.",
+        "label": "Fördröjning (dagar)",
+        "update_failed": "Det gick inte att ändra fördröjningen."
+      },
+      "reschedule": {
+        "confirm": "Flytta dem",
+        "content": "Den här ändringen skulle bryta beroenden. De här arbetsuppgifterna kan flyttas senare, med bibehållen varaktighet, så att alla beroenden fortfarande håller:",
+        "deadline_overrun": "{issue} kommer att överskrida sitt förfallodatum med {count, plural, one {# arbetsdag} other {# arbetsdagar}}.",
+        "deadline_overrun_more": "{issue} har redan passerat sitt förfallodatum med {previous, plural, one {# arbetsdag} other {# arbetsdagar}} och kommer att överskrida det med {count, plural, one {# arbetsdag} other {# arbetsdagar}}.",
+        "save": "Spara",
+        "sub_items_content": "Den här arbetsuppgiften har underuppgifter. De kan flyttas med den lika många arbetsdagar, med bibehållen varaktighet.",
+        "sub_items_dependents": "Arbetsuppgifter som beror på dem flyttas också:",
+        "sub_items_title": "Flytta även underuppgifterna?",
+        "sub_items_toggle": "{count, plural, one {Flytta även underuppgiften} other {Flytta även de # underuppgifterna}}",
+        "title": "Flytta även de beroende arbetsuppgifterna?"
+      },
+      "duplicate_cancel": {
+        "confirm": "Flytta till avbrutna",
+        "content": "{issue} är nu markerad som dubblett av {originals}. Vill du flytta den till ”{state}”? Den förblir länkad och synlig.",
+        "failed": "Det gick inte att avbryta arbetsuppgiften.",
+        "keep": "Behåll den öppen",
+        "title": "Avbryta den här arbetsuppgiften?"
+      }
+    },
+    "edit_restricted": "Endast de tilldelade för den här arbetsuppgiften, projektledaren och projektadministratörer kan ändra den."
+  },
+  "project_create": {
+    "advanced": {
+      "description": "Regler och relationstyper. Du kan ändra dem senare i projektets inställningar för arbetsflöden.",
+      "title": "Avancerade alternativ"
+    },
+    "created": "Projektet {name} har skapats.",
+    "features": {
+      "cycles": {
+        "description": "Planera arbete i återkommande tidsperioder.",
+        "label": "Cykler"
+      },
+      "description": "Välj vilka funktioner som ska vara aktiverade för projektet.",
+      "intake": {
+        "description": "Sortera inkommande arbete innan det läggs till i projektet.",
+        "label": "Intake"
+      },
+      "modules": {
+        "description": "Gruppera arbete i upplägg som liknar delprojekt.",
+        "label": "Moduler"
+      },
+      "pages": {
+        "description": "Skapa dokumentationssidor för projektet.",
+        "label": "Sidor"
+      },
+      "time_tracking": {
+        "description": "Spåra tid som läggs på arbetsuppgifter.",
+        "label": "Tidsspårning"
+      },
+      "title": "Projektfunktioner",
+      "views": {
+        "description": "Spara och dela sorteringar, filter och layouter.",
+        "label": "Vyer"
+      },
+      "work_item_types": {
+        "assign_failed": "Projektet skapades, men arbetsuppgiftstyperna kunde inte tilldelas.",
+        "assign_hint": "Välj vilka av arbetsytans typer som ska finnas i projektet.",
+        "assign_label": "Tilldela arbetsuppgiftstyper",
+        "description": "Dela in arbetet i slag, till exempel Uppgift eller Bugg, med egna fält för varje. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
+        "label": "Ytterligare arbetsuppgiftstyper",
+        "no_types_hint": "Det finns inga aktiva arbetsuppgiftstyper i arbetsytan. Skapa dem först i arbetsytans inställningar."
+      }
+    }
+  },
+  "project_settings": {
+    "workflows": {
+      "add_approval": "Lägg till godkännandespärr",
+      "add_transition": "Lägg till övergång",
+      "allow_creation": "Tillåt nya arbetsuppgifter i den här statusen",
+      "approval": "Godkännande",
+      "approval_error": "Det gick inte att behandla godkännandet.",
+      "approved_success": "Övergången har godkänts.",
+      "blocker_message": "Arbetsflödet tillåter inte den här övergången.",
+      "builder_description": "Expandera en status för att ställa in tillåtna övergångar och godkännandespärrar.",
+      "builder_title": "Arbetsflödesbyggare",
+      "disabled_success": "Arbetsflöden har inaktiverats för projektet.",
+      "enable_description": "När det är aktiverat följer arbetsuppgifterna de inställda statusövergångarna och godkännandereglerna.",
+      "enable_title": "Aktivera arbetsflöden",
+      "enabled_success": "Arbetsflöden har aktiverats för projektet.",
+      "enabling": "Uppdaterar inställningarna för arbetsflöden...",
+      "paused": "Pausad",
+      "pending_approval_description": "Flytten från {from} till {to} väntar på godkännande.",
+      "pending_approval_title": "Godkännande krävs",
+      "rejected_success": "Övergången har avvisats.",
+      "resolving_approval": "Behandlar godkännandet...",
+      "rules": {
+        "heading": "Regler",
+        "description": "Projektregler som gäller för sig, oavsett om arbetsflöden är aktiverade.",
+        "parent_completion": {
+          "description": "En arbetsuppgift kan inte slutföras så länge den har underuppgifter som varken är slutförda eller avbrutna. Om en avslutad underuppgift öppnas igen under en slutförd överordnad får du frågan om även den överordnade ska öppnas igen.",
+          "title": "Slutför en överordnad först när dess underuppgifter är klara"
+        },
+        "reopen_parent": {
+          "confirm": "Öppna igen",
+          "content": "Projektet tillåter inte att en överordnad förblir slutförd medan en underuppgift är öppen. Följande slutförda överordnade öppnas också igen: {names}",
+          "title": "Öppna även de överordnade arbetsuppgifterna igen?"
+        },
+        "blocked_status": {
+          "description": "En arbetsuppgift kan inte flyttas till en påbörjad eller slutförd status så länge en arbetsuppgift som blockerar den är öppen (slutförda och avbrutna blockerare räknas inte). Det går fortfarande att ligga kvar i backlog eller att göra, och att avbryta.",
+          "title": "Påbörja eller slutför en uppgift först när det som blockerar den är klart"
+        },
+        "assignee_edit": {
+          "description": "När en arbetsuppgift har en tilldelad kan bara de tilldelade, projektledaren och projektadministratörer ändra den: fält, status, datum, underuppgifter, relationer, länkar, bilagor, cykler och moduler, borttagning och arkivering. Alla kan fortfarande kommentera. Arbetsuppgifter utan tilldelad är öppna för alla medlemmar.",
+          "title": "Endast tilldelade, projektledaren och administratörer kan ändra en arbetsuppgift"
+        },
+        "reschedule_offer": {
+          "description": "När en datumändring skulle bryta ett beroende erbjuds du att flytta fram de beroende arbetsuppgifterna i stället för att ändringen nekas, och att flytta underuppgifterna till en flyttad överordnad tillsammans med den. När det är avstängt nekas en sådan ändring och underuppgifterna ligger kvar där de är.",
+          "title": "Erbjud att flytta beroende arbetsuppgifter"
+        }
+      },
+      "save_error": "Det gick inte att spara arbetsflödets konfiguration.",
+      "save_success": "Arbetsflödets konfiguration har sparats.",
+      "toggle_error": "Det gick inte att uppdatera inställningarna för arbetsflöden.",
+      "transition": "Övergång",
+      "transition_count": "{count, plural, one {# övergång} other {# övergångar}}",
+      "transitions_configured": "övergångar inställda",
+      "relation_types": {
+        "heading": "Relationstyper",
+        "description": "Välj vilka relationer som kan läggas till i projektet. Blockering finns alltid, och befintliga relationer finns kvar när en typ stängs av.",
+        "schedule": {
+          "description": "Börjar före, slutar före och börjar före slut, med valfri fördröjning i dagar.",
+          "title": "Schemaberoenden"
+        },
+        "traceability": {
+          "description": "Implementerar, orsakar, klonar och testar, samt deras omvändningar.",
+          "title": "Spårbarhetsrelationer"
+        },
+        "relates_to": {
+          "description": "En enkel länk mellan två uppgifter.",
+          "title": "Relaterar till"
+        },
+        "duplicate": {
+          "description": "Markera en uppgift som dubblett av en annan.",
+          "title": "Dubblett"
+        }
+      }
+    },
+    "documents": {
+      "heading": "Dokument",
+      "description": "Var projektets nya dokument sparas: arbetsytans standard, ett annat bibliotek eller Pi-Plane-lagring, och i vilken mapp.",
+      "not_configured": "SharePoint är inte konfigurerat på den här instansen, så projektets dokument sparas i Pi-Plane-lagring. En instansadministratör konfigurerar det i God Mode, under Integrations → SharePoint.",
+      "native_name": "Pi-Plane-lagring",
+      "store": {
+        "label": "Nya dokument sparas i",
+        "workspace": "Arbetsytans standard ({name})",
+        "sharepoint": "Ett av arbetsytans bibliotek",
+        "native": "Pi-Plane-lagring"
+      },
+      "no_libraries": "Arbetsytan har inga dokumentbibliotek än. Arbetsytans administratörer lägger till dem i arbetsytans inställningar, under Dokumentbibliotek.",
+      "library": "Bibliotek",
+      "folder": "Projektmapp",
+      "folder_hint": "I bibliotekets rotmapp; tomt betyder {identifier}. Nya dokument sparas i {path}, och en arbetsuppgifts dokument i en mapp med arbetsuppgiftens namn inuti den.",
+      "existing_stay": "Redan sparade dokument flyttas inte.",
+      "saved": "Sparat.",
+      "current": {
+        "label": "Nya dokument sparas i",
+        "sharepoint": "SharePoint, biblioteket {library}, mappen {folder}",
+        "native": {
+          "chosen": "Pi-Plane-lagring, enligt valet för det här projektet.",
+          "no_library": "Pi-Plane-lagring: arbetsytan har inget standardbibliotek för dokument.",
+          "sharepoint_off": "Pi-Plane-lagring: SharePoint är inte konfigurerat på den här instansen."
+        }
+      },
+      "open_folder": "Öppna mappen i SharePoint",
+      "open_root_folder": "Öppna bibliotekets mapp i SharePoint",
+      "folder_not_yet": "Projektets mapp skapas med det första dokumentet."
+    }
+  },
+  "project_templates": {
+    "loading": "Läser in mallar…",
+    "none": "Ingen mall",
+    "select_placeholder": "Välj en mall"
+  },
+  "project_views": {
+    "empty_state": {
+      "filter": {
+        "description": "Inga vyer matchar sökkriterierna. \n Skapa en ny vy i stället.",
+        "title": "Inga matchande vyer"
+      }
+    }
+  },
+  "reject": "Avvisa",
+  "schedule_analysis": {
+    "critical_bar": "På den kritiska linjen: en försening flyttar projektets slut",
+    "critical_path": "Kritisk linje",
+    "critical_path_tooltip": "Markerar de arbetsuppgifter vars försening flyttar projektets slut.",
+    "cycles": "Vissa arbetsuppgifter beror på varandra i en cirkel; de relationerna har utelämnats.",
+    "filter_ignored": "Filtret Kritisk linje utelämnades: för många arbetsuppgifter har datum för att den kritiska linjen ska kunna beräknas.",
+    "float": "Slack",
+    "float_critical": "Ingen (kritisk linje)",
+    "float_days": "{count, plural, one {# arbetsdag} other {# arbetsdagar}}",
+    "float_help": "Arbetsdagar som den här arbetsuppgiften kan försenas utan att projektets slut flyttas",
+    "inverted": "Vissa arbetsuppgifter slutar innan de börjar; de har utelämnats.",
+    "load_error": "Det gick inte att läsa in den kritiska linjen.",
+    "needed_by": "Behövs senast",
+    "needed_by_help": "Senaste sluttid som låter de arbetsuppgifter som beror på den här hålla sina förfallodatum",
+    "truncated": "Endast de första daterade arbetsuppgifterna analyserades (gräns: {count}). Ingenting markeras."
+  },
+  "settings_empty_state": {
+    "imports": {
+      "description": "Du har inga importposter just nu. När du har importerat en fil till ett projekt visas alla poster här.",
+      "title": "Inga importer än"
+    }
+  },
+  "work_item_templates": {
+    "apply_failed_toast": "Det gick inte att tillämpa arbetsuppgiftsmallen.",
+    "approver_for_step": "{step} · {group}",
+    "approver_placeholder": "Välj en person",
+    "approvers_required": "Välj en godkännare för varje steg.",
+    "approvers_title": "Godkännare",
+    "dropdown_placeholder": "Mall",
+    "loading": "Läser in mallar…",
+    "none": "Ingen mall",
+    "workflow_unresolved": "Ingen aktiv medlem i gruppen ”{group}” tillhör projektet, så steget ”{step}” kan inte godkännas. Mallen tillämpades inte."
+  },
+  "work_item_types": {
+    "acceptance_option": "Godkännande",
+    "acceptance_unavailable": "Godkännanden kräver arbetsuppgiftstyper, som inte är aktiverade för det här projektet.",
+    "loading": "Läser in typer…",
+    "milestone_after_due": "Efter förfallodatumet",
+    "property_values_save_failed": "Arbetsuppgiften skapades, men de extra egenskaperna kunde inte sparas. Fyll i dem i arbetsuppgiftens detaljer.",
+    "select_placeholder": "Typ",
+    "system_managed": {
+      "change_refused": "Systemet hanterar den här arbetsuppgiftstypen. En arbetsuppgift kan inte byta till eller från den.",
+      "tooltip": "Systemet anger den här typen. Den kan inte ändras.",
+      "state_refused": "Godkännandet styr arbetsuppgiftens status. Den kan inte ändras för hand.",
+      "review_refused": "En granskningsuppgift skapas som ett steg i ett godkännande. Den kan inte skapas för hand."
+    }
+  },
+  "workspace_features": {
+    "description": "Slå på eller av delar av Pi-Plane för alla i arbetsytan.",
+    "items": {
+      "initiatives": {
+        "title": "Initiativ",
+        "description": "Mål och initiativ som spänner över projekt, med förlopp och statusuppdateringar."
+      },
+      "raci": {
+        "description": "Avdelningar får roller på arbetsuppgifter (ansvarig, godkännare, rådfrågad, informerad). Varje projekt aktiverar det bland sina funktioner.",
+        "title": "RACI"
+      },
+      "lite": {
+        "title": "Mina uppgifter",
+        "description": "En enkel app med vars och ens egna arbetsuppgifter: vad som ska göras nu, vad som väntar och vad som är försenat."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "Sidor som tillhör arbetsytan, med nästling, bredvid sidorna i de projekt du är med i."
+      },
+      "approvals": {
+        "title": "Godkännanden",
+        "description": "En app med alla godkännanden på ett ställe: kort, en lista och en tavla per skede, och en helskärmssida för att granska en fil."
+      }
+    }
+  },
+  "workspace_settings": {
+    "settings": {
+      "departments": {
+        "activate": "Aktivera",
+        "add": "Lägg till avdelning",
+        "code": "Kod",
+        "code_hint": "En kort beteckning, till exempel RM.",
+        "color": "Färg",
+        "created": "Avdelningen har lagts till.",
+        "deactivate": "Inaktivera",
+        "delete_content": "Personerna på avdelningen finns kvar i arbetsytan utan avdelning. Arbetsuppgifter som tilldelats avdelningen förlorar den tilldelningen. Åtgärden kan inte ångras.",
+        "deleted": "Avdelningen har tagits bort.",
+        "department": "Avdelning",
+        "description": "Organisationens avdelningar. Varje person har en avdelning i arbetsytan. En avdelning är också en grupp, så den har medlemmar och kan tilldelas arbetsuppgifter.",
+        "edit": "Redigera avdelning",
+        "empty": "Det finns inga avdelningar än.",
+        "import": "Importera lista",
+        "import_done": "Tillagda avdelningar: {count}.",
+        "import_hint": "Klistra in en avdelning per rad i formatet KOD;Namn. Avdelningar som redan finns hoppas över.",
+        "import_invalid_lines": "Rader som inte kan användas: {lines}",
+        "import_summary": "Att lägga till: {create}. Finns redan: {existing}.",
+        "import_title": "Importera avdelningar",
+        "inactive": "Inaktiverad",
+        "move_down": "Flytta ned",
+        "move_up": "Flytta upp",
+        "no_color": "Ingen färg",
+        "title": "Avdelningar",
+        "updated": "Avdelningen har sparats."
+      },
+      "exports": {
+        "all_projects": "Alla projekt",
+        "history": {
+          "download": "Ladda ned",
+          "expired": "Har gått ut",
+          "exported_by": "Exporterad av",
+          "exported_on": "Exporterad den",
+          "project_count": "{count, plural, one {# projekt} other {# projekt}}",
+          "projects": "Exporterade projekt",
+          "status": "Status"
+        },
+        "statuses": {
+          "completed": "Slutförd",
+          "expired": "Har gått ut",
+          "failed": "Misslyckades",
+          "processing": "Bearbetas"
+        },
+        "tabs": {
+          "export": "Export",
+          "import": "Import"
+        },
+        "work_items_export": {
+          "description": "Exportera arbetsuppgifter från valda projekt till CSV, Excel eller JSON.",
+          "heading": "Exportera arbetsuppgifter"
+        }
+      },
+      "imports": {
+        "file_too_large": "Filen måste vara mindre än {size} MB.",
+        "history": {
+          "file": "Fil",
+          "imported_by": "Importerad av",
+          "imported_on": "Importerad den",
+          "project_count": "{count, plural, one {# projekt} other {# projekt}}",
+          "projects": "Projekt",
+          "reason": "Orsak",
+          "status": "Status"
+        },
+        "previous_imports": "Tidigare importer",
+        "work_items": {
+          "description": "Importera arbetsuppgifter från en fil som skapats med ”Exportera arbetsuppgifter” (CSV, Excel eller JSON) till ett befintligt projekt.",
+          "heading": "Importera arbetsuppgifter",
+          "import_button": "Importera arbetsuppgifter",
+          "invalid_file_type": "Ladda upp en CSV-, Excel- (.xlsx) eller JSON-fil.",
+          "no_projects": "Inga tillgängliga projekt",
+          "open_project": "Öppna projektet",
+          "options": {
+            "assignees": "Tilldelade",
+            "clear_all": "Rensa alla",
+            "cycles": "Cykler",
+            "dates": "Datum och varaktighet",
+            "group_assignees": "Tilldelade grupper",
+            "heading": "Vad ska importeras",
+            "labels": "Etiketter",
+            "modules": "Moduler",
+            "parents": "Överordnade arbetsuppgifter",
+            "raci": "RACI-roller",
+            "relations": "Relationer mellan arbetsuppgifter",
+            "select_all": "Markera alla",
+            "subscribers": "Prenumeranter"
+          },
+          "result_summary": "Importerade {count, plural, one {# arbetsuppgift} other {# arbetsuppgifter}} till ”{name}”.",
+          "select_file": "Välj fil",
+          "select_file_label": "Exportfil",
+          "select_project": "Målprojekt",
+          "select_project_placeholder": "Välj ett projekt",
+          "toasts": {
+            "error": {
+              "message": "Det gick inte att importera arbetsuppgifterna. Använd en fil från ”Exportera arbetsuppgifter” och försök igen."
+            },
+            "success": {
+              "message": "Importerade {count} arbetsuppgifter till \"{name}\"."
+            }
+          },
+          "warnings_heading": "{count, plural, one {# varning} other {# varningar}} under importen",
+          "warnings_none": "Allt importerades utan varningar."
+        }
+      },
+      "project_templates": {
+        "add_template": "Lägg till mall",
+        "delete_confirm": "Ta bort den här projektmallen? Befintliga projekt påverkas inte.",
+        "description": "Skapa återanvändbara projektuppsättningar med standardegenskaper, aktiverade funktioner, statusar, etiketter och arbetsuppgiftstyper.",
+        "edit_template": "Redigera mall",
+        "form": {
+          "add_group": "Lägg till grupp",
+          "add_label": "Lägg till etikett",
+          "add_state": "Lägg till status",
+          "custom_property": {
+            "active_checkbox": "Aktiv",
+            "add_property": "Lägg till egenskap",
+            "default_option_label": "Standardalternativ",
+            "description_label": "Beskrivning",
+            "description_placeholder": "Hjälptext för egenskapen (valfritt)",
+            "dropdown_options_heading": "Alternativ i listrutan",
+            "inactive": "Inaktiv",
+            "mandatory": "Obligatorisk",
+            "mandatory_checkbox": "Obligatorisk när arbetsuppgifter skapas",
+            "no_default": "Inget standardvärde",
+            "option_placeholder": "Namn på alternativ",
+            "select_mode_label": "Urvalsläge",
+            "select_multi": "Flerval",
+            "select_single": "Enkelval",
+            "title_label": "Titel",
+            "title_placeholder": "Egenskapens namn",
+            "type_label": "Typ",
+            "types": {
+              "boolean": "Boolesk",
+              "date": "Datum",
+              "dropdown": "Listruta",
+              "member_picker": "Medlem",
+              "number": "Tal",
+              "text": "Text"
+            }
+          },
+          "default_assignee": "Standardtilldelad",
+          "default_cover_image": "Omslagsbild",
+          "default_labels": "Standardetiketter",
+          "default_lead": "Projektledare",
+          "default_project_description": "Projektbeskrivning",
+          "default_project_description_placeholder": "Standardbeskrivning för nya projekt",
+          "default_project_identifier": "Projektidentifierare",
+          "default_project_identifier_placeholder": "t.ex. PROD",
+          "default_project_name": "Projektnamn",
+          "default_project_name_placeholder": "t.ex. Produktlansering",
+          "default_start_date": "Startdatum",
+          "default_target_date": "Måldatum",
+          "default_visibility": "Synlighet",
+          "features": {
+            "cycles": {
+              "description": "Tidsbegränsade iterationer för planering och leverans.",
+              "label": "Cykler"
+            },
+            "intake": {
+              "description": "Sortera inkommande förfrågningar innan de blir arbetsuppgifter.",
+              "label": "Intake"
+            },
+            "modules": {
+              "description": "Gruppera arbete i avgränsade områden eller milstolpar.",
+              "label": "Moduler"
+            },
+            "pages": {
+              "description": "Projektets wiki och dokumentation.",
+              "label": "Sidor"
+            },
+            "time_tracking": {
+              "description": "Logga tid som läggs på arbetsuppgifter.",
+              "label": "Tidsspårning"
+            },
+            "views": {
+              "description": "Sparade filter och layouter för teamet.",
+              "label": "Vyer"
+            },
+            "work_item_types": {
+              "description": "Dela in arbetet i slag, till exempel Uppgift eller Bugg, med egna fält för varje. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
+              "label": "Ytterligare arbetsuppgiftstyper"
+            }
+          },
+          "group_missing": "Gruppen finns inte längre",
+          "groups_empty": "Inga grupper än.",
+          "identifier_invalid": "Använd endast bokstäver och siffror",
+          "label_name_placeholder": "Etikettnamn",
+          "labels_empty": "Inga etiketter än.",
+          "mark_default_state": "Markera som standardstatus",
+          "modal_intro": "Namnge mallen och lägg till en kort anteckning till teamet. Ställ sedan in projektets standardvärden – samma slags inställningar som när du skapar ett projekt.",
+          "name_required": "Mallnamn krävs",
+          "no_groups_available": "Inga fler grupper att lägga till",
+          "section_features": "Funktioner",
+          "section_features_hint": "Välj vilka valfria projektfunktioner som aktiveras när mallen tillämpas.",
+          "section_groups": "Grupper som medlemmar",
+          "section_groups_hint": "Grupper som blir medlemmar i alla projekt som skapas från mallen, med rollen som anges här. Alla i en grupp, även i dess undergrupper, går med i projektet. Den som skapar projektet förblir dess administratör.",
+          "section_labels": "Etiketter",
+          "section_labels_hint": "Ange standardetiketter för nya projekt.",
+          "section_properties": "Standardegenskaper för projekt",
+          "section_states": "Statusar",
+          "section_states_hint": "Ange standardstatusar för arbetsflödet i nya projekt.",
+          "section_template": "Mall",
+          "section_work_item_types": "Arbetsuppgiftstyper",
+          "section_work_item_types_hint": "Ställ in standardtyper för arbetsuppgifter och egna egenskaper för projekt som skapas från mallen.",
+          "select_group": "Välj en grupp",
+          "state_groups": {
+            "backlog": "Backlog",
+            "cancelled": "Avbruten",
+            "completed": "Slutförd",
+            "started": "Påbörjad",
+            "unstarted": "Ej påbörjad"
+          },
+          "state_name_placeholder": "Statusnamn",
+          "states_group_empty": "Inga statusar i den här gruppen än.",
+          "template_name_label": "Mallens namn",
+          "template_name_placeholder": "t.ex. Programvaruleverans",
+          "template_note_label": "Beskrivning (för ditt team)",
+          "template_note_placeholder": "Vad mallen är till för (valfritt).",
+          "work_item_types": {
+            "additional_section": {
+              "add_type": "Lägg till arbetsuppgiftstyp",
+              "description": "Lägg till fler arbetsuppgiftstyper för projekt från mallen.",
+              "empty": "Inga ytterligare typer än.",
+              "title": "Ytterligare typer"
+            },
+            "default_badge": "Standard",
+            "disabled_hint": "Aktivera arbetsuppgiftstyper under Funktioner ovan för att ställa in typer här.",
+            "epic": {
+              "description": "Ett större arbete som kan delas upp i uppgifter.",
+              "disabled": "Epics är inaktiverade för den här mallen.",
+              "title": "Epic"
+            },
+            "optional_badge": "Valfri",
+            "properties_empty": "Inga egna egenskaper för den här typen.",
+            "system_type_name": "Det här är namnet på en systemhanterad typ. Posten sparas inte med mallen.",
+            "task": {
+              "description": "Standardtyp av arbetsuppgift för vardagliga uppgifter.",
+              "title": "Uppgift"
+            },
+            "type_description_placeholder": "Kort beskrivning (valfritt)",
+            "type_name_placeholder": "Typens namn"
+          }
+        },
+        "loading": "Läser in mallar…",
+        "none": "Ingen mall",
+        "select_placeholder": "Välj en mall",
+        "table": {
+          "download_template": "Ladda ned",
+          "no_description": "Ingen beskrivning",
+          "use_template": "Använd mall"
+        },
+        "title": "Projektmallar",
+        "toasts": {
+          "apply_failed": {
+            "message": "Det gick inte att tillämpa projektmallen."
+          },
+          "apply_followup_failed": {
+            "message": "Projektet skapades men vissa mallinställningar kunde inte tillämpas."
+          },
+          "create_failed": {
+            "message": "Kontrollera formuläret och försök igen.",
+            "title": "Det gick inte att skapa mallen"
+          },
+          "created": {
+            "message": "Projektmallen har sparats.",
+            "title": "Mallen har skapats"
+          },
+          "delete_failed": {
+            "message": "Försök igen.",
+            "title": "Det gick inte att ta bort"
+          },
+          "deleted": {
+            "message": "Projektmallen har tagits bort.",
+            "title": "Mallen har tagits bort"
+          },
+          "download_failed": {
+            "message": "Det gick inte att ladda ned mallfilen."
+          },
+          "save_failed": {
+            "message": "Kontrollera formuläret och försök igen.",
+            "title": "Det gick inte att spara mallen"
+          },
+          "saved": {
+            "message": "Projektmallen har uppdaterats.",
+            "title": "Mallen har sparats"
+          },
+          "upload_failed": {
+            "message": "Det gick inte att ladda upp mallen. Kontrollera filen och försök igen."
+          },
+          "uploaded_renamed": {
+            "message": "Namnet var redan upptaget, så mallen sparades som \"{name}\"."
+          },
+          "uploaded": {
+            "message": "Mallen \"{name}\" laddades upp från filen."
+          },
+          "apply_groups_skipped": {
+            "message": "Projektet skapades, men {count, plural, one {# grupp i mallen finns inte längre och lades} other {# grupper i mallen finns inte längre och lades}} inte till."
+          },
+          "uploaded_groups_not_found": {
+            "message": "Mallen \"{name}\" laddades upp, men följande grupper finns inte i arbetsytan och utelämnades: {groups}."
+          }
+        },
+        "upload_invalid_file": "Ladda upp en JSON-fil som laddats ned med knappen ”Ladda ned”.",
+        "upload_template": "Ladda upp från fil",
+        "upload_too_large": "Filen måste vara mindre än {size} MB."
+      },
+      "work_item_templates": {
+        "add_template": "Lägg till mall",
+        "delete_confirm": "Vill du verkligen ta bort den här arbetsuppgiftsmallen?",
+        "description": "Skapa återanvändbara utgångslägen för nya arbetsuppgifter (titel, beskrivning, tilldelade, prioritet med mera). En mall kan gälla hela arbetsytan eller bara ett projekt.",
+        "edit_template": "Redigera mall",
+        "form": {
+          "default_values_section_hint": "När någon tillämpar mallen när en arbetsuppgift skapas fylls dessa fält i. Allt här är valfritt.",
+          "default_values_section_title": "Standardvärden för arbetsuppgiften",
+          "default_work_item_description": "Beskrivning",
+          "default_work_item_description_hint": "Oformaterad text; den sparas som arbetsuppgiftens beskrivning. Radbrytningar behålls.",
+          "default_work_item_description_placeholder": "Text som ska finnas i den nya arbetsuppgiften som standard",
+          "default_work_item_name": "Titel",
+          "default_work_item_name_placeholder": "t.ex. [Bugg] …",
+          "modal_intro": "Namnge mallen och lägg till en kort anteckning till teamet. Ange sedan standardvärden för arbetsuppgiften – samma slags titel, beskrivning, tilldelade och prioritet som när du skapar en arbetsuppgift.",
+          "name_required": "Mallnamn krävs",
+          "project_required_for_scoped_fields": "Välj ett projekt för att ange status, etiketter, cykel och moduler.",
+          "scope_hint": "Lämna projekt tomt för att göra mallen tillgänglig i alla projekt. Projektspecifika fält (status, etiketter, cykel, moduler) kan bara sparas när ett projekt är valt.",
+          "scope_hint_short": "Valfritt. Om det är tomt är mallen tillgänglig i alla projekt. När det är angivet begränsas förslagen på tilldelade till det projektet, annars används arbetsytans medlemmar.",
+          "scope_project": "Begränsa till ett projekt (valfritt)",
+          "template_name_label": "Mallens namn",
+          "template_name_placeholder": "t.ex. Buggrapport",
+          "template_note_label": "Beskrivning (för ditt team)",
+          "template_note_placeholder": "Vad mallen är till för (valfritt; detta är inte arbetsuppgiftens beskrivning).",
+          "workflow_add_step": "Lägg till steg",
+          "workflow_enable": "Gör mallen till ett godkännande",
+          "workflow_hint": "Med steg startar mallen ett godkännande. Varje steg godkänns av en person ur gruppen du väljer; personen väljs när godkännandet skapas.",
+          "workflow_step_due": "Förfaller, dagar efter skapande",
+          "workflow_step_group": "Godkännande grupp",
+          "workflow_step_name": "Stegets namn",
+          "workflow_step_remove": "Ta bort steg",
+          "workflow_title": "Arbetsflöde för godkännande"
+        },
+        "heading": "Arbetsuppgiftsmallar",
+        "table": {
+          "name": "Mall",
+          "project": "Projekt",
+          "scope": "Omfattning",
+          "workspace_wide": "Alla projekt"
+        },
+        "title": "Arbetsuppgiftsmallar",
+        "toasts": {
+          "create_failed": {
+            "message": "Kontrollera formuläret och försök igen.",
+            "title": "Det gick inte att skapa mallen"
+          },
+          "created": {
+            "message": "Arbetsuppgiftsmallen har sparats.",
+            "title": "Mallen har skapats"
+          },
+          "delete_failed": {
+            "message": "Försök igen.",
+            "title": "Det gick inte att ta bort"
+          },
+          "deleted": {
+            "message": "Arbetsuppgiftsmallen har tagits bort.",
+            "title": "Mallen har tagits bort"
+          },
+          "save_failed": {
+            "message": "Kontrollera formuläret och försök igen.",
+            "title": "Det gick inte att spara mallen"
+          },
+          "saved": {
+            "message": "Arbetsuppgiftsmallen har uppdaterats.",
+            "title": "Mallen har sparats"
+          }
+        }
+      },
+      "work_item_types": {
+        "add_type": "Lägg till typ",
+        "catalogue": {
+          "add_selected": "Lägg till valda",
+          "button": "Lägg till från katalogen",
+          "in_workspace": "Finns redan i arbetsytan",
+          "intro": "Färdiga typer med ikon, beskrivningsmall och föreslagna egenskaper. Typer som redan finns i arbetsytan läggs inte till igen; det finns en milstolpstyp per arbetsyta.",
+          "no_properties": "Inga föreslagna egenskaper",
+          "properties": "Egenskaper: {properties}",
+          "title": "Lägg till från katalogen",
+          "toasts": {
+            "add_failed": {
+              "message": "Försök igen.",
+              "title": "Det gick inte att lägga till typerna"
+            },
+            "added": {
+              "message": "De valda typerna har lagts till i arbetsytan.",
+              "title": "Typerna har lagts till"
+            }
+          }
+        },
+        "delete_confirm": "Ta bort den här arbetsuppgiftstypen? Befintliga arbetsuppgifter behåller sina data.",
+        "description": "Definiera arbetsuppgiftstyper med egen identitet, egna egenskaper och projektomfattning. Slå på eller av typer utan att befintliga uppgifter påverkas.",
+        "edit_type": "Redigera typ",
+        "epic_badge": "Epic",
+        "form": {
+          "description_label": "Beskrivning",
+          "description_template_hint": "Läggs in i beskrivningen för en ny arbetsuppgift av den här typen medan beskrivningen är tom.",
+          "description_template_label": "Beskrivningsmall",
+          "description_template_placeholder": "Rubriker och listor som varje arbetsuppgift av den här typen börjar med",
+          "is_active": "Aktiv",
+          "is_epic": "Epic-typ",
+          "modal_intro": "Namnge typen, välj en ikon och lägg bara till de egenskaper som den här sortens arbete behöver. Tilldela den till de projekt där den ska finnas.",
+          "name_label": "Namn",
+          "name_required": "Typnamn krävs",
+          "projects_hint": "Lämna tomt för att behålla typen i biblioteket utan att tilldela den till något projekt än.",
+          "projects_label": "Projekt",
+          "properties_heading": "Egna egenskaper",
+          "property": {
+            "active_checkbox": "Aktiv",
+            "add": "Lägg till egenskap",
+            "description_label": "Beskrivning",
+            "empty": "Inga egna egenskaper än.",
+            "inactive": "Inaktiv",
+            "mandatory": "Obligatorisk",
+            "mandatory_checkbox": "Obligatorisk när arbetsuppgifter skapas",
+            "title_label": "Titel",
+            "type_label": "Typ",
+            "types": {
+              "boolean": "Boolesk",
+              "date": "Datum",
+              "dropdown": "Listruta",
+              "member_picker": "Medlem",
+              "number": "Tal",
+              "text": "Text"
+            }
+          }
+        },
+        "kinds": {
+          "approval": "Godkännande",
+          "milestone": "Milstolpe",
+          "review": "Granskning"
+        },
+        "system_type_hint": "Systemet använder den här typen. Du kan ändra namn, ikon, beskrivning och egenskaper, men den kan inte tas bort, inaktiveras eller tilldelas projekt här.",
+        "table": {
+          "name": "Typ",
+          "no_projects": "Inte tilldelad",
+          "projects": "Projekt",
+          "properties": "Egenskaper",
+          "status": "Aktiv"
+        },
+        "title": "Arbetsuppgiftstyper",
+        "toasts": {
+          "delete_failed": {
+            "message": "Försök igen.",
+            "title": "Det gick inte att ta bort"
+          },
+          "deleted": {
+            "message": "Arbetsuppgiftstypen har tagits bort.",
+            "title": "Typen har tagits bort"
+          },
+          "save_failed": {
+            "message": "Kontrollera formuläret och försök igen.",
+            "title": "Det gick inte att spara typen"
+          },
+          "saved": {
+            "message": "Arbetsuppgiftstypen har sparats.",
+            "title": "Typen har sparats"
+          }
+        }
+      },
+      "document_libraries": {
+        "title": "Dokumentbibliotek",
+        "description": "Var arbetsytans dokument sparas: dokumentbibliotek i SharePoint eller Pi-Plane-lagring. Nya dokument sparas i standardbiblioteket, om inte ett projekt väljer något annat.",
+        "add": "Lägg till bibliotek",
+        "added": "Biblioteket har lagts till.",
+        "edit": "Redigera bibliotek",
+        "updated": "Biblioteket har uppdaterats.",
+        "remove": "Ta bort",
+        "removing": "Tar bort",
+        "removed": "Biblioteket har tagits bort.",
+        "remove_title": "Ta bort {name}?",
+        "remove_content": "Dokument som redan finns i biblioteket ligger kvar där och kan fortfarande öppnas. Projekt som valt det går tillbaka till arbetsytans standard. Ingenting tas bort i SharePoint.",
+        "default": "Standard",
+        "make_default": "Gör till standard",
+        "default_inactive": "Standardbiblioteket används inte så länge SharePoint inte är konfigurerat: nya dokument sparas i Pi-Plane-lagring.",
+        "open_in_sharepoint": "Öppna i SharePoint",
+        "root_folder_value": "Rotmapp: {folder}",
+        "usage": "{documents, plural, one {# dokument} other {# dokument}}, valt av {projects, plural, one {# projekt} other {# projekt}}",
+        "not_configured_title": "SharePoint är inte konfigurerat",
+        "native": {
+          "name": "Pi-Plane-lagring",
+          "description": "Pi-Planes egen fillagring. Alltid tillgänglig; används när SharePoint inte är konfigurerat eller inget bibliotek är standard."
+        },
+        "site_url": "SharePoint-webbplatsens adress",
+        "site_url_hint": "Adressen till webbplatsens startsida, till exempel https://contoso.sharepoint.com/sites/Projects. En SharePoint-administratör måste först ge Pi-Plane åtkomst till webbplatsen.",
+        "look_up": "Sök upp",
+        "no_drives": "Webbplatsen {site} har inga dokumentbibliotek som Pi-Plane kan se.",
+        "pick_drive": "Dokumentbibliotek på {site}",
+        "already_added": "Redan tillagt med rotmappen: {folders}",
+        "name": "Namn",
+        "root_folder": "Rotmapp",
+        "root_folder_hint": "En mapp i biblioteket, till exempel Pi-Plane/Projects. Lämna tomt för att använda bibliotekets rot. Mappar som saknas skapas med det första dokumentet.",
+        "root_folder_change_hint": "Nya dokument sparas i den nya mappen. Redan sparade dokument ligger kvar.",
+        "make_default_on_add": "Gör det till standardbibliotek",
+        "errors": {
+          "not_configured": "En instansadministratör konfigurerar SharePoint och aktiverar det i God Mode, under Integrations → SharePoint. Fram till dess sparas dokumenten i Pi-Plane-lagring.",
+          "invalid_site_url": "Klistra in adressen till en SharePoint Online-webbplats, till exempel https://contoso.sharepoint.com/sites/Projects.",
+          "site_access_denied": "Pi-Plane har inte åtkomst till den här webbplatsen. En SharePoint-administratör måste ge applikationen åtkomst till den.",
+          "site_not_found": "Det finns ingen webbplats på den här adressen. Kontrollera webbplatsens adress.",
+          "library_not_found": "Webbplatsen har inget sådant dokumentbibliotek.",
+          "library_exists": "Den här mappen i biblioteket har redan lagts till.",
+          "invalid_folder": "Ett mappnamn får inte innehålla \" * : < > ? \\ | # % eller sluta med en punkt.",
+          "throttled": "Microsoft begränsar antalet förfrågningar. Försök igen senare.",
+          "timeout": "Det gick inte att nå Microsoft i tid. Försök igen senare."
+        }
+      }
+    }
+  },
+  "initiatives": {
+    "title": "Initiativ",
+    "all": "Alla initiativ",
+    "without_goal": "Utan mål",
+    "no_goal": "Inget mål",
+    "no_goals_yet": "Inga mål än",
+    "no_lead": "Ingen ansvarig",
+    "new_goal": "Nytt mål",
+    "new_initiative": "Nytt initiativ",
+    "create_goal": "Skapa mål",
+    "create_initiative": "Skapa initiativ",
+    "expand_goal": "Expandera {name}",
+    "collapse_goal": "Fäll ihop {name}",
+    "properties": "Egenskaper",
+    "show_properties": "Visa egenskaper",
+    "hide_properties": "Dölj egenskaper",
+    "description_placeholder": "Vad är syftet, och hur vet du att det är klart?",
+    "kind": {
+      "goal": "Mål",
+      "initiative": "Initiativ"
+    },
+    "status": {
+      "planned": "Planerad",
+      "active": "Aktiv",
+      "paused": "Pausad",
+      "completed": "Slutförd",
+      "cancelled": "Avbruten"
+    },
+    "health": {
+      "on_track": "Enligt plan",
+      "at_risk": "I riskzonen",
+      "off_track": "Efter plan",
+      "none": "Ingen uppdatering än",
+      "pick": "Hälsa"
+    },
+    "fields": {
+      "name": "Namn",
+      "status": "Status",
+      "health": "Hälsa",
+      "lead": "Ansvarig",
+      "dates": "Datum",
+      "goal": "Mål",
+      "created_by": "Skapad av"
+    },
+    "form": {
+      "placeholder": "Initiativets namn",
+      "goal_placeholder": "Målets namn",
+      "name_required": "Ett namn krävs."
+    },
+    "empty": {
+      "title": "Inga initiativ än",
+      "description": "Samla arbete från olika projekt i initiativ, och initiativ under mål, för att följa förloppet på ett ställe.",
+      "sidebar": "Mål och initiativ som du skapar visas här."
+    },
+    "not_found": {
+      "title": "Initiativet hittades inte",
+      "description": "Det kan ha tagits bort, eller så är adressen fel."
+    },
+    "progress": {
+      "projects": "Arbetsuppgifter i länkade projekt",
+      "epics": "Arbetsuppgifter i länkade epics",
+      "done_of_total": "{done} av {total} klara",
+      "tooltip": "{percentage}% av arbetsuppgifterna klara",
+      "partial_tooltip": "{percentage}% av arbetsuppgifterna du kan se är klara",
+      "projects_empty": "Inga arbetsuppgifter i de länkade projekten än.",
+      "epics_empty": "Inga underordnade arbetsuppgifter i de länkade epicsen än.",
+      "hidden_projects": "{count, plural, one {# länkat projekt är inte synligt för dig och räknas inte.} other {# länkade projekt är inte synliga för dig och räknas inte.}}",
+      "hidden_epics": "{count, plural, one {# länkad epic är inte synlig för dig och räknas inte.} other {# länkade epics är inte synliga för dig och räknas inte.}}",
+      "hidden_children": "Vissa underordnade arbetsuppgifter finns i projekt som du inte kan se och räknas inte.",
+      "explained": "De två siffrorna räknas var för sig: en epic i ett länkat projekt skulle annars räknas två gånger."
+    },
+    "children": {
+      "title": "Initiativ",
+      "empty": "Inget initiativ arbetar mot det här målet än."
+    },
+    "projects": {
+      "title": "Projekt",
+      "add": "Lägg till projekt",
+      "empty": "Inga länkade projekt än.",
+      "of_goal": "Projekten i målets initiativ. Länka projekt på ett initiativ.",
+      "remove": "Ta bort länken till {name}",
+      "unknown": "Projekt",
+      "archived": "Arkiverat"
+    },
+    "epics": {
+      "title": "Epics",
+      "add": "Lägg till epic",
+      "search": "Sök epics efter namn eller ID",
+      "none_to_add": "Inga epics att lägga till",
+      "empty": "Inga länkade epics än.",
+      "of_goal": "Epics i målets initiativ. Länka epics på ett initiativ.",
+      "remove": "Ta bort länken till {name}",
+      "progress_of": "Förlopp för {name}"
+    },
+    "updates": {
+      "title": "Statusuppdateringar",
+      "text": "Uppdatering",
+      "placeholder": "Hur går det?",
+      "post": "Publicera uppdatering",
+      "posted": "Uppdateringen har publicerats.",
+      "empty": "Inga statusuppdateringar än."
+    },
+    "delete": {
+      "action": "Ta bort",
+      "goal_title": "Ta bort mål",
+      "initiative_title": "Ta bort initiativ",
+      "goal_description": "Ta bort målet {name}? Dess initiativ finns kvar, utan mål.",
+      "initiative_description": "Ta bort initiativet {name}? Dess länkar till projekt och epics samt statusuppdateringarna tas bort; projekten och epicsen finns kvar."
+    },
+    "toast": {
+      "goal_created": "Målet har skapats.",
+      "initiative_created": "Initiativet har skapats.",
+      "goal_deleted": "Målet har tagits bort.",
+      "initiative_deleted": "Initiativet har tagits bort.",
+      "error": "Något gick fel. Försök igen."
+    },
+    "project_list": {
+      "no_initiative": "Inget initiativ",
+      "of_project": "Projektets initiativ"
+    },
+    "roadmap": {
+      "title": "Färdplan",
+      "chart_title": "Mål, initiativ och projekt",
+      "hidden_projects": "{count, plural, one {# projekt som du inte kan se} other {# projekt som du inte kan se}}",
+      "projects_span": "Projekt: {start} – {end}",
+      "projects_start_early": "Projekt börjar före det här initiativet",
+      "projects_end_late": "Projekt slutar efter det här initiativet",
+      "initiatives_span": "Initiativ: {start} – {end}",
+      "initiatives_start_early": "Initiativ börjar före det här målet",
+      "initiatives_end_late": "Initiativ slutar efter det här målet",
+      "rolled_up_bar": "Vissa datum kommer från raderna nedanför",
+      "expand": "Expandera {name}",
+      "collapse": "Fäll ihop {name}"
+    },
+    "metric": {
+      "title": "Målmått",
+      "add": "Lägg till målmått",
+      "edit": "Redigera",
+      "remove": "Ta bort mått",
+      "name": "Måttets namn",
+      "name_placeholder": "Till exempel: intäkter från ny förpackning",
+      "unit": "Enhet",
+      "start": "Startvärde",
+      "target": "Målvärde",
+      "current": "Nuvarande värde",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "invalid_number": "Ange endast siffror. Punkt eller komma anger decimaler.",
+      "name_required": "Ett mått med värden behöver ett namn.",
+      "no_figure": "Ange start-, mål- och nuvarande värde för att se förloppet.",
+      "reached": "Målet är nått",
+      "goes_down": "Målet är lägre än startvärdet: värdet ska sjunka.",
+      "percent": "{percentage}% av vägen till målet",
+      "range": "Från {start} till {target}",
+      "empty": "Inget målmått. Lägg till ett för att följa en siffra, till exempel intäkter, bredvid arbetets förlopp.",
+      "list_tooltip": "{name}: {percentage}% av vägen till målet",
+      "update_value": "Nytt värde för {name}"
+    },
+    "roadmap_empty": {
+      "title": "Inget på färdplanen än",
+      "description": "Färdplanen visar mål och initiativ på en tidslinje. Skapa ett med datum för att se det här."
+    }
+  },
+  "raci": {
+    "activity": {
+      "changed": "ändrade rollen för <department/> från <old_role/> till <new_role/>.",
+      "removed": "tog bort rollen <old_role/> från <department/>.",
+      "set": "gav <department/> rollen <new_role/>."
+    },
+    "color_by_department": "Ansvarig avdelning",
+    "feature": {
+      "description": "Avdelningarnas roller på arbetsuppgifter: ansvarig, godkännare, rådfrågad, informerad.",
+      "title": "RACI"
+    },
+    "my_department": "Min avdelning",
+    "departments_load_failed": "Det gick inte att läsa in avdelningarna.",
+    "no_departments": "Arbetsytan har inga avdelningar än.",
+    "none": "Ingen",
+    "properties": {
+      "any": "Avdelning (valfri roll)",
+      "responsible": "Ansvarig",
+      "approver": "Godkännare",
+      "consulted": "Rådfrågad",
+      "informed": "Informerad"
+    },
+    "role_of": "Roll för {department}",
+    "roles": {
+      "responsible": {
+        "letter": "R",
+        "name": "Ansvarig"
+      },
+      "approver": {
+        "letter": "A",
+        "name": "Godkännare"
+      },
+      "consulted": {
+        "letter": "C",
+        "name": "Rådfrågad"
+      },
+      "informed": {
+        "letter": "I",
+        "name": "Informerad"
+      }
+    },
+    "save_failed": "Det gick inte att spara RACI.",
+    "title": "RACI",
+    "notifications": {
+      "event": "Händelse",
+      "events": {
+        "new_version": "Ny utkastversion eller bilaga",
+        "comment": "Kommentar",
+        "approval_requested": "Godkännande begärt",
+        "approval_decided": "Godkänd eller avvisad",
+        "completed": "Slutversion (slutförd)",
+        "state_or_due_date": "Status eller förfallodatum ändrat"
+      },
+      "nobody_by_role": "Ingen avdelning har dessa roller",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "preview_hint": "Prenumeranter, tilldelade och omnämnda aviseras som tidigare; den som gör ändringen aviseras inte.",
+      "preview_title": "Vem som aviseras",
+      "restore_defaults": "Återställ standardvärden",
+      "settings_description": "För varje händelse på en arbetsuppgift: rollerna vars avdelningar aviseras, utöver prenumeranter och tilldelade.",
+      "settings_hint": "Endast projektets medlemmar aviseras, i projekt med RACI aktiverat. En inaktiverad avdelning aviserar ingen.",
+      "settings_title": "RACI-aviseringar",
+      "toggle": "{role}: {event}",
+      "with_acceptance": "Skickas när godkännande finns tillgängligt"
+    },
+    "warnings": {
+      "button": "{count, plural, one {# RACI-varning} other {# RACI-varningar}}",
+      "description": "Luckor i roller och beroenden för öppna arbetsuppgifter. De hindrar inte sparande.",
+      "kinds": {
+        "no_responsible": "Arbetsuppgifter utan ansvarig avdelning",
+        "milestone_without_approver": "Milstolpar utan godkännare",
+        "no_predecessor": "Arbetsuppgifter utan föregångare",
+        "no_successor": "Arbetsuppgifter som inget beror på",
+        "department_without_members": "Avdelningar vars aviseringar inte når någon"
+      },
+      "more": "Inte listade: {count}",
+      "reasons": {
+        "inactive": "Inaktiverad, så medlemmarna aviseras inte",
+        "no_members": "Har inga medlemmar",
+        "no_project_members": "Ingen av medlemmarna är med i projektet"
+      },
+      "title": "RACI-varningar"
+    }
+  },
+  "project_components": {
+    "duplicate_modal": {
+      "properties": {
+        "raci": "RACI-roller"
+      }
+    }
+  },
+  "document_viewer": {
+    "actual_size": "100%",
+    "close_compare": "Stäng jämförelsen",
+    "compare": "Jämför",
+    "compare_pick": "Välj en fil att visa bredvid den här.",
+    "download": "Ladda ned",
+    "error": "Filen kan inte visas. Ladda ned originalet.",
+    "fit": "Anpassa",
+    "loading": "Läser in förhandsvisningen…",
+    "next_page": "Nästa sida",
+    "page_label": "Sida {page} av {count}",
+    "preview": "Förhandsvisning",
+    "previous_page": "Föregående sida",
+    "unsupported": "Den här filtypen kan inte förhandsvisas. Ladda ned originalet.",
+    "viewport_label": "Rullbar förhandsvisning av {name}",
+    "zoom_in": "Zooma in",
+    "zoom_level": "{scale, number, percent}",
+    "zoom_level_fit": "Anpassad · {scale, number, percent}",
+    "zoom_out": "Zooma ut"
+  },
+  "procedure_reference": {
+    "feature": {
+      "description": "Lägger till Rutinsteg och Formulär bland egenskaperna för projektets standardtyp av arbetsuppgift och visar rutinen i projektets sidhuvud.",
+      "needs_default_type": "Ange en standardtyp för arbetsuppgifter i projektet för att aktivera rutinhänvisningar.",
+      "title": "Rutinhänvisningar"
+    },
+    "form_ref": "Formulär",
+    "header": {
+      "open_document": "Öppna rutindokumentet",
+      "procedure": "Rutin",
+      "version": "Rutin {version}"
+    },
+    "procedure_ref": "Rutinsteg",
+    "settings": {
+      "save_error": "Det gick inte att spara rutinuppgifterna.",
+      "saved": "Rutinuppgifterna har sparats.",
+      "url": "Länk till rutindokumentet",
+      "url_invalid": "Ange en http- eller https-adress.",
+      "version": "Rutinens version",
+      "version_placeholder": "t.ex. 8"
+    }
+  },
+  "document_annotations": {
+    "browse": "Bläddra",
+    "tool_pin": "Kommentera vid en punkt",
+    "tool_rect": "Markera ett område",
+    "page_comment": "Sidkommentar",
+    "toolbar": "Verktyg för anmärkningar",
+    "export_xfdf": "Exportera XFDF",
+    "export_xfdf_tip": "Ladda ned anmärkningarna som en XFDF-fil, för import i andra PDF-verktyg.",
+    "export_pdf": "PDF med kommentarer",
+    "export_pdf_tip": "Ladda ned PDF-filen med alla anmärkningar inbäddade.",
+    "export_error": "Det gick inte att skapa exporten.",
+    "file_suffix": "kommentarer",
+    "hint_pin": "Klicka på en plats på sidan och skriv sedan anmärkningen.",
+    "hint_rect": "Dra över sidan för att markera ett område och skriv sedan anmärkningen.",
+    "read_only": "Det här är en äldre version: dess anmärkningar är skrivskyddade.",
+    "new_remark": "Ny anmärkning · sida {page}",
+    "edit_remark": "Redigera anmärkning · sida {page}",
+    "body_placeholder": "Beskriv anmärkningen…",
+    "save": "Spara anmärkning",
+    "cancel": "Avbryt",
+    "resolve": "Markera som löst",
+    "reopen": "Öppna igen",
+    "resolved": "löst",
+    "reply": "Svara",
+    "reply_placeholder": "Skriv ett svar…",
+    "send_reply": "Skicka svar",
+    "edit": "Redigera",
+    "edited": "redigerad",
+    "delete": "Ta bort",
+    "list_heading": "Anmärkningar på sida {page} ({count})",
+    "empty": "Inga anmärkningar på den här sidan.",
+    "kind_page": "sidkommentar",
+    "kind_pin": "punkt",
+    "kind_rect": "område",
+    "marker_label": "Anmärkning av {author}: {body}",
+    "save_error": "Det gick inte att spara anmärkningen.",
+    "activity": {
+      "created": "lade till en anmärkning på sida {page} i <document/> (version {version}).",
+      "replied": "svarade på en anmärkning på sida {page} i <document/> (version {version}).",
+      "edited": "redigerade en anmärkning på sida {page} i <document/> (version {version}).",
+      "resolved": "löste en anmärkning på sida {page} i <document/> (version {version}).",
+      "reopened": "öppnade en anmärkning på sida {page} i <document/> (version {version}) igen.",
+      "deleted": "tog bort en anmärkning på sida {page} i <document/> (version {version})."
+    }
+  },
+  "date_modes": {
+    "both": "Start och slut kända",
+    "deadline_known": "Förfallodatum känt, start uppskattad",
+    "due_date_missing": "Ange ett förfallodatum: det är det enda fasta datumet i det här läget.",
+    "external_wait": "Extern väntan",
+    "external_wait_bar": "Väntar på en extern part",
+    "external_wait_filter": "Väntar på externa parter",
+    "external_wait_help": "Väntar på en part utanför organisationen (leverantör, laboratorium, myndighet); varaktigheten är en uppskattning",
+    "finish_unknown_help": "Start känd, slut okänt: varaktigheten är en uppskattning",
+    "help": "Vilka datum som är fasta. Uppskattade datum blockerar inte beroenden.",
+    "label": "Datumläge",
+    "latest_start": "Senaste start",
+    "latest_start_help": "Senaste start som fortfarande håller förfallodatumet för den här arbetsuppgiften och för dem som beror på den",
+    "misses_due_date": "Det som kommer före skjuter den här arbetsuppgiften förbi förfallodatumet",
+    "relation_warning": "{issue} och {related} uppfyller inte sitt beroende; det tvingas inte fram eftersom slutet är en uppskattning.",
+    "relation_warning_title": "Sparat med en beroendevarning",
+    "start_known": "Start känd, slut uppskattat",
+    "start_unknown": "start ?",
+    "start_unknown_help": "Start okänd: arbetet måste vara klart till förfallodatumet",
+    "start_unknown_latest": "start ? · senast {date}"
+  },
+  "lite": {
+    "refresh": "Uppdatera",
+    "home": {
+      "title": "Idag och härnäst",
+      "load_error": "Det gick inte att läsa in listorna. Försök igen senare.",
+      "truncated": "Visar de första {shown}.",
+      "empty": {
+        "title": "Inget för dig just nu",
+        "description": "Inget har tilldelats dig än. Arbetsuppgifter som tilldelas dig visas här; allt annat finns i Projekt."
+      },
+      "sections": {
+        "now": {
+          "title": "Att göra nu",
+          "empty": "Inget du kan påbörja just nu."
+        },
+        "waiting_on_others": {
+          "title": "Väntar på någon",
+          "empty": "Ingen av dina arbetsuppgifter väntar på någon annan."
+        },
+        "waiting_on_me": {
+          "title": "Någon väntar på mig",
+          "empty": "Ingen väntar på ditt arbete."
+        },
+        "to_approve": {
+          "title": "Att godkänna",
+          "empty": "Inget att godkänna."
+        },
+        "overdue": {
+          "title": "Försenat",
+          "empty": "Inget är försenat."
+        }
+      }
+    },
+    "row": {
+      "starts": "Börjar {date}",
+      "due": "Förfaller {date}",
+      "planned_finish": "Planerat slut {date} har passerat",
+      "waits_for": "Väntar på",
+      "finish_waits_for": "Slutet väntar på",
+      "held_up_by_mine": "Uppehålls av din",
+      "for_person": "Tilldelad {name}",
+      "hidden_links": "{count, plural, one {och # arbetsuppgift som du inte kan se} other {och # arbetsuppgifter som du inte kan se}}"
+    },
+    "board": {
+      "title": "Tavla",
+      "columns": {
+        "todo": "Att göra",
+        "in_progress": "Pågår",
+        "done": "Klart"
+      },
+      "empty_column": "Inget här",
+      "show_more": "Visa {count} till",
+      "show_fewer": "Visa färre",
+      "done_hint": "{count, plural, one {Slutförda den senaste # dagen} other {Slutförda de senaste # dagarna}}",
+      "truncated": "Visar de första {shown} arbetsuppgifterna.",
+      "move_to": "Flytta till {column}",
+      "no_state": "Projektet har ingen status för ”{column}”.",
+      "move_error": "Det gick inte att flytta arbetsuppgiften.",
+      "empty": {
+        "title": "Din tavla är tom",
+        "description": "Tavlan sorterar arbetsuppgifterna som tilldelats dig i Att göra, Pågår och Klart. Hitta arbete att ta dig an i Projekt."
+      }
+    },
+    "quick_add": {
+      "title": "Lägg till snabbt",
+      "name": "Namn",
+      "name_placeholder": "Ny arbetsuppgift",
+      "project": "Projekt",
+      "due_date": "Förfallodatum",
+      "after": "Efter uppgift",
+      "after_none": "Ingen föregående uppgift",
+      "submit": "Lägg till",
+      "created": "Arbetsuppgiften har lagts till.",
+      "relation_failed": "Arbetsuppgiften lades till, men det gick inte att placera den efter den valda uppgiften.",
+      "error": "Det gick inte att lägga till arbetsuppgiften.",
+      "no_projects": "Du har inget projekt där du kan lägga till arbetsuppgifter."
+    },
+    "calendar": {
+      "title": "Kommande två veckorna",
+      "day_label": "{date}: {count, plural, one {# arbetsuppgift förfaller} other {# arbetsuppgifter förfaller}}"
+    },
+    "detail": {
+      "open_in_projects": "Öppna i Projekt",
+      "unavailable_title": "Arbetsuppgiften är inte tillgänglig",
+      "unavailable_description": "Den finns inte, eller så får du inte se den.",
+      "assign_to_me": "Tilldela mig",
+      "checklist_progress": "{done} av {total} klara",
+      "approval_note": "Den här arbetsuppgiften är ett godkännande. Dess versioner, steg och historik finns i appen Projekt.",
+      "review": {
+        "title": "Granskningsbeslut",
+        "status": {
+          "locked": "Väntar på tidigare steg",
+          "paused": "Pausat: rättelser begärda",
+          "available": "Redo för beslut",
+          "approved": "Godkänd"
+        },
+        "approver": "Godkännare: {name}",
+        "acceptance": "Del av godkännandet",
+        "decided": "Godkänd av {name} den {date}",
+        "request_corrections": "Begär rättelser",
+        "comment_label": "Vad behöver rättas? (obligatoriskt)",
+        "approved_toast": "Godkänt.",
+        "corrections_toast": "Rättelser har begärts.",
+        "error": "Det gick inte att spara beslutet.",
+        "load_error": "Det gick inte att läsa in godkännandet."
+      },
+      "back": "Tillbaka till Mina uppgifter"
+    }
+  },
+  "workspace_default_apps": {
+    "description": "Appen som personer hamnar i när de går in i arbetsytan och inte har valt en egen standardapp.",
+    "none": "Ingen standard",
+    "roles": {
+      "admin": "Administratörer",
+      "guest": "Gäster",
+      "member": "Medlemmar"
+    },
+    "title": "Standardapp per roll"
+  },
+  "approval": {
+    "title": "Godkännande",
+    "configure_workflow": "Konfigurera arbetsflöde",
+    "tabs": {
+      "approval": "Godkännande"
+    },
+    "add_version": "Lägg till version",
+    "choose_approval": "Välj godkännande",
+    "request_corrections": "Begär rättelser",
+    "versions": "Versioner",
+    "steps": "Godkännandesteg",
+    "steps_of_version": "Godkännandesteg för version {number}",
+    "older_version_note": "Äldre version: dess steg och beslut sparas som de var och kan inte ändras. Godkännanden gäller den senaste versionen.",
+    "all_steps_required": "Alla steg krävs, även de som alltid är tillgängliga.",
+    "load_error": "Det gick inte att läsa in godkännandet.",
+    "state_managed": "Godkännandet styr arbetsuppgiftens status.",
+    "approved_count": "{approved} / {total} godkända",
+    "version_number": "Version {number}",
+    "show_steps": "Visa steg",
+    "open_version": "Öppna",
+    "version_state": {
+      "approved": "Godkänd",
+      "corrections": "Rättelser begärda",
+      "in_approval": "Under godkännande",
+      "older": "Äldre version",
+      "withdrawn": "Återkallad",
+      "removed": "Filen borttagen"
+    },
+    "status": {
+      "preparation": "Förberedelse",
+      "in_approval": "Under godkännande",
+      "corrections_requested": "Rättelser begärda",
+      "approved": "Godkänd"
+    },
+    "banner": {
+      "preparation": "Lägg till filens första version för att starta godkännandet.",
+      "corrections_requested": "Rättelser har begärts. Lägg till en ny version för att fortsätta godkännandet.",
+      "approved": "Alla steg har godkänt den här versionen."
+    },
+    "unlock": {
+      "always": "Alltid tillgängligt",
+      "sequential": "Efter alla tidigare steg",
+      "from_start": "Från början, utan villkor",
+      "after": "Efter: {steps}"
+    },
+    "removed_step": "Borttaget steg",
+    "step_state": {
+      "available": "Tillgängligt för godkännande",
+      "incomplete": "Inte slutfört",
+      "paused": "Behöver en rättad version",
+      "waiting_for": "Väntar på: {steps}"
+    },
+    "due_on": "senast {date}",
+    "decided_by": "{name} · {date}",
+    "carried_from": "kvar från version {version}",
+    "restart_on": "↻ Startar om efter en ny version",
+    "restart_off": "Behåller sitt godkännande",
+    "unlock_line": "Låses upp: {rule}",
+    "approve_step": "Godkänn: {name}",
+    "corrections": {
+      "title": "Rättelser till version {number}",
+      "description": "Alla godkännanden pausas tills en ny version läggs till.",
+      "label": "Beskriv vilka ändringar som behövs",
+      "placeholder": "T.ex. ändra texten eller rätta stanslinjen…",
+      "comment_required": "En kommentar krävs.",
+      "open_remarks": "Öppna anmärkningar på den här versionen räknas som skäl: {count}. Kommentaren är valfri.",
+      "submit": "Begär korrigeringar"
+    },
+    "choose": {
+      "title": "Välj godkännande",
+      "none": "Det finns inget steg som du kan godkänna just nu."
+    },
+    "editor": {
+      "title": "Arbetsflöde för godkännande",
+      "description": "Ange personer, förfallodatum och upplåsningsvillkor. Steg med samma villkor kan godkännas parallellt. Alla steg krävs för att slutföra godkännandet.",
+      "restart_all": "En ny version startar om alla godkännanden",
+      "restart_all_hint": "Stäng av detta för att ett steg ska behålla sitt tidigare, slutförda godkännande.",
+      "step_number": "Steg {number}",
+      "move_up": "Flytta upp steg {number}",
+      "move_down": "Flytta ned steg {number}",
+      "remove_step": "Ta bort steg {number}",
+      "remove_blocked": "Ta först bort beroendena till det här steget från: {steps}.",
+      "unnamed_step": "Steg utan namn",
+      "name": "Stegets namn",
+      "name_placeholder": "T.ex. Innehåll, Varumärke, Prepress",
+      "approver": "Godkännare",
+      "approver_placeholder": "Välj en person",
+      "no_due_date": "Inget förfallodatum",
+      "unlock": "Lås upp",
+      "unlock_sequential": "Efter alla tidigare steg",
+      "unlock_custom": "Efter valda steg / parallellt",
+      "unlock_always": "Alltid tillgängligt",
+      "prerequisites": "Godkännanden som krävs för steg {number}",
+      "prerequisites_hint": "Välj alla villkor. Om inget väljs är steget tillgängligt från början.",
+      "no_other_steps": "Lägg till andra steg för att ange villkor.",
+      "restart_step": "Starta om efter en ny version",
+      "restart_step_aria": "Steg {number} startar om efter en ny version",
+      "add_step": "Lägg till steg",
+      "notice": "Ändringar av ordning, namn, godkännare eller upplåsningsvillkor återställer godkännandena för den aktuella versionen. Ändringar av förfallodatum eller omstartsväxlar behåller besluten.",
+      "reset_notice": "Den här ändringen återställer de godkännanden som redan getts för version {number}.",
+      "reset_title": "Återställa godkännandena för version {number}?",
+      "reset_description": "Besluten som redan fattats för den här versionen rensas och godkännandet börjar om. Äldre versioner ändras inte.",
+      "back": "Tillbaka",
+      "save_and_reset": "Spara och återställ godkännanden",
+      "issues": {
+        "empty_workflow": "Arbetsflödet behöver minst ett steg.",
+        "name_required": "Ge steget ett namn.",
+        "approver_required": "Välj vem som godkänner det här steget.",
+        "self_dependency": "Ett steg kan inte vänta på sitt eget godkännande.",
+        "missing_dependency": "Steget väntar på ett steg som inte finns.",
+        "cycle": "Upplåsningsvillkoren bildar en cirkel. Ändra villkoren eller stegens ordning."
+      },
+      "suggestions_title": "Förslag (RACI):",
+      "suggestion_aria": "Använd {name} som godkännare"
+    },
+    "history": {
+      "load_error": "Det gick inte att läsa in historiken.",
+      "empty": "Inget har hänt än.",
+      "created": "{actor} skapade godkännandet.",
+      "version_added": "{actor} lade till version {number} för godkännande ({kept} av {steps} godkännanden behölls).",
+      "step_approved": "{actor} godkände {step} för version {number}.",
+      "approved": "Version {number} är godkänd.",
+      "corrections_requested": "{actor} begärde korrigeringar av version {number}.",
+      "workflow_changed": "{actor} ändrade arbetsflödet.",
+      "approvals_reset": "Godkännandena för version {number} återställdes.",
+      "escalated": "Steg {step}: förfallodatumet har passerat, eskalerat.",
+      "version_withdrawn": "{actor} drog tillbaka version {number}.",
+      "corrections_answered": "{actor} besvarade korrigeringarna till föregående version ({count} besvarade), se version {number}.",
+      "delegated": "{actor} delegerade {step} från {from} till {to}.",
+      "file_removed": "{actor} tog bort filen för version {number}."
+    },
+    "toasts": {
+      "approved": "Godkänt.",
+      "approve_failed": "Det gick inte att godkänna steget.",
+      "corrections_requested": "Korrigeringar har begärts.",
+      "corrections_failed": "Det gick inte att begära korrigeringar.",
+      "version_added": "Versionen har lagts till för godkännande.",
+      "version_failed": "Filen laddades upp, men det gick inte att skicka den för godkännande.",
+      "workflow_saved": "Arbetsflödet har sparats.",
+      "workflow_saved_reset": "Arbetsflödet har sparats. Godkännandena för version {number} återställdes.",
+      "workflow_failed": "Det gick inte att spara arbetsflödet.",
+      "withdrawn": "Versionen har dragits tillbaka.",
+      "withdraw_failed": "Det gick inte att dra tillbaka versionen.",
+      "answers_saved": "Svaren har skickats.",
+      "answers_failed": "Det gick inte att skicka svaren.",
+      "delegated": "Steget har delegerats.",
+      "delegate_failed": "Det gick inte att delegera steget.",
+      "file_removed": "Filen har tagits bort.",
+      "file_remove_failed": "Det gick inte att ta bort filen.",
+      "file_removed_remote": "Filen är inte längre tillgänglig i Pi-Plane, men SharePoint behåller den aktuella versionen. Ta bort den i SharePoint."
+    },
+    "bar": {
+      "progress": "v{version} · {approved}/{total} godkända",
+      "corrections_requested": "korrigeringar begärda"
+    },
+    "errors": {
+      "not_an_approval": "Den här arbetsuppgiften är inte ett godkännande.",
+      "forbidden": "Du har inte behörighet att visa den här arbetsuppgiften.",
+      "not_found": "Hittades inte.",
+      "not_allowed": "Endast en ägare av godkännandet eller en projektadministratör kan göra detta.",
+      "not_approver": "Endast den person som tilldelats ett steg kan godkänna det.",
+      "step_not_available": "Det här steget kan inte godkännas än.",
+      "review_blocked": "Korrigeringar har begärts. Lägg först till en rättad version.",
+      "not_latest_version": "Godkännanden är endast möjliga för den senaste versionen.",
+      "no_version": "Lägg först till en version av filen.",
+      "comment_required": "Beskriv korrigeringarna, eller lägg först till en anmärkning på versionen.",
+      "comment_too_long": "Kommentaren är för lång.",
+      "empty_workflow": "Arbetsflödet behöver minst ett steg.",
+      "duplicate_step": "Stegen måste vara olika.",
+      "invalid_unlock_mode": "Ogiltig upplåsningsregel.",
+      "missing_dependency": "Ett upplåsningsvillkor pekar på ett steg som har tagits bort.",
+      "self_dependency": "Ett steg kan inte vänta på sitt eget godkännande.",
+      "cycle": "Upplåsningsvillkoren bildar en cirkel. Ändra villkoren eller stegens ordning.",
+      "invalid_approver": "En godkännare måste vara en aktiv medlem i projektet.",
+      "approver_required": "Varje steg behöver en godkännare.",
+      "name_required": "Varje steg behöver ett namn.",
+      "name_too_long": "Ett stegnamn är för långt.",
+      "too_many_steps": "Ett arbetsflöde har högst 50 steg.",
+      "invalid_due_date": "Ett förfallodatum är ogiltigt.",
+      "other_work_item": "Filen tillhör en annan arbetsuppgift.",
+      "other_document": "Varje version av ett godkännande måste vara en version av samma fil.",
+      "state_group_missing": "Projektet har ingen status i den grupp som godkännandet behöver. Lägg till en i projektinställningarna.",
+      "invalid_type": "Den här filtypen kan inte laddas upp.",
+      "invalid_size": "Filen är tom eller så är storleken ogiltig.",
+      "file_too_large": "Filen är större än tillåtet.",
+      "type_changed": "En ny version måste vara av samma filtyp som den första.",
+      "changed_externally": "Filen ändrades i SharePoint efter den senaste versionen.",
+      "name_taken": "Det finns redan en fil med det här namnet i biblioteket.",
+      "upload_incomplete": "Filen har inte kommit fram helt till lagringen. Försök igen.",
+      "size_mismatch": "Den lagrade filen har inte den storlek som angavs. Försök igen.",
+      "upload_expired": "Uppladdningen tog för lång tid. Försök igen.",
+      "not_configured": "Dokumentlagret är inte tillgängligt.",
+      "throttled": "Lagringen är upptagen. Försök igen om en stund.",
+      "upload_unsupported": "Den här lagringen kan inte ta emot uppladdningar från webbläsaren.",
+      "upload_failed": "Det gick inte att skicka filen till lagringen.",
+      "version_decided": "Någon har redan fattat beslut om den här versionen, så den kan inte dras tillbaka.",
+      "request_not_current": "Svar ges på den version som följer efter den rättade.",
+      "explanation_required": "Förklara varför punkten lämnades oförändrad.",
+      "answer_too_long": "Svaret är för långt.",
+      "delegate_not_allowed": "Endast godkännaren för det här steget, en ägare av godkännandet eller en projektadministratör kan delegera det.",
+      "no_department": "Godkännaren tillhör ingen avdelning, så endast en projektadministratör kan delegera det här steget.",
+      "other_department": "Ett steg kan endast delegeras till någon i samma avdelning som dess godkännare.",
+      "step_decided": "Det här steget är redan avgjort och kan därför inte längre delegeras.",
+      "same_approver": "Den här personen godkänner redan steget.",
+      "file_removed": "Filen för den här versionen har redan tagits bort.",
+      "reason_required": "Ange skälet till att filen tas bort.",
+      "reason_too_long": "Skälet är för långt."
+    },
+    "withdraw": {
+      "action": "Dra tillbaka",
+      "title": "Dra tillbaka version {number}?",
+      "description": "Versionen finns kvar i historiken som tillbakadragen och godkännandet går tillbaka till versionen före den. De godkännare som tillfrågats meddelas.",
+      "confirm": "Dra tillbaka version"
+    },
+    "reasons": {
+      "title": "Korrigeringar av version {number}",
+      "reason": "Skäl",
+      "remark": "Anmärkning, sida {page}",
+      "fixed": "Rättat",
+      "explained": "Förklarat",
+      "waiting": "Inget svar än",
+      "answer": "Besvara korrigeringar",
+      "dialog_title": "Besvara korrigeringarna",
+      "dialog_description": "Ange för varje punkt att den är rättad i den här versionen, eller förklara varför den lämnades oförändrad. Godkännarna ser dina svar bredvid versionen.",
+      "text_placeholder": "Kort anteckning",
+      "save": "Skicka svar"
+    },
+    "delegate": {
+      "action": "Delegera",
+      "action_aria": "Delegera steget {name}",
+      "title": "Delegera steg",
+      "description": "Lämna över {step} till någon i samma avdelning som {approver}. Ett redan fattat beslut ligger kvar hos den som fattade det.",
+      "label": "Ny godkännare",
+      "placeholder": "Välj en person",
+      "none": "Det finns ingen att lämna över det här steget till. Ett steg kan gå till personer i godkännarens avdelning; en projektadministratör kan välja vem som helst i projektet.",
+      "submit": "Delegera"
+    },
+    "delete": {
+      "action": "Ta bort fil",
+      "title": "Ta bort filen för version {number}?",
+      "description": "Filen tas bort permanent, tillsammans med anmärkningarna på den. Versionen finns kvar i historiken som \"Filen borttagen\", utan namn eller miniatyrbild. Om det är den senaste versionen går godkännandet tillbaka till versionen före den och de godkännare som tillfrågats meddelas.",
+      "description_decided": "Någon har redan fattat beslut om den här versionen. Filen tas bort permanent, tillsammans med anmärkningarna på den. Versionen finns kvar i historiken med sina beslut och skälet. Om det är den senaste versionen går godkännandet tillbaka till versionen före den.",
+      "reason_label": "Skäl (valfritt)",
+      "reason_label_required": "Skäl",
+      "reason_placeholder": "t.ex. en annan kunds fil",
+      "reason_hint": "Alla som kan se godkännandet kan läsa skälet. Citera inte filen i det.",
+      "confirm": "Ta bort fil"
+    },
+    "file_removed": {
+      "note": "Filen togs bort av {name}, {date}.",
+      "reason": "Skäl: {reason}"
+    },
+    "tooltips": {
+      "unlock": "Det här steget kan godkännas först när dess upplåsningsvillkor är uppfyllt.",
+      "restart_on": "Om en ny version läggs till rensas godkännandet för det här steget och måste ges igen.",
+      "restart_off": "Om en ny version läggs till behåller det här steget sitt godkännande.",
+      "state_available": "Upplåsningsvillkoret är uppfyllt. Godkännaren kan fatta beslut nu.",
+      "state_waiting": "Det här steget kan inte godkännas än. Det öppnas när stegen som anges här har godkänts.",
+      "state_paused": "Korrigeringar har begärts. Lägg till en ny version för att fortsätta godkännandet.",
+      "state_incomplete": "Det här steget godkändes inte för den här versionen.",
+      "approve": "Godkänn den här versionen i det här steget.",
+      "delegate": "Lämna över det här steget till någon annan.",
+      "show_steps": "Visa godkännandestegen och besluten för den här versionen.",
+      "open_version": "Öppna filen för den här versionen för att läsa den och lägga till anmärkningar.",
+      "open_unavailable": "Det går inte att öppna filen för den här versionen.",
+      "withdraw": "Dra tillbaka den här versionen. Den finns kvar i historiken som tillbakadragen.",
+      "delete_file": "Ta bort filen för den här versionen permanent, tillsammans med dess anmärkningar.",
+      "configure_workflow": "Ändra steg, godkännare och upplåsningsvillkor.",
+      "choose_approval": "Välj vilket godkännande den här arbetsuppgiften går igenom.",
+      "request_corrections": "Skicka tillbaka den här versionen med ett skäl. Godkännandet pausas tills en ny version läggs till."
+    }
+  },
+  "document_upload": {
+    "failed": "Det gick inte att ladda upp filen.",
+    "uploading": "Laddar upp… {percent}%",
+    "checking": "Kontrollerar filen… {percent}%",
+    "finishing": "Slutför…"
+  },
+  "approvals_app": {
+    "sections": {
+      "waiting": "Väntar på mitt godkännande",
+      "owned": "Ägda av mig",
+      "all": "Alla"
+    },
+    "views": {
+      "label": "Visa",
+      "cards": "Kort",
+      "board": "Tavla",
+      "list": "Lista"
+    },
+    "stages": {
+      "preparation": "Förberedelse",
+      "in_approval": "Under godkännande",
+      "corrections_requested": "Korrigeringar begärda",
+      "approved": "Godkänd"
+    },
+    "table": {
+      "name": "Arbetsuppgift",
+      "stage": "Skede",
+      "version": "Version",
+      "steps": "Steg",
+      "due_date": "Förfallodatum",
+      "owner": "Ägare"
+    },
+    "csv": {
+      "key": "Nyckel",
+      "name": "Namn",
+      "stage": "Skede",
+      "version": "Version",
+      "steps": "Godkända steg",
+      "due_date": "Förfallodatum",
+      "owner": "Ägare",
+      "approvers_now": "Väntar på"
+    },
+    "search_label": "Sök godkännanden",
+    "search_placeholder": "Sök efter namn eller nyckel",
+    "refresh": "Uppdatera",
+    "load_error": "Det gick inte att läsa in godkännandena.",
+    "load_more": "Ladda fler",
+    "shown": "Visar {shown} av {total}",
+    "board_partial": "Tavlan visar de godkännanden som har lästs in hittills. Ladda fler för att se resten.",
+    "card": {
+      "version": "Version {number}",
+      "no_version": "Ingen version än",
+      "steps": "{approved} / {total} steg godkända",
+      "waiting_for_you": "Väntar på dig",
+      "no_owner": "Ingen ägare",
+      "no_due_date": "Inget förfallodatum"
+    },
+    "filters": {
+      "button": "Filter",
+      "button_active": "Filter ({count})",
+      "clear": "Rensa filter",
+      "stage": "Skede",
+      "all_stages": "Alla skeden",
+      "project": "Projekt",
+      "all_projects": "Alla projekt",
+      "owner": "Ägare",
+      "approver": "Godkännare",
+      "anyone": "Vem som helst",
+      "due_from": "Förfaller från",
+      "due_to": "Förfaller till",
+      "overdue": "Endast försenade",
+      "sort": "Sortera efter",
+      "order": {
+        "due": "Förfallodatum",
+        "-updated": "Senast uppdaterade",
+        "name": "Namn"
+      }
+    },
+    "empty": {
+      "title_waiting": "Inget väntar på ditt godkännande",
+      "description_waiting": "Godkännanden som behöver ditt beslut visas här.",
+      "title_owned": "Du äger inga godkännanden",
+      "description_owned": "Godkännanden för arbetsuppgifter som du äger visas här.",
+      "title_all": "Inga godkännanden än",
+      "description_all": "Godkännanden visas här när en fil har skickats för godkännande i en arbetsuppgift.",
+      "filtered_title": "Inga godkännanden matchar",
+      "filtered_description": "Ändra eller rensa filtren för att se fler."
+    },
+    "export": {
+      "button": "Exportera godkännanden",
+      "more_formats": "Andra exportformat",
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV (.csv)",
+      "title": "Exporten är ofullständig",
+      "capped": "Filen innehåller endast de första {limit} godkännandena.",
+      "failed": "Exporten misslyckades. Försök igen."
+    },
+    "detail": {
+      "title": "Godkännande",
+      "back": "Tillbaka till godkännanden",
+      "viewer": "Filvisare",
+      "no_version": "Det här godkännandet har ingen version än.",
+      "unavailable_title": "Godkännandet är inte tillgängligt",
+      "unavailable_description": "Det gick inte att läsa in godkännandet."
+    },
+    "new": "Nytt godkännande",
+    "new_unavailable": "Inget av dina projekt använder arbetsuppgiftstyper, vilket godkännanden kräver. Aktivera dem först i ett projekts inställningar."
+  },
+  "wiki_app": {
+    "title": "Wiki",
+    "new_page": "Ny sida",
+    "new_subpage": "Ny undersida",
+    "workspace_pages": "Arbetsytans sidor",
+    "project_pages": "Projektsidor",
+    "share_with_workspace": "Dela med arbetsytan",
+    "archived": "Arkiverade sidor",
+    "expand": "Expandera {name}",
+    "collapse": "Fäll ihop {name}",
+    "move": "Flytta",
+    "move_description": "Välj vilken sida den ska ligga under.",
+    "move_to_top": "Översta nivån",
+    "empty_title": "Inga sidor än",
+    "empty_description": "Arbetsytans sidor tillhör hela arbetsytan, inte ett projekt. Skapa den första.",
+    "home_description": "Välj en sida i sidofältet eller skapa en ny.",
+    "projects_empty": "Inga projektsidor som du kan öppna.",
+    "more_pages": "Fler sidor i det här projektet: öppna projektet för att se alla.",
+    "archived_empty": "Inga arkiverade sidor.",
+    "create_failed": "Det gick inte att skapa sidan.",
+    "move_failed": "Det gick inte att flytta sidan. Den kan inte läggas under sig själv eller sina egna undersidor, och sidor kan bara nästlas till ett visst djup.",
+    "moved": "Sidan har flyttats."
+  },
+  "sharepoint_attachments": {
+    "upload": "Ladda upp till SharePoint",
+    "link": "Länka SharePoint-fil",
+    "link_title": "Länka en fil från SharePoint",
+    "link_description": "Välj en fil från biblioteket ”{library}” eller klistra in dess adress. Filen kopieras inte; den ligger kvar i SharePoint.",
+    "browse_tab": "Bläddra",
+    "url_tab": "Klistra in adress",
+    "folder": "mapp",
+    "not_linkable": "kan inte bifogas",
+    "link_action": "Länka",
+    "loading": "Läser in…",
+    "empty_folder": "Den här mappen är tom.",
+    "load_error": "Det gick inte att läsa mappen.",
+    "link_error": "Det gick inte att länka filen.",
+    "url_label": "Filens adress i SharePoint",
+    "url_hint": "Kopiera adressen från webbläsaren medan filen är öppen i SharePoint. Delningslänkar fungerar inte.",
+    "url_invalid": "Det här ser inte ut som en SharePoint-adress.",
+    "uploaded_title": "Filen har laddats upp",
+    "uploaded_message": "Filen finns i SharePoint och har bifogats till den här arbetsuppgiften.",
+    "linked_title": "Filen har länkats",
+    "linked_message": "SharePoint-filen har bifogats till den här arbetsuppgiften. Den kopierades inte.",
+    "badge": "SharePoint",
+    "badge_version": "SharePoint · v{number}",
+    "badge_hint": "Den här filen förvaras i SharePoint.",
+    "checksum_mismatch": "Den lagrade filen stämmer inte längre överens med det som laddades upp.",
+    "open_in_sharepoint": "Öppna i SharePoint",
+    "take_over_changes": "Hämta in ändringar från SharePoint",
+    "updated_title": "Bilagan har uppdaterats",
+    "updated_message": "Bilagan visar nu den aktuella filen (version {number}).",
+    "no_changes_title": "Inga ändringar",
+    "no_changes_message": "Filen har inte ändrats sedan den version som visas.",
+    "update_error": "Det gick inte att hämta in ändringarna.",
+    "errors": {
+      "sharepoint_unavailable": "SharePoint-filer kan inte bifogas i det här projektet. SharePoint är inte konfigurerat, eller så har projektet inget SharePoint-bibliotek.",
+      "invalid_path": "Det här är inte en sökväg som SharePoint-filer kan länkas från.",
+      "invalid_url": "Klistra in adressen till en fil så som SharePoint visar den i webbläsaren.",
+      "outside_library": "Den här adressen finns inte i projektets SharePoint-bibliotek.",
+      "url_unavailable": "Det här biblioteket har ingen adress, så det går inte att hitta en fil via dess adress. Välj den i listan.",
+      "sharing_link": "Det här är en delningslänk. Öppna filen i SharePoint och kopiera adressen från webbläsaren, eller välj filen i listan.",
+      "not_a_file": "Det här är en mapp, inte en fil.",
+      "file_missing": "SharePoint har inte längre den här filen.",
+      "already_attached": "Den här filen är redan bifogad till den här arbetsuppgiften.",
+      "checksum_mismatch": "Den lagrade filen för den här versionen stämmer inte överens med det som laddades upp.",
+      "document_missing": "Dokumentet för den här bilagan finns inte längre."
+    }
+  }
+}

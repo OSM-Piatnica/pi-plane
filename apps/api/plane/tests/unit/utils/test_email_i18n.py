@@ -47,6 +47,7 @@ class TestPluralCategory:
             ("cs", {1: "one", 2: "few", 4: "few", 5: "other", 0: "other"}),
             ("sk", {1: "one", 3: "few", 6: "other"}),
             ("ro", {1: "one", 0: "few", 2: "few", 19: "few", 20: "other", 101: "few"}),
+            ("sv", {1: "one", 0: "other", 2: "other", 21: "other"}),
             ("ja", {1: "other", 5: "other"}),
             ("zh-CN", {1: "other"}),
         ],
@@ -105,7 +106,7 @@ class TestLocaleFiles:
             "pl",
             "pl-x-podlaski",
         }
-        web_locales |= {"pt-BR", "pt-PT", "ro", "ru", "sk", "tr-TR", "uk", "vi-VN", "zh-CN", "zh-TW"}
+        web_locales |= {"pt-BR", "pt-PT", "ro", "ru", "sk", "sv", "tr-TR", "uk", "vi-VN", "zh-CN", "zh-TW"}
         covered = set(LOCALE_FILES) | set(email_i18n.LANGUAGE_ALIASES)
         assert web_locales <= covered
 

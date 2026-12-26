@@ -1,0 +1,508 @@
+{
+  "workspace_creation": {
+    "heading": "Skapa din arbetsyta",
+    "subheading": "För att börja använda Pi-Plane måste du skapa eller gå med i en arbetsyta.",
+    "form": {
+      "name": {
+        "label": "Namnge din arbetsyta",
+        "placeholder": "Något välbekant och lätt att känna igen fungerar alltid bäst."
+      },
+      "url": {
+        "label": "Ange webbadress för din arbetsyta",
+        "placeholder": "Skriv eller klistra in en URL",
+        "edit_slug": "Du kan bara redigera slug-delen av URL:en"
+      },
+      "organization_size": {
+        "label": "Hur många personer kommer att använda den här arbetsytan?",
+        "placeholder": "Välj ett intervall"
+      }
+    },
+    "errors": {
+      "creation_disabled": {
+        "title": "Endast din instansadministratör kan skapa arbetsytor",
+        "description": "Om du känner till din instansadministratörs e-postadress kan du klicka på knappen nedan för att kontakta dem.",
+        "request_button": "Kontakta instansadministratör"
+      },
+      "validation": {
+        "name_alphanumeric": "Namn på arbetsytor får bara innehålla (' '), ('-'), ('_') och alfanumeriska tecken.",
+        "name_length": "Begränsa namnet till 80 tecken.",
+        "url_alphanumeric": "URL:er får bara innehålla ('-') och alfanumeriska tecken.",
+        "url_length": "Begränsa URL:en till 48 tecken.",
+        "url_already_taken": "Arbetsytans URL används redan."
+      }
+    },
+    "request_email": {
+      "subject": "Begäran om ny arbetsyta",
+      "body": "Hej instansadministratör(er),\n\nSkapa gärna en ny arbetsyta med URL:en [/arbetsytenamn] för [syfte med arbetsytan].\n\nTack,\n{firstName} {lastName}\n{email}"
+    },
+    "button": {
+      "default": "Skapa arbetsyta",
+      "loading": "Skapar arbetsyta"
+    },
+    "toast": {
+      "success": {
+        "title": "Klart",
+        "message": "Arbetsytan har skapats"
+      },
+      "error": {
+        "title": "Fel",
+        "message": "Det gick inte att skapa arbetsytan. Försök igen."
+      }
+    }
+  },
+  "workspace_dashboard": {
+    "empty_state": {
+      "general": {
+        "title": "Översikt över dina projekt, aktivitet och nyckeltal",
+        "description": "Välkommen till Pi-Plane, vi är glada att ha dig här. Skapa ditt första projekt och följ dina arbetsuppgifter, så förvandlas den här sidan till en plats som hjälper dig framåt. Administratörer ser även sådant som hjälper deras team framåt.",
+        "primary_button": {
+          "text": "Bygg ditt första projekt",
+          "comic": {
+            "title": "Allt börjar med ett projekt i Pi-Plane",
+            "description": "Ett projekt kan vara en produkts färdplan, en marknadsföringskampanj eller lanseringen av en ny bil."
+          }
+        }
+      }
+    }
+  },
+  "workspace_analytics": {
+    "label": "Analys",
+    "page_label": "{workspace} - Analys",
+    "open_tasks": "Totalt antal öppna uppgifter",
+    "error": "Ett fel uppstod när datan hämtades.",
+    "work_items_closed_in": "Arbetsuppgifter avslutade under",
+    "selected_projects": "Valda projekt",
+    "total_members": "Totalt antal medlemmar",
+    "total_cycles": "Totalt antal cykler",
+    "total_modules": "Totalt antal moduler",
+    "pending_work_items": {
+      "title": "Väntande arbetsuppgifter",
+      "empty_state": "Här visas en analys av väntande arbetsuppgifter per kollega."
+    },
+    "work_items_closed_in_a_year": {
+      "title": "Arbetsuppgifter avslutade under ett år",
+      "empty_state": "Avsluta arbetsuppgifter för att se en analys av dem i form av ett diagram."
+    },
+    "most_work_items_created": {
+      "title": "Flest skapade arbetsuppgifter",
+      "empty_state": "Här visas kollegor och antalet arbetsuppgifter de har skapat."
+    },
+    "most_work_items_closed": {
+      "title": "Flest avslutade arbetsuppgifter",
+      "empty_state": "Här visas kollegor och antalet arbetsuppgifter de har avslutat."
+    },
+    "tabs": {
+      "scope_and_demand": "Omfattning och efterfrågan",
+      "custom": "Anpassad analys"
+    },
+    "total": "Totalt: {entity}",
+    "started_work_items": "Påbörjade: {entity}",
+    "backlog_work_items": "Backlog: {entity}",
+    "un_started_work_items": "Ej påbörjade: {entity}",
+    "completed_work_items": "Slutförda: {entity}",
+    "project_insights": "Projektinsikter",
+    "summary_of_projects": "Sammanfattning av projekt",
+    "all_projects": "Alla projekt",
+    "trend_on_charts": "Trend i diagram",
+    "active_projects": "Aktiva projekt",
+    "customized_insights": "Anpassade insikter",
+    "created_vs_resolved": "Skapade jämfört med lösta",
+    "empty_state": {
+      "project_insights": {
+        "title": "Ingen data än",
+        "description": "Arbetsuppgifter som är tilldelade dig, uppdelade efter status, visas här."
+      },
+      "created_vs_resolved": {
+        "title": "Ingen data än",
+        "description": "Arbetsuppgifter som skapats och lösts över tid visas här."
+      },
+      "customized_insights": {
+        "title": "Ingen data än",
+        "description": "Arbetsuppgifter som är tilldelade dig, uppdelade efter status, visas här."
+      },
+      "general": {
+        "title": "Följ framsteg, arbetsbelastning och fördelning. Upptäck trender, ta bort hinder och få arbetet att gå snabbare",
+        "description": "Se omfattning mot efterfrågan, estimat och omfattningsglidning. Se prestationen per teammedlem och team och se till att ditt projekt håller tidsplanen.",
+        "primary_button": {
+          "text": "Starta ditt första projekt",
+          "comic": {
+            "title": "Analysen fungerar bäst med Cykler + Moduler",
+            "description": "Börja med att tidsboxa dina uppgifter i cykler och gruppera om möjligt uppgifter som sträcker sig över mer än en cykel i moduler. Du hittar båda i vänstermenyn."
+          }
+        }
+      },
+      "cycle_progress": {
+        "title": "Ingen data än",
+        "description": "Analys av cyklernas framsteg visas här. Lägg till arbetsuppgifter i cykler för att börja följa framstegen."
+      },
+      "module_progress": {
+        "title": "Ingen data än",
+        "description": "Analys av modulernas framsteg visas här. Lägg till arbetsuppgifter i moduler för att börja följa framstegen."
+      },
+      "intake_trends": {
+        "title": "Ingen data än",
+        "description": "Analys av trender i Intake visas här. Lägg till arbetsuppgifter i Intake för att börja följa trender."
+      }
+    },
+    "upgrade_to_plan": "Uppgradera till {plan} för att låsa upp {tab}",
+    "workitem_resolved_vs_pending": "Lösta och väntande arbetsuppgifter",
+    "projects_by_status": "Projekt efter status",
+    "active_users": "Aktiva användare",
+    "intake_trends": "Trender i Intake"
+  },
+  "workspace_projects": {
+    "label": "{count, plural, one {Projekt} other {Projekt}}",
+    "create": {
+      "label": "Lägg till projekt"
+    },
+    "network": {
+      "label": "Synlighet",
+      "secret": {
+        "title": "Hemligt",
+        "description": "Dolt för alla som inte är medlemmar"
+      },
+      "private": {
+        "title": "Privat",
+        "description": "Visas för alla i arbetsytan; åtkomst kräver godkännande eller inbjudan"
+      },
+      "public": {
+        "title": "Öppet",
+        "description": "Öppet för arbetsytan: alla medlemmar, utom gäster, kan gå med"
+      }
+    },
+    "error": {
+      "permission": "Du har inte behörighet att utföra den här åtgärden.",
+      "cycle_delete": "Det gick inte att ta bort cykeln",
+      "module_delete": "Det gick inte att ta bort modulen",
+      "issue_delete": "Det gick inte att ta bort arbetsuppgiften"
+    },
+    "state": {
+      "backlog": "Backlog",
+      "unstarted": "Ej påbörjad",
+      "started": "Påbörjad",
+      "completed": "Slutförd",
+      "cancelled": "Avbruten"
+    },
+    "sort": {
+      "manual": "Manuell",
+      "name": "Namn",
+      "created_at": "Skapandedatum",
+      "members_length": "Antal medlemmar"
+    },
+    "scope": {
+      "my_projects": "Mina projekt",
+      "archived_projects": "Arkiverade"
+    },
+    "common": {
+      "months_count": "{months, plural, one{# månad} other{# månader}}",
+      "days_count": "{days, plural, one{# dag} other{# dagar}}"
+    },
+    "empty_state": {
+      "general": {
+        "title": "Inga aktiva projekt",
+        "description": "Tänk på varje projekt som samlingsplatsen för målinriktat arbete. I projekten finns arbetsuppgifter, cykler och moduler som tillsammans med dina kollegor hjälper dig att nå målet. Skapa ett nytt projekt eller filtrera fram arkiverade projekt.",
+        "primary_button": {
+          "text": "Starta ditt första projekt",
+          "comic": {
+            "title": "Allt börjar med ett projekt i Pi-Plane",
+            "description": "Ett projekt kan vara en produkts färdplan, en marknadsföringskampanj eller lanseringen av en ny bil."
+          }
+        }
+      },
+      "no_projects": {
+        "title": "Inget projekt",
+        "description": "För att skapa arbetsuppgifter eller hantera ditt arbete behöver du skapa ett projekt eller vara medlem i ett.",
+        "primary_button": {
+          "text": "Starta ditt första projekt",
+          "comic": {
+            "title": "Allt börjar med ett projekt i Pi-Plane",
+            "description": "Ett projekt kan vara en produkts färdplan, en marknadsföringskampanj eller lanseringen av en ny bil."
+          }
+        }
+      },
+      "filter": {
+        "title": "Inga matchande projekt",
+        "description": "Inga projekt hittades som matchar kriterierna.\n Skapa ett nytt projekt i stället."
+      },
+      "search": {
+        "description": "Inga projekt matchar kriterierna.\nSkapa ett nytt projekt i stället"
+      }
+    }
+  },
+  "workspace_views": {
+    "add_view": "Lägg till vy",
+    "empty_state": {
+      "all-issues": {
+        "title": "Inga arbetsuppgifter i projektet",
+        "description": "Första projektet klart! Dela nu upp ditt arbete i hanterbara delar med arbetsuppgifter. Kör igång!",
+        "primary_button": {
+          "text": "Skapa ny arbetsuppgift"
+        }
+      },
+      "assigned": {
+        "title": "Inga arbetsuppgifter än",
+        "description": "Arbetsuppgifter som är tilldelade dig kan följas härifrån.",
+        "primary_button": {
+          "text": "Skapa ny arbetsuppgift"
+        }
+      },
+      "created": {
+        "title": "Inga arbetsuppgifter än",
+        "description": "Alla arbetsuppgifter du har skapat hamnar här, följ dem direkt härifrån.",
+        "primary_button": {
+          "text": "Skapa ny arbetsuppgift"
+        }
+      },
+      "subscribed": {
+        "title": "Inga arbetsuppgifter än",
+        "description": "Prenumerera på arbetsuppgifter du är intresserad av och följ alla här."
+      },
+      "custom-view": {
+        "title": "Inga arbetsuppgifter än",
+        "description": "Arbetsuppgifter som matchar filtren, följ alla här."
+      }
+    },
+    "delete_view": {
+      "title": "Vill du verkligen ta bort den här vyn?",
+      "content": "Om du bekräftar tas alla sorterings-, filter- och visningsalternativ samt layouten du har valt för den här vyn bort permanent och kan inte återställas."
+    }
+  },
+  "workspace_draft_issues": {
+    "draft_an_issue": "Skapa utkast till arbetsuppgift",
+    "empty_state": {
+      "title": "Halvfärdiga arbetsuppgifter, och snart även kommentarer, visas här.",
+      "description": "Testa genom att börja lägga till en arbetsuppgift och lämna den halvvägs, eller skapa ditt första utkast nedan. 😉",
+      "primary_button": {
+        "text": "Skapa ditt första utkast"
+      }
+    },
+    "delete_modal": {
+      "title": "Ta bort utkast",
+      "description": "Vill du verkligen ta bort det här utkastet? Den här åtgärden kan inte ångras."
+    },
+    "toasts": {
+      "created": {
+        "success": "Utkast skapat",
+        "error": "Det gick inte att skapa arbetsuppgiften. Försök igen."
+      },
+      "deleted": {
+        "success": "Utkast borttaget"
+      }
+    }
+  },
+  "workspace_pages": {
+    "empty_state": {
+      "general": {
+        "title": "Skriv en anteckning, ett dokument eller en hel kunskapsbas. Ta hjälp av Galileo, AI-assistenten i Pi-Plane, för att komma igång",
+        "description": "Sidor är platsen där tankar får gro i Pi-Plane. Anteckna från möten, formatera enkelt, bädda in arbetsuppgifter, lägg upp dem med ett bibliotek av komponenter och behåll allt i projektets sammanhang. Gör kort process med vilket dokument som helst genom att anropa Galileo, AI-assistenten i Pi-Plane, med ett kortkommando eller ett klick.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "private": {
+        "title": "Inga privata sidor än",
+        "description": "Spara dina privata tankar här. När du är redo att dela är teamet bara ett klick bort.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "public": {
+        "title": "Inga sidor i arbetsytan än",
+        "description": "Se sidor som delats med alla i din arbetsyta här.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "archived": {
+        "title": "Inga arkiverade sidor än",
+        "description": "Arkivera sidor som inte är aktuella. Du kommer åt dem här vid behov."
+      },
+      "shared": {
+        "title": "Inga delade sidor än",
+        "description": "Sidor som andra har delat med dig visas här."
+      }
+    }
+  },
+  "workspace_cycles": {
+    "empty_state": {
+      "active": {
+        "title": "Inga aktiva cykler",
+        "description": "Cykler i dina projekt vars period omfattar dagens datum. Här hittar du framsteg och detaljer för alla dina aktiva cykler."
+      }
+    }
+  },
+  "workspace": {
+    "members_import": {
+      "title": "Importera medlemmar från CSV",
+      "description": "Ladda upp en CSV-fil med kolumnerna: Email, Display Name, First Name, Last Name, Role (5, 15 eller 20)",
+      "dropzone": {
+        "active": "Släpp CSV-filen här",
+        "inactive": "Dra och släpp eller klicka för att ladda upp",
+        "file_type": "Endast .csv-filer stöds"
+      },
+      "buttons": {
+        "cancel": "Avbryt",
+        "import": "Importera",
+        "try_again": "Försök igen",
+        "close": "Stäng",
+        "done": "Klar"
+      },
+      "progress": {
+        "uploading": "Laddar upp...",
+        "importing": "Importerar..."
+      },
+      "summary": {
+        "title": {
+          "failed": "Importen misslyckades",
+          "complete": "Importen är klar"
+        },
+        "message": {
+          "seat_limit": "Det går inte att importera medlemmar på grund av begränsningen av antalet platser.",
+          "success": "{count} {plural, select, s {medlemmar har} other {medlem har}} lagts till i arbetsytan.",
+          "no_imports": "Inga medlemmar importerades från CSV-filen."
+        },
+        "stats": {
+          "successful": "Lyckades",
+          "failed": "Misslyckades"
+        },
+        "download_errors": "Ladda ner fel"
+      },
+      "toast": {
+        "invalid_file": {
+          "title": "Ogiltig fil",
+          "message": "Endast CSV-filer stöds."
+        },
+        "import_failed": {
+          "title": "Importen misslyckades",
+          "message": "Något gick fel."
+        }
+      }
+    }
+  },
+  "core_ui": {
+    "select_work_item": "Välj minst en arbetsuppgift.",
+    "work_items_deleted": "Arbetsuppgifterna har tagits bort!",
+    "try_again_error": "Något gick fel. Försök igen.",
+    "search_ellipsis": "Sök...",
+    "gpt_enter_task": "Ange en uppgift för att få hjälp av AI.",
+    "theme": {
+      "neutral_color": "Neutral färg",
+      "neutral_color_required": "Neutral färg krävs",
+      "brand_color": "Varumärkesfärg",
+      "brand_color_required": "Varumärkesfärg krävs",
+      "invalid_hex": "Ange en giltig hexkod",
+      "reloading": "Laddar om för att tillämpa ändringarna...",
+      "download_success": "Temakonfigurationen har laddats ner.",
+      "download_failed": "Det gick inte att ladda ner temakonfigurationen.",
+      "import_success": "Temakonfigurationen har importerats",
+      "updated": "Temat har uppdaterats",
+      "updating": "Uppdaterar temat...",
+      "update_failed": "Det gick inte att uppdatera temat. Försök igen.",
+      "instance_managed": "Det här temat har ställts in av din administratör, så färgerna kan inte ändras här. Kopiera det som ett anpassat tema för att göra egna ändringar.",
+      "copy_as_custom": "Kopiera som anpassat tema",
+      "copied_as_custom": "Kopierat som ett anpassat tema",
+      "advanced": {
+        "title": "Avancerad anpassning",
+        "description": "Ställ in enskilda färger på samma sätt som de inbyggda teman gör. Allt du lämnar på Auto följer de två färgerna ovan.",
+        "show": "{count, plural, =0 {Visa avancerade inställningar} one {Visa avancerade inställningar (# inställd)} other {Visa avancerade inställningar (# inställda)}}",
+        "hide": "Dölj avancerade inställningar",
+        "reset_all": "Återställ avancerade inställningar",
+        "auto": "Auto",
+        "invalid_import": "Temafilen har ogiltiga färger för: {tokens}.",
+        "groups": {
+          "backgrounds": "Bakgrunder",
+          "accent": "Accent",
+          "text": "Text",
+          "borders": "Kantlinjer",
+          "info": "Info",
+          "success": "Klart",
+          "warning": "Varning",
+          "danger": "Fara"
+        },
+        "tokens": {
+          "canvas": "Sidans bakgrund",
+          "surface": "Yta",
+          "surface_secondary": "Sekundär yta",
+          "layer_1": "Lager 1",
+          "layer_1_hover": "Lager 1 vid hovring",
+          "layer_2": "Lager 2",
+          "layer_2_hover": "Lager 2 vid hovring",
+          "layer_3": "Lager 3",
+          "inverse": "Inverterad bakgrund",
+          "accent_solid": "Accentbakgrund",
+          "accent_solid_hover": "Accentbakgrund vid hovring",
+          "accent_subtle": "Diskret accentbakgrund",
+          "accent_border_strong": "Accentkantlinje",
+          "accent_border_subtle": "Diskret accentkantlinje",
+          "accent_text": "Accenttext",
+          "accent_text_secondary": "Sekundär accenttext",
+          "link": "Länk",
+          "link_hover": "Länk vid hovring",
+          "on_accent": "Text på accent",
+          "text_primary": "Primär text",
+          "text_secondary": "Sekundär text",
+          "text_tertiary": "Tertiär text",
+          "text_placeholder": "Platshållartext",
+          "text_disabled": "Inaktiverad text",
+          "border_subtle": "Diskret kantlinje",
+          "border_subtle_strong": "Diskret kantlinje (starkare)",
+          "border_strong": "Stark kantlinje",
+          "border_strong_1": "Stark kantlinje (starkare)",
+          "status_solid": "Bakgrund",
+          "status_subtle": "Diskret bakgrund",
+          "status_text": "Text",
+          "status_border": "Kantlinje"
+        }
+      }
+    },
+    "markdown_copied": "Markdown har kopierats till urklipp.",
+    "account_deactivated": "Kontot har inaktiverats.",
+    "estimate": {
+      "deleted_title": "Estimatet har tagits bort",
+      "deleted_message": "Estimatet har tagits bort från ditt projekt.",
+      "delete_failed_title": "Det gick inte att ta bort estimatet",
+      "delete_failed_message": "Vi kunde inte ta bort estimatet, försök igen."
+    },
+    "drag_drop_manual_only": "Dra och släpp är bara aktiverat vid manuell sortering",
+    "image_picker": {
+      "images": "Bilder",
+      "upload": "Ladda upp",
+      "search_images": "Sök efter bilder",
+      "not_uploaded": "Bilden laddades inte upp",
+      "could_not_upload": "Det gick inte att ladda upp bilden"
+    },
+    "sidebar": {
+      "main": "Huvudsidopanel",
+      "resize": "Ändra storlek på sidopanelen",
+      "peek": "Förhandsvisning av sidopanelen"
+    },
+    "search_commands": "Sök kommandon...",
+    "delete_label": "Ta bort etikett",
+    "select_expiration_date": "Välj ett utgångsdatum.",
+    "sign_out_failed": "Det gick inte att logga ut. Försök igen.",
+    "set_date": "Ange datum",
+    "enter_months": "Ange antal månader",
+    "months": "Månader",
+    "select_month_range": "Välj en månad mellan 1 och 12.",
+    "auth": {
+      "reset_password": "Återställ lösenord",
+      "regain_access": "Få tillbaka åtkomsten till ditt konto.",
+      "create_new_password": "Skapa ett nytt lösenord.",
+      "set_password": "Ange lösenord"
+    },
+    "invitation": {
+      "not_found": "Inbjudan hittades inte",
+      "invited_to": "Du har blivit inbjuden till {workspace}",
+      "already_member": "Du är redan medlem i {workspace}",
+      "description": "Din arbetsyta är där du skapar projekt, samarbetar om arbetsuppgifter och organiserar olika arbetsflöden i ditt konto i Pi-Plane.",
+      "accept": "Acceptera",
+      "ignore": "Ignorera",
+      "continue_home": "Fortsätt till startsidan",
+      "link_inactive": "Den här inbjudningslänken är inte längre aktiv.",
+      "start_empty_project": "Eller börja med ett tomt projekt",
+      "sign_in_continue": "Logga in för att fortsätta",
+      "star_github": "Stjärnmärk oss på GitHub",
+      "join_community": "Gå med i vår community av aktiva skapare"
+    }
+  }
+}

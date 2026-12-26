@@ -58,6 +58,7 @@ PROPERTY_TITLES = {
     "ro": {PROCEDURE_REF_KEY: "Punct din procedură", FORM_REF_KEY: "Formular"},
     "ru": {PROCEDURE_REF_KEY: "Пункт процедуры", FORM_REF_KEY: "Форма"},
     "sk": {PROCEDURE_REF_KEY: "Bod procedúry", FORM_REF_KEY: "Formulár"},
+    "sv": {PROCEDURE_REF_KEY: "Rutinsteg", FORM_REF_KEY: "Formulär"},
     "tr-TR": {PROCEDURE_REF_KEY: "Prosedür maddesi", FORM_REF_KEY: "Form"},
     "uk": {PROCEDURE_REF_KEY: "Пункт процедури", FORM_REF_KEY: "Форма"},
     "vi-VN": {PROCEDURE_REF_KEY: "Mục quy trình", FORM_REF_KEY: "Biểu mẫu"},

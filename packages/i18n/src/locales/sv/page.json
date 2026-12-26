@@ -1,0 +1,214 @@
+{
+  "page_navigation_pane": {
+    "tabs": {
+      "outline": {
+        "label": "Disposition",
+        "empty_state": {
+          "title": "Rubriker saknas",
+          "description": "Lägg till några rubriker på den här sidan för att se dem här."
+        }
+      },
+      "info": {
+        "label": "Info",
+        "document_info": {
+          "words": "Ord",
+          "characters": "Tecken",
+          "paragraphs": "Stycken",
+          "read_time": "Lästid"
+        },
+        "actors_info": {
+          "edited_by": "Redigerad av",
+          "created_by": "Skapad av"
+        },
+        "version_history": {
+          "label": "Versionshistorik",
+          "current_version": "Aktuell version",
+          "highlight_changes": "Markera ändringar"
+        }
+      },
+      "assets": {
+        "label": "Filer",
+        "download_button": "Ladda ner",
+        "empty_state": {
+          "title": "Bilder saknas",
+          "description": "Lägg till bilder för att se dem här."
+        }
+      },
+      "comments": {
+        "label": "Kommentarer",
+        "empty_state": {
+          "title": "Inga kommentarer",
+          "description": "Lägg till kommentarer för att se dem här."
+        }
+      }
+    },
+    "toasts": {
+      "errors": {
+        "wrong_name": "Namnet på en sticky får vara högst 100 tecken.",
+        "already_exists": "Det finns redan en sticky utan beskrivning"
+      },
+      "created": {
+        "title": "Sticky skapad",
+        "message": "Din sticky har skapats"
+      },
+      "not_created": {
+        "title": "Sticky skapades inte",
+        "message": "Det gick inte att skapa din sticky"
+      },
+      "updated": {
+        "title": "Sticky uppdaterad",
+        "message": "Din sticky har uppdaterats"
+      },
+      "not_updated": {
+        "title": "Sticky uppdaterades inte",
+        "message": "Det gick inte att uppdatera din sticky"
+      },
+      "removed": {
+        "title": "Sticky borttagen",
+        "message": "Din sticky har tagits bort"
+      },
+      "not_removed": {
+        "title": "Sticky togs inte bort",
+        "message": "Det gick inte att ta bort din sticky"
+      }
+    },
+    "open_button": "Öppna navigeringspanel",
+    "close_button": "Stäng navigeringspanel",
+    "outline_floating_button": "Öppna disposition"
+  },
+  "page_actions": {
+    "move_page": {
+      "submit_button": {
+        "default": "Flytta",
+        "loading": "Flyttar"
+      },
+      "cannot_move_to_teamspace": "Privata och delade sidor kan inte flyttas till ett teamutrymme.",
+      "placeholders": {
+        "workspace_to_all": "Sök efter projekt och teamutrymmen",
+        "workspace_to_project": "Sök efter projekt",
+        "project_to_all": "Sök efter projekt och teamutrymmen",
+        "project_to_project": "Sök efter projekt",
+        "project_to_all_with_wiki": "Sök efter wikisamlingar, projekt och teamutrymmen",
+        "project_to_project_with_wiki": "Sök efter wikisamlingar och projekt"
+      },
+      "toasts": {
+        "success": {
+          "title": "Klart!",
+          "message": "Sidan har flyttats."
+        },
+        "error": {
+          "title": "Fel!",
+          "message": "Det gick inte att flytta sidan. Försök igen senare."
+        },
+        "collection_error": {
+          "title": "Flyttad till wiki",
+          "message": "Sidan flyttades till wikin men kunde inte läggas till i den valda samlingen. Den finns kvar i Allmänt."
+        }
+      }
+    },
+    "remove_from_collection": {
+      "label": "Ta bort från samling",
+      "success_message": "Sidan har tagits bort från samlingen.",
+      "error_message": "Det gick inte att ta bort sidan från samlingen. Försök igen."
+    }
+  },
+  "page_content_limit_banner": {
+    "message": "Innehållsgränsen har nåtts och realtidssynkronisering är avstängd. Skapa en ny sida eller använd undersidor för att fortsätta synkronisera."
+  },
+  "page_ui": {
+    "add_page": "Lägg till sida",
+    "ai": {
+      "add_to_next_line": "Lägg till på nästa rad",
+      "answering": "AI svarar...",
+      "prompt_placeholder": "Beskriv för AI vad den ska göra...",
+      "regenerate_response": "Generera svaret på nytt",
+      "replace_selection": "Ersätt markeringen"
+    },
+    "content_limit_banner": {
+      "dismiss": "Stäng varningen om innehållsgränsen",
+      "message": "Innehållsgränsen har nåtts och livesynkroniseringen är avstängd. Skapa en ny sida eller använd underordnade sidor för att fortsätta synkronisera."
+    },
+    "create_modal": {
+      "creating": "Skapar",
+      "submit": "Skapa sida",
+      "title": "Skapa sida"
+    },
+    "delete_modal": {
+      "content_prefix": "Vill du verkligen ta bort sidan",
+      "content_suffix": "? Sidan tas bort permanent. Åtgärden går inte att ångra.",
+      "error": "Det gick inte att ta bort sidan. Försök igen.",
+      "success": "Sidan har tagits bort.",
+      "title": "Ta bort sida"
+    },
+    "editor": {
+      "background_colors": "Bakgrundsfärger",
+      "full_width": "Full bredd",
+      "markdown_copied": "Markdown har kopierats till urklipp.",
+      "sticky_toolbar": "Fäst verktygsfält",
+      "text_colors": "Textfärger"
+    },
+    "export_modal": {
+      "content_everything": "Allt",
+      "content_no_images": "Utan bilder",
+      "error": "Det gick inte att exportera sidan. Försök igen senare.",
+      "export_format": "Exportformat",
+      "exporting": "Exporterar",
+      "include_content": "Inkludera innehåll",
+      "page_format": "Sidformat",
+      "success": "Sidan har exporterats.",
+      "title": "Exportera sida"
+    },
+    "hooks": {
+      "work_item_update_error": "Fel vid uppdatering av arbetsuppgiften"
+    },
+    "lock": {
+      "locked": "Låst",
+      "unlocked": "Upplåst"
+    },
+    "not_found": {
+      "description": "Sidan du försöker komma åt finns inte eller så har du inte behörighet att visa den.",
+      "title": "Sidan hittades inte",
+      "view_other_pages": "Visa andra sidor"
+    },
+    "offline": {
+      "description": "Du kan fortsätta göra ändringar. De synkroniseras när du är online igen.",
+      "heading": "Du är offline.",
+      "label": "Offline"
+    },
+    "operations": {
+      "add_favorite_error": "Det gick inte att lägga till sidan i favoriter. Försök igen senare.",
+      "add_favorite_success": "Sidan har lagts till i favoriter.",
+      "archive_error": "Det gick inte att arkivera sidan. Försök igen senare.",
+      "archive_success": "Sidan har arkiverats.",
+      "duplicate_error": "Det gick inte att duplicera sidan. Försök igen senare.",
+      "duplicate_success": "Sidan har duplicerats.",
+      "link_copied": "Länken har kopierats!",
+      "link_copied_message": "Sidans länk har kopierats till urklipp.",
+      "lock_error": "Det gick inte att låsa sidan. Försök igen senare.",
+      "lock_success": "Sidan har låsts.",
+      "remove_favorite_error": "Det gick inte att ta bort sidan från favoriter. Försök igen senare.",
+      "remove_favorite_success": "Sidan har tagits bort från favoriter.",
+      "restore_error": "Det gick inte att återställa sidan. Försök igen senare.",
+      "restore_success": "Sidan har återställts.",
+      "unlock_error": "Det gick inte att låsa upp sidan. Försök igen senare.",
+      "unlock_success": "Sidan har låsts upp."
+    },
+    "realtime": {
+      "deleted": "Sidan har tagits bort",
+      "deleted_by": "Sidan togs bort av {name}",
+      "load_failed": "Det gick inte att läsa in sidan",
+      "save_failed": "Det gick inte att spara sidan"
+    },
+    "search_pages": "Sök sidor",
+    "version": {
+      "error_description": "Det gick inte att läsa in versionen, försök igen.",
+      "error_title": "Något gick fel!",
+      "loading_details": "Läser in versionsdetaljer",
+      "restore_failed": "Det gick inte att återställa sidversionen.",
+      "restored": "Sidversionen har återställts.",
+      "restoring": "Återställer",
+      "try_again": "Försök igen",
+      "view_only": "Endast visning"
+    }
+  }
+}
