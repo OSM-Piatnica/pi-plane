@@ -26,6 +26,7 @@ import {
   ro,
   ru,
   sk,
+  sv,
   tr,
   uk,
   vi,
@@ -64,6 +65,7 @@ const INTL_LOCALES: Record<TLanguage, string> = {
   nl: "nl",
   bg: "bg",
   be: "be",
+  sv: "sv",
 };
 
 // date-fns locales, used by the date pickers (react-day-picker)
@@ -93,6 +95,7 @@ const DATE_FNS_LOCALES: Record<TLanguage, Locale> = {
   nl,
   bg,
   be,
+  sv,
 };
 
 const capitalize = (value: string, locale: string) => value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);

@@ -1,0 +1,201 @@
+{
+  "format": {
+    "date": "%Y-%m-%d"
+  },
+  "priority": {
+    "urgent": "Brådskande",
+    "high": "Hög",
+    "medium": "Medel",
+    "low": "Låg",
+    "none": "Ingen"
+  },
+  "issue_updates": {
+    "title": "Uppdateringar i {identifier}",
+    "summary": "<strong>{actor}</strong> har uppdaterat arbetsuppgiften.",
+    "summary_others": "<strong>{actor}</strong> och andra har uppdaterat arbetsuppgiften.",
+    "title_changed": "Arbetsuppgiftens titel har ändrats till {title}",
+    "updates": "Uppdateringar",
+    "due_date": "Förfallodatum:",
+    "duplicate": "Dubblett:",
+    "assignee": "Tilldelad:",
+    "labels": "Etiketter:",
+    "state": "Status:",
+    "links": "Länkar:",
+    "priority": "Prioritet:",
+    "blocking": "Blockerar:",
+    "comments": "Kommentarer",
+    "more": "+{count} till",
+    "links_removed": {
+      "one": "{count} länk togs bort",
+      "other": "{count} länkar togs bort"
+    },
+    "view": "Visa arbetsuppgiften",
+    "footer": "Det här mejlet skickades till <a href=\"mailto:{email}\">{email}</a>. Om du inte vill få den här typen av mejl <a href=\"{issue_url}\">kan du avsluta prenumerationen på arbetsuppgiften</a> eller <a href=\"{preferences_url}\">hantera dina e-postinställningar</a>."
+  },
+  "digest": {
+    "title": "Sammanfattning av uppdateringar",
+    "greeting_named": "Hej {name}, du har {summary}",
+    "greeting": "Du har {summary}",
+    "updates_count": {
+      "one": "{count} uppdatering",
+      "other": "{count} uppdateringar"
+    },
+    "summary": {
+      "one": "{updates} i {count} arbetsuppgift som du följer.",
+      "other": "{updates} i {count} arbetsuppgifter som du följer."
+    },
+    "subject": {
+      "one": "Sammanfattning: {updates} i {count} arbetsuppgift",
+      "other": "Sammanfattning: {updates} i {count} arbetsuppgifter"
+    },
+    "comments": "kommentarer: {count}",
+    "footer": "Det här är en sammanfattning av uppdateringar i arbetsuppgifter. Omnämnanden får du direkt. <a href=\"{preferences_url}\">Ändra aviseringsinställningar</a>."
+  },
+  "due_reminder": {
+    "title": "Påminnelse om arbetsuppgifter",
+    "greeting_named": "Hej {name}, du har {summary}",
+    "greeting": "Du har {summary}",
+    "section_overdue": "Försenade",
+    "section_today": "Arbetsuppgifter som förfaller i dag",
+    "work_items": {
+      "one": "{count} arbetsuppgift",
+      "other": "{count} arbetsuppgifter"
+    },
+    "overdue": {
+      "one": "{count} försenad",
+      "other": "{count} försenade"
+    },
+    "overdue_only": {
+      "one": "{count} försenad arbetsuppgift",
+      "other": "{count} försenade arbetsuppgifter"
+    },
+    "summary_both": "{today} som förfaller i dag och {overdue}.",
+    "summary_today": "{today} som förfaller i dag ({date}).",
+    "summary_overdue": "{overdue}.",
+    "subject_both": "Du har {today} som förfaller i dag och {overdue}",
+    "subject_today": "Du har {today} som förfaller i dag ({date})",
+    "subject_overdue": "Du har {overdue}",
+    "days_overdue": {
+      "one": "{count} dag försenad",
+      "other": "{count} dagar försenad"
+    },
+    "cta": "Visa mina arbetsuppgifter",
+    "footer": "Det här är en automatisk påminnelse som skickas varje morgon om arbetsuppgifter som förfaller i dag och arbetsuppgifter vars förfallodatum har passerat."
+  },
+  "project_addition": {
+    "subject": "Du har blivit inbjuden till ett projekt i Pi-Plane",
+    "preheader": "{inviter} har bjudit in dig till projektet {project} i {workspace} på Pi-Plane.",
+    "heading": "Du har blivit inbjuden till projektet {project} på Pi-Plane",
+    "intro": "{inviter} har bjudit in dig att arbeta tillsammans i <strong>{project}</strong> i arbetsytan <strong>{workspace}</strong> på Pi-Plane.",
+    "button": "Gå till projektet",
+    "fallback": "Om knappen inte fungerar kan du kopiera den här länken och klistra in den i webbläsaren:",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span>. Om du inte väntade dig den här inbjudan kan du bortse från mejlet."
+  },
+  "access_request": {
+    "subject": "{requester} har bett om att få gå med i {project}",
+    "preheader": "{requester} har bett om att få gå med i det privata projektet {project} i {workspace} på Pi-Plane.",
+    "heading": "Begäran om åtkomst till projektet {project}",
+    "intro": "<strong>{requester}</strong> har bett om att få gå med i det privata projektet <strong>{project}</strong> i arbetsytan <strong>{workspace}</strong> på Pi-Plane. Du kan godkänna eller avslå begäran i projektets medlemsinställningar.",
+    "message": "Meddelande:",
+    "button": "Granska begäran",
+    "fallback": "Om knappen inte fungerar kan du kopiera den här länken och klistra in den i webbläsaren:",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span> eftersom du är administratör eller ansvarig för projektet."
+  },
+  "access_request_decision": {
+    "subject_approved": "Din begäran om att gå med i {project} har godkänts",
+    "subject_rejected": "Din begäran om att gå med i {project} har inte godkänts",
+    "heading_approved": "Nu har du åtkomst till {project}",
+    "heading_rejected": "Din begäran om att gå med i {project}",
+    "intro_approved": "<strong>{decider}</strong> har godkänt din begäran om att gå med i det privata projektet <strong>{project}</strong> i arbetsytan <strong>{workspace}</strong> på Pi-Plane. Du kan öppna det nu.",
+    "intro_rejected": "<strong>{decider}</strong> har inte godkänt din begäran om att gå med i det privata projektet <strong>{project}</strong> i arbetsytan <strong>{workspace}</strong> på Pi-Plane. Om du tror att det är ett misstag kan du fråga en projektadministratör.",
+    "button": "Öppna projektet",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span> eftersom du har bett om att få gå med i projektet."
+  },
+  "one_time_code": {
+    "subject": "Din engångskod för inloggning i Pi-Plane är {code}",
+    "preheader": "Din inloggningskod {code} för Pi-Plane är giltig i 10 minuter.",
+    "heading": "Din inloggningskod för Pi-Plane",
+    "info": "Koden är giltig i 10 minuter. Ange den på inloggningssidan för att slutföra inloggningen.",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span>. Om du inte väntade dig någon inloggningskod kan du bortse från meddelandet."
+  },
+  "sign_up_code": {
+    "subject": "Din registreringskod för Pi-Plane är {code}",
+    "preheader": "Din registreringskod {code} för Pi-Plane är giltig i 10 minuter.",
+    "heading": "Bekräfta din e-postadress för Pi-Plane",
+    "info": "Koden är giltig i 10 minuter. Ange den på registreringssidan för att skapa ditt konto.",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span>. Om du inte har försökt registrera dig kan du bortse från meddelandet."
+  },
+  "forgot_password": {
+    "subject": "Ett nytt lösenord har begärts för ditt konto i Pi-Plane",
+    "preheader": "Återställ ditt lösenord för Pi-Plane med den här säkra länken.",
+    "heading": "Återställ ditt lösenord för Pi-Plane",
+    "intro": "Vi har fått en begäran om att återställa ditt lösenord för Pi-Plane. Klicka på knappen nedan för att återställa lösenordet.",
+    "button": "Återställ lösenordet",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span>. Om du inte väntade dig någon lösenordsåterställning kan du bortse från mejlet."
+  },
+  "workspace_invitation": {
+    "subject": "{inviter} har bjudit in dig till {workspace} på Pi-Plane",
+    "preheader": "{inviter} har bjudit in dig att gå med i {workspace} på Pi-Plane.",
+    "heading": "Gå med i {workspace} på Pi-Plane",
+    "intro": "{inviter} har bjudit in dig att samarbeta i arbetsytan <strong>{workspace}</strong> på Pi-Plane.",
+    "button": "Acceptera inbjudan",
+    "note": "Obs! Den här inbjudan var avsedd för <span>{email}</span>. Om du inte väntade dig inbjudan kan du bortse från mejlet."
+  },
+  "account_activated": {
+    "subject": "{name} har aktiverats på Pi-Plane",
+    "heading": "Du är tillbaka i Pi-Plane.",
+    "body": "Ditt konto har återaktiverats och du har nu åtkomst till dina arbetsuppgifter och andra data om projektet fortfarande är aktivt. Du kan också skapa en ny arbetsyta och börja lägga till projekt i den.",
+    "button": "Gå till Pi-Plane"
+  },
+  "account_deactivated": {
+    "subject": "{name} har inaktiverats på Pi-Plane",
+    "heading": "Du har nu lämnat Pi-Plane.",
+    "body": "Du har inaktiverat ditt konto. Dina arbetsuppgifter, cykler och andra projektdata är fortfarande tillgängliga om projektet är aktivt och har andra medlemmar.",
+    "button": "Återaktivera kontot"
+  },
+  "email_updated": {
+    "subject": "E-postadressen för Pi-Plane har uppdaterats",
+    "body": "Du har ändrat din e-postadress i Pi-Plane till {email}.",
+    "login": "Nu kan du logga in med den här e-postadressen."
+  },
+  "email_update_code": {
+    "subject": "Verifiera din nya e-postadress"
+  },
+  "webhook_deactivated": {
+    "subject": "Webhook inaktiverad",
+    "message": "Webhooken {url} har inaktiverats på grund av misslyckade anrop.",
+    "button": "Visa webhooken"
+  },
+  "analytics_export": {
+    "subject": "Din export är klar",
+    "preheader": "Den begärda dataexporten från Pi-Plane Analytics bifogas som en CSV-fil.",
+    "heading": "Din export från Pi-Plane Analytics är klar",
+    "intro": "Dataexporten som du begärde från Pi-Plane Analytics är klar. Vi har bifogat den som en CSV-fil.",
+    "hint": "Du kan öppna CSV-filen i valfritt kalkylprogram eller BI-verktyg för att analysera data, skapa rapporter eller dela insikter med ditt team."
+  },
+  "shared": {
+    "recipient_note": "Det här mejlet skickades till {email}. Radera det om du inte är den avsedda mottagaren.",
+    "fallback": "Om knappen inte fungerar kan du kopiera den här länken och klistra in den i webbläsaren:"
+  },
+  "workspace_admin_message": {
+    "subject": "{sender} har skrivit till administratörerna för {workspace}",
+    "preheader": "{sender} har skickat ett meddelande till administratörerna för {workspace} på Pi-Plane.",
+    "heading": "Ett meddelande till administratörerna för {workspace}",
+    "intro": "<strong>{sender}</strong> ({sender_email}) har skrivit till administratörerna för arbetsytan <strong>{workspace}</strong> på Pi-Plane.",
+    "message": "Meddelande:",
+    "reply": "Svara på det här mejlet för att svara {sender} direkt.",
+    "note": "Obs! Det här mejlet skickades till <span>{email}</span> eftersom du är administratör för arbetsytan."
+  },
+  "approval_updates": {
+    "title": "Godkännande",
+    "version_added": "<strong>{actor}</strong> har lagt till version {version} för godkännande.",
+    "step_unlocked": "Ditt godkännandesteg <strong>{step}</strong> är nu tillgängligt (version {version}).",
+    "step_approved": "<strong>{actor}</strong> har godkänt steget <strong>{step}</strong> för version {version}.",
+    "corrections_requested": "<strong>{actor}</strong> har begärt rättelser av version {version}.",
+    "approved": "<strong>{actor}</strong> har godkänt version {version}: alla steg är godkända.",
+    "escalated": "Förfallodatumet för godkännandesteget <strong>{step}</strong> har passerat (version {version}).",
+    "corrections_answered": "<strong>{actor}</strong> har besvarat rättelserna till föregående version (besvarade: {answered}): se version {version}.",
+    "version_withdrawn": "<strong>{actor}</strong> har dragit tillbaka version {version}.",
+    "delegated": "<strong>{actor}</strong> har delegerat godkännandesteget <strong>{step}</strong> till dig."
+  }
+}

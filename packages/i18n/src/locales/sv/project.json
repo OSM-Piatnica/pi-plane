@@ -1,0 +1,790 @@
+{
+  "project_view": {
+    "sort_by": {
+      "created_at": "Skapad",
+      "updated_at": "Uppdaterad",
+      "name": "Namn"
+    }
+  },
+  "project_cycles": {
+    "add_cycle": "Lägg till cykel",
+    "more_details": "Mer information",
+    "cycle": "Cykel",
+    "update_cycle": "Uppdatera cykel",
+    "create_cycle": "Skapa cykel",
+    "no_matching_cycles": "Inga matchande cykler",
+    "remove_filters_to_see_all_cycles": "Ta bort filtren för att visa alla cykler",
+    "remove_search_criteria_to_see_all_cycles": "Ta bort sökkriterierna för att visa alla cykler",
+    "only_completed_cycles_can_be_archived": "Endast slutförda cykler kan arkiveras",
+    "start_date": "Startdatum",
+    "end_date": "Slutdatum",
+    "in_your_timezone": "I din tidszon",
+    "transfer_work_items": "Överför {count, plural, one {# arbetsuppgift} other {# arbetsuppgifter}}",
+    "transfer": {
+      "no_cycles_available": "Det finns inga andra cykler att överföra arbetsuppgifter till."
+    },
+    "date_range": "Datumintervall",
+    "add_date": "Lägg till datum",
+    "active_cycle": {
+      "label": "Aktiv cykel",
+      "progress": "Förlopp",
+      "chart": "Burndowndiagram",
+      "priority_issue": "Prioriterade arbetsuppgifter",
+      "assignees": "Tilldelade",
+      "issue_burndown": "Burndown för arbetsuppgifter",
+      "ideal": "Ideal",
+      "current": "Aktuell",
+      "labels": "Etiketter",
+      "trailing": "Efter plan",
+      "leading": "Före plan"
+    },
+    "upcoming_cycle": {
+      "label": "Kommande cykel"
+    },
+    "completed_cycle": {
+      "label": "Slutförd cykel"
+    },
+    "status": {
+      "days_left": "Dagar kvar",
+      "completed": "Slutförd",
+      "yet_to_start": "Inte påbörjad",
+      "in_progress": "Pågår",
+      "draft": "Utkast"
+    },
+    "action": {
+      "restore": {
+        "title": "Återställ cykel",
+        "success": {
+          "title": "Cykel återställd",
+          "description": "Cykeln har återställts."
+        },
+        "failed": {
+          "title": "Återställning av cykel misslyckades",
+          "description": "Det gick inte att återställa cykeln. Försök igen."
+        }
+      },
+      "favorite": {
+        "loading": "Lägger till cykel i favoriter",
+        "success": {
+          "description": "Cykeln har lagts till i favoriter.",
+          "title": "Klart"
+        },
+        "failed": {
+          "description": "Det gick inte att lägga till cykeln i favoriter. Försök igen.",
+          "title": "Fel"
+        }
+      },
+      "unfavorite": {
+        "loading": "Tar bort cykel från favoriter",
+        "success": {
+          "description": "Cykeln har tagits bort från favoriter.",
+          "title": "Klart"
+        },
+        "failed": {
+          "description": "Det gick inte att ta bort cykeln från favoriter. Försök igen.",
+          "title": "Fel"
+        }
+      },
+      "update": {
+        "loading": "Uppdaterar cykel",
+        "success": {
+          "description": "Cykeln har uppdaterats.",
+          "title": "Klart"
+        },
+        "failed": {
+          "description": "Det gick inte att uppdatera cykeln. Försök igen.",
+          "title": "Fel"
+        },
+        "error": {
+          "already_exists": "Du har redan en cykel på de angivna datumen. Om du vill skapa ett cykelutkast kan du ta bort båda datumen."
+        }
+      }
+    },
+    "empty_state": {
+      "general": {
+        "title": "Gruppera och tidsbegränsa arbetet i cykler.",
+        "description": "Dela upp arbetet i tidsbegränsade perioder, arbeta baklänges från projektets deadline för att sätta datum och gör tydliga framsteg som team.",
+        "primary_button": {
+          "text": "Skapa din första cykel",
+          "comic": {
+            "title": "Cykler är återkommande tidsperioder.",
+            "description": "En sprint, en iteration eller någon annan term du använder för att följa upp arbete per vecka eller varannan vecka är en cykel."
+          }
+        }
+      },
+      "no_issues": {
+        "title": "Inga arbetsuppgifter har lagts till i cykeln",
+        "description": "Lägg till eller skapa arbetsuppgifter som du vill tidsbegränsa och leverera inom den här cykeln",
+        "primary_button": {
+          "text": "Skapa ny arbetsuppgift"
+        },
+        "secondary_button": {
+          "text": "Lägg till befintlig arbetsuppgift"
+        }
+      },
+      "completed_no_issues": {
+        "title": "Inga arbetsuppgifter i cykeln",
+        "description": "Inga arbetsuppgifter i cykeln. Arbetsuppgifterna är antingen överförda eller dolda. Uppdatera dina visningsegenskaper för att visa eventuella dolda arbetsuppgifter."
+      },
+      "active": {
+        "title": "Ingen aktiv cykel",
+        "description": "En aktiv cykel omfattar en period där dagens datum ingår. Här ser du förlopp och detaljer för den aktiva cykeln."
+      },
+      "archived": {
+        "title": "Inga arkiverade cykler än",
+        "description": "Arkivera avslutade cykler för att hålla ordning i projektet. De visas här när de har arkiverats."
+      }
+    },
+    "order_by": {
+      "status": "Status",
+      "name": "Namn",
+      "start_date": "Startdatum",
+      "manual": "Manuell"
+    },
+    "cancelled_excluded_from_report": "{count, plural, one {# avbruten arbetsuppgift ingår inte i den här rapporten.} other {# avbrutna arbetsuppgifter ingår inte i den här rapporten.}}"
+  },
+  "project_views": {
+    "empty_state": {
+      "general": {
+        "title": "Spara filtrerade vyer för ditt projekt. Skapa så många du behöver",
+        "description": "Vyer är uppsättningar av sparade filter som du använder ofta eller vill ha nära till hands. Alla kollegor i ett projekt kan se allas vyer och välja den som passar bäst.",
+        "primary_button": {
+          "text": "Skapa din första vy",
+          "comic": {
+            "title": "Vyer bygger på arbetsuppgifternas egenskaper.",
+            "description": "Du kan skapa en vy härifrån med så många egenskaper som filter som du vill."
+          }
+        },
+        "filter": {
+          "title": "Inga matchande vyer",
+          "description": "Inga vyer matchar sökvillkoren.\n Skapa en ny vy i stället."
+        }
+      },
+      "no_archived_issues": {
+        "title": "Inga arkiverade arbetsuppgifter än",
+        "description": "Du kan arkivera arbetsuppgifter som är slutförda eller avbrutna, manuellt eller via automatisering. De visas här när de har arkiverats.",
+        "primary_button": {
+          "text": "Konfigurera automatisering"
+        }
+      },
+      "issues_empty_filter": {
+        "title": "Inga arbetsuppgifter matchar de tillämpade filtren",
+        "secondary_button": {
+          "text": "Rensa alla filter"
+        }
+      },
+      "public": {
+        "title": "Inga offentliga sidor än",
+        "description": "Se sidor som har delats med alla i ditt projekt här.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "archived": {
+        "title": "Inga arkiverade sidor än",
+        "description": "Arkivera sidor som inte är aktuella just nu. Kom åt dem här när du behöver dem."
+      },
+      "shared": {
+        "title": "Inga delade sidor än",
+        "description": "Sidor som andra har delat med dig visas här."
+      }
+    },
+    "delete_view": {
+      "title": "Vill du verkligen ta bort den här vyn?",
+      "content": "Om du bekräftar tas alla sorterings-, filter- och visningsalternativ samt layouten du har valt för den här vyn bort permanent och kan inte återställas."
+    }
+  },
+  "project_issues": {
+    "empty_state": {
+      "no_issues": {
+        "title": "Skapa en arbetsuppgift och tilldela den till någon, även dig själv",
+        "description": "Se arbetsuppgifter som jobb, uppgifter, arbete eller JTBD. Det gillar vi. En arbetsuppgift och dess underuppgifter är oftast tidsbundna aktiviteter som tilldelas medlemmar i ditt team. Teamet skapar, tilldelar och slutför arbetsuppgifter för att föra projektet mot målet.",
+        "primary_button": {
+          "text": "Skapa din första arbetsuppgift",
+          "comic": {
+            "title": "Arbetsuppgifter är byggstenarna i Pi-Plane.",
+            "description": "Att designa om gränssnittet i Pi-Plane, byta företagets varumärke eller lansera det nya bränsleinsprutningssystemet är exempel på arbetsuppgifter som sannolikt har underuppgifter."
+          }
+        }
+      },
+      "no_archived_issues": {
+        "title": "Inga arkiverade arbetsuppgifter än",
+        "description": "Du kan arkivera arbetsuppgifter som är slutförda eller avbrutna, manuellt eller via automatisering. De visas här när de har arkiverats.",
+        "primary_button": {
+          "text": "Konfigurera automatisering"
+        }
+      },
+      "issues_empty_filter": {
+        "title": "Inga arbetsuppgifter matchar de tillämpade filtren",
+        "secondary_button": {
+          "text": "Rensa alla filter"
+        }
+      }
+    }
+  },
+  "project_module": {
+    "add_module": "Lägg till modul",
+    "update_module": "Uppdatera modul",
+    "create_module": "Skapa modul",
+    "archive_module": "Arkivera modul",
+    "restore_module": "Återställ modul",
+    "delete_module": "Ta bort modul",
+    "empty_state": {
+      "general": {
+        "title": "Koppla projektets milstolpar till moduler och följ upp det samlade arbetet enkelt.",
+        "description": "En grupp arbetsuppgifter som hör till en logisk, hierarkisk överordnad bildar en modul. Se dem som ett sätt att följa arbete per projektmilstolpe. De har egna perioder och förfallodatum samt analyser som visar hur nära eller långt ifrån en milstolpe du är.",
+        "primary_button": {
+          "text": "Bygg din första modul",
+          "comic": {
+            "title": "Moduler hjälper till att gruppera arbete hierarkiskt.",
+            "description": "En kundvagnsmodul, en chassimodul och en lagermodul är alla bra exempel på denna gruppering."
+          }
+        }
+      },
+      "no_issues": {
+        "title": "Inga arbetsuppgifter i modulen",
+        "description": "Skapa eller lägg till arbetsuppgifter som du vill utföra som en del av den här modulen",
+        "primary_button": {
+          "text": "Skapa nya arbetsuppgifter"
+        },
+        "secondary_button": {
+          "text": "Lägg till en befintlig arbetsuppgift"
+        }
+      },
+      "archived": {
+        "title": "Inga arkiverade moduler än",
+        "description": "Arkivera slutförda eller avbrutna moduler för att hålla ordning i projektet. De visas här när de har arkiverats."
+      },
+      "sidebar": {
+        "in_active": "Den här modulen är inte aktiv ännu.",
+        "invalid_date": "Ogiltigt datum. Ange ett giltigt datum."
+      }
+    },
+    "quick_actions": {
+      "archive_module": "Arkivera modul",
+      "archive_module_description": "Endast slutförda eller avbrutna\nmoduler kan arkiveras.",
+      "delete_module": "Ta bort modul"
+    },
+    "toast": {
+      "copy": {
+        "success": "Modullänken har kopierats till urklipp"
+      },
+      "delete": {
+        "success": "Modulen har tagits bort",
+        "error": "Det gick inte att ta bort modulen"
+      }
+    }
+  },
+  "project_page": {
+    "empty_state": {
+      "general": {
+        "title": "Skriv en anteckning, ett dokument eller en hel kunskapsbas. Få Galileo, AI-assistenten i Pi-Plane, att hjälpa dig komma igång",
+        "description": "Sidor är en plats för tankar i Pi-Plane. Anteckna från möten, formatera enkelt, bädda in arbetsuppgifter, ordna dem med ett bibliotek av komponenter och behåll allt i projektets sammanhang. För att snabbt ta dig igenom ett dokument kan du anropa Galileo, AI-assistenten i Pi-Plane, med en genväg eller ett klick på en knapp.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "private": {
+        "title": "Inga privata sidor än",
+        "description": "Håll dina privata tankar här. När du är redo att dela dem är teamet bara ett klick bort.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "public": {
+        "title": "Inga offentliga sidor än",
+        "description": "Se sidor som har delats med alla i ditt projekt här.",
+        "primary_button": {
+          "text": "Skapa din första sida"
+        }
+      },
+      "archived": {
+        "title": "Inga arkiverade sidor än",
+        "description": "Arkivera sidor som inte är aktuella just nu. Kom åt dem här när du behöver dem."
+      }
+    }
+  },
+  "disabled_project": {
+    "empty_state": {
+      "inbox": {
+        "title": "Intake är inte aktiverat för projektet.",
+        "description": "Intake hjälper dig att hantera inkommande förfrågningar till ditt projekt och lägga till dem som arbetsuppgifter i ditt arbetsflöde. Aktivera Intake i projektinställningarna för att hantera förfrågningar.",
+        "primary_button": {
+          "text": "Hantera funktioner"
+        }
+      },
+      "cycle": {
+        "title": "Cykler är inte aktiverat för det här projektet.",
+        "description": "Dela upp arbetet i tidsbegränsade perioder, arbeta baklänges från projektets deadline för att sätta datum och gör konkreta framsteg som team. Aktivera cykelfunktionen för projektet för att börja använda den.",
+        "primary_button": {
+          "text": "Hantera funktioner"
+        }
+      },
+      "module": {
+        "title": "Moduler är inte aktiverat för projektet.",
+        "description": "Moduler är byggstenarna i ditt projekt. Aktivera moduler i projektinställningarna för att börja använda dem.",
+        "primary_button": {
+          "text": "Hantera funktioner"
+        }
+      },
+      "page": {
+        "title": "Sidor är inte aktiverat för projektet.",
+        "description": "Sidor är byggstenarna i ditt projekt. Aktivera sidor i projektinställningarna för att börja använda dem.",
+        "primary_button": {
+          "text": "Hantera funktioner"
+        }
+      },
+      "view": {
+        "title": "Vyer är inte aktiverat för projektet.",
+        "description": "Vyer är byggstenarna i ditt projekt. Aktivera vyer i projektinställningarna för att börja använda dem.",
+        "primary_button": {
+          "text": "Hantera funktioner"
+        }
+      }
+    },
+    "order_by": {
+      "status": "Standard (status)",
+      "name": "Namn",
+      "start_date": "Startdatum",
+      "manual": "Manuell"
+    }
+  },
+  "project_modules": {
+    "status": {
+      "backlog": "Backlog",
+      "planned": "Planerad",
+      "in_progress": "Pågår",
+      "paused": "Pausad",
+      "completed": "Slutförd",
+      "cancelled": "Avbruten"
+    },
+    "layout": {
+      "list": "Listlayout",
+      "board": "Gallerilayout",
+      "timeline": "Tidslinjelayout"
+    },
+    "order_by": {
+      "name": "Namn",
+      "progress": "Förlopp",
+      "issues": "Antal arbetsuppgifter",
+      "due_date": "Förfallodatum",
+      "created_at": "Skapandedatum",
+      "manual": "Manuell"
+    }
+  },
+  "project_members": {
+    "full_name": "Fullständigt namn",
+    "display_name": "Visningsnamn",
+    "email": "E-post",
+    "joining_date": "Anslutningsdatum",
+    "role": "Roll",
+    "groups": {
+      "title": "Grupper",
+      "description": "Grupper som är medlemmar i det här projektet. Alla i en grupp, inklusive dess undergrupper, är medlemmar i projektet med den roll som gruppen har fått. En persons egen roll sänks aldrig av en grupp.",
+      "no_groups": "Inga grupper är medlemmar i det här projektet än.",
+      "select_group": "Välj en grupp",
+      "no_groups_available": "Inga fler grupper att lägga till",
+      "add_group": "Lägg till grupp",
+      "role": "Roll",
+      "role_member": "Medlem",
+      "role_guest": "Gäst",
+      "member_count": "{count, plural, one {# person} other {# personer}}",
+      "group_added": "Gruppen har lagts till i projektet.",
+      "group_updated": "Gruppens roll har uppdaterats.",
+      "group_removed": "Gruppen har tagits bort från projektet.",
+      "remove_title": "Ta bort {name} från det här projektet?",
+      "remove_content": "Personer som bara är med i projektet genom den här gruppen förlorar åtkomsten till det. Personer som lagts till direkt i projektet blir kvar.",
+      "via_group": "Via grupp",
+      "via_group_tooltip": "Den här personen tillhör projektet genom en grupp. Ta bort gruppen, eller personen från gruppen.",
+      "role_raised": "Roll höjd av en grupp",
+      "role_raised_tooltip": "En grupp som den här personen tillhör ger hen den här rollen.",
+      "assign_hint": "Inga grupper kan tilldelas än. Lägg först till grupper under Medlemmar i projektinställningarna."
+    }
+  },
+  "project": {
+    "members_export": {
+      "export_button": "Exportera",
+      "title": "Exportera medlemmar",
+      "description": "Ladda ner personerna och grupperna i det här projektet. Filen kan importeras igen som CSV; kolumnerna Name, Source, Via group, Raised by group och Joined är endast för information och ignoreras vid import.",
+      "format": "Format",
+      "include_via_group": {
+        "label": "Ta med personer som tillhör genom en grupp",
+        "description": "Lägger till de personer som bara är med i projektet genom en grupp, markerade ”person (via group)”. Importen hoppar över dessa rader, grupproden tar med dem."
+      },
+      "buttons": {
+        "cancel": "Avbryt",
+        "export": "Exportera",
+        "exporting": "Exporterar..."
+      },
+      "toast": {
+        "failed": {
+          "title": "Exporten misslyckades",
+          "message": "Det gick inte att exportera medlemmarna. Försök igen."
+        }
+      }
+    },
+    "members_import": {
+      "title": "Importera medlemmar från CSV",
+      "description": "Ladda upp en CSV med kolumnerna Email och Role (5=Guest, 15=Member, 20=Admin), eller Group och Role (5=Guest, 15=Member) för att lägga till en hel grupp. Skriv en nästlad grupp som Parent / Child. Använd antingen Email eller Group på en rad. Användare måste redan vara medlemmar i arbetsytan och grupper måste redan finnas.",
+      "download_sample": "Ladda ner exempel-CSV",
+      "dropzone": {
+        "active": "Släpp CSV-filen här",
+        "inactive": "Dra och släpp eller klicka för att ladda upp",
+        "file_type": "Endast .csv-filer stöds"
+      },
+      "buttons": {
+        "cancel": "Avbryt",
+        "import": "Importera",
+        "try_again": "Försök igen",
+        "close": "Stäng",
+        "done": "Klar"
+      },
+      "progress": {
+        "uploading": "Laddar upp...",
+        "importing": "Importerar..."
+      },
+      "summary": {
+        "title": {
+          "complete": "Importen är klar"
+        },
+        "message": {
+          "success": "{count} {plural, select, s {medlemmar} other {medlem}} har importerats till projektet.",
+          "no_imports": "Inga nya medlemmar importerades från CSV-filen.",
+          "groups_success": "{count} {plural, select, s {grupper} other {grupp}} har länkats till projektet."
+        },
+        "stats": {
+          "added": "Tillagda",
+          "reactivated": "Återaktiverade",
+          "already_members": "Redan medlemmar",
+          "skipped": "Överhoppade",
+          "groups_added": "Tillagda grupper",
+          "groups_updated": "Uppdaterade grupper",
+          "groups_skipped": "Överhoppade grupper"
+        },
+        "download_errors": "Ladda ner information om överhoppade"
+      },
+      "toast": {
+        "invalid_file": {
+          "title": "Ogiltig fil",
+          "message": "Endast CSV-filer stöds."
+        },
+        "import_failed": {
+          "title": "Importen misslyckades",
+          "message": "Något gick fel."
+        }
+      },
+      "import_button": "Importera från CSV",
+      "parse_errors": {
+        "empty": "Filen är tom.",
+        "missing_columns": "Filen behöver en Role-kolumn och en Email- eller Group-kolumn.",
+        "no_rows": "Filen har en rubrikrad men inga rader."
+      },
+      "skip_reasons": {
+        "invalid_role": "Rollen måste vara 5 (Guest), 15 (Member) eller 20 (Admin).",
+        "both_email_and_group": "En rad har antingen Email eller Group, inte båda.",
+        "missing_value": "Raden har varken Email eller Group.",
+        "not_workspace_member": "Den här personen är inte en aktiv medlem i arbetsytan.",
+        "role_above_workspace_role": "Rollen är högre än personens roll i arbetsytan.",
+        "role_below_workspace_role": "Rollen är lägre än personens roll i arbetsytan.",
+        "unknown_group": "Det finns ingen grupp med det här namnet i arbetsytan.",
+        "ambiguous_group": "Flera grupper har det här namnet, skriv dess sökväg som Parent / Child.",
+        "group_admin_role": "Grupper kan inte vara projektadministratörer.",
+        "group_already_linked": "Gruppen är redan medlem i projektet med den här rollen."
+      }
+    }
+  },
+  "project_components": {
+    "archive_restore_modal": {
+      "archive_description": "Det här projektet och dess arbetsuppgifter, cykler, moduler och sidor arkiveras. Dess arbetsuppgifter visas inte i sökningar. Endast projektadministratörer kan återställa projektet.",
+      "archive_error": "Det gick inte att arkivera projektet. Försök igen.",
+      "archive_heading": "Arkivera {name}",
+      "archive_success_message": "{name} har arkiverats",
+      "archive_success_title": "Arkiverad",
+      "restore_description": "Om du återställer ett projekt aktiveras det och blir synligt för alla projektmedlemmar. Vill du fortsätta?",
+      "restore_error": "Det gick inte att återställa projektet. Försök igen.",
+      "restore_heading": "Återställ {name}",
+      "restore_success_message": "Du hittar {name} bland dina projekt.",
+      "restore_success_title": "Återställd"
+    },
+    "card": {
+      "added_to_favorites": "Projektet har lagts till i favoriter.",
+      "adding_to_favorites": "Lägger till projektet i favoriter...",
+      "created_on": "Skapad {date}",
+      "link_copied_message": "Projektlänken har kopierats till urklipp.",
+      "no_member": "Inga medlemmar",
+      "no_member_yet": "Inga medlemmar än",
+      "removed_from_favorites": "Projektet har tagits bort från favoriter.",
+      "removing_from_favorites": "Tar bort projektet från favoriter..."
+    },
+    "confirm_member_remove": {
+      "leave_description": "Vill du lämna projektet {name}? Du kan gå med i projektet igen om du bjuds in eller om det är öppet för arbetsytan.",
+      "leave_title": "Lämna projektet?",
+      "remove_description": "Vill du ta bort medlemmen {name}? Personen får inte längre åtkomst till det här projektet. Åtgärden kan inte ångras.",
+      "remove_title": "Ta bort {name}?"
+    },
+    "control_section": {
+      "archive_description": "Om du arkiverar ett projekt tas det bort från sidonavigeringen, men du kan fortfarande komma åt det från projektsidan. Du kan återställa projektet eller ta bort det när du vill.",
+      "delete_description": "När du tar bort ett projekt tas alla data och resurser i projektet bort permanent och kan inte återställas.",
+      "duplicate_description": "Skapa ett nytt projekt med det här projektets inställningar, statusar, etiketter och övrig konfiguration. Arbetsuppgifter kopieras bara om du väljer det."
+    },
+    "delete_modal": {
+      "confirm_placeholder": "Ange ”{phrase}”",
+      "confirm_type": "Bekräfta genom att skriva {phrase} nedan:",
+      "deleted_success": "Projektet har tagits bort.",
+      "description": "Vill du ta bort projektet {name}? Alla data som hör till projektet tas bort permanent. Åtgärden kan inte ångras.",
+      "enter_project_name": "Ange projektnamnet {name} för att fortsätta:"
+    },
+    "features": {
+      "pro_feature": "Pro-funktion",
+      "update_error": "Något gick fel när projektfunktionen skulle uppdateras. Försök igen.",
+      "updated": "Projektfunktionen har uppdaterats.",
+      "updating": "Uppdaterar projektfunktion..."
+    },
+    "form": {
+      "cover_image_error": "Det gick inte att bearbeta omslagsbilden",
+      "name_max_length": "Projektnamnet måste vara kortare än 255 tecken"
+    },
+    "integration_card": {
+      "github_description": "Välj GitHub-arkiv för att aktivera synkronisering.",
+      "select_repository": "Välj arkiv",
+      "slack_description": "Få regelbundna uppdateringar och bestäm vilka aviseringar du vill ta emot.",
+      "sync_error": "Det gick inte att synkronisera arkivet med projektet. Försök igen."
+    },
+    "invitation_modal": {
+      "members_added": "Medlemmarna har lagts till.",
+      "select_member_required": "Välj en medlem",
+      "select_role_required": "Välj roll"
+    },
+    "join_modal": {
+      "description": "Vill du gå med i projektet {name}? Klicka på knappen ”Gå med i projekt” nedan för att fortsätta.",
+      "join_project": "Gå med i projekt",
+      "title": "Gå med i projektet?"
+    },
+    "leave_modal": {
+      "confirm_phrase_error": "Bekräfta att du vill lämna projektet genom att skriva ”{phrase}”.",
+      "description": "Vill du lämna projektet ”{name}”? Du förlorar åtkomsten till alla arbetsuppgifter som är kopplade till dig.",
+      "fill_all_fields": "Fyll i alla fält.",
+      "only_admin_error": "Du är projektets enda administratör och kan därför inte lämna det. Gör först en annan medlem till administratör, eller ta bort projektet.",
+      "project_name_error": "Ange projektnamnet så som det visas i beskrivningen.",
+      "project_name_placeholder": "Ange projektnamn",
+      "project_name_required": "Projektnamn är obligatoriskt",
+      "title": "Lämna projekt"
+    },
+    "member_columns": {
+      "role_error_message": "Ett fel uppstod när medlemmens roll skulle uppdateras. Försök igen.",
+      "role_error_title": "Du kan inte ändra den här rollen än.",
+      "role_required": "Roll är obligatorisk."
+    },
+    "member_defaults": {
+      "guest_access": "Gäståtkomst"
+    },
+    "member_list_item": {
+      "leave_error_title": "Du kan inte lämna det här projektet än.",
+      "remove_error_title": "Du kan inte ta bort medlemmen från det här projektet än."
+    },
+    "multi_select_modal": {
+      "search_placeholder": "Sök efter projekt"
+    },
+    "profile": {
+      "cover_image_alt": "Omslagsbild",
+      "display_name_placeholder": "Ange ditt visningsnamn",
+      "display_name_required": "Visningsnamn är obligatoriskt.",
+      "email_placeholder": "Ange din e-postadress",
+      "email_required": "E-post är obligatoriskt.",
+      "first_day_of_week": "Veckans första dag",
+      "first_day_of_week_description": "Detta ändrar hur alla kalendrar i din app ser ut.",
+      "first_name_placeholder": "Ange ditt förnamn",
+      "first_name_required": "Ange förnamn",
+      "language_error": "Det gick inte att uppdatera språket",
+      "language_updated": "Språket har uppdaterats",
+      "last_name_placeholder": "Ange ditt efternamn",
+      "picture_delete_error": "Ett fel uppstod när profilbilden skulle tas bort. Försök igen.",
+      "picture_deleted": "Profilbilden har tagits bort.",
+      "select_language": "Välj ett språk",
+      "timezone_error": "Det gick inte att uppdatera tidszonen",
+      "timezone_updated": "Tidszonen har uppdaterats",
+      "update_error": "Ett fel uppstod när din profil skulle uppdateras. Försök igen.",
+      "updated": "Profilen har uppdaterats.",
+      "weekend_days": "Helgdagar",
+      "weekend_days_description": "Anger vilka dagar som räknas som arbetsfri tid.",
+      "weekend_days_updated": "Helgdagarna har uppdaterats",
+      "weekend_days_use_default": "Använd arbetsytans standard"
+    },
+    "publish_modal": {
+      "allow_comments": "Tillåt kommentarer",
+      "allow_reactions": "Tillåt reaktioner",
+      "allow_voting": "Tillåt röstning",
+      "anyone_with_link": "Vem som helst på internet med länken kan visa det här projektet, inget konto krävs",
+      "confirm": {
+        "title": "Dela det här projektet på webben?",
+        "description": "Vem som helst på internet som har länken kan visa det här projektet, även personer utanför din arbetsyta och personer som inte är inloggade.",
+        "can_see": "De kommer att kunna se:",
+        "item_work_items": "alla arbetsuppgifter i projektet, med beskrivning, status, prioritet, datum och etiketter",
+        "item_members": "projektmedlemmarnas namn och avatarer",
+        "item_activity": "kommentarer, reaktioner och röster, med namnen på personerna bakom dem, om du tillåter det",
+        "note": "Besökare kan inte redigera något. Länken fungerar tills du slutar dela, så dela bara ett projekt som inte innehåller något konfidentiellt."
+      },
+      "link_copied": "Webblänken har kopierats.",
+      "live_on_web": "Det här projektet är delat på webben",
+      "publishing": "Aktiverar…",
+      "select_layout_error": "Välj minst en vylayout för att dela projektet på webben.",
+      "settings_updated": "Inställningarna för webbdelning har uppdaterats.",
+      "unpublish": "Sluta dela",
+      "unpublish_error": "Något gick fel när webbdelningen skulle stängas av.",
+      "unpublishing": "Inaktiverar…",
+      "update_settings": "Uppdatera inställningar"
+    },
+    "rich_filters": {
+      "all_filters_applied": "Alla filter tillämpade",
+      "config_error_message": "Det här filtret är inte korrekt konfigurerat och kan inte tillämpas",
+      "config_error_title": "Fel i filterkonfigurationen",
+      "filter_type_not_supported": "Filtertypen stöds inte",
+      "invalid_filter": "Ogiltigt filter",
+      "invalid_tooltip": "Det här filtervillkoret är inte längre giltigt. Egenskapen kan ha tagits bort eller din åtkomst till den kan ha ändrats.",
+      "operators": {
+        "exact": "är",
+        "in": "är något av",
+        "range": "mellan",
+        "not_exact": "är inte",
+        "not_in": "är inget av",
+        "not_range": "inte mellan"
+      },
+      "remove_filter": "Ta bort filter",
+      "save_view": "Spara vy",
+      "update_view": "Uppdatera vy"
+    },
+    "shared": {
+      "archived": "Arkiverat",
+      "custom": "Anpassat",
+      "joined": "Ansluten",
+      "joining": "Ansluter...",
+      "leaving": "Lämnar...",
+      "removing": "Tar bort...",
+      "restoring": "Återställer",
+      "roles": "Roller",
+      "suspended": "Avstängd"
+    },
+    "states": {
+      "cannot_delete_default": "Det går inte att ta bort standardstatusen.",
+      "cannot_empty_group": "Det går inte att ha en tom grupp.",
+      "create_error": "Det gick inte att skapa statusen. Försök igen.",
+      "create_name_exists": "Det finns redan en status med det namnet. Försök igen med ett annat namn.",
+      "created": "Statusen har skapats.",
+      "delete_description": "Vill du ta bort statusen {name}? Alla data som hör till statusen tas bort permanent. Åtgärden kan inte ångras.",
+      "delete_error": "Det gick inte att ta bort statusen. Försök igen.",
+      "delete_has_work_items": "Den här statusen innehåller arbetsuppgifter. Flytta dem till en annan status för att kunna ta bort den.",
+      "delete_title": "Ta bort status",
+      "description_placeholder": "Beskriv den här statusen för dina medlemmar.",
+      "mark_as_default": "Markera som standard",
+      "marking_as_default": "Markerar som standard",
+      "update_error": "Det gick inte att uppdatera statusen. Försök igen.",
+      "update_name_exists": "Det finns en annan status med samma namn. Försök igen med ett annat namn.",
+      "updated": "Statusen har uppdaterats."
+    },
+    "view_filters": {
+      "view_not_found_message": "Vyn du försöker uppdatera finns inte.",
+      "view_not_found_title": "Vi kunde inte hitta vyn",
+      "view_update_error": "Det gick inte att uppdatera din vy. Försök igen.",
+      "view_updated": "Din vy har uppdaterats."
+    },
+    "views": {
+      "add_view": "Lägg till vy",
+      "create_error": "Det gick inte att skapa vyn. Försök igen.",
+      "created": "Vyn har skapats.",
+      "delete_error": "Det gick inte att ta bort vyn. Försök igen.",
+      "deleted": "Vyn har tagits bort.",
+      "not_found_description": "Vyn du letar efter finns inte eller så har du inte behörighet att visa den.",
+      "not_found_title": "Vyn finns inte",
+      "update_error": "Det gick inte att uppdatera vyn. Försök igen.",
+      "view_other_views": "Visa andra vyer"
+    },
+    "webhooks": {
+      "copy_secret_key": "Kopiera hemlig nyckel",
+      "danger_zone": "Riskzon",
+      "danger_zone_description": "När en webhook har tagits bort kan den inte återställas. Framtida händelser levereras inte längre till denna webhook.",
+      "delete_description": "Vill du verkligen ta bort den här webhooken? Framtida händelser levereras inte till denna webhook. Åtgärden kan inte ångras.",
+      "delete_error": "Det gick inte att ta bort webhooken. Försök igen.",
+      "delete_title": "Ta bort webhook",
+      "deleted": "Webhooken har tagits bort.",
+      "empty_description": "Skapa webhooks för att få uppdateringar i realtid och automatisera åtgärder",
+      "empty_title": "Inga webhooks",
+      "events": {
+        "cycle": "Cykel skapad, uppdaterad eller borttagen",
+        "issue": "Arbetsuppgift skapad, uppdaterad, borttagen, tillagd i en cykel eller modul",
+        "issue_comment": "Kommentar publicerad, uppdaterad eller borttagen",
+        "issue_comment_label": "Kommentarer på arbetsuppgifter",
+        "module": "Modul skapad, uppdaterad eller borttagen",
+        "project": "Projekt skapat, uppdaterat eller borttaget"
+      },
+      "key_regenerated": "En ny nyckel har genererats.",
+      "view_secret_key": "Visa hemlig nyckel"
+    },
+    "request_access_modal": {
+      "title": "Begär åtkomst",
+      "description": "Be administratörerna för det här projektet att släppa in dig.",
+      "description_named": "Be administratörerna för {name} att släppa in dig.",
+      "message_placeholder": "Lägg till ett meddelande till administratörerna (valfritt)",
+      "send": "Skicka förfrågan",
+      "sending": "Skickar...",
+      "success_title": "Förfrågan skickad",
+      "success_message": "Projektadministratörerna kommer att granska den.",
+      "request_button": "Begär åtkomst",
+      "pending_badge": "Begärd"
+    },
+    "access_requests": {
+      "title": "Förfrågningar om att gå med ({count})",
+      "approve": "Godkänn",
+      "reject": "Avvisa",
+      "already_decided": "Den här förfrågan har redan avgjorts av en annan administratör.",
+      "requester_left": "Den här personen är inte längre medlem i arbetsytan."
+    },
+    "duplicate_modal": {
+      "already_running": "En annan kopiering av arbetsuppgifter pågår redan i arbetsytan. Försök igen när den är klar.",
+      "always_copied": "Inställningar, statusar och arbetsuppgiftstyper kopieras alltid.",
+      "banner": {
+        "done": "Kopierade arbetsuppgifter: {count}.",
+        "failed": "Det gick inte att kopiera arbetsuppgifterna. Det som har kopierats finns kvar; försök igen för att lägga till resten.",
+        "progress": "Kopierar arbetsuppgifter: {copied} av {total}",
+        "queued": "Arbetsuppgifterna står i kö för kopiering...",
+        "reload": "Läs in igen",
+        "retry": "Försök igen",
+        "retry_failed": "Det gick inte att starta om kopieringen. Försök igen."
+      },
+      "clear_all": "Rensa alla",
+      "description": "Skapar ett nytt projekt med samma inställningar. Sidor och webhooks kopieras inte; arbetsuppgifter kopieras bara om du väljer det nedan.",
+      "error": "Det gick inte att duplicera projektet. Försök igen.",
+      "groups": "Grupper som medlemmar",
+      "groups_hint": "Länkar samma grupper med samma roller, så att personerna i dem blir medlemmar i kopian.",
+      "identifier_placeholder": "Genereras om fältet lämnas tomt",
+      "properties": {
+        "assignees": "Tilldelade",
+        "custom_properties": "Anpassade egenskaper",
+        "cycles": "Cykler",
+        "dates": "Datum",
+        "description_images": "Bilder i beskrivningar",
+        "labels": "Etiketter",
+        "links": "Länkar",
+        "modules": "Moduler",
+        "parents": "Länkar till underuppgifter",
+        "relations": "Relationer"
+      },
+      "properties_description": "Välj vad som följer med arbetsuppgifterna. Utkast, arkiverade objekt och Intake-objekt utelämnas; kommentarer, bilagor, aktivitet och tidsposter kopieras aldrig.",
+      "properties_heading": "Egenskaper för arbetsuppgifter",
+      "properties_note": "Cykler och moduler följer bara med när de kopieras ovan.",
+      "property_groups": {
+        "content": "Innehåll",
+        "hierarchy": "Hierarki och relationer",
+        "organization": "Organisering",
+        "people": "Personer"
+      },
+      "select_all": "Markera alla",
+      "submit": "Duplicera projekt",
+      "submitting": "Duplicerar projektet...",
+      "success": "Projektet har duplicerats.",
+      "title": "Duplicera projekt",
+      "too_large": "Projektet är för stort för att kopieras. Stäng av några av alternativen och försök igen.",
+      "what_to_copy": "Kopiera även",
+      "work_items_too_large": "Projektet har fler arbetsuppgifter än vad som kan kopieras (högst {count})."
+    }
+  }
+}

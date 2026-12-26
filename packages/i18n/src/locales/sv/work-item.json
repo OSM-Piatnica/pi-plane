@@ -1,0 +1,1131 @@
+{
+  "issue": {
+    "label": "{count, plural, one {Arbetsuppgift} other {Arbetsuppgifter}}",
+    "all": "Alla arbetsuppgifter",
+    "edit": "Redigera arbetsuppgift",
+    "title": {
+      "label": "Titel på arbetsuppgift",
+      "required": "Titel på arbetsuppgift krävs."
+    },
+    "add": {
+      "press_enter": "Tryck på 'Enter' för att lägga till en till arbetsuppgift",
+      "label": "Lägg till arbetsuppgift",
+      "cycle": {
+        "failed": "Det gick inte att lägga till arbetsuppgiften i cykeln. Försök igen.",
+        "success": "{count, plural, one {Arbetsuppgiften} other {Arbetsuppgifterna}} har lagts till i cykeln.",
+        "loading": "Lägger till {count, plural, one {arbetsuppgiften} other {arbetsuppgifterna}} i cykeln"
+      },
+      "assignee": "Lägg till tilldelade",
+      "start_date": "Lägg till startdatum",
+      "due_date": "Lägg till förfallodatum",
+      "finish_date": "Lägg till slutdatum",
+      "parent": "Lägg till överordnad arbetsuppgift",
+      "sub_issue": "Lägg till underuppgift",
+      "dependency": "Lägg till beroende",
+      "relation": "Lägg till relation",
+      "link": "Lägg till länk",
+      "existing": "Lägg till befintlig arbetsuppgift"
+    },
+    "remove": {
+      "label": "Ta bort arbetsuppgift",
+      "cycle": {
+        "loading": "Tar bort arbetsuppgift från cykeln",
+        "success": "Arbetsuppgiften har tagits bort från cykeln.",
+        "failed": "Det gick inte att ta bort arbetsuppgiften från cykeln. Försök igen."
+      },
+      "module": {
+        "loading": "Tar bort arbetsuppgift från modulen",
+        "success": "Arbetsuppgiften har tagits bort från modulen.",
+        "failed": "Det gick inte att ta bort arbetsuppgiften från modulen. Försök igen."
+      },
+      "parent": {
+        "label": "Ta bort överordnad arbetsuppgift"
+      }
+    },
+    "new": "Ny arbetsuppgift",
+    "adding": "Lägger till arbetsuppgift",
+    "create": {
+      "success": "Arbetsuppgiften har skapats"
+    },
+    "priority": {
+      "urgent": "Brådskande",
+      "high": "Hög",
+      "medium": "Medel",
+      "low": "Låg"
+    },
+    "display": {
+      "properties": {
+        "label": "Visningsegenskaper",
+        "id": "ID",
+        "issue_type": "Arbetsuppgiftstyp",
+        "sub_issue_count": "Antal underuppgifter",
+        "attachment_count": "Antal bilagor",
+        "created_on": "Skapad",
+        "sub_issue": "Underuppgift",
+        "work_item_count": "Antal arbetsuppgifter"
+      },
+      "extra": {
+        "show_sub_issues": "Visa underuppgifter",
+        "show_empty_groups": "Visa tomma grupper"
+      },
+      "color_by": {
+        "label": "Färga efter",
+        "state": "Status",
+        "key": "Arbetsuppgiftens ID"
+      }
+    },
+    "layouts": {
+      "ordered_by_label": "Den här layouten är sorterad efter",
+      "list": "Lista",
+      "kanban": "Tavla",
+      "calendar": "Kalender",
+      "spreadsheet": "Tabell",
+      "gantt": "Tidslinje",
+      "title": {
+        "list": "Listlayout",
+        "kanban": "Tavellayout",
+        "calendar": "Kalenderlayout",
+        "spreadsheet": "Tabellayout",
+        "gantt": "Tidslinjelayout"
+      }
+    },
+    "states": {
+      "active": "Aktiv",
+      "backlog": "Backlog"
+    },
+    "comments": {
+      "placeholder": "Lägg till kommentar",
+      "switch": {
+        "private": "Gör kommentaren intern",
+        "public": "Visa kommentaren på webben"
+      },
+      "create": {
+        "success": "Kommentaren har skapats",
+        "error": "Det gick inte att skapa kommentaren. Försök igen senare."
+      },
+      "update": {
+        "success": "Kommentaren har uppdaterats",
+        "error": "Det gick inte att uppdatera kommentaren. Försök igen senare."
+      },
+      "remove": {
+        "success": "Kommentaren har tagits bort",
+        "error": "Det gick inte att ta bort kommentaren. Försök igen senare."
+      },
+      "upload": {
+        "error": "Det gick inte att ladda upp filen. Försök igen senare."
+      },
+      "copy_link": {
+        "success": "Kommentarslänken har kopierats till urklipp",
+        "error": "Det gick inte att kopiera kommentarslänken. Försök igen senare."
+      },
+      "replies": {
+        "create": {
+          "submit_button": "Lägg till svar",
+          "placeholder": "Lägg till svar"
+        },
+        "toast": {
+          "fetch": {
+            "error": {
+              "message": "Det gick inte att hämta svaren"
+            }
+          },
+          "create": {
+            "success": {
+              "message": "Svaret har skapats"
+            },
+            "error": {
+              "message": "Det gick inte att skapa svaret"
+            }
+          },
+          "update": {
+            "success": {
+              "message": "Svaret har uppdaterats"
+            },
+            "error": {
+              "message": "Det gick inte att uppdatera svaret"
+            }
+          },
+          "delete": {
+            "success": {
+              "message": "Svaret har tagits bort"
+            },
+            "error": {
+              "message": "Det gick inte att ta bort svaret"
+            }
+          }
+        }
+      },
+      "access": {
+        "internal": "Intern",
+        "external": "Synlig på webben"
+      },
+      "commented_ago": "kommenterade <time/>"
+    },
+    "empty_state": {
+      "issue_detail": {
+        "title": "Arbetsuppgiften finns inte",
+        "description": "Arbetsuppgiften du letar efter finns inte, har arkiverats eller har tagits bort.",
+        "primary_button": {
+          "text": "Visa andra arbetsuppgifter"
+        }
+      }
+    },
+    "sibling": {
+      "label": "Syskonuppgifter"
+    },
+    "archive": {
+      "description": "Endast slutförda eller avbrutna arbetsuppgifter kan arkiveras",
+      "label": "Arkivera arbetsuppgift",
+      "confirm_message": "Vill du verkligen arkivera arbetsuppgiften? Alla arkiverade arbetsuppgifter kan återställas senare.",
+      "success": {
+        "label": "Arkiverad",
+        "message": "Dina arkiverade arbetsuppgifter finns i projektarkivet."
+      },
+      "failed": {
+        "message": "Det gick inte att arkivera arbetsuppgiften. Försök igen."
+      },
+      "banner_message": "Den här arbetsuppgiften har arkiverats. Gå till Arkiv för att återställa den.",
+      "go_to_archives": "Gå till arkiv"
+    },
+    "restore": {
+      "success": {
+        "title": "Återställd",
+        "message": "Din arbetsuppgift finns bland projektets arbetsuppgifter."
+      },
+      "failed": {
+        "message": "Det gick inte att återställa arbetsuppgiften. Försök igen."
+      }
+    },
+    "relation": {
+      "relates_to": "Relaterad till",
+      "duplicate": "Dubblett av",
+      "blocked_by": "Blockerad av",
+      "blocking": "Blockerar",
+      "start_before": "Börjar före",
+      "start_after": "Börjar efter",
+      "finish_before": "Slutar före",
+      "finish_after": "Slutar efter",
+      "implements": "Implementerar",
+      "implemented_by": "Implementeras av",
+      "causes": "Orsakar",
+      "caused_by": "Orsakas av",
+      "clones": "Klonar",
+      "cloned_by": "Klonad av",
+      "tests": "Testar",
+      "tested_by": "Testas av",
+      "start_before_finish": "Börjar före slutet av",
+      "finish_after_start": "Slutar efter starten av"
+    },
+    "copy_link": "Kopiera länk till arbetsuppgift",
+    "delete": {
+      "label": "Ta bort arbetsuppgift",
+      "error": "Det gick inte att ta bort arbetsuppgiften"
+    },
+    "subscription": {
+      "actions": {
+        "subscribed": "Du prenumererar nu på arbetsuppgiften",
+        "unsubscribed": "Du prenumererar inte längre på arbetsuppgiften"
+      }
+    },
+    "select": {
+      "error": "Välj minst en arbetsuppgift",
+      "empty": "Inga arbetsuppgifter valda",
+      "add_selected": "Lägg till valda arbetsuppgifter",
+      "select_all": "Markera alla",
+      "deselect_all": "Avmarkera alla"
+    },
+    "open_in_full_screen": "Öppna arbetsuppgift i helskärm",
+    "duplicate": {
+      "modal": {
+        "title": "Kopiera till ett annat projekt",
+        "description1": "Detta skapar en kopia av arbetsuppgiften.",
+        "description2": "All egenskapsdata tas bort vid dupliceringen.",
+        "placeholder": "Välj ett projekt"
+      }
+    },
+    "toast": {
+      "duplicate": {
+        "success": {
+          "message": "Arbetsuppgiften har duplicerats"
+        },
+        "error": {
+          "message": "Det gick inte att duplicera arbetsuppgiften"
+        }
+      }
+    },
+    "pages": {
+      "link_pages": "Länka sidor",
+      "show_wiki_pages": "Visa Wiki-sidor",
+      "link_pages_to": "Länka sidor till",
+      "linked_pages": "Länkade sidor",
+      "no_description": "Det här är en tom sida. Skriv gärna något i den så visas det här på samma sätt som den här platshållaren",
+      "toasts": {
+        "link": {
+          "success": {
+            "title": "Sidorna uppdaterade",
+            "message": "Sidorna har uppdaterats"
+          },
+          "error": {
+            "title": "Uppdateringen av sidorna misslyckades",
+            "message": "Uppdateringen av sidorna misslyckades"
+          }
+        },
+        "remove": {
+          "success": {
+            "title": "Sidan borttagen",
+            "message": "Sidan har tagits bort"
+          },
+          "error": {
+            "title": "Det gick inte att ta bort sidan",
+            "message": "Det gick inte att ta bort sidan"
+          }
+        }
+      }
+    },
+    "vote": {
+      "click_to_upvote": "Klicka för att rösta upp",
+      "click_to_downvote": "Klicka för att rösta ner",
+      "click_to_view_upvotes": "Klicka för att visa uppröster",
+      "click_to_view_downvotes": "Klicka för att visa nedröster"
+    },
+    "dates": {
+      "help": {
+        "finish": "När vi för närvarande räknar med att arbetet blir klart.",
+        "due": "När arbetet måste vara klart."
+      },
+      "notice": {
+        "due_defaulted": "Förfallodatumet har också satts till {date}",
+        "finish_defaulted": "Slutdatumet har också satts till {date}",
+        "finish_not_defaulted": "Förfallodatumet har sparats. Slutdatumet lämnades tomt eftersom förfallodatumet ligger före startdatumet."
+      },
+      "only_finish": "Ange bara slutdatum",
+      "only_due": "Ange bara förfallodatum",
+      "undo": "Ångra",
+      "finish_before_start": "Slutdatumet måste vara samma dag som eller efter startdatumet.",
+      "status": {
+        "overdue": "Försenad",
+        "forecast_misses_deadline": "Slutdatumet är efter förfallodatumet",
+        "forecast_unknown": "Ingen prognos för slutdatum",
+        "planned_finish_passed": "Det planerade slutdatumet har passerat",
+        "completed_late": "Slutförd för sent"
+      },
+      "timeline": {
+        "start": "Start",
+        "finish": "Slut",
+        "due": "Förfaller",
+        "start_only": "Start",
+        "finish_only": "Slut",
+        "due_marker": "Förfallodatum",
+        "due_marker_hint": "Dra eller använd vänster och höger piltangent för att ändra enbart förfallodatumet.",
+        "variance_on_due": "Slutdatumet är på förfallodagen",
+        "variance_late": "{days, plural, one {Slutdatumet är # dag efter förfallodatumet} other {Slutdatumet är # dagar efter förfallodatumet}}",
+        "variance_early": "{days, plural, one {Slutdatumet är # dag före förfallodatumet} other {Slutdatumet är # dagar före förfallodatumet}}"
+      },
+      "calendar": {
+        "layer_label": "Kalenderlager",
+        "scheduled": "Schemalagt arbete",
+        "deadlines": "Deadlines",
+        "scheduled_help": "Arbete placerat från startdatum till slutdatum",
+        "deadlines_help": "Arbete placerat på sitt förfallodatum",
+        "due_marker": "Förfaller",
+        "finish_marker": "Slut"
+      },
+      "bucket": {
+        "earlier": "Tidigare",
+        "today": "Idag",
+        "this_week": "Den här veckan",
+        "next_week": "Nästa vecka",
+        "later": "Senare",
+        "no_date": "Inget datum",
+        "no_single_date": "Den här gruppen har inget enskilt datum. Släpp på Idag, Den här veckan, Nästa vecka eller Inget datum i stället.",
+        "no_day_left": "Det finns inga arbetsdagar kvar den här veckan. Släpp på Idag eller Nästa vecka i stället."
+      }
+    }
+  },
+  "sub_work_item": {
+    "update": {
+      "success": "Underuppgiften har uppdaterats",
+      "error": "Fel vid uppdatering av underuppgift"
+    },
+    "remove": {
+      "success": "Underuppgiften har tagits bort",
+      "error": "Det gick inte att ta bort underuppgiften"
+    },
+    "empty_state": {
+      "sub_list_filters": {
+        "title": "Du har inga underuppgifter som matchar dina tillämpade filter.",
+        "description": "Rensa alla tillämpade filter för att visa alla underuppgifter.",
+        "action": "Rensa filter"
+      },
+      "list_filters": {
+        "title": "Du har inga arbetsuppgifter som matchar dina tillämpade filter.",
+        "description": "Rensa alla tillämpade filter för att visa alla arbetsuppgifter.",
+        "action": "Rensa filter"
+      }
+    },
+    "expand": "Expandera underuppgifter",
+    "collapse": "Fäll ihop underuppgifter"
+  },
+  "issue_relation": {
+    "empty_state": {
+      "search": {
+        "title": "Inga matchande arbetsuppgifter hittades"
+      },
+      "no_issues": {
+        "title": "Inga arbetsuppgifter hittades"
+      }
+    }
+  },
+  "issue_comment": {
+    "empty_state": {
+      "general": {
+        "title": "Inga kommentarer än",
+        "description": "Kommentarer kan användas för diskussion och uppföljning av arbetsuppgifterna"
+      }
+    }
+  },
+  "bulk_operations": {
+    "error_details": {
+      "invalid_archive_state_group": {
+        "title": "Det gick inte att arkivera arbetsuppgifterna",
+        "message": "Endast arbetsuppgifter i statusgrupperna Slutförd eller Avbruten kan arkiveras."
+      },
+      "invalid_issue_start_date": {
+        "title": "Det gick inte att uppdatera arbetsuppgifterna",
+        "message": "Det valda startdatumet är efter förfallodatumet för vissa arbetsuppgifter. Se till att startdatumet är före förfallodatumet."
+      },
+      "invalid_issue_target_date": {
+        "title": "Det gick inte att uppdatera arbetsuppgifterna",
+        "message": "Det valda förfallodatumet är före startdatumet för vissa arbetsuppgifter. Se till att förfallodatumet är efter startdatumet."
+      },
+      "invalid_state_transition": {
+        "title": "Det gick inte att uppdatera arbetsuppgifterna",
+        "message": "Statusändringen är inte tillåten för vissa arbetsuppgifter. Se till att statusändringen är tillåten."
+      }
+    },
+    "upgrade_banner": {
+      "message": "Ändra status, prioritet med mera för flera arbetsuppgifter samtidigt. Spara i snitt tre minuter per åtgärd.",
+      "cta": "Uppgradera till One"
+    }
+  },
+  "recurring_work_items": {
+    "settings": {
+      "heading": "Återkommande arbetsuppgifter",
+      "description": "Ställ in ditt återkommande arbete en gång så tar vi hand om upprepningarna. Allt visas här när det är dags.",
+      "new_recurring_work_item": "Ny återkommande arbetsuppgift",
+      "update_recurring_work_item": "Uppdatera återkommande arbetsuppgift",
+      "form": {
+        "interval": {
+          "title": "Schema",
+          "start_date": {
+            "validation": {
+              "required": "Startdatum krävs"
+            }
+          },
+          "interval_type": {
+            "validation": {
+              "required": "Intervalltyp krävs"
+            }
+          }
+        },
+        "button": {
+          "create": "Skapa återkommande arbetsuppgift",
+          "update": "Uppdatera återkommande arbetsuppgift"
+        }
+      },
+      "create_button": {
+        "label": "Skapa återkommande arbetsuppgift",
+        "no_permission": "Kontakta din projektadministratör för att skapa återkommande arbetsuppgifter"
+      }
+    },
+    "empty_state": {
+      "upgrade": {
+        "title": "Ditt arbete på autopilot",
+        "description": "Ställ in det en gång. Vi tar fram det igen när det är dags. Uppgradera till Business så går återkommande arbete av sig självt."
+      },
+      "no_templates": {
+        "button": "Skapa din första återkommande arbetsuppgift"
+      }
+    },
+    "toasts": {
+      "create": {
+        "success": {
+          "title": "Återkommande arbetsuppgift skapad",
+          "message": "{name}, den återkommande arbetsuppgiften, är nu tillgänglig för din arbetsyta."
+        },
+        "error": {
+          "title": "Vi kunde inte skapa den återkommande arbetsuppgiften den här gången.",
+          "message": "Prova att spara uppgifterna igen eller kopiera över dem till en ny återkommande arbetsuppgift, helst i en annan flik."
+        }
+      },
+      "update": {
+        "success": {
+          "title": "Återkommande arbetsuppgift ändrad",
+          "message": "{name}, den återkommande arbetsuppgiften, har ändrats."
+        },
+        "error": {
+          "title": "Vi kunde inte spara ändringarna i den återkommande arbetsuppgiften.",
+          "message": "Prova att spara uppgifterna igen eller återkom till den återkommande arbetsuppgiften senare. Om problemet kvarstår, kontakta oss."
+        }
+      },
+      "delete": {
+        "success": {
+          "title": "Återkommande arbetsuppgift borttagen",
+          "message": "{name}, den återkommande arbetsuppgiften, har nu tagits bort från din arbetsyta."
+        },
+        "error": {
+          "title": "Vi kunde inte ta bort den återkommande arbetsuppgiften.",
+          "message": "Prova att ta bort den igen eller återkom senare. Om du fortfarande inte kan ta bort den, kontakta oss."
+        }
+      }
+    },
+    "delete_confirmation": {
+      "title": "Ta bort återkommande arbetsuppgift",
+      "description": {
+        "prefix": "Vill du verkligen ta bort den återkommande arbetsuppgiften-",
+        "suffix": "? All data som hör till den återkommande arbetsuppgiften tas bort permanent. Åtgärden kan inte ångras."
+      }
+    }
+  },
+  "epic": {
+    "new": "Ny epic",
+    "label": "{count, plural, one {Epic} other {Epics}}",
+    "adding": "Lägger till epic",
+    "create": {
+      "success": "Epic har skapats"
+    },
+    "add": {
+      "label": "Lägg till epic",
+      "press_enter": "Tryck på 'Enter' för att lägga till en till epic"
+    },
+    "title": {
+      "label": "Titel på epic",
+      "required": "Titel på epic krävs."
+    }
+  },
+  "issue_ui": {
+    "id_copied": "Arbetsuppgiftens ID har kopierats till urklipp",
+    "click_to_copy": "Klicka för att kopiera",
+    "asset_duplication_failed": "Det gick inte att duplicera filerna. Försök igen senare.",
+    "required": "Detta krävs",
+    "no_siblings": "Inga syskonuppgifter",
+    "attachments": {
+      "uploading": "Laddar upp bilaga...",
+      "uploaded_title": "Bilaga uppladdad",
+      "uploaded_message": "Bilagan har laddats upp",
+      "not_uploaded_title": "Bilagan laddades inte upp",
+      "not_uploaded_message": "Bilagan kunde inte laddas upp",
+      "removed_title": "Bilaga borttagen",
+      "removed_message": "Bilagan har tagits bort",
+      "not_removed_title": "Bilagan togs inte bort",
+      "not_removed_message": "Bilagan kunde inte tas bort",
+      "drop_here": "Släpp här...",
+      "uploading_short": "Laddar upp...",
+      "click_or_drag": "Klicka eller dra en fil hit",
+      "invalid_file": "Ogiltig filtyp eller storlek (högst {size} MB)"
+    },
+    "due_before_start": "Förfallodatumet kan inte vara före arbetsuppgiftens startdatum.",
+    "clear_filters": "Rensa filter",
+    "add_to_cycle_success": "Arbetsuppgifterna har lagts till i cykeln.",
+    "add_to_cycle_failed": "Det gick inte att lägga till de valda arbetsuppgifterna i cykeln. Försök igen.",
+    "add_to_module_success": "Arbetsuppgifterna har lagts till i modulen.",
+    "add_to_module_failed": "Det gick inte att lägga till de valda arbetsuppgifterna i modulen. Försök igen.",
+    "project_view_empty": {
+      "title": "Vyns arbetsuppgifter visas här",
+      "description": "Arbetsuppgifter hjälper dig att följa enskilda delar av arbetet. Med arbetsuppgifter håller du koll på vad som pågår, vem som arbetar med det och vad som är klart."
+    },
+    "sub_group_by": "Undergruppera efter",
+    "filters": {
+      "custom": "Anpassat",
+      "mention": "Omnämnande"
+    },
+    "cannot_move": {
+      "title": "Det går inte att flytta arbetsuppgiften",
+      "not_allowed": "Du får inte flytta den här arbetsuppgiften",
+      "dnd_disabled": "Dra och släpp är inaktiverat för den nuvarande grupperingen"
+    },
+    "select_within_project": "Endast arbetsuppgifter i det aktuella projektet kan väljas.",
+    "drop_to_delete": "Släpp här för att ta bort arbetsuppgiften.",
+    "view_not_exist": {
+      "title": "Vyn finns inte",
+      "description": "Vyn du letar efter finns inte eller så har du inte behörighet att visa den."
+    },
+    "go_to_all_work_items": "Gå till Alla arbetsuppgifter",
+    "save_as": "Spara som",
+    "columns": {
+      "select_cycle": "Välj cykel",
+      "select_modules": "Välj moduler"
+    },
+    "quick_actions": {
+      "action_not_available": "Åtgärden är inte tillgänglig",
+      "not_implemented": "Åtgärden {action} är inte implementerad.",
+      "restore_success_title": "Återställd",
+      "restore_success_message": "Din arbetsuppgift finns bland projektets arbetsuppgifter.",
+      "restore_failed": "Det gick inte att återställa arbetsuppgiften. Försök igen.",
+      "remove_from_cycle": "Ta bort från cykeln",
+      "remove_from_module": "Ta bort från modulen"
+    },
+    "close_peek": "Stäng förhandsvisningen",
+    "labels_count": "{count} etiketter",
+    "view_epic": "Visa epic",
+    "view_work_item": "Visa arbetsuppgift",
+    "save_draft": {
+      "title": "Vill du spara det här utkastet?",
+      "description": "Du kan spara arbetsuppgiften bland Utkast så att du kan återkomma till den senare."
+    },
+    "delete_confirm": {
+      "work_item": "Vill du verkligen ta bort arbetsuppgiften {identifier}?",
+      "epic": "Vill du verkligen ta bort epicen {identifier}?",
+      "removes_all": "Dess kommentarer, bilagor och underuppgifter tas också bort permanent. Den här åtgärden kan inte ångras.",
+      "removes_own": "Dess kommentarer, bilagor och de underuppgifter du har skapat tas också bort permanent. Underuppgifter som andra har skapat, och allt under dem, behålls. Den här åtgärden kan inte ångras."
+    },
+    "work_item_deleted": "Den här arbetsuppgiften har tagits bort",
+    "epics_link_copied": "Länken till epics har kopierats till urklipp.",
+    "work_items_link_copied": "Länken till arbetsuppgifterna har kopierats till urklipp.",
+    "editor_processing": "Redigeraren bearbetar fortfarande ändringar. Vänta innan du fortsätter.",
+    "ai_title_not_informative": "Arbetsuppgiftens titel är inte tillräckligt informativ för att generera en beskrivning. Prova med en annan titel.",
+    "ai_rate_limit": "Du har nått maxgränsen på 50 förfrågningar per månad och användare.",
+    "generic_error": "Ett fel uppstod. Försök igen.",
+    "move_to_project_failed": "Det gick inte att flytta arbetsuppgiften till projektet. Försök igen.",
+    "project_work_items_count": "{count, plural, one {Det finns # arbetsuppgift i det här projektet} other {Det finns # arbetsuppgifter i det här projektet}}",
+    "archived_banner": "Den här arbetsuppgiften har arkiverats. Gå till Arkiv för att återställa den.",
+    "go_to_archives": "Gå till arkiv",
+    "select_work_item": "Välj arbetsuppgift",
+    "select_work_items_to_delete": "Välj arbetsuppgifter att ta bort",
+    "delete_selected_work_items": "Ta bort valda arbetsuppgifter",
+    "sub_work_item_progress": "Förlopp för underuppgifter",
+    "archived_work_items_count": "{count, plural, one {Det finns # arbetsuppgift i projektets arkiv} other {Det finns # arbetsuppgifter i projektets arkiv}}",
+    "add_related_work_items": "Lägg till relaterade arbetsuppgifter",
+    "toggle_workspace_level_search": "Växla sökning på arbetsytenivå",
+    "search_results_for_in_project": "Sökresultat för ”<query/>” i projektet:",
+    "cannot_move_to_completed_cycle": "Arbetsuppgiften kan inte flyttas till slutförda cykler"
+  },
+  "activity_feed": {
+    "issue": {
+      "archived": "arkiverade arbetsuppgiften.",
+      "assignee": {
+        "added": "lade till en ny tilldelad <user/>.",
+        "added_with_issue": "lade till en ny tilldelad <user/> i <issue/>.",
+        "removed": "tog bort den tilldelade <user/>.",
+        "removed_with_issue": "tog bort den tilldelade <user/> från <issue/>."
+      },
+      "attachment": {
+        "added": "laddade upp en ny bilaga.",
+        "added_with_issue": "laddade upp en ny bilaga till <issue/>.",
+        "removed": "tog bort en bilaga.",
+        "removed_with_issue": "tog bort en bilaga från <issue/>."
+      },
+      "created": "skapade arbetsuppgiften.",
+      "created_via": "skapade arbetsuppgiften via <source/>.",
+      "cycle": {
+        "added": "lade till den här arbetsuppgiften i cykeln <cycle/>",
+        "removed": "tog bort arbetsuppgiften från cykeln <cycle/>",
+        "set": "ändrade cykel till <cycle/>"
+      },
+      "deleted": "tog bort en arbetsuppgift.",
+      "description": {
+        "updated": "uppdaterade beskrivningen.",
+        "updated_with_issue": "uppdaterade beskrivningen för <issue/>."
+      },
+      "duration": {
+        "days": "{count, plural, one {# dag} other {# dagar}}",
+        "removed": "tog bort varaktigheten.",
+        "removed_with_issue": "tog bort varaktigheten från <issue/>.",
+        "set": "ändrade varaktigheten till <value/>.",
+        "set_with_issue": "ändrade varaktigheten till <value/> för <issue/>."
+      },
+      "estimate": {
+        "removed": "tog bort estimatpunkten <value/>.",
+        "removed_with_issue": "tog bort estimatpunkten <value/> från <issue/>.",
+        "set": "satte estimatpoängen till <value/>.",
+        "set_with_issue": "satte estimatpoängen för <issue/> till <value/>."
+      },
+      "intake": {
+        "accepted": "godkände den här arbetsuppgiften från Intake.",
+        "declined": "avvisade den här arbetsuppgiften från Intake.",
+        "duplicate": "avvisade den här arbetsuppgiften från Intake genom att markera den som dubblett av en arbetsuppgift.",
+        "snoozed": "snoozade den här arbetsuppgiften.",
+        "updated": "uppdaterade status för arbetsuppgiften i Intake."
+      },
+      "label": {
+        "added": "lade till en ny etikett <label/>",
+        "added_with_issue": "lade till en ny etikett <label/> på <issue/>",
+        "removed": "tog bort etiketten <label/>",
+        "removed_with_issue": "tog bort etiketten <label/> från <issue/>"
+      },
+      "link": {
+        "added": "lade till <link>länk</link>.",
+        "added_with_issue": "lade till <link>länk</link> på <issue/>.",
+        "removed": "tog bort den här <link>länken</link>.",
+        "removed_with_issue": "tog bort den här <link>länken</link> från <issue/>.",
+        "updated": "uppdaterade <link>länken</link>.",
+        "updated_with_issue": "uppdaterade <link>länken</link> från <issue/>."
+      },
+      "module": {
+        "added": "lade till den här arbetsuppgiften i modulen <module/>",
+        "removed": "tog bort arbetsuppgiften från modulen <module/>",
+        "set": "satte modulen till <module/>"
+      },
+      "name": {
+        "set": "satte namnet till {name}."
+      },
+      "parent": {
+        "removed": "tog bort den överordnade <value/>.",
+        "removed_with_issue": "tog bort den överordnade <value/> från <issue/>.",
+        "set": "satte överordnad till <value/>.",
+        "set_with_issue": "satte överordnad för <issue/> till <value/>."
+      },
+      "priority": {
+        "set": "satte prioriteten till <value/>.",
+        "set_with_issue": "satte prioriteten för <issue/> till <value/>."
+      },
+      "relation": {
+        "blocked_by": {
+          "added": "markerade att den här arbetsuppgiften blockeras av <value/>.",
+          "removed": "tog bort att den här arbetsuppgiften blockeras av arbetsuppgiften <value/>."
+        },
+        "blocking": {
+          "added": "markerade att den här arbetsuppgiften blockerar arbetsuppgiften <value/>.",
+          "removed": "tog bort den blockerande arbetsuppgiften <value/>."
+        },
+        "caused_by": {
+          "added": "lade till relationen ”Orsakad av”: <value/>.",
+          "removed": "tog bort relationen ”Orsakad av”: <value/>."
+        },
+        "causes": {
+          "added": "lade till relationen ”Orsakar”: <value/>.",
+          "removed": "tog bort relationen ”Orsakar”: <value/>."
+        },
+        "cloned_by": {
+          "added": "lade till relationen ”Klonad av”: <value/>.",
+          "removed": "tog bort relationen ”Klonad av”: <value/>."
+        },
+        "clones": {
+          "added": "lade till relationen ”Klonar”: <value/>.",
+          "removed": "tog bort relationen ”Klonar”: <value/>."
+        },
+        "duplicate": {
+          "added": "markerade den här arbetsuppgiften som dubblett av <value/>.",
+          "removed": "tog bort den här arbetsuppgiften som dubblett av <value/>."
+        },
+        "finish_after": {
+          "added": "markerade att den här arbetsuppgiften slutar efter <value/>.",
+          "removed": "tog bort relationen ”slutar efter” till <value/>."
+        },
+        "finish_after_start": {
+          "added": "lade till relationen ”Slutar efter start av”: <value/>.",
+          "removed": "tog bort relationen ”Slutar efter start av”: <value/>."
+        },
+        "finish_before": {
+          "added": "markerade att den här arbetsuppgiften slutar före <value/>.",
+          "removed": "tog bort relationen ”slutar före” till <value/>."
+        },
+        "implemented_by": {
+          "added": "lade till relationen ”Implementerad av”: <value/>.",
+          "removed": "tog bort relationen ”Implementerad av”: <value/>."
+        },
+        "implements": {
+          "added": "lade till relationen ”Implementerar”: <value/>.",
+          "removed": "tog bort relationen ”Implementerar”: <value/>."
+        },
+        "relates_to": {
+          "added": "markerade att den här arbetsuppgiften är relaterad till <value/>.",
+          "removed": "tog bort relationen från <value/>."
+        },
+        "start_after": {
+          "added": "markerade att den här arbetsuppgiften börjar efter <value/>.",
+          "removed": "tog bort relationen ”börjar efter” till <value/>."
+        },
+        "start_before": {
+          "added": "markerade att den här arbetsuppgiften börjar före <value/>.",
+          "removed": "tog bort relationen ”börjar före” till <value/>."
+        },
+        "start_before_finish": {
+          "added": "lade till relationen ”Börjar före slut av”: <value/>.",
+          "removed": "tog bort relationen ”Börjar före slut av”: <value/>."
+        },
+        "tested_by": {
+          "added": "lade till relationen ”Testad av”: <value/>.",
+          "removed": "tog bort relationen ”Testad av”: <value/>."
+        },
+        "tests": {
+          "added": "lade till relationen ”Testar”: <value/>.",
+          "removed": "tog bort relationen ”Testar”: <value/>."
+        }
+      },
+      "restored": "återställde arbetsuppgiften.",
+      "start_date": {
+        "removed": "tog bort startdatumet.",
+        "removed_with_issue": "tog bort startdatumet från <issue/>.",
+        "set": "satte startdatumet till <value/>.",
+        "set_with_issue": "satte startdatumet för <issue/> till <value/>.",
+        "shifted": "flyttade automatiskt startdatumet till <value/> efter att <cause/> ändrats."
+      },
+      "state": {
+        "set": "satte statusen till <value/>.",
+        "set_with_issue": "satte statusen för <issue/> till <value/>."
+      },
+      "finish_date": {
+        "removed": "tog bort slutdatumet.",
+        "removed_with_issue": "tog bort slutdatumet från <issue/>.",
+        "set": "satte slutdatumet till <value/>.",
+        "set_with_issue": "satte slutdatumet för <issue/> till <value/>.",
+        "shifted": "flyttade automatiskt slutdatumet till <value/> efter att <cause/> ändrats."
+      },
+      "target_date": {
+        "removed": "tog bort förfallodatumet.",
+        "removed_with_issue": "tog bort förfallodatumet från <issue/>.",
+        "set": "satte förfallodatumet till <value/>.",
+        "set_with_issue": "satte förfallodatumet för <issue/> till <value/>."
+      }
+    },
+    "profile": {
+      "archived_at": {
+        "archived": "arkiverade <issue/>",
+        "restored": "återställde <issue/>"
+      },
+      "assignee": {
+        "added_with_issue": "lade till en ny tilldelad <assignee/> på <issue/>",
+        "added_without_issue": "lade till en ny tilldelad <assignee/>",
+        "removed_with_issue": "tog bort den tilldelade <assignee/> från <issue/>",
+        "removed_without_issue": "tog bort den tilldelade <assignee/>"
+      },
+      "attachment": {
+        "added_with_issue": "laddade upp en ny bilaga till <issue/>",
+        "added_without_issue": "laddade upp en ny bilaga",
+        "removed_with_issue": "tog bort en bilaga från <issue/>",
+        "removed_without_issue": "tog bort en bilaga"
+      },
+      "blocked_by": {
+        "added_with_issue": "markerade att <issue/> blockeras av <value/>.",
+        "added_without_issue": "markerade att den här arbetsuppgiften blockeras av <value/>.",
+        "removed_with_issue": "tog bort att <issue/> blockeras av arbetsuppgiften <value/>.",
+        "removed_without_issue": "tog bort att den här arbetsuppgiften blockeras av arbetsuppgiften <value/>."
+      },
+      "blocking": {
+        "added_with_issue": "markerade att <issue/> blockerar arbetsuppgiften <value/>.",
+        "added_without_issue": "markerade att den här arbetsuppgiften blockerar arbetsuppgiften <value/>.",
+        "removed": "tog bort den blockerande arbetsuppgiften <value/>."
+      },
+      "cycle": {
+        "added_with_issue": "lade till <issue/> <nowrap>i cykeln</nowrap> <value/>",
+        "added_without_issue": "lade till den här arbetsuppgiften <nowrap>i cykeln</nowrap> <value/>",
+        "removed": "tog bort <issue/> från cykeln <value/>",
+        "set": "<nowrap>satte cykeln till</nowrap> <value/>"
+      },
+      "description": {
+        "updated_with_issue": "uppdaterade beskrivningen av <issue/>",
+        "updated_without_issue": "uppdaterade beskrivningen"
+      },
+      "duplicate": {
+        "added_with_issue": "markerade <issue/> som dubblett av <value/>.",
+        "added_without_issue": "markerade den här arbetsuppgiften som dubblett av <value/>.",
+        "removed_with_issue": "tog bort <issue/> som dubblett av <value/>.",
+        "removed_without_issue": "tog bort den här arbetsuppgiften som dubblett av <value/>."
+      },
+      "duration": {
+        "days": "{count, plural, one {# dag} other {# dagar}}",
+        "removed_with_issue": "tog bort varaktigheten från <issue/>",
+        "removed_without_issue": "tog bort varaktigheten",
+        "set_with_issue": "satte varaktigheten för <issue/> till <value/>",
+        "set_without_issue": "satte varaktigheten till <value/>"
+      },
+      "epic": {
+        "converted_to_work_item": "konverterade <issue/> till en arbetsuppgift",
+        "created": "skapade <issue/>",
+        "deleted": "tog bort <issue/>"
+      },
+      "estimate_point": {
+        "removed_with_issue": "tog bort estimatpoängen från <issue/>",
+        "removed_without_issue": "tog bort estimatpoängen",
+        "set_with_issue": "satte estimatpoängen för <issue/> till <value/>",
+        "set_without_issue": "satte estimatpoängen till <value/>"
+      },
+      "inbox": {
+        "accepted_with_issue": "godkände arbetsuppgiften <issue/>",
+        "accepted_without_issue": "godkände den här arbetsuppgiften från Intake.",
+        "declined_with_issue": "avvisade arbetsuppgiften <issue/>",
+        "declined_without_issue": "avvisade den här arbetsuppgiften från Intake.",
+        "duplicate_with_issue": "avvisade arbetsuppgiften <issue/> från Intake genom att markera den som dubblett av en arbetsuppgift.",
+        "duplicate_without_issue": "avvisade den här arbetsuppgiften från Intake genom att markera den som dubblett av en arbetsuppgift.",
+        "snoozed_with_issue": "snoozade arbetsuppgiften <issue/>",
+        "snoozed_without_issue": "snoozade den här arbetsuppgiften.",
+        "updated_with_issue": "uppdaterade status för arbetsuppgiften i Intake. <issue/>",
+        "updated_without_issue": "uppdaterade status för arbetsuppgiften i Intake."
+      },
+      "issue": {
+        "converted_to_epic": "konverterade <issue/> till en epic",
+        "created": "skapade <issue/>",
+        "deleted": "tog bort <issue/>",
+        "deleted_tooltip": "Den här arbetsuppgiften har tagits bort",
+        "fallback_name": "en arbetsuppgift"
+      },
+      "label": {
+        "added_with_issue": "lade till en ny etikett <label/> på <issue/>",
+        "added_without_issue": "lade till en ny etikett <label/>",
+        "removed_with_issue": "tog bort etiketten <label/> från <issue/>",
+        "removed_without_issue": "tog bort etiketten <label/>"
+      },
+      "link": {
+        "added_with_issue": "lade till den här <link>länken</link> på <issue/>",
+        "added_without_issue": "lade till den här <link>länken</link>",
+        "removed_with_issue": "tog bort den här <link>länken</link> från <issue/>",
+        "removed_without_issue": "tog bort den här <link>länken</link>",
+        "updated_with_issue": "uppdaterade <link>länken</link> från <issue/>",
+        "updated_without_issue": "uppdaterade <link>länken</link>"
+      },
+      "module": {
+        "added_with_issue": "lade till <issue/> i modulen <value/>",
+        "added_without_issue": "lade till den här arbetsuppgiften i modulen <value/>",
+        "removed": "tog bort <issue/> från modulen <value/>",
+        "set": "satte modulen till <value/>"
+      },
+      "name": {
+        "set_with_issue": "satte titeln för <issue/> till <value/>",
+        "set_without_issue": "satte titeln till <value/>"
+      },
+      "parent": {
+        "removed_with_issue": "tog bort den överordnade <value/> från <issue/>",
+        "removed_without_issue": "tog bort den överordnade <value/>",
+        "set_with_issue": "satte överordnad för <issue/> till <value/>",
+        "set_without_issue": "satte överordnad till <value/>"
+      },
+      "priority": {
+        "high": "Hög",
+        "low": "Låg",
+        "medium": "Medel",
+        "none": "Ingen",
+        "set_with_issue": "satte prioriteten för <issue/> till <value/>",
+        "set_without_issue": "satte prioriteten till <value/>",
+        "urgent": "Brådskande"
+      },
+      "relates_to": {
+        "added_with_issue": "markerade att <issue/> är relaterad till <value/>.",
+        "added_without_issue": "markerade att den här arbetsuppgiften är relaterad till <value/>.",
+        "removed": "tog bort relationen från <value/>."
+      },
+      "start_date": {
+        "removed_with_issue": "tog bort startdatumet från <issue/>",
+        "removed_without_issue": "tog bort startdatumet",
+        "set_with_issue": "satte startdatumet för <issue/> till <value/>",
+        "set_without_issue": "satte startdatumet till <value/>",
+        "shifted_with_issue": "flyttade automatiskt startdatumet för <issue/> till <value/> efter att <cause/> ändrats",
+        "shifted_without_issue": "flyttade automatiskt startdatumet till <value/> efter att <cause/> ändrats"
+      },
+      "state": {
+        "set_with_issue": "satte statusen för <issue/> till <value/>",
+        "set_without_issue": "satte statusen till <value/>"
+      },
+      "finish_date": {
+        "removed_with_issue": "tog bort slutdatumet från <issue/>",
+        "removed_without_issue": "tog bort slutdatumet",
+        "set_with_issue": "satte slutdatumet för <issue/> till <value/>",
+        "set_without_issue": "satte slutdatumet till <value/>",
+        "shifted_with_issue": "flyttade automatiskt slutdatumet för <issue/> till <value/> efter att <cause/> ändrats",
+        "shifted_without_issue": "flyttade automatiskt slutdatumet till <value/> efter att <cause/> ändrats"
+      },
+      "target_date": {
+        "removed_with_issue": "tog bort förfallodatumet från <issue/>",
+        "removed_without_issue": "tog bort förfallodatumet",
+        "set_with_issue": "satte förfallodatumet för <issue/> till <value/>",
+        "set_without_issue": "satte förfallodatumet till <value/>"
+      },
+      "actor_separator": " ",
+      "commented_ago": "Kommenterade {timeAgo}"
+    },
+    "project": {
+      "archived_at": {
+        "archived": "arkiverade projektet",
+        "restored": "återställde projektet"
+      },
+      "cycle_view": {
+        "disabled": "inaktiverade cykelvyn",
+        "enabled": "aktiverade cykelvyn",
+        "fallback": "uppdaterade cykelvyn"
+      },
+      "cycles": {
+        "added": "lade till det här projektet i cykeln <value/>",
+        "removed": "tog bort det här projektet från cykeln <value/>",
+        "unknown": "Okänd cykel"
+      },
+      "default": "uppdaterade projektinställningarna",
+      "description": {
+        "removed": "tog bort projektbeskrivningen",
+        "updated": "uppdaterade projektbeskrivningen"
+      },
+      "estimate": {
+        "removed": "tog bort estimatpoängen",
+        "removed_with_value": "tog bort estimatpoängen <value/>",
+        "set": "satte estimatpoängen till <value/>"
+      },
+      "identifier": {
+        "updated": "uppdaterade projektidentifieraren till <value/>"
+      },
+      "inbox": {
+        "disabled": "inaktiverade inkorgen",
+        "enabled": "aktiverade inkorgen"
+      },
+      "intake_view": {
+        "disabled": "inaktiverade Intake-vyn",
+        "enabled": "aktiverade Intake-vyn",
+        "fallback": "uppdaterade Intake-vyn"
+      },
+      "is_assignee_edit_rule_enabled": {
+        "disabled": "inaktiverade regeln för redigering av tilldelade",
+        "enabled": "aktiverade regeln för redigering av tilldelade",
+        "fallback": "uppdaterade regeln för redigering av tilldelade"
+      },
+      "is_blocked_status_rule_enabled": {
+        "disabled": "inaktiverade regeln för blockerad status",
+        "enabled": "aktiverade regeln för blockerad status",
+        "fallback": "uppdaterade regeln för blockerad status"
+      },
+      "is_epic_enabled": {
+        "disabled": "inaktiverade epics",
+        "enabled": "aktiverade epics",
+        "fallback": "uppdaterade epics"
+      },
+      "is_issue_type_enabled": {
+        "disabled": "inaktiverade arbetsuppgiftstyper",
+        "enabled": "aktiverade arbetsuppgiftstyper",
+        "fallback": "uppdaterade arbetsuppgiftstyper"
+      },
+      "is_parent_completion_rule_enabled": {
+        "disabled": "inaktiverade regeln för slutförande av överordnad",
+        "enabled": "aktiverade regeln för slutförande av överordnad",
+        "fallback": "uppdaterade regeln för slutförande av överordnad"
+      },
+      "is_project_updates_enabled": {
+        "disabled": "inaktiverade projektuppdateringar",
+        "enabled": "aktiverade projektuppdateringar",
+        "fallback": "uppdaterade projektuppdateringar"
+      },
+      "is_relation_duplicate_enabled": {
+        "disabled": "inaktiverade dubblettrelationen",
+        "enabled": "aktiverade dubblettrelationen",
+        "fallback": "uppdaterade dubblettrelationen"
+      },
+      "is_relation_relates_to_enabled": {
+        "disabled": "inaktiverade relationen ”relaterad till”",
+        "enabled": "aktiverade relationen ”relaterad till”",
+        "fallback": "uppdaterade relationen ”relaterad till”"
+      },
+      "is_relation_schedule_enabled": {
+        "disabled": "inaktiverade schemaberoenden",
+        "enabled": "aktiverade schemaberoenden",
+        "fallback": "uppdaterade schemaberoenden"
+      },
+      "is_relation_traceability_enabled": {
+        "disabled": "inaktiverade spårbarhetsrelationer",
+        "enabled": "aktiverade spårbarhetsrelationer",
+        "fallback": "uppdaterade spårbarhetsrelationer"
+      },
+      "is_reschedule_offer_enabled": {
+        "disabled": "inaktiverade erbjudandet att flytta beroende arbetsuppgifter",
+        "enabled": "aktiverade erbjudandet att flytta beroende arbetsuppgifter",
+        "fallback": "uppdaterade erbjudandet att flytta beroende arbetsuppgifter"
+      },
+      "is_time_tracking_enabled": {
+        "disabled": "inaktiverade tidrapportering",
+        "enabled": "aktiverade tidrapportering",
+        "fallback": "uppdaterade tidrapportering"
+      },
+      "is_workflow_enabled": {
+        "disabled": "inaktiverade anpassat arbetsflöde",
+        "enabled": "aktiverade anpassat arbetsflöde",
+        "fallback": "uppdaterade anpassat arbetsflöde"
+      },
+      "issue_views_view": {
+        "disabled": "inaktiverade vyn för arbetsuppgiftsvyer",
+        "enabled": "aktiverade vyn för arbetsuppgiftsvyer",
+        "fallback": "uppdaterade arbetsuppgiftsvyer"
+      },
+      "labels": {
+        "added": "lade till etiketten <value/>",
+        "created": "skapade etiketten <value/>",
+        "deleted": "raderade etiketten <value/>",
+        "removed": "tog bort etiketten <value/>",
+        "untitled": "Namnlös etikett",
+        "updated": "uppdaterade etiketten <value/>"
+      },
+      "module_view": {
+        "disabled": "inaktiverade modulvyn",
+        "enabled": "aktiverade modulvyn",
+        "fallback": "uppdaterade modulvyn"
+      },
+      "modules": {
+        "added": "lade till det här projektet i modulen <value/>",
+        "removed": "tog bort det här projektet från modulen <value/>",
+        "unknown": "Okänd modul"
+      },
+      "name": {
+        "renamed": "bytte namn på projektet till <value/>"
+      },
+      "network": {
+        "disabled": "inaktiverade nätverksåtkomst",
+        "enabled": "aktiverade nätverksåtkomst"
+      },
+      "page": {
+        "created": "skapade projektsidan <value/>",
+        "removed": "tog bort projektsidan <value/>",
+        "untitled": "Namnlös sida"
+      },
+      "page_view": {
+        "disabled": "inaktiverade sidvyn",
+        "enabled": "aktiverade sidvyn",
+        "fallback": "uppdaterade sidvyn"
+      },
+      "priority": {
+        "set": "satte prioriteten till <value/>"
+      },
+      "start_date": {
+        "removed": "tog bort startdatumet",
+        "set": "satte startdatumet till <value/>"
+      },
+      "state": {
+        "set": "satte statusen till <value/>"
+      },
+      "target_date": {
+        "removed": "tog bort måldatumet",
+        "set": "satte måldatumet till <value/>"
+      },
+      "timezone": {
+        "changed": "ändrade projektets tidszon till <value/>",
+        "default": "standard"
+      },
+      "value_none": "ingen"
+    }
+  },
+  "timeline_rollup": {
+    "roll_up_dates": "Summera datum",
+    "rolled_up_bar": "Datum summerade från underuppgifterna",
+    "children_span": "Underuppgifter: {start} – {end}",
+    "starts_early": "Underuppgifter börjar före den här arbetsuppgiften",
+    "ends_late": "Underuppgifter slutar efter den här arbetsuppgiften"
+  },
+  "timeline_hierarchy": {
+    "expand_all": "Expandera alla",
+    "collapse_all": "Fäll ihop alla",
+    "levels": "Nivåer",
+    "up_to_level": "Upp till nivå {level}",
+    "all_levels": "Alla nivåer",
+    "load_error": "Det gick inte att läsa in underuppgifterna",
+    "too_many": "För många arbetsuppgifter för att fälla ut på en gång. Fäll ut resten en i taget."
+  },
+  "worklog": {
+    "log_time": "Logga tid",
+    "description_placeholder": "Vad gjordes? (valfritt)",
+    "invalid_duration_title": "Ogiltig varaktighet",
+    "invalid_duration_message": "Använd ett format som \"2h 30m\", \"45m\" eller bara minuter, upp till 24 timmar.",
+    "log_error": "Det gick inte att logga tiden. Försök igen.",
+    "update_error": "Det gick inte att uppdatera posten. Försök igen.",
+    "delete_error": "Det gick inte att ta bort posten. Försök igen.",
+    "delete_title": "Ta bort tidspost",
+    "delete_description": "Vill du verkligen ta bort den här tidsposten? Åtgärden kan inte ångras.",
+    "edit_entry": "Redigera tidspost",
+    "delete_entry": "Ta bort tidspost",
+    "logged": "loggade <value>{duration}</value>",
+    "updated": "ändrade den loggade tiden från <old>{from}</old> till <new>{to}</new>",
+    "removed": "tog bort den loggade tiden <value>{duration}</value>"
+  }
+}

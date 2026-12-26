@@ -1,0 +1,72 @@
+{
+  "active_cycle": {
+    "empty_state": {
+      "progress": {
+        "title": "Lägg till arbetsuppgifter i cykeln för att se dess förlopp"
+      },
+      "chart": {
+        "title": "Lägg till arbetsuppgifter i cykeln för att se burndown-diagrammet."
+      },
+      "priority_issue": {
+        "title": "Få en snabb överblick över prioriterade arbetsuppgifter i cykeln."
+      },
+      "assignee": {
+        "title": "Tilldela arbetsuppgifter för att se arbetsfördelningen per tilldelad person."
+      },
+      "label": {
+        "title": "Lägg till etiketter på arbetsuppgifter för att se arbetsfördelningen per etikett."
+      }
+    }
+  },
+  "cycle": {
+    "label": "{count, plural, one {Cykel} other {Cykler}}",
+    "no_cycle": "Ingen cykel"
+  },
+  "active_cycle_analytics": {
+    "empty_state": {
+      "progress": {
+        "title": "Lägg till arbetsuppgifter i cykeln för att se dess\n framsteg"
+      },
+      "priority": {
+        "title": "Se med en blick vilka högprioriterade arbetsuppgifter som hanteras\n i cykeln."
+      },
+      "assignee": {
+        "title": "Tilldela arbetsuppgifter för att se en\n fördelning av arbetet per tilldelad."
+      },
+      "label": {
+        "title": "Lägg till etiketter på arbetsuppgifter för att se\n fördelningen av arbetet per etikett."
+      }
+    }
+  },
+  "cycle_ui": {
+    "user_avatar_alt": "Användare",
+    "no_labels": "Inga etiketter",
+    "pending_points": "Väntande poäng - {count}",
+    "pending_work_items": "Väntande arbetsuppgifter - {count}",
+    "closed_progress": "{closed}/{total} {label} stängda",
+    "burn_down": "Burn-down",
+    "burn_up": "Burn-up",
+    "status_filter_title": "Cykelns status",
+    "custom": "Anpassad",
+    "archive_success_title": "Arkiveringen lyckades",
+    "archive_success_message": "Dina arkiv finns i projektarkiven.",
+    "archive_error": "Det gick inte att arkivera cykeln. Försök igen.",
+    "archive_modal_title": "Arkivera cykeln {name}",
+    "archive_modal_description": "Vill du verkligen arkivera cykeln? Alla dina arkiv kan återställas senare.",
+    "delete_modal_title": "Ta bort cykel",
+    "delete_modal_description": "Vill du verkligen ta bort cykeln \"{name}\"? All data som hör till cykeln tas bort permanent. Åtgärden går inte att ångra.",
+    "create_success": "Cykeln har skapats.",
+    "create_error": "Det gick inte att skapa cykeln. Försök igen.",
+    "transfer_title": "Överför arbetsuppgifter",
+    "transfer_search_placeholder": "Sök efter en cykel...",
+    "transfer_success": "Arbetsuppgifterna har överförts",
+    "transfer_error": "Det gick inte att överföra arbetsuppgifterna. Försök igen.",
+    "transfer_fetch_error": "Det gick inte att hämta cykelns uppgifter",
+    "no_current_cycle": "Du har ingen pågående cykel. Skapa en för att överföra arbetsuppgifterna.",
+    "completed_not_editable": "Slutförda cykler kan inte redigeras.",
+    "work_items_in_cycle": "Arbetsuppgifter i den här cykeln: {count}",
+    "not_found_title": "Cykeln finns inte",
+    "not_found_description": "Cykeln du letar efter finns inte eller har tagits bort.",
+    "view_other_cycles": "Visa andra cykler"
+  }
+}

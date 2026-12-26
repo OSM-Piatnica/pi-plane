@@ -1,0 +1,603 @@
+{
+  "workspace_settings": {
+    "label": "Inställningar för arbetsytan",
+    "page_label": "{workspace} - Allmänna inställningar",
+    "key_created": "Nyckel skapad",
+    "copy_key": "Kopiera och spara den här hemliga nyckeln i Sidor i Plane. Du kan inte se nyckeln igen efter att du klickar på Stäng. En CSV-fil med nyckeln har laddats ner.",
+    "token_copied": "Token har kopierats till urklipp.",
+    "settings": {
+      "general": {
+        "title": "Allmänt",
+        "upload_logo": "Ladda upp logotyp",
+        "edit_logo": "Redigera logotyp",
+        "name": "Namn på arbetsyta",
+        "company_size": "Företagsstorlek",
+        "url": "Arbetsytans URL",
+        "workspace_timezone": "Arbetsytans tidszon",
+        "update_workspace": "Uppdatera arbetsyta",
+        "delete_workspace": "Ta bort den här arbetsytan",
+        "delete_workspace_description": "När en arbetsyta tas bort raderas all data och alla resurser i den permanent och kan inte återställas.",
+        "delete_btn": "Ta bort den här arbetsytan",
+        "delete_modal": {
+          "title": "Vill du verkligen ta bort den här arbetsytan?",
+          "description": "Du har en aktiv provperiod för en av våra betalplaner. Avbryt den först för att fortsätta.",
+          "dismiss": "Stäng",
+          "cancel": "Avbryt provperioden",
+          "success_title": "Arbetsytan har tagits bort.",
+          "success_message": "Du skickas snart vidare till din profilsida.",
+          "error_title": "Det fungerade inte.",
+          "error_message": "Försök igen."
+        },
+        "errors": {
+          "name": {
+            "required": "Namn krävs",
+            "max_length": "Arbetsytans namn får inte vara längre än 80 tecken"
+          },
+          "company_size": {
+            "required": "Företagsstorlek krävs",
+            "select_a_range": "Välj organisationsstorlek"
+          }
+        },
+        "project_defaults": {
+          "title": "Standardvärden för nya projekt",
+          "description": "Funktioner som är påslagna när ett projekt skapas. Den som skapar projektet kan fortfarande ändra dem."
+        }
+      },
+      "members": {
+        "title": "Medlemmar",
+        "add_member": "Lägg till medlem",
+        "pending_invites": "Väntande inbjudningar",
+        "invitations_sent_successfully": "Inbjudningarna har skickats",
+        "invite_already_members": "Redan medlem i den här arbetsytan: {members}",
+        "invite_error_emails_required": "Ange minst en e-postadress",
+        "invite_error_invalid_payload": "Inbjudan kunde inte behandlas. Kontrollera e-postadresserna och rollerna och försök igen.",
+        "invite_error_role_too_high": "Du kan inte tilldela en högre roll än din egen",
+        "invite_error_invalid_email": "{email} är inte en giltig e-postadress",
+        "invite_error_only_role_updatable": "Endast rollen för en inbjudan kan ändras",
+        "leave_confirmation": "Vill du verkligen lämna arbetsytan? Du kommer inte längre att ha åtkomst till den. Åtgärden kan inte ångras.",
+        "details": {
+          "full_name": "Fullständigt namn",
+          "display_name": "Visningsnamn",
+          "email_address": "E-postadress",
+          "account_type": "Kontotyp",
+          "authentication": "Autentisering",
+          "joining_date": "Anslutningsdatum"
+        },
+        "modal": {
+          "title": "Bjud in personer att samarbeta",
+          "description": "Bjud in personer att samarbeta i din arbetsyta.",
+          "button": "Skicka inbjudningar",
+          "button_loading": "Skickar inbjudningar",
+          "placeholder": "namn@foretag.se",
+          "errors": {
+            "required": "Vi behöver en e-postadress för att skicka inbjudan.",
+            "invalid": "Ogiltig e-postadress"
+          }
+        }
+      },
+      "groups": {
+        "title": "Grupper",
+        "description": "Organisera personer i grupper. Grupper kan vara nästlade, en person kan tillhöra flera och arbetsuppgifter kan tilldelas en grupp.",
+        "create_group": "Skapa grupp",
+        "create": "Skapa",
+        "edit_group": "Redigera grupp",
+        "edit": "Redigera",
+        "add_subgroup": "Lägg till undergrupp",
+        "members": "Medlemmar",
+        "name": "Namn",
+        "description_label": "Beskrivning",
+        "parent": "Överordnad grupp",
+        "top_level": "Ingen överordnad (toppnivå)",
+        "no_groups": "Det finns inga grupper än.",
+        "member_count": "{count, plural, one {# medlem} other {# medlemmar}}",
+        "managed_by": "Hanteras av {provider}",
+        "sources": {
+          "local": "Lokal",
+          "entra": "Microsoft Entra",
+          "google": "Google",
+          "oidc": "SSO"
+        },
+        "members_of": "Medlemmar i {name}",
+        "managed_externally_hint": "Den här gruppen hanteras av din identitetsleverantör. Medlemmarna följer leverantören och kan inte ändras här.",
+        "select_member": "Välj en medlem",
+        "add_member": "Lägg till",
+        "role": "Roll",
+        "role_member": "Medlem",
+        "role_admin": "Gruppadministratör",
+        "no_members": "Den här gruppen har inga medlemmar än.",
+        "group_created": "Gruppen har skapats.",
+        "group_updated": "Gruppen har uppdaterats.",
+        "group_deleted": "Gruppen har tagits bort.",
+        "delete_title": "Ta bort {name}?",
+        "delete_content": "Personerna i gruppen finns kvar i arbetsytan. Arbetsuppgifter som tilldelats gruppen förlorar den tilldelningen. Åtgärden kan inte ångras.",
+        "group_assignees": "Tilldelade grupper",
+        "add_group_assignee": "Lägg till grupp",
+        "no_group_assignees": "Inga grupper tilldelade"
+      },
+      "billing_and_plans": {
+        "heading": "Fakturering och planer",
+        "description": "Välj din plan, hantera prenumerationer och uppgradera enkelt i takt med att dina behov växer.",
+        "title": "Fakturering och planer",
+        "current_plan": "Nuvarande plan",
+        "free_plan": "Du använder för närvarande gratisplanen",
+        "view_plans": "Visa planer"
+      },
+      "exports": {
+        "heading": "Exporter",
+        "description": "Exportera din projektdata i olika format och kom åt din exporthistorik med nedladdningslänkar.",
+        "title": "Exporter",
+        "exporting": "Exporterar",
+        "previous_exports": "Tidigare exporter",
+        "export_separate_files": "Exportera datan i separata filer",
+        "exporting_projects": "Exporterade projekt",
+        "format": "Format",
+        "filters_info": "Använd filter för att exportera specifika arbetsuppgifter utifrån dina kriterier.",
+        "modal": {
+          "title": "Exportera till",
+          "toasts": {
+            "success": {
+              "title": "Exporten lyckades",
+              "message": "Du kommer att kunna ladda ner din exporterade {entity}-fil under Tidigare exporter."
+            },
+            "error": {
+              "title": "Exporten misslyckades",
+              "message": "Exporten kunde inte slutföras. Försök igen."
+            }
+          }
+        },
+        "columns": {
+          "heading": "Kolumner",
+          "description": "Välj vilka kolumner filen ska innehålla. Identifierare och namn tas alltid med, eftersom filen annars inte kan importeras igen.",
+          "select_all": "Markera alla",
+          "clear_all": "Avmarkera alla",
+          "groups": {
+            "details": "Detaljer",
+            "people": "Personer",
+            "dates": "Datum",
+            "organization": "Organisation",
+            "relations": "Hierarki och relationer",
+            "other": "Övrigt"
+          },
+          "fields": {
+            "project_name": "Projektnamn",
+            "project_identifier": "Projektidentifierare",
+            "sequence_id": "Löpnummer",
+            "issue_type": "Arbetsuppgiftstyp",
+            "state_name": "Status",
+            "priority": "Prioritet",
+            "description_html": "Beskrivning",
+            "estimate": "Estimat",
+            "is_draft": "Utkastflagga",
+            "assignees": "Tilldelade",
+            "group_assignees": "Tilldelade grupper",
+            "raci": "RACI-roller",
+            "subscribers": "Prenumeranter",
+            "created_by_name": "Skapad av",
+            "start_date": "Startdatum",
+            "finish_date": "Slutdatum",
+            "target_date": "Förfallodatum",
+            "duration": "Varaktighet",
+            "completed_at": "Slutförd",
+            "created_at": "Skapad",
+            "updated_at": "Uppdaterad",
+            "archived_at": "Arkiverad",
+            "labels": "Etiketter",
+            "cycles": "Cykler",
+            "modules": "Moduler",
+            "parent": "Överordnad",
+            "relations": "Relationer",
+            "links": "Länkar",
+            "custom_properties": "Anpassade egenskaper",
+            "comments": "Kommentarer"
+          }
+        }
+      },
+      "webhooks": {
+        "heading": "Webhooks",
+        "description": "Automatisera aviseringar till externa tjänster när projekthändelser inträffar.",
+        "title": "Webhooks",
+        "add_webhook": "Lägg till webhook",
+        "modal": {
+          "title": "Skapa webhook",
+          "details": "Webhook-detaljer",
+          "payload": "Nyttolast-URL",
+          "question": "Vilka händelser vill du ska utlösa den här webhooken?",
+          "error": "URL krävs"
+        },
+        "secret_key": {
+          "title": "Hemlig nyckel",
+          "message": "Generera en token för att signera webhook-nyttolasten"
+        },
+        "options": {
+          "all": "Skicka allt till mig",
+          "individual": "Välj enskilda händelser"
+        },
+        "toasts": {
+          "created": {
+            "title": "Webhook skapad",
+            "message": "Webhooken har skapats"
+          },
+          "not_created": {
+            "title": "Webhook skapades inte",
+            "message": "Det gick inte att skapa webhooken"
+          },
+          "updated": {
+            "title": "Webhook uppdaterad",
+            "message": "Webhooken har uppdaterats"
+          },
+          "not_updated": {
+            "title": "Webhook uppdaterades inte",
+            "message": "Det gick inte att uppdatera webhooken"
+          },
+          "removed": {
+            "title": "Webhook borttagen",
+            "message": "Webhooken har tagits bort"
+          },
+          "not_removed": {
+            "title": "Webhook togs inte bort",
+            "message": "Det gick inte att ta bort webhooken"
+          },
+          "secret_key_copied": {
+            "message": "Den hemliga nyckeln har kopierats till urklipp."
+          },
+          "secret_key_not_copied": {
+            "message": "Ett fel uppstod när den hemliga nyckeln skulle kopieras."
+          }
+        }
+      },
+      "api_tokens": {
+        "heading": "Åtkomsttoken",
+        "description": "Generera säkra API-token för att integrera dina data med externa system och program.",
+        "title": "Åtkomsttoken",
+        "add_token": "Lägg till åtkomsttoken",
+        "create_token": "Skapa token",
+        "never_expires": "Löper aldrig ut",
+        "generate_token": "Generera token",
+        "generating": "Genererar",
+        "delete": {
+          "title": "Ta bort åtkomsttoken",
+          "description": "Program som använder den här token får inte längre åtkomst till data i Pi-Plane. Åtgärden kan inte ångras.",
+          "success": {
+            "title": "Klart",
+            "message": "Token har tagits bort"
+          },
+          "error": {
+            "title": "Fel",
+            "message": "Det gick inte att ta bort token"
+          }
+        }
+      },
+      "integrations": {
+        "title": "Integrationer",
+        "heading": "Integrationer",
+        "description": "Anslut till populära verktyg och tjänster för att synka ditt arbete i hela ditt arbetsflöde.",
+        "page_title": "Arbeta med dina data från Pi-Plane i tillgängliga appar eller i din egen.",
+        "page_description": "Visa alla integrationer som används av den här arbetsytan eller dig."
+      },
+      "imports": {
+        "title": "Importer",
+        "heading": "Importer",
+        "description": "Anslut och importera data från dina befintliga projektverktyg för att förenkla integrationen i arbetsflödet."
+      },
+      "worklogs": {
+        "title": "Arbetsloggar",
+        "heading": "Arbetsloggar",
+        "description": "Ladda ner arbetsloggar, även kallade tidrapporter, för vem som helst i vilket projekt som helst."
+      },
+      "group_syncing": {
+        "title": "Gruppsynkning",
+        "heading": "Gruppsynkning",
+        "description": "Koppla grupper hos identitetsleverantören till projekt och roller. Användarnas åtkomst uppdateras automatiskt när gruppmedlemskap ändras i din IdP, vilket förenklar introduktion och avslut.",
+        "enable": {
+          "title": "Aktivera gruppsynkning",
+          "description": "Lägg automatiskt till användare i projekt utifrån grupper hos identitetsleverantören."
+        },
+        "config": {
+          "title": "Konfigurera gruppsynkning",
+          "description": "Ställ in hur grupper hos identitetsleverantören mappas till projekt och roller.",
+          "sync_on_login": {
+            "title": "Synka vid inloggning",
+            "description": "Uppdatera gruppmedlemskap och projektåtkomst när en användare loggar in."
+          },
+          "sync_offline": {
+            "title": "Offlinesynkning",
+            "description": "Kör synkningen automatiskt var sjätte timme, utan att vänta på att användare loggar in."
+          },
+          "auto_remove": {
+            "title": "Ta bort automatiskt",
+            "description": "Ta automatiskt bort användare från projekt när de inte längre matchar gruppen."
+          },
+          "group_attribute_key": {
+            "title": "Gruppattributnyckel",
+            "description": "Attributet hos identitetsleverantören som används för att identifiera och synka användargrupper.",
+            "placeholder": "Grupper"
+          }
+        },
+        "group_mapping": {
+          "title": "Gruppmappning",
+          "description": "Koppla grupper hos identitetsleverantören till projekt och roller.",
+          "button_text": "Lägg till ny gruppsynkning"
+        },
+        "toast": {
+          "updating": "Uppdaterar funktionen för gruppsynkning",
+          "success": "Funktionen för gruppsynkning har uppdaterats.",
+          "error": "Det gick inte att uppdatera funktionen för gruppsynkning!"
+        },
+        "delete_modal": {
+          "title": "Ta bort gruppsynkning",
+          "content": "Nya användare från den här identitetsgruppen läggs inte längre till i projektet. Redan tillagda användare behåller sin nuvarande roll."
+        },
+        "modal": {
+          "idp_group_name": {
+            "text": "Användargrupp",
+            "required": "Användargrupp krävs",
+            "placeholder": "Ange namnen på IdP-grupperna"
+          },
+          "project": {
+            "text": "Projekt",
+            "required": "Projekt krävs",
+            "placeholder": "Välj ett projekt"
+          },
+          "default_role": {
+            "text": "Projektroll",
+            "required": "Projektroll krävs",
+            "placeholder": "Välj en projektroll"
+          }
+        }
+      },
+      "identity": {
+        "title": "Identitet",
+        "heading": "Identitet",
+        "description": "Konfigurera din domän och aktivera enkel inloggning (SSO)"
+      },
+      "project_states": {
+        "title": "Projektstatusar",
+        "heading": "Se en översikt över framstegen för alla projekt.",
+        "description": "Projektstatusar är en funktion som bara finns i Plane för att följa framstegen i alla dina projekt utifrån valfri projektegenskap.",
+        "go_to_settings": "Gå till inställningar"
+      },
+      "projects": {
+        "title": "Projekt",
+        "description": "Hantera projektstatusar, aktivera projektetiketter och andra inställningar.",
+        "tabs": {
+          "states": "Projektstatusar",
+          "labels": "Projektetiketter"
+        }
+      },
+      "templates": {
+        "title": "Mallar",
+        "heading": "Mallar",
+        "description": "Spara 80 % av tiden för att skapa projekt, arbetsuppgifter och sidor när du använder mallar."
+      },
+      "relations": {
+        "title": "Relationer",
+        "heading": "Relationer",
+        "description": "Skapa och hantera relationstyper som kopplar ihop arbetsuppgifter i hela din arbetsyta."
+      },
+      "cancel_trial": {
+        "title": "Avbryt din provperiod först.",
+        "description": "Du har en aktiv provperiod för en av våra betalplaner. Avbryt den först för att fortsätta.",
+        "dismiss": "Stäng",
+        "cancel": "Avbryt provperioden",
+        "cancel_success_title": "Provperioden har avbrutits.",
+        "cancel_success_message": "Nu kan du ta bort arbetsytan.",
+        "cancel_error_title": "Det fungerade inte.",
+        "cancel_error_message": "Försök igen."
+      },
+      "applications": {
+        "internal": "Intern",
+        "title": "Program",
+        "applicationId_copied": "Program-ID har kopierats till urklipp",
+        "clientId_copied": "Klient-ID har kopierats till urklipp",
+        "clientSecret_copied": "Klienthemligheten har kopierats till urklipp",
+        "third_party_apps": "Appar från tredje part",
+        "your_apps": "Dina appar",
+        "connect": "Anslut",
+        "connected": "Ansluten",
+        "disconnect": "Koppla från",
+        "install": "Installera",
+        "installed": "Installerad",
+        "configure": "Konfigurera",
+        "app_available": "Du har gjort den här appen tillgänglig för användning med en arbetsyta i Pi-Plane",
+        "app_credentials_regenrated": {
+          "title": "Appens inloggningsuppgifter har genererats om",
+          "description": "Byt ut klienthemligheten överallt där den används. Den tidigare hemligheten är inte längre giltig."
+        },
+        "app_created": {
+          "title": "Appen har skapats",
+          "description": "Använd inloggningsuppgifterna för att installera appen i en arbetsyta i Pi-Plane"
+        },
+        "installed_apps": "Installerade appar",
+        "all_apps": "Alla appar",
+        "internal_apps": "Interna appar",
+        "app_name_title": "Appens namn",
+        "app_description_title": {
+          "label": "Lång beskrivning",
+          "placeholder": "Skriv en lång beskrivning för marknadsplatsen. Tryck på ‘/’ för kommandon."
+        },
+        "authorization_grant_type": {
+          "title": "Anslutningstyp",
+          "description": "Välj om appen ska installeras en gång för arbetsytan eller om varje användare ska kunna ansluta sitt eget konto"
+        },
+        "website": {
+          "title": "Webbplats",
+          "description": "Länk till appens webbplats.",
+          "placeholder": "https://example.com"
+        },
+        "app_maker": {
+          "title": "Apputvecklare",
+          "description": "Personen eller organisationen som skapar appen."
+        },
+        "app_maker_error": "Utvecklarens namn krävs",
+        "setup_url": {
+          "label": "URL för installation",
+          "description": "Användare omdirigeras till den här URL:en när de installerar appen.",
+          "placeholder": "https://example.com/setup"
+        },
+        "webhook_url": {
+          "label": "Webhook-URL",
+          "description": "Hit skickar vi webhook-händelser och uppdateringar från arbetsytorna där din app är installerad.",
+          "placeholder": "https://example.com/webhook"
+        },
+        "webhook_secret": {
+          "label": "Webhook-hemlighet",
+          "description": "Hemlighet som används för att verifiera inkommande webhook-anrop.",
+          "placeholder": "Ange en slumpmässig hemlig nyckel"
+        },
+        "redirect_uris": {
+          "label": "Omdirigerings-URI:er (avgränsade med mellanslag)",
+          "description": "Användare omdirigeras till den här sökvägen efter att de har autentiserat sig med Pi-Plane.",
+          "placeholder": "https://example.com https://example.com/"
+        },
+        "app_available_description": "Anslut en arbetsyta i Pi-Plane för att börja använda den",
+        "client_id_and_secret": "Klient-ID och hemlighet",
+        "client_id_and_secret_description": "Kopiera och spara den här hemliga nyckeln i Sidor. Du kan inte se nyckeln igen efter att du har tryckt på Stäng.",
+        "client_id_and_secret_download": "Du kan ladda ner en CSV-fil med nyckeln härifrån.",
+        "application_id": "Program-ID",
+        "client_id": "Klient-ID",
+        "client_secret": "Klienthemlighet",
+        "export_as_csv": "Exportera som CSV",
+        "slug_already_exists": "Slugen finns redan",
+        "failed_to_create_application": "Det gick inte att skapa programmet",
+        "upload_logo": "Ladda upp logotyp",
+        "app_name_error": "Appens namn krävs",
+        "app_short_description_title": "Kort beskrivning",
+        "app_short_description_error": "En kort beskrivning av appen krävs",
+        "app_description_error": "Appens beskrivning krävs",
+        "app_slug_title": "Appens slug",
+        "app_slug_error": "Appens slug krävs",
+        "invalid_website_error": "Ogiltig webbplats",
+        "webhook_url_title": "Webhook-URL",
+        "webhook_url_error": "Webhook-URL krävs",
+        "invalid_webhook_url_error": "Ogiltig webhook-URL",
+        "redirect_uris_title": "Omdirigerings-URI:er",
+        "redirect_uris_error": "Omdirigerings-URI:er krävs",
+        "invalid_redirect_uris_error": "Ogiltiga omdirigerings-URI:er",
+        "redirect_uris_description": "Ange URI:er, avgränsade med mellanslag, dit appen omdirigerar användaren, t.ex. https://example.com https://example.com/",
+        "authorized_javascript_origins_title": "Auktoriserade JavaScript-ursprung",
+        "authorized_javascript_origins_error": "Auktoriserade JavaScript-ursprung krävs",
+        "invalid_authorized_javascript_origins_error": "Ogiltiga auktoriserade JavaScript-ursprung",
+        "authorized_javascript_origins_description": "Ange ursprung, avgränsade med mellanslag, från vilka appen får göra anrop, t.ex. app.com example.com",
+        "create_app": "Skapa app",
+        "update_app": "Uppdatera app",
+        "build_your_own_app": "Bygg din egen app",
+        "edit_app_details": "Redigera appens uppgifter",
+        "regenerate_client_secret_description": "Generera om klienthemligheten. Om du genererar om hemligheten kan du kopiera nyckeln eller ladda ner den som CSV-fil direkt efteråt.",
+        "regenerate_client_secret": "Generera om klienthemlighet",
+        "regenerate_client_secret_confirm_title": "Vill du verkligen generera om klienthemligheten?",
+        "regenerate_client_secret_confirm_description": "Appen som använder den här hemligheten slutar fungera. Du måste uppdatera hemligheten i appen.",
+        "regenerate_client_secret_confirm_cancel": "Avbryt",
+        "regenerate_client_secret_confirm_regenerate": "Generera om",
+        "read_only_access_to_workspace": "Skrivskyddad åtkomst till din arbetsyta",
+        "write_access_to_workspace": "Skrivåtkomst till din arbetsyta",
+        "read_only_access_to_user_profile": "Skrivskyddad åtkomst till din användarprofil",
+        "write_access_to_user_profile": "Skrivåtkomst till din användarprofil",
+        "connect_app_to_workspace": "Anslut {app} till din arbetsyta {workspace}",
+        "user_permissions": "Användarbehörigheter",
+        "user_permissions_description": "Användarbehörigheter används för att ge åtkomst till användarens profil.",
+        "workspace_permissions": "Behörigheter för arbetsytan",
+        "workspace_permissions_description": "Behörigheter för arbetsytan används för att ge åtkomst till arbetsytan.",
+        "with_the_permissions": "med behörigheterna",
+        "app_consent_title": "{app} begär åtkomst till din arbetsyta och profil i Pi-Plane.",
+        "choose_workspace_to_connect_app_with": "Välj en arbetsyta att ansluta appen till",
+        "app_consent_workspace_permissions_title": "{app} vill",
+        "app_consent_user_permissions_title": "{app} kan också begära en användares behörighet till följande resurser. Behörigheterna begärs och godkänns endast av och för en användare.",
+        "app_consent_accept_title": "Genom att acceptera gör du följande:",
+        "app_consent_accept_1": "Ge appen åtkomst till dina data i Pi-Plane överallt där du kan använda appen, i eller utanför Pi-Plane",
+        "app_consent_accept_2": "Godkänn integritetspolicyn och användarvillkoren för {app}",
+        "accepting": "Accepterar...",
+        "accept": "Acceptera",
+        "categories": "Kategorier",
+        "select_app_categories": "Välj appkategorier",
+        "categories_title": "Kategorier",
+        "categories_error": "Kategorier krävs",
+        "invalid_categories_error": "Ogiltiga kategorier",
+        "categories_description": "Välj de kategorier som bäst beskriver appen",
+        "supported_plans": "Planer som stöds",
+        "supported_plans_description": "Välj vilka arbetsyteplaner som får installera programmet. Lämna tomt för att tillåta alla planer.",
+        "select_plans": "Välj planer",
+        "privacy_policy_url_title": "URL till integritetspolicy",
+        "privacy_policy_url_error": "URL till integritetspolicy krävs",
+        "invalid_privacy_policy_url_error": "Ogiltig URL till integritetspolicy",
+        "terms_of_service_url_title": "URL till användarvillkor",
+        "terms_of_service_url_error": "URL till användarvillkor krävs",
+        "invalid_terms_of_service_url_error": "Ogiltig URL till användarvillkor",
+        "support_url_title": "URL för support",
+        "support_url_error": "URL för support krävs",
+        "invalid_support_url_error": "Ogiltig URL för support",
+        "video_url_title": "URL till video",
+        "video_url_error": "URL till video krävs",
+        "invalid_video_url_error": "Ogiltig URL till video",
+        "setup_url_error": "URL för installation krävs",
+        "invalid_setup_url_error": "Ogiltig URL för installation",
+        "configuration_url_title": "URL för konfiguration",
+        "configuration_url_error": "URL för konfiguration krävs",
+        "invalid_configuration_url_error": "Ogiltig URL för konfiguration",
+        "contact_email_title": "E-postadress för kontakt",
+        "contact_email_error": "E-postadress för kontakt krävs",
+        "invalid_contact_email_error": "Ogiltig e-postadress för kontakt",
+        "upload_attachments": "Ladda upp bilagor",
+        "uploading_images": "Laddar upp {count} {count, plural, one {bild} other {bilder}}",
+        "drop_images_here": "Släpp bilder här",
+        "click_to_upload_images": "Klicka för att ladda upp bilder",
+        "invalid_file_or_exceeds_size_limit": "Ogiltig fil eller för stor fil ({size} MB)",
+        "uploading": "Laddar upp...",
+        "upload_and_save": "Ladda upp och spara",
+        "app_consent_no_access_title": "Begäran om installation",
+        "app_consent_no_access_description": "Appen kan bara installeras efter att en administratör för arbetsytan har installerat den. Kontakta din administratör för att fortsätta.",
+        "app_consent_unapproved_title": "Den här appen har inte granskats eller godkänts av Pi-Plane än.",
+        "app_consent_unapproved_description": "Se till att du litar på appen innan du ansluter den till din arbetsyta.",
+        "go_to_app": "Gå till appen",
+        "enable_app_mentions": "Aktivera omnämnanden av appen",
+        "enable_app_mentions_tooltip": "När detta är aktiverat kan användare nämna eller tilldela arbetsuppgifter till programmet.",
+        "scopes": "Omfattningar",
+        "select_scopes": "Välj omfattningar",
+        "read_access_to": "Skrivskyddad åtkomst till",
+        "write_access_to": "Skrivåtkomst till",
+        "global_permission_expiration": "Globala omfattningar upphör snart. Använd detaljerade omfattningar i stället, till exempel project:read i stället för en global read.",
+        "selected_scopes": "{count} valda",
+        "scopes_and_permissions": "Omfattningar och behörigheter",
+        "read": "Läs",
+        "write": "Skriv",
+        "scope_description": {
+          "projects": "Åtkomst till projekt och alla projektrelaterade entiteter",
+          "wiki": "Åtkomst till wikin och alla wikirelaterade entiteter",
+          "workspaces": "Åtkomst till arbetsytor och alla arbetsyterelaterade entiteter",
+          "stickies": "Åtkomst till Stickies och alla Sticky-relaterade entiteter",
+          "profile": "Åtkomst till information i användarprofilen",
+          "agents": "Åtkomst till agenter och alla agentrelaterade entiteter",
+          "assets": "Åtkomst till resurser och alla resursrelaterade entiteter"
+        }
+      },
+      "plane-intelligence": {
+        "title": "Plane AI",
+        "heading": "Plane AI",
+        "description": "Se hur ditt arbete blir smartare och snabbare med AI som är inbyggd i ditt arbete och din kunskapsbas. "
+      },
+      "runners": {
+        "title": "Plane Runner",
+        "heading": "Skript",
+        "new_script": "Nytt skript",
+        "description": "Automatisera dina arbetsflöden med egna skript och automatiseringsregler."
+      }
+    },
+    "empty_state": {
+      "api_tokens": {
+        "title": "Inga åtkomsttoken skapade",
+        "description": "API:erna i Pi-Plane kan användas för att integrera dina data i Pi-Plane med externa system. Skapa en token för att komma igång."
+      },
+      "webhooks": {
+        "title": "Inga webhooks har lagts till",
+        "description": "Skapa webhooks för att få uppdateringar i realtid och automatisera åtgärder."
+      },
+      "exports": {
+        "title": "Inga exporter än",
+        "description": "Varje gång du exporterar sparas även en kopia här som referens."
+      },
+      "imports": {
+        "title": "Inga importer än",
+        "description": "Här hittar du alla tidigare importer och kan ladda ner dem."
+      }
+    }
+  }
+}
