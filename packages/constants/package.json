@@ -1,6 +1,6 @@
 {
   "name": "@plane/constants",
-  "version": "2.3.10",
+  "version": "2.3.11",
   "private": true,
   "license": "AGPL-3.0",
   "type": "module",
