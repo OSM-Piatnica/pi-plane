@@ -290,14 +290,6 @@
     "none": "Keine Vorlage",
     "select_placeholder": "Vorlage auswählen"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Keine Ansichten entsprechen den Suchkriterien. \n Erstellen Sie stattdessen eine neue Ansicht.",
-        "title": "Keine passenden Ansichten"
-      }
-    }
-  },
   "reject": "Ablehnen",
   "schedule_analysis": {
     "critical_bar": "Auf dem kritischen Pfad: Eine Verzögerung verschiebt das Projektende",

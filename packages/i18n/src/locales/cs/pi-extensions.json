@@ -290,14 +290,6 @@
     "none": "Bez šablony",
     "select_placeholder": "Vyberte šablonu"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Žádné pohledy neodpovídají kritériím vyhledávání. \n Místo toho vytvořte nový pohled.",
-        "title": "Žádné odpovídající pohledy"
-      }
-    }
-  },
   "reject": "Zamítnout",
   "schedule_analysis": {
     "critical_bar": "Na kritické cestě: zpoždění posune konec projektu",

@@ -57,10 +57,6 @@
       "regenerate_response": "Antwort neu generieren",
       "replace_selection": "Auswahl ersetzen"
     },
-    "content_limit_banner": {
-      "dismiss": "Warnung zum Inhaltslimit schließen",
-      "message": "Das Inhaltslimit wurde erreicht und die Live-Synchronisierung ist deaktiviert. Erstellen Sie eine neue Seite oder verwenden Sie verschachtelte Seiten, um weiter zu synchronisieren."
-    },
     "create_modal": {
       "creating": "Wird erstellt",
       "submit": "Seite erstellen",

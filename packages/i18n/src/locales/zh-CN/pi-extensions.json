@@ -290,14 +290,6 @@
     "none": "无模板",
     "select_placeholder": "选择模板"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "没有符合搜索条件的视图。 \n 创建一个新视图。",
-        "title": "没有匹配的视图"
-      }
-    }
-  },
   "reject": "拒绝",
   "schedule_analysis": {
     "critical_bar": "位于关键路径上：延误会推迟项目结束时间",

@@ -290,14 +290,6 @@
     "none": "Không có mẫu",
     "select_placeholder": "Chọn một mẫu"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Không có chế độ xem phù hợp với tiêu chí tìm kiếm. \n Tạo chế độ xem mới.",
-        "title": "Không có chế độ xem phù hợp"
-      }
-    }
-  },
   "reject": "Từ chối",
   "schedule_analysis": {
     "critical_bar": "Nằm trên đường găng: chậm trễ sẽ đẩy lùi ngày kết thúc dự án",

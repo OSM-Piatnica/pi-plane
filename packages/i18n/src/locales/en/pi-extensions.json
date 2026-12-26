@@ -290,14 +290,6 @@
     "none": "No template",
     "select_placeholder": "Select a template"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "No views match the search criteria. \n Create a new view instead.",
-        "title": "No matching views"
-      }
-    }
-  },
   "reject": "Reject",
   "schedule_analysis": {
     "critical_bar": "On the critical path: a delay moves the end of the project",

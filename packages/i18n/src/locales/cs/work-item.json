@@ -310,7 +310,6 @@
       "click_or_drag": "Klikněte nebo sem přetáhněte soubor",
       "invalid_file": "Neplatný typ nebo velikost souboru (max. {size} MB)"
     },
-    "due_before_start": "Termín nemůže být dřívější než datum zahájení pracovní položky.",
     "clear_filters": "Odstranit filtry",
     "add_to_cycle_success": "Pracovní položky byly úspěšně přidány do cyklu.",
     "add_to_cycle_failed": "Vybrané pracovní položky se nepodařilo přidat do cyklu. Zkuste to prosím znovu.",

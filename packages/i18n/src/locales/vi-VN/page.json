@@ -57,10 +57,6 @@
       "regenerate_response": "Tạo lại phản hồi",
       "replace_selection": "Thay thế phần đã chọn"
     },
-    "content_limit_banner": {
-      "dismiss": "Đóng cảnh báo giới hạn nội dung",
-      "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Hãy tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
-    },
     "create_modal": {
       "creating": "Đang tạo",
       "submit": "Tạo trang",

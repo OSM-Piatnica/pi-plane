@@ -310,7 +310,6 @@
       "click_or_drag": "Klicka eller dra en fil hit",
       "invalid_file": "Ogiltig filtyp eller storlek (högst {size} MB)"
     },
-    "due_before_start": "Förfallodatumet kan inte vara före arbetsuppgiftens startdatum.",
     "clear_filters": "Rensa filter",
     "add_to_cycle_success": "Arbetsuppgifterna har lagts till i cykeln.",
     "add_to_cycle_failed": "Det gick inte att lägga till de valda arbetsuppgifterna i cykeln. Försök igen.",

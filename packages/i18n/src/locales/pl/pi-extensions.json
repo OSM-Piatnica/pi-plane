@@ -296,14 +296,6 @@
     "none": "Bez szablonu",
     "select_placeholder": "Wybierz szablon"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Utwórz nowy widok.",
-        "title": "Brak pasujących widoków"
-      }
-    }
-  },
   "reject": "Odrzuć",
   "schedule_analysis": {
     "critical_bar": "Na ścieżce krytycznej: opóźnienie przesuwa koniec projektu",

@@ -310,7 +310,6 @@
       "click_or_drag": "Klik of sleep een bestand hierheen",
       "invalid_file": "Ongeldig bestandstype of ongeldige grootte (max. {size} MB)"
     },
-    "due_before_start": "De einddatum mag niet vóór de startdatum van het werkitem liggen.",
     "clear_filters": "Filters wissen",
     "add_to_cycle_success": "Werkitems succesvol aan de cyclus toegevoegd.",
     "add_to_cycle_failed": "Geselecteerde werkitems konden niet aan de cyclus worden toegevoegd. Probeer het opnieuw.",

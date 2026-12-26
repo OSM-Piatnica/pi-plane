@@ -57,10 +57,6 @@
       "regenerate_response": "Régénérer la réponse",
       "replace_selection": "Remplacer la sélection"
     },
-    "content_limit_banner": {
-      "dismiss": "Fermer l'avertissement de limite de contenu",
-      "message": "La limite de contenu est atteinte et la synchronisation en direct est désactivée. Créez une nouvelle page ou utilisez des pages imbriquées pour continuer la synchronisation."
-    },
     "create_modal": {
       "creating": "Création",
       "submit": "Créer la page",

@@ -57,10 +57,6 @@
       "regenerate_response": "Re-generate response",
       "replace_selection": "Replace selection"
     },
-    "content_limit_banner": {
-      "dismiss": "Dismiss content limit warning",
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
-    },
     "create_modal": {
       "creating": "Creating",
       "submit": "Create page",

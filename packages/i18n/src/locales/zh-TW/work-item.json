@@ -310,7 +310,6 @@
       "click_or_drag": "點擊或將檔案拖曳到此處",
       "invalid_file": "檔案類型或大小無效（最大 {size} MB）"
     },
-    "due_before_start": "截止日期不能早於工作事項的開始日期。",
     "clear_filters": "清除過濾器",
     "add_to_cycle_success": "工作事項已成功加入週期。",
     "add_to_cycle_failed": "無法將所選工作事項加入週期。請再試一次。",

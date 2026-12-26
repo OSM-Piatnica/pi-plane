@@ -310,7 +310,6 @@
       "click_or_drag": "Clique ou arraste um arquivo aqui",
       "invalid_file": "Tipo ou tamanho de arquivo inválido (máx. {size} MB)"
     },
-    "due_before_start": "A data de vencimento não pode ser anterior à data de início do item de trabalho.",
     "clear_filters": "Limpar filtros",
     "add_to_cycle_success": "Itens de trabalho adicionados ao ciclo com sucesso.",
     "add_to_cycle_failed": "Não foi possível adicionar os itens de trabalho selecionados ao ciclo. Tente novamente.",

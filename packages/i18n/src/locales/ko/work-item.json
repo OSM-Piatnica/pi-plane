@@ -310,7 +310,6 @@
       "click_or_drag": "클릭하거나 파일을 여기로 끌어다 놓으세요",
       "invalid_file": "잘못된 파일 형식 또는 크기입니다 (최대 {size}MB)"
     },
-    "due_before_start": "마감일은 작업 항목의 시작일보다 이전일 수 없습니다.",
     "clear_filters": "필터 지우기",
     "add_to_cycle_success": "작업 항목이 주기에 성공적으로 추가되었습니다.",
     "add_to_cycle_failed": "선택한 작업 항목을 주기에 추가할 수 없습니다. 다시 시도해 주세요.",

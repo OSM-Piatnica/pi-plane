@@ -310,7 +310,6 @@
       "click_or_drag": "Faceți clic sau trageți un fișier aici",
       "invalid_file": "Tip sau dimensiune de fișier nevalidă (max. {size} MB)"
     },
-    "due_before_start": "Data limită nu poate fi anterioară datei de început a activității.",
     "clear_filters": "Șterge filtrele",
     "add_to_cycle_success": "Activitățile au fost adăugate în ciclu cu succes.",
     "add_to_cycle_failed": "Activitățile selectate nu au putut fi adăugate în ciclu. Vă rugăm să încercați din nou.",

@@ -57,10 +57,6 @@
       "regenerate_response": "Znovu vygenerovať odpoveď",
       "replace_selection": "Nahradiť výber"
     },
-    "content_limit_banner": {
-      "dismiss": "Zavrieť upozornenie na limit obsahu",
-      "message": "Bol dosiahnutý limit obsahu a živá synchronizácia je vypnutá. Vytvorte novú stránku alebo použite vnorené stránky, aby ste mohli pokračovať v synchronizácii."
-    },
     "create_modal": {
       "creating": "Vytvára sa",
       "submit": "Vytvoriť stránku",

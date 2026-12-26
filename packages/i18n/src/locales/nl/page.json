@@ -57,10 +57,6 @@
       "regenerate_response": "Antwoord opnieuw genereren",
       "replace_selection": "Selectie vervangen"
     },
-    "content_limit_banner": {
-      "dismiss": "Waarschuwing over inhoudslimiet negeren",
-      "message": "Inhoudslimiet bereikt en live synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
-    },
     "create_modal": {
       "creating": "Aanmaken",
       "submit": "Pagina aanmaken",

@@ -290,14 +290,6 @@
     "none": "Geen sjabloon",
     "select_placeholder": "Selecteer een sjabloon"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Geen weergaven komen overeen met de zoekcriteria. \n Maak in plaats daarvan een nieuwe weergave aan.",
-        "title": "Geen overeenkomende weergaven"
-      }
-    }
-  },
   "reject": "Afwijzen",
   "schedule_analysis": {
     "critical_bar": "Op het kritieke pad: een vertraging verschuift het einde van het project",

@@ -57,10 +57,6 @@
       "regenerate_response": "Generera svaret på nytt",
       "replace_selection": "Ersätt markeringen"
     },
-    "content_limit_banner": {
-      "dismiss": "Stäng varningen om innehållsgränsen",
-      "message": "Innehållsgränsen har nåtts och livesynkroniseringen är avstängd. Skapa en ny sida eller använd underordnade sidor för att fortsätta synkronisera."
-    },
     "create_modal": {
       "creating": "Skapar",
       "submit": "Skapa sida",

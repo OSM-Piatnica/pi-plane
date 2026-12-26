@@ -290,14 +290,6 @@
     "none": "Žiadna šablóna",
     "select_placeholder": "Vybrať šablónu"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Žiadne zobrazenia nezodpovedajú kritériám vyhľadávania. \n Namiesto toho vytvorte nové zobrazenie.",
-        "title": "Žiadne zodpovedajúce zobrazenia"
-      }
-    }
-  },
   "reject": "Zamietnuť",
   "schedule_analysis": {
     "critical_bar": "Na kritickej ceste: oneskorenie posunie koniec projektu",

@@ -57,10 +57,6 @@
       "regenerate_response": "응답 다시 생성",
       "replace_selection": "선택 항목 바꾸기"
     },
-    "content_limit_banner": {
-      "dismiss": "콘텐츠 제한 경고 닫기",
-      "message": "콘텐츠 제한에 도달하여 실시간 동기화가 꺼졌습니다. 동기화를 계속하려면 새 페이지를 만들거나 중첩 페이지를 사용하세요."
-    },
     "create_modal": {
       "creating": "생성 중",
       "submit": "페이지 만들기",

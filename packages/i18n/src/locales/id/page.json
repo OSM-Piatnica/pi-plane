@@ -57,10 +57,6 @@
       "regenerate_response": "Buat ulang respons",
       "replace_selection": "Ganti pilihan"
     },
-    "content_limit_banner": {
-      "dismiss": "Tutup peringatan batas konten",
-      "message": "Batas konten tercapai dan sinkronisasi langsung nonaktif. Buat halaman baru atau gunakan halaman bersarang untuk melanjutkan sinkronisasi."
-    },
     "create_modal": {
       "creating": "Membuat",
       "submit": "Buat halaman",

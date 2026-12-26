@@ -290,14 +290,6 @@
     "none": "Nessun modello",
     "select_placeholder": "Seleziona un modello"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Nessuna visualizzazione corrisponde ai criteri di ricerca. \n Crea una nuova visualizzazione invece.",
-        "title": "Nessuna visualizzazione corrispondente"
-      }
-    }
-  },
   "reject": "Rifiuta",
   "schedule_analysis": {
     "critical_bar": "Sul percorso critico: un ritardo sposta la fine del progetto",

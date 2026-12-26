@@ -57,10 +57,6 @@
       "regenerate_response": "Regenerează răspunsul",
       "replace_selection": "Înlocuiește selecția"
     },
-    "content_limit_banner": {
-      "dismiss": "Închide avertismentul de limită a conținutului",
-      "message": "Limita de conținut a fost atinsă, iar sincronizarea în timp real este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
-    },
     "create_modal": {
       "creating": "Se creează",
       "submit": "Creează pagina",

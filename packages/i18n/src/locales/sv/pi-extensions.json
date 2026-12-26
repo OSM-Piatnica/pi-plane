@@ -290,14 +290,6 @@
     "none": "Ingen mall",
     "select_placeholder": "Välj en mall"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Inga vyer matchar sökkriterierna. \n Skapa en ny vy i stället.",
-        "title": "Inga matchande vyer"
-      }
-    }
-  },
   "reject": "Avvisa",
   "schedule_analysis": {
     "critical_bar": "På den kritiska linjen: en försening flyttar projektets slut",

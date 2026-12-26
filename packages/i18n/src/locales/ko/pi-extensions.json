@@ -290,14 +290,6 @@
     "none": "템플릿 없음",
     "select_placeholder": "템플릿 선택"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "검색 기준과 일치하는 뷰가 없습니다.\n 대신 새 뷰를 생성하세요.",
-        "title": "일치하는 뷰 없음"
-      }
-    }
-  },
   "reject": "거부",
   "schedule_analysis": {
     "critical_bar": "크리티컬 패스에 있습니다: 지연되면 프로젝트 종료일이 밀립니다",

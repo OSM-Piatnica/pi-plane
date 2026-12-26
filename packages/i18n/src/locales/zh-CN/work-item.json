@@ -310,7 +310,6 @@
       "click_or_drag": "点击或将文件拖到此处",
       "invalid_file": "文件类型或大小无效（最大 {size} MB）"
     },
-    "due_before_start": "截止日期不能早于工作项的开始日期。",
     "clear_filters": "清除过滤器",
     "add_to_cycle_success": "工作项已成功添加到周期。",
     "add_to_cycle_failed": "无法将所选工作项添加到周期。请重试。",

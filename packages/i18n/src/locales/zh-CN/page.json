@@ -57,10 +57,6 @@
       "regenerate_response": "重新生成回复",
       "replace_selection": "替换所选内容"
     },
-    "content_limit_banner": {
-      "dismiss": "关闭内容上限警告",
-      "message": "已达到内容上限，实时同步已关闭。请创建新页面或使用嵌套页面以继续同步。"
-    },
     "create_modal": {
       "creating": "正在创建",
       "submit": "创建页面",

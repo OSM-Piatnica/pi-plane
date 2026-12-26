@@ -310,7 +310,6 @@
       "click_or_drag": "Klicken Sie oder ziehen Sie eine Datei hierher",
       "invalid_file": "Ungültiger Dateityp oder ungültige Dateigröße (max. {size} MB)"
     },
-    "due_before_start": "Das Fälligkeitsdatum darf nicht vor dem Startdatum des Arbeitselements liegen.",
     "clear_filters": "Filter entfernen",
     "add_to_cycle_success": "Arbeitselemente wurden erfolgreich zum Zyklus hinzugefügt.",
     "add_to_cycle_failed": "Die ausgewählten Arbeitselemente konnten dem Zyklus nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",

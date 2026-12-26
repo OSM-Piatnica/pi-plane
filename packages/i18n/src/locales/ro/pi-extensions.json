@@ -290,14 +290,6 @@
     "none": "Niciun șablon",
     "select_placeholder": "Selectează un șablon"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Nicio perspectivă nu se potrivește criteriilor de căutare. \n Creează o nouă perspectivă în schimb.",
-        "title": "Nicio perspectivă potrivită"
-      }
-    }
-  },
   "reject": "Respinge",
   "schedule_analysis": {
     "critical_bar": "Pe drumul critic: o întârziere mută sfârșitul proiectului",

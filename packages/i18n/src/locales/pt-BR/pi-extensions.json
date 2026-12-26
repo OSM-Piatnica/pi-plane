@@ -290,14 +290,6 @@
     "none": "Nenhum modelo",
     "select_placeholder": "Selecione um modelo"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Nenhuma visualização corresponde aos critérios de pesquisa. \n Crie uma nova visualização em vez disso.",
-        "title": "Nenhuma visualização correspondente"
-      }
-    }
-  },
   "reject": "Rejeitar",
   "schedule_analysis": {
     "critical_bar": "No caminho crítico: um atraso desloca o fim do projeto",

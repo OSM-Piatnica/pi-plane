@@ -290,14 +290,6 @@
     "none": "テンプレートなし",
     "select_placeholder": "テンプレートを選択"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "検索条件に一致するビューがありません。\n代わりに新しいビューを作成してください。",
-        "title": "一致するビューがありません"
-      }
-    }
-  },
   "reject": "却下",
   "schedule_analysis": {
     "critical_bar": "クリティカルパス上にあります：遅れるとプロジェクトの終了日がずれます",

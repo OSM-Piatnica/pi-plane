@@ -290,14 +290,6 @@
     "none": "Şablon yok",
     "select_placeholder": "Bir şablon seçin"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Arama kriterleriyle eşleşen görünüm yok. \n Bunun yerine yeni bir görünüm oluşturun.",
-        "title": "Eşleşen görünüm yok"
-      }
-    }
-  },
   "reject": "Reddet",
   "schedule_analysis": {
     "critical_bar": "Kritik yol üzerinde: gecikme proje bitişini kaydırır",

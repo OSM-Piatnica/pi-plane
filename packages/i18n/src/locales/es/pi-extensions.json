@@ -290,14 +290,6 @@
     "none": "Sin plantilla",
     "select_placeholder": "Selecciona una plantilla"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Ninguna vista coincide con los criterios de búsqueda. \n Crea una nueva vista en su lugar.",
-        "title": "No hay vistas coincidentes"
-      }
-    }
-  },
   "reject": "Rechazar",
   "schedule_analysis": {
     "critical_bar": "En la ruta crítica: un retraso desplaza el final del proyecto",

@@ -290,14 +290,6 @@
     "none": "無範本",
     "select_placeholder": "選擇範本"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "沒有檢視符合搜尋條件。 \n 改為建立新檢視。",
-        "title": "沒有符合的檢視"
-      }
-    }
-  },
   "reject": "拒絕",
   "schedule_analysis": {
     "critical_bar": "位於關鍵路徑上：延誤會延後專案結束時間",

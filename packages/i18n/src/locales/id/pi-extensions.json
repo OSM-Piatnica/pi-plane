@@ -290,14 +290,6 @@
     "none": "Tidak ada template",
     "select_placeholder": "Pilih template"
   },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Tidak ada tampilan yang cocok dengan kriteria pencarian. \n Buat tampilan baru sebagai gantinya.",
-        "title": "Tidak ada tampilan yang cocok"
-      }
-    }
-  },
   "reject": "Tolak",
   "schedule_analysis": {
     "critical_bar": "Di jalur kritis: keterlambatan menggeser akhir proyek",
