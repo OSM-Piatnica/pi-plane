@@ -147,10 +147,9 @@ export const useRealtimePageEvents = ({
         error: ({ pageIds, data }: { pageIds: string[]; data: EventToPayloadMap["error"] }) => {
           const errorType = data.error_type;
           const errorCode = data.error_code;
-          const errorMessage =
-            errorCode === "content_too_large"
-              ? t("page_content_limit_banner.message")
-              : data.error_message || t("app_text.stores.generic_error");
+          let errorMessage = data.error_message || t("app_text.stores.generic_error");
+          if (errorCode === "content_too_large") errorMessage = t("page_content_limit_banner.message");
+          if (errorCode === "edit_too_large") errorMessage = t("page_edit_too_large_banner.message");
 
           if (page.id && pageIds.includes(page.id)) {
             // Show toast notification

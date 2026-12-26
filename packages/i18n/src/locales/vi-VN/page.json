@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
   },
+  "page_edit_too_large_banner": {
+    "message": "Thay đổi này quá lớn để lưu. Hãy hoàn tác hoặc xóa nội dung lớn, sau đó tải lại trang. Cho đến khi bạn tải lại, không có gì được lưu."
+  },
   "page_ui": {
     "add_page": "Thêm trang",
     "ai": {

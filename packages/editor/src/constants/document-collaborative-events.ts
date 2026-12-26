@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -26,7 +27,8 @@ export type RestoredPayload = CreatePayload<{ deleted_page_ids?: string[] }>;
 export type ErrorPayload = CreatePayload<{
   error_message: string;
   error_type: "fetch" | "store";
-  error_code?: "content_too_large" | "page_locked" | "page_archived";
+  // "edit_too_large" is raised by the editor itself: the server never receives such an edit.
+  error_code?: "content_too_large" | "edit_too_large" | "page_locked" | "page_archived";
   should_disconnect?: boolean;
 }>;
 

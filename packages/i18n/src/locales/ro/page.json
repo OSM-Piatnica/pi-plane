@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Limita de conținut a fost atinsă, iar sincronizarea live este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
   },
+  "page_edit_too_large_banner": {
+    "message": "Această modificare este prea mare pentru a fi salvată. Anulează modificarea sau șterge conținutul mare, apoi reîncarcă pagina. Până nu o reîncarci, nu se salvează nimic."
+  },
   "page_ui": {
     "add_page": "Adaugă pagină",
     "ai": {

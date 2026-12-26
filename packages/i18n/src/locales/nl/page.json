@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Inhoudslimiet bereikt en live synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
   },
+  "page_edit_too_large_banner": {
+    "message": "Deze wijziging is te groot om op te slaan. Maak haar ongedaan of verwijder de grote inhoud en laad daarna de pagina opnieuw. Tot u de pagina opnieuw laadt, wordt er niets opgeslagen."
+  },
   "page_ui": {
     "add_page": "Pagina toevoegen",
     "ai": {

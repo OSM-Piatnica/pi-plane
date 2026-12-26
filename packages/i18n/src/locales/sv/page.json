@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Innehållsgränsen har nåtts och realtidssynkronisering är avstängd. Skapa en ny sida eller använd undersidor för att fortsätta synkronisera."
   },
+  "page_edit_too_large_banner": {
+    "message": "Den här ändringen är för stor för att sparas. Ångra den eller ta bort det stora innehållet och läs sedan in sidan igen. Inget sparas förrän du har läst in sidan igen."
+  },
   "page_ui": {
     "add_page": "Lägg till sida",
     "ai": {
