@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Bol dosiahnutý limit obsahu a živá synchronizácia je vypnutá. Vytvorte novú stránku alebo použite vnorené stránky na pokračovanie synchronizácie."
   },
+  "page_edit_too_large_banner": {
+    "message": "Táto zmena je príliš veľká na uloženie. Vráťte ju späť alebo odstráňte veľký obsah a potom stránku znova načítajte. Kým ju znova nenačítate, nič sa neukladá."
+  },
   "page_ui": {
     "add_page": "Pridať stránku",
     "ai": {

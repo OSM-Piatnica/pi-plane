@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Limite de contenu atteinte et la synchronisation en direct est désactivée. Créez une nouvelle page ou utilisez des pages imbriquées pour continuer la synchronisation."
   },
+  "page_edit_too_large_banner": {
+    "message": "Cette modification est trop volumineuse pour être enregistrée. Annulez-la ou supprimez le contenu volumineux, puis rechargez la page. Tant que vous ne l’avez pas rechargée, rien n’est enregistré."
+  },
   "page_ui": {
     "add_page": "Ajouter une page",
     "ai": {

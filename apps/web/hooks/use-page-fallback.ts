@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -25,6 +26,9 @@ type TArgs = {
 export const usePageFallback = (args: TArgs) => {
   const { editorRef, fetchPageDescription, collaborationState, updatePageDescription, page } = args;
   const hasShownFallbackToast = useRef(false);
+  const isSavingRef = useRef(false);
+  // The last save the API refused as too large: sending that much again cannot succeed.
+  const refusedSaveRef = useRef<{ pageId: string | undefined; size: number } | null>(null);
 
   const [isFetchingFallbackBinary, setIsFetchingFallbackBinary] = useState(false);
 
@@ -32,7 +36,7 @@ export const usePageFallback = (args: TArgs) => {
   const hasConnectionFailed = collaborationState?.stage.kind === "disconnected";
 
   const handleUpdateDescription = useCallback(async () => {
-    if (!hasConnectionFailed) return;
+    if (!hasConnectionFailed || isSavingRef.current) return;
     const editor = editorRef.current;
     if (!editor) return;
 
@@ -43,6 +47,7 @@ export const usePageFallback = (args: TArgs) => {
     }
 
     try {
+      isSavingRef.current = true;
       setIsFetchingFallbackBinary(true);
 
       const latestEncodedDescription = await fetchPageDescription();
@@ -62,26 +67,51 @@ export const usePageFallback = (args: TArgs) => {
       if (!binary || !json) return;
       const encodedBinary = convertBinaryDataToBase64String(binary);
 
-      await updatePageDescription({
-        description_binary: encodedBinary,
-        description_html: html,
-        description_json: json,
-      });
+      const size = encodedBinary.length + html.length + JSON.stringify(json).length;
+      const refused = refusedSaveRef.current;
+      if (refused && refused.pageId === page.id && size >= refused.size) return;
+
+      try {
+        await updatePageDescription({
+          description_binary: encodedBinary,
+          description_html: html,
+          description_json: json,
+        });
+      } catch (error: any) {
+        if (error?.response?.status === 413) refusedSaveRef.current = { pageId: page.id, size };
+        throw error;
+      }
     } catch (error: any) {
       console.error(error);
     } finally {
+      isSavingRef.current = false;
       setIsFetchingFallbackBinary(false);
     }
-  }, [editorRef, fetchPageDescription, hasConnectionFailed, updatePageDescription, page.description_html, page.name]);
+  }, [
+    editorRef,
+    fetchPageDescription,
+    hasConnectionFailed,
+    updatePageDescription,
+    page.id,
+    page.description_html,
+    page.name,
+  ]);
+
+  // Save once when the connection fails; after that only the autosave retries. Depending on the callback itself would
+  // loop: a failed save changes page.description_html and back, which gives a new callback each time.
+  const saveRef = useRef(handleUpdateDescription);
+  useEffect(() => {
+    saveRef.current = handleUpdateDescription;
+  }, [handleUpdateDescription]);
 
   useEffect(() => {
     if (hasConnectionFailed) {
-      handleUpdateDescription();
+      saveRef.current();
     } else {
       // Reset toast flag when connection is restored
       hasShownFallbackToast.current = false;
     }
-  }, [handleUpdateDescription, hasConnectionFailed]);
+  }, [hasConnectionFailed]);
 
   useAutoSave(handleUpdateDescription);
 

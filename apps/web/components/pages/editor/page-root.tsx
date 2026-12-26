@@ -65,8 +65,8 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
   // states
   const [editorReady, setEditorReady] = useState(false);
   const [collaborationState, setCollaborationState] = useState<CollaborationState | null>(null);
-  // The id of the page that was too large to save: this component outlives a switch to another page.
-  const [tooLargePageId, setTooLargePageId] = useState<string | null>(null);
+  // Keeps the id of the page that was too large to save: this component outlives a switch to another page.
+  const [tooLarge, setTooLarge] = useState<{ pageId: string; isSingleEdit: boolean } | null>(null);
   // translation
   const { t } = useTranslation();
   // refs
@@ -119,8 +119,9 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     const { data, pageIds } = params;
 
     // Check if it's content too large error
-    if (data.error_code === "content_too_large" && page.id && pageIds.includes(page.id)) {
-      setTooLargePageId(page.id);
+    const isTooLarge = data.error_code === "content_too_large" || data.error_code === "edit_too_large";
+    if (isTooLarge && page.id && pageIds.includes(page.id)) {
+      setTooLarge({ pageId: page.id, isSingleEdit: data.error_code === "edit_too_large" });
     }
 
     // Call original error handler if exists
@@ -175,8 +176,14 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
           isNavigationPaneOpen={isNavigationPaneOpen}
           page={page}
         />
-        {tooLargePageId !== null && tooLargePageId === page.id && (
-          <Banner placement="page" variant="warning" title={t("page_content_limit_banner.message")} />
+        {tooLarge !== null && tooLarge.pageId === page.id && (
+          <Banner
+            placement="page"
+            variant="warning"
+            title={t(
+              tooLarge.isSingleEdit ? "page_edit_too_large_banner.message" : "page_content_limit_banner.message"
+            )}
+          />
         )}
         <PageEditorBody
           config={config}

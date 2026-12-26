@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Se alcanzó el límite de contenido y la sincronización en vivo está desactivada. Cree una página nueva o utilice páginas anidadas para continuar sincronizando."
   },
+  "page_edit_too_large_banner": {
+    "message": "Este cambio es demasiado grande para guardarlo. Deshágalo o elimine el contenido grande y, después, recargue la página. Hasta que la recargue, no se guarda nada."
+  },
   "page_ui": {
     "add_page": "Añadir página",
     "ai": {

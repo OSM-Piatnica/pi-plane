@@ -48,6 +48,9 @@
   "page_content_limit_banner": {
     "message": "Limite di contenuto raggiunto e la sincronizzazione in tempo reale è disattivata. Crea una nuova pagina o usa pagine annidate per continuare la sincronizzazione."
   },
+  "page_edit_too_large_banner": {
+    "message": "Questa modifica è troppo grande per essere salvata. La annulli o elimini il contenuto di grandi dimensioni, poi ricarichi la pagina. Finché non la ricarica, non viene salvato nulla."
+  },
   "page_ui": {
     "add_page": "Aggiungi pagina",
     "ai": {

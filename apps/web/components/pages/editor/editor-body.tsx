@@ -209,7 +209,7 @@ export const PageEditorBody = observer(function PageEditorBody(props: Props) {
         if (pageId && state.stage.kind === "disconnected" && state.stage.error.type === "message-too-large") {
           updatePageProperties(pageId, "error", {
             error_type: "store",
-            error_code: "content_too_large",
+            error_code: "edit_too_large",
             error_message: state.stage.error.message,
           });
         }

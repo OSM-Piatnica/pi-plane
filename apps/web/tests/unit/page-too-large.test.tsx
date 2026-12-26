@@ -131,10 +131,12 @@ describe("a page too large to save", () => {
       })
     );
 
-    expect(banner()).toBe("page_content_limit_banner.message");
-    expect(setToast).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ title: "page_ui.realtime.save_failed" })
-    );
+    expect(banner()).toBe("page_edit_too_large_banner.message");
+    expect(setToast).toHaveBeenCalledExactlyOnceWith({
+      type: "error",
+      title: "page_ui.realtime.save_failed",
+      message: "page_edit_too_large_banner.message",
+    });
   });
 
   it("does not carry the banner over to another page", async () => {
