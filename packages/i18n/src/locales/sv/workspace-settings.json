@@ -39,8 +39,8 @@
           }
         },
         "project_defaults": {
-          "title": "Standardinställningar för nya projekt",
-          "description": "Funktioner som slås på när ett projekt skapas. Den som skapar projektet kan fortfarande ändra dem."
+          "title": "Standardvärden för nya projekt",
+          "description": "Funktioner som är påslagna när ett projekt skapas. Den som skapar projektet kan fortfarande ändra dem."
         }
       },
       "members": {

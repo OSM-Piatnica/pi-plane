@@ -182,7 +182,7 @@
         "assign_failed": "Projektet skapades, men arbetsuppgiftstyperna kunde inte tilldelas.",
         "assign_hint": "Välj vilka av arbetsytans typer som ska finnas i projektet.",
         "assign_label": "Tilldela arbetsuppgiftstyper",
-        "description": "Dela in arbetet i slag, till exempel Uppgift eller Bugg, med egna fält för varje. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
+        "description": "Dela in arbetet i slag som Uppgift eller Bugg, var och en med egna fält. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
         "label": "Ytterligare arbetsuppgiftstyper",
         "no_types_hint": "Det finns inga aktiva arbetsuppgiftstyper i arbetsytan. Skapa dem först i arbetsytans inställningar."
       }
@@ -559,7 +559,7 @@
               "label": "Vyer"
             },
             "work_item_types": {
-              "description": "Dela in arbetet i slag, till exempel Uppgift eller Bugg, med egna fält för varje. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
+              "description": "Dela in arbetet i slag som Uppgift eller Bugg, var och en med egna fält. Krävs för epics och godkännanden. När det är avstängt är alla arbetsuppgifter likadana.",
               "label": "Ytterligare arbetsuppgiftstyper"
             }
           },
