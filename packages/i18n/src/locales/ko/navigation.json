@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "결과 없음"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "스티키",
     "your_work": "나의 작업",

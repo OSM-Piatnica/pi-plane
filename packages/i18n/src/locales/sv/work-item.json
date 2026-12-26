@@ -11,9 +11,7 @@
       "press_enter": "Tryck på 'Enter' för att lägga till en till arbetsuppgift",
       "label": "Lägg till arbetsuppgift",
       "cycle": {
-        "failed": "Det gick inte att lägga till arbetsuppgiften i cykeln. Försök igen.",
-        "success": "{count, plural, one {Arbetsuppgiften} other {Arbetsuppgifterna}} har lagts till i cykeln.",
-        "loading": "Lägger till {count, plural, one {arbetsuppgiften} other {arbetsuppgifterna}} i cykeln"
+        "failed": "Det gick inte att lägga till arbetsuppgiften i cykeln. Försök igen."
       },
       "assignee": "Lägg till tilldelade",
       "start_date": "Lägg till startdatum",
@@ -21,7 +19,6 @@
       "finish_date": "Lägg till slutdatum",
       "parent": "Lägg till överordnad arbetsuppgift",
       "sub_issue": "Lägg till underuppgift",
-      "dependency": "Lägg till beroende",
       "relation": "Lägg till relation",
       "link": "Lägg till länk",
       "existing": "Lägg till befintlig arbetsuppgift"
@@ -60,7 +57,6 @@
         "issue_type": "Arbetsuppgiftstyp",
         "sub_issue_count": "Antal underuppgifter",
         "attachment_count": "Antal bilagor",
-        "created_on": "Skapad",
         "sub_issue": "Underuppgift",
         "work_item_count": "Antal arbetsuppgifter"
       },
@@ -89,10 +85,6 @@
         "gantt": "Tidslinjelayout"
       }
     },
-    "states": {
-      "active": "Aktiv",
-      "backlog": "Backlog"
-    },
     "comments": {
       "placeholder": "Lägg till kommentar",
       "switch": {
@@ -117,43 +109,6 @@
       "copy_link": {
         "success": "Kommentarslänken har kopierats till urklipp",
         "error": "Det gick inte att kopiera kommentarslänken. Försök igen senare."
-      },
-      "replies": {
-        "create": {
-          "submit_button": "Lägg till svar",
-          "placeholder": "Lägg till svar"
-        },
-        "toast": {
-          "fetch": {
-            "error": {
-              "message": "Det gick inte att hämta svaren"
-            }
-          },
-          "create": {
-            "success": {
-              "message": "Svaret har skapats"
-            },
-            "error": {
-              "message": "Det gick inte att skapa svaret"
-            }
-          },
-          "update": {
-            "success": {
-              "message": "Svaret har uppdaterats"
-            },
-            "error": {
-              "message": "Det gick inte att uppdatera svaret"
-            }
-          },
-          "delete": {
-            "success": {
-              "message": "Svaret har tagits bort"
-            },
-            "error": {
-              "message": "Det gick inte att ta bort svaret"
-            }
-          }
-        }
       },
       "access": {
         "internal": "Intern",
@@ -235,53 +190,6 @@
       "deselect_all": "Avmarkera alla"
     },
     "open_in_full_screen": "Öppna arbetsuppgift i helskärm",
-    "duplicate": {
-      "modal": {
-        "title": "Kopiera till ett annat projekt",
-        "description1": "Detta skapar en kopia av arbetsuppgiften.",
-        "description2": "All egenskapsdata tas bort vid dupliceringen.",
-        "placeholder": "Välj ett projekt"
-      }
-    },
-    "toast": {
-      "duplicate": {
-        "success": {
-          "message": "Arbetsuppgiften har duplicerats"
-        },
-        "error": {
-          "message": "Det gick inte att duplicera arbetsuppgiften"
-        }
-      }
-    },
-    "pages": {
-      "link_pages": "Länka sidor",
-      "show_wiki_pages": "Visa Wiki-sidor",
-      "link_pages_to": "Länka sidor till",
-      "linked_pages": "Länkade sidor",
-      "no_description": "Det här är en tom sida. Skriv gärna något i den så visas det här på samma sätt som den här platshållaren",
-      "toasts": {
-        "link": {
-          "success": {
-            "title": "Sidorna uppdaterade",
-            "message": "Sidorna har uppdaterats"
-          },
-          "error": {
-            "title": "Uppdateringen av sidorna misslyckades",
-            "message": "Uppdateringen av sidorna misslyckades"
-          }
-        },
-        "remove": {
-          "success": {
-            "title": "Sidan borttagen",
-            "message": "Sidan har tagits bort"
-          },
-          "error": {
-            "title": "Det gick inte att ta bort sidan",
-            "message": "Det gick inte att ta bort sidan"
-          }
-        }
-      }
-    },
     "vote": {
       "click_to_upvote": "Klicka för att rösta upp",
       "click_to_downvote": "Klicka för att rösta ner",
@@ -347,15 +255,10 @@
       "success": "Underuppgiften har uppdaterats",
       "error": "Fel vid uppdatering av underuppgift"
     },
-    "remove": {
-      "success": "Underuppgiften har tagits bort",
-      "error": "Det gick inte att ta bort underuppgiften"
-    },
     "empty_state": {
       "sub_list_filters": {
         "title": "Du har inga underuppgifter som matchar dina tillämpade filter.",
-        "description": "Rensa alla tillämpade filter för att visa alla underuppgifter.",
-        "action": "Rensa filter"
+        "description": "Rensa alla tillämpade filter för att visa alla underuppgifter."
       },
       "list_filters": {
         "title": "Du har inga arbetsuppgifter som matchar dina tillämpade filter.",
@@ -376,115 +279,10 @@
       }
     }
   },
-  "issue_comment": {
-    "empty_state": {
-      "general": {
-        "title": "Inga kommentarer än",
-        "description": "Kommentarer kan användas för diskussion och uppföljning av arbetsuppgifterna"
-      }
-    }
-  },
   "bulk_operations": {
-    "error_details": {
-      "invalid_archive_state_group": {
-        "title": "Det gick inte att arkivera arbetsuppgifterna",
-        "message": "Endast arbetsuppgifter i statusgrupperna Slutförd eller Avbruten kan arkiveras."
-      },
-      "invalid_issue_start_date": {
-        "title": "Det gick inte att uppdatera arbetsuppgifterna",
-        "message": "Det valda startdatumet är efter förfallodatumet för vissa arbetsuppgifter. Se till att startdatumet är före förfallodatumet."
-      },
-      "invalid_issue_target_date": {
-        "title": "Det gick inte att uppdatera arbetsuppgifterna",
-        "message": "Det valda förfallodatumet är före startdatumet för vissa arbetsuppgifter. Se till att förfallodatumet är efter startdatumet."
-      },
-      "invalid_state_transition": {
-        "title": "Det gick inte att uppdatera arbetsuppgifterna",
-        "message": "Statusändringen är inte tillåten för vissa arbetsuppgifter. Se till att statusändringen är tillåten."
-      }
-    },
     "upgrade_banner": {
       "message": "Ändra status, prioritet med mera för flera arbetsuppgifter samtidigt. Spara i snitt tre minuter per åtgärd.",
       "cta": "Uppgradera till One"
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Återkommande arbetsuppgifter",
-      "description": "Ställ in ditt återkommande arbete en gång så tar vi hand om upprepningarna. Allt visas här när det är dags.",
-      "new_recurring_work_item": "Ny återkommande arbetsuppgift",
-      "update_recurring_work_item": "Uppdatera återkommande arbetsuppgift",
-      "form": {
-        "interval": {
-          "title": "Schema",
-          "start_date": {
-            "validation": {
-              "required": "Startdatum krävs"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Intervalltyp krävs"
-            }
-          }
-        },
-        "button": {
-          "create": "Skapa återkommande arbetsuppgift",
-          "update": "Uppdatera återkommande arbetsuppgift"
-        }
-      },
-      "create_button": {
-        "label": "Skapa återkommande arbetsuppgift",
-        "no_permission": "Kontakta din projektadministratör för att skapa återkommande arbetsuppgifter"
-      }
-    },
-    "empty_state": {
-      "upgrade": {
-        "title": "Ditt arbete på autopilot",
-        "description": "Ställ in det en gång. Vi tar fram det igen när det är dags. Uppgradera till Business så går återkommande arbete av sig självt."
-      },
-      "no_templates": {
-        "button": "Skapa din första återkommande arbetsuppgift"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Återkommande arbetsuppgift skapad",
-          "message": "{name}, den återkommande arbetsuppgiften, är nu tillgänglig för din arbetsyta."
-        },
-        "error": {
-          "title": "Vi kunde inte skapa den återkommande arbetsuppgiften den här gången.",
-          "message": "Prova att spara uppgifterna igen eller kopiera över dem till en ny återkommande arbetsuppgift, helst i en annan flik."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Återkommande arbetsuppgift ändrad",
-          "message": "{name}, den återkommande arbetsuppgiften, har ändrats."
-        },
-        "error": {
-          "title": "Vi kunde inte spara ändringarna i den återkommande arbetsuppgiften.",
-          "message": "Prova att spara uppgifterna igen eller återkom till den återkommande arbetsuppgiften senare. Om problemet kvarstår, kontakta oss."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Återkommande arbetsuppgift borttagen",
-          "message": "{name}, den återkommande arbetsuppgiften, har nu tagits bort från din arbetsyta."
-        },
-        "error": {
-          "title": "Vi kunde inte ta bort den återkommande arbetsuppgiften.",
-          "message": "Prova att ta bort den igen eller återkom senare. Om du fortfarande inte kan ta bort den, kontakta oss."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Ta bort återkommande arbetsuppgift",
-      "description": {
-        "prefix": "Vill du verkligen ta bort den återkommande arbetsuppgiften-",
-        "suffix": "? All data som hör till den återkommande arbetsuppgiften tas bort permanent. Åtgärden kan inte ångras."
-      }
     }
   },
   "epic": {

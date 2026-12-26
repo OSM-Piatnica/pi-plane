@@ -22,8 +22,7 @@
         },
         "version_history": {
           "label": "Versiegeschiedenis",
-          "current_version": "Huidige versie",
-          "highlight_changes": "Wijzigingen markeren"
+          "current_version": "Huidige versie"
         }
       },
       "assets": {
@@ -33,43 +32,6 @@
           "title": "Afbeeldingen ontbreken",
           "description": "Voeg afbeeldingen toe om ze hier te zien."
         }
-      },
-      "comments": {
-        "label": "Opmerkingen",
-        "empty_state": {
-          "title": "Geen opmerkingen",
-          "description": "Voeg opmerkingen toe om ze hier te zien."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "De naam van de notitie mag niet langer zijn dan 100 tekens.",
-        "already_exists": "Er bestaat al een notitie zonder beschrijving"
-      },
-      "created": {
-        "title": "Notitie aangemaakt",
-        "message": "De notitie is aangemaakt"
-      },
-      "not_created": {
-        "title": "Notitie niet aangemaakt",
-        "message": "De notitie kon niet worden aangemaakt"
-      },
-      "updated": {
-        "title": "Notitie bijgewerkt",
-        "message": "De notitie is bijgewerkt"
-      },
-      "not_updated": {
-        "title": "Notitie niet bijgewerkt",
-        "message": "De notitie kon niet worden bijgewerkt"
-      },
-      "removed": {
-        "title": "Notitie verwijderd",
-        "message": "De notitie is verwijderd"
-      },
-      "not_removed": {
-        "title": "Notitie niet verwijderd",
-        "message": "De notitie kon niet worden verwijderd"
       }
     },
     "open_button": "Navigatiepaneel openen",
@@ -79,37 +41,8 @@
   "page_actions": {
     "move_page": {
       "submit_button": {
-        "default": "Verplaatsen",
-        "loading": "Verplaatsen"
-      },
-      "cannot_move_to_teamspace": "Privé- en gedeelde pagina's kunnen niet naar een teamruimte worden verplaatst.",
-      "placeholders": {
-        "workspace_to_all": "Zoek naar projecten en teamruimtes",
-        "workspace_to_project": "Zoek naar projecten",
-        "project_to_all": "Zoek naar projecten en teamruimtes",
-        "project_to_project": "Zoek naar projecten",
-        "project_to_all_with_wiki": "Zoek naar wiki-collecties, projecten en teamruimtes",
-        "project_to_project_with_wiki": "Zoek naar wiki-collecties en projecten"
-      },
-      "toasts": {
-        "success": {
-          "title": "Gelukt!",
-          "message": "Pagina is verplaatst."
-        },
-        "error": {
-          "title": "Fout!",
-          "message": "Pagina kon niet worden verplaatst. Probeer het later opnieuw."
-        },
-        "collection_error": {
-          "title": "Verplaatst naar wiki",
-          "message": "De pagina is naar de wiki verplaatst, maar kon niet aan de geselecteerde collectie worden toegevoegd. Hij blijft in Algemeen staan."
-        }
+        "default": "Verplaatsen"
       }
-    },
-    "remove_from_collection": {
-      "label": "Uit collectie verwijderen",
-      "success_message": "Pagina is uit de collectie verwijderd.",
-      "error_message": "Pagina kon niet uit de collectie worden verwijderd. Probeer het opnieuw."
     }
   },
   "page_content_limit_banner": {

@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "未找到结果"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "便签",
     "your_work": "我的工作",

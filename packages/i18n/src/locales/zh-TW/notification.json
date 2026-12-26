@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "選擇以檢視詳細資訊。"
-      },
-      "all": {
-        "title": "沒有指派的工作事項",
-        "description": "您可以在這裡看到指派給您的工作事項的更新"
-      },
-      "mentions": {
-        "title": "沒有指派的工作事項",
-        "description": "您可以在這裡看到指派給您的工作事項的更新"
       }
     },
     "tabs": {

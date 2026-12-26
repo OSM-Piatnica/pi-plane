@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Dit komt met geen van je notities overeen.",
-        "description": "Probeer een andere term of laat het ons weten\nals je zeker weet dat je zoekopdracht klopt. ",
-        "primary_button": {
-          "text": "Notitie toevoegen"
-        }
+        "description": "Probeer een andere term of laat het ons weten\nals je zeker weet dat je zoekopdracht klopt. "
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Notitie niet aangemaakt",
         "message": "De notitie kon niet worden aangemaakt"
-      },
-      "updated": {
-        "title": "Notitie bijgewerkt",
-        "message": "De notitie is bijgewerkt"
       },
       "not_updated": {
         "title": "Notitie niet bijgewerkt",

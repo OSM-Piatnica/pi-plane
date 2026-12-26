@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "Pilih untuk melihat detail."
-      },
-      "all": {
-        "title": "Tidak ada item kerja yang ditugaskan",
-        "description": "Pembaruan untuk item kerja yang ditugaskan kepada Anda dapat dilihat di sini"
-      },
-      "mentions": {
-        "title": "Tidak ada item kerja yang ditugaskan",
-        "description": "Pembaruan untuk item kerja yang ditugaskan kepada Anda dapat dilihat di sini"
       }
     },
     "tabs": {

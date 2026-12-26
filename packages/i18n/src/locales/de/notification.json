@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "Wählen Sie ein Element, um Details anzuzeigen."
-      },
-      "all": {
-        "title": "Keine zugewiesenen Arbeitselemente",
-        "description": "Hier sehen Sie Aktualisierungen zu Arbeitselementen, die Ihnen zugewiesen sind."
-      },
-      "mentions": {
-        "title": "Keine Erwähnungen",
-        "description": "Hier sehen Sie Erwähnungen über Sie."
       }
     },
     "tabs": {

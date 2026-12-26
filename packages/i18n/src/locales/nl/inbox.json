@@ -24,12 +24,10 @@
     },
     "modals": {
       "decline": {
-        "title": "Werkitem afwijzen",
-        "content": "Weet je zeker dat je werkitem {value} wilt afwijzen?"
+        "title": "Werkitem afwijzen"
       },
       "delete": {
         "title": "Werkitem verwijderen",
-        "content": "Weet je zeker dat je werkitem {value} wilt verwijderen?",
         "success": "Werkitem verwijderd",
         "removed_from_intake": "Werkitem uit Intake verwijderd"
       }
@@ -50,15 +48,11 @@
       "mark_as_duplicate": "Markeren als duplicaat",
       "move": "{value} verplaatsen naar werkitems van het project"
     },
-    "source": {
-      "in-app": "in-app"
-    },
     "order_by": {
       "created_at": "Aangemaakt op",
       "updated_at": "Bijgewerkt op",
       "id": "ID"
     },
-    "label": "Intake",
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Intake-werkitem aanmaken"
@@ -66,23 +60,6 @@
     "tabs": {
       "open": "Open",
       "closed": "Gesloten"
-    },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Geen open werkitems",
-        "description": "Hier vind je open werkitems. Maak een nieuw werkitem aan."
-      },
-      "sidebar_closed_tab": {
-        "title": "Geen gesloten werkitems",
-        "description": "Alle werkitems, geaccepteerd of afgewezen, vind je hier."
-      },
-      "sidebar_filter": {
-        "title": "Geen overeenkomende werkitems",
-        "description": "Geen werkitem komt overeen met het toegepaste filter in intake. Maak een nieuw werkitem aan."
-      },
-      "detail": {
-        "title": "Selecteer een werkitem om de details te bekijken."
-      }
     }
   },
   "inbox_ui": {

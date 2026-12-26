@@ -72,8 +72,7 @@
       "create_cycle": "새 주기",
       "create_module": "새 모듈",
       "create_project": "새 프로젝트",
-      "create_workspace": "새 작업 공간",
-      "create_project_automation": "새 자동화"
+      "create_workspace": "새 작업 공간"
     },
     "navigation_actions": {
       "open_workspace": "작업 공간 열기",
@@ -103,9 +102,7 @@
       "nav_project_intake": "접수로 이동",
       "nav_project_archives": "프로젝트 아카이브로 이동",
       "open_project_setting": "프로젝트 설정 열기",
-      "nav_project_settings": "프로젝트 설정으로 이동",
-      "nav_workspace_active_cycle": "모든 활성 주기로 이동",
-      "nav_project_overview": "프로젝트 개요로 이동"
+      "nav_project_settings": "프로젝트 설정으로 이동"
     },
     "account_actions": {
       "sign_out": "로그아웃",
@@ -142,8 +139,7 @@
       "open_keyboard_shortcuts": "키보드 단축키 열기",
       "open_plane_documentation": "Pi-Plane 문서 열기",
       "join_forum": "포럼 참여",
-      "report_bug": "버그 신고",
-      "chat_with_us": "문의하기"
+      "report_bug": "버그 신고"
     },
     "page_placeholders": {
       "default": "명령어 또는 검색어를 입력하세요",
@@ -171,7 +167,6 @@
     "search_menu": {
       "no_results": "결과를 찾을 수 없습니다",
       "clear_search": "검색 지우기",
-      "go_to_advanced_search": "고급 검색으로 이동",
       "results_in_workspace": "작업 공간에서 <term/>에 대한 검색 결과:",
       "results_in_project": "프로젝트에서 <term/>에 대한 검색 결과:"
     },
@@ -184,7 +179,6 @@
       "sequence_separator": "다음"
     },
     "group_titles": {
-      "actions": "액션",
       "contextual": "컨텍스트",
       "navigation": "탐색",
       "create": "생성",

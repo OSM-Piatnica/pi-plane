@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Nu se potrivește cu nicio notiță existentă.",
-        "description": "Încearcă un alt termen sau anunță-ne\n dacă ești sigur că ai căutat corect.",
-        "primary_button": {
-          "text": "Adaugă notiță"
-        }
+        "description": "Încearcă un alt termen sau anunță-ne\n dacă ești sigur că ai căutat corect."
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Notiță necreată",
         "message": "Notița nu a putut fi creată"
-      },
-      "updated": {
-        "title": "Notiță actualizată",
-        "message": "Notița a fost actualizată cu succes"
       },
       "not_updated": {
         "title": "Notiță neactualizată",

@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Niciun rezultat găsit"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Notițe",
     "your_work": "Munca ta",

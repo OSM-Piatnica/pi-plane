@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "這與您的便利貼都不符。",
-        "description": "嘗試使用不同的詞彙或讓我們知道\n如果您確定您的搜尋是正確的。",
-        "primary_button": {
-          "text": "新增便利貼"
-        }
+        "description": "嘗試使用不同的詞彙或讓我們知道\n如果您確定您的搜尋是正確的。"
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "便利貼未建立",
         "message": "無法建立便利貼"
-      },
-      "updated": {
-        "title": "便利貼已更新",
-        "message": "便利貼已成功更新"
       },
       "not_updated": {
         "title": "便利貼未更新",

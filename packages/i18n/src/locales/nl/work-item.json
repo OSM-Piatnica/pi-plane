@@ -11,9 +11,7 @@
       "press_enter": "Druk op 'Enter' om nog een werkitem toe te voegen",
       "label": "Werkitem toevoegen",
       "cycle": {
-        "failed": "Werkitem kon niet aan de cyclus worden toegevoegd. Probeer het opnieuw.",
-        "success": "{count, plural, one {Werkitem} other {Werkitems}} succesvol aan de cyclus toegevoegd.",
-        "loading": "{count, plural, one {Werkitem} other {Werkitems}} toevoegen aan de cyclus"
+        "failed": "Werkitem kon niet aan de cyclus worden toegevoegd. Probeer het opnieuw."
       },
       "assignee": "Toegewezenen toevoegen",
       "start_date": "Startdatum toevoegen",
@@ -21,7 +19,6 @@
       "finish_date": "Afrondingsdatum toevoegen",
       "parent": "Bovenliggend werkitem toevoegen",
       "sub_issue": "Subwerkitem toevoegen",
-      "dependency": "Afhankelijkheid toevoegen",
       "relation": "Relatie toevoegen",
       "link": "Link toevoegen",
       "existing": "Bestaand werkitem toevoegen"
@@ -60,7 +57,6 @@
         "issue_type": "Werkitemtype",
         "sub_issue_count": "Aantal subwerkitems",
         "attachment_count": "Aantal bijlagen",
-        "created_on": "Aangemaakt op",
         "sub_issue": "Subwerkitem",
         "work_item_count": "Aantal werkitems"
       },
@@ -89,10 +85,6 @@
         "gantt": "Tijdlijnindeling"
       }
     },
-    "states": {
-      "active": "Actief",
-      "backlog": "Backlog"
-    },
     "comments": {
       "placeholder": "Opmerking toevoegen",
       "switch": {
@@ -117,43 +109,6 @@
       "copy_link": {
         "success": "Opmerkingslink gekopieerd naar klembord",
         "error": "Fout bij het kopiëren van de opmerkingslink. Probeer het later opnieuw."
-      },
-      "replies": {
-        "create": {
-          "submit_button": "Reactie toevoegen",
-          "placeholder": "Reactie toevoegen"
-        },
-        "toast": {
-          "fetch": {
-            "error": {
-              "message": "Reacties ophalen mislukt"
-            }
-          },
-          "create": {
-            "success": {
-              "message": "Reactie succesvol aangemaakt"
-            },
-            "error": {
-              "message": "Reactie aanmaken mislukt"
-            }
-          },
-          "update": {
-            "success": {
-              "message": "Reactie succesvol bijgewerkt"
-            },
-            "error": {
-              "message": "Reactie bijwerken mislukt"
-            }
-          },
-          "delete": {
-            "success": {
-              "message": "Reactie succesvol verwijderd"
-            },
-            "error": {
-              "message": "Reactie verwijderen mislukt"
-            }
-          }
-        }
       },
       "access": {
         "internal": "Intern",
@@ -235,53 +190,6 @@
       "deselect_all": "Alles deselecteren"
     },
     "open_in_full_screen": "Werkitem op volledig scherm openen",
-    "duplicate": {
-      "modal": {
-        "title": "Maak een kopie in een ander project",
-        "description1": "Dit maakt een kopie van het werkitem.",
-        "description2": "Alle eigenschapsgegevens worden verwijderd tijdens het dupliceren.",
-        "placeholder": "Selecteer een project"
-      }
-    },
-    "toast": {
-      "duplicate": {
-        "success": {
-          "message": "Werkitem succesvol gedupliceerd"
-        },
-        "error": {
-          "message": "Werkitem dupliceren mislukt"
-        }
-      }
-    },
-    "pages": {
-      "link_pages": "Pagina's koppelen",
-      "show_wiki_pages": "Wiki-pagina's tonen",
-      "link_pages_to": "Pagina's koppelen aan",
-      "linked_pages": "Gekoppelde pagina's",
-      "no_description": "Dit is een lege pagina. Schrijf er iets in en zie het hier verschijnen in plaats van deze placeholder",
-      "toasts": {
-        "link": {
-          "success": {
-            "title": "Pagina's bijgewerkt",
-            "message": "Pagina's succesvol bijgewerkt"
-          },
-          "error": {
-            "title": "Bijwerken van pagina's mislukt",
-            "message": "Bijwerken van pagina's mislukt"
-          }
-        },
-        "remove": {
-          "success": {
-            "title": "Pagina verwijderd",
-            "message": "Pagina succesvol verwijderd"
-          },
-          "error": {
-            "title": "Verwijderen van pagina mislukt",
-            "message": "Verwijderen van pagina mislukt"
-          }
-        }
-      }
-    },
     "vote": {
       "click_to_upvote": "Klik om omhoog te stemmen",
       "click_to_downvote": "Klik om omlaag te stemmen",
@@ -347,15 +255,10 @@
       "success": "Subwerkitem succesvol bijgewerkt",
       "error": "Fout bij het bijwerken van het subwerkitem"
     },
-    "remove": {
-      "success": "Subwerkitem succesvol verwijderd",
-      "error": "Fout bij het verwijderen van het subwerkitem"
-    },
     "empty_state": {
       "sub_list_filters": {
         "title": "Je hebt geen subwerkitems die overeenkomen met de toegepaste filters.",
-        "description": "Wis alle toegepaste filters om alle subwerkitems te zien.",
-        "action": "Filters wissen"
+        "description": "Wis alle toegepaste filters om alle subwerkitems te zien."
       },
       "list_filters": {
         "title": "Je hebt geen werkitems die overeenkomen met de toegepaste filters.",
@@ -376,115 +279,10 @@
       }
     }
   },
-  "issue_comment": {
-    "empty_state": {
-      "general": {
-        "title": "Nog geen opmerkingen",
-        "description": "Opmerkingen kunnen worden gebruikt als ruimte voor discussie en opvolging van de werkitems"
-      }
-    }
-  },
   "bulk_operations": {
-    "error_details": {
-      "invalid_archive_state_group": {
-        "title": "Werkitems kunnen niet worden gearchiveerd",
-        "message": "Alleen werkitems die tot de statusgroepen Voltooid of Geannuleerd behoren, kunnen worden gearchiveerd."
-      },
-      "invalid_issue_start_date": {
-        "title": "Werkitems kunnen niet worden bijgewerkt",
-        "message": "De geselecteerde startdatum ligt na de einddatum van sommige werkitems. Zorg dat de startdatum vóór de einddatum ligt."
-      },
-      "invalid_issue_target_date": {
-        "title": "Werkitems kunnen niet worden bijgewerkt",
-        "message": "De geselecteerde einddatum ligt vóór de startdatum van sommige werkitems. Zorg dat de einddatum na de startdatum ligt."
-      },
-      "invalid_state_transition": {
-        "title": "Werkitems kunnen niet worden bijgewerkt",
-        "message": "Statuswijziging is niet toegestaan voor sommige werkitems. Zorg dat de statuswijziging is toegestaan."
-      }
-    },
     "upgrade_banner": {
       "message": "Wijzig de status, prioriteit en meer voor meerdere werkitems tegelijk. Bespaar gemiddeld drie minuten per bewerking.",
       "cta": "Upgraden naar One"
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Terugkerende werkitems",
-      "description": "Stel je herhaalbare werk één keer in en wij zorgen voor de herhalingen. Je ziet alles hier wanneer het zover is.",
-      "new_recurring_work_item": "Nieuw terugkerend werkitem",
-      "update_recurring_work_item": "Terugkerend werkitem bijwerken",
-      "form": {
-        "interval": {
-          "title": "Schema",
-          "start_date": {
-            "validation": {
-              "required": "Startdatum is verplicht"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Intervaltype is verplicht"
-            }
-          }
-        },
-        "button": {
-          "create": "Terugkerend werkitem aanmaken",
-          "update": "Terugkerend werkitem bijwerken"
-        }
-      },
-      "create_button": {
-        "label": "Terugkerend werkitem aanmaken",
-        "no_permission": "Neem contact op met je projectbeheerder om terugkerende werkitems aan te maken"
-      }
-    },
-    "empty_state": {
-      "upgrade": {
-        "title": "Jouw werk op de automatische piloot",
-        "description": "Stel het één keer in. Wij brengen het terug wanneer het aan de beurt is. Upgrade naar Business om terugkerend werk moeiteloos te maken."
-      },
-      "no_templates": {
-        "button": "Maak je eerste terugkerende werkitem aan"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Terugkerend werkitem aangemaakt",
-          "message": "Het terugkerende werkitem {name} is nu beschikbaar voor je werkruimte."
-        },
-        "error": {
-          "title": "We konden dat terugkerende werkitem deze keer niet aanmaken.",
-          "message": "Probeer je gegevens opnieuw op te slaan of kopieer ze naar een nieuw terugkerend werkitem, bij voorkeur in een ander tabblad."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Terugkerend werkitem gewijzigd",
-          "message": "Het terugkerende werkitem {name} is gewijzigd."
-        },
-        "error": {
-          "title": "We konden de wijzigingen aan dit terugkerende werkitem niet opslaan.",
-          "message": "Probeer je gegevens opnieuw op te slaan of kom later op dit terugkerende werkitem terug. Blijft het problemen geven, neem dan contact met ons op."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Terugkerend werkitem verwijderd",
-          "message": "Het terugkerende werkitem {name} is nu uit je werkruimte verwijderd."
-        },
-        "error": {
-          "title": "We konden dat terugkerende werkitem deze keer niet verwijderen.",
-          "message": "Probeer het opnieuw te verwijderen of kom er later op terug. Lukt het dan nog niet, neem dan contact met ons op."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Terugkerend werkitem verwijderen",
-      "description": {
-        "prefix": "Weet je zeker dat je het terugkerende werkitem ",
-        "suffix": " wilt verwijderen? Alle gegevens van het terugkerende werkitem worden definitief verwijderd. Deze actie kan niet ongedaan worden gemaakt."
-      }
     }
   },
   "epic": {

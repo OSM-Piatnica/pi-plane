@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Eso no coincide con ninguno de tus stickies.",
-        "description": "Prueba un término diferente o háznoslo saber\nsi estás seguro de que tu búsqueda es correcta.",
-        "primary_button": {
-          "text": "Agregar sticky"
-        }
+        "description": "Prueba un término diferente o háznoslo saber\nsi estás seguro de que tu búsqueda es correcta."
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Sticky no creado",
         "message": "No se pudo crear el sticky"
-      },
-      "updated": {
-        "title": "Sticky actualizado",
-        "message": "El sticky se ha actualizado exitosamente"
       },
       "not_updated": {
         "title": "Sticky no actualizado",

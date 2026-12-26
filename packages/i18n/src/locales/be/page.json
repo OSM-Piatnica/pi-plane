@@ -22,8 +22,7 @@
         },
         "version_history": {
           "label": "Гісторыя версій",
-          "current_version": "Бягучая версія",
-          "highlight_changes": "Вылучыць змены"
+          "current_version": "Бягучая версія"
         }
       },
       "assets": {
@@ -33,43 +32,6 @@
           "title": "Няма відарысаў",
           "description": "Дадайце відарысы, каб убачыць іх тут."
         }
-      },
-      "comments": {
-        "label": "Каментарыі",
-        "empty_state": {
-          "title": "Каментарыяў няма",
-          "description": "Дадайце каментарыі, каб убачыць іх тут."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Назва Sticky не можа быць даўжэйшай за 100 сімвалаў.",
-        "already_exists": "Sticky без апісання ўжо існуе"
-      },
-      "created": {
-        "title": "Sticky створаны",
-        "message": "Sticky паспяхова створаны"
-      },
-      "not_created": {
-        "title": "Sticky не створаны",
-        "message": "Не ўдалося стварыць Sticky"
-      },
-      "updated": {
-        "title": "Sticky абноўлены",
-        "message": "Sticky паспяхова абноўлены"
-      },
-      "not_updated": {
-        "title": "Sticky не абноўлены",
-        "message": "Не ўдалося абнавіць Sticky"
-      },
-      "removed": {
-        "title": "Sticky прыбраны",
-        "message": "Sticky паспяхова прыбраны"
-      },
-      "not_removed": {
-        "title": "Sticky не прыбраны",
-        "message": "Не ўдалося прыбраць Sticky"
       }
     },
     "open_button": "Адкрыць панэль навігацыі",
@@ -79,37 +41,8 @@
   "page_actions": {
     "move_page": {
       "submit_button": {
-        "default": "Перамясціць",
-        "loading": "Перамяшчэнне"
-      },
-      "cannot_move_to_teamspace": "Прыватныя і агульныя старонкі нельга перамясціць у камандную прастору.",
-      "placeholders": {
-        "workspace_to_all": "Пошук праектаў і камандных прастор",
-        "workspace_to_project": "Пошук праектаў",
-        "project_to_all": "Пошук праектаў і камандных прастор",
-        "project_to_project": "Пошук праектаў",
-        "project_to_all_with_wiki": "Пошук вікі-калекцый, праектаў і камандных прастор",
-        "project_to_project_with_wiki": "Пошук вікі-калекцый і праектаў"
-      },
-      "toasts": {
-        "success": {
-          "title": "Паспяхова!",
-          "message": "Старонка паспяхова перамешчана."
-        },
-        "error": {
-          "title": "Памылка!",
-          "message": "Не ўдалося перамясціць старонку. Паспрабуйце пазней."
-        },
-        "collection_error": {
-          "title": "Перамешчана ў вікі",
-          "message": "Старонка перамешчана ў вікі, але яе не ўдалося дадаць у выбраную калекцыю. Яна застаецца ў раздзеле «Агульныя»."
-        }
+        "default": "Перамясціць"
       }
-    },
-    "remove_from_collection": {
-      "label": "Прыбраць з калекцыі",
-      "success_message": "Старонка прыбрана з калекцыі.",
-      "error_message": "Не ўдалося прыбраць старонку з калекцыі. Паспрабуйце яшчэ раз."
     }
   },
   "page_content_limit_banner": {

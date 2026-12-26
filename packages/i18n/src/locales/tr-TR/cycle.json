@@ -22,22 +22,6 @@
     "label": "{count, plural, one {Döngü} other {Döngüler}}",
     "no_cycle": "Döngü yok"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Döngünün ilerlemesini görüntülemek için iş öğeleri ekleyin"
-      },
-      "priority": {
-        "title": "Döngüde ele alınan yüksek öncelikli iş öğelerini bir bakışta gözlemleyin."
-      },
-      "assignee": {
-        "title": "Atayanlara göre iş dağılımını görmek için iş öğelerine atayan ekleyin."
-      },
-      "label": {
-        "title": "Etiketlere göre iş dağılımını görmek için iş öğelerine etiketler ekleyin."
-      }
-    }
-  },
   "cycle_ui": {
     "user_avatar_alt": "Kullanıcı",
     "no_labels": "Etiket yok",

@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Itu tidak cocok dengan salah satu catatan tempel Anda.",
-        "description": "Coba istilah yang berbeda atau beri tahu kami\njika Anda yakin pencarian Anda benar. ",
-        "primary_button": {
-          "text": "Tambah catatan tempel"
-        }
+        "description": "Coba istilah yang berbeda atau beri tahu kami\njika Anda yakin pencarian Anda benar. "
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Catatan tempel tidak dibuat",
         "message": "Catatan tempel tidak dapat dibuat"
-      },
-      "updated": {
-        "title": "Catatan tempel diperbarui",
-        "message": "Catatan tempel telah berhasil diperbarui"
       },
       "not_updated": {
         "title": "Catatan tempel tidak diperbarui",

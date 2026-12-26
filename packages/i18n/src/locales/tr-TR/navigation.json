@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Sonuç bulunamadı"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Yapışkan Notlar",
     "your_work": "Çalışmalarınız",

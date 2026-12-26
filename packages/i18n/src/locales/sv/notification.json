@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "Välj för att visa detaljer."
-      },
-      "all": {
-        "title": "Inga arbetsuppgifter tilldelade",
-        "description": "Uppdateringar för arbetsuppgifter som tilldelats dig visas\n här"
-      },
-      "mentions": {
-        "title": "Inga arbetsuppgifter tilldelade",
-        "description": "Uppdateringar för arbetsuppgifter som tilldelats dig visas\n här"
       }
     },
     "tabs": {

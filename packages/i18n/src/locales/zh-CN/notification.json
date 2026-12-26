@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "选择以查看详情。"
-      },
-      "all": {
-        "title": "没有分配的工作项",
-        "description": "在这里可以看到分配给您的工作项的更新"
-      },
-      "mentions": {
-        "title": "没有分配的工作项",
-        "description": "在这里可以看到分配给您的工作项的更新"
       }
     },
     "tabs": {
