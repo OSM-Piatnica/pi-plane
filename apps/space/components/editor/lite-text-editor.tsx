@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -13,6 +14,7 @@ import { cn, isCommentEmpty } from "@plane/utils";
 // helpers
 import { getEditorFileHandlers } from "@/helpers/editor.helper";
 // hooks
+import { useUserProfile } from "@/hooks/store/use-user-profile";
 import { useParseEditorContent } from "@/hooks/use-parse-editor-content";
 // plane web imports
 import { useEditorFlagging } from "@/hooks/use-editor-flagging";
@@ -38,6 +40,9 @@ type LiteTextEditorWrapperProps = MakeOptional<
       }
   );
 
+const isMutableRefObject = <T,>(value: React.ForwardedRef<T>): value is React.MutableRefObject<T | null> =>
+  !!value && typeof value === "object" && "current" in value;
+
 export const LiteTextEditor = React.forwardRef(function LiteTextEditor(
   props: LiteTextEditorWrapperProps,
   ref: React.ForwardedRef<EditorRefApi>
@@ -52,11 +57,11 @@ export const LiteTextEditor = React.forwardRef(function LiteTextEditor(
     workspaceId,
     ...rest
   } = props;
-  function isMutableRefObject<T>(ref: React.ForwardedRef<T>): ref is React.MutableRefObject<T | null> {
-    return !!ref && typeof ref === "object" && "current" in ref;
-  }
   // derived values
   const isEmpty = isCommentEmpty(props.initialValue);
+  const {
+    data: { comment_submit_shortcut },
+  } = useUserProfile();
   const editorRef = isMutableRefObject<EditorRefApi>(ref) ? ref.current : null;
   const { liteText: liteTextEditorExtensions } = useEditorFlagging(anchor);
   // parse content
@@ -78,8 +83,9 @@ export const LiteTextEditor = React.forwardRef(function LiteTextEditor(
         })}
         getEditorMetaData={getEditorMetaData}
         mentionHandler={{
-          renderComponent: (props) => <EditorMentionsRoot {...props} />,
+          renderComponent: (mention) => <EditorMentionsRoot {...mention} />,
         }}
+        submitShortcut={comment_submit_shortcut}
         extendedEditorProps={{}}
         {...rest}
         // overriding the containerClassName to add relative class passed
