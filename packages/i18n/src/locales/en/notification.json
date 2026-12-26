@@ -24,11 +24,6 @@
       "snoozed": "Notification snoozed",
       "unsnoozed": "Notification un snoozed"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Select to view details."
-      }
-    },
     "tabs": {
       "all": "All",
       "mentions": "Mentions"

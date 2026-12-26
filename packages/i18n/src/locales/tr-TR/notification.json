@@ -24,11 +24,6 @@
       "snoozed": "Bildirim ertelendi",
       "unsnoozed": "Bildirim ertelenmedi"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Detayları görüntülemek için seçin."
-      }
-    },
     "tabs": {
       "all": "Tümü",
       "mentions": "Bahsetmeler"

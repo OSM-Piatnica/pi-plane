@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {მოდული} other {მოდულები}}",
     "no_module": "მოდული არ არის",
-    "select": "მოდულების დამატება",
     "sub_issues": {
       "add": {
         "title": "დაემატოს ქვე-სამუშაო ელემენტებიც?",

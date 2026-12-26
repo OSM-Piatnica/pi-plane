@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Типи Робочих Елементів",
-    "label_lowercase": "типи робочих елементів",
     "settings": {
       "set_as_default": "Встановити за замовчуванням"
     }

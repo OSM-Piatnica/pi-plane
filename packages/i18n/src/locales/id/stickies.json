@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Stickies",
-    "placeholder": "klik untuk mengetik di sini",
     "all": "Semua catatan tempel",
-    "no-data": "Tuliskan sebuah ide, tangkap momen aha, atau catat pemikiran brilian. Tambahkan catatan tempel untuk memulai.",
     "add": "Tambah catatan tempel",
     "search_placeholder": "Cari berdasarkan judul",
     "delete": "Hapus catatan tempel",

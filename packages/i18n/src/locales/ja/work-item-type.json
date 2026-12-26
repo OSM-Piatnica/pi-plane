@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "作業項目タイプ",
-    "label_lowercase": "作業項目タイプ",
     "settings": {
       "set_as_default": "デフォルトに設定"
     }

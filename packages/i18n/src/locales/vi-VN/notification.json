@@ -24,11 +24,6 @@
       "snoozed": "Thông báo đã được tạm hoãn",
       "unsnoozed": "Thông báo đã được hủy tạm hoãn"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Chọn để xem chi tiết."
-      }
-    },
     "tabs": {
       "all": "Tất cả",
       "mentions": "Đề cập"

@@ -24,11 +24,6 @@
       "snoozed": "알림이 미루기되었습니다",
       "unsnoozed": "알림이 미루기 해제되었습니다"
     },
-    "empty_state": {
-      "detail": {
-        "title": "세부 정보를 보려면 선택하세요."
-      }
-    },
     "tabs": {
       "all": "모두",
       "mentions": "멘션"

@@ -19,7 +19,6 @@
     "end_date": "Enddatum",
     "in_your_timezone": "In Ihrer Zeitzone",
     "transfer_work_items": "{count} Arbeitselemente übertragen",
-    "date_range": "Datumsbereich",
     "active_cycle": {
       "label": "Aktiver Zyklus",
       "progress": "Fortschritt",
@@ -125,8 +124,6 @@
     "add_module": "Modul hinzufügen",
     "update_module": "Modul aktualisieren",
     "create_module": "Modul erstellen",
-    "archive_module": "Modul archivieren",
-    "restore_module": "Modul wiederherstellen",
     "delete_module": "Modul löschen",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Funktionen verwalten"
         }
       }
-    },
-    "order_by": {
-      "status": "Standard (Status)",
-      "name": "Name",
-      "start_date": "Startdatum",
-      "manual": "Manuell"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Geben Sie zum Fortfahren den Projektnamen {name} ein:"
     },
     "features": {
-      "pro_feature": "Pro-Funktion",
       "update_error": "Beim Aktualisieren der Projektfunktion ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
       "updated": "Projektfunktion erfolgreich aktualisiert.",
       "updating": "Projektfunktion wird aktualisiert..."

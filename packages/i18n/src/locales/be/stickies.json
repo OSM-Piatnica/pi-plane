@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Stickies",
-    "placeholder": "націсніце, каб пісаць тут",
     "all": "Усе нататкі Stickies",
-    "no-data": "Занатуйце ідэю, зафіксуйце азарэнне або запішыце ўспышку натхнення. Дадайце нататку Sticky, каб пачаць.",
     "add": "Дадаць Sticky",
     "search_placeholder": "Шукаць па назве",
     "delete": "Выдаліць Sticky",

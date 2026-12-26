@@ -7,7 +7,6 @@
     "new_work_item": "Item kerja baru",
     "home": "Beranda",
     "inbox": "Kotak Masuk",
-    "workspace": "Workspace",
     "views": "Views",
     "analytics": "Analitik",
     "work_items": "Item kerja",
@@ -15,13 +14,7 @@
     "modules": "Modul",
     "intake": "Intake",
     "drafts": "Draft",
-    "favorites": "Favorit",
     "pro": "Pro",
-    "upgrade": "Tingkatkan",
-    "pi_chat": "Plane AI",
-    "epics": "Epik",
-    "upgrade_plan": "Tingkatkan paket",
-    "plane_pro": "Plane Pro",
-    "business": "Bisnis"
+    "pi_chat": "Plane AI"
   }
 }

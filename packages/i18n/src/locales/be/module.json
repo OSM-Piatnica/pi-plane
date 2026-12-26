@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {Модуль} few {Модулі} many {Модуляў} other {Модуля}}",
     "no_module": "Без модуля",
-    "select": "Дадаць модулі",
     "sub_issues": {
       "add": {
         "title": "Дадаць таксама даччыныя працоўныя элементы?",

@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Интеграции",
-    "loading": "Зареждане",
-    "unauthorized": "Нямате разрешение да преглеждате тази страница.",
-    "configure": "Конфигуриране",
-    "not_enabled": "{name} не е активиран за това работно пространство.",
-    "not_configured": "Не е конфигурирано",
-    "disconnect_personal_account": "Прекъсни връзката с личния акаунт в {providerName}",
-    "not_configured_message_admin": "Интеграцията с {name} не е конфигурирана. Свържете се с администратора на инсталацията, за да я конфигурира.",
-    "not_configured_message_support": "Интеграцията с {name} не е конфигурирана. Свържете се с поддръжката, за да я конфигурира.",
-    "external_api_unreachable": "Няма достъп до външния API. Опитайте отново по-късно.",
-    "error_fetching_supported_integrations": "Поддържаните интеграции не могат да бъдат заредени. Опитайте отново по-късно.",
-    "back_to_integrations": "Обратно към интеграциите",
-    "select_state": "Изберете състояние",
-    "set_state": "Задай състояние",
-    "choose_project": "Изберете проект...",
-    "skip_backward_state_movement": "Не позволявай работните елементи да се връщат към по-ранно състояние заради промени в PR"
+    "not_configured": "Не е конфигурирано"
   }
 }

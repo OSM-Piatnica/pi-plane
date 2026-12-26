@@ -6,8 +6,6 @@
       "open_user_menu": "Відкрити меню користувача",
       "open_extended_sidebar": "Відкрити розширену бічну панель",
       "close_extended_sidebar": "Закрити розширену бічну панель",
-      "open_workspace_menu": "Відкрити меню робочого простору",
-      "close_workspace_menu": "Закрити меню робочого простору",
       "create_favorites_folder": "Створити папку улюблених",
       "open_folder": "Відкрити папку",
       "close_folder": "Закрити папку",
@@ -17,8 +15,7 @@
       "open_project_menu": "Відкрити меню проекту",
       "close_project_menu": "Закрити меню проекту",
       "collapse_sidebar": "Згорнути бічну панель",
-      "expand_sidebar": "Розгорнути бічну панель",
-      "edition_badge": "Відкрити модал платних планів"
+      "expand_sidebar": "Розгорнути бічну панель"
     },
     "auth_forms": {
       "clear_email": "Очистити email",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Інші дії",
-      "resize_column": "Змінити ширину стовпця",
-      "remove": "Вилучити"
+      "resize_column": "Змінити ширину стовпця"
     },
     "color_picker": {
       "open": "Відкрити вибір кольору",

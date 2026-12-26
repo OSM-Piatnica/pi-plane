@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "便利貼",
-    "placeholder": "點選此處輸入",
     "all": "所有便利貼",
-    "no-data": "記下想法、捕捉靈感或記錄突發奇想。新增便利貼以開始。",
     "add": "新增便利貼",
     "search_placeholder": "依標題搜尋",
     "delete": "刪除便利貼",

@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Haftnotizen",
-    "placeholder": "Klicken, um zu schreiben",
     "all": "Alle Haftnotizen",
-    "no-data": "Halten Sie Ideen und Gedanken fest. Fügen Sie die erste Haftnotiz hinzu.",
     "add": "Haftnotiz hinzufügen",
     "search_placeholder": "Nach Titel suchen",
     "delete": "Haftnotiz löschen",

@@ -207,10 +207,6 @@
             "title": "Webhook nie został utworzony",
             "message": "Nie udało się utworzyć webhooka"
           },
-          "not_updated": {
-            "title": "Aktualizacja webhooka nie powiodła się",
-            "message": "Nie udało się zaktualizować webhooka"
-          },
           "secret_key_copied": {
             "message": "Klucz tajny skopiowany do schowka."
           },

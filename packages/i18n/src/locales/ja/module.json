@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {モジュール} other {モジュール}}",
     "no_module": "モジュールなし",
-    "select": "モジュールを追加",
     "sub_issues": {
       "add": {
         "title": "サブ作業項目も追加しますか？",

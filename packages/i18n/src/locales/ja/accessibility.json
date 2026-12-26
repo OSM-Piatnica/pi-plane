@@ -6,8 +6,6 @@
       "open_user_menu": "ユーザーメニューを開く",
       "open_extended_sidebar": "拡張サイドバーを開く",
       "close_extended_sidebar": "拡張サイドバーを閉じる",
-      "open_workspace_menu": "ワークスペースメニューを開く",
-      "close_workspace_menu": "ワークスペースメニューを閉じる",
       "create_favorites_folder": "お気に入りフォルダを作成",
       "open_folder": "フォルダを開く",
       "close_folder": "フォルダを閉じる",
@@ -17,8 +15,7 @@
       "open_project_menu": "プロジェクトメニューを開く",
       "close_project_menu": "プロジェクトメニューを閉じる",
       "collapse_sidebar": "サイドバーを折りたたむ",
-      "expand_sidebar": "サイドバーを展開",
-      "edition_badge": "有料プランのモーダルを開く"
+      "expand_sidebar": "サイドバーを展開"
     },
     "auth_forms": {
       "clear_email": "メールをクリア",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "その他の操作",
-      "resize_column": "列の幅を変更",
-      "remove": "削除"
+      "resize_column": "列の幅を変更"
     },
     "color_picker": {
       "open": "カラーピッカーを開く",

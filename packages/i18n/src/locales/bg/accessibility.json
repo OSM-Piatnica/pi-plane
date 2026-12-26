@@ -6,8 +6,6 @@
       "open_user_menu": "Отвори потребителското меню",
       "open_extended_sidebar": "Отвори разширената странична лента",
       "close_extended_sidebar": "Затвори разширената странична лента",
-      "open_workspace_menu": "Отвори менюто на работното пространство",
-      "close_workspace_menu": "Затвори менюто на работното пространство",
       "create_favorites_folder": "Създай папка с любими",
       "open_folder": "Отвори папката",
       "close_folder": "Затвори папката",
@@ -17,8 +15,7 @@
       "open_project_menu": "Отвори менюто на проекта",
       "close_project_menu": "Затвори менюто на проекта",
       "collapse_sidebar": "Свий страничната лента",
-      "expand_sidebar": "Разгъни страничната лента",
-      "edition_badge": "Отвори прозореца с платените планове"
+      "expand_sidebar": "Разгъни страничната лента"
     },
     "auth_forms": {
       "clear_email": "Изчисти имейла",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Още действия",
-      "resize_column": "Преоразмеряване на колоната",
-      "remove": "Премахни"
+      "resize_column": "Преоразмеряване на колоната"
     },
     "color_picker": {
       "open": "Отвори инструмента за избор на цвят",

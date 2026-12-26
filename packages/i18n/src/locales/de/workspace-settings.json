@@ -207,10 +207,6 @@
             "title": "Webhook nicht erstellt",
             "message": "Webhook konnte nicht erstellt werden"
           },
-          "not_updated": {
-            "title": "Webhook nicht aktualisiert",
-            "message": "Webhook konnte nicht aktualisiert werden"
-          },
           "secret_key_copied": {
             "message": "Geheimer Schlüssel in die Zwischenablage kopiert."
           },

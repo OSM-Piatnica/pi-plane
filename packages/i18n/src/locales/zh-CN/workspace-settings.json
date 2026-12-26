@@ -207,10 +207,6 @@
             "title": "Webhook 未创建",
             "message": "无法创建 webhook"
           },
-          "not_updated": {
-            "title": "Webhook 未更新",
-            "message": "无法更新 webhook"
-          },
           "secret_key_copied": {
             "message": "密钥已复制到剪贴板。"
           },

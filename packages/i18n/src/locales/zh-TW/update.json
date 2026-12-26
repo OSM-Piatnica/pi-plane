@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "新增更新",
-    "add_update_placeholder": "在此輸入您的更新",
     "reaction": {
       "create": {
         "success": {

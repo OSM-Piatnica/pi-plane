@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "工作項目類型",
-    "label_lowercase": "工作項目類型",
     "settings": {
       "set_as_default": "設為預設"
     }

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Tipi di elemento di lavoro",
-    "label_lowercase": "tipi di elementi di lavoro",
     "settings": {
       "set_as_default": "Imposta come predefinito"
     }

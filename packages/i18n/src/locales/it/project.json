@@ -19,7 +19,6 @@
     "end_date": "Data di fine",
     "in_your_timezone": "Nel tuo fuso orario",
     "transfer_work_items": "Trasferisci {count} elementi di lavoro",
-    "date_range": "Intervallo di date",
     "active_cycle": {
       "label": "Ciclo attivo",
       "progress": "Avanzamento",
@@ -125,8 +124,6 @@
     "add_module": "Aggiungi Modulo",
     "update_module": "Aggiorna Modulo",
     "create_module": "Crea Modulo",
-    "archive_module": "Archivia Modulo",
-    "restore_module": "Ripristina Modulo",
     "delete_module": "Elimina modulo",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Gestisci funzionalità"
         }
       }
-    },
-    "order_by": {
-      "status": "Predefinito (stato)",
-      "name": "Nome",
-      "start_date": "Data di inizio",
-      "manual": "Manuale"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Inserisci il nome del progetto {name} per continuare:"
     },
     "features": {
-      "pro_feature": "Funzionalità Pro",
       "update_error": "Qualcosa è andato storto durante l'aggiornamento della funzionalità del progetto. Riprova.",
       "updated": "Funzionalità del progetto aggiornata con successo.",
       "updating": "Aggiornamento della funzionalità del progetto..."

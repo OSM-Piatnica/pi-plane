@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "工作项类型",
-    "label_lowercase": "工作项类型",
     "settings": {
       "set_as_default": "设为默认"
     }

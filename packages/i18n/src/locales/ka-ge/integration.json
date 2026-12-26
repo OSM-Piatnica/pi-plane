@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "ინტეგრაციები",
-    "loading": "იტვირთება",
-    "unauthorized": "ამ გვერდის ნახვის უფლება არ გაქვთ.",
-    "configure": "კონფიგურაცია",
-    "not_enabled": "{name} ამ სამუშაო სივრცისთვის ჩართული არ არის.",
-    "not_configured": "არ არის კონფიგურირებული",
-    "disconnect_personal_account": "პირადი {providerName} ანგარიშის გათიშვა",
-    "not_configured_message_admin": "{name} ინტეგრაცია კონფიგურირებული არ არის. კონფიგურაციისთვის დაუკავშირდით თქვენი ინსტანციის ადმინისტრატორს.",
-    "not_configured_message_support": "{name} ინტეგრაცია კონფიგურირებული არ არის. კონფიგურაციისთვის დაუკავშირდით მხარდაჭერის გუნდს.",
-    "external_api_unreachable": "გარე API-ზე წვდომა ვერ მოხერხდა. სცადეთ მოგვიანებით.",
-    "error_fetching_supported_integrations": "მხარდაჭერილი ინტეგრაციების მიღება ვერ მოხერხდა. სცადეთ მოგვიანებით.",
-    "back_to_integrations": "ინტეგრაციებზე დაბრუნება",
-    "select_state": "აირჩიეთ მდგომარეობა",
-    "set_state": "მდგომარეობის დაყენება",
-    "choose_project": "აირჩიეთ პროექტი...",
-    "skip_backward_state_movement": "არ დაუშვათ ამოცანების წინა მდგომარეობაში დაბრუნება PR-ის განახლებების გამო"
+    "not_configured": "არ არის კონფიგურირებული"
   }
 }

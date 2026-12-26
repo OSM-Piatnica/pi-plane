@@ -207,10 +207,6 @@
             "title": "Webhook nebyl vytvořen",
             "message": "Vytvoření webhooku se nezdařilo"
           },
-          "not_updated": {
-            "title": "Aktualizace webhooku selhala",
-            "message": "Webhook se nepodařilo aktualizovat"
-          },
           "secret_key_copied": {
             "message": "Tajný klíč zkopírován do schránky."
           },

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Work item Types",
-    "label_lowercase": "work item types",
     "settings": {
       "set_as_default": "Set as default"
     }

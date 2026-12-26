@@ -207,10 +207,6 @@
             "title": "Punctul de notificare (webhook) nu a fost creat",
             "message": "Punctul de notificare (webhook) nu a putut fi creat"
           },
-          "not_updated": {
-            "title": "Punctul de notificare (webhook) nu a fost actualizat",
-            "message": "Punctul de notificare (webhook) nu a putut fi actualizat"
-          },
           "secret_key_copied": {
             "message": "Cheia secretă a fost copiată în memoria temporară."
           },

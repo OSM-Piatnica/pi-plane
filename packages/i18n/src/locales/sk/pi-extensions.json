@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Osobné prístupové tokeny"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Predvolená aplikácia",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Exportovať do CSV s čiarkou ako oddeľovačom.",
-      "short_description": "CSV čiarka",
       "title": "CSV (čiarka)"
     },
     "csv_semicolon": {
       "description": "Exportovať do CSV s bodkočiarkou ako oddeľovačom pre Excel.",
-      "short_description": "CSV bodkočiarka",
       "title": "CSV (bodkočiarka, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Názov typu"
           }
         },
-        "loading": "Načítavanie šablón…",
-        "none": "Žiadna šablóna",
-        "select_placeholder": "Vybrať šablónu",
         "table": {
           "download_template": "Stiahnuť",
           "no_description": "Bez popisu",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "Projekt bol vytvorený, ale niektoré nastavenia šablóny sa nepodarilo použiť."
-          },
-          "create_failed": {
-            "message": "Skontrolujte formulár a skúste to znova.",
-            "title": "Šablónu sa nepodarilo vytvoriť"
-          },
-          "created": {
-            "message": "Šablóna projektu bola uložená.",
-            "title": "Šablóna vytvorená"
           },
           "delete_failed": {
             "message": "Skúste to znova.",
@@ -702,9 +684,7 @@
           "modal_intro": "Pomenujte šablónu a pridajte krátku poznámku pre tím. Potom nastavte predvolené hodnoty pracovnej položky — rovnaký druh názvu, popisu, priradených a priority, aké používate pri vytváraní pracovnej položky.",
           "name_required": "Názov šablóny je povinný",
           "project_required_for_scoped_fields": "Vyberte projekt, aby ste mohli nastaviť stav, štítky, cyklus a moduly.",
-          "scope_hint": "Ak chcete, aby bola táto šablóna dostupná vo všetkých projektoch, nechajte pole projektu prázdne. Polia špecifické pre projekt (stav, štítky, cyklus, moduly) je možné uložiť iba vtedy, keď je vybraný projekt.",
           "scope_hint_short": "Voliteľné. Ak je prázdne, šablóna je dostupná vo všetkých projektoch. Ak je nastavené, návrhy priradených sú obmedzené na daný projekt; inak sa použijú členovia pracovného priestoru.",
-          "scope_project": "Obmedziť na jeden projekt (voliteľné)",
           "template_name_label": "Názov šablóny",
           "template_name_placeholder": "napr. Hlásenie chyby",
           "template_note_label": "Popis (pre váš tím)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Odstrániť krok",
           "workflow_title": "Priebeh akceptácie"
         },
-        "heading": "Šablóny pracovných položiek",
         "table": {
           "name": "Šablóna",
           "project": "Projekt",
@@ -727,14 +706,6 @@
         },
         "title": "Šablóny pracovných položiek",
         "toasts": {
-          "create_failed": {
-            "message": "Skontrolujte formulár a skúste to znova.",
-            "title": "Šablónu sa nepodarilo vytvoriť"
-          },
-          "created": {
-            "message": "Šablóna pracovnej položky bola uložená.",
-            "title": "Šablóna vytvorená"
-          },
           "delete_failed": {
             "message": "Skúste to znova.",
             "title": "Odstránenie zlyhalo"

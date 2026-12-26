@@ -6,8 +6,6 @@
       "open_user_menu": "Адкрыць меню карыстальніка",
       "open_extended_sidebar": "Адкрыць пашыраную бакавую панэль",
       "close_extended_sidebar": "Закрыць пашыраную бакавую панэль",
-      "open_workspace_menu": "Адкрыць меню працоўнай прасторы",
-      "close_workspace_menu": "Закрыць меню працоўнай прасторы",
       "create_favorites_folder": "Стварыць папку абранага",
       "open_folder": "Адкрыць папку",
       "close_folder": "Закрыць папку",
@@ -17,8 +15,7 @@
       "open_project_menu": "Адкрыць меню праекта",
       "close_project_menu": "Закрыць меню праекта",
       "collapse_sidebar": "Згарнуць бакавую панэль",
-      "expand_sidebar": "Разгарнуць бакавую панэль",
-      "edition_badge": "Адкрыць акно платных планаў"
+      "expand_sidebar": "Разгарнуць бакавую панэль"
     },
     "auth_forms": {
       "clear_email": "Ачысціць адрас электроннай пошты",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Іншыя дзеянні",
-      "resize_column": "Змяніць шырыню слупка",
-      "remove": "Прыбраць"
+      "resize_column": "Змяніць шырыню слупка"
     },
     "color_picker": {
       "open": "Адкрыць выбар колеру",

@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Arbetsuppgift} other {Arbetsuppgifter}}",
-    "all": "Alla arbetsuppgifter",
     "edit": "Redigera arbetsuppgift",
     "title": {
       "label": "Titel på arbetsuppgift",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Det gick inte att arkivera arbetsuppgiften. Försök igen."
-      },
-      "banner_message": "Den här arbetsuppgiften har arkiverats. Gå till Arkiv för att återställa den.",
-      "go_to_archives": "Gå till arkiv"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Kopiera länk till arbetsuppgift",
     "delete": {
-      "label": "Ta bort arbetsuppgift",
-      "error": "Det gick inte att ta bort arbetsuppgiften"
+      "label": "Ta bort arbetsuppgift"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Avmarkera alla"
     },
     "open_in_full_screen": "Öppna arbetsuppgift i helskärm",
-    "vote": {
-      "click_to_upvote": "Klicka för att rösta upp",
-      "click_to_downvote": "Klicka för att rösta ner",
-      "click_to_view_upvotes": "Klicka för att visa uppröster",
-      "click_to_view_downvotes": "Klicka för att visa nedröster"
-    },
     "dates": {
       "help": {
         "finish": "När vi för närvarande räknar med att arbetet blir klart.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Försenad",
         "forecast_misses_deadline": "Slutdatumet är efter förfallodatumet",
-        "forecast_unknown": "Ingen prognos för slutdatum",
         "planned_finish_passed": "Det planerade slutdatumet har passerat",
         "completed_late": "Slutförd för sent"
       },
@@ -305,7 +294,6 @@
     "id_copied": "Arbetsuppgiftens ID har kopierats till urklipp",
     "click_to_copy": "Klicka för att kopiera",
     "asset_duplication_failed": "Det gick inte att duplicera filerna. Försök igen senare.",
-    "required": "Detta krävs",
     "no_siblings": "Inga syskonuppgifter",
     "attachments": {
       "uploading": "Laddar upp bilaga...",

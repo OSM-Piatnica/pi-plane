@@ -19,7 +19,6 @@
     "end_date": "End date",
     "in_your_timezone": "In your timezone",
     "transfer_work_items": "Transfer {count} work items",
-    "date_range": "Date range",
     "active_cycle": {
       "label": "Active cycle",
       "progress": "Progress",
@@ -125,8 +124,6 @@
     "add_module": "Add Module",
     "update_module": "Update Module",
     "create_module": "Create Module",
-    "archive_module": "Archive Module",
-    "restore_module": "Restore Module",
     "delete_module": "Delete module",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Manage features"
         }
       }
-    },
-    "order_by": {
-      "status": "Default (status)",
-      "name": "Name",
-      "start_date": "Start date",
-      "manual": "Manual"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Enter the project name {name} to continue:"
     },
     "features": {
-      "pro_feature": "Pro feature",
       "update_error": "Something went wrong while updating project feature. Please try again.",
       "updated": "Project feature updated successfully.",
       "updating": "Updating project feature..."

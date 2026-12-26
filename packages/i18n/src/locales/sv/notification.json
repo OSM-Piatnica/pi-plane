@@ -24,11 +24,6 @@
       "snoozed": "Aviseringen har skjutits upp",
       "unsnoozed": "Uppskjutningen av aviseringen har ångrats"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Välj för att visa detaljer."
-      }
-    },
     "tabs": {
       "all": "Alla",
       "mentions": "Omnämnanden"

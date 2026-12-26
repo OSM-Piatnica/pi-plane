@@ -24,11 +24,6 @@
       "snoozed": "Odłożono",
       "unsnoozed": "Anulowano odłożenie"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Wybierz, aby zobaczyć szczegóły."
-      }
-    },
     "tabs": {
       "all": "Wszystko",
       "mentions": "Wzmianki"

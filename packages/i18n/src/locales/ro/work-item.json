@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Activitate} other {Activități}}",
-    "all": "Toate activitățile",
     "edit": "Editează activitatea",
     "title": {
       "label": "Titlul activității",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Activitatea nu a putut fi arhivată. Te rugăm să încerci din nou."
-      },
-      "banner_message": "Această activitate a fost arhivată. Accesează secțiunea Arhive pentru a o restaura.",
-      "go_to_archives": "Accesează arhivele"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Copiază link-ul activității",
     "delete": {
-      "label": "Șterge activitatea",
-      "error": "Eroare la ștergerea activității"
+      "label": "Șterge activitatea"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Deselează tot"
     },
     "open_in_full_screen": "Deschide activitatea pe tot ecranul",
-    "vote": {
-      "click_to_upvote": "Clic pentru a vota pozitiv",
-      "click_to_downvote": "Clic pentru a vota negativ",
-      "click_to_view_upvotes": "Clic pentru a vedea voturile pozitive",
-      "click_to_view_downvotes": "Clic pentru a vedea voturile negative"
-    },
     "dates": {
       "help": {
         "finish": "Când estimăm în prezent că se va finaliza lucrul.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Întârziat",
         "forecast_misses_deadline": "Finalizarea este după termenul limită",
-        "forecast_unknown": "Fără estimare de finalizare",
         "planned_finish_passed": "Finalizarea planificată a trecut",
         "completed_late": "Finalizat cu întârziere"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID-ul activității a fost copiat în clipboard",
     "click_to_copy": "Faceți clic pentru a copia",
     "asset_duplication_failed": "Duplicarea resursei a eșuat. Vă rugăm să încercați din nou mai târziu.",
-    "required": "Acest câmp este obligatoriu",
     "no_siblings": "Nicio activitate de același nivel",
     "attachments": {
       "uploading": "Se încarcă atașamentul...",

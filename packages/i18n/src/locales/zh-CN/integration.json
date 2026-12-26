@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "集成",
-    "loading": "正在加载",
-    "unauthorized": "您无权查看此页面。",
-    "configure": "配置",
-    "not_enabled": "此工作区未启用 {name}。",
-    "not_configured": "未配置",
-    "disconnect_personal_account": "断开个人 {providerName} 账户连接",
-    "not_configured_message_admin": "{name} 集成未配置。请联系您的实例管理员进行配置。",
-    "not_configured_message_support": "{name} 集成未配置。请联系支持进行配置。",
-    "external_api_unreachable": "无法访问外部 API。请稍后重试。",
-    "error_fetching_supported_integrations": "无法获取支持的集成。请稍后重试。",
-    "back_to_integrations": "返回集成",
-    "select_state": "选择状态",
-    "set_state": "设置状态",
-    "choose_project": "选择项目...",
-    "skip_backward_state_movement": "防止因 PR 更新将问题移回较早的状态"
+    "not_configured": "未配置"
   }
 }

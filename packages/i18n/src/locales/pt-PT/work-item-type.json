@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Tipos de Item de Trabalho",
-    "label_lowercase": "tipos de item de trabalho",
     "settings": {
       "set_as_default": "Definir como padrão"
     }

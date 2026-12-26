@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "个人访问令牌"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "默认应用",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "以逗号分隔符导出为 CSV。",
-      "short_description": "CSV 逗号",
       "title": "CSV（逗号）"
     },
     "csv_semicolon": {
       "description": "以分号分隔符导出为 CSV，适用于 Excel。",
-      "short_description": "CSV 分号",
       "title": "CSV（分号，Excel）"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "类型名称"
           }
         },
-        "loading": "正在加载模板…",
-        "none": "无模板",
-        "select_placeholder": "选择模板",
         "table": {
           "download_template": "下载",
           "no_description": "暂无描述",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "项目已创建，但部分模板设置无法应用。"
-          },
-          "create_failed": {
-            "message": "请检查表单后重试。",
-            "title": "无法创建模板"
-          },
-          "created": {
-            "message": "项目模板已保存。",
-            "title": "模板已创建"
           },
           "delete_failed": {
             "message": "请重试。",
@@ -702,9 +684,7 @@
           "modal_intro": "为模板命名，并为团队添加简短说明。然后设置默认工作项值——与创建工作项时使用的标题、描述、负责人和优先级相同。",
           "name_required": "模板名称为必填项",
           "project_required_for_scoped_fields": "选择项目后，才能设置状态、标签、周期和模块。",
-          "scope_hint": "将项目留空可使此模板适用于所有项目。仅当选择了项目后，才能保存特定于项目的字段（状态、标签、周期、模块）。",
           "scope_hint_short": "可选。留空时，模板适用于所有项目。设置后，负责人建议将仅限于该项目；否则将使用工作区成员。",
-          "scope_project": "限定为单个项目（可选）",
           "template_name_label": "模板名称",
           "template_name_placeholder": "例如 缺陷报告",
           "template_note_label": "描述（供团队参考）",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "删除步骤",
           "workflow_title": "验收流程"
         },
-        "heading": "工作项模板",
         "table": {
           "name": "模板",
           "project": "项目",
@@ -727,14 +706,6 @@
         },
         "title": "工作项模板",
         "toasts": {
-          "create_failed": {
-            "message": "请检查表单后重试。",
-            "title": "无法创建模板"
-          },
-          "created": {
-            "message": "工作项模板已保存。",
-            "title": "模板已创建"
-          },
           "delete_failed": {
             "message": "请重试。",
             "title": "无法删除"

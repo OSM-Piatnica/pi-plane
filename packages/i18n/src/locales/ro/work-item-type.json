@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Tipuri de Elemente de Lucru",
-    "label_lowercase": "tipuri de elemente de lucru",
     "settings": {
       "set_as_default": "Setează ca implicit"
     }

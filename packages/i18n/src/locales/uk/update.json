@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Додати оновлення",
-    "add_update_placeholder": "Додайте ваше оновлення тут",
     "reaction": {
       "create": {
         "success": {

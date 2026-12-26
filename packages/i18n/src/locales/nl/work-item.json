@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Werkitem} other {Werkitems}}",
-    "all": "Alle werkitems",
     "edit": "Werkitem bewerken",
     "title": {
       "label": "Titel van werkitem",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Werkitem kon niet worden gearchiveerd. Probeer het opnieuw."
-      },
-      "banner_message": "Dit werkitem is gearchiveerd. Ga naar de sectie Archieven om het te herstellen.",
-      "go_to_archives": "Ga naar archieven"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Werkitemlink kopiëren",
     "delete": {
-      "label": "Werkitem verwijderen",
-      "error": "Fout bij het verwijderen van het werkitem"
+      "label": "Werkitem verwijderen"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Alles deselecteren"
     },
     "open_in_full_screen": "Werkitem op volledig scherm openen",
-    "vote": {
-      "click_to_upvote": "Klik om omhoog te stemmen",
-      "click_to_downvote": "Klik om omlaag te stemmen",
-      "click_to_view_upvotes": "Klik om positieve stemmen te bekijken",
-      "click_to_view_downvotes": "Klik om negatieve stemmen te bekijken"
-    },
     "dates": {
       "help": {
         "finish": "Wanneer we momenteel verwachten dat het werk klaar is.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Te laat",
         "forecast_misses_deadline": "Afronding is na de vervaldatum",
-        "forecast_unknown": "Geen afrondingsprognose",
         "planned_finish_passed": "De geplande afronding is verstreken",
         "completed_late": "Te laat afgerond"
       },
@@ -305,7 +294,6 @@
     "id_copied": "Werkitem-ID gekopieerd naar klembord",
     "click_to_copy": "Klik om te kopiëren",
     "asset_duplication_failed": "Bestand dupliceren mislukt. Probeer het later opnieuw.",
-    "required": "Dit is verplicht",
     "no_siblings": "Geen gelijkwaardige werkitems",
     "attachments": {
       "uploading": "Bijlage uploaden...",

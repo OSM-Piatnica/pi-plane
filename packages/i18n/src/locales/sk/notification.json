@@ -24,11 +24,6 @@
       "snoozed": "Odložené",
       "unsnoozed": "Odloženie zrušené"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Vyberte pre podrobnosti."
-      }
-    },
     "tabs": {
       "all": "Všetko",
       "mentions": "Zmienky"

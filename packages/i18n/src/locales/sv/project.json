@@ -19,7 +19,6 @@
     "end_date": "Slutdatum",
     "in_your_timezone": "I din tidszon",
     "transfer_work_items": "Överför {count, plural, one {# arbetsuppgift} other {# arbetsuppgifter}}",
-    "date_range": "Datumintervall",
     "active_cycle": {
       "label": "Aktiv cykel",
       "progress": "Förlopp",
@@ -125,8 +124,6 @@
     "add_module": "Lägg till modul",
     "update_module": "Uppdatera modul",
     "create_module": "Skapa modul",
-    "archive_module": "Arkivera modul",
-    "restore_module": "Återställ modul",
     "delete_module": "Ta bort modul",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Hantera funktioner"
         }
       }
-    },
-    "order_by": {
-      "status": "Standard (status)",
-      "name": "Namn",
-      "start_date": "Startdatum",
-      "manual": "Manuell"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Ange projektnamnet {name} för att fortsätta:"
     },
     "features": {
-      "pro_feature": "Pro-funktion",
       "update_error": "Något gick fel när projektfunktionen skulle uppdateras. Försök igen.",
       "updated": "Projektfunktionen har uppdaterats.",
       "updating": "Uppdaterar projektfunktion..."

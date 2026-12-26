@@ -6,8 +6,6 @@
       "open_user_menu": "Gebruikersmenu openen",
       "open_extended_sidebar": "Uitgebreide zijbalk openen",
       "close_extended_sidebar": "Uitgebreide zijbalk sluiten",
-      "open_workspace_menu": "Werkruimtemenu openen",
-      "close_workspace_menu": "Werkruimtemenu sluiten",
       "create_favorites_folder": "Favorietenmap aanmaken",
       "open_folder": "Map openen",
       "close_folder": "Map sluiten",
@@ -17,8 +15,7 @@
       "open_project_menu": "Projectmenu openen",
       "close_project_menu": "Projectmenu sluiten",
       "collapse_sidebar": "Zijbalk samenvouwen",
-      "expand_sidebar": "Zijbalk uitvouwen",
-      "edition_badge": "Venster met betaalde abonnementen openen"
+      "expand_sidebar": "Zijbalk uitvouwen"
     },
     "auth_forms": {
       "clear_email": "E-mailadres wissen",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Meer acties",
-      "resize_column": "Kolombreedte aanpassen",
-      "remove": "Verwijderen"
+      "resize_column": "Kolombreedte aanpassen"
     },
     "color_picker": {
       "open": "Kleurkiezer openen",

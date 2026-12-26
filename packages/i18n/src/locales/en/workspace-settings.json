@@ -207,10 +207,6 @@
             "title": "Webhook not created",
             "message": "The webhook could not be created"
           },
-          "not_updated": {
-            "title": "Webhook not updated",
-            "message": "The webhook could not be updated"
-          },
           "secret_key_copied": {
             "message": "Secret key copied to clipboard."
           },

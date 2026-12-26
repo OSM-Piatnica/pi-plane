@@ -207,10 +207,6 @@
             "title": "Webhook skapades inte",
             "message": "Det gick inte att skapa webhooken"
           },
-          "not_updated": {
-            "title": "Webhook uppdaterades inte",
-            "message": "Det gick inte att uppdatera webhooken"
-          },
           "secret_key_copied": {
             "message": "Den hemliga nyckeln har kopierats till urklipp."
           },

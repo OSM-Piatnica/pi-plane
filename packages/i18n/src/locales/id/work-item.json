@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Item Kerja} other {Item Kerja}}",
-    "all": "Semua Item Kerja",
     "edit": "Edit item kerja",
     "title": {
       "label": "Judul item kerja",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Item kerja tidak dapat diarsipkan. Silakan coba lagi."
-      },
-      "banner_message": "Item kerja ini telah diarsipkan. Kunjungi bagian Arsip untuk memulihkannya.",
-      "go_to_archives": "Buka arsip"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Salin tautan item kerja",
     "delete": {
-      "label": "Hapus item kerja",
-      "error": "Kesalahan saat menghapus item kerja"
+      "label": "Hapus item kerja"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Batalkan pilihan semua item kerja"
     },
     "open_in_full_screen": "Buka item kerja dalam layar penuh",
-    "vote": {
-      "click_to_upvote": "Klik untuk memberi suara naik",
-      "click_to_downvote": "Klik untuk memberi suara turun",
-      "click_to_view_upvotes": "Klik untuk melihat suara naik",
-      "click_to_view_downvotes": "Klik untuk melihat suara turun"
-    },
     "dates": {
       "help": {
         "finish": "Kapan pekerjaan saat ini diperkirakan selesai.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Lewat jatuh tempo",
         "forecast_misses_deadline": "Tanggal selesai melewati tanggal jatuh tempo",
-        "forecast_unknown": "Tidak ada perkiraan selesai",
         "planned_finish_passed": "Rencana tanggal selesai telah terlewati",
         "completed_late": "Selesai terlambat"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID item kerja disalin ke papan klip",
     "click_to_copy": "Klik untuk menyalin",
     "asset_duplication_failed": "Duplikasi aset gagal. Silakan coba lagi nanti.",
-    "required": "Wajib diisi",
     "no_siblings": "Tidak ada item kerja sejajar",
     "attachments": {
       "uploading": "Mengunggah lampiran...",

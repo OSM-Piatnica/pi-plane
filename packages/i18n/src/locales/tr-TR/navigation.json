@@ -7,7 +7,6 @@
     "new_work_item": "Yeni iş öğesi",
     "home": "Ana Sayfa",
     "inbox": "Gelen Kutusu",
-    "workspace": "Çalışma Alanı",
     "views": "Görünümler",
     "analytics": "Analizler",
     "work_items": "İş öğeleri",
@@ -15,13 +14,7 @@
     "modules": "Modüller",
     "intake": "Talep",
     "drafts": "Taslaklar",
-    "favorites": "Favoriler",
     "pro": "Pro",
-    "upgrade": "Yükselt",
-    "pi_chat": "AI Çet",
-    "epics": "Epiks",
-    "upgrade_plan": "Apgreyd plen",
-    "plane_pro": "Pleyn Pro",
-    "business": "Biznis"
+    "pi_chat": "AI Çet"
   }
 }

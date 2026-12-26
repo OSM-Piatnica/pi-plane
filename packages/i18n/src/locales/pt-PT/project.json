@@ -19,7 +19,6 @@
     "end_date": "Data de término",
     "in_your_timezone": "No seu fuso horário",
     "transfer_work_items": "Transferir {count} itens de trabalho",
-    "date_range": "Intervalo de datas",
     "active_cycle": {
       "label": "Ciclo ativo",
       "progress": "Progresso",
@@ -125,8 +124,6 @@
     "add_module": "Adicionar Módulo",
     "update_module": "Atualizar Módulo",
     "create_module": "Criar Módulo",
-    "archive_module": "Arquivar Módulo",
-    "restore_module": "Restaurar Módulo",
     "delete_module": "Eliminar módulo",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Gerir funcionalidades"
         }
       }
-    },
-    "order_by": {
-      "status": "Padrão (status)",
-      "name": "Nome",
-      "start_date": "Data de início",
-      "manual": "Manual"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Digite o nome do projeto {name} para continuar:"
     },
     "features": {
-      "pro_feature": "Recurso Pro",
       "update_error": "Algo deu errado ao atualizar o recurso do projeto. Tente novamente.",
       "updated": "Recurso do projeto atualizado com sucesso.",
       "updating": "Atualizando recurso do projeto..."

@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Integraties",
-    "loading": "Laden",
-    "unauthorized": "Je hebt geen toestemming om deze pagina te bekijken.",
-    "configure": "Configureren",
-    "not_enabled": "{name} is niet ingeschakeld voor deze werkruimte.",
-    "not_configured": "Niet geconfigureerd",
-    "disconnect_personal_account": "Persoonlijk {providerName}-account loskoppelen",
-    "not_configured_message_admin": "De {name}-integratie is niet geconfigureerd. Neem contact op met je instantiebeheerder om deze te configureren.",
-    "not_configured_message_support": "De {name}-integratie is niet geconfigureerd. Neem contact op met support om deze te configureren.",
-    "external_api_unreachable": "Kan de externe API niet bereiken. Probeer het later opnieuw.",
-    "error_fetching_supported_integrations": "Ondersteunde integraties konden niet worden opgehaald. Probeer het later opnieuw.",
-    "back_to_integrations": "Terug naar integraties",
-    "select_state": "Status selecteren",
-    "set_state": "Status instellen",
-    "choose_project": "Kies project...",
-    "skip_backward_state_movement": "Voorkom dat werkitems door PR-updates naar een eerdere status gaan"
+    "not_configured": "Niet geconfigureerd"
   }
 }

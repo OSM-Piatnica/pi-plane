@@ -277,8 +277,7 @@
       "link_inactive": "この招待リンクは無効になっています。",
       "start_empty_project": "または空のプロジェクトから始める",
       "sign_in_continue": "サインインして続行",
-      "star_github": "GitHubでスターを付ける",
-      "join_community": "アクティブなクリエイターのコミュニティに参加"
+      "star_github": "GitHubでスターを付ける"
     }
   }
 }

@@ -6,8 +6,6 @@
       "open_user_menu": "Open user menu",
       "open_extended_sidebar": "Open extended sidebar",
       "close_extended_sidebar": "Close extended sidebar",
-      "open_workspace_menu": "Open workspace menu",
-      "close_workspace_menu": "Close workspace menu",
       "create_favorites_folder": "Create favorites folder",
       "open_folder": "Open folder",
       "close_folder": "Close folder",
@@ -17,8 +15,7 @@
       "open_project_menu": "Open project menu",
       "close_project_menu": "Close project menu",
       "collapse_sidebar": "Collapse sidebar",
-      "expand_sidebar": "Expand sidebar",
-      "edition_badge": "Open paid plans' modal"
+      "expand_sidebar": "Expand sidebar"
     },
     "auth_forms": {
       "clear_email": "Clear email",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "More actions",
-      "resize_column": "Resize column",
-      "remove": "Remove"
+      "resize_column": "Resize column"
     },
     "color_picker": {
       "open": "Open color picker",

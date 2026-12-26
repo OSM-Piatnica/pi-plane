@@ -19,7 +19,6 @@
     "end_date": "结束日期",
     "in_your_timezone": "在您的时区",
     "transfer_work_items": "转移 {count} 工作项",
-    "date_range": "日期范围",
     "active_cycle": {
       "label": "活动周期",
       "progress": "进度",
@@ -125,8 +124,6 @@
     "add_module": "添加模块",
     "update_module": "更新模块",
     "create_module": "创建模块",
-    "archive_module": "归档模块",
-    "restore_module": "恢复模块",
     "delete_module": "删除模块",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "管理功能"
         }
       }
-    },
-    "order_by": {
-      "status": "默认（状态）",
-      "name": "名称",
-      "start_date": "开始日期",
-      "manual": "手动"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "输入项目名称 {name} 以继续："
     },
     "features": {
-      "pro_feature": "专业版功能",
       "update_error": "更新项目功能时出错，请重试。",
       "updated": "项目功能已成功更新。",
       "updating": "正在更新项目功能..."

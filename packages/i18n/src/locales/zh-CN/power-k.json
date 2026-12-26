@@ -138,7 +138,6 @@
     "help_actions": {
       "open_keyboard_shortcuts": "打开键盘快捷键",
       "open_plane_documentation": "打开 Pi-Plane 文档",
-      "join_forum": "加入我们的论坛",
       "report_bug": "报告 Bug"
     },
     "page_placeholders": {

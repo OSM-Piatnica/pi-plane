@@ -7,7 +7,6 @@
     "new_work_item": "Ny arbetsuppgift",
     "home": "Start",
     "inbox": "Inkorg",
-    "workspace": "Arbetsyta",
     "views": "Vyer",
     "analytics": "Analys",
     "work_items": "Arbetsuppgifter",
@@ -15,13 +14,7 @@
     "modules": "Moduler",
     "intake": "Intake",
     "drafts": "Utkast",
-    "favorites": "Favoriter",
     "pro": "Pro",
-    "upgrade": "Uppgradera",
-    "pi_chat": "Plane AI",
-    "epics": "Epics",
-    "upgrade_plan": "Uppgradera plan",
-    "plane_pro": "Plane Pro",
-    "business": "Business"
+    "pi_chat": "Plane AI"
   }
 }

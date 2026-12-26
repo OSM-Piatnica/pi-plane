@@ -24,11 +24,6 @@
       "snoozed": "通知已暂停",
       "unsnoozed": "通知已取消暂停"
     },
-    "empty_state": {
-      "detail": {
-        "title": "选择以查看详情。"
-      }
-    },
     "tabs": {
       "all": "全部",
       "mentions": "提及"

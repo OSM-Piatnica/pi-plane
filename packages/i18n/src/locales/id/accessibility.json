@@ -6,8 +6,6 @@
       "open_user_menu": "Buka menu pengguna",
       "open_extended_sidebar": "Buka sidebar diperluas",
       "close_extended_sidebar": "Tutup sidebar diperluas",
-      "open_workspace_menu": "Buka menu ruang kerja",
-      "close_workspace_menu": "Tutup menu ruang kerja",
       "create_favorites_folder": "Buat folder favorit",
       "open_folder": "Buka folder",
       "close_folder": "Tutup folder",
@@ -17,8 +15,7 @@
       "open_project_menu": "Buka menu proyek",
       "close_project_menu": "Tutup menu proyek",
       "collapse_sidebar": "Tutup sidebar",
-      "expand_sidebar": "Perluas sidebar",
-      "edition_badge": "Buka modal paket berbayar"
+      "expand_sidebar": "Perluas sidebar"
     },
     "auth_forms": {
       "clear_email": "Hapus email",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Tindakan lainnya",
-      "resize_column": "Ubah ukuran kolom",
-      "remove": "Hapus"
+      "resize_column": "Ubah ukuran kolom"
     },
     "color_picker": {
       "open": "Buka pemilih warna",

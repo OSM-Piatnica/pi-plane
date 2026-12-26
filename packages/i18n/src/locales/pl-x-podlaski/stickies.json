@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Karteczki",
-    "placeholder": "kliknij, aby zacząć pisać",
     "all": "Wszystkie karteczki",
-    "no-data": "Zapisuj pomysły i myśli. Dodaj pierwszą karteczkę.",
     "add": "Dodaj karteczkę",
     "search_placeholder": "Szukaj według nazwy",
     "delete": "Usuń karteczkę",

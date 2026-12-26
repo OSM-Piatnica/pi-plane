@@ -6,8 +6,6 @@
       "open_user_menu": "사용자 메뉴 열기",
       "open_extended_sidebar": "확장된 사이드바 열기",
       "close_extended_sidebar": "확장된 사이드바 닫기",
-      "open_workspace_menu": "워크스페이스 메뉴 열기",
-      "close_workspace_menu": "워크스페이스 메뉴 닫기",
       "create_favorites_folder": "즐겨찾기 폴더 생성",
       "open_folder": "폴더 열기",
       "close_folder": "폴더 닫기",
@@ -17,8 +15,7 @@
       "open_project_menu": "프로젝트 메뉴 열기",
       "close_project_menu": "프로젝트 메뉴 닫기",
       "collapse_sidebar": "사이드바 축소",
-      "expand_sidebar": "사이드바 확장",
-      "edition_badge": "유료 플랜 모달 열기"
+      "expand_sidebar": "사이드바 확장"
     },
     "auth_forms": {
       "clear_email": "이메일 지우기",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "추가 작업",
-      "resize_column": "열 너비 조정",
-      "remove": "제거"
+      "resize_column": "열 너비 조정"
     },
     "color_picker": {
       "open": "색상 선택기 열기",

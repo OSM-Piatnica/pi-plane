@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Persoonlijke toegangstokens"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Standaardapp",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Exporteer naar CSV met komma als scheidingsteken.",
-      "short_description": "CSV komma",
       "title": "CSV (komma)"
     },
     "csv_semicolon": {
       "description": "Exporteer naar CSV met puntkomma als scheidingsteken voor Excel.",
-      "short_description": "CSV puntkomma",
       "title": "CSV (puntkomma, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Typenaam"
           }
         },
-        "loading": "Sjablonen laden…",
-        "none": "Geen sjabloon",
-        "select_placeholder": "Selecteer een sjabloon",
         "table": {
           "download_template": "Downloaden",
           "no_description": "Geen beschrijving",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "Het project is aangemaakt, maar sommige sjablooninstellingen konden niet worden toegepast."
-          },
-          "create_failed": {
-            "message": "Controleer het formulier en probeer het opnieuw.",
-            "title": "Kon sjabloon niet aanmaken"
-          },
-          "created": {
-            "message": "Het projectsjabloon is opgeslagen.",
-            "title": "Sjabloon aangemaakt"
           },
           "delete_failed": {
             "message": "Probeer het opnieuw.",
@@ -702,9 +684,7 @@
           "modal_intro": "Geef het sjabloon een naam en voeg een korte notitie voor het team toe. Stel daarna standaardwaarden voor werkitems in—dezelfde soort titel, beschrijving, toegewezenen en prioriteit die je gebruikt bij het aanmaken van een werkitem.",
           "name_required": "Sjabloonnaam is verplicht",
           "project_required_for_scoped_fields": "Selecteer een project om de status, labels, de cyclus en modules in te stellen.",
-          "scope_hint": "Laat project leeg om dit sjabloon in elk project beschikbaar te maken. Projectspecifieke velden (status, labels, cyclus, modules) kunnen alleen worden opgeslagen als een project is geselecteerd.",
           "scope_hint_short": "Optioneel. Indien leeg is het sjabloon beschikbaar in alle projecten. Indien ingesteld zijn suggesties voor toegewezenen beperkt tot dat project; anders worden leden van de werkruimte gebruikt.",
-          "scope_project": "Beperken tot één project (optioneel)",
           "template_name_label": "Sjabloonnaam",
           "template_name_placeholder": "bijv. Bugrapport",
           "template_note_label": "Beschrijving (voor je team)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Stap verwijderen",
           "workflow_title": "Acceptatieverloop"
         },
-        "heading": "Werkitemsjablonen",
         "table": {
           "name": "Sjabloon",
           "project": "Project",
@@ -727,14 +706,6 @@
         },
         "title": "Werkitemsjablonen",
         "toasts": {
-          "create_failed": {
-            "message": "Controleer het formulier en probeer het opnieuw.",
-            "title": "Kon sjabloon niet aanmaken"
-          },
-          "created": {
-            "message": "Het werkitemsjabloon is opgeslagen.",
-            "title": "Sjabloon aangemaakt"
-          },
           "delete_failed": {
             "message": "Probeer het opnieuw.",
             "title": "Kon niet verwijderen"

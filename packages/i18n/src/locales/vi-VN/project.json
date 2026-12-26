@@ -19,7 +19,6 @@
     "end_date": "Ngày kết thúc",
     "in_your_timezone": "Trong múi giờ của bạn",
     "transfer_work_items": "Chuyển {count} mục công việc",
-    "date_range": "Khoảng thời gian",
     "active_cycle": {
       "label": "Chu kỳ hoạt động",
       "progress": "Tiến độ",
@@ -125,8 +124,6 @@
     "add_module": "Thêm mô-đun",
     "update_module": "Cập nhật mô-đun",
     "create_module": "Tạo mô-đun",
-    "archive_module": "Lưu trữ mô-đun",
-    "restore_module": "Khôi phục mô-đun",
     "delete_module": "Xóa mô-đun",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Quản lý tính năng"
         }
       }
-    },
-    "order_by": {
-      "status": "Mặc định (trạng thái)",
-      "name": "Tên",
-      "start_date": "Ngày bắt đầu",
-      "manual": "Thủ công"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Nhập tên dự án {name} để tiếp tục:"
     },
     "features": {
-      "pro_feature": "Tính năng Pro",
       "update_error": "Đã xảy ra lỗi khi cập nhật tính năng dự án. Vui lòng thử lại.",
       "updated": "Đã cập nhật tính năng dự án thành công.",
       "updating": "Đang cập nhật tính năng dự án..."

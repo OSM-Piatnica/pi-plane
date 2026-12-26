@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "便签",
-    "placeholder": "点击此处输入",
     "all": "所有便签",
-    "no-data": "记下一个想法，捕捉一个灵感，或记录一个突发奇想。添加便签开始使用。",
     "add": "添加便签",
     "search_placeholder": "按标题搜索",
     "delete": "删除便签",

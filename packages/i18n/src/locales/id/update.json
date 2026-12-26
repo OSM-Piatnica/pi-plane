@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Tambahkan update",
-    "add_update_placeholder": "Tambahkan update Anda di sini",
     "reaction": {
       "create": {
         "success": {

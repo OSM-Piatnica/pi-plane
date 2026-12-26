@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Intégrations",
-    "loading": "Chargement",
-    "unauthorized": "Vous n'êtes pas autorisé à voir cette page.",
-    "configure": "Configurer",
-    "not_enabled": "{name} n'est pas activé pour cet espace de travail.",
-    "not_configured": "Non configuré",
-    "disconnect_personal_account": "Déconnecter le compte personnel {providerName}",
-    "not_configured_message_admin": "L'intégration {name} n'est pas configurée. Veuillez contacter votre administrateur d'instance pour la configurer.",
-    "not_configured_message_support": "L'intégration {name} n'est pas configurée. Veuillez contacter le support pour la configurer.",
-    "external_api_unreachable": "Impossible d'accéder à l'API externe. Veuillez réessayer plus tard.",
-    "error_fetching_supported_integrations": "Impossible de récupérer les intégrations prises en charge. Veuillez réessayer plus tard.",
-    "back_to_integrations": "Retour aux intégrations",
-    "select_state": "Sélectionner l'état",
-    "set_state": "Définir l'état",
-    "choose_project": "Choisir le projet...",
-    "skip_backward_state_movement": "Empêcher le déplacement des issues vers un état antérieur en raison des mises à jour de PR"
+    "not_configured": "Non configuré"
   }
 }

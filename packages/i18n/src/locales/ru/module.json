@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {Модуль} other {Модули}}",
     "no_module": "Нет модуля",
-    "select": "Добавить модули",
     "sub_issues": {
       "add": {
         "title": "Добавить также подэлементы?",

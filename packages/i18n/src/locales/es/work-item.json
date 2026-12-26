@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Elemento de trabajo} other {Elementos de trabajo}}",
-    "all": "Todos los elementos de trabajo",
     "edit": "Editar elemento de trabajo",
     "title": {
       "label": "Título del elemento de trabajo",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "No se pudo archivar el elemento de trabajo. Por favor, inténtalo de nuevo."
-      },
-      "banner_message": "Este elemento de trabajo ha sido archivado. Visite la sección Archivos para restaurarlo.",
-      "go_to_archives": "Ir a archivos"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Copiar enlace del elemento de trabajo",
     "delete": {
-      "label": "Eliminar elemento de trabajo",
-      "error": "Error al eliminar el elemento de trabajo"
+      "label": "Eliminar elemento de trabajo"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Deseleccionar todo"
     },
     "open_in_full_screen": "Abrir elemento de trabajo en pantalla completa",
-    "vote": {
-      "click_to_upvote": "Haz clic para votar a favor",
-      "click_to_downvote": "Haz clic para votar en contra",
-      "click_to_view_upvotes": "Haz clic para ver los votos a favor",
-      "click_to_view_downvotes": "Haz clic para ver los votos en contra"
-    },
     "dates": {
       "help": {
         "finish": "Cuándo se espera actualmente que termine el trabajo.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Vencido",
         "forecast_misses_deadline": "La finalización es posterior a la fecha de vencimiento",
-        "forecast_unknown": "Sin previsión de finalización",
         "planned_finish_passed": "La finalización planificada ya pasó",
         "completed_late": "Completado con retraso"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID del elemento de trabajo copiado al portapapeles",
     "click_to_copy": "Haz clic para copiar",
     "asset_duplication_failed": "Error al duplicar el recurso. Inténtalo de nuevo más tarde.",
-    "required": "Este campo es obligatorio",
     "no_siblings": "No hay elementos de trabajo hermanos",
     "attachments": {
       "uploading": "Subiendo archivo adjunto...",

@@ -19,7 +19,6 @@
     "end_date": "Einddatum",
     "in_your_timezone": "In jouw tijdzone",
     "transfer_work_items": "{count} werkitems overdragen",
-    "date_range": "Datumbereik",
     "active_cycle": {
       "label": "Actieve cyclus",
       "progress": "Voortgang",
@@ -125,8 +124,6 @@
     "add_module": "Module toevoegen",
     "update_module": "Module bijwerken",
     "create_module": "Module aanmaken",
-    "archive_module": "Module archiveren",
-    "restore_module": "Module herstellen",
     "delete_module": "Module verwijderen",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Functies beheren"
         }
       }
-    },
-    "order_by": {
-      "status": "Standaard (status)",
-      "name": "Naam",
-      "start_date": "Startdatum",
-      "manual": "Handmatig"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Voer de projectnaam {name} in om door te gaan:"
     },
     "features": {
-      "pro_feature": "Pro-functie",
       "update_error": "Er is iets misgegaan bij het bijwerken van de projectfunctie. Probeer het opnieuw.",
       "updated": "Projectfunctie bijgewerkt.",
       "updating": "Projectfunctie bijwerken..."

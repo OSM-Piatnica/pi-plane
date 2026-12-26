@@ -207,10 +207,6 @@
             "title": "Webhook tidak dibuat",
             "message": "Webhook tidak dapat dibuat"
           },
-          "not_updated": {
-            "title": "Webhook tidak diperbarui",
-            "message": "Webhook tidak dapat diperbarui"
-          },
           "secret_key_copied": {
             "message": "Kunci rahasia disalin ke clipboard."
           },

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "სამუშაო ელემენტების ტიპები",
-    "label_lowercase": "სამუშაო ელემენტების ტიპები",
     "settings": {
       "set_as_default": "ნაგულისხმევად დაყენება"
     }

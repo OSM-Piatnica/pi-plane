@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Tokens de Acesso Pessoal"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Aplicativo padrão",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Exportar para CSV com delimitador de vírgula.",
-      "short_description": "CSV vírgula",
       "title": "CSV (vírgula)"
     },
     "csv_semicolon": {
       "description": "Exportar para CSV com delimitador de ponto e vírgula para o Excel.",
-      "short_description": "CSV ponto e vírgula",
       "title": "CSV (ponto e vírgula, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Nome do tipo"
           }
         },
-        "loading": "Carregando modelos…",
-        "none": "Nenhum modelo",
-        "select_placeholder": "Selecione um modelo",
         "table": {
           "download_template": "Baixar",
           "no_description": "Sem descrição",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "O projeto foi criado, mas algumas configurações do modelo não puderam ser aplicadas."
-          },
-          "create_failed": {
-            "message": "Verifique o formulário e tente novamente.",
-            "title": "Não foi possível criar o modelo"
-          },
-          "created": {
-            "message": "O modelo de projeto foi salvo.",
-            "title": "Modelo criado"
           },
           "delete_failed": {
             "message": "Tente novamente.",
@@ -702,9 +684,7 @@
           "modal_intro": "Dê um nome ao modelo e adicione uma breve observação para a equipe. Em seguida, defina os valores padrão do item de trabalho—o mesmo tipo de título, descrição, responsáveis e prioridade que você usa ao criar um item de trabalho.",
           "name_required": "O nome do modelo é obrigatório",
           "project_required_for_scoped_fields": "Selecione um projeto para definir o estado, as etiquetas, o ciclo e os módulos.",
-          "scope_hint": "Deixe o projeto em branco para disponibilizar este modelo em todos os projetos. Os campos específicos do projeto (estado, etiquetas, ciclo, módulos) só podem ser salvos quando um projeto é selecionado.",
           "scope_hint_short": "Opcional. Se vazio, o modelo fica disponível em todos os projetos. Quando definido, as sugestões de responsável ficam limitadas a esse projeto; caso contrário, são usados os membros do espaço de trabalho.",
-          "scope_project": "Limitar a um projeto (opcional)",
           "template_name_label": "Nome do modelo",
           "template_name_placeholder": "ex.: Relatório de bug",
           "template_note_label": "Descrição (para sua equipe)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Remover etapa",
           "workflow_title": "Fluxo de aceitação"
         },
-        "heading": "Modelos de item de trabalho",
         "table": {
           "name": "Modelo",
           "project": "Projeto",
@@ -727,14 +706,6 @@
         },
         "title": "Modelos de item de trabalho",
         "toasts": {
-          "create_failed": {
-            "message": "Verifique o formulário e tente novamente.",
-            "title": "Não foi possível criar o modelo"
-          },
-          "created": {
-            "message": "O modelo de item de trabalho foi salvo.",
-            "title": "Modelo criado"
-          },
           "delete_failed": {
             "message": "Tente novamente.",
             "title": "Não foi possível excluir"

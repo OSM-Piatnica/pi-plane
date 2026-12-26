@@ -6,8 +6,6 @@
       "open_user_menu": "打开用户菜单",
       "open_extended_sidebar": "打开扩展侧边栏",
       "close_extended_sidebar": "关闭扩展侧边栏",
-      "open_workspace_menu": "打开工作区菜单",
-      "close_workspace_menu": "关闭工作区菜单",
       "create_favorites_folder": "创建收藏夹文件夹",
       "open_folder": "打开文件夹",
       "close_folder": "关闭文件夹",
@@ -17,8 +15,7 @@
       "open_project_menu": "打开项目菜单",
       "close_project_menu": "关闭项目菜单",
       "collapse_sidebar": "折叠侧边栏",
-      "expand_sidebar": "展开侧边栏",
-      "edition_badge": "打开付费计划模态框"
+      "expand_sidebar": "展开侧边栏"
     },
     "auth_forms": {
       "clear_email": "清除邮箱",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "更多操作",
-      "resize_column": "调整列宽",
-      "remove": "移除"
+      "resize_column": "调整列宽"
     },
     "color_picker": {
       "open": "打开颜色选择器",

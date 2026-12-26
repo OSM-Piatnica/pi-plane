@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Интеграции",
-    "loading": "Загрузка",
-    "unauthorized": "У вас нет прав для просмотра этой страницы.",
-    "configure": "Настроить",
-    "not_enabled": "{name} не включен для этого рабочего пространства.",
-    "not_configured": "Не настроено",
-    "disconnect_personal_account": "Отключить личный аккаунт {providerName}",
-    "not_configured_message_admin": "Интеграция {name} не настроена. Пожалуйста, свяжитесь с администратором вашей инстанции для настройки.",
-    "not_configured_message_support": "Интеграция {name} не настроена. Пожалуйста, свяжитесь с поддержкой для настройки.",
-    "external_api_unreachable": "Не удалось получить доступ к внешнему API. Пожалуйста, попробуйте снова позже.",
-    "error_fetching_supported_integrations": "Не удалось получить поддерживаемые интеграции. Пожалуйста, попробуйте снова позже.",
-    "back_to_integrations": "Назад к интеграциям",
-    "select_state": "Выбрать состояние",
-    "set_state": "Установить состояние",
-    "choose_project": "Выбрать проект...",
-    "skip_backward_state_movement": "Запретить перемещение задач в более раннее состояние из-за обновлений PR"
+    "not_configured": "Не настроено"
   }
 }

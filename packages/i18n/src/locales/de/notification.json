@@ -24,11 +24,6 @@
       "snoozed": "Verschoben",
       "unsnoozed": "Wiederhergestellt"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Wählen Sie ein Element, um Details anzuzeigen."
-      }
-    },
     "tabs": {
       "all": "Alle",
       "mentions": "Erwähnungen"

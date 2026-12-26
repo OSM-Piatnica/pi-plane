@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {模組} other {模組}}",
     "no_module": "無模組",
-    "select": "新增模組",
     "sub_issues": {
       "add": {
         "title": "是否同時新增子工作事項？",

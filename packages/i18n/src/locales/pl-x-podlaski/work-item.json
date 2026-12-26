@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Element pracy} few {Elementy pracy} other {Elementów pracy}}",
-    "all": "Wszystkie elementy pracy",
     "edit": "Edytuj element pracy",
     "title": {
       "label": "Tytuł elementu pracy",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Nie udało się zarchiwizować elementu pracy. Spróbuj ponownie."
-      },
-      "banner_message": "Ten element pracy został zarchiwizowany. Przejdź do sekcji Archiwa, aby go przywrócić.",
-      "go_to_archives": "Przejdź do archiwów"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Kopiuj link do elementu pracy",
     "delete": {
-      "label": "Usuń element pracy",
-      "error": "Błąd podczas usuwania elementu pracy"
+      "label": "Usuń element pracy"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Odznacz wszystko"
     },
     "open_in_full_screen": "Otwórz element pracy na pełnym ekranie",
-    "vote": {
-      "click_to_upvote": "Kliknij, aby zagłosować za",
-      "click_to_downvote": "Kliknij, aby zagłosować przeciw",
-      "click_to_view_upvotes": "Kliknij, aby zobaczyć głosy za",
-      "click_to_view_downvotes": "Kliknij, aby zobaczyć głosy przeciw"
-    },
     "dates": {
       "help": {
         "finish": "Kiedy obecnie spodziewamy się zakończyć pracę.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Po terminie",
         "forecast_misses_deadline": "Zakończenie po terminie",
-        "forecast_unknown": "Brak prognozy zakończenia",
         "planned_finish_passed": "Planowane zakończenie minęło",
         "completed_late": "Ukończono po terminie"
       },
@@ -305,7 +294,6 @@
     "id_copied": "Identyfikator elementu pracy skopiowany do schowka",
     "click_to_copy": "Kliknij, aby skopiować",
     "asset_duplication_failed": "Duplikowanie zasobu nie powiodło się. Spróbuj ponownie później.",
-    "required": "To pole jest wymagane",
     "no_siblings": "Brak powiązanych elementów pracy",
     "attachments": {
       "uploading": "Przesyłanie załącznika...",

@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {作業項目} other {作業項目}}",
-    "all": "すべての作業項目",
     "edit": "作業項目を編集",
     "title": {
       "label": "作業項目のタイトル",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "作業項目をアーカイブできませんでした。もう一度お試しください。"
-      },
-      "banner_message": "この作業項目はアーカイブされました。復元するには、アーカイブセクションをご確認ください。",
-      "go_to_archives": "アーカイブに移動"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "作業項目のリンクをコピー",
     "delete": {
-      "label": "作業項目を削除",
-      "error": "作業項目の削除中にエラーが発生しました"
+      "label": "作業項目を削除"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "すべての選択を解除"
     },
     "open_in_full_screen": "作業項目をフルスクリーンで開く",
-    "vote": {
-      "click_to_upvote": "クリックして賛成票を投じる",
-      "click_to_downvote": "クリックして反対票を投じる",
-      "click_to_view_upvotes": "クリックして賛成票を表示",
-      "click_to_view_downvotes": "クリックして反対票を表示"
-    },
     "dates": {
       "help": {
         "finish": "現時点で作業が終了すると見込まれる日です。",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "期限超過",
         "forecast_misses_deadline": "終了が期限を過ぎています",
-        "forecast_unknown": "終了の見込みがありません",
         "planned_finish_passed": "計画上の終了日を過ぎています",
         "completed_late": "遅れて完了"
       },
@@ -305,7 +294,6 @@
     "id_copied": "作業項目IDをクリップボードにコピーしました",
     "click_to_copy": "クリックしてコピー",
     "asset_duplication_failed": "アセットの複製に失敗しました。しばらくしてからもう一度お試しください。",
-    "required": "この項目は必須です",
     "no_siblings": "同階層の作業項目はありません",
     "attachments": {
       "uploading": "添付ファイルをアップロード中...",

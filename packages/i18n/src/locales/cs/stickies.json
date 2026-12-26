@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Poznámky",
-    "placeholder": "kliknutím začněte psát",
     "all": "Všechny poznámky",
-    "no-data": "Zapisujte nápady a myšlenky. Přidejte první poznámku.",
     "add": "Přidat poznámku",
     "search_placeholder": "Hledat podle názvu",
     "delete": "Smazat poznámku",

@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Token truy cập cá nhân"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Ứng dụng mặc định",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Xuất ra CSV với dấu phân cách là dấu phẩy.",
-      "short_description": "CSV dấu phẩy",
       "title": "CSV (dấu phẩy)"
     },
     "csv_semicolon": {
       "description": "Xuất ra CSV với dấu phân cách là dấu chấm phẩy, dùng cho Excel.",
-      "short_description": "CSV dấu chấm phẩy",
       "title": "CSV (dấu chấm phẩy, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Tên loại"
           }
         },
-        "loading": "Đang tải mẫu…",
-        "none": "Không có mẫu",
-        "select_placeholder": "Chọn một mẫu",
         "table": {
           "download_template": "Tải xuống",
           "no_description": "Không có mô tả",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "Dự án đã được tạo nhưng một số cài đặt của mẫu không thể áp dụng."
-          },
-          "create_failed": {
-            "message": "Vui lòng kiểm tra biểu mẫu và thử lại.",
-            "title": "Không thể tạo mẫu"
-          },
-          "created": {
-            "message": "Mẫu dự án đã được lưu.",
-            "title": "Đã tạo mẫu"
           },
           "delete_failed": {
             "message": "Vui lòng thử lại.",
@@ -702,9 +684,7 @@
           "modal_intro": "Đặt tên cho mẫu và thêm một ghi chú ngắn cho nhóm. Sau đó thiết lập các giá trị mặc định cho mục công việc—cùng loại tiêu đề, mô tả, người phụ trách và độ ưu tiên bạn sử dụng khi tạo một mục công việc.",
           "name_required": "Tên mẫu là bắt buộc",
           "project_required_for_scoped_fields": "Chọn một dự án để đặt trạng thái, nhãn, chu kỳ và mô-đun.",
-          "scope_hint": "Để trống dự án để mẫu này khả dụng trong mọi dự án. Các trường riêng của dự án (trạng thái, nhãn, chu kỳ, mô-đun) chỉ có thể được lưu khi đã chọn một dự án.",
           "scope_hint_short": "Không bắt buộc. Nếu để trống, mẫu sẽ khả dụng trong tất cả dự án. Khi được thiết lập, gợi ý người phụ trách sẽ giới hạn trong dự án đó; nếu không, thành viên không gian làm việc sẽ được sử dụng.",
-          "scope_project": "Giới hạn trong một dự án (không bắt buộc)",
           "template_name_label": "Tên mẫu",
           "template_name_placeholder": "ví dụ: Báo cáo lỗi",
           "template_note_label": "Mô tả (dành cho nhóm của bạn)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Xóa bước",
           "workflow_title": "Quy trình nghiệm thu"
         },
-        "heading": "Mẫu mục công việc",
         "table": {
           "name": "Mẫu",
           "project": "Dự án",
@@ -727,14 +706,6 @@
         },
         "title": "Mẫu mục công việc",
         "toasts": {
-          "create_failed": {
-            "message": "Vui lòng kiểm tra biểu mẫu và thử lại.",
-            "title": "Không thể tạo mẫu"
-          },
-          "created": {
-            "message": "Mẫu mục công việc đã được lưu.",
-            "title": "Đã tạo mẫu"
-          },
           "delete_failed": {
             "message": "Vui lòng thử lại.",
             "title": "Không thể xóa"

@@ -24,11 +24,6 @@
       "snoozed": "通知をスヌーズしました",
       "unsnoozed": "通知のスヌーズを解除しました"
     },
-    "empty_state": {
-      "detail": {
-        "title": "詳細を表示するには選択してください。"
-      }
-    },
     "tabs": {
       "all": "すべて",
       "mentions": "メンション"

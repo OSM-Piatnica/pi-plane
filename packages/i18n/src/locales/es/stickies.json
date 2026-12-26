@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Stickies",
-    "placeholder": "haz clic para escribir aquí",
     "all": "Todos los stickies",
-    "no-data": "Anota una idea, captura un momento eureka o registra una inspiración. Agrega un sticky para comenzar.",
     "add": "Agregar sticky",
     "search_placeholder": "Buscar por título",
     "delete": "Eliminar sticky",

@@ -19,7 +19,6 @@
     "end_date": "Konec data",
     "in_your_timezone": "V časovém pásmu",
     "transfer_work_items": "Převést {count} pracovních položek",
-    "date_range": "Období data",
     "active_cycle": {
       "label": "Aktivní cyklus",
       "progress": "Pokrok",
@@ -125,8 +124,6 @@
     "add_module": "Přidat modul",
     "update_module": "Aktualizovat modul",
     "create_module": "Vytvořit modul",
-    "archive_module": "Archivovat modul",
-    "restore_module": "Obnovit modul",
     "delete_module": "Smazat modul",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Spravovat funkce"
         }
       }
-    },
-    "order_by": {
-      "status": "Výchozí (stav)",
-      "name": "Název",
-      "start_date": "Datum začátku",
-      "manual": "Ručně"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Chcete-li pokračovat, zadejte název projektu {name}:"
     },
     "features": {
-      "pro_feature": "Funkce Pro",
       "update_error": "Při aktualizaci funkce projektu se něco pokazilo. Zkuste to prosím znovu.",
       "updated": "Funkce projektu byla úspěšně aktualizována.",
       "updating": "Aktualizace funkce projektu..."

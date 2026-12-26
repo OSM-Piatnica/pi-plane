@@ -19,7 +19,6 @@
     "end_date": "結束日期",
     "in_your_timezone": "在您的時區",
     "transfer_work_items": "轉移 {count} 工作事項",
-    "date_range": "日期範圍",
     "active_cycle": {
       "label": "使用中的週期",
       "progress": "進度",
@@ -125,8 +124,6 @@
     "add_module": "新增模組",
     "update_module": "更新模組",
     "create_module": "建立模組",
-    "archive_module": "封存模組",
-    "restore_module": "還原模組",
     "delete_module": "刪除模組",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "管理功能"
         }
       }
-    },
-    "order_by": {
-      "status": "預設（狀態）",
-      "name": "名稱",
-      "start_date": "開始日期",
-      "manual": "手動"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "輸入專案名稱 {name} 以繼續："
     },
     "features": {
-      "pro_feature": "專業版功能",
       "update_error": "更新專案功能時發生錯誤，請再試一次。",
       "updated": "專案功能已成功更新。",
       "updating": "正在更新專案功能..."

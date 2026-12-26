@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Thêm cập nhật",
-    "add_update_placeholder": "Thêm cập nhật của bạn ở đây",
     "reaction": {
       "create": {
         "success": {

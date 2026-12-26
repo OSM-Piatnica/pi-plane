@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {Módulo} other {Módulos}}",
     "no_module": "Nenhum módulo",
-    "select": "Adicionar módulos",
     "sub_issues": {
       "add": {
         "title": "Adicionar também os sub-itens de trabalho?",

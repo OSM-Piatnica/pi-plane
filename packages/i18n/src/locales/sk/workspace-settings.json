@@ -207,10 +207,6 @@
             "title": "Webhook nebol vytvorený",
             "message": "Vytvorenie webhooku zlyhalo"
           },
-          "not_updated": {
-            "title": "Aktualizácia webhooku zlyhala",
-            "message": "Webhook sa nepodarilo aktualizovať"
-          },
           "secret_key_copied": {
             "message": "Tajný kľúč skopírovaný do schránky."
           },

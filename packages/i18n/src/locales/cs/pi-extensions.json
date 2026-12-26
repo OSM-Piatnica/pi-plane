@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Osobní přístupové tokeny"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Výchozí aplikace",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Export do CSV s čárkou jako oddělovačem.",
-      "short_description": "CSV čárka",
       "title": "CSV (čárka)"
     },
     "csv_semicolon": {
       "description": "Export do CSV se středníkem jako oddělovačem pro Excel.",
-      "short_description": "CSV středník",
       "title": "CSV (středník, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Název typu"
           }
         },
-        "loading": "Načítání šablon…",
-        "none": "Bez šablony",
-        "select_placeholder": "Vyberte šablonu",
         "table": {
           "download_template": "Stáhnout",
           "no_description": "Bez popisu",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "Projekt byl vytvořen, ale některá nastavení šablony se nepodařilo použít."
-          },
-          "create_failed": {
-            "message": "Zkontrolujte prosím formulář a zkuste to znovu.",
-            "title": "Šablonu se nepodařilo vytvořit"
-          },
-          "created": {
-            "message": "Šablona projektu byla uložena.",
-            "title": "Šablona vytvořena"
           },
           "delete_failed": {
             "message": "Zkuste to prosím znovu.",
@@ -702,9 +684,7 @@
           "modal_intro": "Pojmenujte šablonu a přidejte krátkou poznámku pro tým. Poté nastavte výchozí hodnoty pracovní položky — stejný druh názvu, popisu, přiřazení a priority, jaký používáte při vytváření pracovní položky.",
           "name_required": "Název šablony je povinný",
           "project_required_for_scoped_fields": "Vyberte projekt, abyste mohli nastavit stav, štítky, cyklus a moduly.",
-          "scope_hint": "Ponechte pole projekt prázdné, aby byla šablona dostupná ve všech projektech. Pole specifická pro projekt (stav, štítky, cyklus, moduly) lze uložit pouze tehdy, je-li vybrán projekt.",
           "scope_hint_short": "Volitelné. Pokud je pole prázdné, je šablona dostupná ve všech projektech. Je-li nastaveno, návrhy přiřazených osob se omezí na daný projekt; jinak se použijí členové pracovního prostoru.",
-          "scope_project": "Omezit na jeden projekt (volitelné)",
           "template_name_label": "Název šablony",
           "template_name_placeholder": "např. Hlášení chyby",
           "template_note_label": "Popis (pro váš tým)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Odebrat krok",
           "workflow_title": "Průběh akceptace"
         },
-        "heading": "Šablony pracovních položek",
         "table": {
           "name": "Šablona",
           "project": "Projekt",
@@ -727,14 +706,6 @@
         },
         "title": "Šablony pracovních položek",
         "toasts": {
-          "create_failed": {
-            "message": "Zkontrolujte prosím formulář a zkuste to znovu.",
-            "title": "Šablonu se nepodařilo vytvořit"
-          },
-          "created": {
-            "message": "Šablona pracovní položky byla uložena.",
-            "title": "Šablona vytvořena"
-          },
           "delete_failed": {
             "message": "Zkuste to prosím znovu.",
             "title": "Nepodařilo se odstranit"

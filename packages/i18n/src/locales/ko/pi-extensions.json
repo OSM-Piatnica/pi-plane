@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "개인 액세스 토큰"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "기본 앱",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "쉼표로 구분된 CSV로 내보냅니다.",
-      "short_description": "CSV 쉼표",
       "title": "CSV (쉼표)"
     },
     "csv_semicolon": {
       "description": "Excel용 세미콜론으로 구분된 CSV로 내보냅니다.",
-      "short_description": "CSV 세미콜론",
       "title": "CSV (세미콜론, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "유형 이름"
           }
         },
-        "loading": "템플릿 로딩 중…",
-        "none": "템플릿 없음",
-        "select_placeholder": "템플릿 선택",
         "table": {
           "download_template": "다운로드",
           "no_description": "설명 없음",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "프로젝트가 생성되었지만 일부 템플릿 설정을 적용할 수 없습니다."
-          },
-          "create_failed": {
-            "message": "양식을 확인하고 다시 시도해 주세요.",
-            "title": "템플릿을 생성할 수 없습니다"
-          },
-          "created": {
-            "message": "프로젝트 템플릿이 저장되었습니다.",
-            "title": "템플릿 생성됨"
           },
           "delete_failed": {
             "message": "다시 시도해 주세요.",
@@ -702,9 +684,7 @@
           "modal_intro": "템플릿 이름을 지정하고 팀을 위한 짧은 메모를 추가하세요. 그런 다음 작업 항목을 생성할 때 사용하는 것과 동일한 종류의 제목, 설명, 담당자, 우선순위인 기본 작업 항목 값을 설정하세요.",
           "name_required": "템플릿 이름이 필요합니다",
           "project_required_for_scoped_fields": "상태, 레이블, 사이클, 모듈을 설정하려면 프로젝트를 선택하세요.",
-          "scope_hint": "이 템플릿을 모든 프로젝트에서 사용할 수 있게 하려면 프로젝트를 비워두세요. 프로젝트별 필드(상태, 레이블, 사이클, 모듈)는 프로젝트를 선택한 경우에만 저장할 수 있습니다.",
           "scope_hint_short": "선택 사항입니다. 비워두면 템플릿을 모든 프로젝트에서 사용할 수 있습니다. 설정하면 담당자 추천이 해당 프로젝트로 제한되며, 그렇지 않으면 워크스페이스 멤버가 사용됩니다.",
-          "scope_project": "하나의 프로젝트로 제한(선택 사항)",
           "template_name_label": "템플릿 이름",
           "template_name_placeholder": "예: 버그 신고",
           "template_note_label": "설명(팀을 위한)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "단계 삭제",
           "workflow_title": "승인 흐름"
         },
-        "heading": "작업 항목 템플릿",
         "table": {
           "name": "템플릿",
           "project": "프로젝트",
@@ -727,14 +706,6 @@
         },
         "title": "작업 항목 템플릿",
         "toasts": {
-          "create_failed": {
-            "message": "양식을 확인하고 다시 시도해 주세요.",
-            "title": "템플릿을 생성할 수 없습니다"
-          },
-          "created": {
-            "message": "작업 항목 템플릿이 저장되었습니다.",
-            "title": "템플릿 생성됨"
-          },
           "delete_failed": {
             "message": "다시 시도해 주세요.",
             "title": "삭제할 수 없습니다"

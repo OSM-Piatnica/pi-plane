@@ -19,7 +19,6 @@
     "end_date": "Дата завершення",
     "in_your_timezone": "У вашому часовому поясі",
     "transfer_work_items": "Перенести {count} робочих одиниць",
-    "date_range": "Діапазон дат",
     "active_cycle": {
       "label": "Активний цикл",
       "progress": "Прогрес",
@@ -125,8 +124,6 @@
     "add_module": "Додати модуль",
     "update_module": "Оновити модуль",
     "create_module": "Створити модуль",
-    "archive_module": "Заархівувати модуль",
-    "restore_module": "Відновити модуль",
     "delete_module": "Видалити модуль",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Керувати функціями"
         }
       }
-    },
-    "order_by": {
-      "status": "За замовчуванням (статус)",
-      "name": "Назва",
-      "start_date": "Дата початку",
-      "manual": "Вручну"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Введіть назву проєкту {name}, щоб продовжити:"
     },
     "features": {
-      "pro_feature": "Функція Pro",
       "update_error": "Щось пішло не так під час оновлення функції проєкту. Спробуйте ще раз.",
       "updated": "Функцію проєкту успішно оновлено.",
       "updating": "Оновлення функції проєкту..."

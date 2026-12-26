@@ -19,7 +19,6 @@
     "end_date": "Data de sfârșit",
     "in_your_timezone": "În fusul tău orar",
     "transfer_work_items": "Transferați {count} elemente de lucru",
-    "date_range": "Interval de date",
     "active_cycle": {
       "label": "Ciclu activ",
       "progress": "Progres",
@@ -125,8 +124,6 @@
     "add_module": "Adaugă Modul",
     "update_module": "Actualizează Modul",
     "create_module": "Creează Modul",
-    "archive_module": "Arhivează Modul",
-    "restore_module": "Restaurează Modul",
     "delete_module": "Șterge modulul",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Gestionează funcțiile"
         }
       }
-    },
-    "order_by": {
-      "status": "Implicit (stare)",
-      "name": "Nume",
-      "start_date": "Data de început",
-      "manual": "Manual"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Introdu numele proiectului {name} pentru a continua:"
     },
     "features": {
-      "pro_feature": "Funcție Pro",
       "update_error": "A apărut o eroare la actualizarea funcției proiectului. Încearcă din nou.",
       "updated": "Funcția proiectului a fost actualizată cu succes.",
       "updating": "Se actualizează funcția proiectului..."

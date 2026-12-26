@@ -19,7 +19,6 @@
     "end_date": "종료일",
     "in_your_timezone": "내 시간대",
     "transfer_work_items": "{count}개의 작업 항목 이전",
-    "date_range": "날짜 범위",
     "active_cycle": {
       "label": "활성 주기",
       "progress": "진행",
@@ -125,8 +124,6 @@
     "add_module": "모듈 추가",
     "update_module": "모듈 업데이트",
     "create_module": "모듈 생성",
-    "archive_module": "모듈 아카이브",
-    "restore_module": "모듈 복원",
     "delete_module": "모듈 삭제",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "기능 관리"
         }
       }
-    },
-    "order_by": {
-      "status": "기본값(상태)",
-      "name": "이름",
-      "start_date": "시작 날짜",
-      "manual": "수동"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "계속하려면 프로젝트 이름 {name}을(를) 입력하세요:"
     },
     "features": {
-      "pro_feature": "Pro 기능",
       "update_error": "프로젝트 기능을 업데이트하는 중 문제가 발생했습니다. 다시 시도해 주세요.",
       "updated": "프로젝트 기능이 성공적으로 업데이트되었습니다.",
       "updating": "프로젝트 기능 업데이트 중..."

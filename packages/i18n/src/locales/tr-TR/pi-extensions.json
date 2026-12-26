@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Kişisel Erişim Tokenları"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Varsayılan uygulama",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Virgülle ayrılmış CSV olarak dışa aktarın.",
-      "short_description": "CSV virgül",
       "title": "CSV (virgül)"
     },
     "csv_semicolon": {
       "description": "Excel için noktalı virgülle ayrılmış CSV olarak dışa aktarın.",
-      "short_description": "CSV noktalı virgül",
       "title": "CSV (noktalı virgül, Excel)"
     }
   },
@@ -623,9 +616,6 @@
             "type_name_placeholder": "Tür adı"
           }
         },
-        "loading": "Şablonlar yükleniyor…",
-        "none": "Şablon yok",
-        "select_placeholder": "Bir şablon seçin",
         "table": {
           "download_template": "İndir",
           "no_description": "Açıklama yok",
@@ -638,14 +628,6 @@
           },
           "apply_followup_failed": {
             "message": "Proje oluşturuldu ancak bazı şablon ayarları uygulanamadı."
-          },
-          "create_failed": {
-            "message": "Lütfen formu kontrol edin ve tekrar deneyin.",
-            "title": "Şablon oluşturulamadı"
-          },
-          "created": {
-            "message": "Proje şablonu kaydedildi.",
-            "title": "Şablon oluşturuldu"
           },
           "delete_failed": {
             "message": "Lütfen tekrar deneyin.",
@@ -702,9 +684,7 @@
           "modal_intro": "Şablonu adlandırın ve takım için kısa bir not ekleyin. Ardından varsayılan iş öğesi değerlerini belirleyin—bir iş öğesi oluştururken kullandığınız türden başlık, açıklama, atananlar ve öncelik.",
           "name_required": "Şablon adı gereklidir",
           "project_required_for_scoped_fields": "Durum, etiketler, döngü ve modülleri ayarlamak için bir proje seçin.",
-          "scope_hint": "Bu şablonu her projede kullanılabilir yapmak için projeyi boş bırakın. Projeye özel alanlar (durum, etiketler, döngü, modüller) yalnızca bir proje seçildiğinde kaydedilebilir.",
           "scope_hint_short": "İsteğe bağlı. Boşsa, şablon tüm projelerde kullanılabilir. Ayarlandığında, atanan önerileri o projeyle sınırlıdır; aksi takdirde çalışma alanı üyeleri kullanılır.",
-          "scope_project": "Bir projeyle sınırla (isteğe bağlı)",
           "template_name_label": "Şablon adı",
           "template_name_placeholder": "örn. Hata bildirimi",
           "template_note_label": "Açıklama (ekibiniz için)",
@@ -718,7 +698,6 @@
           "workflow_step_remove": "Adımı kaldır",
           "workflow_title": "Kabul akışı"
         },
-        "heading": "İş öğesi şablonları",
         "table": {
           "name": "Şablon",
           "project": "Proje",
@@ -727,14 +706,6 @@
         },
         "title": "İş öğesi şablonları",
         "toasts": {
-          "create_failed": {
-            "message": "Lütfen formu kontrol edin ve tekrar deneyin.",
-            "title": "Şablon oluşturulamadı"
-          },
-          "created": {
-            "message": "İş öğesi şablonu kaydedildi.",
-            "title": "Şablon oluşturuldu"
-          },
           "delete_failed": {
             "message": "Lütfen tekrar deneyin.",
             "title": "Silinemedi"
