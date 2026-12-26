@@ -7,7 +7,7 @@
 import { observer } from "mobx-react";
 import Link from "next/link";
 import useSWR from "swr";
-import { FolderSync } from "lucide-react";
+import { FolderSync, ListChecks } from "lucide-react";
 // plane internal packages
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
@@ -22,6 +22,9 @@ import { useInstance } from "@/hooks/store";
 import type { Route } from "./+types/page";
 
 const SHAREPOINT_HREF = "/integrations/sharepoint";
+const MICROSOFT_TODO_HREF = "/integrations/microsoft-todo";
+const ENABLED = "Enabled";
+const DISABLED = "Disabled";
 
 const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_props: Route.ComponentProps) {
   // store hooks
@@ -34,6 +37,11 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
     Boolean(formattedConfig?.SHAREPOINT_CLIENT_ID) &&
     Boolean(formattedConfig?.SHAREPOINT_CLIENT_SECRET);
   const isSharePointEnabled = formattedConfig?.IS_SHAREPOINT_ENABLED === "1";
+  const isMicrosoftTodoConfigured =
+    Boolean(formattedConfig?.MICROSOFT_TODO_TENANT_ID) &&
+    Boolean(formattedConfig?.MICROSOFT_TODO_CLIENT_ID) &&
+    Boolean(formattedConfig?.MICROSOFT_TODO_CLIENT_SECRET);
+  const isMicrosoftTodoEnabled = formattedConfig?.IS_MICROSOFT_TODO_ENABLED === "1";
 
   return (
     <PageWrapper
@@ -65,6 +73,29 @@ const InstanceIntegrationsPage = observer(function InstanceIntegrationsPage(_pro
                   label="Configure"
                 />
               )
+            }
+          />
+          <AuthenticationMethodCard
+            name="Microsoft To Do"
+            // i18n-ignore: God Mode is English-only, like the SharePoint card above
+            description="People connect their own Microsoft To Do in their profile settings and get their work items there as tasks."
+            icon={<ListChecks className="h-5 w-5 text-secondary" aria-hidden="true" />}
+            config={
+              // Always the Configure button of the SharePoint card; once set up, the state is shown beside it
+              <div className="flex items-center gap-4">
+                {isMicrosoftTodoConfigured && (
+                  <span className="text-11 text-tertiary">{isMicrosoftTodoEnabled ? ENABLED : DISABLED}</span>
+                )}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  stretch="auto"
+                  nativeButton={false}
+                  render={<Link href={MICROSOFT_TODO_HREF} />}
+                  icon={<SettingsOutline className="h-4 w-4 p-0.5 text-tertiary" />}
+                  label="Configure" // i18n-ignore: God Mode is English-only, like the SharePoint card above
+                />
+              </div>
             }
           />
         </div>

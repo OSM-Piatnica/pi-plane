@@ -7,7 +7,7 @@
 
 import type React from "react";
 import type { LucideIcon } from "lucide-react";
-import { Activity } from "lucide-react";
+import { Activity, Plug } from "lucide-react";
 import { KeyOutline, LockOutline, SettingsOutline, SubscribeOutline, UserOutline } from "@makeplane/propel/icons";
 import { observer } from "mobx-react";
 import { useParams } from "react-router";
@@ -30,6 +30,7 @@ const ICONS: Record<TProfileSettingsTabs, LucideIcon | React.FC<ISvgIcons>> = {
   activity: Activity,
   preferences: SettingsOutline,
   notifications: SubscribeOutline,
+  connections: Plug,
   "api-tokens": KeyOutline,
 };
 

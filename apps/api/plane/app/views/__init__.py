@@ -39,6 +39,7 @@ from .project.issue_type import ProjectApprovalTypeEndpoint
 from .project.issue_type import ProjectIssueTypeViewSet, ProjectIssueTypeBulkAssignEndpoint, ProjectEpicsEndpoint
 
 from .user.instance_theme import UserInstanceThemeEndpoint
+from .user.microsoft_todo import MicrosoftTodoConnectionEndpoint
 from .user.base import (
     UserEndpoint,
     UpdateUserOnBoardedEndpoint,
