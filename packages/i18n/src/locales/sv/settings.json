@@ -41,7 +41,11 @@
     },
     "preferences": {
       "heading": "Preferenser",
-      "description": "Anpassa appupplevelsen efter hur du arbetar"
+      "description": "Anpassa appupplevelsen efter hur du arbetar",
+      "comment_submit_shortcut": {
+        "label": "Kortkommando för att skicka kommentarer",
+        "description": "Välj vilket kortkommando som skickar en kommentar."
+      }
     },
     "notifications": {
       "heading": "E-postaviseringar",

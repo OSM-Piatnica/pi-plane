@@ -60,6 +60,7 @@ export class ProfileStore implements IProfileStore {
     language: "",
     start_of_the_week: EStartOfTheWeek.MONDAY,
     weekend_days: null,
+    comment_submit_shortcut: "enter",
   };
 
   // services

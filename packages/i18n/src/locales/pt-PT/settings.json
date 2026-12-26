@@ -41,7 +41,11 @@
     },
     "preferences": {
       "heading": "Preferências",
-      "description": "Personalize a sua experiência no aplicativo do jeito que trabalha"
+      "description": "Personalize a sua experiência no aplicativo do jeito que trabalha",
+      "comment_submit_shortcut": {
+        "label": "Atalho para enviar comentários",
+        "description": "Escolha o atalho de teclado para enviar comentários."
+      }
     },
     "notifications": {
       "heading": "Notificações por e-mail",
