@@ -33,6 +33,8 @@ type UseYjsSetupArgs = {
 };
 
 const DEFAULT_MAX_RETRIES = 3;
+// WebSocket close code of a message over the server's size limit
+const MESSAGE_TOO_BIG_CLOSE_CODE = 1009;
 
 export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseYjsSetupArgs) => {
   // Current collaboration stage
@@ -144,10 +146,29 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
       }
     };
 
+    // An edit over the limit is sent again on every reconnect and refused every time, so stop here.
+    // This has to run on "disconnect": by the time "close" is emitted the provider has already scheduled a reconnect.
+    const handleDisconnect = ({ event }: { event?: { code?: number } }) => {
+      if (isDisposedRef.current || event?.code !== MESSAGE_TOO_BIG_CLOSE_CODE) return;
+
+      // Only the flag: the socket is closed already, and coming back to the tab or online tries once more.
+      provider.configuration.websocketProvider.shouldConnect = false;
+      retryCountRef.current = 0;
+
+      // i18n-ignore: internal error detail, the web app shows its own translated warning
+      const error: CollaborationError = { type: "message-too-large", message: "Edit is too large to send" };
+      const newStage = { kind: "disconnected" as const, error };
+      stageRef.current = newStage;
+      setStage(newStage);
+    };
+
     const handleClose = (closeEvent: { event?: { code?: number; reason?: string } }) => {
       if (isDisposedRef.current) return;
 
       const closeCode = closeEvent.event?.code;
+      // handled by handleDisconnect
+      if (closeCode === MESSAGE_TOO_BIG_CLOSE_CODE) return;
+
       const wsProvider = provider.configuration.websocketProvider;
       const shouldConnect = wsProvider.shouldConnect;
       const isForcedClose = isForcedCloseCode(closeCode) || forcedCloseSignalRef.current || shouldConnect === false;
@@ -199,6 +220,7 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
 
     provider.on("stateless", handleStateless);
     provider.on("close", handleClose);
+    provider.on("disconnect", handleDisconnect);
 
     setYjsSession({ provider, ydoc: provider.document });
 
@@ -263,6 +285,7 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
       try {
         provider.off("stateless", handleStateless);
         provider.off("close", handleClose);
+        provider.off("disconnect", handleDisconnect);
       } catch (error) {
         console.error(`Error unregistering close handler:`, error);
       }

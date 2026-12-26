@@ -113,6 +113,24 @@ describe("collaboration forced disconnection", () => {
     }
   );
 
+  it("stops at once when an edit is over the server's size limit, and tries again when back online", async () => {
+    const provider = testState.providers[0];
+    const { websocketProvider } = provider.configuration;
+    await act(() => {
+      // the order the v3 provider emits in: it decides whether to reconnect between these two
+      provider.emit("disconnect", { event: { code: 1009 } });
+      provider.emit("close", { event: { code: 1009 } });
+    });
+
+    expect(session?.state.stage).toMatchObject({ kind: "disconnected", error: { type: "message-too-large" } });
+    expect(websocketProvider.shouldConnect).toBe(false);
+
+    await act(() => window.dispatchEvent(new Event("online")));
+
+    expect(websocketProvider.shouldConnect).toBe(true);
+    expect(websocketProvider.connect).toHaveBeenCalledOnce();
+  });
+
   it("removes the listener and clears a pending forced-close signal when switching documents", async () => {
     const previousProvider = testState.providers[0];
     const off = vi.spyOn(previousProvider, "off");

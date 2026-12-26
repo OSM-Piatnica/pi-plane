@@ -9,17 +9,18 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import type { Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { EventToPayloadMap } from "@plane/editor";
+import type { EventToPayloadMap, TServerHandler } from "@plane/editor";
 
 type TUpdatePageProperties = (pageIds: string, action: "error", data: EventToPayloadMap["error"]) => void;
 
-const editor = vi.hoisted(() => ({ updatePageProperties: undefined as unknown }));
+const editor = vi.hoisted(() => ({ updatePageProperties: undefined as unknown, serverHandler: undefined as unknown }));
 const setToast = vi.hoisted(() => vi.fn());
 
 // The editor is the boundary: the test calls what it calls when the live server reports an error.
 vi.mock("@plane/editor", () => ({
-  CollaborativeDocumentEditorWithRef: (props: { updatePageProperties: unknown }) => {
+  CollaborativeDocumentEditorWithRef: (props: { updatePageProperties: unknown; serverHandler: unknown }) => {
     editor.updatePageProperties = props.updatePageProperties;
+    editor.serverHandler = props.serverHandler;
     return null;
   },
 }));
@@ -119,6 +120,21 @@ describe("a page too large to save", () => {
       title: "page_ui.realtime.save_failed",
       message: "page_content_limit_banner.message",
     });
+  });
+
+  it("shows both for an edit too large to send, which the server never reports", async () => {
+    await act(() =>
+      (editor.serverHandler as TServerHandler).onStateChange({
+        stage: { kind: "disconnected", error: { type: "message-too-large", message: "Edit is too large to send" } },
+        isServerSynced: false,
+        isServerDisconnected: true,
+      })
+    );
+
+    expect(banner()).toBe("page_content_limit_banner.message");
+    expect(setToast).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ title: "page_ui.realtime.save_failed" })
+    );
   });
 
   it("does not carry the banner over to another page", async () => {
