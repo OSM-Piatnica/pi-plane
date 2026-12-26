@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -56,5 +57,20 @@ describe("TitleUpdateManager", () => {
     // The flushed save is not repeated when the timer would have fired.
     await vi.advanceTimersByTimeAsync(5000);
     expect(mockGetPageService).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves a cleared title when the document unloads before the debounce fires", async () => {
+    vi.useFakeTimers();
+    mockGetPageService.mockClear().mockReturnValue({ updatePageProperties: mockUpdatePageProperties });
+    mockUpdatePageProperties.mockClear().mockResolvedValue({});
+    const manager = new TitleUpdateManager("doc-3", 5000);
+
+    manager.scheduleUpdate("", contextFor("u1"));
+    await manager.forceSave();
+
+    expect(mockUpdatePageProperties).toHaveBeenCalledExactlyOnceWith(
+      "doc-3",
+      expect.objectContaining({ data: { name: "" } })
+    );
   });
 });
