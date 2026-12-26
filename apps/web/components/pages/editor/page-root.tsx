@@ -65,7 +65,8 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
   // states
   const [editorReady, setEditorReady] = useState(false);
   const [collaborationState, setCollaborationState] = useState<CollaborationState | null>(null);
-  const [showContentTooLargeBanner, setShowContentTooLargeBanner] = useState(false);
+  // The id of the page that was too large to save: this component outlives a switch to another page.
+  const [tooLargePageId, setTooLargePageId] = useState<string | null>(null);
   // translation
   const { t } = useTranslation();
   // refs
@@ -115,11 +116,11 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
 
   // Type-safe error handler for content too large errors
   const errorHandler: PageUpdateHandler<"error"> = (params) => {
-    const { data } = params;
+    const { data, pageIds } = params;
 
     // Check if it's content too large error
-    if (data.error_code === "content_too_large") {
-      setShowContentTooLargeBanner(true);
+    if (data.error_code === "content_too_large" && page.id && pageIds.includes(page.id)) {
+      setTooLargePageId(page.id);
     }
 
     // Call original error handler if exists
@@ -174,7 +175,7 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
           isNavigationPaneOpen={isNavigationPaneOpen}
           page={page}
         />
-        {showContentTooLargeBanner && (
+        {tooLargePageId !== null && tooLargePageId === page.id && (
           <Banner placement="page" variant="warning" title={t("page_content_limit_banner.message")} />
         )}
         <PageEditorBody

@@ -108,6 +108,7 @@ function buildRealtimeConfig(webhookConnectionParams: TWebhookConnectionQueryPar
 export const PageEditorBody = observer(function PageEditorBody(props: Props) {
   const {
     config,
+    customRealtimeEventHandlers,
     editorForwardRef,
     handleEditorReady,
     handleOpenNavigationPane,
@@ -172,6 +173,7 @@ export const PageEditorBody = observer(function PageEditorBody(props: Props) {
     page,
     getUserDetails,
     handlers,
+    customRealtimeEventHandlers,
   });
 
   // Set syncing status when page changes and reset collaboration state

@@ -37,7 +37,7 @@
   "dependencies": {
     "@floating-ui/dom": "^1.7.1",
     "@floating-ui/react": "^0.27.20",
-    "@hocuspocus/provider": "2.15.2",
+    "@hocuspocus/provider": "3.4.4",
     "@makeplane/propel": "0.9.7",
     "@plane/blocks": "workspace:*",
     "@plane/constants": "workspace:*",
