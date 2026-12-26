@@ -76,6 +76,15 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     isContentEditable,
     editor: { setEditorRef },
   } = page;
+  // The backup save knows the size limit too, also when the live server's error never reached this page.
+  const handleFallbackSizeChange = useCallback((pageId: string, isTooLarge: boolean) => {
+    setTooLarge((current) => {
+      // A single edit too large to send has its own advice, which a backup save does not change.
+      if (current?.pageId === pageId && current.isSingleEdit) return current;
+      if (isTooLarge) return current?.pageId === pageId ? current : { pageId, isSingleEdit: false };
+      return current?.pageId === pageId ? null : current;
+    });
+  }, []);
   // page fallback
   const { isFetchingFallbackBinary } = usePageFallback({
     editorRef,
@@ -83,6 +92,7 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     page,
     collaborationState,
     updatePageDescription: handlers.updateDescription,
+    onTooLargeChange: handleFallbackSizeChange,
   });
 
   const handleEditorReady = useCallback(

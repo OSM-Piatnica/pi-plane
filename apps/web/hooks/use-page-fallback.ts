@@ -21,10 +21,12 @@ type TArgs = {
   collaborationState: CollaborationState | null;
   updatePageDescription: (data: TDocumentPayload) => Promise<void>;
   page: TPageInstance;
+  /** Told whether the API refuses the page as too large. The live server cannot report that while disconnected. */
+  onTooLargeChange: (pageId: string, isTooLarge: boolean) => void;
 };
 
 export const usePageFallback = (args: TArgs) => {
-  const { editorRef, fetchPageDescription, collaborationState, updatePageDescription, page } = args;
+  const { editorRef, fetchPageDescription, collaborationState, updatePageDescription, page, onTooLargeChange } = args;
   const hasShownFallbackToast = useRef(false);
   const isSavingRef = useRef(false);
   // The last save the API refused as too large: sending that much again cannot succeed.
@@ -69,7 +71,11 @@ export const usePageFallback = (args: TArgs) => {
 
       const size = encodedBinary.length + html.length + JSON.stringify(json).length;
       const refused = refusedSaveRef.current;
-      if (refused && refused.pageId === page.id && size >= refused.size) return;
+      if (refused && refused.pageId === page.id && size >= refused.size) {
+        // Reported again: the user may have been on another page since.
+        if (page.id) onTooLargeChange(page.id, true);
+        return;
+      }
 
       try {
         await updatePageDescription({
@@ -78,9 +84,13 @@ export const usePageFallback = (args: TArgs) => {
           description_json: json,
         });
       } catch (error: any) {
-        if (error?.response?.status === 413) refusedSaveRef.current = { pageId: page.id, size };
+        if (error?.response?.status === 413) {
+          refusedSaveRef.current = { pageId: page.id, size };
+          if (page.id) onTooLargeChange(page.id, true);
+        }
         throw error;
       }
+      if (page.id) onTooLargeChange(page.id, false);
     } catch (error: any) {
       console.error(error);
     } finally {
@@ -95,6 +105,7 @@ export const usePageFallback = (args: TArgs) => {
     page.id,
     page.description_html,
     page.name,
+    onTooLargeChange,
   ]);
 
   // Save once when the connection fails; after that only the autosave retries. Depending on the callback itself would

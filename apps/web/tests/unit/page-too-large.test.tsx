@@ -15,6 +15,7 @@ type TUpdatePageProperties = (pageIds: string, action: "error", data: EventToPay
 
 const editor = vi.hoisted(() => ({ updatePageProperties: undefined as unknown, serverHandler: undefined as unknown }));
 const setToast = vi.hoisted(() => vi.fn());
+const fallback = vi.hoisted(() => ({ onTooLargeChange: undefined as unknown }));
 
 // The editor is the boundary: the test calls what it calls when the live server reports an error.
 vi.mock("@plane/editor", () => ({
@@ -41,7 +42,12 @@ vi.mock("@/hooks/use-app-router", () => ({ useAppRouter: () => ({ push: vi.fn() 
 vi.mock("@/hooks/use-editor-flagging", () => ({
   useEditorFlagging: () => ({ document: { disabled: [], flagged: [] } }),
 }));
-vi.mock("@/hooks/use-page-fallback", () => ({ usePageFallback: () => ({ isFetchingFallbackBinary: false }) }));
+vi.mock("@/hooks/use-page-fallback", () => ({
+  usePageFallback: (args: { onTooLargeChange: unknown }) => {
+    fallback.onTooLargeChange = args.onTooLargeChange;
+    return { isFetchingFallbackBinary: false };
+  },
+}));
 vi.mock("@/hooks/use-page-filters", () => ({
   usePageFilters: () => ({ fontSize: "small-font", fontStyle: "sans-serif", isFullWidth: false }),
 }));
@@ -90,6 +96,9 @@ const renderPage = (id: string) => {
 
 const sendError = (pageId: string, data: EventToPayloadMap["error"]) =>
   act(() => (editor.updatePageProperties as TUpdatePageProperties)(pageId, "error", data));
+
+const backupSave = (pageId: string, isTooLarge: boolean) =>
+  act(() => (fallback.onTooLargeChange as (id: string, value: boolean) => void)(pageId, isTooLarge));
 
 const banner = () => container.querySelector('[role="alert"]')?.textContent;
 
@@ -144,6 +153,22 @@ describe("a page too large to save", () => {
     await renderPage("page-2");
 
     expect(banner()).toBeUndefined();
+  });
+
+  it("brings the banner back when the backup save is refused, until a save succeeds", async () => {
+    await backupSave("page-1", true);
+    expect(banner()).toBe("page_content_limit_banner.message");
+
+    await backupSave("page-1", false);
+    expect(banner()).toBeUndefined();
+  });
+
+  it("keeps the advice for a single too-large edit whatever the backup save finds", async () => {
+    await sendError("page-1", { ...tooLarge, error_code: "edit_too_large" });
+    await backupSave("page-1", true);
+    await backupSave("page-1", false);
+
+    expect(banner()).toBe("page_edit_too_large_banner.message");
   });
 
   it("shows only the toast for another save error", async () => {
