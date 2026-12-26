@@ -21,6 +21,7 @@ const { usePageFallback } = await import("../../hooks/use-page-fallback");
 const AUTO_SAVE_TIME = 30_000;
 const api = vi.fn<(document: TDocumentPayload) => Promise<void>>();
 let content = "";
+const onTooLargeChange = vi.fn<(pageId: string, isTooLarge: boolean) => void>();
 
 const editorRef = {
   current: {
@@ -33,6 +34,7 @@ function Harness() {
   const [html, setHtml] = useState("<p>saved</p>");
   usePageFallback({
     editorRef,
+    onTooLargeChange,
     fetchPageDescription: () => Promise.resolve(new Uint8Array([1]).buffer),
     collaborationState: {
       stage: { kind: "disconnected", error: { type: "forced-close", code: 4001, message: "" } },
@@ -67,6 +69,7 @@ beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => undefined);
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   api.mockReset();
+  onTooLargeChange.mockReset();
   content = "<p>a very large page</p>";
   root = createRoot(document.createElement("div"));
 });
@@ -87,6 +90,8 @@ describe("the backup save while disconnected", () => {
     await waitForAutoSave();
 
     expect(api).toHaveBeenCalledOnce();
+    // also reported on the attempts that are not sent
+    expect(onTooLargeChange.mock.calls).toEqual(Array(3).fill(["page-1", true]));
   });
 
   it("saves once the page has become smaller", async () => {
@@ -98,6 +103,7 @@ describe("the backup save while disconnected", () => {
 
     expect(api).toHaveBeenCalledTimes(2);
     expect(api).toHaveBeenLastCalledWith(expect.objectContaining({ description_html: "<p>less</p>" }));
+    expect(onTooLargeChange).toHaveBeenLastCalledWith("page-1", false);
   });
 
   it("retries another failure only on the autosave interval", async () => {
@@ -108,5 +114,6 @@ describe("the backup save while disconnected", () => {
     await waitForAutoSave();
 
     expect(api).toHaveBeenCalledTimes(2);
+    expect(onTooLargeChange).not.toHaveBeenCalled();
   });
 });
