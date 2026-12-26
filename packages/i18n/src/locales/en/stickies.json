@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Stickies",
-    "placeholder": "click to type here",
     "all": "All stickies",
-    "no-data": "Jot down an idea, capture an aha, or record a brainwave. Add a sticky to get started.",
     "add": "Add sticky",
     "search_placeholder": "Search by title",
     "delete": "Delete sticky",

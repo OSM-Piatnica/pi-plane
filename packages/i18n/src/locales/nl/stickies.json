@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Notities",
-    "placeholder": "klik om hier te typen",
     "all": "Alle notities",
-    "no-data": "Noteer een idee, leg een aha-moment vast of schrijf een ingeving op. Voeg een notitie toe om te beginnen.",
     "add": "Notitie toevoegen",
     "search_placeholder": "Zoeken op titel",
     "delete": "Notitie verwijderen",

@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Pracovná položka} few {Pracovné položky} other {Pracovných položiek}}",
-    "all": "Všetky pracovné položky",
     "edit": "Upraviť pracovnú položku",
     "title": {
       "label": "Názov pracovnej položky",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Archivácia pracovnej položky zlyhala. Skúste to prosím znova."
-      },
-      "banner_message": "Táto pracovná položka bola archivovaná. Prejdite do sekcie Archívy a obnovte ju.",
-      "go_to_archives": "Prejsť do archívov"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Kopírovať odkaz na pracovnú položku",
     "delete": {
-      "label": "Zmazať pracovnú položku",
-      "error": "Chyba pri mazaní pracovnej položky"
+      "label": "Zmazať pracovnú položku"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Zrušiť výber všetkého"
     },
     "open_in_full_screen": "Otvoriť pracovnú položku na celú obrazovku",
-    "vote": {
-      "click_to_upvote": "Kliknite pre hlasovanie hore",
-      "click_to_downvote": "Kliknite pre hlasovanie dole",
-      "click_to_view_upvotes": "Kliknite pre zobrazenie hlasov hore",
-      "click_to_view_downvotes": "Kliknite pre zobrazenie hlasov dole"
-    },
     "dates": {
       "help": {
         "finish": "Kedy v súčasnosti očakávame dokončenie práce.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Po termíne",
         "forecast_misses_deadline": "Dokončenie je po termíne",
-        "forecast_unknown": "Bez prognózy dokončenia",
         "planned_finish_passed": "Plánované dokončenie už uplynulo",
         "completed_late": "Dokončené neskoro"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID pracovnej položky bolo skopírované do schránky",
     "click_to_copy": "Kliknutím skopírujete",
     "asset_duplication_failed": "Duplikácia súboru zlyhala. Skúste to prosím neskôr.",
-    "required": "Toto pole je povinné",
     "no_siblings": "Žiadne súvisiace pracovné položky",
     "attachments": {
       "uploading": "Nahráva sa príloha...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Kliknite alebo sem presuňte súbor",
       "invalid_file": "Neplatný typ alebo veľkosť súboru (max. {size} MB)"
     },
-    "due_before_start": "Termín nemôže byť skorší ako dátum začiatku pracovnej položky.",
     "clear_filters": "Vymazať filtre",
     "add_to_cycle_success": "Pracovné položky boli úspešne pridané do cyklu.",
     "add_to_cycle_failed": "Vybrané pracovné položky sa nepodarilo pridať do cyklu. Skúste to prosím znova.",

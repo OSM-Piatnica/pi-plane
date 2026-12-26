@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Інтэграцыі",
-    "loading": "Загрузка",
-    "unauthorized": "У вас няма доступу да гэтай старонкі.",
-    "configure": "Наладзіць",
-    "not_enabled": "{name} не ўключана для гэтай працоўнай прасторы.",
-    "not_configured": "Не наладжана",
-    "disconnect_personal_account": "Адключыць асабісты ўліковы запіс {providerName}",
-    "not_configured_message_admin": "Інтэграцыя {name} не наладжана. Звярніцеся да адміністратара экзэмпляра, каб яе наладзіць.",
-    "not_configured_message_support": "Інтэграцыя {name} не наладжана. Звярніцеся ў службу падтрымкі, каб яе наладзіць.",
-    "external_api_unreachable": "Не ўдалося атрымаць доступ да знешняга API. Паспрабуйце яшчэ раз пазней.",
-    "error_fetching_supported_integrations": "Не ўдалося атрымаць спіс падтрымліваных інтэграцый. Паспрабуйце яшчэ раз пазней.",
-    "back_to_integrations": "Вярнуцца да інтэграцый",
-    "select_state": "Выбраць стан",
-    "set_state": "Задаць стан",
-    "choose_project": "Выберыце праект...",
-    "skip_backward_state_movement": "Не дапускаць вяртання працоўных элементаў у больш ранні стан пры абнаўленні PR"
+    "not_configured": "Не наладжана"
   }
 }

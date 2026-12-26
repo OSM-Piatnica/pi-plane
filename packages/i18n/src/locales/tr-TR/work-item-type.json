@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "İş Öğesi Tipleri",
-    "label_lowercase": "iş öğesi tipleri",
     "settings": {
       "set_as_default": "Varsayılan olarak ayarla"
     }

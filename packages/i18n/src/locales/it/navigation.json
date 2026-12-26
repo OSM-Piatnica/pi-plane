@@ -7,7 +7,6 @@
     "new_work_item": "Nuovo elemento di lavoro",
     "home": "Home",
     "inbox": "Posta in arrivo",
-    "workspace": "workspace",
     "views": "Visualizzazioni",
     "analytics": "Analisi",
     "work_items": "Elementi di lavoro",
@@ -15,13 +14,7 @@
     "modules": "Moduli",
     "intake": "Intake",
     "drafts": "Bozze",
-    "favorites": "Preferiti",
     "pro": "Pro",
-    "upgrade": "Aggiorna",
-    "pi_chat": "Plane AI",
-    "epics": "Epic",
-    "upgrade_plan": "Piano di aggiornamento",
-    "plane_pro": "Plane Pro",
-    "business": "Business"
+    "pi_chat": "Plane AI"
   }
 }

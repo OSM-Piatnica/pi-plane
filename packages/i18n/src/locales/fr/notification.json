@@ -24,11 +24,6 @@
       "snoozed": "Notification reportée",
       "unsnoozed": "Report de la notification annulé"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Sélectionnez pour voir les détails."
-      }
-    },
     "tabs": {
       "all": "Tout",
       "mentions": "Mentions"

@@ -24,11 +24,6 @@
       "snoozed": "Notifikasi ditunda",
       "unsnoozed": "Notifikasi dihapus tunda"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Pilih untuk melihat detail."
-      }
-    },
     "tabs": {
       "all": "Semua",
       "mentions": "Sebut"

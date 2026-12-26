@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Personal Access Tokens"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Default app",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Export to CSV with comma delimiter.",
-      "short_description": "CSV comma",
       "title": "CSV (comma)"
     },
     "csv_semicolon": {
       "description": "Export to CSV with semicolon delimiter for Excel.",
-      "short_description": "CSV semicolon",
       "title": "CSV (semicolon, Excel)"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "Loading templates…",
     "none": "No template",
     "select_placeholder": "Select a template"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "No views match the search criteria. \n Create a new view instead.",
-        "title": "No matching views"
-      }
-    }
   },
   "reject": "Reject",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "Type name"
           }
         },
-        "loading": "Loading templates…",
-        "none": "No template",
-        "select_placeholder": "Select a template",
         "table": {
           "download_template": "Download",
           "no_description": "No description",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "Project was created but some template settings could not be applied."
-          },
-          "create_failed": {
-            "message": "Please check the form and try again.",
-            "title": "Could not create template"
-          },
-          "created": {
-            "message": "The project template was saved.",
-            "title": "Template created"
           },
           "delete_failed": {
             "message": "Please try again.",
@@ -702,9 +676,7 @@
           "modal_intro": "Name the template and add a short note for the team. Then set default work item values—the same kind of title, description, assignees, and priority you use when creating a work item.",
           "name_required": "Template name is required",
           "project_required_for_scoped_fields": "Choose a project to set the state, labels, cycle and modules.",
-          "scope_hint": "Leave project empty to make this template available in every project. Project-specific fields (state, labels, cycle, modules) can only be saved when a project is selected.",
           "scope_hint_short": "Optional. If empty, the template is available in all projects. When set, assignee suggestions are limited to that project; otherwise, workspace members are used.",
-          "scope_project": "Limit to one project (optional)",
           "template_name_label": "Template name",
           "template_name_placeholder": "e.g. Bug report",
           "template_note_label": "Description (for your team)",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "Remove step",
           "workflow_title": "Acceptance workflow"
         },
-        "heading": "Work item templates",
         "table": {
           "name": "Template",
           "project": "Project",
@@ -727,14 +698,6 @@
         },
         "title": "Work item templates",
         "toasts": {
-          "create_failed": {
-            "message": "Please check the form and try again.",
-            "title": "Could not create template"
-          },
-          "created": {
-            "message": "The work item template was saved.",
-            "title": "Template created"
-          },
           "delete_failed": {
             "message": "Please try again.",
             "title": "Could not delete"

@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Integrări",
-    "loading": "Se încarcă",
-    "unauthorized": "Nu ești autorizat să vezi această pagină.",
-    "configure": "Configurează",
-    "not_enabled": "{name} nu este activat pentru acest workspace.",
-    "not_configured": "Neconfigurat",
-    "disconnect_personal_account": "Deconectează contul personal {providerName}",
-    "not_configured_message_admin": "Integrarea {name} nu este configurată. Te rugăm să contactezi administratorul instanței pentru a o configura.",
-    "not_configured_message_support": "Integrarea {name} nu este configurată. Te rugăm să contactezi suportul pentru a o configura.",
-    "external_api_unreachable": "Nu se poate accesa API-ul extern. Te rugăm să încerci din nou mai târziu.",
-    "error_fetching_supported_integrations": "Nu se pot prelua integrările suportate. Te rugăm să încerci din nou mai târziu.",
-    "back_to_integrations": "Înapoi la integrări",
-    "select_state": "Selectează Starea",
-    "set_state": "Setează Starea",
-    "choose_project": "Alege Proiectul...",
-    "skip_backward_state_movement": "Împiedică mutarea problemelor într-o stare anterioară din cauza actualizărilor PR"
+    "not_configured": "Neconfigurat"
   }
 }

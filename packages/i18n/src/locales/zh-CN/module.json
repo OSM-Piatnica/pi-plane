@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {模块} other {模块}}",
     "no_module": "无模块",
-    "select": "添加模块",
     "sub_issues": {
       "add": {
         "title": "是否同时添加子工作项？",

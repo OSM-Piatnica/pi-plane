@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Élément de travail} other {Éléments de travail}}",
-    "all": "Tous les éléments de travail",
     "edit": "Modifier l’élément de travail",
     "title": {
       "label": "Titre de l’élément de travail",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "L’élément de travail n’a pas pu être archivé. Veuillez réessayer."
-      },
-      "banner_message": "Cet élément de travail a été archivé. Accédez à la section Archives pour le restaurer.",
-      "go_to_archives": "Accéder aux archives"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Copier le lien de l’élément de travail",
     "delete": {
-      "label": "Supprimer l’élément de travail",
-      "error": "Erreur lors de la suppression de l’élément de travail"
+      "label": "Supprimer l’élément de travail"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Tout désélectionner"
     },
     "open_in_full_screen": "Ouvrir l’élément de travail en plein écran",
-    "vote": {
-      "click_to_upvote": "Cliquez pour voter pour",
-      "click_to_downvote": "Cliquez pour voter contre",
-      "click_to_view_upvotes": "Cliquez pour voir les votes pour",
-      "click_to_view_downvotes": "Cliquez pour voir les votes contre"
-    },
     "dates": {
       "help": {
         "finish": "Date à laquelle nous prévoyons actuellement que le travail soit terminé.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "En retard",
         "forecast_misses_deadline": "La fin est postérieure à la date d’échéance",
-        "forecast_unknown": "Aucune prévision de fin",
         "planned_finish_passed": "La fin prévue est dépassée",
         "completed_late": "Terminé en retard"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID de l'élément de travail copié dans le presse-papiers",
     "click_to_copy": "Cliquez pour copier",
     "asset_duplication_failed": "Échec de la duplication de la ressource. Veuillez réessayer plus tard.",
-    "required": "Ce champ est obligatoire",
     "no_siblings": "Aucun élément de travail du même niveau",
     "attachments": {
       "uploading": "Téléversement de la pièce jointe...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Cliquez ou glissez un fichier ici",
       "invalid_file": "Type ou taille de fichier non valide (max. {size} Mo)"
     },
-    "due_before_start": "La date d'échéance ne peut pas être antérieure à la date de début de l'élément de travail.",
     "clear_filters": "Effacer les filtres",
     "add_to_cycle_success": "Les éléments de travail ont été ajoutés au cycle avec succès.",
     "add_to_cycle_failed": "Les éléments de travail sélectionnés n'ont pas pu être ajoutés au cycle. Veuillez réessayer.",

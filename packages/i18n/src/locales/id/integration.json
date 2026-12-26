@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Integrasi",
-    "loading": "Memuat",
-    "unauthorized": "Anda tidak berwenang untuk melihat halaman ini.",
-    "configure": "Konfigurasi",
-    "not_enabled": "{name} tidak diaktifkan untuk workspace ini.",
-    "not_configured": "Tidak dikonfigurasi",
-    "disconnect_personal_account": "Putuskan akun personal {providerName}",
-    "not_configured_message_admin": "Integrasi {name} tidak dikonfigurasi. Silakan hubungi admin instansi Anda untuk mengonfigurasinya.",
-    "not_configured_message_support": "Integrasi {name} tidak dikonfigurasi. Silakan hubungi dukungan untuk mengonfigurasinya.",
-    "external_api_unreachable": "Tidak dapat mengakses API eksternal. Silakan coba lagi nanti.",
-    "error_fetching_supported_integrations": "Tidak dapat mengambil integrasi yang didukung. Silakan coba lagi nanti.",
-    "back_to_integrations": "Kembali ke integrasi",
-    "select_state": "Pilih Status",
-    "set_state": "Set Status",
-    "choose_project": "Pilih Projek...",
-    "skip_backward_state_movement": "Cegah item berpindah ke status sebelumnya karena pembaruan PR"
+    "not_configured": "Tidak dikonfigurasi"
   }
 }

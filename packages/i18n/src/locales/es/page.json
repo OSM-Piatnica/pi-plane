@@ -57,10 +57,6 @@
       "regenerate_response": "Volver a generar la respuesta",
       "replace_selection": "Reemplazar selección"
     },
-    "content_limit_banner": {
-      "dismiss": "Descartar la advertencia del límite de contenido",
-      "message": "Se alcanzó el límite de contenido y la sincronización en vivo está desactivada. Crea una página nueva o usa páginas anidadas para seguir sincronizando."
-    },
     "create_modal": {
       "creating": "Creando",
       "submit": "Crear página",

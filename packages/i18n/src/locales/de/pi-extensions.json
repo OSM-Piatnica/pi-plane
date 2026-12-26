@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Persönliche Zugriffstoken"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Standard-App",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Export als CSV mit Komma als Trennzeichen.",
-      "short_description": "CSV Komma",
       "title": "CSV (Komma)"
     },
     "csv_semicolon": {
       "description": "Export als CSV mit Semikolon als Trennzeichen für Excel.",
-      "short_description": "CSV Semikolon",
       "title": "CSV (Semikolon, Excel)"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "Vorlagen werden geladen…",
     "none": "Keine Vorlage",
     "select_placeholder": "Vorlage auswählen"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Keine Ansichten entsprechen den Suchkriterien. \n Erstellen Sie stattdessen eine neue Ansicht.",
-        "title": "Keine passenden Ansichten"
-      }
-    }
   },
   "reject": "Ablehnen",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "Typname"
           }
         },
-        "loading": "Vorlagen werden geladen…",
-        "none": "Keine Vorlage",
-        "select_placeholder": "Vorlage auswählen",
         "table": {
           "download_template": "Herunterladen",
           "no_description": "Keine Beschreibung",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "Das Projekt wurde erstellt, aber einige Vorlageneinstellungen konnten nicht angewendet werden."
-          },
-          "create_failed": {
-            "message": "Bitte überprüfen Sie das Formular und versuchen Sie es erneut.",
-            "title": "Vorlage konnte nicht erstellt werden"
-          },
-          "created": {
-            "message": "Die Projektvorlage wurde gespeichert.",
-            "title": "Vorlage erstellt"
           },
           "delete_failed": {
             "message": "Bitte versuchen Sie es erneut.",
@@ -702,9 +676,7 @@
           "modal_intro": "Benennen Sie die Vorlage und fügen Sie eine kurze Notiz für das Team hinzu. Legen Sie anschließend Standardwerte für Arbeitselemente fest – dieselben Angaben zu Titel, Beschreibung, Zugewiesenen und Priorität, die Sie beim Erstellen eines Arbeitselements verwenden.",
           "name_required": "Der Vorlagenname ist erforderlich",
           "project_required_for_scoped_fields": "Wählen Sie ein Projekt aus, um Status, Labels, Zyklus und Module festzulegen.",
-          "scope_hint": "Lassen Sie das Projekt leer, damit diese Vorlage in jedem Projekt verfügbar ist. Projektspezifische Felder (Status, Labels, Zyklus, Module) können nur gespeichert werden, wenn ein Projekt ausgewählt ist.",
           "scope_hint_short": "Optional. Wenn leer, ist die Vorlage in allen Projekten verfügbar. Wenn festgelegt, werden Vorschläge für Zugewiesene auf dieses Projekt beschränkt; andernfalls werden Mitglieder des Arbeitsbereichs verwendet.",
-          "scope_project": "Auf ein Projekt beschränken (optional)",
           "template_name_label": "Vorlagenname",
           "template_name_placeholder": "z.B. Fehlerbericht",
           "template_note_label": "Beschreibung (für Ihr Team)",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "Schritt entfernen",
           "workflow_title": "Abnahme-Ablauf"
         },
-        "heading": "Arbeitselement-Vorlagen",
         "table": {
           "name": "Vorlage",
           "project": "Projekt",
@@ -727,14 +698,6 @@
         },
         "title": "Arbeitselement-Vorlagen",
         "toasts": {
-          "create_failed": {
-            "message": "Bitte überprüfen Sie das Formular und versuchen Sie es erneut.",
-            "title": "Vorlage konnte nicht erstellt werden"
-          },
-          "created": {
-            "message": "Die Arbeitselement-Vorlage wurde gespeichert.",
-            "title": "Vorlage erstellt"
-          },
           "delete_failed": {
             "message": "Bitte versuchen Sie es erneut.",
             "title": "Löschen fehlgeschlagen"

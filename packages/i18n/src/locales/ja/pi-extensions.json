@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "個人アクセストークン"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "既定のアプリ",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "カンマ区切りでCSVにエクスポートします。",
-      "short_description": "CSVカンマ区切り",
       "title": "CSV（カンマ区切り）"
     },
     "csv_semicolon": {
       "description": "Excel用にセミコロン区切りでCSVにエクスポートします。",
-      "short_description": "CSVセミコロン区切り",
       "title": "CSV（セミコロン区切り、Excel）"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "テンプレートを読み込み中…",
     "none": "テンプレートなし",
     "select_placeholder": "テンプレートを選択"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "検索条件に一致するビューがありません。\n代わりに新しいビューを作成してください。",
-        "title": "一致するビューがありません"
-      }
-    }
   },
   "reject": "却下",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "タイプ名"
           }
         },
-        "loading": "テンプレートを読み込み中…",
-        "none": "テンプレートなし",
-        "select_placeholder": "テンプレートを選択",
         "table": {
           "download_template": "ダウンロード",
           "no_description": "説明なし",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "プロジェクトは作成されましたが、一部のテンプレート設定を適用できませんでした。"
-          },
-          "create_failed": {
-            "message": "フォームを確認して、もう一度お試しください。",
-            "title": "テンプレートを作成できませんでした"
-          },
-          "created": {
-            "message": "プロジェクトテンプレートを保存しました。",
-            "title": "テンプレートを作成しました"
           },
           "delete_failed": {
             "message": "もう一度お試しください。",
@@ -702,9 +676,7 @@
           "modal_intro": "テンプレート名を付け、チーム向けに簡単なメモを追加してください。その後、作業項目作成時と同じようなタイトル、説明、担当者、優先度などのデフォルト値を設定します。",
           "name_required": "テンプレート名は必須です",
           "project_required_for_scoped_fields": "状態、ラベル、サイクル、モジュールを設定するには、プロジェクトを選択してください。",
-          "scope_hint": "プロジェクトを空欄のままにすると、このテンプレートはすべてのプロジェクトで使用できます。プロジェクト固有のフィールド（状態、ラベル、サイクル、モジュール）は、プロジェクトを選択した場合のみ保存できます。",
           "scope_hint_short": "任意。空欄の場合、このテンプレートはすべてのプロジェクトで使用できます。設定すると、担当者の候補はそのプロジェクトに限定されます。それ以外の場合はワークスペースメンバーが使用されます。",
-          "scope_project": "1つのプロジェクトに限定（任意）",
           "template_name_label": "テンプレート名",
           "template_name_placeholder": "例：Bug report",
           "template_note_label": "説明（チーム向け）",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "ステップを削除",
           "workflow_title": "承認フロー"
         },
-        "heading": "作業項目テンプレート",
         "table": {
           "name": "テンプレート",
           "project": "プロジェクト",
@@ -727,14 +698,6 @@
         },
         "title": "作業項目テンプレート",
         "toasts": {
-          "create_failed": {
-            "message": "フォームを確認して、もう一度お試しください。",
-            "title": "テンプレートを作成できませんでした"
-          },
-          "created": {
-            "message": "作業項目テンプレートを保存しました。",
-            "title": "テンプレートを作成しました"
-          },
           "delete_failed": {
             "message": "もう一度お試しください。",
             "title": "削除できませんでした"

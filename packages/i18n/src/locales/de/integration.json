@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Integrationen",
-    "loading": "Wird geladen",
-    "unauthorized": "Sie sind nicht berechtigt, diese Seite anzuzeigen.",
-    "configure": "Konfigurieren",
-    "not_enabled": "{name} ist für diesen Arbeitsbereich nicht aktiviert.",
-    "not_configured": "Nicht konfiguriert",
-    "disconnect_personal_account": "Persönliches {providerName}-Konto trennen",
-    "not_configured_message_admin": "{name}-Integration ist nicht konfiguriert. Bitte kontaktieren Sie Ihren Instanz-Administrator, um sie zu konfigurieren.",
-    "not_configured_message_support": "{name}-Integration ist nicht konfiguriert. Bitte kontaktieren Sie den Support, um sie zu konfigurieren.",
-    "external_api_unreachable": "Zugriff auf die externe API nicht möglich. Bitte versuchen Sie es später erneut.",
-    "error_fetching_supported_integrations": "Unterstützte Integrationen können nicht abgerufen werden. Bitte versuchen Sie es später erneut.",
-    "back_to_integrations": "Zurück zu Integrationen",
-    "select_state": "Status auswählen",
-    "set_state": "Status setzen",
-    "choose_project": "Projekt auswählen...",
-    "skip_backward_state_movement": "Verhindern, dass Arbeitselemente durch PR-Updates in einen früheren Status verschoben werden"
+    "not_configured": "Nicht konfiguriert"
   }
 }

@@ -207,10 +207,6 @@
             "title": "Webhook oluşturulamadı",
             "message": "Webhook oluşturulamadı"
           },
-          "not_updated": {
-            "title": "Webhook güncellenemedi",
-            "message": "Webhook güncellenemedi"
-          },
           "secret_key_copied": {
             "message": "Gizli anahtar panoya kopyalandı."
           },

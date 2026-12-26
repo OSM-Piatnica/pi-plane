@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Token Akses Pribadi"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Aplikasi default",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Ekspor ke CSV dengan delimiter koma.",
-      "short_description": "CSV koma",
       "title": "CSV (koma)"
     },
     "csv_semicolon": {
       "description": "Ekspor ke CSV dengan delimiter titik koma untuk Excel.",
-      "short_description": "CSV titik koma",
       "title": "CSV (titik koma, Excel)"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "Memuat template…",
     "none": "Tidak ada template",
     "select_placeholder": "Pilih template"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Tidak ada tampilan yang cocok dengan kriteria pencarian. \n Buat tampilan baru sebagai gantinya.",
-        "title": "Tidak ada tampilan yang cocok"
-      }
-    }
   },
   "reject": "Tolak",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "Nama tipe"
           }
         },
-        "loading": "Memuat template…",
-        "none": "Tidak ada template",
-        "select_placeholder": "Pilih template",
         "table": {
           "download_template": "Unduh",
           "no_description": "Tidak ada deskripsi",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "Proyek berhasil dibuat tetapi beberapa pengaturan template tidak dapat diterapkan."
-          },
-          "create_failed": {
-            "message": "Silakan periksa formulir dan coba lagi.",
-            "title": "Tidak dapat membuat template"
-          },
-          "created": {
-            "message": "Template proyek berhasil disimpan.",
-            "title": "Template dibuat"
           },
           "delete_failed": {
             "message": "Silakan coba lagi.",
@@ -702,9 +676,7 @@
           "modal_intro": "Beri nama template dan tambahkan catatan singkat untuk tim. Kemudian atur nilai default item kerja—jenis judul, deskripsi, penugas, dan prioritas yang sama seperti saat Anda membuat item kerja.",
           "name_required": "Nama template diperlukan",
           "project_required_for_scoped_fields": "Pilih proyek untuk mengatur status, label, siklus, dan modul.",
-          "scope_hint": "Biarkan proyek kosong agar template ini tersedia di semua proyek. Bidang khusus proyek (status, label, siklus, modul) hanya dapat disimpan ketika proyek dipilih.",
           "scope_hint_short": "Opsional. Jika kosong, template tersedia di semua proyek. Jika diatur, saran penugas dibatasi pada proyek tersebut; jika tidak, anggota ruang kerja akan digunakan.",
-          "scope_project": "Batasi ke satu proyek (opsional)",
           "template_name_label": "Nama template",
           "template_name_placeholder": "mis. Laporan bug",
           "template_note_label": "Deskripsi (untuk tim Anda)",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "Hapus langkah",
           "workflow_title": "Alur akseptasi"
         },
-        "heading": "Template item kerja",
         "table": {
           "name": "Templat",
           "project": "Proyek",
@@ -727,14 +698,6 @@
         },
         "title": "Template item kerja",
         "toasts": {
-          "create_failed": {
-            "message": "Silakan periksa formulir dan coba lagi.",
-            "title": "Tidak dapat membuat template"
-          },
-          "created": {
-            "message": "Template item kerja berhasil disimpan.",
-            "title": "Template dibuat"
-          },
           "delete_failed": {
             "message": "Silakan coba lagi.",
             "title": "Tidak dapat menghapus"

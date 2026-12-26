@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {Modul} other {Module}}",
     "no_module": "Kein Modul",
-    "select": "Module hinzufügen",
     "sub_issues": {
       "add": {
         "title": "Auch die untergeordneten Arbeitselemente hinzufügen?",

@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Tokeny API"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Aplikacja domyślna",
@@ -71,12 +66,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Eksport do CSV z separatorem przecinek.",
-      "short_description": "CSV przecinek",
       "title": "CSV (przecinek)"
     },
     "csv_semicolon": {
       "description": "Eksport do CSV z separatorem średnik — dla Excela.",
-      "short_description": "CSV średnik",
       "title": "CSV (średnik, Excel)"
     }
   },
@@ -302,14 +295,6 @@
     "loading": "Ładowanie szablonów…",
     "none": "Bez szablonu",
     "select_placeholder": "Wybierz szablon"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Utwórz nowy widok.",
-        "title": "Brak pasujących widoków"
-      }
-    }
   },
   "reject": "Odrzuć",
   "schedule_analysis": {
@@ -637,9 +622,6 @@
             "type_name_placeholder": "Nazwa typu"
           }
         },
-        "loading": "Ładowanie szablonów…",
-        "none": "Bez szablonu",
-        "select_placeholder": "Wybierz szablon",
         "table": {
           "download_template": "Pobierz",
           "no_description": "Brak opisu",
@@ -652,14 +634,6 @@
           },
           "apply_followup_failed": {
             "message": "Projekt utworzono, ale część ustawień szablonu nie została zastosowana."
-          },
-          "create_failed": {
-            "message": "Sprawdź formularz i spróbuj ponownie.",
-            "title": "Nie udało się utworzyć szablonu"
-          },
-          "created": {
-            "message": "Szablon projektu został zapisany.",
-            "title": "Szablon utworzony"
           },
           "delete_failed": {
             "message": "Spróbuj ponownie.",
@@ -716,9 +690,7 @@
           "modal_intro": "Nadaj szablonowi nazwę i krótką notatkę dla zespołu. Poniżej ustaw domyślne wartości zadania — taki tytuł, opis, przypisania i priorytet, jak przy zwykłym tworzeniu zadania.",
           "name_required": "Nazwa szablonu jest wymagana",
           "project_required_for_scoped_fields": "Wybierz projekt, aby ustawić stan, etykiety, cykl i moduły.",
-          "scope_hint": "Pozostaw projekt pusty, aby szablon był dostępny w każdym projekcie. Pola zależne od projektu (stan, etykiety, cykl, moduły) zapiszesz tylko po wybraniu projektu.",
           "scope_hint_short": "Opcjonalnie. Pusty = szablon we wszystkich projektach. Gdy wybierzesz projekt, sugestie osób do przypisania ograniczają się do niego; bez projektu — do członków przestrzeni roboczej.",
-          "scope_project": "Ogranicz do jednego projektu (opcjonalnie)",
           "template_name_label": "Nazwa szablonu",
           "template_name_placeholder": "np. Zgłoszenie błędu",
           "template_note_label": "Opis (dla zespołu)",
@@ -732,7 +704,6 @@
           "workflow_step_remove": "Usuń krok",
           "workflow_title": "Przebieg akceptacji"
         },
-        "heading": "Szablony elementów pracy",
         "table": {
           "name": "Szablon",
           "project": "Projekt",
@@ -741,14 +712,6 @@
         },
         "title": "Szablony elementów pracy",
         "toasts": {
-          "create_failed": {
-            "message": "Sprawdź formularz i spróbuj ponownie.",
-            "title": "Nie udało się utworzyć"
-          },
-          "created": {
-            "message": "Zapisano szablon elementu pracy.",
-            "title": "Szablon utworzony"
-          },
           "delete_failed": {
             "message": "Spróbuj ponownie.",
             "title": "Nie udało się usunąć"

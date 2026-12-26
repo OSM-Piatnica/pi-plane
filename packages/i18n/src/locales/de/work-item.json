@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Arbeitselement} other {Arbeitselemente}}",
-    "all": "Alle Arbeitselemente",
     "edit": "Arbeitselement bearbeiten",
     "title": {
       "label": "Titel des Arbeitselements",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Archivierung des Arbeitselements fehlgeschlagen. Bitte versuchen Sie es erneut."
-      },
-      "banner_message": "Dieses Arbeitselement wurde archiviert. Rufen Sie den Bereich „Archive“ auf, um es wiederherzustellen.",
-      "go_to_archives": "Zu den Archiven"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Link zum Arbeitselement kopieren",
     "delete": {
-      "label": "Arbeitselement löschen",
-      "error": "Fehler beim Löschen des Arbeitselements"
+      "label": "Arbeitselement löschen"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Alle abwählen"
     },
     "open_in_full_screen": "Arbeitselement im Vollbild öffnen",
-    "vote": {
-      "click_to_upvote": "Klicken zum Hochstimmen",
-      "click_to_downvote": "Klicken zum Runterstimmen",
-      "click_to_view_upvotes": "Klicken, um Hochstimmen anzuzeigen",
-      "click_to_view_downvotes": "Klicken, um Runterstimmen anzuzeigen"
-    },
     "dates": {
       "help": {
         "finish": "Wann die Arbeit nach aktuellem Stand voraussichtlich fertig wird.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Überfällig",
         "forecast_misses_deadline": "Fertigstellung liegt nach dem Fälligkeitsdatum",
-        "forecast_unknown": "Keine Prognose für die Fertigstellung",
         "planned_finish_passed": "Geplante Fertigstellung ist verstrichen",
         "completed_late": "Verspätet abgeschlossen"
       },
@@ -305,7 +294,6 @@
     "id_copied": "Arbeitselement-ID in die Zwischenablage kopiert",
     "click_to_copy": "Zum Kopieren klicken",
     "asset_duplication_failed": "Duplizieren der Datei fehlgeschlagen. Bitte versuchen Sie es später erneut.",
-    "required": "Dies ist erforderlich",
     "no_siblings": "Keine verwandten Arbeitselemente",
     "attachments": {
       "uploading": "Anhang wird hochgeladen...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Klicken Sie oder ziehen Sie eine Datei hierher",
       "invalid_file": "Ungültiger Dateityp oder ungültige Dateigröße (max. {size} MB)"
     },
-    "due_before_start": "Das Fälligkeitsdatum darf nicht vor dem Startdatum des Arbeitselements liegen.",
     "clear_filters": "Filter entfernen",
     "add_to_cycle_success": "Arbeitselemente wurden erfolgreich zum Zyklus hinzugefügt.",
     "add_to_cycle_failed": "Die ausgewählten Arbeitselemente konnten dem Zyklus nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",

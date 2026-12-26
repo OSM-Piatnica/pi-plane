@@ -207,10 +207,6 @@
             "title": "Webhook niet aangemaakt",
             "message": "De webhook kon niet worden aangemaakt"
           },
-          "not_updated": {
-            "title": "Webhook niet bijgewerkt",
-            "message": "De webhook kon niet worden bijgewerkt"
-          },
           "secret_key_copied": {
             "message": "Geheime sleutel gekopieerd naar klembord."
           },

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Arbeitselementtypen",
-    "label_lowercase": "arbeitselementtypen",
     "settings": {
       "set_as_default": "Als Standard festlegen"
     }

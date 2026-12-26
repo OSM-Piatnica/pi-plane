@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Tích hợp",
-    "loading": "Đang tải",
-    "unauthorized": "Bạn không được phép xem trang này.",
-    "configure": "Cấu hình",
-    "not_enabled": "{name} không được kích hoạt cho workspace này.",
-    "not_configured": "Chưa được cấu hình",
-    "disconnect_personal_account": "Ngắt kết nối tài khoản {providerName} cá nhân",
-    "not_configured_message_admin": "Tích hợp {name} chưa được cấu hình. Vui lòng liên hệ quản trị viên để cấu hình.",
-    "not_configured_message_support": "Tích hợp {name} chưa được cấu hình. Vui lòng liên hệ hỗ trợ để cấu hình.",
-    "external_api_unreachable": "Không thể truy cập API bên ngoài. Vui lòng thử lại sau.",
-    "error_fetching_supported_integrations": "Không thể lấy các tích hợp được hỗ trợ. Vui lòng thử lại sau.",
-    "back_to_integrations": "Quay lại tích hợp",
-    "select_state": "Chọn trạng thái",
-    "set_state": "Cập nhật trạng thái",
-    "choose_project": "Chọn dự án...",
-    "skip_backward_state_movement": "Ngăn các vấn đề chuyển về trạng thái trước đó do cập nhật PR"
+    "not_configured": "Chưa được cấu hình"
   }
 }

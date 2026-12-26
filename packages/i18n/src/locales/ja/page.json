@@ -57,10 +57,6 @@
       "regenerate_response": "回答を再生成",
       "replace_selection": "選択範囲を置換"
     },
-    "content_limit_banner": {
-      "dismiss": "コンテンツ上限の警告を閉じる",
-      "message": "コンテンツの上限に達したため、ライブ同期がオフになっています。同期を続けるには、新しいページを作成するか、ネストされたページを使用してください。"
-    },
     "create_modal": {
       "creating": "作成中",
       "submit": "ページを作成",

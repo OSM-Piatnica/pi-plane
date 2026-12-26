@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Stickies",
-    "placeholder": "klicka för att skriva här",
     "all": "Alla Stickies",
-    "no-data": "Skriv ner en idé, fånga en snilleblixt eller notera en tanke. Lägg till en Sticky för att komma igång.",
     "add": "Lägg till Sticky",
     "search_placeholder": "Sök efter titel",
     "delete": "Ta bort Sticky",

@@ -19,7 +19,6 @@
     "end_date": "終了日",
     "in_your_timezone": "あなたのタイムゾーン",
     "transfer_work_items": "{count}件の作業項目を転送",
-    "date_range": "日付範囲",
     "active_cycle": {
       "label": "アクティブなサイクル",
       "progress": "進捗",
@@ -125,8 +124,6 @@
     "add_module": "モジュールを追加",
     "update_module": "モジュールを更新",
     "create_module": "モジュールを作成",
-    "archive_module": "モジュールをアーカイブ",
-    "restore_module": "モジュールを復元",
     "delete_module": "モジュールを削除",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "機能を管理"
         }
       }
-    },
-    "order_by": {
-      "status": "デフォルト（ステータス）",
-      "name": "名前",
-      "start_date": "開始日",
-      "manual": "手動"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "続行するには、プロジェクト名 {name} を入力してください："
     },
     "features": {
-      "pro_feature": "Pro機能",
       "update_error": "プロジェクト機能の更新中に問題が発生しました。もう一度お試しください。",
       "updated": "プロジェクト機能を更新しました。",
       "updating": "プロジェクト機能を更新しています..."

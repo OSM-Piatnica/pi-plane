@@ -7,7 +7,6 @@
     "new_work_item": "Новы элемент",
     "home": "Галоўная",
     "inbox": "Уваходныя",
-    "workspace": "Працоўная прастора",
     "views": "Прагляды",
     "analytics": "Аналітыка",
     "work_items": "Працоўныя элементы",
@@ -15,13 +14,7 @@
     "modules": "Модулі",
     "intake": "Intake",
     "drafts": "Чарнавікі",
-    "favorites": "Абранае",
     "pro": "Pro",
-    "upgrade": "Палепшыць",
-    "pi_chat": "Plane AI",
-    "epics": "Эпікі",
-    "upgrade_plan": "Палепшыць план",
-    "plane_pro": "Plane Pro",
-    "business": "Business"
+    "pi_chat": "Plane AI"
   }
 }

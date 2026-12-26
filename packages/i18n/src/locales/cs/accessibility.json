@@ -6,8 +6,6 @@
       "open_user_menu": "Otevřít uživatelské menu",
       "open_extended_sidebar": "Otevřít rozšířený postranní panel",
       "close_extended_sidebar": "Zavřít rozšířený postranní panel",
-      "open_workspace_menu": "Otevřít menu pracovního prostoru",
-      "close_workspace_menu": "Zavřít menu pracovního prostoru",
       "create_favorites_folder": "Vytvořit složku oblíbených",
       "open_folder": "Otevřít složku",
       "close_folder": "Zavřít složku",
@@ -17,8 +15,7 @@
       "open_project_menu": "Otevřít menu projektu",
       "close_project_menu": "Zavřít menu projektu",
       "collapse_sidebar": "Sbalit postranní panel",
-      "expand_sidebar": "Rozbalit postranní panel",
-      "edition_badge": "Otevřít modal placených plánů"
+      "expand_sidebar": "Rozbalit postranní panel"
     },
     "auth_forms": {
       "clear_email": "Vymazat e-mail",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Další akce",
-      "resize_column": "Změnit šířku sloupce",
-      "remove": "Odebrat"
+      "resize_column": "Změnit šířku sloupce"
     },
     "color_picker": {
       "open": "Otevřít výběr barvy",

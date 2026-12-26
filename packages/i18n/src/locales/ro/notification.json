@@ -24,11 +24,6 @@
       "snoozed": "Notificare amânată",
       "unsnoozed": "Notificare reactivată"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Selectează pentru a vedea detalii."
-      }
-    },
     "tabs": {
       "all": "Toate",
       "mentions": "Mențiuni"

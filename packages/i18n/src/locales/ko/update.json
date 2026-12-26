@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "업데이트 추가",
-    "add_update_placeholder": "여기에 업데이트를 입력하세요",
     "reaction": {
       "create": {
         "success": {

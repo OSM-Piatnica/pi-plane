@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Добави актуализация",
-    "add_update_placeholder": "Добавете актуализацията си тук",
     "reaction": {
       "create": {
         "success": {

@@ -57,10 +57,6 @@
       "regenerate_response": "Yanıtı yeniden oluştur",
       "replace_selection": "Seçimi değiştir"
     },
-    "content_limit_banner": {
-      "dismiss": "İçerik sınırı uyarısını kapat",
-      "message": "İçerik sınırına ulaşıldı ve canlı senkronizasyon kapalı. Senkronizasyona devam etmek için yeni bir sayfa oluşturun veya iç içe sayfalar kullanın."
-    },
     "create_modal": {
       "creating": "Oluşturuluyor",
       "submit": "Sayfa oluştur",

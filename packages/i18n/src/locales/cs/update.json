@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Přidat aktualizaci",
-    "add_update_placeholder": "Napište svou aktualizaci zde",
     "reaction": {
       "create": {
         "success": {

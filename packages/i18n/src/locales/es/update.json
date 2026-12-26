@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Agregar actualización",
-    "add_update_placeholder": "Escribe tu actualización aquí",
     "reaction": {
       "create": {
         "success": {

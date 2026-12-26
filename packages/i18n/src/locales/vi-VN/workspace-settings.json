@@ -207,10 +207,6 @@
             "title": "Chưa tạo Webhook",
             "message": "Không thể tạo webhook"
           },
-          "not_updated": {
-            "title": "Chưa cập nhật Webhook",
-            "message": "Không thể cập nhật webhook"
-          },
           "secret_key_copied": {
             "message": "Đã sao chép khóa bí mật vào bảng tạm."
           },

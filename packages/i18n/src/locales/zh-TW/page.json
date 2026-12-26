@@ -57,10 +57,6 @@
       "regenerate_response": "重新產生回應",
       "replace_selection": "取代選取內容"
     },
-    "content_limit_banner": {
-      "dismiss": "關閉內容上限警告",
-      "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
-    },
     "create_modal": {
       "creating": "建立中",
       "submit": "建立頁面",

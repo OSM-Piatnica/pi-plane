@@ -19,7 +19,6 @@
     "end_date": "Fecha de finalización",
     "in_your_timezone": "En tu zona horaria",
     "transfer_work_items": "Transferir {count} elementos de trabajo",
-    "date_range": "Rango de fechas",
     "active_cycle": {
       "label": "Ciclo activo",
       "progress": "Progreso",
@@ -125,8 +124,6 @@
     "add_module": "Agregar Módulo",
     "update_module": "Actualizar Módulo",
     "create_module": "Crear Módulo",
-    "archive_module": "Archivar Módulo",
-    "restore_module": "Restaurar Módulo",
     "delete_module": "Eliminar módulo",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Gestionar funciones"
         }
       }
-    },
-    "order_by": {
-      "status": "Predeterminado (estado)",
-      "name": "Nombre",
-      "start_date": "Fecha de inicio",
-      "manual": "Manual"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Escribe el nombre del proyecto {name} para continuar:"
     },
     "features": {
-      "pro_feature": "Función Pro",
       "update_error": "Algo salió mal al actualizar la función del proyecto. Inténtalo de nuevo.",
       "updated": "Función del proyecto actualizada correctamente.",
       "updating": "Actualizando función del proyecto..."

@@ -24,11 +24,6 @@
       "snoozed": "Odloženo",
       "unsnoozed": "Zrušeno odložení"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Vyberte pro podrobnosti."
-      }
-    },
     "tabs": {
       "all": "Vše",
       "mentions": "Zmínky"

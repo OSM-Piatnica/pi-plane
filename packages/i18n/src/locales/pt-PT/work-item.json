@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {Item de trabalho} other {Itens de trabalho}}",
-    "all": "Todos os Itens de trabalho",
     "edit": "Editar item de trabalho",
     "title": {
       "label": "Título do item de trabalho",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Não foi possível arquivar o item de trabalho. Por favor, tente novamente."
-      },
-      "banner_message": "Este item de trabalho foi arquivado. Aceda à secção Arquivos para o restaurar.",
-      "go_to_archives": "Ir para os arquivos"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Copiar link do item de trabalho",
     "delete": {
-      "label": "Eliminar item de trabalho",
-      "error": "Erro ao eliminar item de trabalho"
+      "label": "Eliminar item de trabalho"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Desmarcar tudo"
     },
     "open_in_full_screen": "Abrir item de trabalho em ecrã cheia",
-    "vote": {
-      "click_to_upvote": "Clique para votar a favor",
-      "click_to_downvote": "Clique para votar contra",
-      "click_to_view_upvotes": "Clique para ver os votos a favor",
-      "click_to_view_downvotes": "Clique para ver os votos contra"
-    },
     "dates": {
       "help": {
         "finish": "Quando esperamos atualmente que o trabalho termine.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Em atraso",
         "forecast_misses_deadline": "A conclusão é depois da data de vencimento",
-        "forecast_unknown": "Sem previsão de conclusão",
         "planned_finish_passed": "A conclusão planeada já passou",
         "completed_late": "Concluído com atraso"
       },
@@ -305,7 +294,6 @@
     "id_copied": "ID do item de trabalho copiado para a área de transferência",
     "click_to_copy": "Clique para copiar",
     "asset_duplication_failed": "Falha ao duplicar o recurso. Tente novamente mais tarde.",
-    "required": "Este campo é obrigatório",
     "no_siblings": "Nenhum item de trabalho irmão",
     "attachments": {
       "uploading": "Enviando anexo...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Clique ou arraste um ficheiro aqui",
       "invalid_file": "Tipo ou tamanho de ficheiro inválido (máx. {size} MB)"
     },
-    "due_before_start": "A data de vencimento não pode ser anterior à data de início do item de trabalho.",
     "clear_filters": "Limpar filtros",
     "add_to_cycle_success": "Itens de trabalho adicionados ao ciclo com sucesso.",
     "add_to_cycle_failed": "Não foi possível adicionar os itens de trabalho selecionados ao ciclo. Tente novamente.",

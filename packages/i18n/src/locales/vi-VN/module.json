@@ -1,8 +1,6 @@
 {
   "module": {
-    "label": "{count, plural, one {mô-đun} other {mô-đun}}",
     "no_module": "Không có mô-đun",
-    "select": "Thêm mô-đun",
     "sub_issues": {
       "add": {
         "title": "Thêm cả các mục công việc con?",

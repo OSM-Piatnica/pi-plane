@@ -57,10 +57,6 @@
       "regenerate_response": "Wygeneruj odpowiedź ponownie",
       "replace_selection": "Zastąp zaznaczenie"
     },
-    "content_limit_banner": {
-      "dismiss": "Zamknij ostrzeżenie o limicie treści",
-      "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj stron zagnieżdżonych, aby kontynuować synchronizację."
-    },
     "create_modal": {
       "creating": "Tworzenie",
       "submit": "Utwórz stronę",

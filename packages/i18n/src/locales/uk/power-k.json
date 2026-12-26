@@ -138,7 +138,6 @@
     "help_actions": {
       "open_keyboard_shortcuts": "Відкрити гарячі клавіші",
       "open_plane_documentation": "Відкрити документацію Pi-Plane",
-      "join_forum": "Приєднатися до нашого форуму",
       "report_bug": "Повідомити про помилку"
     },
     "page_placeholders": {

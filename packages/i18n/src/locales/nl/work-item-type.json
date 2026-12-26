@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Werkitemtypen",
-    "label_lowercase": "werkitemtypen",
     "settings": {
       "set_as_default": "Instellen als standaard"
     }

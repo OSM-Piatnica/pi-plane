@@ -6,8 +6,6 @@
       "open_user_menu": "打開用戶選單",
       "open_extended_sidebar": "打開擴展側邊欄",
       "close_extended_sidebar": "關閉擴展側邊欄",
-      "open_workspace_menu": "打開工作區選單",
-      "close_workspace_menu": "關閉工作區選單",
       "create_favorites_folder": "建立我的最愛資料夾",
       "open_folder": "打開資料夾",
       "close_folder": "關閉資料夾",
@@ -17,8 +15,7 @@
       "open_project_menu": "打開專案選單",
       "close_project_menu": "關閉專案選單",
       "collapse_sidebar": "摺疊側邊欄",
-      "expand_sidebar": "展開側邊欄",
-      "edition_badge": "打開付費計劃模態框"
+      "expand_sidebar": "展開側邊欄"
     },
     "auth_forms": {
       "clear_email": "清除電子郵件",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "更多操作",
-      "resize_column": "調整欄寬",
-      "remove": "移除"
+      "resize_column": "調整欄寬"
     },
     "color_picker": {
       "open": "開啟色彩選擇器",

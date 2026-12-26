@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Token di accesso personale"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "App predefinita",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Esporta in formato CSV con delimitatore virgola.",
-      "short_description": "CSV virgola",
       "title": "CSV (virgola)"
     },
     "csv_semicolon": {
       "description": "Esporta in formato CSV con delimitatore punto e virgola per Excel.",
-      "short_description": "CSV punto e virgola",
       "title": "CSV (punto e virgola, Excel)"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "Caricamento modelli…",
     "none": "Nessun modello",
     "select_placeholder": "Seleziona un modello"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Nessuna visualizzazione corrisponde ai criteri di ricerca. \n Crea una nuova visualizzazione invece.",
-        "title": "Nessuna visualizzazione corrispondente"
-      }
-    }
   },
   "reject": "Rifiuta",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "Nome del tipo"
           }
         },
-        "loading": "Caricamento modelli…",
-        "none": "Nessun modello",
-        "select_placeholder": "Seleziona un modello",
         "table": {
           "download_template": "Scarica",
           "no_description": "Nessuna descrizione",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "Il progetto è stato creato ma non è stato possibile applicare alcune impostazioni del modello."
-          },
-          "create_failed": {
-            "message": "Controlla il modulo e riprova.",
-            "title": "Impossibile creare il modello"
-          },
-          "created": {
-            "message": "Il modello di progetto è stato salvato.",
-            "title": "Modello creato"
           },
           "delete_failed": {
             "message": "Riprova.",
@@ -702,9 +676,7 @@
           "modal_intro": "Assegna un nome al modello e aggiungi una breve nota per il team. Poi imposta i valori predefiniti dell'elemento di lavoro: lo stesso tipo di titolo, descrizione, assegnatari e priorità che usi quando crei un elemento di lavoro.",
           "name_required": "Il nome del modello è obbligatorio",
           "project_required_for_scoped_fields": "Seleziona un progetto per impostare stato, etichette, ciclo e moduli.",
-          "scope_hint": "Lascia vuoto il progetto per rendere questo modello disponibile in ogni progetto. I campi specifici del progetto (stato, etichette, ciclo, moduli) possono essere salvati solo quando è selezionato un progetto.",
           "scope_hint_short": "Opzionale. Se vuoto, il modello è disponibile in tutti i progetti. Se impostato, i suggerimenti per gli assegnatari sono limitati a quel progetto; altrimenti vengono usati i membri dello spazio di lavoro.",
-          "scope_project": "Limita a un progetto (opzionale)",
           "template_name_label": "Nome del modello",
           "template_name_placeholder": "es. Segnalazione bug",
           "template_note_label": "Descrizione (per il tuo team)",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "Rimuovi passaggio",
           "workflow_title": "Flusso di accettazione"
         },
-        "heading": "Modelli di elementi di lavoro",
         "table": {
           "name": "Modello",
           "project": "Progetto",
@@ -727,14 +698,6 @@
         },
         "title": "Modelli di elementi di lavoro",
         "toasts": {
-          "create_failed": {
-            "message": "Controlla il modulo e riprova.",
-            "title": "Impossibile creare il modello"
-          },
-          "created": {
-            "message": "Il modello di elemento di lavoro è stato salvato.",
-            "title": "Modello creato"
-          },
           "delete_failed": {
             "message": "Riprova.",
             "title": "Impossibile eliminare"

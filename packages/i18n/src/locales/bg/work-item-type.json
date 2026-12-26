@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Типове работни елементи",
-    "label_lowercase": "типове работни елементи",
     "settings": {
       "set_as_default": "Задай по подразбиране"
     }

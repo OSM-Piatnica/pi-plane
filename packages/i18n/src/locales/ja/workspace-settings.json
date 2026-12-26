@@ -207,10 +207,6 @@
             "title": "Webhook作成失敗",
             "message": "Webhookを作成できませんでした"
           },
-          "not_updated": {
-            "title": "Webhook更新失敗",
-            "message": "Webhookを更新できませんでした"
-          },
           "secret_key_copied": {
             "message": "シークレットキーがクリップボードにコピーされました。"
           },

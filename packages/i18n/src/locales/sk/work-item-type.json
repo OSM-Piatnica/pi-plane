@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Typy pracovných položiek",
-    "label_lowercase": "typy pracovných položiek",
     "settings": {
       "set_as_default": "Nastaviť ako predvolený"
     }

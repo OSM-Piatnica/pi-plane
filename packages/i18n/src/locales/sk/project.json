@@ -19,7 +19,6 @@
     "end_date": "Dátum konca",
     "in_your_timezone": "Váš časový pásmo",
     "transfer_work_items": "Presunúť {count} pracovných položiek",
-    "date_range": "Dátumový rozsah",
     "active_cycle": {
       "label": "Aktívny cyklus",
       "progress": "Pokrok",
@@ -125,8 +124,6 @@
     "add_module": "Pridať modul",
     "update_module": "Aktualizovať modul",
     "create_module": "Vytvoriť modul",
-    "archive_module": "Archivovať modul",
-    "restore_module": "Obnoviť modul",
     "delete_module": "Zmazať modul",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Spravovať funkcie"
         }
       }
-    },
-    "order_by": {
-      "status": "Predvolené (stav)",
-      "name": "Názov",
-      "start_date": "Dátum začiatku",
-      "manual": "Manuálne"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Ak chcete pokračovať, zadajte názov projektu {name}:"
     },
     "features": {
-      "pro_feature": "Funkcia Pro",
       "update_error": "Pri aktualizácii funkcie projektu sa niečo pokazilo. Skúste to prosím znova.",
       "updated": "Funkcia projektu bola úspešne aktualizovaná.",
       "updating": "Aktualizácia funkcie projektu..."

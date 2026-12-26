@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Tipe Item Kerja",
-    "label_lowercase": "tipe item kerja",
     "settings": {
       "set_as_default": "Atur sebagai default"
     }

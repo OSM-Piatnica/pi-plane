@@ -24,11 +24,6 @@
       "snoozed": "Notificación pospuesta",
       "unsnoozed": "Notificación posposición cancelada"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Selecciona para ver detalles."
-      }
-    },
     "tabs": {
       "all": "Todo",
       "mentions": "Menciones"

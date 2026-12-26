@@ -7,7 +7,6 @@
     "new_work_item": "Nová pracovní položka",
     "home": "Domov",
     "inbox": "Doručená pošta",
-    "workspace": "Pracovní prostor",
     "views": "Pohledy",
     "analytics": "Analytika",
     "work_items": "Pracovní položky",
@@ -15,13 +14,7 @@
     "modules": "Moduly",
     "intake": "Příjem",
     "drafts": "Koncepty",
-    "favorites": "Oblíbené",
     "pro": "Pro",
-    "upgrade": "Upgradovat",
-    "pi_chat": "Plane AI",
-    "epics": "Epiky",
-    "upgrade_plan": "Plán upgradu",
-    "plane_pro": "Plane Pro",
-    "business": "Byznys"
+    "pi_chat": "Plane AI"
   }
 }

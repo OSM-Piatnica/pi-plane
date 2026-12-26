@@ -19,7 +19,6 @@
     "end_date": "Bitiş tarihi",
     "in_your_timezone": "Saat diliminizde",
     "transfer_work_items": "{count} iş öğesini aktar",
-    "date_range": "Tarih aralığı",
     "active_cycle": {
       "label": "Aktif döngü",
       "progress": "İlerleme",
@@ -125,8 +124,6 @@
     "add_module": "Modül Ekle",
     "update_module": "Modülü Güncelle",
     "create_module": "Modül Oluştur",
-    "archive_module": "Modülü Arşivle",
-    "restore_module": "Modülü Geri Yükle",
     "delete_module": "Modülü sil",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Özellikleri yönet"
         }
       }
-    },
-    "order_by": {
-      "status": "Varsayılan (durum)",
-      "name": "Ad",
-      "start_date": "Başlangıç tarihi",
-      "manual": "Manuel"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Devam etmek için proje adını ({name}) girin:"
     },
     "features": {
-      "pro_feature": "Pro özellik",
       "update_error": "Proje özelliği güncellenirken bir sorun oluştu. Lütfen tekrar deneyin.",
       "updated": "Proje özelliği başarıyla güncellendi.",
       "updating": "Proje özelliği güncelleniyor..."

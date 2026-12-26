@@ -277,8 +277,7 @@
       "link_inactive": "This invitation link is not active anymore.",
       "start_empty_project": "Or start from an empty project",
       "sign_in_continue": "Sign in to continue",
-      "star_github": "Star us on GitHub",
-      "join_community": "Join our community of active creators"
+      "star_github": "Star us on GitHub"
     }
   }
 }

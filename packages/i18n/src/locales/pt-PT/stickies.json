@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Notas adesivas",
-    "placeholder": "clique para digitar aqui",
     "all": "Todas as anotações",
-    "no-data": "Anote uma ideia, capture um insight ou registre uma onda cerebral. Adicione uma anotação para começar.",
     "add": "Adicionar anotação",
     "search_placeholder": "Pesquisar por título",
     "delete": "Eliminar anotação",

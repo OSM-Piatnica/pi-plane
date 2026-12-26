@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "整合",
-    "loading": "加載中",
-    "unauthorized": "您無權查看此頁面。",
-    "configure": "配置",
-    "not_enabled": "{name} 未為此工作區啟用。",
-    "not_configured": "未配置",
-    "disconnect_personal_account": "斷開個人 {providerName} 帳戶",
-    "not_configured_message_admin": "{name} 整合未配置。請聯繫您的實例管理員進行配置。",
-    "not_configured_message_support": "{name} 整合未配置。請聯絡支援進行配置。",
-    "external_api_unreachable": "無法存取外部 API。請稍後再試。",
-    "error_fetching_supported_integrations": "無法取得支援的整合。請稍後再試。",
-    "back_to_integrations": "返回整合",
-    "select_state": "選擇狀態",
-    "set_state": "設定狀態",
-    "choose_project": "選擇專案...",
-    "skip_backward_state_movement": "防止因 PR 更新而將問題移回較早的狀態"
+    "not_configured": "未配置"
   }
 }

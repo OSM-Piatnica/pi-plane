@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Loại mục công việc",
-    "label_lowercase": "loại mục công việc",
     "settings": {
       "set_as_default": "Đặt làm mặc định"
     }

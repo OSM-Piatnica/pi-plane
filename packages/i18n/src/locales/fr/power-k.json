@@ -138,7 +138,6 @@
     "help_actions": {
       "open_keyboard_shortcuts": "Ouvrir les raccourcis clavier",
       "open_plane_documentation": "Ouvrir la documentation Pi-Plane",
-      "join_forum": "Rejoindre notre forum",
       "report_bug": "Signaler un bug"
     },
     "page_placeholders": {

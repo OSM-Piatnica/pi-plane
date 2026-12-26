@@ -24,11 +24,6 @@
       "snoozed": "Notificação adiada",
       "unsnoozed": "Notificação reativada"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Selecione para ver os detalhes."
-      }
-    },
     "tabs": {
       "all": "Todos",
       "mentions": "Menções"

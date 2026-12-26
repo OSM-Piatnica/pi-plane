@@ -207,10 +207,6 @@
             "title": "Webhook no creado",
             "message": "No se pudo crear el webhook"
           },
-          "not_updated": {
-            "title": "Webhook no actualizado",
-            "message": "No se pudo actualizar el webhook"
-          },
           "secret_key_copied": {
             "message": "Clave secreta copiada al portapapeles."
           },

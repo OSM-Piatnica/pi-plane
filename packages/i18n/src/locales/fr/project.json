@@ -19,7 +19,6 @@
     "end_date": "Date de fin",
     "in_your_timezone": "Dans votre fuseau horaire",
     "transfer_work_items": "Transférer {count} éléments de travail",
-    "date_range": "Plage de dates",
     "active_cycle": {
       "label": "Cycle actif",
       "progress": "Progression",
@@ -125,8 +124,6 @@
     "add_module": "Ajouter un module",
     "update_module": "Mettre à jour le module",
     "create_module": "Créer un module",
-    "archive_module": "Archiver le module",
-    "restore_module": "Restaurer le module",
     "delete_module": "Supprimer le module",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Gérer les fonctionnalités"
         }
       }
-    },
-    "order_by": {
-      "status": "Par défaut (statut)",
-      "name": "Nom",
-      "start_date": "Date de début",
-      "manual": "Manuel"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Saisissez le nom du projet {name} pour continuer :"
     },
     "features": {
-      "pro_feature": "Fonctionnalité Pro",
       "update_error": "Une erreur s'est produite lors de la mise à jour de la fonctionnalité du projet. Veuillez réessayer.",
       "updated": "Fonctionnalité du projet mise à jour avec succès.",
       "updating": "Mise à jour de la fonctionnalité du projet..."

@@ -1,9 +1,7 @@
 {
   "stickies": {
     "title": "Notițe",
-    "placeholder": "click pentru a scrie aici",
     "all": "Toate notițele",
-    "no-data": "Notează o idee, surprinde un moment de inspirație sau înregistrează o idee. Adaugă o notiță pentru a începe.",
     "add": "Adaugă notiță",
     "search_placeholder": "Caută după titlu",
     "delete": "Șterge notița",

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Arbetsuppgiftstyper",
-    "label_lowercase": "arbetsuppgiftstyper",
     "settings": {
       "set_as_default": "Ange som standard"
     }

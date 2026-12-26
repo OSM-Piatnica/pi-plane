@@ -207,10 +207,6 @@
             "title": "웹훅 생성되지 않음",
             "message": "웹훅을 생성할 수 없습니다"
           },
-          "not_updated": {
-            "title": "웹훅 업데이트되지 않음",
-            "message": "웹훅을 업데이트할 수 없습니다"
-          },
           "secret_key_copied": {
             "message": "비밀 키가 클립보드에 복사되었습니다."
           },

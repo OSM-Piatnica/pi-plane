@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "Тыпы працоўных элементаў",
-    "label_lowercase": "тыпы працоўных элементаў",
     "settings": {
       "set_as_default": "Зрабіць тыпам па змаўчанні"
     }

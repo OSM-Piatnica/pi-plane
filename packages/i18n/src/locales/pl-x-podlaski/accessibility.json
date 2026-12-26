@@ -6,8 +6,6 @@
       "open_user_menu": "Otwórz menu użytkownika",
       "open_extended_sidebar": "Otwórz rozszerzony pasek boczny",
       "close_extended_sidebar": "Zamknij rozszerzony pasek boczny",
-      "open_workspace_menu": "Otwórz menu obszaru roboczego",
-      "close_workspace_menu": "Zamknij menu obszaru roboczego",
       "create_favorites_folder": "Utwórz folder ulubionych",
       "open_folder": "Otwórz folder",
       "close_folder": "Zamknij folder",
@@ -17,8 +15,7 @@
       "open_project_menu": "Otwórz menu projektu",
       "close_project_menu": "Zamknij menu projektu",
       "collapse_sidebar": "Zwiń pasek boczny",
-      "expand_sidebar": "Rozwiń pasek boczny",
-      "edition_badge": "Otwórz modal płatnych planów"
+      "expand_sidebar": "Rozwiń pasek boczny"
     },
     "auth_forms": {
       "clear_email": "Wyczyść e-mail",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Więcej akcji",
-      "resize_column": "Zmień szerokość kolumny",
-      "remove": "Usuń"
+      "resize_column": "Zmień szerokość kolumny"
     },
     "color_picker": {
       "open": "Otwórz próbnik kolorów",

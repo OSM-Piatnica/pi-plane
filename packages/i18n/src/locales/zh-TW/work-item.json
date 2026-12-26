@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {工作事項} other {工作事項}}",
-    "all": "所有工作事項",
     "edit": "編輯工作事項",
     "title": {
       "label": "工作事項標題",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "無法封存工作事項。請再試一次。"
-      },
-      "banner_message": "此工作事項已封存。請前往封存區段以還原它。",
-      "go_to_archives": "前往封存"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "複製工作事項連結",
     "delete": {
-      "label": "刪除工作事項",
-      "error": "刪除工作事項時發生錯誤"
+      "label": "刪除工作事項"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "取消全選"
     },
     "open_in_full_screen": "以全螢幕開啟工作事項",
-    "vote": {
-      "click_to_upvote": "點擊贊成",
-      "click_to_downvote": "點擊反對",
-      "click_to_view_upvotes": "點擊查看贊成票",
-      "click_to_view_downvotes": "點擊查看反對票"
-    },
     "dates": {
       "help": {
         "finish": "我們目前預計工作結束的時間。",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "已逾期",
         "forecast_misses_deadline": "結束時間晚於截止日期",
-        "forecast_unknown": "尚無結束預測",
         "planned_finish_passed": "計畫結束時間已過",
         "completed_late": "逾期完成"
       },
@@ -305,7 +294,6 @@
     "id_copied": "工作事項 ID 已複製到剪貼簿",
     "click_to_copy": "點擊複製",
     "asset_duplication_failed": "資源複製失敗。請稍後再試。",
-    "required": "此項為必填",
     "no_siblings": "沒有同層級的工作事項",
     "attachments": {
       "uploading": "正在上傳附件...",
@@ -322,7 +310,6 @@
       "click_or_drag": "點擊或將檔案拖曳到此處",
       "invalid_file": "檔案類型或大小無效（最大 {size} MB）"
     },
-    "due_before_start": "截止日期不能早於工作事項的開始日期。",
     "clear_filters": "清除過濾器",
     "add_to_cycle_success": "工作事項已成功加入週期。",
     "add_to_cycle_failed": "無法將所選工作事項加入週期。請再試一次。",

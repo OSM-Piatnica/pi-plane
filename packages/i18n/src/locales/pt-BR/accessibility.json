@@ -6,8 +6,6 @@
       "open_user_menu": "Abrir menu do usuário",
       "open_extended_sidebar": "Abrir barra lateral estendida",
       "close_extended_sidebar": "Fechar barra lateral estendida",
-      "open_workspace_menu": "Abrir menu do espaço de trabalho",
-      "close_workspace_menu": "Fechar menu do espaço de trabalho",
       "create_favorites_folder": "Criar pasta de favoritos",
       "open_folder": "Abrir pasta",
       "close_folder": "Fechar pasta",
@@ -17,8 +15,7 @@
       "open_project_menu": "Abrir menu do projeto",
       "close_project_menu": "Fechar menu do projeto",
       "collapse_sidebar": "Recolher barra lateral",
-      "expand_sidebar": "Expandir barra lateral",
-      "edition_badge": "Abrir modal de planos pagos"
+      "expand_sidebar": "Expandir barra lateral"
     },
     "auth_forms": {
       "clear_email": "Limpar e-mail",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Mais ações",
-      "resize_column": "Redimensionar coluna",
-      "remove": "Remover"
+      "resize_column": "Redimensionar coluna"
     },
     "color_picker": {
       "open": "Abrir seletor de cor",

@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {mục công việc} other {mục công việc}}",
-    "all": "Tất cả mục công việc",
     "edit": "Chỉnh sửa mục công việc",
     "title": {
       "label": "Tiêu đề mục công việc",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "Không thể lưu trữ mục công việc. Vui lòng thử lại."
-      },
-      "banner_message": "Mục công việc này đã được lưu trữ. Truy cập mục Lưu trữ để khôi phục.",
-      "go_to_archives": "Đi đến lưu trữ"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "Sao chép liên kết mục công việc",
     "delete": {
-      "label": "Xóa mục công việc",
-      "error": "Đã xảy ra lỗi khi xóa mục công việc"
+      "label": "Xóa mục công việc"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Bỏ chọn tất cả"
     },
     "open_in_full_screen": "Mở mục công việc trong chế độ toàn màn hình",
-    "vote": {
-      "click_to_upvote": "Nhấp để bỏ phiếu thuận",
-      "click_to_downvote": "Nhấp để bỏ phiếu chống",
-      "click_to_view_upvotes": "Nhấp để xem phiếu thuận",
-      "click_to_view_downvotes": "Nhấp để xem phiếu chống"
-    },
     "dates": {
       "help": {
         "finish": "Thời điểm hiện tại chúng tôi dự kiến công việc sẽ kết thúc.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Quá hạn",
         "forecast_misses_deadline": "Ngày kết thúc sau ngày hết hạn",
-        "forecast_unknown": "Chưa có dự báo kết thúc",
         "planned_finish_passed": "Ngày kết thúc dự kiến đã qua",
         "completed_late": "Hoàn thành trễ"
       },
@@ -305,7 +294,6 @@
     "id_copied": "Đã sao chép ID mục công việc vào bộ nhớ tạm",
     "click_to_copy": "Nhấp để sao chép",
     "asset_duplication_failed": "Nhân bản tài nguyên thất bại. Vui lòng thử lại sau.",
-    "required": "Trường này là bắt buộc",
     "no_siblings": "Không có mục công việc cùng cấp",
     "attachments": {
       "uploading": "Đang tải lên tệp đính kèm...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Nhấp hoặc kéo tệp vào đây",
       "invalid_file": "Loại hoặc kích thước tệp không hợp lệ (tối đa {size} MB)"
     },
-    "due_before_start": "Ngày đến hạn không thể trước ngày bắt đầu của mục công việc.",
     "clear_filters": "Xóa bộ lọc",
     "add_to_cycle_success": "Đã thêm các mục công việc vào chu kỳ thành công.",
     "add_to_cycle_failed": "Không thể thêm các mục công việc đã chọn vào chu kỳ. Vui lòng thử lại.",

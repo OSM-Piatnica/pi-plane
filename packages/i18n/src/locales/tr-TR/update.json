@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Güncelleme Ekle",
-    "add_update_placeholder": "Buraya güncelleme ekleyin",
     "reaction": {
       "create": {
         "success": {

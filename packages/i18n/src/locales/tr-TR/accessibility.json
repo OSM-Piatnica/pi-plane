@@ -6,8 +6,6 @@
       "open_user_menu": "Kullanıcı menüsünü aç",
       "open_extended_sidebar": "Genişletilmiş kenar çubuğunu aç",
       "close_extended_sidebar": "Genişletilmiş kenar çubuğunu kapat",
-      "open_workspace_menu": "Çalışma alanı menüsünü aç",
-      "close_workspace_menu": "Çalışma alanı menüsünü kapat",
       "create_favorites_folder": "Favoriler klasörü oluştur",
       "open_folder": "Klasörü aç",
       "close_folder": "Klasörü kapat",
@@ -17,8 +15,7 @@
       "open_project_menu": "Proje menüsünü aç",
       "close_project_menu": "Proje menüsünü kapat",
       "collapse_sidebar": "Kenar çubuğunu daralt",
-      "expand_sidebar": "Kenar çubuğunu genişlet",
-      "edition_badge": "Ücretli planlar modalını aç"
+      "expand_sidebar": "Kenar çubuğunu genişlet"
     },
     "auth_forms": {
       "clear_email": "E-postayı temizle",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Diğer işlemler",
-      "resize_column": "Sütun genişliğini değiştir",
-      "remove": "Kaldır"
+      "resize_column": "Sütun genişliğini değiştir"
     },
     "color_picker": {
       "open": "Renk seçiciyi aç",

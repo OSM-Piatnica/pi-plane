@@ -7,7 +7,6 @@
     "new_work_item": "Nieuw werkitem",
     "home": "Home",
     "inbox": "Inbox",
-    "workspace": "Werkruimte",
     "views": "Weergaven",
     "analytics": "Analyses",
     "work_items": "Werkitems",
@@ -15,13 +14,7 @@
     "modules": "Modules",
     "intake": "Intake",
     "drafts": "Concepten",
-    "favorites": "Favorieten",
     "pro": "Pro",
-    "upgrade": "Upgraden",
-    "pi_chat": "Plane AI",
-    "epics": "Epics",
-    "upgrade_plan": "Abonnement upgraden",
-    "plane_pro": "Plane Pro",
-    "business": "Business"
+    "pi_chat": "Plane AI"
   }
 }

@@ -1,7 +1,5 @@
 {
   "work_item_types": {
-    "label": "워크 아이템 타입",
-    "label_lowercase": "워크 아이템 타입",
     "settings": {
       "set_as_default": "기본값으로 설정"
     }

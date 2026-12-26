@@ -1,7 +1,5 @@
 {
   "updates": {
-    "add_update": "Lägg till uppdatering",
-    "add_update_placeholder": "Skriv din uppdatering här",
     "reaction": {
       "create": {
         "success": {

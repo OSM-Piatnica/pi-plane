@@ -6,8 +6,6 @@
       "open_user_menu": "Öppna användarmeny",
       "open_extended_sidebar": "Öppna utökad sidopanel",
       "close_extended_sidebar": "Stäng utökad sidopanel",
-      "open_workspace_menu": "Öppna arbetsytans meny",
-      "close_workspace_menu": "Stäng arbetsytans meny",
       "create_favorites_folder": "Skapa favoritmapp",
       "open_folder": "Öppna mapp",
       "close_folder": "Stäng mapp",
@@ -17,8 +15,7 @@
       "open_project_menu": "Öppna projektmeny",
       "close_project_menu": "Stäng projektmeny",
       "collapse_sidebar": "Fäll ihop sidopanelen",
-      "expand_sidebar": "Expandera sidopanelen",
-      "edition_badge": "Öppna dialogrutan för betalplaner"
+      "expand_sidebar": "Expandera sidopanelen"
     },
     "auth_forms": {
       "clear_email": "Rensa e-postadress",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Fler åtgärder",
-      "resize_column": "Ändra kolumnbredd",
-      "remove": "Ta bort"
+      "resize_column": "Ändra kolumnbredd"
     },
     "color_picker": {
       "open": "Öppna färgväljare",

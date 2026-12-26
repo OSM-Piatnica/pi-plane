@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {İş öğesi} other {İş öğeleri}}",
-    "all": "Tüm İş Öğeleri",
     "edit": "İş öğesini düzenle",
     "title": {
       "label": "İş öğesi başlığı",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "İş öğesi arşivlenemedi. Lütfen tekrar deneyin."
-      },
-      "banner_message": "Bu iş öğesi arşivlendi. Geri yüklemek için Arşivler bölümüne gidin.",
-      "go_to_archives": "Arşivlere git"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "İş öğesi bağlantısını kopyala",
     "delete": {
-      "label": "İş öğesini sil",
-      "error": "İş öğesi silinirken hata oluştu"
+      "label": "İş öğesini sil"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "Tümünü seçme"
     },
     "open_in_full_screen": "İş öğesini tam ekranda aç",
-    "vote": {
-      "click_to_upvote": "Olumlu oy vermek için tıklayın",
-      "click_to_downvote": "Olumsuz oy vermek için tıklayın",
-      "click_to_view_upvotes": "Olumlu oyları görüntülemek için tıklayın",
-      "click_to_view_downvotes": "Olumsuz oyları görüntülemek için tıklayın"
-    },
     "dates": {
       "help": {
         "finish": "Çalışmanın şu anda ne zaman bitmesini beklediğimiz.",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "Gecikmiş",
         "forecast_misses_deadline": "Bitiş, son tarihten sonra",
-        "forecast_unknown": "Bitiş tahmini yok",
         "planned_finish_passed": "Planlanan bitiş geçti",
         "completed_late": "Geç tamamlandı"
       },
@@ -305,7 +294,6 @@
     "id_copied": "İş öğesi kimliği panoya kopyalandı",
     "click_to_copy": "Kopyalamak için tıklayın",
     "asset_duplication_failed": "Varlık çoğaltma başarısız oldu. Lütfen daha sonra tekrar deneyin.",
-    "required": "Bu alan zorunludur",
     "no_siblings": "Kardeş iş öğesi yok",
     "attachments": {
       "uploading": "Ek yükleniyor...",
@@ -322,7 +310,6 @@
       "click_or_drag": "Bir dosyayı buraya tıklayın veya sürükleyin",
       "invalid_file": "Geçersiz dosya türü veya boyutu (maks. {size} MB)"
     },
-    "due_before_start": "Bitiş tarihi, iş öğesinin başlangıç tarihinden önce olamaz.",
     "clear_filters": "Filtreleri temizle",
     "add_to_cycle_success": "İş öğeleri döngüye başarıyla eklendi.",
     "add_to_cycle_failed": "Seçilen iş öğeleri döngüye eklenemedi. Lütfen tekrar deneyin.",

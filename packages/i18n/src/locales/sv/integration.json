@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Integrationer",
-    "loading": "Läser in",
-    "unauthorized": "Du har inte behörighet att visa den här sidan.",
-    "configure": "Konfigurera",
-    "not_enabled": "{name} är inte aktiverat för den här arbetsytan.",
-    "not_configured": "Inte konfigurerad",
-    "disconnect_personal_account": "Koppla från det personliga {providerName}-kontot",
-    "not_configured_message_admin": "{name}-integrationen är inte konfigurerad. Kontakta administratören för din instans för att konfigurera den.",
-    "not_configured_message_support": "{name}-integrationen är inte konfigurerad. Kontakta supporten för att konfigurera den.",
-    "external_api_unreachable": "Det går inte att nå det externa API:et. Försök igen senare.",
-    "error_fetching_supported_integrations": "Det går inte att hämta integrationerna som stöds. Försök igen senare.",
-    "back_to_integrations": "Tillbaka till integrationer",
-    "select_state": "Välj status",
-    "set_state": "Ange status",
-    "choose_project": "Välj projekt...",
-    "skip_backward_state_movement": "Förhindra att ärenden flyttas till en tidigare status på grund av PR-uppdateringar"
+    "not_configured": "Inte konfigurerad"
   }
 }

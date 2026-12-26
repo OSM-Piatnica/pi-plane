@@ -1,20 +1,6 @@
 {
   "integrations": {
     "integrations": "Entegrasyonlar",
-    "loading": "Yükleniyor",
-    "unauthorized": "Bu sayfayı görüntüleme yetkiniz yok.",
-    "configure": "Yapılandır",
-    "not_enabled": "{name} bu workspace için etkinleştirilmemiş.",
-    "not_configured": "Yapılandırılmamış",
-    "disconnect_personal_account": "Kişisel {providerName} hesabını bağlantıdan kes",
-    "not_configured_message_admin": "{name} entegrasyonu yapılandırılmamış. Lütfen yapılandırmak için instance admininizle iletişime geçin.",
-    "not_configured_message_support": "{name} entegrasyonu yapılandırılmamış. Lütfen yapılandırmak için destekle iletişime geçin.",
-    "external_api_unreachable": "Harici API'ye erişilemiyor. Lütfen daha sonra tekrar deneyin.",
-    "error_fetching_supported_integrations": "Desteklenen entegrasyonlar getirilemedi. Lütfen daha sonra tekrar deneyin.",
-    "back_to_integrations": "Entegrasyonlara geri dön",
-    "select_state": "Durum Seçin",
-    "set_state": "Durumu Ayarla",
-    "choose_project": "Proje Seçin...",
-    "skip_backward_state_movement": "PR güncellemeleri nedeniyle sorunların önceki bir duruma taşınmasını önle"
+    "not_configured": "Yapılandırılmamış"
   }
 }

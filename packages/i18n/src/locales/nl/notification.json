@@ -24,11 +24,6 @@
       "snoozed": "Melding gesnoozed",
       "unsnoozed": "Snooze van melding opgeheven"
     },
-    "empty_state": {
-      "detail": {
-        "title": "Selecteer om details te bekijken."
-      }
-    },
     "tabs": {
       "all": "Alles",
       "mentions": "Vermeldingen"

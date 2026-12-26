@@ -24,11 +24,6 @@
       "snoozed": "通知已延後",
       "unsnoozed": "通知已取消延後"
     },
-    "empty_state": {
-      "detail": {
-        "title": "選擇以檢視詳細資訊。"
-      }
-    },
     "tabs": {
       "all": "全部",
       "mentions": "提及"

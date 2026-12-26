@@ -19,7 +19,6 @@
     "end_date": "Tanggal akhir",
     "in_your_timezone": "Di zona waktu Anda",
     "transfer_work_items": "Transfer {count} item kerja",
-    "date_range": "Rentang tanggal",
     "active_cycle": {
       "label": "Siklus aktif",
       "progress": "Kemajuan",
@@ -125,8 +124,6 @@
     "add_module": "Tambah Modul",
     "update_module": "Perbarui Modul",
     "create_module": "Buat Modul",
-    "archive_module": "Arsipkan Modul",
-    "restore_module": "Pulihkan Modul",
     "delete_module": "Hapus modul",
     "empty_state": {
       "sidebar": {
@@ -172,12 +169,6 @@
           "text": "Kelola fitur"
         }
       }
-    },
-    "order_by": {
-      "status": "Default (status)",
-      "name": "Nama",
-      "start_date": "Tanggal mulai",
-      "manual": "Manual"
     }
   },
   "project_modules": {
@@ -362,7 +353,6 @@
       "enter_project_name": "Masukkan nama proyek {name} untuk melanjutkan:"
     },
     "features": {
-      "pro_feature": "Fitur Pro",
       "update_error": "Terjadi kesalahan saat memperbarui fitur proyek. Silakan coba lagi.",
       "updated": "Fitur proyek berhasil diperbarui.",
       "updating": "Memperbarui fitur proyek..."

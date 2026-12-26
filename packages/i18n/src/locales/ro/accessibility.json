@@ -6,8 +6,6 @@
       "open_user_menu": "Deschide meniul utilizatorului",
       "open_extended_sidebar": "Deschide bara laterală extinsă",
       "close_extended_sidebar": "Închide bara laterală extinsă",
-      "open_workspace_menu": "Deschide meniul spațiului de lucru",
-      "close_workspace_menu": "Închide meniul spațiului de lucru",
       "create_favorites_folder": "Creează folder de favorite",
       "open_folder": "Deschide folderul",
       "close_folder": "Închide folderul",
@@ -17,8 +15,7 @@
       "open_project_menu": "Deschide meniul proiectului",
       "close_project_menu": "Închide meniul proiectului",
       "collapse_sidebar": "Restrânge bara laterală",
-      "expand_sidebar": "Extinde bara laterală",
-      "edition_badge": "Deschide modalul planurilor plătite"
+      "expand_sidebar": "Extinde bara laterală"
     },
     "auth_forms": {
       "clear_email": "Șterge e-mailul",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Mai multe acțiuni",
-      "resize_column": "Redimensionează coloana",
-      "remove": "Elimină"
+      "resize_column": "Redimensionează coloana"
     },
     "color_picker": {
       "open": "Deschide selectorul de culoare",

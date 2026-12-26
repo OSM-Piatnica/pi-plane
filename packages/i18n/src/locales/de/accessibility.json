@@ -6,8 +6,6 @@
       "open_user_menu": "Benutzermenü öffnen",
       "open_extended_sidebar": "Erweiterte Seitenleiste öffnen",
       "close_extended_sidebar": "Erweiterte Seitenleiste schließen",
-      "open_workspace_menu": "Arbeitsbereich-Menü öffnen",
-      "close_workspace_menu": "Arbeitsbereich-Menü schließen",
       "create_favorites_folder": "Favoriten-Ordner erstellen",
       "open_folder": "Ordner öffnen",
       "close_folder": "Ordner schließen",
@@ -17,8 +15,7 @@
       "open_project_menu": "Projekt-Menü öffnen",
       "close_project_menu": "Projekt-Menü schließen",
       "collapse_sidebar": "Seitenleiste einklappen",
-      "expand_sidebar": "Seitenleiste ausklappen",
-      "edition_badge": "Modal für kostenpflichtige Pläne öffnen"
+      "expand_sidebar": "Seitenleiste ausklappen"
     },
     "auth_forms": {
       "clear_email": "E-Mail löschen",
@@ -32,8 +29,7 @@
     },
     "common": {
       "more_actions": "Weitere Aktionen",
-      "resize_column": "Spaltenbreite ändern",
-      "remove": "Entfernen"
+      "resize_column": "Spaltenbreite ändern"
     },
     "color_picker": {
       "open": "Farbwähler öffnen",

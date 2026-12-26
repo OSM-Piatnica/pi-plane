@@ -1,7 +1,6 @@
 {
   "issue": {
     "label": "{count, plural, one {工作项} other {工作项}}",
-    "all": "所有工作项",
     "edit": "编辑工作项",
     "title": {
       "label": "工作项标题",
@@ -138,9 +137,7 @@
       },
       "failed": {
         "message": "无法归档工作项。请重试。"
-      },
-      "banner_message": "此工作项已归档。请前往归档部分以恢复它。",
-      "go_to_archives": "前往归档"
+      }
     },
     "restore": {
       "success": {
@@ -173,8 +170,7 @@
     },
     "copy_link": "复制工作项链接",
     "delete": {
-      "label": "删除工作项",
-      "error": "删除工作项时出错"
+      "label": "删除工作项"
     },
     "subscription": {
       "actions": {
@@ -190,12 +186,6 @@
       "deselect_all": "取消全选"
     },
     "open_in_full_screen": "在全屏中打开工作项",
-    "vote": {
-      "click_to_upvote": "点击赞成",
-      "click_to_downvote": "点击反对",
-      "click_to_view_upvotes": "点击查看赞成票",
-      "click_to_view_downvotes": "点击查看反对票"
-    },
     "dates": {
       "help": {
         "finish": "我们目前预计工作结束的时间。",
@@ -213,7 +203,6 @@
       "status": {
         "overdue": "已逾期",
         "forecast_misses_deadline": "结束时间晚于截止日期",
-        "forecast_unknown": "暂无结束预测",
         "planned_finish_passed": "计划结束时间已过",
         "completed_late": "逾期完成"
       },
@@ -305,7 +294,6 @@
     "id_copied": "工作项 ID 已复制到剪贴板",
     "click_to_copy": "点击复制",
     "asset_duplication_failed": "资源复制失败。请稍后重试。",
-    "required": "此项为必填项",
     "no_siblings": "没有同级工作项",
     "attachments": {
       "uploading": "正在上传附件...",
@@ -322,7 +310,6 @@
       "click_or_drag": "点击或将文件拖到此处",
       "invalid_file": "文件类型或大小无效（最大 {size} MB）"
     },
-    "due_before_start": "截止日期不能早于工作项的开始日期。",
     "clear_filters": "清除过滤器",
     "add_to_cycle_success": "工作项已成功添加到周期。",
     "add_to_cycle_failed": "无法将所选工作项添加到周期。请重试。",

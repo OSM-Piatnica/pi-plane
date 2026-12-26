@@ -1,9 +1,4 @@
 {
-  "account_settings": {
-    "api_tokens": {
-      "heading": "Token-uri de acces personal"
-    }
-  },
   "app_rail": {
     "preferences": {
       "default_app": "Aplicație implicită",
@@ -70,12 +65,10 @@
   "exporter": {
     "csv_comma": {
       "description": "Exportă în format CSV cu delimitator virgulă.",
-      "short_description": "CSV virgulă",
       "title": "CSV (virgulă)"
     },
     "csv_semicolon": {
       "description": "Exportă în format CSV cu delimitator punct și virgulă, pentru Excel.",
-      "short_description": "CSV punct și virgulă",
       "title": "CSV (punct și virgulă, Excel)"
     }
   },
@@ -296,14 +289,6 @@
     "loading": "Se încarcă șabloanele…",
     "none": "Niciun șablon",
     "select_placeholder": "Selectează un șablon"
-  },
-  "project_views": {
-    "empty_state": {
-      "filter": {
-        "description": "Nicio perspectivă nu se potrivește criteriilor de căutare. \n Creează o nouă perspectivă în schimb.",
-        "title": "Nicio perspectivă potrivită"
-      }
-    }
   },
   "reject": "Respinge",
   "schedule_analysis": {
@@ -623,9 +608,6 @@
             "type_name_placeholder": "Numele tipului"
           }
         },
-        "loading": "Se încarcă șabloanele…",
-        "none": "Niciun șablon",
-        "select_placeholder": "Selectează un șablon",
         "table": {
           "download_template": "Descarcă",
           "no_description": "Nicio descriere",
@@ -638,14 +620,6 @@
           },
           "apply_followup_failed": {
             "message": "Proiectul a fost creat, dar unele setări din șablon nu au putut fi aplicate."
-          },
-          "create_failed": {
-            "message": "Te rugăm să verifici formularul și să încerci din nou.",
-            "title": "Nu s-a putut crea șablonul"
-          },
-          "created": {
-            "message": "Șablonul de proiect a fost salvat.",
-            "title": "Șablon creat"
           },
           "delete_failed": {
             "message": "Te rugăm să încerci din nou.",
@@ -702,9 +676,7 @@
           "modal_intro": "Denumește șablonul și adaugă o notă scurtă pentru echipă. Apoi setează valorile implicite ale activității — același gen de titlu, descriere, responsabili și prioritate pe care le folosești la crearea unei activități.",
           "name_required": "Numele șablonului este obligatoriu",
           "project_required_for_scoped_fields": "Selectează un proiect pentru a seta starea, etichetele, ciclul și modulele.",
-          "scope_hint": "Lasă proiectul necompletat pentru a face acest șablon disponibil în toate proiectele. Câmpurile specifice proiectului (stare, etichete, ciclu, module) pot fi salvate doar când este selectat un proiect.",
           "scope_hint_short": "Opțional. Dacă este necompletat, șablonul este disponibil în toate proiectele. Când este setat, sugestiile de responsabili sunt limitate la acel proiect; altfel, sunt folosiți membrii spațiului de lucru.",
-          "scope_project": "Limitează la un proiect (opțional)",
           "template_name_label": "Numele șablonului",
           "template_name_placeholder": "de ex. Raport de eroare",
           "template_note_label": "Descriere (pentru echipa ta)",
@@ -718,7 +690,6 @@
           "workflow_step_remove": "Elimină pasul",
           "workflow_title": "Fluxul de acceptare"
         },
-        "heading": "Șabloane de activitate",
         "table": {
           "name": "Șablon",
           "project": "Proiect",
@@ -727,14 +698,6 @@
         },
         "title": "Șabloane de activitate",
         "toasts": {
-          "create_failed": {
-            "message": "Te rugăm să verifici formularul și să încerci din nou.",
-            "title": "Nu s-a putut crea șablonul"
-          },
-          "created": {
-            "message": "Șablonul de activitate a fost salvat.",
-            "title": "Șablon creat"
-          },
           "delete_failed": {
             "message": "Te rugăm să încerci din nou.",
             "title": "Nu s-a putut șterge"
