@@ -9,7 +9,6 @@
   "project_cycles": {
     "add_cycle": "Lägg till cykel",
     "more_details": "Mer information",
-    "cycle": "Cykel",
     "update_cycle": "Uppdatera cykel",
     "create_cycle": "Skapa cykel",
     "no_matching_cycles": "Inga matchande cykler",
@@ -20,23 +19,14 @@
     "end_date": "Slutdatum",
     "in_your_timezone": "I din tidszon",
     "transfer_work_items": "Överför {count, plural, one {# arbetsuppgift} other {# arbetsuppgifter}}",
-    "transfer": {
-      "no_cycles_available": "Det finns inga andra cykler att överföra arbetsuppgifter till."
-    },
     "date_range": "Datumintervall",
-    "add_date": "Lägg till datum",
     "active_cycle": {
       "label": "Aktiv cykel",
       "progress": "Förlopp",
-      "chart": "Burndowndiagram",
       "priority_issue": "Prioriterade arbetsuppgifter",
       "assignees": "Tilldelade",
       "issue_burndown": "Burndown för arbetsuppgifter",
-      "ideal": "Ideal",
-      "current": "Aktuell",
-      "labels": "Etiketter",
-      "trailing": "Efter plan",
-      "leading": "Före plan"
+      "labels": "Etiketter"
     },
     "upcoming_cycle": {
       "label": "Kommande cykel"
@@ -53,7 +43,6 @@
     },
     "action": {
       "restore": {
-        "title": "Återställ cykel",
         "success": {
           "title": "Cykel återställd",
           "description": "Cykeln har återställts."
@@ -86,7 +75,6 @@
         }
       },
       "update": {
-        "loading": "Uppdaterar cykel",
         "success": {
           "description": "Cykeln har uppdaterats.",
           "title": "Klart"
@@ -101,27 +89,6 @@
       }
     },
     "empty_state": {
-      "general": {
-        "title": "Gruppera och tidsbegränsa arbetet i cykler.",
-        "description": "Dela upp arbetet i tidsbegränsade perioder, arbeta baklänges från projektets deadline för att sätta datum och gör tydliga framsteg som team.",
-        "primary_button": {
-          "text": "Skapa din första cykel",
-          "comic": {
-            "title": "Cykler är återkommande tidsperioder.",
-            "description": "En sprint, en iteration eller någon annan term du använder för att följa upp arbete per vecka eller varannan vecka är en cykel."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Inga arbetsuppgifter har lagts till i cykeln",
-        "description": "Lägg till eller skapa arbetsuppgifter som du vill tidsbegränsa och leverera inom den här cykeln",
-        "primary_button": {
-          "text": "Skapa ny arbetsuppgift"
-        },
-        "secondary_button": {
-          "text": "Lägg till befintlig arbetsuppgift"
-        }
-      },
       "completed_no_issues": {
         "title": "Inga arbetsuppgifter i cykeln",
         "description": "Inga arbetsuppgifter i cykeln. Arbetsuppgifterna är antingen överförda eller dolda. Uppdatera dina visningsegenskaper för att visa eventuella dolda arbetsuppgifter."
@@ -129,10 +96,6 @@
       "active": {
         "title": "Ingen aktiv cykel",
         "description": "En aktiv cykel omfattar en period där dagens datum ingår. Här ser du förlopp och detaljer för den aktiva cykeln."
-      },
-      "archived": {
-        "title": "Inga arkiverade cykler än",
-        "description": "Arkivera avslutade cykler för att hålla ordning i projektet. De visas här när de har arkiverats."
       }
     },
     "order_by": {
@@ -144,51 +107,6 @@
     "cancelled_excluded_from_report": "{count, plural, one {# avbruten arbetsuppgift ingår inte i den här rapporten.} other {# avbrutna arbetsuppgifter ingår inte i den här rapporten.}}"
   },
   "project_views": {
-    "empty_state": {
-      "general": {
-        "title": "Spara filtrerade vyer för ditt projekt. Skapa så många du behöver",
-        "description": "Vyer är uppsättningar av sparade filter som du använder ofta eller vill ha nära till hands. Alla kollegor i ett projekt kan se allas vyer och välja den som passar bäst.",
-        "primary_button": {
-          "text": "Skapa din första vy",
-          "comic": {
-            "title": "Vyer bygger på arbetsuppgifternas egenskaper.",
-            "description": "Du kan skapa en vy härifrån med så många egenskaper som filter som du vill."
-          }
-        },
-        "filter": {
-          "title": "Inga matchande vyer",
-          "description": "Inga vyer matchar sökvillkoren.\n Skapa en ny vy i stället."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Inga arkiverade arbetsuppgifter än",
-        "description": "Du kan arkivera arbetsuppgifter som är slutförda eller avbrutna, manuellt eller via automatisering. De visas här när de har arkiverats.",
-        "primary_button": {
-          "text": "Konfigurera automatisering"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Inga arbetsuppgifter matchar de tillämpade filtren",
-        "secondary_button": {
-          "text": "Rensa alla filter"
-        }
-      },
-      "public": {
-        "title": "Inga offentliga sidor än",
-        "description": "Se sidor som har delats med alla i ditt projekt här.",
-        "primary_button": {
-          "text": "Skapa din första sida"
-        }
-      },
-      "archived": {
-        "title": "Inga arkiverade sidor än",
-        "description": "Arkivera sidor som inte är aktuella just nu. Kom åt dem här när du behöver dem."
-      },
-      "shared": {
-        "title": "Inga delade sidor än",
-        "description": "Sidor som andra har delat med dig visas här."
-      }
-    },
     "delete_view": {
       "title": "Vill du verkligen ta bort den här vyn?",
       "content": "Om du bekräftar tas alla sorterings-, filter- och visningsalternativ samt layouten du har valt för den här vyn bort permanent och kan inte återställas."
@@ -196,26 +114,7 @@
   },
   "project_issues": {
     "empty_state": {
-      "no_issues": {
-        "title": "Skapa en arbetsuppgift och tilldela den till någon, även dig själv",
-        "description": "Se arbetsuppgifter som jobb, uppgifter, arbete eller JTBD. Det gillar vi. En arbetsuppgift och dess underuppgifter är oftast tidsbundna aktiviteter som tilldelas medlemmar i ditt team. Teamet skapar, tilldelar och slutför arbetsuppgifter för att föra projektet mot målet.",
-        "primary_button": {
-          "text": "Skapa din första arbetsuppgift",
-          "comic": {
-            "title": "Arbetsuppgifter är byggstenarna i Pi-Plane.",
-            "description": "Att designa om gränssnittet i Pi-Plane, byta företagets varumärke eller lansera det nya bränsleinsprutningssystemet är exempel på arbetsuppgifter som sannolikt har underuppgifter."
-          }
-        }
-      },
-      "no_archived_issues": {
-        "title": "Inga arkiverade arbetsuppgifter än",
-        "description": "Du kan arkivera arbetsuppgifter som är slutförda eller avbrutna, manuellt eller via automatisering. De visas här när de har arkiverats.",
-        "primary_button": {
-          "text": "Konfigurera automatisering"
-        }
-      },
       "issues_empty_filter": {
-        "title": "Inga arbetsuppgifter matchar de tillämpade filtren",
         "secondary_button": {
           "text": "Rensa alla filter"
         }
@@ -230,77 +129,9 @@
     "restore_module": "Återställ modul",
     "delete_module": "Ta bort modul",
     "empty_state": {
-      "general": {
-        "title": "Koppla projektets milstolpar till moduler och följ upp det samlade arbetet enkelt.",
-        "description": "En grupp arbetsuppgifter som hör till en logisk, hierarkisk överordnad bildar en modul. Se dem som ett sätt att följa arbete per projektmilstolpe. De har egna perioder och förfallodatum samt analyser som visar hur nära eller långt ifrån en milstolpe du är.",
-        "primary_button": {
-          "text": "Bygg din första modul",
-          "comic": {
-            "title": "Moduler hjälper till att gruppera arbete hierarkiskt.",
-            "description": "En kundvagnsmodul, en chassimodul och en lagermodul är alla bra exempel på denna gruppering."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Inga arbetsuppgifter i modulen",
-        "description": "Skapa eller lägg till arbetsuppgifter som du vill utföra som en del av den här modulen",
-        "primary_button": {
-          "text": "Skapa nya arbetsuppgifter"
-        },
-        "secondary_button": {
-          "text": "Lägg till en befintlig arbetsuppgift"
-        }
-      },
-      "archived": {
-        "title": "Inga arkiverade moduler än",
-        "description": "Arkivera slutförda eller avbrutna moduler för att hålla ordning i projektet. De visas här när de har arkiverats."
-      },
       "sidebar": {
         "in_active": "Den här modulen är inte aktiv ännu.",
         "invalid_date": "Ogiltigt datum. Ange ett giltigt datum."
-      }
-    },
-    "quick_actions": {
-      "archive_module": "Arkivera modul",
-      "archive_module_description": "Endast slutförda eller avbrutna\nmoduler kan arkiveras.",
-      "delete_module": "Ta bort modul"
-    },
-    "toast": {
-      "copy": {
-        "success": "Modullänken har kopierats till urklipp"
-      },
-      "delete": {
-        "success": "Modulen har tagits bort",
-        "error": "Det gick inte att ta bort modulen"
-      }
-    }
-  },
-  "project_page": {
-    "empty_state": {
-      "general": {
-        "title": "Skriv en anteckning, ett dokument eller en hel kunskapsbas. Få Galileo, AI-assistenten i Pi-Plane, att hjälpa dig komma igång",
-        "description": "Sidor är en plats för tankar i Pi-Plane. Anteckna från möten, formatera enkelt, bädda in arbetsuppgifter, ordna dem med ett bibliotek av komponenter och behåll allt i projektets sammanhang. För att snabbt ta dig igenom ett dokument kan du anropa Galileo, AI-assistenten i Pi-Plane, med en genväg eller ett klick på en knapp.",
-        "primary_button": {
-          "text": "Skapa din första sida"
-        }
-      },
-      "private": {
-        "title": "Inga privata sidor än",
-        "description": "Håll dina privata tankar här. När du är redo att dela dem är teamet bara ett klick bort.",
-        "primary_button": {
-          "text": "Skapa din första sida"
-        }
-      },
-      "public": {
-        "title": "Inga offentliga sidor än",
-        "description": "Se sidor som har delats med alla i ditt projekt här.",
-        "primary_button": {
-          "text": "Skapa din första sida"
-        }
-      },
-      "archived": {
-        "title": "Inga arkiverade sidor än",
-        "description": "Arkivera sidor som inte är aktuella just nu. Kom åt dem här när du behöver dem."
       }
     }
   },
@@ -434,13 +265,9 @@
       },
       "buttons": {
         "cancel": "Avbryt",
-        "import": "Importera",
-        "try_again": "Försök igen",
-        "close": "Stäng",
         "done": "Klar"
       },
       "progress": {
-        "uploading": "Laddar upp...",
         "importing": "Importerar..."
       },
       "summary": {

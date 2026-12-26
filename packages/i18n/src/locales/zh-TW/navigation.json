@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "找不到結果"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "便利貼",
     "your_work": "你的工作",

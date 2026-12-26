@@ -25,14 +25,10 @@
       },
       "widgets": {
         "title": "Det är tomt utan widgetar – slå på dem",
-        "description": "Det ser ut som att alla dina widgetar är avstängda. Aktivera dem\nnu för en bättre upplevelse.",
-        "primary_button": {
-          "text": "Hantera widgetar"
-        }
+        "description": "Det ser ut som att alla dina widgetar är avstängda. Aktivera dem\nnu för en bättre upplevelse."
       }
     },
     "quick_links": {
-      "empty": "Spara länkar till arbetssaker som du vill ha nära till hands.",
       "add": "Lägg till snabblänk",
       "title": "Snabblänk",
       "title_plural": "Snabblänkar"
@@ -64,14 +60,6 @@
     },
     "manage_widgets": "Hantera widgetar",
     "title": "Start",
-    "star_us_on_github": "Ge oss en stjärna på GitHub",
-    "business_trial_banner": {
-      "title": "Din 14 dagar långa provperiod av Business-planen är igång!",
-      "description": "Utforska alla Business-funktioner. När du är redo kan du välja att prenumerera. Du debiteras inte automatiskt.",
-      "trial_ends_today": "Provperioden slutar idag",
-      "trial_ends_in_days": "Provperioden slutar om {days, plural, one {# dag} other {# dagar}}",
-      "start_subscription": "Starta prenumeration",
-      "explore_business_features": "Utforska Business-funktioner"
-    }
+    "star_us_on_github": "Ge oss en stjärna på GitHub"
   }
 }

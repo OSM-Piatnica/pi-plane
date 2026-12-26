@@ -72,8 +72,7 @@
       "create_cycle": "ახალი ციკლი",
       "create_module": "ახალი მოდული",
       "create_project": "ახალი პროექტი",
-      "create_workspace": "ახალი სამუშაო სივრცე",
-      "create_project_automation": "ახალი ავტომატიზაცია"
+      "create_workspace": "ახალი სამუშაო სივრცე"
     },
     "navigation_actions": {
       "open_workspace": "სამუშაო სივრცის გახსნა",
@@ -103,9 +102,7 @@
       "nav_project_intake": "შემოსულ მოთხოვნებზე გადასვლა",
       "nav_project_archives": "პროექტის არქივებზე გადასვლა",
       "open_project_setting": "პროექტის პარამეტრის გახსნა",
-      "nav_project_settings": "პროექტის პარამეტრებზე გადასვლა",
-      "nav_workspace_active_cycle": "ყველა აქტიურ ციკლზე გადასვლა",
-      "nav_project_overview": "პროექტის მიმოხილვაზე გადასვლა"
+      "nav_project_settings": "პროექტის პარამეტრებზე გადასვლა"
     },
     "account_actions": {
       "sign_out": "გასვლა",
@@ -142,8 +139,7 @@
       "open_keyboard_shortcuts": "კლავიატურის მალსახმობების გახსნა",
       "open_plane_documentation": "Plane-ის დოკუმენტაციის გახსნა",
       "join_forum": "ჩვენს ფორუმში გაწევრიანება",
-      "report_bug": "შეცდომის შეტყობინება",
-      "chat_with_us": "მოგვწერეთ"
+      "report_bug": "შეცდომის შეტყობინება"
     },
     "page_placeholders": {
       "default": "აკრიფეთ ბრძანება ან საძიებო ტექსტი",
@@ -171,7 +167,6 @@
     "search_menu": {
       "no_results": "შედეგები ვერ მოიძებნა",
       "clear_search": "ძიების გასუფთავება",
-      "go_to_advanced_search": "გაფართოებულ ძიებაზე გადასვლა",
       "results_in_workspace": "ძიების შედეგები <term/>-სთვის სამუშაო სივრცეში:",
       "results_in_project": "ძიების შედეგები <term/>-სთვის პროექტში:"
     },
@@ -184,7 +179,6 @@
       "sequence_separator": "შემდეგ"
     },
     "group_titles": {
-      "actions": "მოქმედებები",
       "contextual": "კონტექსტური",
       "navigation": "ნავიგაცია",
       "create": "შექმნა",

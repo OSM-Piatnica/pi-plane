@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Немає результатів"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Стікі",
     "your_work": "Ваша робота",

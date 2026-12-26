@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "შედეგები არ მოიძებნა"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "ჩანიშვნები",
     "your_work": "შენი სამუშაო",

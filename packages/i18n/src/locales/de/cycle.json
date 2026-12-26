@@ -22,22 +22,6 @@
     "label": "{count, plural, one {Zyklus} other {Zyklen}}",
     "no_cycle": "Kein Zyklus"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Fügen Sie dem Zyklus Arbeitselemente hinzu, um\n seinen Fortschritt zu sehen"
-      },
-      "priority": {
-        "title": "Beobachten Sie hochpriorisierte Arbeitselemente, die\n im Zyklus bearbeitet werden, auf einen Blick."
-      },
-      "assignee": {
-        "title": "Weisen Sie Arbeitselementen Bearbeiter zu, um eine\n Aufschlüsselung der Arbeit nach Bearbeitern zu sehen."
-      },
-      "label": {
-        "title": "Fügen Sie Arbeitselementen Labels hinzu, um die\n Aufschlüsselung der Arbeit nach Labels zu sehen."
-      }
-    }
-  },
   "cycle_ui": {
     "user_avatar_alt": "Benutzer",
     "no_labels": "Keine Labels",

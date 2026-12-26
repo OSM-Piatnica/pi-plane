@@ -22,22 +22,6 @@
     "label": "{count, plural, one {Cykel} other {Cykler}}",
     "no_cycle": "Ingen cykel"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Lägg till arbetsuppgifter i cykeln för att se dess\n framsteg"
-      },
-      "priority": {
-        "title": "Se med en blick vilka högprioriterade arbetsuppgifter som hanteras\n i cykeln."
-      },
-      "assignee": {
-        "title": "Tilldela arbetsuppgifter för att se en\n fördelning av arbetet per tilldelad."
-      },
-      "label": {
-        "title": "Lägg till etiketter på arbetsuppgifter för att se\n fördelningen av arbetet per etikett."
-      }
-    }
-  },
   "cycle_ui": {
     "user_avatar_alt": "Användare",
     "no_labels": "Inga etiketter",

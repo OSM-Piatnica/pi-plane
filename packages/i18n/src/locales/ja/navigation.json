@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "結果が見つかりません"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "付箋",
     "your_work": "あなたの作業",

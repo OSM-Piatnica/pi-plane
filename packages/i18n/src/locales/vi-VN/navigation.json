@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Không tìm thấy kết quả"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Ghi chú nhanh",
     "your_work": "Công việc của tôi",

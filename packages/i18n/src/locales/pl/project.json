@@ -9,7 +9,6 @@
   "project_cycles": {
     "add_cycle": "Dodaj cykl",
     "more_details": "Więcej szczegółów",
-    "cycle": "Cykl",
     "update_cycle": "Zaktualizuj cykl",
     "create_cycle": "Utwórz cykl",
     "no_matching_cycles": "Brak pasujących cykli",
@@ -20,23 +19,14 @@
     "end_date": "Data końca",
     "in_your_timezone": "W Twojej strefie czasowej",
     "transfer_work_items": "Przenieś {count} elementów pracy",
-    "transfer": {
-      "no_cycles_available": "Brak innych cykli dostępnych do przeniesienia elementów pracy."
-    },
     "date_range": "Zakres dat",
-    "add_date": "Dodaj datę",
     "active_cycle": {
       "label": "Aktywny cykl",
       "progress": "Postęp",
-      "chart": "Wykres burndown",
       "priority_issue": "Elementy o wysokim priorytecie",
       "assignees": "Przypisani",
       "issue_burndown": "Burndown elementów pracy",
-      "ideal": "Idealny",
-      "current": "Obecny",
-      "labels": "Etykiety",
-      "trailing": "Opóźnienie",
-      "leading": "Wyprzedzenie"
+      "labels": "Etykiety"
     },
     "upcoming_cycle": {
       "label": "Nadchodzący cykl"
@@ -53,7 +43,6 @@
     },
     "action": {
       "restore": {
-        "title": "Przywróć cykl",
         "success": {
           "title": "Cykl przywrócony",
           "description": "Cykl został przywrócony."
@@ -86,7 +75,6 @@
         }
       },
       "update": {
-        "loading": "Aktualizowanie cyklu",
         "success": {
           "description": "Cykl zaktualizowano.",
           "title": "Sukces!"
@@ -101,27 +89,6 @@
       }
     },
     "empty_state": {
-      "general": {
-        "title": "Grupuj pracę w cykle.",
-        "description": "Ograniczaj pracę w czasie, śledź terminy i monitoruj postępy.",
-        "primary_button": {
-          "text": "Utwórz pierwszy cykl",
-          "comic": {
-            "title": "Cykle to powtarzalne okresy czasu.",
-            "description": "Sprint, iteracja lub inny okres, w którym śledzisz pracę."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Brak elementów w cyklu",
-        "description": "Dodaj elementy, które chcesz śledzić.",
-        "primary_button": {
-          "text": "Utwórz element"
-        },
-        "secondary_button": {
-          "text": "Dodaj istniejący element"
-        }
-      },
       "completed_no_issues": {
         "title": "Brak elementów w cyklu",
         "description": "Elementy zostały przeniesione lub ukryte. Aby je zobaczyć, zmień właściwości."
@@ -129,10 +96,6 @@
       "active": {
         "title": "Brak aktywnego cyklu",
         "description": "Aktywny cykl obejmuje aktualną datę. Będzie wyświetlany tutaj."
-      },
-      "archived": {
-        "title": "Brak zarchiwizowanych cykli",
-        "description": "Archiwizuj ukończone cykle, aby zachować porządek."
       }
     },
     "order_by": {
@@ -144,51 +107,6 @@
     "cancelled_excluded_from_report": "{count, plural, one {Z tego raportu wykluczono # anulowany element pracy.} few {Z tego raportu wykluczono # anulowane elementy pracy.} many {Z tego raportu wykluczono # anulowanych elementów pracy.} other {Z tego raportu wykluczono # anulowanego elementu pracy.}}"
   },
   "project_views": {
-    "empty_state": {
-      "general": {
-        "title": "Zapisuj filtry jako widoki.",
-        "description": "Widoki to zapisane filtry zapewniające łatwy dostęp. Udostępnij je zespołowi.",
-        "primary_button": {
-          "text": "Utwórz pierwszy widok",
-          "comic": {
-            "title": "Widoki działają z właściwościami elementów pracy.",
-            "description": "Utwórz widok z żądanymi filtrami."
-          }
-        },
-        "filter": {
-          "title": "Brak pasujących widoków",
-          "description": "Żadne widoki nie pasują do kryteriów wyszukiwania.\n Utwórz nowy widok."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Brak zarchiwizowanych elementów pracy",
-        "description": "Ręcznie lub przez automatyzację możesz archiwizować elementy pracy, które są ukończone lub anulowane. Znajdziesz je tutaj po zarchiwizowaniu.",
-        "primary_button": {
-          "text": "Ustaw automatyzację"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Nie znaleziono elementów pracy pasujących do zastosowanych filtrów",
-        "secondary_button": {
-          "text": "Wyczyść wszystkie filtry"
-        }
-      },
-      "public": {
-        "title": "Brak publicznych stron",
-        "description": "Zobacz strony udostępnione wszystkim w Twoim projekcie tutaj.",
-        "primary_button": {
-          "text": "Utwórz pierwszą stronę"
-        }
-      },
-      "archived": {
-        "title": "Brak zarchiwizowanych stron",
-        "description": "Archiwizuj strony, które nie są już na Twoim radarze. Uzyskaj do nich dostęp tutaj, gdy będą potrzebne."
-      },
-      "shared": {
-        "title": "Brak udostępnionych stron",
-        "description": "Strony, które inni Ci udostępnili, pojawią się tutaj."
-      }
-    },
     "delete_view": {
       "title": "Czy na pewno chcesz usunąć ten widok?",
       "content": "Jeśli potwierdzisz, wszystkie opcje sortowania, filtrowania i wyświetlania + układ, który wybrałeś dla tego widoku, zostaną trwale usunięte bez możliwości przywrócenia."
@@ -196,26 +114,7 @@
   },
   "project_issues": {
     "empty_state": {
-      "no_issues": {
-        "title": "Utwórz i przypisz element pracy",
-        "description": "Elementy to zadania, które przypisujesz sobie lub zespołowi. Śledź ich postęp.",
-        "primary_button": {
-          "text": "Utwórz pierwszy element",
-          "comic": {
-            "title": "Elementy to podstawowe zadania",
-            "description": "Przykłady: przeprojektowanie interfejsu, rebranding, nowy system."
-          }
-        }
-      },
-      "no_archived_issues": {
-        "title": "Brak zarchiwizowanych elementów",
-        "description": "Archiwizuj elementy ukończone lub anulowane. Skonfiguruj automatyzację.",
-        "primary_button": {
-          "text": "Skonfiguruj automatyzację"
-        }
-      },
       "issues_empty_filter": {
-        "title": "Brak pasujących elementów",
         "secondary_button": {
           "text": "Wyczyść filtry"
         }
@@ -230,77 +129,9 @@
     "restore_module": "Przywróć moduł",
     "delete_module": "Usuń moduł",
     "empty_state": {
-      "general": {
-        "title": "Grupuj etapy w moduły.",
-        "description": "Moduły grupują elementy pod wspólnym nadrzędnym celem. Śledź terminy i postępy.",
-        "primary_button": {
-          "text": "Utwórz pierwszy moduł",
-          "comic": {
-            "title": "Moduły grupują elementy hierarchicznie.",
-            "description": "Przykłady: moduł koszyka, podwozia, magazynu."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Brak elementów w module",
-        "description": "Dodaj elementy do modułu.",
-        "primary_button": {
-          "text": "Utwórz elementy"
-        },
-        "secondary_button": {
-          "text": "Dodaj istniejący element"
-        }
-      },
-      "archived": {
-        "title": "Brak zarchiwizowanych modułów",
-        "description": "Archiwizuj moduły ukończone lub anulowane."
-      },
       "sidebar": {
         "in_active": "Moduł nie jest aktywny.",
         "invalid_date": "Nieprawidłowa data. Wpisz prawidłową."
-      }
-    },
-    "quick_actions": {
-      "archive_module": "Archiwizuj moduł",
-      "archive_module_description": "Można archiwizować tylko ukończone/anulowane moduły.",
-      "delete_module": "Usuń moduł"
-    },
-    "toast": {
-      "copy": {
-        "success": "Link do modułu skopiowano"
-      },
-      "delete": {
-        "success": "Moduł usunięto",
-        "error": "Nie udało się usunąć modułu"
-      }
-    }
-  },
-  "project_page": {
-    "empty_state": {
-      "general": {
-        "title": "Notuj, dokumentuj lub twórz bazę wiedzy. Użyj AI Galileo.",
-        "description": "Strony to obszar na Twoje myśli. Pisz, formatuj, osadzaj elementy i używaj komponentów.",
-        "primary_button": {
-          "text": "Utwórz pierwszą stronę"
-        }
-      },
-      "private": {
-        "title": "Brak prywatnych stron",
-        "description": "Przechowuj prywatne notatki. Udostępnij je później, gdy będziesz gotowy.",
-        "primary_button": {
-          "text": "Utwórz stronę"
-        }
-      },
-      "public": {
-        "title": "Brak publicznych stron",
-        "description": "Tutaj zobaczysz strony udostępnione w projekcie.",
-        "primary_button": {
-          "text": "Utwórz stronę"
-        }
-      },
-      "archived": {
-        "title": "Brak zarchiwizowanych stron",
-        "description": "Archiwizuj strony do późniejszego użytku."
       }
     }
   },
@@ -434,13 +265,9 @@
       },
       "buttons": {
         "cancel": "Anuluj",
-        "import": "Importuj",
-        "try_again": "Spróbuj ponownie",
-        "close": "Zamknij",
         "done": "Gotowe"
       },
       "progress": {
-        "uploading": "Przesyłanie...",
         "importing": "Importowanie..."
       },
       "summary": {

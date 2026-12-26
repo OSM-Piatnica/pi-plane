@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Keine Haftnotizen gefunden.",
-        "description": "Versuchen Sie einen anderen Begriff oder teilen Sie uns mit, falls Ihre Suche Ihrer Meinung nach korrekt ist.",
-        "primary_button": {
-          "text": "Haftnotiz hinzufügen"
-        }
+        "description": "Versuchen Sie einen anderen Begriff oder teilen Sie uns mit, falls Ihre Suche Ihrer Meinung nach korrekt ist."
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Erstellung fehlgeschlagen",
         "message": "Haftnotiz konnte nicht erstellt werden"
-      },
-      "updated": {
-        "title": "Haftnotiz aktualisiert",
-        "message": "Haftnotiz erfolgreich aktualisiert"
       },
       "not_updated": {
         "title": "Aktualisierung fehlgeschlagen",

@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Tidak ada hasil ditemukan"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Stickies",
     "your_work": "Pekerjaan Anda",

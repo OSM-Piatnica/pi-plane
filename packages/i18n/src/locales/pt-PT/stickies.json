@@ -19,10 +19,7 @@
       },
       "search": {
         "title": "Isso não corresponde a nenhuma das suas anotações.",
-        "description": "Tente um termo diferente ou nos informe\nse tem a certeza de que a sua pesquisa está correta.",
-        "primary_button": {
-          "text": "Adicionar anotação"
-        }
+        "description": "Tente um termo diferente ou nos informe\nse tem a certeza de que a sua pesquisa está correta."
       }
     },
     "toasts": {
@@ -37,10 +34,6 @@
       "not_created": {
         "title": "Anotação não criada",
         "message": "A anotação não pôde ser criada"
-      },
-      "updated": {
-        "title": "Anotação atualizada",
-        "message": "A anotação foi atualizada com sucesso"
       },
       "not_updated": {
         "title": "Anotação não atualizada",

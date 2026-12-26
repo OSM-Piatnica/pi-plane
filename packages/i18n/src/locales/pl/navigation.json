@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nie znaleziono wyników"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Karteczki",
     "your_work": "Twoja praca",

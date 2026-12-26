@@ -4,31 +4,19 @@
     "general": {
       "enter_project_id": "Voer project-ID in",
       "please_select_a_timezone": "Selecteer een tijdzone",
-      "archive_project": {
-        "title": "Project archiveren",
-        "description": "Als je een project archiveert, verdwijnt het uit je zijnavigatie, maar blijft het toegankelijk via je projectenpagina. Je kunt het project op elk moment herstellen of verwijderen.",
-        "button": "Project archiveren"
-      },
       "delete_project": {
-        "title": "Project verwijderen",
-        "description": "Als je een project verwijdert, worden alle gegevens en bronnen in dat project permanent verwijderd en kunnen ze niet worden hersteld.",
-        "button": "Mijn project verwijderen"
+        "title": "Project verwijderen"
       },
       "toast": {
-        "success": "Project bijgewerkt",
-        "error": "Project kon niet worden bijgewerkt. Probeer het opnieuw."
+        "success": "Project bijgewerkt"
       }
     },
     "members": {
-      "label": "Leden",
       "project_lead": "Projectleider",
       "project_lead_description": "Selecteer de projectleider voor het project.",
       "default_assignee": "Standaard toegewezene",
       "default_assignee_description": "Selecteer de standaard toegewezene voor het project.",
-      "project_subscribers": "Projectabonnees",
-      "project_subscribers_description": "Selecteer leden die meldingen voor dit project ontvangen.",
       "guest_super_permissions": {
-        "title": "Geef gasten leestoegang tot alle werkitems:",
         "sub_heading": "Hiermee krijgen gasten leestoegang tot alle werkitems van het project."
       },
       "invite_members": {
@@ -40,7 +28,6 @@
     "states": {
       "heading": "Statussen",
       "description": "Definieer en pas workflowstatussen aan om de voortgang van je werkitems bij te houden.",
-      "describe_this_state_for_your_members": "Beschrijf deze status voor je leden.",
       "empty_state": {
         "title": "Geen statussen beschikbaar voor de groep {groupKey}",
         "description": "Maak een nieuwe status aan"
@@ -109,26 +96,6 @@
             "title": "Fout!",
             "message": "Schatting kon niet worden uitgeschakeld. Probeer het opnieuw"
           }
-        },
-        "reorder": {
-          "success": {
-            "title": "Schattingen herschikt",
-            "message": "De schattingen zijn herschikt in je project."
-          },
-          "error": {
-            "title": "Schattingen herschikken mislukt",
-            "message": "We konden de schattingen niet herschikken, probeer het opnieuw"
-          }
-        },
-        "switch": {
-          "success": {
-            "title": "Schattingssysteem gemaakt",
-            "message": "Succesvol gemaakt en ingeschakeld"
-          },
-          "error": {
-            "title": "Fout",
-            "message": "Er is iets misgegaan"
-          }
         }
       },
       "validation": {
@@ -139,9 +106,7 @@
         "empty": "Schattingswaarde mag niet leeg zijn.",
         "already_exists": "Schattingswaarde bestaat al.",
         "unsaved_changes": "Je hebt niet-opgeslagen wijzigingen. Sla ze op voordat je op Klaar klikt",
-        "remove_empty": "Schatting mag niet leeg zijn. Voer in elk veld een waarde in of verwijder de velden waarvoor je geen waarden hebt.",
-        "fill": "Vul dit schattingsveld in",
-        "repeat": "Schattingswaarde mag niet worden herhaald"
+        "remove_empty": "Schatting mag niet leeg zijn. Voer in elk veld een waarde in of verwijder de velden waarvoor je geen waarden hebt."
       },
       "systems": {
         "points": {
@@ -161,21 +126,7 @@
           "label": "Tijd",
           "hours": "Uren"
         }
-      },
-      "edit": {
-        "title": "Schattingssysteem bewerken",
-        "add_or_update": {
-          "title": "Schattingen toevoegen, bijwerken of verwijderen",
-          "description": "Beheer het huidige systeem door punten of categorieën toe te voegen, bij te werken of te verwijderen."
-        },
-        "switch": {
-          "title": "Schattingstype wijzigen",
-          "description": "Zet je puntensysteem om naar een categoriesysteem en omgekeerd."
-        }
-      },
-      "switch": "Schattingssysteem wisselen",
-      "current": "Huidig schattingssysteem",
-      "select": "Selecteer een schattingssysteem"
+      }
     },
     "automations": {
       "label": "Automatiseringen",
@@ -191,137 +142,16 @@
         "description": "Pi-Plane sluit automatisch werkitems die niet zijn voltooid of geannuleerd.",
         "duration": "Werkitems automatisch sluiten die inactief zijn gedurende",
         "auto_close_status": "Status voor automatisch sluiten"
-      },
-      "auto-remind": {
-        "title": "Automatische herinneringen",
-        "description": "Pi-Plane stuurt automatisch herinneringen via e-mail en in-app-meldingen om je team op koers te houden met deadlines.",
-        "duration": "Herinnering sturen vóór"
       }
     },
     "empty_state": {
-      "labels": {
-        "title": "Nog geen labels",
-        "description": "Maak labels om werkitems in je project te organiseren en te filteren."
-      },
       "estimates": {
-        "title": "Nog geen schattingssystemen",
-        "description": "Maak een set schattingen om de hoeveelheid werk per werkitem te communiceren.",
         "primary_button": "Schattingssysteem toevoegen"
-      },
-      "integrations": {
-        "title": "Geen integraties geconfigureerd",
-        "description": "Configureer GitHub en andere integraties om de werkitems van je project te synchroniseren."
       }
     },
     "workflows": {
-      "toggle": {
-        "title": "Workflows inschakelen",
-        "description": "Stel workflows in om te bepalen hoe werkitems zich verplaatsen",
-        "no_states_tooltip": "Er zijn geen statussen toegevoegd aan de workflow.",
-        "no_work_item_types_tooltip": "Er zijn geen werkitemtypen toegevoegd aan de workflow.",
-        "no_states_or_work_item_types_tooltip": "Er zijn geen statussen of werkitemtypen toegevoegd aan de workflow.",
-        "toast": {
-          "loading": {
-            "enabling": "Workflows inschakelen",
-            "disabling": "Workflows uitschakelen"
-          },
-          "success": {
-            "title": "Gelukt!",
-            "message": "Workflows zijn ingeschakeld."
-          },
-          "error": {
-            "title": "Fout!",
-            "message": "Workflows inschakelen mislukt. Probeer het opnieuw."
-          }
-        }
-      },
       "heading": "Workflows",
-      "description": "Automatiseer overgangen van werkitems en stel regels in om te bepalen hoe taken door de pijplijn van je project bewegen.",
-      "add_button": "Nieuwe workflow toevoegen",
-      "search": "Workflows zoeken",
-      "detail": {
-        "define": "Workflow definiëren",
-        "add_states": "Statussen toevoegen",
-        "unmapped_states": {
-          "title": "Niet-gekoppelde statussen gevonden",
-          "description": "Sommige werkitems van de geselecteerde typen hebben momenteel een status die niet in deze workflow bestaat.",
-          "note": "Als je deze workflow inschakelt, worden deze items automatisch verplaatst naar de beginstatus van deze workflow.",
-          "label": "Ontbrekende statussen",
-          "tooltip": "Sommige werkitems hebben een status die niet aan deze workflow is gekoppeld. Open de workflow om dit te controleren."
-        }
-      },
-      "select_states": {
-        "empty_state": {
-          "title": "Alle statussen zijn in gebruik",
-          "description": "Alle gedefinieerde statussen voor dit project zijn al aanwezig in je huidige workflow."
-        }
-      },
-      "default_footer": {
-        "fallback_message": "Deze workflow geldt voor elk werkitemtype dat niet aan een workflow is toegewezen."
-      },
-      "create": {
-        "heading": "Nieuwe workflow maken",
-        "name": {
-          "placeholder": "Voeg een unieke naam toe",
-          "validation": {
-            "max_length": "Naam moet korter zijn dan 255 tekens",
-            "required": "Naam is verplicht",
-            "invalid": "Naam mag alleen letters, cijfers, spaties, koppeltekens en apostrofs bevatten"
-          }
-        },
-        "description": {
-          "placeholder": "Voeg een korte beschrijving toe",
-          "validation": {
-            "invalid": "Beschrijving mag alleen letters, cijfers, spaties, koppeltekens en apostrofs bevatten"
-          }
-        },
-        "work_item_type": {
-          "label": "Werkitemtype"
-        },
-        "success": {
-          "title": "Gelukt!",
-          "message": "Workflow gemaakt."
-        },
-        "error": {
-          "title": "Fout!",
-          "message": "Workflow maken mislukt. Probeer het opnieuw."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Gelukt!",
-          "message": "Workflow bijgewerkt."
-        },
-        "error": {
-          "title": "Fout!",
-          "message": "Workflow bijwerken mislukt. Probeer het opnieuw."
-        }
-      },
-      "delete": {
-        "loading": "Workflow verwijderen",
-        "success": {
-          "title": "Gelukt!",
-          "message": "Workflow verwijderd."
-        },
-        "error": {
-          "title": "Fout!",
-          "message": "Workflow verwijderen mislukt. Probeer het opnieuw."
-        }
-      },
-      "add_states": {
-        "success": {
-          "title": "Gelukt!",
-          "message": "Statussen toegevoegd."
-        },
-        "error": {
-          "title": "Fout!",
-          "message": "Statussen toevoegen mislukt. Probeer het opnieuw."
-        }
-      }
-    },
-    "work_item_types": {
-      "heading": "Werkitemtypen",
-      "description": "Maak en pas verschillende typen werkitems aan met unieke eigenschappen"
+      "description": "Automatiseer overgangen van werkitems en stel regels in om te bepalen hoe taken door de pijplijn van je project bewegen."
     },
     "features": {
       "cycles": {
@@ -403,110 +233,6 @@
       "epics": {
         "toggle_title": "Epics inschakelen",
         "toggle_description": "Leden kunnen Epics maken, werkitems die andere werkitems groeperen. Als u dit uitschakelt, blijven bestaande Epics behouden."
-      },
-      "milestones": {
-        "title": "Mijlpalen",
-        "short_title": "Mijlpalen",
-        "description": "Mijlpalen bieden een laag om werkitems af te stemmen op gedeelde einddatums.",
-        "toggle_title": "Mijlpalen inschakelen",
-        "toggle_description": "Organiseer werkitems op basis van deadlines van mijlpalen."
-      },
-      "toasts": {
-        "loading": "Projectfunctie bijwerken...",
-        "success": "Projectfunctie bijgewerkt.",
-        "error": "Er is iets misgegaan bij het bijwerken van de projectfunctie. Probeer het opnieuw."
-      }
-    },
-    "project_updates": {
-      "heading": "Projectupdates",
-      "description": "Gebundelde tracking en voortgangsbewaking voor dit project"
-    },
-    "templates": {
-      "heading": "Sjablonen",
-      "description": "Bespaar 80% van de tijd die je besteedt aan het maken van projecten, werkitems en pagina's door sjablonen te gebruiken."
-    },
-    "cycles": {
-      "auto_schedule": {
-        "heading": "Cycli automatisch plannen",
-        "description": "Houd cycli in beweging zonder handmatige instelling.",
-        "tooltip": "Maak automatisch nieuwe cycli aan op basis van je gekozen schema.",
-        "edit_button": "Bewerken",
-        "form": {
-          "cycle_title": {
-            "label": "Cyclustitel",
-            "placeholder": "Titel",
-            "tooltip": "Aan de titel worden nummers toegevoegd voor volgende cycli. Bijvoorbeeld: Ontwerp - 1/2/3",
-            "validation": {
-              "required": "Cyclustitel is verplicht",
-              "max_length": "Titel mag niet langer zijn dan 255 tekens"
-            }
-          },
-          "cycle_duration": {
-            "label": "Cyclusduur",
-            "unit": "Weken",
-            "validation": {
-              "required": "Cyclusduur is verplicht",
-              "min": "Cyclusduur moet minimaal 1 week zijn",
-              "max": "Cyclusduur mag niet meer dan 30 weken zijn",
-              "positive": "Cyclusduur moet positief zijn"
-            }
-          },
-          "cooldown_period": {
-            "label": "Afkoelperiode",
-            "unit": "dagen",
-            "tooltip": "Pauze tussen cycli voordat de volgende begint.",
-            "validation": {
-              "required": "Afkoelperiode is verplicht",
-              "negative": "Afkoelperiode mag niet negatief zijn"
-            }
-          },
-          "start_date": {
-            "label": "Startdag van cyclus",
-            "validation": {
-              "required": "Startdatum is verplicht",
-              "past": "Startdatum mag niet in het verleden liggen"
-            }
-          },
-          "number_of_cycles": {
-            "label": "Aantal toekomstige cycli",
-            "validation": {
-              "required": "Aantal cycli is verplicht",
-              "min": "Er is minimaal 1 cyclus vereist",
-              "max": "Je kunt niet meer dan 3 cycli plannen"
-            }
-          },
-          "auto_rollover": {
-            "label": "Werkitems automatisch doorschuiven",
-            "tooltip": "Op de dag dat een cyclus eindigt, worden alle onvoltooide werkitems naar de volgende cyclus verplaatst."
-          }
-        },
-        "toast": {
-          "toggle": {
-            "loading_enable": "Automatisch plannen van cycli inschakelen",
-            "loading_disable": "Automatisch plannen van cycli uitschakelen",
-            "success": {
-              "title": "Gelukt!",
-              "message": "Automatisch plannen van cycli is gewijzigd."
-            },
-            "error": {
-              "title": "Fout!",
-              "message": "Automatisch plannen van cycli wijzigen mislukt."
-            }
-          },
-          "save": {
-            "loading": "Configuratie voor automatisch plannen van cycli opslaan",
-            "success": {
-              "title": "Gelukt!",
-              "message_create": "Configuratie voor automatisch plannen van cycli opgeslagen.",
-              "message_update": "Configuratie voor automatisch plannen van cycli bijgewerkt."
-            },
-            "error": {
-              "title": "Fout!",
-              "message_create": "Configuratie voor automatisch plannen van cycli opslaan mislukt.",
-              "message_update": "Configuratie voor automatisch plannen van cycli bijwerken mislukt."
-            }
-          }
-        }
       }
     }
   }

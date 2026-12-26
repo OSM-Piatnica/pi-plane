@@ -22,8 +22,7 @@
         },
         "version_history": {
           "label": "Versionshistorik",
-          "current_version": "Aktuell version",
-          "highlight_changes": "Markera ändringar"
+          "current_version": "Aktuell version"
         }
       },
       "assets": {
@@ -33,43 +32,6 @@
           "title": "Bilder saknas",
           "description": "Lägg till bilder för att se dem här."
         }
-      },
-      "comments": {
-        "label": "Kommentarer",
-        "empty_state": {
-          "title": "Inga kommentarer",
-          "description": "Lägg till kommentarer för att se dem här."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Namnet på en sticky får vara högst 100 tecken.",
-        "already_exists": "Det finns redan en sticky utan beskrivning"
-      },
-      "created": {
-        "title": "Sticky skapad",
-        "message": "Din sticky har skapats"
-      },
-      "not_created": {
-        "title": "Sticky skapades inte",
-        "message": "Det gick inte att skapa din sticky"
-      },
-      "updated": {
-        "title": "Sticky uppdaterad",
-        "message": "Din sticky har uppdaterats"
-      },
-      "not_updated": {
-        "title": "Sticky uppdaterades inte",
-        "message": "Det gick inte att uppdatera din sticky"
-      },
-      "removed": {
-        "title": "Sticky borttagen",
-        "message": "Din sticky har tagits bort"
-      },
-      "not_removed": {
-        "title": "Sticky togs inte bort",
-        "message": "Det gick inte att ta bort din sticky"
       }
     },
     "open_button": "Öppna navigeringspanel",
@@ -79,37 +41,8 @@
   "page_actions": {
     "move_page": {
       "submit_button": {
-        "default": "Flytta",
-        "loading": "Flyttar"
-      },
-      "cannot_move_to_teamspace": "Privata och delade sidor kan inte flyttas till ett teamutrymme.",
-      "placeholders": {
-        "workspace_to_all": "Sök efter projekt och teamutrymmen",
-        "workspace_to_project": "Sök efter projekt",
-        "project_to_all": "Sök efter projekt och teamutrymmen",
-        "project_to_project": "Sök efter projekt",
-        "project_to_all_with_wiki": "Sök efter wikisamlingar, projekt och teamutrymmen",
-        "project_to_project_with_wiki": "Sök efter wikisamlingar och projekt"
-      },
-      "toasts": {
-        "success": {
-          "title": "Klart!",
-          "message": "Sidan har flyttats."
-        },
-        "error": {
-          "title": "Fel!",
-          "message": "Det gick inte att flytta sidan. Försök igen senare."
-        },
-        "collection_error": {
-          "title": "Flyttad till wiki",
-          "message": "Sidan flyttades till wikin men kunde inte läggas till i den valda samlingen. Den finns kvar i Allmänt."
-        }
+        "default": "Flytta"
       }
-    },
-    "remove_from_collection": {
-      "label": "Ta bort från samling",
-      "success_message": "Sidan har tagits bort från samlingen.",
-      "error_message": "Det gick inte att ta bort sidan från samlingen. Försök igen."
     }
   },
   "page_content_limit_banner": {

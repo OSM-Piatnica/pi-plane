@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "Selectează pentru a vedea detalii."
-      },
-      "all": {
-        "title": "Nicio activitate atribuită",
-        "description": "Actualizările pentru activitățile atribuite ție pot fi\nvăzute aici"
-      },
-      "mentions": {
-        "title": "Nicio activitate atribuită",
-        "description": "Actualizările pentru activitățile atribuite ție pot fi\nvăzute aici"
       }
     },
     "tabs": {

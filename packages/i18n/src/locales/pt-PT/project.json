@@ -9,7 +9,6 @@
   "project_cycles": {
     "add_cycle": "Adicionar ciclo",
     "more_details": "Mais detalhes",
-    "cycle": "Ciclo",
     "update_cycle": "Atualizar ciclo",
     "create_cycle": "Criar ciclo",
     "no_matching_cycles": "Nenhum ciclo correspondente",
@@ -20,23 +19,14 @@
     "end_date": "Data de término",
     "in_your_timezone": "No seu fuso horário",
     "transfer_work_items": "Transferir {count} itens de trabalho",
-    "transfer": {
-      "no_cycles_available": "Não há outros ciclos disponíveis para transferir itens de trabalho."
-    },
     "date_range": "Intervalo de datas",
-    "add_date": "Adicionar data",
     "active_cycle": {
       "label": "Ciclo ativo",
       "progress": "Progresso",
-      "chart": "Gráfico de burndown",
       "priority_issue": "Itens de trabalho prioritários",
       "assignees": "Responsáveis",
       "issue_burndown": "Burndown de itens de trabalho",
-      "ideal": "Ideal",
-      "current": "Atual",
-      "labels": "Etiquetas",
-      "trailing": "Atrasado",
-      "leading": "Adiantado"
+      "labels": "Etiquetas"
     },
     "upcoming_cycle": {
       "label": "Próximo ciclo"
@@ -53,7 +43,6 @@
     },
     "action": {
       "restore": {
-        "title": "Restaurar ciclo",
         "success": {
           "title": "Ciclo restaurado",
           "description": "O ciclo foi restaurado."
@@ -86,7 +75,6 @@
         }
       },
       "update": {
-        "loading": "Atualizando ciclo",
         "success": {
           "description": "Ciclo atualizado com sucesso.",
           "title": "Sucesso!"
@@ -101,27 +89,6 @@
       }
     },
     "empty_state": {
-      "general": {
-        "title": "Agrupe e defina prazos para o seu trabalho em Ciclos.",
-        "description": "Divida o trabalho em partes com prazos definidos, trabalhe de trás para frente a partir do prazo do seu projeto para definir datas e faça um progresso tangível como equipa.",
-        "primary_button": {
-          "text": "Defina o seu primeiro ciclo",
-          "comic": {
-            "title": "Ciclos são caixas de tempo repetitivas.",
-            "description": "Uma sprint, uma iteração ou qualquer outro termo que use para rastreamento semanal ou quinzenal do trabalho é um ciclo."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Nenhum item de trabalho adicionado ao ciclo",
-        "description": "Adicione ou crie itens de trabalho que deseja definir prazos e entregar dentro deste ciclo",
-        "primary_button": {
-          "text": "Criar novo item de trabalho"
-        },
-        "secondary_button": {
-          "text": "Adicionar item de trabalho existente"
-        }
-      },
       "completed_no_issues": {
         "title": "Nenhum item de trabalho no ciclo",
         "description": "Nenhum item de trabalho no ciclo. Os itens de trabalho são transferidos ou ocultos. Para ver os itens de trabalho ocultos, se houver, atualize as suas propriedades de visualização de acordo."
@@ -129,10 +96,6 @@
       "active": {
         "title": "Nenhum ciclo ativo",
         "description": "Um ciclo ativo inclui qualquer período que abranja a data de hoje dentro do seu intervalo. Encontre o progresso e os detalhes do ciclo ativo aqui."
-      },
-      "archived": {
-        "title": "Nenhum ciclo arquivado ainda",
-        "description": "Para organizar o seu projeto, arquive os ciclos concluídos. Encontre-os aqui quando forem arquivados."
       }
     },
     "order_by": {
@@ -144,51 +107,6 @@
     "cancelled_excluded_from_report": "{count, plural, one {# item de trabalho cancelado está excluído deste relatório.} many {# de itens de trabalho cancelados estão excluídos deste relatório.} other {# itens de trabalho cancelados estão excluídos deste relatório.}}"
   },
   "project_views": {
-    "empty_state": {
-      "general": {
-        "title": "Guarde visualizações filtradas para o seu projeto. Crie quantas precisar",
-        "description": "As visualizações são um conjunto de filtros guardados que usa com frequência ou deseja acesso fácil. Todos os seus colegas em um projeto podem ver as visualizações de todos e escolher o que melhor se adapta às suas necessidades.",
-        "primary_button": {
-          "text": "Crie a sua primeira visualização",
-          "comic": {
-            "title": "As visualizações funcionam sobre as propriedades do item de trabalho.",
-            "description": "Pode criar uma visualização a partir daqui com quantas propriedades como filtros que achar adequado."
-          }
-        },
-        "filter": {
-          "title": "Nenhuma visualização correspondente",
-          "description": "Nenhuma visualização corresponde aos critérios de pesquisa.\n Crie uma nova visualização em vez disso."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Ainda não há itens de trabalho arquivados",
-        "description": "Manualmente ou através de automação, pode arquivar itens de trabalho concluídos ou cancelados. Encontre-os aqui depois de arquivados.",
-        "primary_button": {
-          "text": "Definir automação"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Nenhum item de trabalho encontrado correspondente aos filtros aplicados",
-        "secondary_button": {
-          "text": "Limpar todos os filtros"
-        }
-      },
-      "public": {
-        "title": "Ainda não há páginas públicas",
-        "description": "Veja aqui as páginas partilhadas com todos do seu projeto.",
-        "primary_button": {
-          "text": "Crie a sua primeira página"
-        }
-      },
-      "archived": {
-        "title": "Ainda não há páginas arquivadas",
-        "description": "Arquive páginas que não estão no seu radar. Acesse-as aqui quando precisar."
-      },
-      "shared": {
-        "title": "Ainda não há páginas partilhadas",
-        "description": "As páginas que outros partilharam consigo aparecerão aqui."
-      }
-    },
     "delete_view": {
       "title": "Tem a certeza de que deseja eliminar esta visualização?",
       "content": "Se confirmar, todas as opções de classificação, filtro e visualização + o layout que escolheu para esta visualização serão eliminados permanentemente sem nenhuma forma de restaurá-los."
@@ -196,26 +114,7 @@
   },
   "project_issues": {
     "empty_state": {
-      "no_issues": {
-        "title": "Crie um item de trabalho e atribua-o a alguém, mesmo a si mesmo",
-        "description": "Pense nos itens de trabalho como tarefas, trabalhos ou JTBD. O que nós gostamos. Um item de trabalho e os seus subitens de trabalho são geralmente acionáveis ​​baseados no tempo atribuídos aos membros da sua equipa. A sua equipa cria, atribui e conclui itens de trabalho para mover o seu projeto em direção à sua meta.",
-        "primary_button": {
-          "text": "Crie o seu primeiro item de trabalho",
-          "comic": {
-            "title": "Os itens de trabalho são blocos de construção no Pi-Plane.",
-            "description": "Redesenhar a interface do utilizador do Pi-Plane, reformular a marca da empresa ou lançar o novo sistema de injeção de combustível são exemplos de itens de trabalho que provavelmente têm subitens de trabalho."
-          }
-        }
-      },
-      "no_archived_issues": {
-        "title": "Nenhum item de trabalho arquivado ainda",
-        "description": "Manualmente ou por meio de automação, pode arquivar itens de trabalho que foram concluídos ou cancelados. Encontre-os aqui quando forem arquivados.",
-        "primary_button": {
-          "text": "Definir automação"
-        }
-      },
       "issues_empty_filter": {
-        "title": "Nenhum item de trabalho encontrado correspondendo aos filtros aplicados",
         "secondary_button": {
           "text": "Limpar todos os filtros"
         }
@@ -230,77 +129,9 @@
     "restore_module": "Restaurar Módulo",
     "delete_module": "Eliminar módulo",
     "empty_state": {
-      "general": {
-        "title": "Mapeie os marcos do seu projeto para Módulos e rastreie o trabalho agregado facilmente.",
-        "description": "Um grupo de itens de trabalho que pertencem a um pai lógico e hierárquico forma um módulo. Pense neles como uma forma de rastrear o trabalho por marcos do projeto. Eles têm os seus próprios períodos e prazos, bem como análises para ajudá-lo a ver o quão perto ou longe está de um marco.",
-        "primary_button": {
-          "text": "Construa o seu primeiro módulo",
-          "comic": {
-            "title": "Os módulos ajudam a agrupar o trabalho por hierarquia.",
-            "description": "Um módulo de carrinho, um módulo de chassi e um módulo de armazém são todos bons exemplos desse agrupamento."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Nenhum item de trabalho no módulo",
-        "description": "Crie ou adicione itens de trabalho que deseja realizar como parte deste módulo",
-        "primary_button": {
-          "text": "Criar novos itens de trabalho"
-        },
-        "secondary_button": {
-          "text": "Adicionar um item de trabalho existente"
-        }
-      },
-      "archived": {
-        "title": "Nenhum Módulo arquivado ainda",
-        "description": "Para organizar o seu projeto, arquive os módulos concluídos ou cancelados. Encontre-os aqui quando forem arquivados."
-      },
       "sidebar": {
         "in_active": "Este módulo ainda não está ativo.",
         "invalid_date": "Data inválida. Por favor, insira uma data válida."
-      }
-    },
-    "quick_actions": {
-      "archive_module": "Arquivar módulo",
-      "archive_module_description": "Apenas módulos concluídos ou cancelados\npodem ser arquivados.",
-      "delete_module": "Eliminar módulo"
-    },
-    "toast": {
-      "copy": {
-        "success": "Link do módulo copiado para a área de transferência"
-      },
-      "delete": {
-        "success": "Módulo eliminado com sucesso",
-        "error": "Falha ao eliminar o módulo"
-      }
-    }
-  },
-  "project_page": {
-    "empty_state": {
-      "general": {
-        "title": "Escreva uma nota, um documento ou uma base de conhecimento completa. Peça a Galileo, o assistente de IA do Pi-Plane, para ajudá-lo a começar",
-        "description": "As páginas são espaço para registrar pensamentos no Pi-Plane. Anote notas de reunião, formate-as facilmente, incorpore itens de trabalho, organize-os usando uma biblioteca de componentes e mantenha-os todos no contexto do seu projeto. Para facilitar qualquer documento, invoque Galileo, a IA do Pi-Plane, com um atalho ou o clique de um botão.",
-        "primary_button": {
-          "text": "Crie a sua primeira página"
-        }
-      },
-      "private": {
-        "title": "Nenhuma página privada ainda",
-        "description": "Mantenha os seus pensamentos privados aqui. Quando estiver pronto para partilhar, a equipa está a apenas um clique de distância.",
-        "primary_button": {
-          "text": "Crie a sua primeira página"
-        }
-      },
-      "public": {
-        "title": "Nenhuma página pública ainda",
-        "description": "Veja as páginas partilhadas com todos no seu projeto aqui mesmo.",
-        "primary_button": {
-          "text": "Crie a sua primeira página"
-        }
-      },
-      "archived": {
-        "title": "Nenhuma página arquivada ainda",
-        "description": "Arquive as páginas que não estão no seu radar. Acesse-as aqui quando necessário."
       }
     }
   },
@@ -434,13 +265,9 @@
       },
       "buttons": {
         "cancel": "Cancelar",
-        "import": "Importar",
-        "try_again": "Tentar novamente",
-        "close": "Fechar",
         "done": "Concluído"
       },
       "progress": {
-        "uploading": "A enviar...",
         "importing": "A importar..."
       },
       "summary": {

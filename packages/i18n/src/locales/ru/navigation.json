@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Ничего не найдено"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Стикеры",
     "your_work": "Ваша работа",

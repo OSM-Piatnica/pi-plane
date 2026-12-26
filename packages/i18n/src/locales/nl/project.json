@@ -9,7 +9,6 @@
   "project_cycles": {
     "add_cycle": "Cyclus toevoegen",
     "more_details": "Meer details",
-    "cycle": "Cyclus",
     "update_cycle": "Cyclus bijwerken",
     "create_cycle": "Cyclus aanmaken",
     "no_matching_cycles": "Geen overeenkomende cycli",
@@ -20,23 +19,14 @@
     "end_date": "Einddatum",
     "in_your_timezone": "In jouw tijdzone",
     "transfer_work_items": "{count} werkitems overdragen",
-    "transfer": {
-      "no_cycles_available": "Geen andere cycli beschikbaar om werkitems naartoe over te dragen."
-    },
     "date_range": "Datumbereik",
-    "add_date": "Datum toevoegen",
     "active_cycle": {
       "label": "Actieve cyclus",
       "progress": "Voortgang",
-      "chart": "Burndown-grafiek",
       "priority_issue": "Werkitems met prioriteit",
       "assignees": "Toegewezenen",
       "issue_burndown": "Burndown van werkitems",
-      "ideal": "Ideaal",
-      "current": "Huidig",
-      "labels": "Labels",
-      "trailing": "Achterlopend",
-      "leading": "Voorlopend"
+      "labels": "Labels"
     },
     "upcoming_cycle": {
       "label": "Aankomende cyclus"
@@ -53,7 +43,6 @@
     },
     "action": {
       "restore": {
-        "title": "Cyclus herstellen",
         "success": {
           "title": "Cyclus hersteld",
           "description": "De cyclus is hersteld."
@@ -86,7 +75,6 @@
         }
       },
       "update": {
-        "loading": "Cyclus bijwerken",
         "success": {
           "description": "Cyclus bijgewerkt.",
           "title": "Gelukt!"
@@ -101,27 +89,6 @@
       }
     },
     "empty_state": {
-      "general": {
-        "title": "Groepeer en timebox je werk in cycli.",
-        "description": "Verdeel werk in timeboxed delen, werk terug vanaf de deadline van je project om datums te bepalen en boek als team tastbare vooruitgang.",
-        "primary_button": {
-          "text": "Stel je eerste cyclus in",
-          "comic": {
-            "title": "Cycli zijn terugkerende timeboxes.",
-            "description": "Een sprint, een iteratie of elke andere term die je gebruikt voor wekelijkse of tweewekelijkse opvolging van werk is een cyclus."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Geen werkitems aan de cyclus toegevoegd",
-        "description": "Voeg werkitems toe of maak ze aan die je binnen deze cyclus wilt timeboxen en opleveren",
-        "primary_button": {
-          "text": "Nieuw werkitem aanmaken"
-        },
-        "secondary_button": {
-          "text": "Bestaand werkitem toevoegen"
-        }
-      },
       "completed_no_issues": {
         "title": "Geen werkitems in de cyclus",
         "description": "Geen werkitems in de cyclus. Werkitems zijn overgedragen of verborgen. Pas je weergave-eigenschappen aan om eventuele verborgen werkitems te zien."
@@ -129,10 +96,6 @@
       "active": {
         "title": "Geen actieve cyclus",
         "description": "Een actieve cyclus is elke periode die de datum van vandaag omvat. Hier vind je de voortgang en details van de actieve cyclus."
-      },
-      "archived": {
-        "title": "Nog geen gearchiveerde cycli",
-        "description": "Om je project op te ruimen, archiveer je voltooide cycli. Je vindt ze hier zodra ze zijn gearchiveerd."
       }
     },
     "order_by": {
@@ -144,51 +107,6 @@
     "cancelled_excluded_from_report": "{count, plural, one {# geannuleerd werkitem is uitgesloten van dit rapport.} other {# geannuleerde werkitems zijn uitgesloten van dit rapport.}}"
   },
   "project_views": {
-    "empty_state": {
-      "general": {
-        "title": "Sla gefilterde weergaven op voor je project. Maak er zoveel aan als je nodig hebt",
-        "description": "Weergaven zijn sets opgeslagen filters die je vaak gebruikt of snel bij de hand wilt hebben. Al je collega's in een project zien ieders weergaven en kiezen wat het best bij hen past.",
-        "primary_button": {
-          "text": "Maak je eerste weergave aan",
-          "comic": {
-            "title": "Weergaven werken bovenop eigenschappen van werkitems.",
-            "description": "Je kunt hier een weergave aanmaken met zoveel eigenschappen als filters als je wilt."
-          }
-        },
-        "filter": {
-          "title": "Geen overeenkomende weergaven",
-          "description": "Geen weergaven komen overeen met de zoekcriteria.\n Maak in plaats daarvan een nieuwe weergave aan."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Nog geen gearchiveerde werkitems",
-        "description": "Handmatig of via automatisering kun je voltooide of geannuleerde werkitems archiveren. Je vindt ze hier zodra ze zijn gearchiveerd.",
-        "primary_button": {
-          "text": "Automatisering instellen"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Geen werkitems gevonden die overeenkomen met de toegepaste filters",
-        "secondary_button": {
-          "text": "Alle filters wissen"
-        }
-      },
-      "public": {
-        "title": "Nog geen openbare pagina's",
-        "description": "Hier zie je pagina's die met iedereen in je project zijn gedeeld.",
-        "primary_button": {
-          "text": "Maak je eerste pagina aan"
-        }
-      },
-      "archived": {
-        "title": "Nog geen gearchiveerde pagina's",
-        "description": "Archiveer pagina's die je niet meer nodig hebt. Open ze hier wanneer nodig."
-      },
-      "shared": {
-        "title": "Nog geen gedeelde pagina's",
-        "description": "Pagina's die anderen met je hebben gedeeld verschijnen hier."
-      }
-    },
     "delete_view": {
       "title": "Weet je zeker dat je deze weergave wilt verwijderen?",
       "content": "Als je bevestigt, worden alle sorteer-, filter- en weergaveopties plus de gekozen indeling voor deze weergave permanent verwijderd en kunnen ze niet worden hersteld."
@@ -196,26 +114,7 @@
   },
   "project_issues": {
     "empty_state": {
-      "no_issues": {
-        "title": "Maak een werkitem aan en wijs het aan iemand toe, zelfs aan jezelf",
-        "description": "Zie werkitems als klussen, taken, werk of JTBD. Wat wij prima vinden. Een werkitem en de bijbehorende subwerkitems zijn meestal tijdgebonden acties die aan leden van je team zijn toegewezen. Je team maakt werkitems aan, wijst ze toe en rondt ze af om je project naar zijn doel te brengen.",
-        "primary_button": {
-          "text": "Maak je eerste werkitem aan",
-          "comic": {
-            "title": "Werkitems zijn de bouwstenen in Pi-Plane.",
-            "description": "De Plane-UI opnieuw ontwerpen, het bedrijf rebranden of het nieuwe brandstofinjectiesysteem lanceren zijn voorbeelden van werkitems die waarschijnlijk subwerkitems hebben."
-          }
-        }
-      },
-      "no_archived_issues": {
-        "title": "Nog geen gearchiveerde werkitems",
-        "description": "Handmatig of via automatisering kun je voltooide of geannuleerde werkitems archiveren. Je vindt ze hier zodra ze zijn gearchiveerd.",
-        "primary_button": {
-          "text": "Automatisering instellen"
-        }
-      },
       "issues_empty_filter": {
-        "title": "Geen werkitems gevonden die overeenkomen met de toegepaste filters",
         "secondary_button": {
           "text": "Alle filters wissen"
         }
@@ -230,77 +129,9 @@
     "restore_module": "Module herstellen",
     "delete_module": "Module verwijderen",
     "empty_state": {
-      "general": {
-        "title": "Koppel je projectmijlpalen aan modules en volg het gebundelde werk eenvoudig.",
-        "description": "Een groep werkitems die bij een logische, hiërarchische bovenliggende eenheid horen vormt een module. Zie ze als een manier om werk te volgen per projectmijlpaal. Ze hebben hun eigen periodes en deadlines, plus analyses waarmee je ziet hoe dicht of ver je van een mijlpaal bent.",
-        "primary_button": {
-          "text": "Bouw je eerste module",
-          "comic": {
-            "title": "Modules helpen werk te groeperen op hiërarchie.",
-            "description": "Een winkelwagenmodule, een chassismodule en een magazijnmodule zijn allemaal goede voorbeelden van deze groepering."
-          }
-        }
-      },
-      "no_issues": {
-        "title": "Geen werkitems in de module",
-        "description": "Maak werkitems aan of voeg ze toe die je als onderdeel van deze module wilt afronden",
-        "primary_button": {
-          "text": "Nieuwe werkitems aanmaken"
-        },
-        "secondary_button": {
-          "text": "Bestaand werkitem toevoegen"
-        }
-      },
-      "archived": {
-        "title": "Nog geen gearchiveerde modules",
-        "description": "Om je project op te ruimen, archiveer je voltooide of geannuleerde modules. Je vindt ze hier zodra ze zijn gearchiveerd."
-      },
       "sidebar": {
         "in_active": "Deze module is nog niet actief.",
         "invalid_date": "Ongeldige datum. Voer een geldige datum in."
-      }
-    },
-    "quick_actions": {
-      "archive_module": "Module archiveren",
-      "archive_module_description": "Alleen voltooide of geannuleerde\nmodules kunnen worden gearchiveerd.",
-      "delete_module": "Module verwijderen"
-    },
-    "toast": {
-      "copy": {
-        "success": "Modulelink naar klembord gekopieerd"
-      },
-      "delete": {
-        "success": "Module verwijderd",
-        "error": "Verwijderen van module mislukt"
-      }
-    }
-  },
-  "project_page": {
-    "empty_state": {
-      "general": {
-        "title": "Schrijf een notitie, een document of een complete kennisbank. Laat Galileo, de AI-assistent van Pi-Plane, je op weg helpen",
-        "description": "Pagina's zijn de plek in Pi-Plane waar je gedachten kunnen groeien. Noteer vergaderaantekeningen, maak ze eenvoudig op, sluit werkitems in, geef ze vorm met een bibliotheek aan componenten en bewaar alles in de context van je project. Roep Galileo, de AI van Pi-Plane, aan met een sneltoets of een klik op een knop om elk document snel af te hebben.",
-        "primary_button": {
-          "text": "Maak je eerste pagina aan"
-        }
-      },
-      "private": {
-        "title": "Nog geen privépagina's",
-        "description": "Bewaar hier je privégedachten. Als je klaar bent om te delen, is het team maar een klik verwijderd.",
-        "primary_button": {
-          "text": "Maak je eerste pagina aan"
-        }
-      },
-      "public": {
-        "title": "Nog geen openbare pagina's",
-        "description": "Hier zie je pagina's die met iedereen in je project zijn gedeeld.",
-        "primary_button": {
-          "text": "Maak je eerste pagina aan"
-        }
-      },
-      "archived": {
-        "title": "Nog geen gearchiveerde pagina's",
-        "description": "Archiveer pagina's die je niet meer nodig hebt. Open ze hier wanneer nodig."
       }
     }
   },
@@ -434,13 +265,9 @@
       },
       "buttons": {
         "cancel": "Annuleren",
-        "import": "Importeren",
-        "try_again": "Opnieuw proberen",
-        "close": "Sluiten",
         "done": "Klaar"
       },
       "progress": {
-        "uploading": "Uploaden...",
         "importing": "Importeren..."
       },
       "summary": {

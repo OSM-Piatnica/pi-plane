@@ -27,14 +27,6 @@
     "empty_state": {
       "detail": {
         "title": "Selecteer om details te bekijken."
-      },
-      "all": {
-        "title": "Geen werkitems toegewezen",
-        "description": "Updates voor werkitems die aan jou zijn toegewezen kun je hier\n zien"
-      },
-      "mentions": {
-        "title": "Geen werkitems toegewezen",
-        "description": "Updates voor werkitems die aan jou zijn toegewezen kun je hier\n zien"
       }
     },
     "tabs": {

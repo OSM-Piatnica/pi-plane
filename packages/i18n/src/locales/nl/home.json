@@ -25,14 +25,10 @@
       },
       "widgets": {
         "title": "Het is stil zonder widgets, zet ze aan",
-        "description": "Het lijkt erop dat al je widgets zijn uitgeschakeld. Schakel ze\nnu in om je ervaring te verbeteren!",
-        "primary_button": {
-          "text": "Widgets beheren"
-        }
+        "description": "Het lijkt erop dat al je widgets zijn uitgeschakeld. Schakel ze\nnu in om je ervaring te verbeteren!"
       }
     },
     "quick_links": {
-      "empty": "Sla links op naar werk dat je bij de hand wilt hebben.",
       "add": "Snelle link toevoegen",
       "title": "Snelle link",
       "title_plural": "Snelle links"
@@ -64,14 +60,6 @@
     },
     "manage_widgets": "Widgets beheren",
     "title": "Home",
-    "star_us_on_github": "Geef ons een ster op GitHub",
-    "business_trial_banner": {
-      "title": "Je 14-daagse proefperiode van het Business-abonnement is gestart!",
-      "description": "Ontdek alle Business-functies. Kies voor een abonnement wanneer je er klaar voor bent. Je wordt niet automatisch gefactureerd.",
-      "trial_ends_today": "Proefperiode eindigt vandaag",
-      "trial_ends_in_days": "Proefperiode eindigt over {days, plural, one {# dag} other {# dagen}}",
-      "start_subscription": "Abonnement starten",
-      "explore_business_features": "Business-functies ontdekken"
-    }
+    "star_us_on_github": "Geef ons een ster op GitHub"
   }
 }

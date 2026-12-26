@@ -72,8 +72,7 @@
       "create_cycle": "Новы цыкл",
       "create_module": "Новы модуль",
       "create_project": "Новы праект",
-      "create_workspace": "Новая працоўная прастора",
-      "create_project_automation": "Новая аўтаматызацыя"
+      "create_workspace": "Новая працоўная прастора"
     },
     "navigation_actions": {
       "open_workspace": "Адкрыць працоўную прастору",
@@ -103,9 +102,7 @@
       "nav_project_intake": "Перайсці да Intake",
       "nav_project_archives": "Перайсці ў архіў праекта",
       "open_project_setting": "Адкрыць наладу праекта",
-      "nav_project_settings": "Перайсці ў налады праекта",
-      "nav_workspace_active_cycle": "Перайсці да ўсіх Active Cycles",
-      "nav_project_overview": "Перайсці да агляду праекта"
+      "nav_project_settings": "Перайсці ў налады праекта"
     },
     "account_actions": {
       "sign_out": "Выйсці",
@@ -142,8 +139,7 @@
       "open_keyboard_shortcuts": "Адкрыць спалучэнні клавіш",
       "open_plane_documentation": "Адкрыць дакументацыю Pi-Plane",
       "join_forum": "Далучыцца да нашага форуму",
-      "report_bug": "Паведаміць пра памылку",
-      "chat_with_us": "Напісаць нам у чаце"
+      "report_bug": "Паведаміць пра памылку"
     },
     "page_placeholders": {
       "default": "Увядзіце каманду або пошукавы запыт",
@@ -171,7 +167,6 @@
     "search_menu": {
       "no_results": "Нічога не знойдзена",
       "clear_search": "Ачысціць пошук",
-      "go_to_advanced_search": "Перайсці да пашыранага пошуку",
       "results_in_workspace": "Вынікі пошуку для <term/> у працоўнай прасторы:",
       "results_in_project": "Вынікі пошуку для <term/> у праекце:"
     },
@@ -184,7 +179,6 @@
       "sequence_separator": "потым"
     },
     "group_titles": {
-      "actions": "Дзеянні",
       "contextual": "Кантэкстныя",
       "navigation": "Навігацыя",
       "create": "Стварыць",

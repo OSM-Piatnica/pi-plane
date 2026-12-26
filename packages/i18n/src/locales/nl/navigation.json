@@ -1,11 +1,4 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Geen resultaten gevonden"
-      }
-    }
-  },
   "sidebar": {
     "stickies": "Notities",
     "your_work": "Jouw werk",
