@@ -3,12 +3,15 @@
 # See the LICENSE file for details.
 name: PR checks
 
-# Every check a pull request into `preview` must pass, in one workflow (#514).
+# Every check a pull request into `preview` or `main` must pass, in one workflow (#514).
 #
 # The workflow always starts, so it always reports. The `changes` job decides which areas the PR touches,
 # each check runs only for its area, and the `CI passed` gate at the end turns all of it into one verdict.
-# Branch protection requires `CI passed` (and check:hardcoded, a workflow of its own because a label re-runs
-# it), never the individual jobs.
+# Branch protection of `preview` requires `CI passed` (and check:hardcoded, a workflow of its own because a
+# label re-runs it), never the individual jobs.
+#
+# `main` takes hotfix PRs and the release PR from `preview`. GitHub reads the workflows from the PR merged
+# into its base, so a hotfix branch gets these checks only once this file is on `main`.
 #
 # DO NOT RENAME the `CI passed` job: branch protection finds it by that name, and a renamed gate is simply
 # no longer required, without any error.
@@ -24,6 +27,7 @@ on:
   pull_request:
     branches:
       - "preview"
+      - "main"
     types:
       - "opened"
       - "synchronize"
