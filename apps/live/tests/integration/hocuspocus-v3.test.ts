@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -154,18 +155,9 @@ describe.skipIf(!REDIS_URL)("Hocuspocus v3 with Plane's Redis extension and v2 d
       expect(stateless.every((messages) => messages.includes('{"migrationTest":true}'))).toBe(true)
     );
 
-    const direct = await servers[0].openDirectConnection("v2-page", {
-      documentType: "project_page",
-      workspaceSlug: "w",
-      projectId: "p",
-      userId: "u",
-      cookie: "c",
-    });
-    await direct.transact((doc) => {
-      const title = (doc.getXmlFragment("title").get(0) as Y.XmlElement).get(0) as Y.XmlText;
-      title.insert(title.length, " updated");
-    });
-    await direct.disconnect();
+    // A title is saved only when a client changed it: the save needs that user's credential.
+    const title = (first.document.getXmlFragment("title").get(0) as Y.XmlElement).get(0) as Y.XmlText;
+    title.insert(title.length, " updated");
     await vi.waitFor(() => expect(second.document.getXmlFragment("title").toJSON()).toContain("updated"));
 
     await disconnectAll("v2-page");
