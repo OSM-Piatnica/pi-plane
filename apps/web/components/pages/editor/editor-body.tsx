@@ -205,6 +205,15 @@ export const PageEditorBody = observer(function PageEditorBody(props: Props) {
         // Pass full state to parent
         onCollaborationStateChange?.(state);
 
+        // The server never received this edit, so it sends no error event: report it the same way here.
+        if (pageId && state.stage.kind === "disconnected" && state.stage.error.type === "message-too-large") {
+          updatePageProperties(pageId, "error", {
+            error_type: "store",
+            error_code: "content_too_large",
+            error_message: state.stage.error.message,
+          });
+        }
+
         // Map collaboration stage to UI syncing status
         // Stage → UI mapping: disconnected → error | synced → synced | all others → syncing
         if (state.stage.kind === "disconnected") {
@@ -217,7 +226,7 @@ export const PageEditorBody = observer(function PageEditorBody(props: Props) {
         }
       },
     }),
-    [setSyncingStatus, onCollaborationStateChange]
+    [setSyncingStatus, onCollaborationStateChange, pageId, updatePageProperties]
   );
 
   const realtimeConfig = useMemo(() => buildRealtimeConfig(webhookConnectionParams), [webhookConnectionParams]);
