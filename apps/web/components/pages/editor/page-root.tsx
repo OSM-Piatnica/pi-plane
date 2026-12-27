@@ -65,7 +65,8 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
   // states
   const [editorReady, setEditorReady] = useState(false);
   const [collaborationState, setCollaborationState] = useState<CollaborationState | null>(null);
-  const [showContentTooLargeBanner, setShowContentTooLargeBanner] = useState(false);
+  // Keeps the id of the page that was too large to save: this component outlives a switch to another page.
+  const [tooLarge, setTooLarge] = useState<{ pageId: string; isSingleEdit: boolean } | null>(null);
   // translation
   const { t } = useTranslation();
   // refs
@@ -75,6 +76,15 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     isContentEditable,
     editor: { setEditorRef },
   } = page;
+  // The backup save knows the size limit too, also when the live server's error never reached this page.
+  const handleFallbackSizeChange = useCallback((pageId: string, isTooLarge: boolean) => {
+    setTooLarge((current) => {
+      // A single edit too large to send has its own advice, which a backup save does not change.
+      if (current?.pageId === pageId && current.isSingleEdit) return current;
+      if (isTooLarge) return current?.pageId === pageId ? current : { pageId, isSingleEdit: false };
+      return current?.pageId === pageId ? null : current;
+    });
+  }, []);
   // page fallback
   const { isFetchingFallbackBinary } = usePageFallback({
     editorRef,
@@ -82,6 +92,7 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     page,
     collaborationState,
     updatePageDescription: handlers.updateDescription,
+    onTooLargeChange: handleFallbackSizeChange,
   });
 
   const handleEditorReady = useCallback(
@@ -115,11 +126,12 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
 
   // Type-safe error handler for content too large errors
   const errorHandler: PageUpdateHandler<"error"> = (params) => {
-    const { data } = params;
+    const { data, pageIds } = params;
 
     // Check if it's content too large error
-    if (data.error_code === "content_too_large") {
-      setShowContentTooLargeBanner(true);
+    const isTooLarge = data.error_code === "content_too_large" || data.error_code === "edit_too_large";
+    if (isTooLarge && page.id && pageIds.includes(page.id)) {
+      setTooLarge({ pageId: page.id, isSingleEdit: data.error_code === "edit_too_large" });
     }
 
     // Call original error handler if exists
@@ -174,8 +186,14 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
           isNavigationPaneOpen={isNavigationPaneOpen}
           page={page}
         />
-        {showContentTooLargeBanner && (
-          <Banner placement="page" variant="warning" title={t("page_content_limit_banner.message")} />
+        {tooLarge !== null && tooLarge.pageId === page.id && (
+          <Banner
+            placement="page"
+            variant="warning"
+            title={t(
+              tooLarge.isSingleEdit ? "page_edit_too_large_banner.message" : "page_content_limit_banner.message"
+            )}
+          />
         )}
         <PageEditorBody
           config={config}

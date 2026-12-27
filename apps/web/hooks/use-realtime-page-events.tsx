@@ -71,7 +71,7 @@ export const useRealtimePageEvents = ({
 
   const ACTION_HANDLERS = useMemo(
     function ACTION_HANDLERS() {
-      return {
+      const defaultHandlers = {
         archived: ({ pageIds, data }: { pageIds: string[]; data: EventToPayloadMap["archived"] }) => {
           pageIds.forEach((pageId) => {
             const pageItem = getPageById(pageId);
@@ -146,8 +146,10 @@ export const useRealtimePageEvents = ({
 
         error: ({ pageIds, data }: { pageIds: string[]; data: EventToPayloadMap["error"] }) => {
           const errorType = data.error_type;
-          const errorMessage = data.error_message || t("app_text.stores.generic_error");
           const errorCode = data.error_code;
+          let errorMessage = data.error_message || t("app_text.stores.generic_error");
+          if (errorCode === "content_too_large") errorMessage = t("page_content_limit_banner.message");
+          if (errorCode === "edit_too_large") errorMessage = t("page_edit_too_large_banner.message");
 
           if (page.id && pageIds.includes(page.id)) {
             // Show toast notification
@@ -174,8 +176,16 @@ export const useRealtimePageEvents = ({
             }
           }
         },
+      };
 
+      return {
+        ...defaultHandlers,
         ...customRealtimeEventHandlers,
+        // A custom error handler adds to the default one: the toast and page state updates still apply.
+        error: (params: Parameters<PageUpdateHandler<"error">>[0]) => {
+          defaultHandlers.error(params);
+          customRealtimeEventHandlers?.error?.(params);
+        },
       };
     },
     [getPageById, removePage, page, currentUser, getUserDisplayText, router, handlers, customRealtimeEventHandlers, t]

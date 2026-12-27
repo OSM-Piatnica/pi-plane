@@ -37,4 +37,19 @@ export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
   { label: "Беларуская", value: "be" },
 ];
 
+// i18next canonicalizes tags (ka-GE), but profiles and locale directories use Plane's codes (ka-ge).
+export const LANGUAGE_BY_TAG = new Map(
+  SUPPORTED_LANGUAGES.map(({ value }) => [Intl.getCanonicalLocales(value)[0], value])
+);
+
+/** Plane's code for the language i18next reports, which may be the canonical tag (`ka-GE` gives `ka-ge`). */
+export const toLanguageCode = (tag: string): string => LANGUAGE_BY_TAG.get(tag) ?? tag;
+
 export const LANGUAGE_STORAGE_KEY = "userLanguage";
+
+/**
+ * Inline script for the document head: sets `<html lang>` to the saved language before the first paint. The static
+ * `lang="en"` of the HTML shell would otherwise make a browser treat the page as English at load time and offer to
+ * translate (or silently translate) already-localised text, e.g. the Polish month "sty" into "chlew".
+ */
+export const LANGUAGE_PRELOAD_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringify(LANGUAGE_STORAGE_KEY)});if(${JSON.stringify(SUPPORTED_LANGUAGES.map((language) => language.value))}.indexOf(l)>-1)document.documentElement.lang=l}catch(e){}`;

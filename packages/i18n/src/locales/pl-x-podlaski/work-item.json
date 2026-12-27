@@ -574,8 +574,10 @@
       "description": "Możesz zapisać ten element pracy w szkicach, aby wrócić do niego później."
     },
     "delete_confirm": {
-      "work_item": "Czy na pewno chcesz usunąć element pracy {identifier}? Wszystkie dane związane z tym elementem pracy zostaną trwale usunięte. Tej czynności nie można cofnąć.",
-      "epic": "Czy na pewno chcesz usunąć epik {identifier}? Wszystkie dane związane z tym epikiem zostaną trwale usunięte. Tej czynności nie można cofnąć."
+      "work_item": "Czy na pewno usunąć element pracy {identifier}?",
+      "epic": "Czy na pewno usunąć epik {identifier}?",
+      "removes_all": "Komentarze, załączniki i podrzędne elementy pracy również zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+      "removes_own": "Komentarze, załączniki i własne podrzędne elementy pracy również zostaną trwale usunięte. Podrzędne elementy pracy utworzone przez innych, wraz ze wszystkim, co się pod nimi znajduje, zostaną zachowane. Tej operacji nie można cofnąć."
     },
     "work_item_deleted": "Ten element pracy został usunięty",
     "epics_link_copied": "Link do epików skopiowany do schowka.",

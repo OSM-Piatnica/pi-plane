@@ -38,6 +38,7 @@
   "display_name": "Display name",
   "role": "Role",
   "timezone": "Timezone",
+  "select_a_timezone": "Select a timezone",
   "avatar": "Avatar",
   "cover_image": "Cover image",
   "password": "Password",
@@ -1306,7 +1307,8 @@
       "status": "Status",
       "created_by": "Created By",
       "decline_confirmation": "Are you sure you want to decline work item <id/>? This action cannot be undone.",
-      "delete_confirmation": "Are you sure you want to delete work item <id/>? The work item will only be deleted from the intake and this action cannot be undone."
+      "delete_confirmation": "Are you sure you want to delete work item <id/>? The work item will be permanently deleted. This can't be undone.",
+      "delete_confirmation_accepted": "Are you sure you want to delete work item <id/>? It will be removed from Intake but stays in the project. This can't be undone."
     },
     "instance": {
       "contact_support": "Contact Support",

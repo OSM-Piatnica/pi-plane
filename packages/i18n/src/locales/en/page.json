@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
   },
+  "page_edit_too_large_banner": {
+    "message": "This change is too large to save. Undo it or delete the large content, then reload the page. Until you reload, nothing is saved."
+  },
   "page_ui": {
     "add_page": "Add page",
     "ai": {

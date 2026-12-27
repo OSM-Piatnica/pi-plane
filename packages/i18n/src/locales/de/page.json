@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "Inhaltslimit erreicht, Live-Synchronisierung ist deaktiviert. Erstellen Sie eine neue Seite oder verwenden Sie verschachtelte Seiten, um die Synchronisierung fortzusetzen."
   },
+  "page_edit_too_large_banner": {
+    "message": "Diese Änderung ist zu groß zum Speichern. Machen Sie sie rückgängig oder löschen Sie den großen Inhalt und laden Sie dann die Seite neu. Bis zum Neuladen wird nichts gespeichert."
+  },
   "page_ui": {
     "add_page": "Seite hinzufügen",
     "ai": {

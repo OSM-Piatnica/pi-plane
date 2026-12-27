@@ -21,7 +21,7 @@
   "module_ui": {
     "favorite": "お気に入り",
     "status": "ステータス",
-    "no_lead": "リードなし",
+    "no_lead": "リーダーなし",
     "custom": "カスタム",
     "archive_success_title": "アーカイブ成功",
     "archive_success_message": "アーカイブはプロジェクトのアーカイブで確認できます。",

@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -75,8 +76,8 @@ export class TitleUpdateManager {
    * Force save the current title immediately
    */
   async forceSave(): Promise<void> {
-    // Ensure we have the current title
-    if (!this.lastTitle) {
+    // Nothing pending. An empty string is a title the user has cleared, and is saved like any other.
+    if (this.lastTitle === null) {
       return;
     }
 

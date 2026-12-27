@@ -38,6 +38,7 @@
   "display_name": "표시 이름",
   "role": "역할",
   "timezone": "시간대",
+  "select_a_timezone": "시간대 선택",
   "avatar": "아바타",
   "cover_image": "커버 이미지",
   "password": "비밀번호",
@@ -1306,7 +1307,8 @@
       "status": "상태",
       "created_by": "생성자",
       "decline_confirmation": "작업 항목 <id/>을(를) 거절하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-      "delete_confirmation": "작업 항목 <id/>을(를) 삭제하시겠습니까? 이 작업 항목은 Intake에서만 삭제되며 이 작업은 되돌릴 수 없습니다."
+      "delete_confirmation": "정말 <id/> 작업 항목을 삭제하시겠습니까? 작업 항목이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+      "delete_confirmation_accepted": "정말 <id/> 작업 항목을 삭제하시겠습니까? Intake에서는 제거되지만 프로젝트에는 남아 있습니다. 이 작업은 취소할 수 없습니다."
     },
     "instance": {
       "contact_support": "지원팀에 문의",

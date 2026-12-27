@@ -38,6 +38,7 @@
   "display_name": "顯示名稱",
   "role": "角色",
   "timezone": "時區",
+  "select_a_timezone": "選擇時區",
   "avatar": "大頭貼",
   "cover_image": "封面圖片",
   "password": "密碼",
@@ -1306,7 +1307,8 @@
       "status": "狀態",
       "created_by": "建立者",
       "decline_confirmation": "確定要拒絕工作事項 <id/> 嗎？此操作無法復原。",
-      "delete_confirmation": "確定要刪除工作事項 <id/> 嗎？該工作事項僅會從 Intake 中刪除，此操作無法復原。"
+      "delete_confirmation": "確定要刪除工作事項 <id/> 嗎？該工作事項將被永久刪除。此操作無法復原。",
+      "delete_confirmation_accepted": "確定要刪除工作事項 <id/> 嗎？它將從 Intake 中移除，但仍保留在專案中。此操作無法復原。"
     },
     "instance": {
       "contact_support": "聯絡支援",

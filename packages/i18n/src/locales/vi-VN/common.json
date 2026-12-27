@@ -38,6 +38,7 @@
   "display_name": "Tên hiển thị",
   "role": "Vai trò",
   "timezone": "Múi giờ",
+  "select_a_timezone": "Chọn múi giờ",
   "avatar": "Ảnh đại diện",
   "cover_image": "Ảnh bìa",
   "password": "Mật khẩu",
@@ -1306,7 +1307,8 @@
       "status": "Trạng thái",
       "created_by": "Người tạo",
       "decline_confirmation": "Bạn có chắc chắn muốn từ chối mục công việc <id/> không? Hành động này không thể hoàn tác.",
-      "delete_confirmation": "Bạn có chắc chắn muốn xóa mục công việc <id/> không? Mục công việc chỉ bị xóa khỏi Intake và hành động này không thể hoàn tác."
+      "delete_confirmation": "Bạn có chắc chắn muốn xóa mục công việc <id/> không? Mục công việc sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
+      "delete_confirmation_accepted": "Bạn có chắc chắn muốn xóa mục công việc <id/> không? Mục này sẽ bị gỡ khỏi Intake nhưng vẫn còn trong dự án. Hành động này không thể hoàn tác."
     },
     "instance": {
       "contact_support": "Liên hệ hỗ trợ",

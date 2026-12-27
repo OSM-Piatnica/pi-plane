@@ -38,6 +38,7 @@
   "display_name": "Görünen ad",
   "role": "Rol",
   "timezone": "Saat dilimi",
+  "select_a_timezone": "Saat dilimi seçin",
   "avatar": "Profil resmi",
   "cover_image": "Kapak resmi",
   "password": "Şifre",
@@ -902,7 +903,7 @@
   },
   "self_hosted_maintenance_message": {
     "plane_didnt_start_up_this_could_be_because_one_or_more_plane_services_failed_to_start": "Pi-Plane başlatılamadı. Bu, bir veya daha fazla Pi-Plane servisinin başlatılamaması nedeniyle olabilir.",
-    "choose_view_logs_from_setup_sh_and_docker_logs_to_be_sure": "Emin olmak için setup.sh ve Docker loglarından View Logs&apos;u seçin."
+    "choose_view_logs_from_setup_sh_and_docker_logs_to_be_sure": "Emin olmak için setup.sh ve Docker loglarından View Logs'u seçin."
   },
   "customize_navigation": "Gezinmeyi özelleştir",
   "personal": "Kişisel",
@@ -1306,7 +1307,8 @@
       "status": "Durum",
       "created_by": "Oluşturan",
       "decline_confirmation": "<id/> iş öğesini reddetmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
-      "delete_confirmation": "<id/> iş öğesini silmek istediğinizden emin misiniz? İş öğesi yalnızca Intake’ten silinecektir ve bu işlem geri alınamaz."
+      "delete_confirmation": "İş öğesi <id/> silinsin mi? İş öğesi kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+      "delete_confirmation_accepted": "İş öğesi <id/> silinsin mi? Intake'ten kaldırılacak ancak projede kalacak. Bu işlem geri alınamaz."
     },
     "instance": {
       "contact_support": "Destekle iletişime geç",

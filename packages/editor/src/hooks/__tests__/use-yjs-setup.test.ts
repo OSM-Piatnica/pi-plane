@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -112,6 +113,28 @@ describe("collaboration forced disconnection", () => {
       expect(provider.configuration.websocketProvider.disconnect).not.toHaveBeenCalled();
     }
   );
+
+  it("stops at once when an edit is over the server's size limit, and stays stopped", async () => {
+    const provider = testState.providers[0];
+    const { websocketProvider } = provider.configuration;
+    await act(() => {
+      // the order the v3 provider emits in: it decides whether to reconnect between these two
+      provider.emit("disconnect", { event: { code: 1009 } });
+      provider.emit("close", { event: { code: 1009 } });
+    });
+
+    expect(session?.state.stage).toMatchObject({ kind: "disconnected", error: { type: "message-too-large" } });
+    expect(websocketProvider.shouldConnect).toBe(false);
+
+    // the edit is still in the document, so neither of these may send it again
+    await act(() => {
+      window.dispatchEvent(new Event("online"));
+      window.dispatchEvent(new Event("focus"));
+    });
+
+    expect(websocketProvider.shouldConnect).toBe(false);
+    expect(websocketProvider.connect).not.toHaveBeenCalled();
+  });
 
   it("removes the listener and clears a pending forced-close signal when switching documents", async () => {
     const previousProvider = testState.providers[0];

@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
   },
+  "page_edit_too_large_banner": {
+    "message": "此變更過大，無法儲存。請復原變更或刪除大量內容，然後重新載入頁面。在重新載入之前，任何內容都不會儲存。"
+  },
   "page_ui": {
     "add_page": "新增頁面",
     "ai": {

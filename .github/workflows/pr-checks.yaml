@@ -457,6 +457,19 @@ jobs:
     if: needs.changes.outputs.web == 'true'
     env:
       NODE_OPTIONS: "--max-old-space-size=4096"
+      # Without it apps/live skips its tests of two servers sharing a Redis.
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+    services:
+      # The image the deployments run.
+      redis:
+        image: valkey/valkey:7.2.11-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "valkey-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

@@ -30,7 +30,8 @@
       "delete": {
         "title": "Supprimer l’élément de travail",
         "content": "Êtes-vous sûr de vouloir supprimer l’élément de travail {value} ?",
-        "success": "Élément de travail supprimé avec succès"
+        "success": "Élément de travail supprimé avec succès",
+        "removed_from_intake": "Élément de travail retiré d’Intake"
       }
     },
     "errors": {

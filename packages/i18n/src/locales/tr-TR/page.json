@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "İçerik sınırına ulaşıldı ve canlı senkronizasyon kapalı. Senkronizasyona devam etmek için yeni bir sayfa oluşturun veya iç içe sayfalar kullanın."
   },
+  "page_edit_too_large_banner": {
+    "message": "Bu değişiklik kaydedilemeyecek kadar büyük. Değişikliği geri alın veya büyük içeriği silin, ardından sayfayı yeniden yükleyin. Sayfayı yeniden yükleyene kadar hiçbir şey kaydedilmez."
+  },
   "page_ui": {
     "add_page": "Sayfa ekle",
     "ai": {

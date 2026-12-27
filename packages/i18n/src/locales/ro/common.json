@@ -38,6 +38,7 @@
   "display_name": "Nume afișat",
   "role": "Rol",
   "timezone": "Fus orar",
+  "select_a_timezone": "Selectează un fus orar",
   "avatar": "Imagine de profil",
   "cover_image": "Copertă",
   "password": "Parolă",
@@ -1306,7 +1307,8 @@
       "status": "Stare",
       "created_by": "Creat de",
       "decline_confirmation": "Sigur doriți să respingeți activitatea <id/>? Această acțiune nu poate fi anulată.",
-      "delete_confirmation": "Sigur doriți să ștergeți activitatea <id/>? Activitatea va fi ștearsă doar din Intake, iar această acțiune nu poate fi anulată."
+      "delete_confirmation": "Sigur doriți să ștergeți activitatea <id/>? Activitatea va fi ștearsă definitiv. Această acțiune nu poate fi anulată.",
+      "delete_confirmation_accepted": "Sigur doriți să ștergeți activitatea <id/>? Va fi eliminată din Intake, dar rămâne în proiect. Această acțiune nu poate fi anulată."
     },
     "instance": {
       "contact_support": "Contactează asistența",

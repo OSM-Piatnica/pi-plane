@@ -126,6 +126,13 @@ export const DeleteIssueModal = observer(function DeleteIssueModal(props: Props)
           {t(isEpic ? "issue_ui.delete_confirm.epic" : "issue_ui.delete_confirm.work_item", {
             identifier: `${projectDetails?.identifier}-${issue?.sequence_id}`,
           })}
+          <span className="mt-2 block">
+            {t(
+              canPerformProjectAdminActions
+                ? "issue_ui.delete_confirm.removes_all"
+                : "issue_ui.delete_confirm.removes_own"
+            )}
+          </span>
         </>
       }
     />

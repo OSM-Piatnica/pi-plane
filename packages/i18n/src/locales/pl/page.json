@@ -115,6 +115,9 @@
   "page_content_limit_banner": {
     "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj zagnieżdżonych stron, aby kontynuować synchronizację."
   },
+  "page_edit_too_large_banner": {
+    "message": "Ta zmiana jest zbyt duża, aby ją zapisać. Cofnij ją lub usuń dużą treść, a następnie odśwież stronę. Do czasu odświeżenia nic nie jest zapisywane."
+  },
   "page_ui": {
     "add_page": "Dodaj stronę",
     "ai": {

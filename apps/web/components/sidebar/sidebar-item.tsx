@@ -1,6 +1,7 @@
 /**
  * Copyright (c) 2023-present Plane Software, Inc. and contributors
  * SPDX-License-Identifier: AGPL-3.0-only
+ * Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
  * See the LICENSE file for details.
  */
 
@@ -72,7 +73,7 @@ function AppSidebarItemLabel({ highlight = false, label }: AppSidebarItemLabelPr
 
   return (
     <span
-      className={cn(styles.label, {
+      className={cn(styles.label, "text-center", {
         [styles.labelActive]: highlight,
         [styles.labelInactive]: !highlight,
       })}
