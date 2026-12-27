@@ -7,6 +7,7 @@ from django.urls import path
 
 from plane.app.views import (
     AccountEndpoint,
+    MicrosoftTodoConnectionEndpoint,
     ProfileEndpoint,
     UpdateUserOnBoardedEndpoint,
     UpdateUserTourCompletedEndpoint,
@@ -33,6 +34,8 @@ urlpatterns = [
         name="users",
     ),
     path("users/session/", UserSessionEndpoint.as_view(), name="user-session"),
+    # The person's Microsoft To Do connection (profile settings → Connections)
+    path("users/me/microsoft-todo/", MicrosoftTodoConnectionEndpoint.as_view(), name="user-microsoft-todo"),
     path(
         "users/me/settings/",
         UserEndpoint.as_view({"get": "retrieve_user_settings"}),

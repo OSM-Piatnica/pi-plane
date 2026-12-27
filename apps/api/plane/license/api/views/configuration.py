@@ -43,6 +43,7 @@ from plane.utils.file_size_limit import (
 )
 from plane.license.utils.instance_value import get_email_configuration
 from plane.utils.sharepoint.config import configuration_error as sharepoint_configuration_error
+from plane.utils.microsoft_todo.connection import configuration_error as microsoft_todo_configuration_error
 
 
 class InstanceConfigurationEndpoint(BaseAPIView):
@@ -152,6 +153,9 @@ class InstanceConfigurationEndpoint(BaseAPIView):
         sharepoint_error = sharepoint_configuration_error(request.data)
         if sharepoint_error:
             return Response({"error": sharepoint_error}, status=status.HTTP_400_BAD_REQUEST)
+        microsoft_todo_error = microsoft_todo_configuration_error(request.data)
+        if microsoft_todo_error:
+            return Response({"error": microsoft_todo_error}, status=status.HTTP_400_BAD_REQUEST)
 
         configurations = InstanceConfiguration.objects.filter(key__in=request.data.keys())
 
