@@ -38,7 +38,7 @@ def browser():
 @pytest.fixture(autouse=True)
 def _clean_state():
     cache.delete_pattern("throttle_authentication_*")
-    redis_instance().delete(f"one_time_code_{EMAIL}", f"one_time_code_{EMAIL}:issued")
+    redis_instance().delete(f"one_time_code_{EMAIL}", *redis_instance().scan_iter(f"*one_time_code_{EMAIL}*"))
     yield
     cache.delete_pattern("throttle_authentication_*")
 
@@ -70,7 +70,7 @@ def signed_up(db, setup_instance):
 
 @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
 def magic_sign_in(_mock):
-    redis_instance().delete(f"one_time_code_{EMAIL}", f"one_time_code_{EMAIL}:issued")
+    redis_instance().delete(f"one_time_code_{EMAIL}", *redis_instance().scan_iter(f"*one_time_code_{EMAIL}*"))
     browser().post(reverse("magic-generate"), {"email": EMAIL}, content_type="application/json")
     code = json.loads(redis_instance().get(f"one_time_code_{EMAIL}"))["token"]
     client = browser()

@@ -127,7 +127,7 @@ class TestSignUpDisabledInvitee:
 
     def test_magic_code_sign_up_by_an_invitee_is_allowed(self, invite):
         ri = redis_instance()
-        ri.delete(f"one_time_code_{INVITEE_EMAIL}", f"one_time_code_{INVITEE_EMAIL}:issued")
+        ri.delete(f"one_time_code_{INVITEE_EMAIL}", *ri.scan_iter(f"*one_time_code_{INVITEE_EMAIL}*"))
         with patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay"):
             Client().post(reverse("magic-generate"), {"email": INVITEE_EMAIL}, content_type="application/json")
         code = json.loads(ri.get(f"one_time_code_{INVITEE_EMAIL}"))["token"]

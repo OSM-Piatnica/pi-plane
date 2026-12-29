@@ -33,9 +33,9 @@ def _clear_auth_throttle_keys():
     cache.delete_pattern("throttle_authentication_*")
 
 
-def _clear_issued(ri, key):
-    """Delete the issued-code counters for a one-time-code key, including the per-IP ones."""
-    ri.delete(*ri.keys(f"{key}:issued*"), f"{key}:issued")
+def _clear_code_keys(ri, key):
+    """Delete a magic code and every counter kept for it."""
+    ri.delete(key, *ri.scan_iter(f"*{key}*"))
 
 
 @pytest.fixture(autouse=True)
@@ -125,8 +125,7 @@ class TestOneTimeCodeGenerate:
         url = reverse("magic-generate")
 
         ri = redis_instance()
-        ri.delete("one_time_code_user@plane.so")
-        _clear_issued(ri, "one_time_code_user@plane.so")
+        _clear_code_keys(ri, "one_time_code_user@plane.so")
 
         response = api_client.post(url, {"email": "user@plane.so"}, format="json")
         assert response.status_code == status.HTTP_200_OK
@@ -142,8 +141,7 @@ class TestOneTimeCodeGenerate:
     def test_generated_code_is_eight_digits(self, mock_send_one_time_code, api_client, setup_user, setup_instance):
         """The emailed sign-in code is an 8-digit number"""
         ri = redis_instance()
-        ri.delete("one_time_code_user@plane.so")
-        _clear_issued(ri, "one_time_code_user@plane.so")
+        _clear_code_keys(ri, "one_time_code_user@plane.so")
 
         response = api_client.post(reverse("magic-generate"), {"email": "user@plane.so"}, format="json")
         assert response.status_code == status.HTTP_200_OK
@@ -159,8 +157,7 @@ class TestOneTimeCodeGenerate:
         url = reverse("magic-generate")
 
         ri = redis_instance()
-        ri.delete("one_time_code_user@plane.so")
-        _clear_issued(ri, "one_time_code_user@plane.so")
+        _clear_code_keys(ri, "one_time_code_user@plane.so")
 
         for _ in range(4):
             api_client.post(url, {"email": "user@plane.so"}, format="json")
@@ -299,8 +296,7 @@ class TestOneTimeCodeSignIn:
     def test_expired_invalid_one_time_code(self, django_client, setup_user, setup_instance):
         """Test one-time code sign-in with expired/invalid code"""
         ri = redis_instance()
-        ri.delete("one_time_code_user@plane.so")
-        _clear_issued(ri, "one_time_code_user@plane.so")
+        _clear_code_keys(ri, "one_time_code_user@plane.so")
 
         url = reverse("magic-sign-in")
         response = django_client.post(url, {"email": "user@plane.so", "code": "xxxx-xxxxx-xxxx"}, follow=False)
@@ -353,7 +349,7 @@ class TestOneTimeCodeSignIn:
 
         # The user should now be authenticated
         assert "_auth_user_id" in django_client.session
-        assert not ri.exists("one_time_code_user@plane.so:issued")
+        assert not ri.exists(OneTimeCodeProvider._issued_key("one_time_code_user@plane.so"))
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
@@ -362,8 +358,7 @@ class TestOneTimeCodeSignIn:
     ):
         """Signing in with the emailed code verifies an existing account's email"""
         ri = redis_instance()
-        ri.delete("one_time_code_user@plane.so")
-        _clear_issued(ri, "one_time_code_user@plane.so")
+        _clear_code_keys(ri, "one_time_code_user@plane.so")
         assert setup_user.is_email_verified is False
 
         api_client.post(reverse("magic-generate"), {"email": "user@plane.so"}, format="json")
@@ -450,6 +445,30 @@ class TestOneTimeCodeSignUp:
         # The actual error code is EXPIRED_MAGIC_CODE_SIGN_UP (when key doesn't exist)
         # or INVALID_MAGIC_CODE_SIGN_UP (when key exists but code doesn't match)
         assert "EXPIRED_MAGIC_CODE_SIGN_UP" in response.url or "INVALID_MAGIC_CODE_SIGN_UP" in response.url
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "route, error",
+        [
+            ("magic-sign-up", "INVALID_EMAIL_MAGIC_SIGN_UP"),
+            ("space-magic-sign-up", "INVALID_EMAIL_MAGIC_SIGN_UP"),
+            ("magic-sign-in", "INVALID_EMAIL_MAGIC_SIGN_IN"),
+            ("space-magic-sign-in", "INVALID_EMAIL_MAGIC_SIGN_IN"),
+        ],
+    )
+    def test_invalid_email_is_refused(self, django_client, setup_instance, route, error):
+        """An address that is not a valid email is refused before any code is looked up"""
+        response = django_client.post(reverse(route), {"email": "useremail.com", "code": "12345678"}, follow=False)
+
+        assert response.status_code == 302
+        assert error in response.url
+        assert "email=useremail.com" in response.url
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("route", ["magic-sign-in", "space-magic-sign-in"])
+    def test_valid_email_without_an_account_is_still_reported(self, django_client, setup_instance, route):
+        response = django_client.post(reverse(route), {"email": "nobody@plane.so", "code": "12345678"}, follow=False)
+        assert "USER_DOES_NOT_EXIST" in response.url
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
@@ -549,16 +568,10 @@ class TestOneTimeCodeSignInVerifyAttempts:
         """Reset throttle cache and one-time-code redis state between tests in this class."""
         _clear_auth_throttle_keys()
         ri = redis_instance()
-        ri.delete(f"one_time_code_{self.EMAIL}")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_attempts")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_ips")
-        _clear_issued(ri, f"one_time_code_{self.EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.EMAIL}")
         yield
         _clear_auth_throttle_keys()
-        ri.delete(f"one_time_code_{self.EMAIL}")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_attempts")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_ips")
-        _clear_issued(ri, f"one_time_code_{self.EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.EMAIL}")
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
@@ -585,7 +598,8 @@ class TestOneTimeCodeSignInVerifyAttempts:
 
         # Token and counter both still live, with counter at MAX-1.
         assert ri.exists(f"one_time_code_{self.EMAIL}")
-        assert int(ri.get(f"one_time_code_{self.EMAIL}:verify_attempts")) == OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS - 1
+        attempts_key = OneTimeCodeProvider._verify_attempts_key(f"one_time_code_{self.EMAIL}")
+        assert int(ri.get(attempts_key)) == OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS - 1
 
         # The MAX-th wrong attempt is the exhausting one.
         response = django_client.post(url, {"email": self.EMAIL, "code": "000000"}, follow=False)
@@ -662,8 +676,9 @@ class TestOneTimeCodeSignInVerifyAttempts:
         """
         token = _generate_one_time_code_token(api_client, self.EMAIL)
         ri = redis_instance()
-        ri.hset(f"one_time_code_{self.EMAIL}:verify_ips", "127.0.0.1", OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS)
-        ri.expire(f"one_time_code_{self.EMAIL}:verify_ips", 600)
+        ips_key = OneTimeCodeProvider._verify_ips_key(f"one_time_code_{self.EMAIL}")
+        ri.hset(ips_key, "127.0.0.1", OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS)
+        ri.expire(ips_key, 600)
 
         response = django_client.post(reverse("magic-sign-in"), {"email": self.EMAIL, "code": token}, follow=False)
         assert response.status_code == 302
@@ -679,7 +694,7 @@ class TestOneTimeCodeSignInVerifyAttempts:
         url = reverse("magic-sign-in")
         gen_url = reverse("magic-generate")
         ri = redis_instance()
-        issued_key = f"one_time_code_{self.EMAIL}:issued"
+        issued_key = OneTimeCodeProvider._issued_key(f"one_time_code_{self.EMAIL}")
 
         # The first code plus 3 regenerations are issued; the next request is refused.
         for request_number in range(4):
@@ -710,7 +725,7 @@ class TestOneTimeCodeSignInVerifyAttempts:
         _generate_one_time_code_token(api_client, self.EMAIL)
         url = reverse("magic-sign-in")
         ri = redis_instance()
-        counter_key = f"one_time_code_{self.EMAIL}:verify_attempts"
+        counter_key = OneTimeCodeProvider._verify_attempts_key(f"one_time_code_{self.EMAIL}")
 
         # Before any wrong attempt the counter does not exist (Lua INCR creates it).
         assert not ri.exists(counter_key)
@@ -731,7 +746,7 @@ class TestOneTimeCodeSignInVerifyAttempts:
         _generate_one_time_code_token(api_client, self.EMAIL)
         url = reverse("magic-sign-in")
         ri = redis_instance()
-        counter_key = f"one_time_code_{self.EMAIL}:verify_attempts"
+        counter_key = OneTimeCodeProvider._verify_attempts_key(f"one_time_code_{self.EMAIL}")
 
         for _ in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS - 2):
             django_client.post(url, {"email": self.EMAIL, "code": "000000"}, follow=False)
@@ -757,14 +772,10 @@ class TestOneTimeCodeSignUpVerifyAttempts:
     def _clear_state(self):
         _clear_auth_throttle_keys()
         ri = redis_instance()
-        ri.delete(f"one_time_code_{self.EMAIL}")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_attempts")
-        _clear_issued(ri, f"one_time_code_{self.EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.EMAIL}")
         yield
         _clear_auth_throttle_keys()
-        ri.delete(f"one_time_code_{self.EMAIL}")
-        ri.delete(f"one_time_code_{self.EMAIL}:verify_attempts")
-        _clear_issued(ri, f"one_time_code_{self.EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.EMAIL}")
 
     @pytest.mark.django_db
     @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
@@ -984,14 +995,10 @@ class TestBotUserLoginBlocked:
         """Reset throttle cache and the bot's one-time-code redis state around each test."""
         _clear_auth_throttle_keys()
         ri = redis_instance()
-        ri.delete(f"one_time_code_{self.BOT_EMAIL}")
-        ri.delete(f"one_time_code_{self.BOT_EMAIL}:verify_attempts")
-        _clear_issued(ri, f"one_time_code_{self.BOT_EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.BOT_EMAIL}")
         yield
         _clear_auth_throttle_keys()
-        ri.delete(f"one_time_code_{self.BOT_EMAIL}")
-        ri.delete(f"one_time_code_{self.BOT_EMAIL}:verify_attempts")
-        _clear_issued(ri, f"one_time_code_{self.BOT_EMAIL}")
+        _clear_code_keys(ri, f"one_time_code_{self.BOT_EMAIL}")
 
     @pytest.fixture
     def bot_user(self, db):
