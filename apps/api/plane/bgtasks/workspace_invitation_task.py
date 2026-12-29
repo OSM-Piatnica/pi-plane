@@ -16,7 +16,7 @@ from django.template.loader import render_to_string
 # Module imports
 from plane.db.models import User, Workspace, WorkspaceMemberInvite
 from plane.license.utils.instance_value import get_email_configuration
-from plane.utils.email import generate_plain_text_from_html
+from plane.utils.email import generate_plain_text_from_html, get_name_for_email
 from plane.utils.email_i18n import normalize_language, translate, user_language
 from plane.utils.exception_logger import log_exception
 
@@ -47,7 +47,7 @@ def workspace_invitation(email, workspace_id, token, current_site, inviter):
             EMAIL_FROM,
         ) = get_email_configuration()
 
-        inviter_name = user.first_name or user.display_name or user.email
+        inviter_name = get_name_for_email(user)
 
         # The invitee's own language when they already have an account, else the one chosen with the invitation
         invitee = User.objects.filter(email=email).first()
