@@ -47,7 +47,7 @@ def confirm(request, workspace, create_user):
         caller = request.getfixturevalue(client)
         path = url.format(slug=workspace.slug, project=project.id, issue=issue.id)
         with (
-            mock.patch(f"{view}.S3Storage") as storage,
+            mock.patch(f"{view}.get_storage") as storage,
             mock.patch(f"{view}.issue_activity") as activity,
             mock.patch(f"{view}.get_asset_object_metadata"),
             mock.patch(f"{view}.base_host", return_value="http://testserver"),

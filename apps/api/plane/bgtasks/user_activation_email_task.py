@@ -27,9 +27,7 @@ def user_activation_email(current_site, user_id):
         # Send email to user when account is activated
         user = User.objects.get(id=user_id)
         language = user_language(user)
-        subject = translate(
-            language, "account_activated.subject", name=get_name_for_email(user)
-        )
+        subject = translate(language, "account_activated.subject", name=get_name_for_email(user))
 
         context = {"email_language": language, "email": str(user.email), "profile_url": current_site + "/profile"}
 

@@ -14,7 +14,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework.throttling import SimpleRateThrottle
 
-from plane.authentication.provider.credentials.magic_code import MagicCodeProvider
+from plane.authentication.provider.credentials.one_time_code import OneTimeCodeProvider
 from plane.authentication.rate_limit import AuthenticationThrottle
 from plane.db.models import User
 from plane.license.models import Instance
@@ -91,7 +91,7 @@ class TestClientNetworkLimits:
             data = {"email": EMAIL}
             return APIClient().post("/auth/magic-generate/", data, format="json", HTTP_X_FORWARDED_FOR=ip).status_code
 
-        for i in range(MagicCodeProvider.MAX_CODES_PER_WINDOW):
+        for i in range(OneTimeCodeProvider.MAX_CODES_PER_WINDOW):
             assert request_code(f"2001:db8:0:1::{i + 1}") == 200
 
         assert request_code("2001:db8:0:1::99") == 400
@@ -105,7 +105,7 @@ class TestClientNetworkLimits:
         assert response.status_code == 200
         token = magic_link.call_args.args[2]
 
-        for i in range(MagicCodeProvider.MAX_VERIFY_ATTEMPTS):
+        for i in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS):
             _sign_in(f"2001:db8:0:1::{i + 1}", "/auth/magic-sign-in/", code="000000")
 
         assert "EMAIL_CODE_ATTEMPT_EXHAUSTED" in _sign_in("2001:db8:0:1::99", "/auth/magic-sign-in/", code="000000")

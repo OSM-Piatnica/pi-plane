@@ -25,7 +25,6 @@ from django.db.models import (
     UUIDField,
     Value,
 )
-from django.db import transaction
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.decorators import method_decorator

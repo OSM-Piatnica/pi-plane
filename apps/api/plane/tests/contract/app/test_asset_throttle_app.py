@@ -118,8 +118,8 @@ def uploads(workspace, board, monkeypatch, tmp_path):
         return client.post(url, {"asset": file}, format="multipart")
 
     with (
-        patch("plane.app.views.issue.attachment.S3Storage") as app_storage,
-        patch("plane.space.views.asset.S3Storage") as space_storage,
+        patch("plane.app.views.issue.attachment.get_storage") as app_storage,
+        patch("plane.space.views.asset.get_storage") as space_storage,
         patch("plane.app.views.issue.attachment.issue_activity"),
         patch("plane.app.views.issue.attachment.base_host", return_value="http://testserver"),
     ):

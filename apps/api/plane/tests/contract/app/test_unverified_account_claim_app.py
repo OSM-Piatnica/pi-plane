@@ -27,11 +27,11 @@ from django.utils import timezone
 from django.utils.encoding import smart_bytes
 from django.utils.http import urlsafe_base64_encode
 
-from plane.authentication.provider.oauth.google import GoogleOAuthProvider
 from plane.bgtasks.deletion_task import hard_delete
 from plane.db.models import APIToken, User
 from plane.license.models import Instance, InstanceAdmin
 from plane.settings.redis import redis_instance
+from plane.tests.contract.app.test_oidc_sso_app import CLIENT_ID, FakeIdp, sign_in
 
 EMAIL = "claimed@plane.so"
 SIGNUP_PASSWORD = "Sign-up-pass-123!"
@@ -138,18 +138,19 @@ def magic_sign_in(_mock, email=EMAIL):
 
 
 def google_sign_in():
-    client = browser()
-    session = client.session
-    session["state"] = "state"
-    session.save()
-    profile = {"id": "1", "email": EMAIL, "verified_email": True}
-    google_config = {"IS_GOOGLE_ENABLED": "1", "GOOGLE_CLIENT_ID": "id", "GOOGLE_CLIENT_SECRET": "secret"}
+    """Google sign-in goes through OpenID Connect in Pi-Plane."""
+    config = {
+        "IS_GOOGLE_OIDC_ENABLED": "1",
+        "GOOGLE_OIDC_CLIENT_ID": CLIENT_ID,
+        "GOOGLE_OIDC_CLIENT_SECRET": "secret",
+    }
+    idp = FakeIdp(issuer="https://accounts.google.com")
+    claims = {"iss": "https://accounts.google.com", "email": EMAIL, "email_verified": True, "tid": None, "oid": None}
     with (
-        patch.dict(os.environ, google_config),
-        patch.object(GoogleOAuthProvider, "get_user_token", return_value={"access_token": "token"}),
-        patch.object(GoogleOAuthProvider, "get_user_response", return_value=profile),
+        patch.dict(os.environ, config),
+        patch("plane.authentication.provider.oidc.client.pinned_fetch", side_effect=idp.fetch),
     ):
-        response = client.get(reverse("google-callback"), {"code": "code", "state": "state"})
+        client, response, _ = sign_in(idp, provider="google-oidc", token_kwargs=claims, client=browser())
     assert "error_code" not in response.url
     return client
 

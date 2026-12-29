@@ -322,7 +322,7 @@ class TestThereIsAlwaysAWayIn:
         for path in (APP, SPACE, ADMIN):
             assert Browser().sign_in(path) is None
 
-    @patch("plane.bgtasks.magic_link_code_task.magic_link.delay")
+    @patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay")
     def test_email_code_makes_the_browser_known(self, magic_link, owner):
         enter_wrong_passwords(LIMIT)
         browser = Browser()

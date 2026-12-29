@@ -27,9 +27,7 @@ def user_deactivation_email(current_site, user_id):
         # Send email to user when account is deactivated
         user = User.objects.get(id=user_id)
         language = user_language(user)
-        subject = translate(
-            language, "account_deactivated.subject", name=get_name_for_email(user)
-        )
+        subject = translate(language, "account_deactivated.subject", name=get_name_for_email(user))
 
         context = {"email_language": language, "email": str(user.email), "login_url": current_site + "/login"}
 
