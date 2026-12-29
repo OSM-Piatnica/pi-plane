@@ -7,6 +7,7 @@
  */
 
 import { Link } from "react-router";
+import { WEB_BASE_URL } from "@plane/constants";
 // local imports
 import { renderTaggedText } from "./tagged-text";
 
@@ -53,6 +54,7 @@ export enum EAuthenticationErrorCodes {
   USER_ACCOUNT_DEACTIVATED = "5019",
   USER_DOES_NOT_EXIST = "5060",
   AUTHENTICATION_FAILED_SIGN_IN = "5065",
+  PASSWORD_SIGN_IN_LIMITED = "5066",
   REQUIRED_EMAIL_PASSWORD_SIGN_IN = "5070",
   INVALID_EMAIL_SIGN_IN = "5075",
   INVALID_EMAIL_MAGIC_SIGN_IN = "5080",
@@ -238,6 +240,20 @@ const errorCodeMessages: { [key in EAuthenticationErrorCodes]: TErrorCopy } = {
     title: "auth.error_alerts.titles.authentication_failed",
     message: tryAgain("auth.error_alerts.titles.authentication_failed"),
   },
+  [EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
+    title: "",
+    message: (t) => (
+      <div>
+        {t("auth.common.password.errors.too_many_wrong")}&nbsp;
+        <a
+          className="font-medium underline underline-offset-4 transition-all hover:font-bold"
+          href={`${WEB_BASE_URL}/accounts/forgot-password`}
+        >
+          {t("auth.common.forgot_password")}
+        </a>
+      </div>
+    ),
+  },
   [EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN]: {
     title: "auth.error_alerts.titles.invalid_email",
     message: tryAgain("auth.error_alerts.titles.invalid_email"),
@@ -416,6 +432,7 @@ export const authErrorHandler = (
     EAuthenticationErrorCodes.SIGN_UP_VERIFICATION_CODE_ATTEMPT_EXHAUSTED,
     EAuthenticationErrorCodes.USER_DOES_NOT_EXIST,
     EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
+    EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
     EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_IN,
     EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN,
     EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_IN,
