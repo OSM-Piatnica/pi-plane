@@ -137,7 +137,7 @@ MIDDLEWARE = [
 # Rest Framework settings
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework.authentication.SessionAuthentication",),
-    "DEFAULT_THROTTLE_CLASSES": ("rest_framework.throttling.AnonRateThrottle",),
+    "DEFAULT_THROTTLE_CLASSES": ("plane.throttles.client.ClientAnonRateThrottle",),
     "DEFAULT_THROTTLE_RATES": {
         # Logged-out requests only, counted per client IP (AnonRateThrottle). Signed-in users are not throttled here.
         "anon": os.environ.get("ANON_RATE_LIMIT", "180/minute"),
