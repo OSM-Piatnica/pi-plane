@@ -158,6 +158,13 @@
     "body": "U hebt uw e-mailadres bij Pi-Plane bijgewerkt naar {email}.",
     "login": "U kunt nu inloggen met dit e-mailadres."
   },
+  "email_change_confirm": {
+    "subject": "Bevestig de wijziging van je e-mailadres",
+    "preheader": "Je code {code} om de wijziging te bevestigen is 10 minuten geldig.",
+    "heading": "Bevestig de wijziging van je e-mailadres",
+    "info": "Voer deze code in om het e-mailadres van je Pi-Plane-account te wijzigen in <strong>{new_email}</strong>. De code is 10 minuten geldig.",
+    "note": "Let op: deze e-mail is verzonden naar <span>{email}</span>. Heb je niet om deze wijziging gevraagd, deel de code dan niet en wijzig je wachtwoord in Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Bevestig uw nieuwe e-mailadres"
   },

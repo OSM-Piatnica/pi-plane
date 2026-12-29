@@ -150,6 +150,13 @@
     "body": "Bạn đã cập nhật thành công địa chỉ email Pi-Plane thành {email}.",
     "login": "Giờ bạn có thể đăng nhập bằng địa chỉ email này."
   },
+  "email_change_confirm": {
+    "subject": "Xác nhận thay đổi địa chỉ email của bạn",
+    "preheader": "Mã {code} để xác nhận thay đổi có hiệu lực trong 10 phút.",
+    "heading": "Xác nhận thay đổi địa chỉ email của bạn",
+    "info": "Nhập mã này để đổi email của tài khoản Pi-Plane thành <strong>{new_email}</strong>. Mã có hiệu lực trong 10 phút.",
+    "note": "Lưu ý: email này được gửi đến <span>{email}</span>. Nếu bạn không yêu cầu thay đổi này, đừng chia sẻ mã và hãy đổi mật khẩu trong Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Xác minh địa chỉ email mới của bạn"
   },

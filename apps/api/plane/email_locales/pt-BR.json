@@ -158,6 +158,13 @@
     "body": "Você atualizou com sucesso seu endereço de e-mail do Pi-Plane para {email}.",
     "login": "Agora você pode entrar com este endereço de e-mail."
   },
+  "email_change_confirm": {
+    "subject": "Confirme a alteração do seu endereço de e-mail",
+    "preheader": "Seu código {code} para confirmar a alteração é válido por 10 minutos.",
+    "heading": "Confirme a alteração do seu endereço de e-mail",
+    "info": "Digite este código para alterar o e-mail da sua conta Pi-Plane para <strong>{new_email}</strong>. Ele é válido por 10 minutos.",
+    "note": "Observação: este e-mail foi enviado para <span>{email}</span>. Se você não pediu essa alteração, não compartilhe o código e altere sua senha no Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Confirme seu novo endereço de e-mail"
   },

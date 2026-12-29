@@ -150,6 +150,13 @@
     "body": "您已成功將 Pi-Plane 電子郵件地址更新為 {email}。",
     "login": "現在您可以使用此電子郵件地址登入。"
   },
+  "email_change_confirm": {
+    "subject": "請確認變更電子郵件地址",
+    "preheader": "用於確認變更的驗證碼 {code} 在 10 分鐘內有效。",
+    "heading": "請確認變更電子郵件地址",
+    "info": "輸入此驗證碼,即可將您的 Pi-Plane 帳號電子郵件變更為 <strong>{new_email}</strong>。驗證碼在 10 分鐘內有效。",
+    "note": "注意:本郵件寄至 <span>{email}</span>。如果您沒有要求此變更,請勿分享驗證碼,並在 Pi-Plane 中變更密碼。"
+  },
   "email_update_code": {
     "subject": "驗證您的新電子郵件地址"
   },

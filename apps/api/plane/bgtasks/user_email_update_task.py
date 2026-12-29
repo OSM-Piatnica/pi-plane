@@ -14,6 +14,7 @@ from django.core.mail import EmailMultiAlternatives, get_connection
 from django.template.loader import render_to_string
 
 # Module imports
+from plane.authentication.utils.email_change import is_current_address_code_live
 from plane.license.utils.instance_value import get_email_configuration
 from django.utils.html import format_html
 
@@ -30,8 +31,21 @@ def _language_of(user_id):
 
 
 @shared_task
-def send_email_update_one_time_code(email, token, user_id=None):
+def send_email_update_one_time_code(email, token, user_id=None, new_email=None):
+    """
+    Send a code that confirms an email change.
+
+    Args:
+        email: The address the code is sent to
+        token: The code
+        user_id: The account, for the language of the mail
+        new_email: The address the account would move to; only given when the code goes to the current address
+    """
     try:
+        # This mail names the new address, so it is dropped if the request was superseded while queued
+        if new_email and not is_current_address_code_live(email, new_email, token):
+            return
+
         (
             EMAIL_HOST,
             EMAIL_HOST_USER,
@@ -44,8 +58,8 @@ def send_email_update_one_time_code(email, token, user_id=None):
 
         # Send the mail
         language = _language_of(user_id)
-        subject = translate(language, "email_update_code.subject")
-        context = {"code": token, "email": email, "email_language": language}
+        subject = translate(language, "email_change_confirm.subject" if new_email else "email_update_code.subject")
+        context = {"code": token, "email": email, "new_email": new_email, "email_language": language}
 
         html_content = render_to_string("emails/auth/one_time_code_signin.html", context)
         text_content = generate_plain_text_from_html(html_content)

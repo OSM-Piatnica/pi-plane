@@ -158,6 +158,13 @@
     "body": "Du har ändrat din e-postadress i Pi-Plane till {email}.",
     "login": "Nu kan du logga in med den här e-postadressen."
   },
+  "email_change_confirm": {
+    "subject": "Bekräfta bytet av din e-postadress",
+    "preheader": "Din kod {code} för att bekräfta bytet gäller i 10 minuter.",
+    "heading": "Bekräfta bytet av din e-postadress",
+    "info": "Ange koden för att byta e-postadress för ditt Pi-Plane-konto till <strong>{new_email}</strong>. Den gäller i 10 minuter.",
+    "note": "Obs: det här mejlet skickades till <span>{email}</span>. Om du inte har begärt bytet ska du inte dela koden, och du bör byta lösenord i Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Verifiera din nya e-postadress"
   },

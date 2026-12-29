@@ -158,6 +158,13 @@
     "body": "Pi-Plane e-posta adresinizi {email} olarak başarıyla güncellediniz.",
     "login": "Artık bu e-posta adresiyle oturum açabilirsiniz."
   },
+  "email_change_confirm": {
+    "subject": "E-posta adresi değişikliğini onaylayın",
+    "preheader": "Değişikliği onaylayan {code} kodunuz 10 dakika geçerlidir.",
+    "heading": "E-posta adresi değişikliğini onaylayın",
+    "info": "Pi-Plane hesabınızın e-posta adresini <strong>{new_email}</strong> olarak değiştirmek için bu kodu girin. Kod 10 dakika geçerlidir.",
+    "note": "Not: Bu e-posta <span>{email}</span> adresine gönderildi. Bu değişikliği siz istemediyseniz kodu kimseyle paylaşmayın ve Pi-Plane şifrenizi değiştirin."
+  },
   "email_update_code": {
     "subject": "Yeni e-posta adresinizi doğrulayın"
   },

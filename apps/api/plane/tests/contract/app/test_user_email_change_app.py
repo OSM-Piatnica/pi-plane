@@ -19,6 +19,8 @@ from plane.utils.numeric_code import CODE_DIGITS
 from plane.db.models import Session, User
 
 NEW_EMAIL = "changed@plane.so"
+# create_user is an unverified account with this password, so it confirms the change with it
+PASSWORD = "test-password"
 CODES_PER_TARGET = 5
 
 
@@ -32,10 +34,12 @@ def _clear_throttle_state():
     _clear_request_throttles()
     cache.delete_pattern("email_update_issued:*")
     cache.delete_pattern("email_update_guesses:*")
+    cache.delete_pattern("email_update_current_guesses:*")
     yield
     _clear_request_throttles()
     cache.delete_pattern("email_update_issued:*")
     cache.delete_pattern("email_update_guesses:*")
+    cache.delete_pattern("email_update_current_guesses:*")
 
 
 @pytest.fixture
@@ -62,10 +66,12 @@ def _spend_guess_budget(client, send_code, email=NEW_EMAIL):
     for _ in range(4):
         _clear_request_throttles()
         code = _generate_code(client, send_code, email)
-        for _ in range(MagicCodeProvider.MAX_VERIFY_ATTEMPTS):
+        for _ in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS):
             _clear_request_throttles()
             response = client.patch(
-                reverse("user-email-update"), {"email": email, "code": _wrong_code(code)}, format="json"
+                reverse("user-email-update"),
+                {"email": email, "code": _wrong_code(code), "current_password": PASSWORD},
+                format="json",
             )
             assert response.status_code == status.HTTP_400_BAD_REQUEST
     _clear_request_throttles()
@@ -88,10 +94,14 @@ class TestUserEmailChangeVerification:
         url = reverse("user-email-update")
 
         for _ in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS):
-            response = session_client.patch(url, {"email": NEW_EMAIL, "code": _wrong_code(code)}, format="json")
+            response = session_client.patch(
+                url, {"email": NEW_EMAIL, "code": _wrong_code(code), "current_password": PASSWORD}, format="json"
+            )
             assert response.status_code == status.HTTP_400_BAD_REQUEST
 
-        response = session_client.patch(url, {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            url, {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD}, format="json"
+        )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         create_user.refresh_from_db()
         assert create_user.email != NEW_EMAIL
@@ -103,9 +113,13 @@ class TestUserEmailChangeVerification:
         url = reverse("user-email-update")
 
         for _ in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS - 1):
-            session_client.patch(url, {"email": NEW_EMAIL, "code": _wrong_code(code)}, format="json")
+            session_client.patch(
+                url, {"email": NEW_EMAIL, "code": _wrong_code(code), "current_password": PASSWORD}, format="json"
+            )
 
-        response = session_client.patch(url, {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            url, {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD}, format="json"
+        )
         assert response.status_code == status.HTTP_200_OK
         create_user.refresh_from_db()
         assert create_user.email == NEW_EMAIL
@@ -122,7 +136,11 @@ class TestUserEmailChangeVerification:
             timeout=600,
         )
 
-        response = session_client.patch(reverse("user-email-update"), {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            reverse("user-email-update"),
+            {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD},
+            format="json",
+        )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         create_user.refresh_from_db()
         assert create_user.email != NEW_EMAIL
@@ -145,7 +163,9 @@ class TestUserEmailChangeVerification:
 
         with patch.object(cache, "incr", side_effect=incr_then_invalidate):
             response = session_client.patch(
-                reverse("user-email-update"), {"email": NEW_EMAIL, "code": code}, format="json"
+                reverse("user-email-update"),
+                {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD},
+                format="json",
             )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         create_user.refresh_from_db()
@@ -156,10 +176,14 @@ class TestUserEmailChangeVerification:
         """Code verification from one IP is limited by AuthenticationThrottle."""
         url = reverse("user-email-update")
         with patch.object(AuthenticationThrottle, "rate", "1/minute"):
-            response = session_client.patch(url, {"email": NEW_EMAIL, "code": "10000000"}, format="json")
+            response = session_client.patch(
+                url, {"email": NEW_EMAIL, "code": "10000000", "current_password": PASSWORD}, format="json"
+            )
             assert response.status_code != status.HTTP_429_TOO_MANY_REQUESTS
 
-            response = session_client.patch(url, {"email": NEW_EMAIL, "code": "10000000"}, format="json")
+            response = session_client.patch(
+                url, {"email": NEW_EMAIL, "code": "10000000", "current_password": PASSWORD}, format="json"
+            )
             assert response.status_code == status.HTTP_429_TOO_MANY_REQUESTS
 
     @pytest.mark.django_db
@@ -210,12 +234,16 @@ class TestUserEmailChangeGuessBudget:
             code = _generate_code(session_client, mock_email_tasks)
             for _ in range(OneTimeCodeProvider.MAX_VERIFY_ATTEMPTS):
                 _clear_request_throttles()
-                session_client.patch(url, {"email": NEW_EMAIL, "code": _wrong_code(code)}, format="json")
+                session_client.patch(
+                    url, {"email": NEW_EMAIL, "code": _wrong_code(code), "current_password": PASSWORD}, format="json"
+                )
 
         _clear_request_throttles()
         code = _generate_code(session_client, mock_email_tasks)
         _clear_request_throttles()
-        response = session_client.patch(url, {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            url, {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD}, format="json"
+        )
         assert response.status_code == status.HTTP_429_TOO_MANY_REQUESTS
         create_user.refresh_from_db()
         assert create_user.email != NEW_EMAIL
@@ -228,7 +256,11 @@ class TestUserEmailChangeGuessBudget:
         _spend_guess_budget(other_client, mock_email_tasks)
 
         code = _generate_code(session_client, mock_email_tasks)
-        response = session_client.patch(reverse("user-email-update"), {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            reverse("user-email-update"),
+            {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD},
+            format="json",
+        )
         assert response.status_code == status.HTTP_200_OK
         create_user.refresh_from_db()
         assert create_user.email == NEW_EMAIL
@@ -239,7 +271,11 @@ class TestUserEmailChangeGuessBudget:
         _spend_guess_budget(session_client, mock_email_tasks, email="first@plane.so")
 
         code = _generate_code(session_client, mock_email_tasks)
-        response = session_client.patch(reverse("user-email-update"), {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            reverse("user-email-update"),
+            {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD},
+            format="json",
+        )
         assert response.status_code == status.HTTP_429_TOO_MANY_REQUESTS
         create_user.refresh_from_db()
         assert create_user.email != NEW_EMAIL
@@ -261,7 +297,11 @@ class TestUserEmailChangeEndsSessions:
         )
 
         code = _generate_code(session_client, mock_email_tasks)
-        response = session_client.patch(reverse("user-email-update"), {"email": NEW_EMAIL, "code": code}, format="json")
+        response = session_client.patch(
+            reverse("user-email-update"),
+            {"email": NEW_EMAIL, "code": code, "current_password": PASSWORD},
+            format="json",
+        )
 
         assert response.status_code == status.HTTP_200_OK
         assert not Session.objects.filter(user_id=str(create_user.id)).exists()
