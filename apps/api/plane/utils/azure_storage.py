@@ -194,16 +194,19 @@ class AzureBlobStorage:
             return False
 
     def delete_files(self, object_names):
-        try:
-            for object_name in object_names:
-                try:
-                    self.container.delete_blob(str(object_name))
-                except ResourceNotFoundError:
-                    pass
-            return True
-        except AzureError as error:
-            log_exception(error)
-            return False
+        """Delete blobs and return the names of those that are gone, as ``S3Storage.delete_files`` does"""
+        deleted = []
+        for object_name in object_names:
+            try:
+                self.container.delete_blob(str(object_name))
+            except ResourceNotFoundError:
+                pass
+            except AzureError as error:
+                # Not only this delete would fail, so do not try every other blob as well
+                log_exception(error)
+                break
+            deleted.append(object_name)
+        return deleted
 
     def ensure_container(self):
         """Create the container when it does not exist yet; returns whether it had to be created."""

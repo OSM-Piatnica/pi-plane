@@ -52,4 +52,4 @@ class FakeObjectStorage:
         for name in object_names:
             self.objects.pop(name, None)
             self.deleted.append(name)
-        return True
+        return list(object_names)
