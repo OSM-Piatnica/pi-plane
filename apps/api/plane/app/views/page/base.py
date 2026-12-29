@@ -47,6 +47,7 @@ from plane.db.models import (
     UserRecentVisit,
 )
 from plane.utils.error_codes import ERROR_CODES
+from plane.utils.live_access import refresh_live_page_access
 from plane.utils.order_queryset import PAGE_ORDER_BY_ALLOWLIST, sanitize_order_by
 
 # Local imports
@@ -67,12 +68,17 @@ def unarchive_archive_page_and_descendants(page_id, archived_at):
         UNION
         SELECT pages.id FROM pages, descendants WHERE pages.parent_id = descendants.id
     )
-    UPDATE pages SET archived_at = %s WHERE id IN (SELECT id FROM descendants);
+    UPDATE pages SET archived_at = %s WHERE id IN (SELECT id FROM descendants) RETURNING id;
     """
 
     # Execute the SQL query
     with connection.cursor() as cursor:
         cursor.execute(sql, [page_id, archived_at])
+        changed_ids = [row[0] for row in cursor.fetchall()]
+
+    # Open editors of every page that changed ask for their access again
+    for changed_id in changed_ids:
+        refresh_live_page_access(changed_id)
 
 
 class PageViewSet(BaseViewSet):
@@ -180,6 +186,15 @@ class PageViewSet(BaseViewSet):
             if page.is_locked:
                 return Response({"error": "Page is locked"}, status=status.HTTP_400_BAD_REQUEST)
 
+            if page.archived_at:
+                return Response(
+                    {
+                        "error_code": ERROR_CODES["PAGE_ARCHIVED"],
+                        "error_message": "PAGE_ARCHIVED",
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
             parent = request.data.get("parent", None)
             if parent:
                 _ = Page.objects.get(
@@ -276,6 +291,7 @@ class PageViewSet(BaseViewSet):
 
         page.is_locked = True
         page.save()
+        refresh_live_page_access(page_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     def unlock(self, request, slug, project_id, page_id):
@@ -288,6 +304,7 @@ class PageViewSet(BaseViewSet):
 
         page.is_locked = False
         page.save()
+        refresh_live_page_access(page_id)
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 

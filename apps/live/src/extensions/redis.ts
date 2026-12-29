@@ -8,9 +8,10 @@
 import { Redis as HocuspocusRedis } from "@hocuspocus/extension-redis";
 import { Redlock } from "@sesamecare-oss/redlock";
 import { OutgoingMessage } from "@hocuspocus/server";
-import type { onConfigurePayload } from "@hocuspocus/server";
+import type { onConfigurePayload, onStoreDocumentPayload } from "@hocuspocus/server";
 import { logger } from "@plane/logger";
 import { AppError } from "@/lib/errors";
+import { recordFailedSave } from "@/lib/failed-saves";
 import { waitForRedisReady } from "@/lib/wait-for-redis";
 import { redisManager } from "@/redis";
 import { AdminCommand } from "@/types/admin-commands";
@@ -25,13 +26,19 @@ const getRedisClient = () => {
 };
 
 export class Redis extends HocuspocusRedis {
-  private adminHandlers = new Map<AdminCommand, AdminCommandHandler>();
+  private adminHandlers = new Map<AdminCommand, AdminCommandHandler[]>();
   private readonly ADMIN_CHANNEL = "hocuspocus:admin";
   // Admin commands are JSON. The base extension decodes everything `this.sub` receives as a document message.
   private adminSub!: ReturnType<typeof getRedisClient>;
 
   constructor() {
     super({ redis: getRedisClient() });
+    // The base class parses every message it receives as a document message, which an admin command is not.
+    const [onDocumentMessage] = this.sub.listeners("messageBuffer") as ((channel: Buffer, data: Buffer) => unknown)[];
+    this.sub.off("messageBuffer", onDocumentMessage);
+    this.sub.on("messageBuffer", (channel: Buffer, data: Buffer) => {
+      if (channel.toString() !== this.ADMIN_CHANNEL) onDocumentMessage(channel, data);
+    });
   }
 
   async onConfigure(payload: onConfigurePayload) {
@@ -59,6 +66,17 @@ export class Redis extends HocuspocusRedis {
     logger.info(`[Redis] Attached admin message listener`);
   }
 
+  /** Skips the save while another server saves the page. That one may lack changes made here, so save again later. */
+  async onStoreDocument(payload: onStoreDocumentPayload) {
+    try {
+      await super.onStoreDocument(payload);
+    } catch (error) {
+      recordFailedSave(payload);
+      // Without a message, so that the page can be saved again (see storeDocument in database.ts).
+      throw new Error("", { cause: error });
+    }
+  }
+
   private handleAdminMessage = async (channel: string, message: string) => {
     if (channel !== this.ADMIN_CHANNEL) return;
 
@@ -71,10 +89,10 @@ export class Redis extends HocuspocusRedis {
         return;
       }
 
-      const handler = this.adminHandlers.get(data.command);
+      const handlers = this.adminHandlers.get(data.command);
 
-      if (handler) {
-        await handler(data);
+      if (handlers) {
+        await Promise.all(handlers.map((handler) => handler(data)));
       } else {
         logger.warn(`[Redis] No handler registered for admin command: ${data.command}`);
       }
@@ -90,7 +108,8 @@ export class Redis extends HocuspocusRedis {
     command: AdminCommand,
     handler: AdminCommandHandler<T>
   ) {
-    this.adminHandlers.set(command, handler as AdminCommandHandler);
+    // More than one extension may act on a command
+    this.adminHandlers.set(command, [...(this.adminHandlers.get(command) ?? []), handler as AdminCommandHandler]);
     logger.info(`[Redis] Registered admin command: ${command}`);
   }
 
