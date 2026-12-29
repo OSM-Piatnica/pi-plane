@@ -11,7 +11,7 @@ import re
 # Django imports
 from django.core.serializers.json import DjangoJSONEncoder
 from django.http import HttpResponseRedirect
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.db.models import (
     Case,
     CharField,
@@ -67,9 +67,11 @@ from plane.app.permissions import (
     ProjectEntityPermission,
     ProjectLitePermission,
     ProjectMemberPermission,
+    is_project_or_workspace_admin,
     is_restricted_guest,
     visible_issue_q,
 )
+from plane.bgtasks.deletion_task import soft_delete_related_objects
 from plane.bgtasks.issue_activities_task import issue_activity
 from plane.db.models.document import DOCUMENT_ATTACHMENT_SOURCE
 from plane.db.models import (
@@ -84,7 +86,6 @@ from plane.db.models import (
     ProjectMember,
     CycleIssue,
     Workspace,
-    WorkspaceMember,
 )
 from plane.settings.storage import get_storage
 from plane.utils.path_validator import sanitize_filename
@@ -98,7 +99,7 @@ from .base import BaseAPIView
 from plane.utils.host import base_host
 from plane.utils.worklog_access import can_view_worklogs
 from plane.utils.issue_relation_constraints import STORED_TIMELINE_RELATION_TYPES, TIMELINE_RELATION_TYPES
-from plane.utils.issue_delete import detach_sub_issues_not_created_by
+from plane.utils.issue_delete import delete_issue
 from plane.utils.serializers import writable_data
 from plane.utils.issue_relation_mapper import get_actual_relation, get_inverse_relation
 from plane.utils.issue_relation_service import (
@@ -111,8 +112,9 @@ from plane.utils.issue_relation_service import (
 )
 from plane.utils.relation_type_toggles import relation_type_disabled_error
 from plane.utils.issue_relation_types import ALL_RELATION_NAMES, FORWARD_RELATIONS, SYMMETRIC_RELATIONS, is_mirrored
-from plane.bgtasks.webhook_task import model_activity
+from plane.bgtasks.webhook_task import model_activity, webhook_activity
 from plane.app.permissions import ROLE
+from plane.app.views.asset.v2 import can_modify_asset
 from plane.utils.external_id import external_pair_conflict
 from plane.utils.openapi import (
     work_item_docs,
@@ -183,6 +185,7 @@ from plane.utils.openapi import (
 )
 from plane.bgtasks.work_item_link_task import crawl_work_item_link_title
 from plane.utils.file_size_limit import get_file_size_limit
+from plane.throttles.work_item_link import WorkItemLinkRateThrottle
 
 
 def user_has_issue_permission(user_id, project_id, allowed_roles=None):
@@ -200,20 +203,6 @@ def user_has_issue_permission(user_id, project_id, allowed_roles=None):
 
 def is_active_project_member(user_id, project_id):
     return ProjectMember.objects.filter(project_id=project_id, member_id=user_id, is_active=True).exists()
-
-
-def is_project_or_workspace_admin(user_id, project_id, slug):
-    """An active project admin, or a workspace admin who is an active project
-    member (the admin rule of the app's `allow_permission`)."""
-    project_member = ProjectMember.objects.filter(
-        workspace__slug=slug, project_id=project_id, member_id=user_id, is_active=True
-    ).first()
-    return project_member is not None and (
-        project_member.role == ROLE.ADMIN.value
-        or WorkspaceMember.objects.filter(
-            workspace__slug=slug, member_id=user_id, role=ROLE.ADMIN.value, is_active=True
-        ).exists()
-    )
 
 
 def guest_cannot_view_issue(user_id, issue, slug):
@@ -937,20 +926,33 @@ class IssueDetailAPIEndpoint(BaseAPIView):
             )
         current_instance = json.dumps(IssueSerializer(issue).data, cls=DjangoJSONEncoder)
         # A creator who is not a project admin only deletes their own sub-work items with it
-        if not ProjectMember.objects.filter(
+        is_admin = ProjectMember.objects.filter(
             workspace__slug=slug, member=request.user, role=20, project_id=project_id, is_active=True
-        ).exists():
-            detach_sub_issues_not_created_by(issue.id, request.user.id)
-        issue.delete()
-        issue_activity.delay(
-            type="issue.activity.deleted",
-            requested_data=json.dumps({"issue_id": str(pk)}),
-            actor_id=str(request.user.id),
-            issue_id=str(pk),
-            project_id=str(project_id),
-            current_instance=current_instance,
-            epoch=int(timezone.now().timestamp()),
-        )
+        ).exists()
+        if delete_issue(issue, request.user.id, is_admin=is_admin):
+            issue_activity.delay(
+                type="issue.activity.deleted",
+                requested_data=json.dumps({"issue_id": str(pk)}),
+                actor_id=str(request.user.id),
+                issue_id=str(pk),
+                project_id=str(project_id),
+                current_instance=current_instance,
+                epoch=int(timezone.now().timestamp()),
+            )
+            webhook_activity.delay(
+                event="issue",
+                verb="deleted",
+                field=None,
+                old_value=None,
+                new_value=None,
+                actor_id=request.user.id,
+                slug=slug,
+                current_site=base_host(request=request, is_app=True),
+                event_id=pk,
+                old_identifier=None,
+                new_identifier=None,
+            )
+
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -1008,7 +1010,7 @@ class LabelListCreateAPIEndpoint(BaseAPIView):
         Supports external ID tracking for integration purposes.
         """
         try:
-            serializer = LabelCreateUpdateSerializer(data=request.data)
+            serializer = LabelCreateUpdateSerializer(data=request.data, context={"project_id": project_id})
             if serializer.is_valid():
                 if (
                     request.data.get("external_id")
@@ -1199,6 +1201,9 @@ class IssueLinkListCreateAPIEndpoint(BaseAPIView):
     permission_classes = [ProjectEntityPermission]
     use_read_replica = True
 
+    def get_throttles(self):
+        return [*super().get_throttles(), WorkItemLinkRateThrottle()]
+
     def get_queryset(self):
         slug = self.kwargs.get("slug")
         issue = Issue.objects.get(
@@ -1314,6 +1319,9 @@ class IssueLinkDetailAPIEndpoint(BaseAPIView):
     model = IssueLink
     serializer_class = IssueLinkSerializer
     use_read_replica = True
+
+    def get_throttles(self):
+        return [*super().get_throttles(), WorkItemLinkRateThrottle()]
 
     def get_queryset(self):
         slug = self.kwargs.get("slug")
@@ -1849,16 +1857,36 @@ class IssueCommentDetailAPIEndpoint(BaseAPIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
         current_instance = json.dumps(IssueCommentSerializer(issue_comment).data, cls=DjangoJSONEncoder)
-        issue_comment.delete()
-        issue_activity.delay(
-            type="comment.activity.deleted",
-            requested_data=json.dumps({"comment_id": str(pk)}),
-            actor_id=str(request.user.id),
-            issue_id=str(issue_id),
-            project_id=str(project_id),
-            current_instance=current_instance,
-            epoch=int(timezone.now().timestamp()),
-        )
+        # Update by primary key so a concurrent delete cannot queue a second webhook.
+        deleted_at = timezone.now()
+        deleted = IssueComment.objects.filter(pk=issue_comment.pk).update(deleted_at=deleted_at, updated_at=deleted_at)
+        if deleted:
+            # QuerySet.update skips SoftDeleteModel.delete(), so queue the same cascade.
+            soft_delete_related_objects.delay(
+                issue_comment._meta.app_label, issue_comment._meta.model_name, issue_comment.pk
+            )
+            issue_activity.delay(
+                type="comment.activity.deleted",
+                requested_data=json.dumps({"comment_id": str(pk)}),
+                actor_id=str(request.user.id),
+                issue_id=str(issue_id),
+                project_id=str(project_id),
+                current_instance=current_instance,
+                epoch=int(timezone.now().timestamp()),
+            )
+            webhook_activity.delay(
+                event="issue_comment",
+                verb="deleted",
+                field=None,
+                old_value=None,
+                new_value=None,
+                actor_id=request.user.id,
+                slug=slug,
+                current_site=base_host(request=request, is_app=True),
+                event_id=pk,
+                old_identifier=None,
+                new_identifier=None,
+            )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -2406,6 +2434,7 @@ class IssueAttachmentDetailAPIEndpoint(BaseAPIView):
         responses={
             204: OpenApiResponse(description="Work item attachment uploaded successfully"),
             400: INVALID_REQUEST_RESPONSE,
+            403: FORBIDDEN_RESPONSE,
             404: ATTACHMENT_NOT_FOUND_RESPONSE,
         },
     )
@@ -2432,37 +2461,45 @@ class IssueAttachmentDetailAPIEndpoint(BaseAPIView):
         if guest_cannot_view_issue(request.user.id, issue, slug):
             raise Issue.DoesNotExist()
 
-        issue_attachment = FileAsset.objects.get(
-            id=pk,
-            workspace__slug=slug,
-            project_id=project_id,
-            issue_id=issue_id,
-            entity_type=FileAsset.EntityTypeContext.ISSUE_ATTACHMENT,
-        )
-        serializer = IssueAttachmentSerializer(issue_attachment)
+        # Locked until the confirmation is saved. The cleanup of unconfirmed uploads locks the row too, so it either
+        # removed the row before this, which is a 404 here, or finds it confirmed and leaves it with its object.
+        with transaction.atomic():
+            issue_attachment = FileAsset.objects.select_for_update(of=("self",)).get(
+                id=pk,
+                workspace__slug=slug,
+                project_id=project_id,
+                issue_id=issue_id,
+                entity_type=FileAsset.EntityTypeContext.ISSUE_ATTACHMENT,
+            )
+            # Only its uploader or a project admin may confirm an attachment, as in delete
+            if not can_modify_asset(request.user, issue_attachment):
+                return Response(
+                    {"error": "You are not allowed to upload this attachment"},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            current_instance = json.dumps(IssueAttachmentSerializer(issue_attachment).data, cls=DjangoJSONEncoder)
+            is_first_confirmation = not issue_attachment.is_uploaded
+            # created_by stays as set at creation: delete permission is based on it
+            issue_attachment.is_uploaded = True
+            issue_attachment.save(update_fields=["is_uploaded", "updated_by", "updated_at"])
 
-        # Send this activity only if the attachment is not uploaded before
-        if not issue_attachment.is_uploaded:
+        # Queued only once the confirmation is saved, and only for the first one
+        if is_first_confirmation:
             issue_activity.delay(
                 type="attachment.activity.created",
                 requested_data=None,
                 actor_id=str(self.request.user.id),
                 issue_id=str(self.kwargs.get("issue_id", None)),
                 project_id=str(self.kwargs.get("project_id", None)),
-                current_instance=json.dumps(serializer.data, cls=DjangoJSONEncoder),
+                current_instance=current_instance,
                 epoch=int(timezone.now().timestamp()),
                 notification=True,
                 origin=base_host(request=request, is_app=True),
             )
 
-            # Update the attachment
-            issue_attachment.is_uploaded = True
-            # keep the original created_by: delete permission is based on it
-
         # Get the storage metadata
         if not issue_attachment.storage_metadata:
             get_asset_object_metadata.delay(str(issue_attachment.id))
-        issue_attachment.save()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

@@ -8,7 +8,7 @@
 import Link from "next/link";
 // plane packages
 import type { TAdminAuthErrorInfo } from "@plane/constants";
-import { EAdminAuthErrorCodes } from "@plane/constants";
+import { EAdminAuthErrorCodes, WEB_BASE_URL } from "@plane/constants";
 
 export enum EErrorAlertType {
   BANNER_ALERT = "BANNER_ALERT",
@@ -18,9 +18,29 @@ export enum EErrorAlertType {
   INLINE_EMAIL_CODE = "INLINE_EMAIL_CODE",
 }
 
+function PasswordSignInLimitedMessage() {
+  return (
+    <div>
+      {/* i18n-ignore: God Mode (apps/admin) is English only */}
+      Too many wrong passwords were entered for this account. Reset your password or use another way to sign in.&nbsp;
+      <a
+        className="font-medium underline underline-offset-4 transition-all hover:font-bold"
+        href={`${WEB_BASE_URL}/accounts/forgot-password`}
+      >
+        {/* i18n-ignore: God Mode (apps/admin) is English only */}
+        Forgot your password?
+      </a>
+    </div>
+  );
+}
+
 const errorCodeMessages: {
   [key in EAdminAuthErrorCodes]: { title: string; message: (email?: string) => React.ReactNode };
 } = {
+  [EAdminAuthErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
+    title: "",
+    message: () => <PasswordSignInLimitedMessage />,
+  },
   // admin
   [EAdminAuthErrorCodes.ADMIN_ALREADY_EXIST]: {
     title: `Admin already exists`,
@@ -80,6 +100,7 @@ const errorCodeMessages: {
 
 export const authErrorHandler = (errorCode: EAdminAuthErrorCodes, email?: string): TAdminAuthErrorInfo | undefined => {
   const bannerAlertErrorCodes = [
+    EAdminAuthErrorCodes.PASSWORD_SIGN_IN_LIMITED,
     EAdminAuthErrorCodes.ADMIN_ALREADY_EXIST,
     EAdminAuthErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD_FIRST_NAME,
     EAdminAuthErrorCodes.INVALID_ADMIN_EMAIL,

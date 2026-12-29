@@ -26,6 +26,7 @@ import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
 import { setToast } from "@plane/blocks/toast";
+import { getInviteLimitMessage } from "@plane/services";
 import { EOnboardingSteps } from "@plane/types";
 import { cn } from "@plane/utils";
 import { Select, SelectDropdownPlacementContext } from "@plane/blocks/select";
@@ -277,7 +278,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
         setToast({
           type: "error",
           title: t("toast.error"),
-          message: err?.error,
+          message: getInviteLimitMessage(err, t) ?? err?.error,
         });
       });
   };

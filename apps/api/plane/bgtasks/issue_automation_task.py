@@ -97,7 +97,7 @@ def archive_old_issues():
 def close_old_issues():
     try:
         # Get all the projects whose close_in is greater than 0
-        projects = Project.objects.filter(close_in__gt=0).select_related("default_state")
+        projects = Project.objects.filter(close_in__gt=0)
 
         for project in projects:
             project_id = project.id
@@ -124,10 +124,11 @@ def close_old_issues():
 
             # Check if Issues
             if issues:
-                if project.default_state is None:
-                    close_state = State.objects.filter(project=project, group="cancelled").first()
-                else:
-                    close_state = project.default_state
+                # Only a live cancelled state of this project can be used
+                cancelled_states = State.objects.filter(project_id=project_id, group="cancelled")
+                close_state = cancelled_states.filter(pk=project.default_state_id).first() or cancelled_states.first()
+                if close_state is None:
+                    continue
 
                 if close_state is None:
                     continue

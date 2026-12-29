@@ -181,7 +181,7 @@ class TestOperations:
         storage = AzureBlobStorage()
         storage.container = mock.MagicMock()
         storage.container.delete_blob.side_effect = ResourceNotFoundError("gone")
-        assert storage.delete_files(["a", "b"]) is True
+        assert storage.delete_files(["a", "b"]) == ["a", "b"]
 
 
 @pytest.mark.unit

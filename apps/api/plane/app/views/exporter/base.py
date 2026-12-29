@@ -3,6 +3,9 @@
 # Modified by Okręgowa Spółdzielnia Mleczarska w Piątnicy in 2026.
 # See the LICENSE file for details.
 
+# Python imports
+from uuid import UUID
+
 # Third Party imports
 from rest_framework import status
 from rest_framework.response import Response
@@ -12,6 +15,7 @@ from plane.app.serializers import ExporterHistorySerializer
 from plane.bgtasks.export_task import issue_export_task
 from plane.db.models import ExporterHistory, Project, Workspace
 from plane.utils.porters.serializers.issue import InvalidIssueExportFields, resolve_issue_export_fields
+from plane.throttles.export import ExportRateThrottle
 from plane.utils.order_queryset import EXPORTER_HISTORY_ORDER_BY_ALLOWLIST, sanitize_order_by
 
 # Module imports
@@ -21,6 +25,7 @@ from .. import BaseAPIView
 class ExportIssuesEndpoint(BaseAPIView):
     model = ExporterHistory
     serializer_class = ExporterHistorySerializer
+    throttle_classes = [ExportRateThrottle]
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def post(self, request, slug):
@@ -29,7 +34,6 @@ class ExportIssuesEndpoint(BaseAPIView):
 
         provider = request.data.get("provider", False)
         multiple = request.data.get("multiple", False)
-        project_ids = request.data.get("project", [])
         csv_delimiter = request.data.get("delimiter", ",")
         if csv_delimiter not in [",", ";"]:
             csv_delimiter = ","
@@ -47,14 +51,29 @@ class ExportIssuesEndpoint(BaseAPIView):
             return Response({"error": message}, status=status.HTTP_400_BAD_REQUEST)
 
         if provider in ["csv", "xlsx", "json"]:
-            if not project_ids:
-                project_ids = Project.objects.filter(
-                    workspace__slug=slug,
-                    project_projectmember__member=request.user,
-                    project_projectmember__is_active=True,
-                    archived_at__isnull=True,
-                ).values_list("id", flat=True)
-                project_ids = [str(project_id) for project_id in project_ids]
+            # An empty list, or no project key, selects every project
+            selection = request.data.get("project", [])
+            try:
+                if not isinstance(selection, list):
+                    raise ValueError
+                selected_ids = {UUID(str(project_id)) for project_id in selection}
+            except ValueError:
+                return Response(
+                    {"error": "project must be a list of project IDs"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            # The projects the export task reads: each one the user is an active member of, once
+            project_ids = Project.objects.filter(
+                workspace__slug=slug,
+                project_projectmember__member=request.user,
+                project_projectmember__is_active=True,
+                project_projectmember__deleted_at__isnull=True,
+                archived_at__isnull=True,
+            ).values_list("id", flat=True)
+            project_ids = [
+                str(project_id) for project_id in project_ids if not selected_ids or project_id in selected_ids
+            ]
 
             exporter = ExporterHistory.objects.create(
                 workspace=workspace,

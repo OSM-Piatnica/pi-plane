@@ -166,6 +166,13 @@
     "body": "Ați actualizat cu succes adresa de e-mail din Pi-Plane la {email}.",
     "login": "Acum vă puteți autentifica cu această adresă de e-mail."
   },
+  "email_change_confirm": {
+    "subject": "Confirmați schimbarea adresei de e-mail",
+    "preheader": "Codul {code} pentru confirmarea schimbării este valabil 10 minute.",
+    "heading": "Confirmați schimbarea adresei de e-mail",
+    "info": "Introduceți acest cod pentru a schimba e-mailul contului Pi-Plane în <strong>{new_email}</strong>. Este valabil 10 minute.",
+    "note": "Notă: acest e-mail a fost trimis la <span>{email}</span>. Dacă nu ați cerut această schimbare, nu comunicați codul și schimbați parola în Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Verificați noua adresă de e-mail"
   },

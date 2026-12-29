@@ -45,6 +45,7 @@ from plane.utils.workspace_features import is_workspace_feature_enabled
 
 from ..base import BaseAPIView
 from .base import unarchive_archive_page_and_descendants
+from plane.utils.live_access import refresh_live_page_access
 
 # The most pages of one project the wiki sidebar lists
 MAX_PROJECT_PAGES = 200
@@ -241,6 +242,7 @@ class WikiPageLockEndpoint(_WikiView):
             return _error(NOT_ALLOWED, status.HTTP_403_FORBIDDEN)
         page.is_locked = locked
         page.save(update_fields=["is_locked", "updated_at"])
+        refresh_live_page_access(page.id)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     def post(self, request, slug, page_id):

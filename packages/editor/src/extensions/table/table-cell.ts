@@ -15,6 +15,7 @@ import { findParentNodeOfType, isValidCssColor } from "@/helpers/common";
 import { TableCellSelectionOutlinePlugin } from "./plugins/selection-outline/plugin";
 import { DEFAULT_COLUMN_WIDTH } from "./table";
 import { isCellSelection } from "./table/utilities/helpers";
+import { limitCellSpans } from "./table/utilities/limit-cell-spans";
 
 type TableCellOptions = {
   HTMLAttributes: Record<string, unknown>;
@@ -55,6 +56,10 @@ export const TableCell = Node.create<TableCellOptions>({
         default: null,
       },
     };
+  },
+
+  onBeforeCreate() {
+    limitCellSpans(this.type);
   },
 
   tableRole: "cell",

@@ -559,7 +559,7 @@ Select a Action you want to perform:
 Action [2]: 7
 ```
 
-The backup copies the data out of the running containers, so the stack must be running (it fails with "container not found" otherwise), and the database files are copied while it runs. The logs and the proxy's certificates volume are not included. In response, you can find the backup folder
+The backup copies the data out of the running containers, so the stack must be running (it fails with "container not found" otherwise), and the database files are copied while it runs. The logs and the proxy's certificates volume are not included. Only the user who ran the backup can read the files. In response, you can find the backup folder
 
 ```bash
 Backing up plane-db data...

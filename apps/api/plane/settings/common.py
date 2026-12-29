@@ -137,7 +137,7 @@ MIDDLEWARE = [
 # Rest Framework settings
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework.authentication.SessionAuthentication",),
-    "DEFAULT_THROTTLE_CLASSES": ("rest_framework.throttling.AnonRateThrottle",),
+    "DEFAULT_THROTTLE_CLASSES": ("plane.throttles.client.ClientAnonRateThrottle",),
     "DEFAULT_THROTTLE_RATES": {
         # Logged-out requests only, counted per client IP (AnonRateThrottle). Signed-in users are not throttled here.
         "anon": os.environ.get("ANON_RATE_LIMIT", "180/minute"),
@@ -150,6 +150,7 @@ REST_FRAMEWORK = {
         # Exporting the members of a project reads them all, so it is capped per user.
         "project_member_export_user": os.environ.get("PROJECT_MEMBER_EXPORT_USER_RATE", "60/hour"),
         "project_duplicate_workspace": os.environ.get("PROJECT_DUPLICATE_WORKSPACE_RATE", "30/hour"),
+        "workspace_invite_user": "30/hour",
     },
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),

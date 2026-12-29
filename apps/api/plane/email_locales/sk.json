@@ -166,6 +166,13 @@
     "body": "Úspešne ste zmenili svoju e-mailovú adresu v Pi-Plane na {email}.",
     "login": "Teraz sa môžete prihlasovať pomocou tejto e-mailovej adresy."
   },
+  "email_change_confirm": {
+    "subject": "Potvrďte zmenu e-mailovej adresy",
+    "preheader": "Kód {code} na potvrdenie zmeny platí 10 minút.",
+    "heading": "Potvrďte zmenu e-mailovej adresy",
+    "info": "Zadaním tohto kódu zmeníte e-mail svojho účtu Pi-Plane na <strong>{new_email}</strong>. Kód platí 10 minút.",
+    "note": "Poznámka: tento e-mail bol odoslaný na <span>{email}</span>. Ak ste o túto zmenu nežiadali, kód nikomu neoznamujte a zmeňte si heslo v Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Overte svoju novú e-mailovú adresu"
   },

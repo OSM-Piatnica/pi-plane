@@ -62,7 +62,9 @@
           "placeholder": "nome@empresa.com",
           "errors": {
             "required": "Precisamos de um endereço de e-mail para convidá-los.",
-            "invalid": "E-mail inválido"
+            "invalid": "E-mail inválido",
+            "too_many_emails": "Pode convidar no máximo {limit} pessoas de cada vez. Retire alguns e-mails e convide essas pessoas em separado.",
+            "too_many_requests": "Pode enviar convites no máximo {limit} vezes por hora. Aguarde até uma hora e tente novamente."
           }
         }
       },

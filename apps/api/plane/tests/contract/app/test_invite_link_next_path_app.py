@@ -106,7 +106,7 @@ def _landing(response):
 def _magic_code(email):
     ri = redis_instance()
     # Redis outlives the test database: start from no code and no issue count
-    ri.delete(f"one_time_code_{email}", f"one_time_code_{email}:issued")
+    ri.delete(f"one_time_code_{email}", *ri.scan_iter(f"*one_time_code_{email}*"))
     with patch("plane.bgtasks.one_time_code_task.send_one_time_code.delay"):
         response = Client().post(reverse("magic-generate"), {"email": email}, content_type="application/json")
     assert response.status_code == 200

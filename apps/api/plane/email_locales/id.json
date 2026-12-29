@@ -150,6 +150,13 @@
     "body": "Anda berhasil memperbarui alamat email Pi-Plane Anda menjadi {email}.",
     "login": "Sekarang Anda dapat masuk dengan alamat email ini."
   },
+  "email_change_confirm": {
+    "subject": "Konfirmasi perubahan alamat email Anda",
+    "preheader": "Kode {code} untuk mengonfirmasi perubahan berlaku selama 10 menit.",
+    "heading": "Konfirmasi perubahan alamat email Anda",
+    "info": "Masukkan kode ini untuk mengubah email akun Pi-Plane Anda menjadi <strong>{new_email}</strong>. Kode berlaku selama 10 menit.",
+    "note": "Catatan: email ini dikirim ke <span>{email}</span>. Jika Anda tidak meminta perubahan ini, jangan bagikan kode ini dan ubah password Anda di Pi-Plane."
+  },
   "email_update_code": {
     "subject": "Verifikasi alamat email baru Anda"
   },

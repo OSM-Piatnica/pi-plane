@@ -150,6 +150,13 @@
     "body": "Pi-Plane 이메일 주소를 {email}(으)로 업데이트했습니다.",
     "login": "이제 이 이메일 주소로 로그인할 수 있습니다."
   },
+  "email_change_confirm": {
+    "subject": "이메일 주소 변경을 확인해 주세요",
+    "preheader": "변경을 확인하는 코드 {code}는 10분 동안 유효합니다.",
+    "heading": "이메일 주소 변경을 확인해 주세요",
+    "info": "이 코드를 입력하면 Pi-Plane 계정의 이메일이 <strong>{new_email}</strong>(으)로 변경됩니다. 코드는 10분 동안 유효합니다.",
+    "note": "참고: 이 이메일은 <span>{email}</span>(으)로 발송되었습니다. 변경을 요청하지 않았다면 코드를 공유하지 말고 Pi-Plane에서 비밀번호를 변경하세요."
+  },
   "email_update_code": {
     "subject": "새 이메일 주소를 확인해 주세요"
   },
