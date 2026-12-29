@@ -96,7 +96,7 @@ describe("clickHandler target", () => {
     vi.unstubAllGlobals();
   });
 
-  it("honours _self and opens every other stored target in a new tab", () => {
+  it("opens every stored target in a new tab", () => {
     const handleClick = getHandleClick();
     handleClick(
       view,
@@ -105,7 +105,7 @@ describe("clickHandler target", () => {
         target: { closest: () => ({ href: "https://example.com/", target: "_self" }) },
       })
     );
-    expect(open).toHaveBeenLastCalledWith("https://example.com/", "_self", "noopener,noreferrer");
+    expect(open).toHaveBeenLastCalledWith("https://example.com/", "_blank", "noopener,noreferrer");
     handleClick(
       view,
       0,

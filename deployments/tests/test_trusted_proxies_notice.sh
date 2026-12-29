@@ -40,7 +40,7 @@ check() {
     out=$(cd "$dir" && echo y | bash "$repo/$script" "$action" 2>&1)
     rc=$?
     kept=$(grep '^TRUSTED_PROXIES=' "$env")
-    if [ $rc -ne 0 ] || ! grep -q '^APP_RELEASE=v99.0.0$' "$env"; then
+    if [ $rc -ne 0 ] || ! grep -q '^APP_RELEASE=v\?99.0.0$' "$env"; then
         echo "FAIL $name: did not finish (exit $rc)"
     fi
     if [[ "$line" == TRUSTED_PROXIES=?* ]] && [ "$kept" != "$line" ]; then

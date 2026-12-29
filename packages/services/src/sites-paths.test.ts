@@ -44,7 +44,7 @@ const requestedPaths = async (call: () => Promise<unknown>) => {
   for (const service of services)
     for (const method of ["get", "post", "patch", "delete"] as const)
       vi.spyOn(service, method).mockImplementation(respond);
-  vi.spyOn(file.fileUploadService, "uploadFile").mockResolvedValue(undefined);
+  vi.spyOn(file.fileUploadService, "uploadSignedFile").mockResolvedValue(undefined);
   await call();
   vi.restoreAllMocks();
   return paths;

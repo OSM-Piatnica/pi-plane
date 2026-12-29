@@ -55,7 +55,18 @@ vi.mock("@/services/page/handler", () => ({
     },
   }),
 }));
-vi.mock("@/redis", () => ({ redisManager: { getClient: () => ({ options: {} }) } }));
+// Pi-Plane's Redis extension opens a second connection for admin commands
+const adminSub = () => ({
+  status: "ready",
+  on: () => {},
+  once: () => {},
+  off: () => {},
+  removeListener: () => {},
+  subscribe: () => Promise.resolve(),
+  unsubscribe: () => Promise.resolve(),
+  disconnect: () => {},
+});
+vi.mock("@/redis", () => ({ redisManager: { getClient: () => ({ options: {}, duplicate: () => adminSub() }) } }));
 vi.mock("@hocuspocus/extension-redis", () => ({
   // Like the real one: one server at a time saves a page, any other save is skipped without a word, and the lock is only
   // given back after a successful save or when it expires after a second.
